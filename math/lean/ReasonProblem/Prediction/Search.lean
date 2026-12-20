@@ -13,7 +13,7 @@ set_option backward.match.sparseCases false
 
 open Rewriting
 
-abbrev Query := Word → Word → Word → Prop
+abbrev Query := ReasonSpace.Paper.Answers Label
 
 def May (n : Count) := Permitted (subject n) (firstChoice n) (secondChoice n)
 def forecastAt (n : Count) :=

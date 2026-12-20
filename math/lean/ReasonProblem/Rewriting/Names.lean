@@ -98,9 +98,11 @@ theorem accepted (d : Distinct f) (x y t : Term I) :
     allowed x y t = true ↔ Permitted (put f x) (put f y) (put f t) := by
   have ne (a b : Term I) : (¬Regroup a b) ↔ ¬Regroup (put f a) (put f b) :=
     not_congr ⟨apply_to f, reflect d⟩
-  exact (allowed_iff _ _ _).trans (and_congr
+  apply ((allowed_iff _ _ _).trans (checks _ _ _)).trans
+  apply Iff.trans _ (checks _ _ _).symm
+  exact and_congr
     (and_congr (legal_names d _).symm (and_congr (legal_names d _).symm (legal_names d _).symm))
-    (and_congr (and_congr (ne _ _) (and_congr (ne _ _) (ne _ _))) (three_names d).symm))
+    (and_congr (and_congr (ne _ _) (and_congr (ne _ _) (ne _ _))) (three_names d).symm)
 
 omit [DecidableEq I] in
 theorem written (f : I → J) (a b : I) : ∀ n, put f (useAt a b n) = useAt (f a) (f b) n :=

@@ -74,34 +74,46 @@ theorem replay_sound {book : Array (Arrow I)} {goal u : I × I} {path : List Nat
           exact chain (valid e (Array.mem_of_getElem? he)) (ih ht)
       · simp [replay, he, h, guard] at ok
 
-variable [Fintype I]
+open ReasonSpace.Term
 
-def Arrow.holds (e : Arrow I) (s : Laws I) : Prop :=
-  if e.strict then s.favors (atom e.subject) (atom e.first) (atom e.second)
-  else s.tie (atom e.subject) (atom e.first) (atom e.second)
+def Arrow.legal (e : Arrow I) :=
+  Permitted (point e.subject) (point e.first) (point e.second)
+
+def Arrow.holds (e : Arrow I) (r : Answers I) : Prop :=
+  let f := r (point e.subject) (point e.first) (point e.second)
+  let b := r (point e.subject) (point e.second) (point e.first)
+  f ∧ if e.strict then ¬b else b
+
+omit [DecidableEq I] in
+theorem Arrow.read {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {r : Answers I} {p : I → V} (rep : r = drawingAnswers p)
+    (e : Arrow I) (ok : e.legal) :
+    e.holds r ↔ Rel e.strict (dist (p e.subject) (p e.first)) (dist (p e.subject) (p e.second)) := by
+  have rev : Permitted (point e.subject) (point e.second) (point e.first) := by
+    obtain ⟨u,v,w,i,j,k,a,b,c,h,l,m⟩ := ok
+    exact ⟨v,u,fun t => w t.symm,i,k,j,a,c,b,l,h,m.symm⟩
+  unfold Arrow.legal at ok
+  cases he : e.strict <;>
+    simp only [rep, Arrow.holds, drawingAnswers, he, ok, rev, true_and, ReasonSpace.Term.eval,
+      Rel, Bool.false_eq_true, ite_false, ite_true]
+  · exact le_antisymm_iff.symm
+  exact lt_iff_le_not_ge.symm
 
 /-- Any completion satisfying the book gives the answer returned by replay.
 Existence of a completion is a separate premise for calling an answer forced. -/
-theorem answer {book : Array (Arrow I)} {path : List Nat} {q : Arrow I}
-    (legal : Ask (atom q.subject) (atom q.first) (atom q.second))
+theorem answer [Finite I] {book : Array (Arrow I)} {path : List Nat} {q : Arrow I}
+    (legal : q.legal)
     (ok : replay book (q.subject, q.second) (q.subject, q.first) path = some q.strict)
-    (s : Laws I) (valid : ∀ e ∈ book, e.holds s) : q.holds s := by
-  obtain ⟨V, grp, ip, _, _, p, h⟩ := s.representation
-  let len := fun v : I × I => dist (p v.1) (p v.2)
-  have readArrow (e : Arrow I) (a : Ask (atom e.subject) (atom e.first) (atom e.second)) :
-      e.holds s ↔ Rel e.strict (len (e.subject, e.first)) (len (e.subject, e.second)) := by
-    cases he : e.strict <;> simp [Arrow.holds, Rel, he, h.tie a, h.favors a, len]
-  apply (readArrow q legal).mpr
-  apply replay_sound len (fun _ => dist_comm _ _) _ ok
+    {r : Answers I} (rules : Rules r) (valid : ∀ e ∈ book, e.holds r) : q.holds r := by
+  obtain ⟨V, grp, ip, _, _, p, _, rep⟩ := rules.representation
+  apply (Arrow.read rep q legal).mpr
+  apply replay_sound (fun v => dist (p v.1) (p v.2)) (fun _ => dist_comm _ _) _ ok
   intro e mem
   have g := valid e mem
-  have a : Ask (atom e.subject) (atom e.first) (atom e.second) := by
-    unfold Arrow.holds at g
-    split at g <;> exact s.domain g.1
-  exact (readArrow e a).mp g
+  exact (Arrow.read rep e (rules.domain g.1)).mp g
 
 omit [DecidableEq I] in
-theorem midpoint_answer (s : Laws I) {a b c : I} {d : W I}
+theorem midpoint_answer [Fintype I] (s : Laws I) {a b c : I} {d : W I}
     (m : s.M (atom a) (atom b) (atom c)) (legal : Ask d (atom b) (two a c)) :
     s.tie d (atom b) (two a c) := by
   obtain ⟨V, grp, ip, _, _, p, h⟩ := s.representation

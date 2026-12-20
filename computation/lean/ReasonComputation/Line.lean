@@ -108,19 +108,27 @@ def Ready (d : Board) := (∀ c, d.Has (anchor c)) ∧ d.Has (1/2)
 theorem retain (h : History d e) (r : Ready d) : Ready e :=
   ⟨fun c => h.retain (r.1 c),h.retain r.2⟩
 
+private theorem place {t : ℝ} (hx : d.Has x) (hz : d.Has z) (o : FiniteSearch.Op)
+    (atTarget : t = FiniteSearch.target o x z) :
+    ∃ e, History d e ∧ e.Has t := by
+  obtain ⟨i,rfl⟩ := hx
+  obtain ⟨j,rfl⟩ := hz
+  rw [atTarget]
+  exact d.realize (.pair o (.leaf i) (.leaf j))
+
 theorem bisect (hx : d.Has x) (hz : d.Has z) (ne : x ≠ z) :
     ∃ e, History d e ∧ Mid e x ((x+z)/2) z := by
-  obtain ⟨e,h,m⟩ := Display.place (t := (x+z)/2) hx hz (.inl (by
-    rw [midpoint_eq_smul_add,invOf_eq_inv,smul_eq_mul]; ring))
+  obtain ⟨e,h,m⟩ := place (t := (x+z)/2) hx hz .bisect (by
+    rw [FiniteSearch.target,midpoint_eq_smul_add,invOf_eq_inv,smul_eq_mul]; ring)
   exact ⟨e,h,mid_of (h.retain hx) m (h.retain hz) ne rfl⟩
 
 theorem setup (zero : d.Has 0) (one : d.Has 1) :
     ∃ e, History d e ∧ Ready e := by
-  obtain ⟨f,h,two⟩ := Display.place (t := (2:ℝ)) zero one (.inr (by norm_num))
-  obtain ⟨g,k,three⟩ := Display.place (t := (3:ℝ)) (h.retain one) two (.inr (by norm_num))
+  obtain ⟨f,h,two⟩ := place (t := (2:ℝ)) zero one .extend (by norm_num [FiniteSearch.target])
+  obtain ⟨g,k,three⟩ := place (t := (3:ℝ)) (h.retain one) two .extend (by norm_num [FiniteSearch.target])
   have m := h.thenDo k
-  obtain ⟨e,l,half⟩ := Display.place (t := (1/2:ℝ)) (m.retain zero) (m.retain one)
-    (.inl (by norm_num [midpoint_eq_smul_add,invOf_eq_inv]))
+  obtain ⟨e,l,half⟩ := place (t := (1/2:ℝ)) (m.retain zero) (m.retain one)
+    .bisect (by norm_num [FiniteSearch.target,midpoint_eq_smul_add,invOf_eq_inv])
   refine ⟨e,m.thenDo l,?_,half⟩
   rintro (_|_|_|_)
   · exact l.retain (m.retain zero)

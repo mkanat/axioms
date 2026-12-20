@@ -19,10 +19,10 @@ theorem tests (N : 3 ≤ Fintype.card J) (u : Full z) (ne : i ≠ j) :
     classical
     simp [ne] at d
     linarith [u.pos j]
-  exact ⟨full.ask N (atom_valid _) u.toValid (full.ne_atom _ _ ne)
-    diff (u.ne_atom _ _ ne).symm,
-    full.ask N (atom_valid _) u.toValid (full.ne_atom _ _ ne.symm)
-    diff (u.ne_atom _ _ ne.symm).symm⟩
+  exact ⟨full.ask N (atom_valid _) u.toValid (apart i ne (full.pos j)).symm
+    diff (apart i ne (u.pos j)),
+    full.ask N (atom_valid _) u.toValid (apart j ne.symm (full.pos i)).symm
+    diff (apart j ne.symm (u.pos i))⟩
 
 def TwoTests (r : Weak J) :=
   ∀ {i j : J} {z : W J}, i ≠ j →
@@ -50,7 +50,7 @@ theorem from_drawing (h : RepresentsAll p t) : TwoTests t.r := by
 /-- One successful trial gives the same two offers in every drawing
 where it succeeds. Both labels can answer, and their preferences differ. -/
 private theorem offers (h : RepresentsAll p t) (N : 3 ≤ Fintype.card J)
-    (u : Full z) (ne : i ≠ j) {k : ℕ} (pos : 0 < k)
+    (u : Full z) (ne : i ≠ j) {k : ℕ} (_pos : 0 < k)
     (win : ¬t.r (pair (atom i) z) (mix (pair (atom i) z) (atom j) k) z)
     (ok : Ask (pair (atom i) z) z (mix (pair (atom i) z) (atom j) k)) :
     let a := pair (atom i) z
@@ -61,7 +61,7 @@ private theorem offers (h : RepresentsAll p t) (N : 3 ≤ Fintype.card J)
   rw [h.2] at win ⊢
   have bound : dist (mark p a) (mark p z) < dist (mark p a) (mark p (mix a (atom j) k)) :=
     lt_of_not_ge fun le => win ⟨ok.rev,le⟩
-  rw [distance_mix _ _ _ pos,mark_atom] at bound
+  rw [distance_mix _ _ _ k,mark_atom] at bound
   have tie : dist (mark p a) (p i) = dist (mark p a) (mark p z) := by
     unfold a
     rw [mark_pair,mark_atom,← dist_sq_eq,median,median,dist_self,dist_self,dist_comm (p i) (mark p z)]
@@ -73,8 +73,8 @@ private theorem offers (h : RepresentsAll p t) (N : 3 ≤ Fintype.card J)
     linarith [dist_triangle (mark p a) (p i) (p j)]
   have near (l : J) : dist (p l) (mark p (mix a (atom l) (k+1))) =
       share k * dist (mark p a) (p l) / 2 := by
-    rw [dist_comm,mark_mix,mark_atom,toward,share,pow_succ]
-    simp only [one_div]
+    rw [mix,← mark_atom p l,distance_move p _ _ (share_pos _).le,dist_comm _ (mark p a),
+      share,pow_succ,share]
     ring
   have dx : dist (p i) (mark p x) < dist (p i) (p j) / 2 := by
     unfold x
@@ -91,11 +91,11 @@ private theorem offers (h : RepresentsAll p t) (N : 3 ≤ Fintype.card J)
   have xy : x ≠ y := fun e => f.ne (by rw [e])
   have hx : Full x := (u.right (atom_valid i)).mixed (atom_valid i) _
   have hy : Full y := (u.right (atom_valid i)).mixed (atom_valid j) _
-  have b := (hx.ask N hy.toValid (atom_valid i) xy (hx.ne_atom i j ne)
-    (hy.ne_atom i j ne)).turn.turn
-  have c := (hx.ask N hy.toValid (atom_valid j) xy (hx.ne_atom j i ne.symm)
-    (hy.ne_atom j i ne.symm)).turn.turn
-  exact ⟨b,c,⟨b,by simpa using f.le⟩,fun w => g.not_ge (by simpa using w.2)⟩
+  have b := (hx.ask N hy.toValid (atom_valid i) xy (apart i ne (hx.pos j)).symm
+    (apart i ne (hy.pos j)).symm).turn.turn
+  have c := (hx.ask N hy.toValid (atom_valid j) xy (apart j ne.symm (hx.pos i)).symm
+    (apart j ne.symm (hy.pos i)).symm).turn.turn
+  exact ⟨b,c,⟨b,by simpa [Predict] using f.le⟩,fun w => g.not_ge (by simpa [Predict] using w.2)⟩
 
 end
 

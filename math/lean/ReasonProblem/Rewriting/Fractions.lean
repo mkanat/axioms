@@ -1,4 +1,5 @@
 import ReasonProblem.Rewriting.Arrange
+import ReasonSpace.Language.Comparisons
 
 /-! The contribution of a name is computed with the ratio arithmetic
 of Collection numerals. No field, quotient or real-valued list.
@@ -58,9 +59,7 @@ theorem complete (h : ∀ i, portion i t ≃ᵣ portion i u) : Regroup t u := by
 
 theorem criterion : Regroup t u ↔ ∀ i, portion i t ≃ᵣ portion i u := ⟨invariant,complete⟩
 
-def Occurs (i : I) : Term I → Prop
-  | .point j => j = i
-  | .joint l r => Occurs i l ∨ Occurs i r
+abbrev Occurs (i : I) := ReasonSpace.Paper.occurs i
 
 omit [DecidableEq I] in
 theorem path (h : Regroup t u) (i : I) : Occurs i t ↔ Occurs i u := by

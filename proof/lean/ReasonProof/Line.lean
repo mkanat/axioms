@@ -58,7 +58,7 @@ theorem available (p : Beyond s o a x) :
     (∃ next : Laws (Option I), Extends s next ∧ Jump next (some o) (some x) none ∧
        Beyond next (some o) (some a) none ∧ Prefers next (some o) (some a) none) := by
   have current := all_steps _ p
-  rcases s.place (facts current).2.1 .extend with ⟨y, m⟩|⟨next, e, m⟩
+  rcases s.place (facts current).2.1 .extend with ⟨y, m, _⟩|⟨next, e, m⟩
   · exact .inl ⟨y, m, continueAt _ _ p m, again current m⟩
   · have new : Beyond next (some o) (some a) none :=
       continueAt _ _ (carried e _ p) m
@@ -89,7 +89,7 @@ theorem farther {next : Laws (Option I)} (e : Extends s next) (h : Outer s o x)
 theorem fresh (h : Outer s o x) :
     ∃ next : Laws (Option I), Extends s next ∧
       Jump next (some o) (some x) none ∧ Outer next (some o) none := by
-  rcases s.place h.1 .extend with ⟨y, m⟩|⟨next, e, m⟩
+  rcases s.place h.1 .extend with ⟨y, m, _⟩|⟨next, e, m⟩
   · have k := facts (first m)
     have g := facts (h.2 y k.2.1.symm k.2.2.1.symm)
     exact (lt_asymm k.2.2.2 g.2.2.2).elim
@@ -100,7 +100,7 @@ possible. These are individual labels in one lawful system. -/
 theorem endpoint {z : I} (u : Jump s o x y) (v : Jump s o x z) : y = z := by
   have locate (j : I) (m : Jump s o x j) :
       s.point j = (2 : ℝ) • s.point x - s.point o := by
-    have h := (s.midpoint (s.domain m.1.1) (s.domain m.2.1)).mp m
+    have h := s.model.represents.mid_of m
     apply (extend_iff ..).mp
     simpa only [mark_atom] using h
   exact s.model.represents.1 ((locate y u).trans (locate z v).symm)
@@ -112,7 +112,7 @@ theorem new_iff (ox : o ≠ x) :
   · rintro ⟨next, e, m⟩ ⟨y, k⟩
     exact Option.some_ne_none _ (endpoint (e.mid k) m)
   intro absent
-  rcases s.place ox .extend with ⟨y, m⟩|⟨next, e, m⟩
+  rcases s.place ox .extend with ⟨y, m, _⟩|⟨next, e, m⟩
   · exact (absent ⟨y, m⟩).elim
   exact ⟨next, e, m⟩
 

@@ -89,8 +89,9 @@ private def traceProof (goal : Name) (uses : List Name) (avoids : List Name := [
 set_option maxHeartbeats 8000000 in
 open ReasonProof in
 run_cmd do
+  traceProof ``ReasonProof.answer [``ReasonSpace.Paper.Rules.representation, ``ReasonProof.replay_sound]
   traceProof ``Path.answer
-    [``ReasonProof.replay, ``Check.verify, ``Check.total, ``Check.agrees]
+    [``ReasonSpace.Paper.Rules.representation, ``ReasonProof.replay, ``Check.verify, ``Check.total, ``Check.agrees]
     [``Path.as_list, ``ReasonProof.replay_sound, ``ReasonProof.answer]
   traceProof ``Line.available [``Reuse.reuse, ``ReasonSpace.Paper.Laws.place]
     [`ReasonSpace.Paper.Display.History]
@@ -106,7 +107,8 @@ run_cmd do
     ``StabilityRule.sound, ``StabilityRule.complete, ``ReasonProblem.Structural.invariant,
     ``StabilityRule.branch_iff, ``StabilityRule.forces_iff, ``StabilityRule.leaf_iff,
     ``ReasonSpace.Paper.certificate]
-  traceProof ``StabilityRule.sound [``ReasonProblem.Structural.invariant, ``ReasonSpace.Paper.Laws.stable]
+  traceProof ``StabilityRule.sound [``ReasonProblem.Structural.invariant, ``ReasonSpace.Paper.Laws.stable,
+    ``ReasonSpace.Paper.Rules.stable, ``ReasonSpace.Paper.RepeatedPair.count]
     [``ReasonProblem.Possibility.consistent_iff, ``ReasonProblem.Possibility.has_bound,
      ``StabilityRule.complete]
   traceProof ``LimitBook.verdict [``LimitBook.for_forward, ``LimitBook.for_backward,

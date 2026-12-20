@@ -71,10 +71,10 @@ theorem distinguish : Function.Injective system := by
 
 /-- Every fixed depth eventually misses a distinction the longer test can see. -/
 theorem depth_limit (d start : ℕ) :
-    ∃ i j, start ≤ i ∧ i < j ∧ snapshot d (system i) = snapshot d (system j) ∧
+    ∃ i j, start ≤ i ∧ i < j ∧ snapshot d (system i).answers = snapshot d (system j).answers ∧
       (system i).tie (atom 0) (atom 2) (x (i+2)) ∧
       ¬ (system j).tie (atom 0) (atom 2) (x (i+2)) := by
-  obtain ⟨i,j,h,lt,same⟩ := finite_readings_recur (fun n => snapshot d (system n)) start
+  obtain ⟨i,j,h,lt,same⟩ := finite_readings_recur (fun n => snapshot d (system n).answers) start
   exact ⟨i,j,h,lt,same,(tie_iff ..).mpr rfl,by rw [tie_iff]; omega⟩
 
 end RelationalTime.Halving

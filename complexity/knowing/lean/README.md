@@ -1000,11 +1000,13 @@ bash check.sh replay Book
 ## What the statements use
 
 - [Geometry](Knowing/Geometry.lean) proves `permitted`, `answer_spec` and
-  `realize` for the space paper's `Laws`. The construction works for any finite
-  set of subjects, including arbitrarily many ties.
-  [Selectors](Knowing/Selectors.lean) proves `exact_answers`, `forced_iff` and
-  `continuation_iff` with arbitrary partial pins. An unpinned variable and a
-  subject who ties have different meanings.
+  `realize` for a `Completion`, a relation on finite descriptions satisfying the
+  space paper's
+  [Rules](../../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean).
+  The construction works for any finite set of subjects, including arbitrarily
+  many ties. [Selectors](Knowing/Selectors.lean) proves `exact_answers`,
+  `forced_iff` and `continuation_iff` with arbitrary partial pins. An unpinned
+  variable and a subject who ties have different meanings.
 - [Blocks](Knowing/Blocks.lean) and [Conversion](Knowing/Conversion.lean)
   convert the actual machine input and output conventions in both directions,
   including pairs of inputs and witnesses. `binary_classes` identifies the two

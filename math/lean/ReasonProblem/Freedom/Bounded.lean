@@ -22,7 +22,7 @@ theorem trial_eq {d : Triple J} {y : Term J} {r : ℝ} (e : At d y r) (p : 0 < r
   induction k with
   | zero =>
     refine ⟨⟨.single _,?_⟩,(mix_zero _ _).symm⟩
-    simp [trial,share,markAt,atom]
+    simp [trial,share,markAt]
   | succ k ih =>
     have lt : (1-share k)*r < r := by
       nlinarith [mul_pos (show 0 < share k by unfold share; positivity) p]
@@ -63,7 +63,7 @@ theorem late (h : Represents p.d w u) (m : Within p u) (n : ℕ) :
   change dist (mark s.point (atom p.d.a))
     (mark s.point (mix (atom p.d.a) (weights (middle w)) k)) ≤
       dist (mark s.point (atom p.d.a)) (mark s.point (atom p.d.x))
-  rw [distance_mix _ _ _ t,h.center.distance h.positive,mark_atom,mark_atom,← mul_assoc]
+  rw [distance_mix _ _ _ k,h.center.distance h.positive,mark_atom,mark_atom,← mul_assoc]
   have f : share n ≤ share k := pow_le_pow_of_le_one (by norm_num) (by norm_num) c
   have a' : (1-share k)*mid u ≤ rel p.d s := by
     rw [a]

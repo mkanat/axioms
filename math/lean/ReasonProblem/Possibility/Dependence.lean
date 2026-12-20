@@ -79,17 +79,17 @@ theorem same_walk {s t : World} {K : Type} (n : Term K) (w : PairOf I)
 
 def per (s : World) (n : Current.Count) : List (Question I) :=
   let ls := (walk (turn s) (Current.useAt (0:I) 1 n) (beginAt 0 1)).2
-  ls.attach.map fun a => ⟨_,_,_,((cost s n).2 a.val a.property).2⟩
+  ls.attach.map fun a => ⟨_,_,_,(permitted_iff ..).mp ((cost s n).2 a.val a.property).2⟩
 
 theorem evidence {s t : World} (n : Current.Count) (h : Agree answer (per s n) s t) :
     look s n = look t n := by
   apply congrArg Prod.fst
   apply same_walk
   intro a m
-  let k := ((cost s n).2 a m).2
+  let k := (permitted_iff ..).mp ((cost s n).2 a m).2
   have e := congrArg Prod.fst (h ⟨_,_,_,k⟩
     (List.mem_map.mpr ⟨⟨a,m⟩,List.mem_attach ..,rfl⟩))
-  change s.r A X (weights a) = t.r A X (weights a) at e
+  change s.answers (.point 0) (.point 2) a = t.answers (.point 0) (.point 2) a at e
   unfold turn
   split_ifs <;> simp_all
 

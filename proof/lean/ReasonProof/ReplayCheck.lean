@@ -72,24 +72,18 @@ theorem runs (p : List Nat) (h : Written p) :
   obtain ⟨y, e⟩ := Check.total _ _ (finish goal) (next book) p h
   exact (agrees book goal _ _ e).symm ▸ e
 
-theorem answer [Fintype I] {p : List Nat} {q : Arrow I} (h : Written p)
-    (legal : Ask (atom q.subject) (atom q.first) (atom q.second))
+theorem answer [Finite I] {p : List Nat} {q : Arrow I} (h : Written p)
+    (legal : q.legal)
     (ok : replay book (q.subject, q.second) (q.subject, q.first) p = some q.strict)
-    (s : Laws I) (valid : ∀ e ∈ book, e.holds s) : q.holds s := by
-  obtain ⟨V, grp, ip, _, _, points, g⟩ := s.representation
+    {r : Answers I} (rules : Rules r) (valid : ∀ e ∈ book, e.holds r) : q.holds r := by
+  obtain ⟨V, grp, ip, _, _, points, _, rep⟩ := rules.representation
   let len := fun v : I × I => dist (points v.1) (points v.2)
-  have readArrow (e : Arrow I) (a : Ask (atom e.subject) (atom e.first) (atom e.second)) :
-      e.holds s ↔ Rel e.strict (len (e.subject, e.first)) (len (e.subject, e.second)) := by
-    cases he : e.strict <;> simp [Arrow.holds, Rel, he, g.tie a, g.favors a, len]
-  apply (readArrow q legal).mpr
+  apply (Arrow.read rep q legal).mpr
   refine sound book (q.subject, q.second) len (fun _ => dist_comm ..) ?_ p _
     (runs _ _ p h) (q.subject, q.first) _ ok
   intro e mem
-  have r := valid e mem
-  have a : Ask (atom e.subject) (atom e.first) (atom e.second) := by
-    unfold Arrow.holds at r
-    split at r <;> exact s.domain r.1
-  exact (readArrow e a).mp r
+  have g := valid e mem
+  exact (Arrow.read rep e (rules.domain g.1)).mp g
 
 def sample : Array (Arrow Nat) := #[⟨0, 1, 2, true⟩, ⟨2, 0, 1, true⟩]
 

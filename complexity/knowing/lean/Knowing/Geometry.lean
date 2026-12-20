@@ -14,27 +14,35 @@ namespace Knowing
 abbrev Reply := Option Bool
 abbrev Label (I : Type) := Bool ⊕ I
 
-variable {I : Type} [Fintype I]
+/-- A completion supplies both directions of every comparison on finite descriptions. -/
+abbrev Completion (I : Type) := {r : Answers (Label I) // Rules r}
 
-def subject (i : I) : W (Label I) := atom (.inr i)
-def anchor (b : Bool) : W (Label I) := atom (.inl b)
+variable {I : Type}
 
-theorem permitted (i : I) : Ask (subject i) (anchor true) (anchor false) :=
-  ask_atoms (by simp) (by simp) (by simp)
+def subject (i : I) : Term (Label I) := .point (.inr i)
+def anchor (b : Bool) : Term (Label I) := .point (.inl b)
+
+theorem permitted [Fintype I] (i : I) (b : Bool) :
+    Permitted (subject i) (anchor b) (anchor (!b)) :=
+  (permitted_iff ..).mpr (ask_atoms (by simp) (by simp) (by cases b <;> simp))
 
 open Classical in
-def answer (s : Laws (Label I)) (i : I) : Reply :=
-  if s.r (subject i) (anchor true) (anchor false) then
-    if s.r (subject i) (anchor false) (anchor true) then none else some true
+def answer (s : Completion I) (i : I) : Reply :=
+  if s.val (subject i) (anchor true) (anchor false) then
+    if s.val (subject i) (anchor false) (anchor true) then none else some true
   else some false
 
-theorem answer_spec (s : Laws (Label I)) (i : I) :
-    (answer s i = some true ↔ s.favors (subject i) (anchor true) (anchor false)) ∧
-    (answer s i = none ↔ s.tie (subject i) (anchor true) (anchor false)) ∧
-    (answer s i = some false ↔ s.favors (subject i) (anchor false) (anchor true)) := by
-  have h := s.total (permitted i)
-  unfold answer Laws.favors Laws.tie
+theorem answer_spec [Fintype I] (s : Completion I) (i : I) :
+    let a := s.val (subject i) (anchor true) (anchor false)
+    let b := s.val (subject i) (anchor false) (anchor true)
+    (answer s i = some true ↔ a ∧ ¬b) ∧
+    (answer s i = none ↔ a ∧ b) ∧
+    (answer s i = some false ↔ b ∧ ¬a) := by
+  have h := s.property.total (permitted i true)
+  dsimp only [answer]
   split_ifs <;> simp_all
+
+variable [Fintype I]
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 private def point (x y : ℝ) : Plane := WithLp.toLp 2 ![x, y]
@@ -74,17 +82,15 @@ theorem arbitrary (x : I → ℝ) :
   ring
 
 /-- The same plane works for arbitrarily many ties and both strict signs. -/
-theorem realize (v : I → Reply) : ∃ s : Laws (Label I), answer s = v := by
+theorem realize (v : I → Reply) : ∃ s : Completion I, answer s = v := by
   let p := drawing (fun i => offset (v i))
-  let s := ofDrawing p (distinct _)
-  have h : RepresentsAll p s := converse p (distinct _)
-  refine ⟨s, ?_⟩
+  refine ⟨⟨drawingAnswers p, rules_of_drawing p (distinct _)⟩, ?_⟩
   funext i
-  have h₁ := h.weak (permitted i)
-  have h₂ := h.weak (permitted i).rev
-  unfold answer
-  simp only [h₁, h₂]
-  simp only [subject, anchor, mark_atom, ← dist_sq_le]
+  have h₁ := permitted i true
+  have h₂ := permitted i false
+  simp only [Bool.not_true, Bool.not_false] at h₁ h₂
+  simp only [answer, drawingAnswers, h₁, h₂, true_and]
+  simp only [subject, anchor, Term.eval, ← dist_sq_le]
   rcases e : v i with (_ | (_ | _)) <;>
     norm_num [p, drawing, e, point, offset, EuclideanSpace.dist_sq_eq, Fin.sum_univ_two,
       Real.dist_eq]

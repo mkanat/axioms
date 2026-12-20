@@ -72,7 +72,7 @@ theorem At.join (a : At d w r) (b : At d z v) (k : r < v) :
   have ne : ¬Regroup w z := by
     intro q
     exact k.ne (a.contribution.symm.trans
-      ((congrFun ((Regroup.iff_weights _ _).mp q) d.b).trans b.contribution))
+      ((congrFun (Regroup.iff_weights.mp q) d.b).trans b.contribution))
   refine ⟨.group a.made b.made ne,?_⟩
   change pair (weights w) (weights z) = _
   funext i

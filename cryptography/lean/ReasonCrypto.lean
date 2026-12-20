@@ -132,9 +132,10 @@ universe u
 theorem placeFourth (d : Display.{u} V) {x y z : V}
     (hx : d.Has x) (hy : d.Has y) (hz : d.Has z) :
     ∃ f : Display.{u} V, d.History f ∧ f.Has (complete x y z) := by
-  obtain ⟨e,a,b⟩ := Display.place hx hy (.inl rfl)
-  obtain ⟨f,g,h⟩ := Display.place (a.retain hz) b (.inr rfl)
-  exact ⟨f,a.thenDo g,h⟩
+  obtain ⟨i,rfl⟩ := hx
+  obtain ⟨j,rfl⟩ := hy
+  obtain ⟨k,rfl⟩ := hz
+  exact d.realize (.pair .extend (.leaf k) (.pair .bisect (.leaf i) (.leaf j)))
 
 theorem undoShift (o k m : V) : complete o (complete m k o) k = m := by
   rw [formula,formula]

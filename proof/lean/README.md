@@ -29,9 +29,11 @@ at the corresponding arguments.
 [path replay](../proof_from_reason_alone.md#32-what-does-the-checker-pay). The
 array contains one arrow per strict decision and both directions of each tie.
 References start at zero. Examples cover strict and tied paths, a disconnected
-step and an out-of-range reference. `answer` proves the answer in every system
-satisfying the array. Consistency is a separate obligation. `midpoint_answer`
-proves the conclusion of §5.2.
+step and an out-of-range reference. `answer` proves the answer for every
+relation on finite descriptions that satisfies the array and the space paper's
+[Rules](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean).
+Consistency is a separate obligation. `midpoint_answer` proves the conclusion of
+§5.2 for an arbitrary participant given by its list of shares.
 
 [Reduction.lean](Reduction.lean) checks algebraic steps of §§8–9, including the
 orthogonality tests and the repeated squaring induction. The full reductions,
@@ -92,12 +94,13 @@ original files also work on their own in the space project.
   changes what is given.
 - [§15](../proof_from_reason_alone.md#15-what-inference-suffices-for-an-infinite-family).
   [StabilityRule](ReasonProof/StabilityRule.lean) proves soundness and
-  completeness. [Answers](ReasonProof/Answers.lean) specializes to families of
-  legal space records. [FiniteLeaves](ReasonProof/FiniteLeaves.lean) reduces
-  each finite conflict to ordinary matrix tests.
-  [Branches](ReasonProof/Branches.lean) gives the end-to-end statement
-  `StabilityRule.criterion` for any enumeration covering the ordered questions.
-  `orders_exist` supplies such an enumeration.
+  completeness. For soundness, `Rules.stable` supplies a finite chain of
+  pairings. `RepeatedPair.count` supplies the branch index.
+  [Answers](ReasonProof/Answers.lean) specializes to families of legal space
+  records. [FiniteLeaves](ReasonProof/FiniteLeaves.lean) reduces each finite
+  conflict to ordinary matrix tests. [Branches](ReasonProof/Branches.lean) gives
+  the end-to-end statement `StabilityRule.criterion` for any enumeration
+  covering the ordered questions. `orders_exist` supplies such an enumeration.
 - [§16](../proof_from_reason_alone.md#16-how-much-of-the-book-does-one-branch-need).
   [TieExample](ReasonProof/TieExample.lean) uses **one** ordinary decision per
   entry. `LimitBook.verdict` combines the one-split proofs and the impossibility

@@ -40,10 +40,10 @@ theorem one_predictor : ∃ m : Device, m.Accurate ∧
     (∀ {I : Type} [Fintype I] (s : Laws I) (a b c : I),
       a ≠ b → a ≠ c → b ≠ c → Predicts m s a b c) ∧
     ∀ s : StabilitySearch.World, Predicts m s 0 1 2 ∧
-      (Found (Forecast.actual s) ↔ FiniteRule.discrepancy s) := by
+      (Found (Forecast.actual s.answers) ↔ FiniteRule.discrepancy s) := by
   obtain ⟨m,h⟩ := single
   refine ⟨m,h,?_,
-    fun s => ⟨predicts h (by decide) (by decide) (by decide),Forecast.describes s⟩⟩
+    fun s => ⟨predicts h (by decide) (by decide) (by decide),Forecast.describes s.rules⟩⟩
   intro I inst s a b c ab ac bc
   exact predicts h ab ac bc
 

@@ -50,8 +50,12 @@ private theorem vacant {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ 
 theorem writable (s : Laws I) {x a b : I} (xa : x ≠ a) (xb : x ≠ b) (ab : a ≠ b) :
     ∃ t : Laws I, FixedExcept x s t ∧ Prefers t x a b := by
   classical
-  obtain ⟨V,g,r,_,_,p,hp⟩ := s.representation
-  obtain ⟨z,out,closer⟩ := vacant p (hp.1.ne ab)
+  obtain ⟨V,g,r,_,_,p,pi,rep⟩ := s.rules.representation
+  have hp : RepresentsAll p s := by
+    refine ⟨pi,?_⟩
+    rw [← s.toLaws_rules,← (converse p pi).2,← (ofDrawing p pi).toLaws_rules]
+    exact congrArg encode (rep.trans (converse p pi).answers.symm)
+  obtain ⟨z,out,closer⟩ := vacant p (pi.ne ab)
   let q (i : I) := if i = x then z else p i
   have inj : Function.Injective q := by
     intro i j eq
@@ -70,10 +74,24 @@ theorem writable (s : Laws I) {x a b : I} (xa : x ≠ a) (xb : x ≠ b) (ab : a 
       by_cases e : i = x
       · simp [e,ht]
       · simp [q,e]
-    rw [hp.2,hq.2,Paper.read,Paper.read,same u hu,same v hv,same w hw]
+    rw [hp.2,hq.2,Paper.read,Paper.read,Predict,Predict,same u hu,same v hv,same w hw]
   · have legal := ask_atoms xa xb ab
     rw [Prefers,hq.weak legal,hq.weak legal.rev,not_le]
     simpa [q,Ne.symm xa,Ne.symm xb] using And.intro closer.le closer
+
+/-- The same update stated on descriptions. The old answers are required
+only for descriptions in which the selected label does not occur. -/
+theorem writable_answers {r : Answers I} (rules : Rules r) {x a b : I}
+    (xa : x ≠ a) (xb : x ≠ b) (ab : a ≠ b) :
+    ∃ t : Answers I, Rules t ∧
+      (∀ u v w, ¬occurs x u → ¬occurs x v → ¬occurs x w → (r u v w ↔ t u v w)) ∧
+      t (.point x) (.point a) (.point b) ∧ ¬t (.point x) (.point b) (.point a) := by
+  obtain ⟨s,eq,ok⟩ := writable rules.toLaws xa xb ab
+  refine ⟨s.answers,s.rules,?_,ok⟩
+  intro u v w hu hv hw
+  have zero (z : Term I) (h : ¬occurs x z) : weights z x = 0 :=
+    le_antisymm (le_of_not_gt (mt (occurs_iff x z).mpr h)) ((valid_weights z).nn x)
+  exact (encode_weights rules u v w).symm.trans (eq _ _ _ (zero u hu) (zero v hv) (zero w hw))
 
 open scoped Classical in
 def witnesses (s : Laws I) (a b : I) :=

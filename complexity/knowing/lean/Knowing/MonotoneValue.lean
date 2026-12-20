@@ -133,7 +133,7 @@ theorem supplied :
   simpa [solution,h] using achieve P (f:=fun _ => True) (fun _ _ => trivial)
 
 theorem forced [Fintype V] {f : V → Prop} (ok : ∀ j, f j ↔ eval f (P.op j)) (i : V) :
-    (∀ s : Laws (Label (Names V)), record P (Scores.satisfies s) →
+    (∀ s : Completion (Names V), record P (Scores.satisfies s) →
       Scores.satisfies s true (wire i)) ↔ f i := by
   let T := fun r : Test V => record P r ∧ ¬r true (wire i)
   have spec := Scores.profiles T

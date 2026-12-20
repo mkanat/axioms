@@ -7,7 +7,7 @@ import Mathlib.Basic.Finite.Sigma
 the proof. No index, counter or old configuration is supplied to the reader. -/
 
 namespace RelationalTime
-open ReasonSpace.Paper
+open ReasonSpace ReasonSpace.Paper
 
 /-- The reader can inspect anything in the present state. Once it is fixed,
 its judgment on the same two records must be the same in either order. -/
@@ -33,36 +33,41 @@ theorem tuple_bound {P : Type*} [Finite P] {n k : ℕ} (record : Fin n → Fin k
 /-- The weak order of point differences is derived from the Similarity
 answers. Any representing drawing gives the same comparison, even when
 the pairs have no common endpoint. -/
-def gapLE {P : Type} [Fintype P] (s : Laws P) (a b c d : P) : Prop :=
+def gapLE {P : Type} (r : Answers P) (a b c d : P) : Prop :=
   ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : P → V),
-    RepresentsAll p s → dist (p a) (p b) ≤ dist (p c) (p d)
+    Function.Injective p → r = drawingAnswers p → dist (p a) (p b) ≤ dist (p c) (p d)
 
 theorem gapLE_iff {P V : Type} [Fintype P] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    {s : Laws P} {p : P → V} (r : RepresentsAll p s) (a b c d : P) :
-    gapLE s a b c d ↔ dist (p a) (p b) ≤ dist (p c) (p d) := by
-  refine ⟨fun h => h V p r,fun h U _ _ q t => ?_⟩
-  by_cases e : c = d
-  · rw [e,dist_self,dist_le_zero] at h
-    rw [e,r.1 h,dist_self,dist_self]
-  have ratio := r.ratio t e a b
-  rw [← div_le_one (dist_pos.mpr (r.1.ne e)),ratio,
-      div_le_one (dist_pos.mpr (t.1.ne e))] at h
+    {r : Answers P} {p : P → V} (inj : Function.Injective p) (eq : r = drawingAnswers p)
+    (a b c d : P) : gapLE r a b c d ↔ dist (p a) (p b) ≤ dist (p c) (p d) := by
+  refine ⟨fun h => h V p inj eq,fun h U _ _ q j e => ?_⟩
+  by_cases ne : c = d
+  · rw [ne,dist_self,dist_le_zero] at h
+    rw [ne,inj h,dist_self,dist_self]
+  have same : (ofDrawing p inj).answers = (ofDrawing q j).answers :=
+    (converse p inj).answers.trans (eq.symm.trans (e.trans (converse q j).answers.symm))
+  have t : RepresentsAll q (ofDrawing p inj) := by
+    refine ⟨j,?_⟩
+    rw [← (ofDrawing p inj).toLaws_rules,← (converse q j).2,← (ofDrawing q j).toLaws_rules]
+    exact congrArg encode same
+  rw [← div_le_one (dist_pos.mpr (inj.ne ne)),(converse p inj).ratio t ne a b,
+      div_le_one (dist_pos.mpr (j.ne ne))] at h
   exact h
 
 abbrev Ranking (P : Type*) := (P × P) × P × P → Fin 3
 
-noncomputable def ranking {P : Type} [Fintype P] (s : Laws P) : Ranking P := by
+noncomputable def ranking {P : Type} (s : Answers P) : Ranking P := by
   classical
   exact fun ((a,b),c,d) =>
     if gapLE s a b c d then (if gapLE s c d a b then 1 else 0) else 2
 
-theorem ranking_spec {P : Type} [Fintype P] (s : Laws P) :
+theorem ranking_spec {P : Type} [Fintype P] {r : Answers P} (rules : Rules r) :
     ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V) (p : P → V),
-      RepresentsAll p s ∧ ∀ a b c d, ranking s ((a,b),c,d) =
+      Function.Injective p ∧ r = drawingAnswers p ∧ ∀ a b c d, ranking r ((a,b),c,d) =
         if dist (p a) (p b) ≤ dist (p c) (p d) then
           (if dist (p c) (p d) ≤ dist (p a) (p b) then 1 else 0) else 2 := by
-  obtain ⟨V,g,i,_,_,p,r⟩ := s.representation
-  exact ⟨V,g,i,p,r,by intros; simp only [ranking,gapLE_iff r]⟩
+  obtain ⟨V,g,i,_,_,p,inj,eq⟩ := rules.representation
+  exact ⟨V,g,i,p,inj,eq,by intros; simp only [ranking,gapLE_iff inj eq]⟩
 
 /-- An upper bound, allowing even inconsistent tables. Fill unused entries
 arbitrarily with a fixed value. -/
@@ -96,9 +101,9 @@ theorem question_bound {P R : Type*} [Finite P] {n q : ℕ}
 
 /-- All participants through depth d, allowing repeated children as well.
 Repeated children contribute only a participant already in the previous set. -/
-noncomputable def participants (P : Type*) : ℕ → Set (W P)
-  | 0 => Set.range atom
-  | d+1 => participants P d ∪ Set.image2 pair (participants P d) (participants P d)
+noncomputable def participants (P : Type*) : ℕ → Set (Term P)
+  | 0 => Set.range Term.point
+  | d+1 => participants P d ∪ Set.image2 Term.joint (participants P d) (participants P d)
 
 instance finite_participants (P : Type*) [Finite P] (d : ℕ) : Finite ↥(participants P d) := by
   suffices h : (participants P d).Finite from h
@@ -110,10 +115,10 @@ abbrev SimilarityTable (P : Type*) (d : ℕ) :=
   ↥(participants P d) → ↥(participants P d) → ↥(participants P d) → Bool
 
 /-- The reverse entry supplies the other bit. Both are false off the domain. -/
-noncomputable def snapshot {P : Type*} [Fintype P] (d : ℕ) (s : Laws P) :
+noncomputable def snapshot {P : Type*} (d : ℕ) (s : Answers P) :
     SimilarityTable P d := by
   classical
-  exact fun a b c => decide (s.r a.val b.val c.val)
+  exact fun a b c => decide (s a.val b.val c.val)
 
 theorem finite_readings_recur {Obs : Type*} [Finite Obs] (view : ℕ → Obs) (start : ℕ) :
     ∃ i j, start ≤ i ∧ i < j ∧ view i = view j := by
@@ -147,14 +152,14 @@ theorem later_creation_of_distinct_readings {P R : Type*} {Table : Finset P → 
   omega
 
 theorem point_last_creation {P R : Type} (held : ℕ → Finset P)
-    (states : ∀ n, Laws ↥(held n)) (read : ∀ D : Finset P, Ranking ↥D → R)
+    (states : ∀ n, Answers ↥(held n)) (read : ∀ D : Finset P, Ranking ↥D → R)
     (distinct : Function.Injective (fun n => read (held n) (ranking (states n))))
     (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock :=
   later_creation_of_distinct_readings (Table := fun D => Ranking ↥D)
     held (fun n => ranking (states n)) read distinct start stock
 
 theorem bounded_depth_last_creation {P R : Type} (d : ℕ) (held : ℕ → Finset P)
-    (states : ∀ n, Laws ↥(held n)) (read : ∀ D : Finset P, SimilarityTable ↥D d → R)
+    (states : ∀ n, Answers ↥(held n)) (read : ∀ D : Finset P, SimilarityTable ↥D d → R)
     (distinct : Function.Injective (fun n => read (held n) (snapshot d (states n))))
     (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock :=
   later_creation_of_distinct_readings (Table := fun D => SimilarityTable ↥D d)

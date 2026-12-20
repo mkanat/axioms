@@ -34,7 +34,7 @@ theorem still_strict (ok : Ask a x y) (h : ¬reply p a y x) :
     (by unfold share; positivity : 0 ≤ share (j+1))
   have v : share (j+1) * 2 < d := by rw [share,pow_succ]; linarith
   have E : gap p n a (mix a y (j+1)) = (1-share (j+1))*gap p n a y :=
-    distance_mix _ _ _ (Nat.zero_lt_succ j)
+    distance_mix _ _ _ (j+1)
   rw [E]
   linarith
 

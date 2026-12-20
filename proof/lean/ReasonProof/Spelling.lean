@@ -64,7 +64,7 @@ theorem attained (a b : I) (ab : a ≠ b) (n : ℕ) :
   | succ n h =>
     refine ⟨Structural.Descriptions.make_pair (Structural.Descriptions.make_label b) h.1 ?_, ?_⟩
     · intro e
-      have same := congrFun ((Regroup.iff_weights _ _).mp e) a
+      have same := congrFun (Regroup.iff_weights.mp e) a
       change atom b a = weights (trial b a n) a at same
       rw [contribution a b ab] at same
       exact (positive n).ne (by simpa [ab.symm] using same)
@@ -85,7 +85,7 @@ theorem minimum_depth (a b : I) (ab : a ≠ b) (n : ℕ) {t : Term I}
 theorem regrouping (a b : I) (ab : a ≠ b) (n : ℕ) {t : Term I}
     (written : Structural.Descriptions.Written t) (e : Regroup t (trial b a n)) :
     n ≤ depth t :=
-  minimum_depth a b ab n written (((Regroup.iff_weights _ _).mp e).trans (value a b n))
+  minimum_depth a b ab n written ((Regroup.iff_weights.mp e).trans (value a b n))
 
 end Writing
 end ReasonProof.Spelling

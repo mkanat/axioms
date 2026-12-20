@@ -444,7 +444,8 @@ run_cmd do
   for n in [``Reader.walk,``stable,``separation,``from_drawing,``fixed,
             ``margin,``excluded,``threshold,``ReasonSpace.Paper.converse] do
     unless deps.contains n do throwError "Missing step in the three-label reading proof {n}"
-  for n in [``ReasonSpace.Paper.Laws.representation,``ReasonProblem.Numbers.real_line,
+  for n in [``ReasonSpace.Paper.Rules.representation,``ReasonSpace.Paper.euclideanRepresentation,
+      ``ReasonSpace.Paper.Laws.representation,``ReasonProblem.Numbers.real_line,
       ``ReasonProblem.HF.Pattern,``ReasonProblem.HF.all_patterns] do
     if deps.contains n then throwError "Unexpected route to possible answers through {n}"
   for name in [``trial,``settles,``margin,``check] do
@@ -523,6 +524,19 @@ run_cmd do
       unless z.1 == p n && z.2.length == 2*n + 1 do
         throwError "Reading failed for pattern {index} at position {n}"
   logInfo "Read all four positions in each of the sixteen four-answer examples."
+
+/- The predictor observes descriptions directly. The endpoint proof uses
+both directions of the space theorem on those descriptions. -/
+open ReasonProblem ReasonSpace.Paper in
+set_option maxHeartbeats 4000000 in
+run_cmd do
+  let env ← getEnv
+  let survey := ((visitDependencies env ``Forecast.certificate).run {}).2
+  for n in [``ReasonSpace.Paper.Rules.total,``Permitted,``Prediction.finds,``FiniteRule.disagrees] do
+    unless survey.contains n do throwError "Missing survey dependency {n}"
+  let stock := ((visitDependencies env ``Stock.tradeoff).run {}).2
+  for n in [``ReasonSpace.Paper.Rules.representation,``rules_of_drawing,``Stock.unique] do
+    unless stock.contains n do throwError "Missing endpoint dependency {n}"
 
 /- Ordinary comparison of computability on a finite record.
 Check the chain from the space theorem through exact sign decisions,
@@ -608,7 +622,8 @@ run_cmd do
   for n in [``two,``reversed,``threshold,``neighborhood,``ReasonProblem.Decision.necessary,
       ``ReasonProblem.Possibility.finite_record,``carries_out,``Request.transform,``affine_read] do
     unless direct.contains n do throwError "Missing exact arithmetic step {n}"
-  for n in [``ReasonSpace.Paper.Laws.representation,``ReasonProblem.Numbers.real_line,``ordinary] do
+  for n in [``ReasonSpace.Paper.Rules.representation,``ReasonSpace.Paper.euclideanRepresentation,
+      ``ReasonSpace.Paper.Laws.representation,``ReasonProblem.Numbers.real_line,``ordinary] do
     if actual.contains n || direct.contains n then throwError "Unexpected real comparison {n}"
 
 open ReasonProblem.Continuum ReasonProblem.Current in

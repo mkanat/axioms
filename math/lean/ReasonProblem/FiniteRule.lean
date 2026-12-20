@@ -79,16 +79,18 @@ theorem nonpos_iff (p : Form) : nonpos p = true ↔ signAt target.val p := by
       · exact .inl a
       · right; nlinarith
 
-theorem predict_ok (a b c : Term I) (ok : Ask (weights a) (weights b) (weights c)) :
-    predict a b c = true ↔ (world target).r (weights a) (weights b) (weights c) := by
-  rw [weak_ok ok (coeff_ok a) (coeff_ok b) (coeff_ok c)]
+theorem predict_ok (a b c : Term I) (ok : Permitted a b c) :
+    predict a b c = true ↔ (world target).answers a b c := by
+  rw [Laws.answers,weak_ok ((permitted_iff ..).mp ok) (coeff_ok a) (coeff_ok b) (coeff_ok c)]
   simp only [predict,Bool.or_eq_true,Bool.and_eq_true,nonpos_iff,weak]
 
 /-- A single permissible comparison contradicts the rational prediction.
 Only the first weak direction is needed, since the reverse is also legal. -/
-def discrepancy (s : World) :=
-  ∃ a b c : Term I, Legal a ∧ Legal b ∧ Legal c ∧ Ask (weights a) (weights b) (weights c) ∧
-    ¬(predict a b c = true ↔ s.r (weights a) (weights b) (weights c))
+def disagrees (r : Answers I) :=
+  ∃ a b c : Term I, Legal a ∧ Legal b ∧ Legal c ∧ Permitted a b c ∧
+    ¬(predict a b c = true ↔ r a b c)
+
+def discrepancy (s : World) := disagrees s.answers
 
 theorem meaning (s : World) : discrepancy s ↔ s ≠ world target := by
   constructor
@@ -101,8 +103,9 @@ theorem meaning (s : World) : discrepancy s ↔ s ≠ world target := by
     obtain ⟨a,ha,rfl⟩ := (valid_iff_legal _).mp ok.subject
     obtain ⟨b,hb,rfl⟩ := (valid_iff_legal _).mp ok.first
     obtain ⟨c,hc,rfl⟩ := (valid_iff_legal _).mp ok.second
-    have e := not_not.mp (fun n => no ⟨a,b,c,ha,hb,hc,ok,n⟩)
-    exact propext (e.symm.trans (predict_ok a b c ok))
+    have g := (permitted_iff ..).mpr ok
+    have e := not_not.mp (fun n => no ⟨a,b,c,ha,hb,hc,g,n⟩)
+    exact propext (e.symm.trans (predict_ok a b c g))
   exact Completions.separate (fun q => Prod.ext (eq q.ok) (eq q.ok.rev))
 
 
@@ -137,9 +140,9 @@ theorem keep_sign (p : Form) :
 
 theorem keep (q : Q) :
     ∀ᶠ n in atTop, answer (world (nearby n)) q = answer (world target) q := by
-  obtain ⟨p,hp⟩ := encode q.ok.subject
-  obtain ⟨x,hx⟩ := encode q.ok.first
-  obtain ⟨y,hy⟩ := encode q.ok.second
+  obtain ⟨p,hp⟩ := LineTests.encode q.ok.subject
+  obtain ⟨x,hx⟩ := LineTests.encode q.ok.first
+  obtain ⟨y,hy⟩ := LineTests.encode q.ok.second
   rw [answers hp hx hy target]
   exact eventually_answer (f := nearby) keep_sign hp hx hy
 

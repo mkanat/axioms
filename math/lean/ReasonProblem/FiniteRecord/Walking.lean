@@ -49,7 +49,7 @@ theorem simulate (test : ∀ a, Permitted a → ask (spell a) = turn s a)
     (walk (turn s) n w).1 = bit ask ((advance ask)^[Numerals.number n] (store w)) := by
   have agree {v : PairOf I} {t : Band} (d : Describes v t) :
       bit ask (store v) = turn s (middle v) :=
-    test _ ⟨d.mid.made,d.question⟩
+    test _ d.permitted
   induction n generalizing w u with
   | point => exact (agree h).symm
   | joint _ n _ ih =>
@@ -74,7 +74,8 @@ theorem actual_reader (h : Answerable s) : Computable (decode s) := by
       have e : unpack id a = A := spell_ok _
       have f : unpack id x = X := spell_ok _
       rw [← e,← f,← spell_ok t]
-      exact d _ _ _ (by rw [e,f,spell_ok]; exact p.2)
+      exact d _ _ _ (by rw [e,f,spell_ok]; exact (permitted_iff ..).mp p.2)
+    change yes (a,x,spell t) = true ↔ s.answers (.point 0) (.point 2) t at eq
     rw [turn,← eq]
     simp only [ask]
     cases yes (a,x,spell t) <;> simp

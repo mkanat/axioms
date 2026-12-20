@@ -16,7 +16,7 @@ theorem AtValue.join (x : AtValue a r) (y : AtValue b s) (h : r < s) :
     AtValue (.joint a b) (half r s) := by
   have ne : ¬ Regroup a b := by
     intro e
-    have k := congrFun ((Regroup.iff_weights _ _).mp e) 1
+    have k := congrFun (Regroup.iff_weights.mp e) 1
     rw [x.atB,y.atB] at k
     exact h.ne (Rat.cast_injective k)
   refine ⟨.group x.made y.made ne,?_,?_⟩
@@ -75,7 +75,10 @@ theorem start_ok : Describes (beginAt (0:I) 1) (Window.start half 0 1) := by
     all_goals change atom _ _ = _; simp
   exact h.trimmed
 
-def Permitted (a : Term I) := Legal a ∧ Ask A X (weights a)
+def Permitted (a : Term I) := Legal a ∧ Paper.Permitted (.point 0) (.point 2) a
+
+theorem Describes.permitted (h : Describes w u) : Permitted (middle w) :=
+  ⟨h.mid.made,(permitted_iff ..).mpr h.question⟩
 
 theorem ready {K : Type} (ask : Term I → Bool) (n : Term K) (h : Describes w u) :
     (walk ask n w).2.length = 2*Numerals.number n + 1 ∧
@@ -85,7 +88,7 @@ theorem ready {K : Type} (ask : Term I → Bool) (n : Term K) (h : Describes w u
     exact ⟨rfl,fun a m => by
       have eq : a = middle w := List.mem_singleton.mp m
       subst a
-      exact ⟨h.mid.made,h.question⟩⟩
+      exact h.permitted⟩
   | joint _ n _ ih =>
     let b := ask (middle w)
     let c := ask (middle (side w b))
@@ -96,8 +99,8 @@ theorem ready {K : Type} (ask : Term I → Bool) (n : Term K) (h : Describes w u
     intro a m
     simp only [walk,List.mem_cons] at m
     rcases m with rfl|rfl|e
-    · exact ⟨h.mid.made,h.question⟩
-    · exact ⟨(h.sub b).mid.made,(h.sub b).question⟩
+    · exact h.permitted
+    · exact (h.sub b).permitted
     exact g _ e
 
 end ReasonProblem.Possibility

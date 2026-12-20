@@ -21,14 +21,14 @@ theorem no_constant {J : Type} [Fintype J] (N : 3 ≤ Fintype.card J) (s : Laws 
     (mul_nonneg (sub_nonneg.mpr upper) pos.le) (mul_lt_of_lt_one_left pos (by linarith))
   have ij : atom i ≠ atom j := fun e => ne (h.1 (by
     simpa only [mark_atom] using congrArg (mark p) e))
-  have ok := (hx.ask N (atom_valid j) (atom_valid i) (hx.ne_atom _ _ ne.symm)
-    (hx.ne_atom _ _ ne) ij.symm).turn.turn
+  have ok := (hx.ask N (atom_valid j) (atom_valid i) (apart j ne.symm (hx.pos i)).symm
+    (apart i ne (hx.pos j)).symm ij.symm).turn.turn
   refine ⟨⟨_,_,_,ok⟩,fun b => ?_⟩
   obtain ⟨k,m,u,a,no⟩ := b (fun e => r.not_ge ((h.weak ok.rev).mp e))
   apply no
   apply (h.weak a.rev).mpr
   change dist (mark p (atom i)) (mark p (mix (atom i) (atom j) k)) ≤ _
-  rw [distance_mix _ _ _ m]
+  rw [distance_mix _ _ _ k]
   have le : share n ≤ share k := pow_le_pow_of_le_one (by norm_num) (by norm_num) u
   exact (mul_le_mul_of_nonneg_right (sub_le_sub_left le 1) pos.le).trans l.le
 

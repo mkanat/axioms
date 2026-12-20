@@ -45,14 +45,18 @@ must move or that a cycle takes a specified amount of external time.
 
 All these declarations belong to `ReasonSpace.Paper`.
 
-- [Laws and Ask](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean)
-  specify the complete answers and the domain of legal questions.
-- [Laws.representation](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
-  supplies a drawing.
+- [Answers, Permitted and Rules](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean)
+  specify the answers, permissible questions and laws on finite descriptions.
+  The Observer takes these answers directly.
+- [Rules.representation](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
+  supplies a drawing for `ranking_spec`. The proof compares drawings using the
+  [encoding on lists of shares](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean).
   [RepresentsAll.ratio](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Ratios.lean)
   makes the ordering of point differences independent of that drawing.
-- [converse](../../space/lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean)
-  supplies a complete system from each injective drawing.
+- [rules_of_drawing](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
+  proves that the answers at each clock stop obey the rules.
+  [converse](../../space/lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean)
+  supplies the corresponding list comparisons.
   [RepresentsAll.midpoint_test, third and disjoint](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean)
   interpret the two stops, the ruler extension and the disjoint interval test.
 - [RepresentsAll.create and Extends](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean)
@@ -73,8 +77,8 @@ bounds with different inputs.
   arbitrary sequence of finite domains and complete systems. Any fixed reader
   that separates all visits needs a point outside each proposed final stock.
 - `finite_participants` and `bounded_depth_last_creation` include all
-  Collections to any one fixed depth. `snapshot` records the weak answer in both
-  orders by including every ordered question. `question_bound` counts
+  descriptions to any one fixed depth. `snapshot` records the weak answer in
+  both orders by including every ordered question. `question_bound` counts
   transcripts of bounded length for any Collection depth.
 - `fixed_creations_run_bound` and `no_continuing_rule_set_on_fixed_creations`
   cover branching transition systems with arbitrary hidden state and a finite

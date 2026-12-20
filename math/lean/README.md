@@ -64,10 +64,13 @@ The strict check rejects **all** axiom dependencies. It also checks every
 transitive source against the list in the
 [shared audit code](ProblemAudit/Core.lean). This includes Lean's basic logic
 and data types, the logical rules for uniqueness and congruence, the space
-paper's `Term`, `Regroup` and `Legal`, and the audited mathematics declarations.
-It excludes `Nat`, `Int`, `Rat`, `Real`, `Set` and `Quot` even when they would
-introduce no axioms. These restrictions govern dependencies of the verified
-results. The test runner uses ordinary counters.
+paper's
+[Term, Regroup and Legal](../../space/lean/ReasonSpace/ReasonSpace/Language/Descriptions.lean),
+[occurs, Permitted and Answers](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean),
+and the audited mathematics declarations. It excludes `Nat`, `Int`, `Rat`,
+`Real`, `Set` and `Quot` even when they would introduce no axioms. These
+restrictions govern dependencies of the verified results. The test runner uses
+ordinary counters.
 
 The source list `ambientFiles` identifies the modules allowed to include results
 outside the strict namespaces. In those modules strict names are still checked.
@@ -207,6 +210,8 @@ yes-or-no pattern and a record of decisions.
   and `one_test`.
 
 These proofs, along with Attach, Spelling and Arithmetic, pass the strict check.
+`Rewriting.Permitted` requires three legal spellings and the space paper’s
+`Permitted` condition on the participants they describe.
 [Link](ReasonProblem/Rewriting/Link.lean) compares this result to the earlier
 proofs on the space paper's weighted interpretation. See `same_result`,
 `agreement`, `match_numeral` and `started`.
@@ -621,7 +626,10 @@ the existing space formalization.
 [Paper](../when_is_search_bounded.md)
 
 All nine modules use the surrounding proof language. They work with the actual
-permissible questions and complete systems of the space paper.
+permissible questions and complete systems of the space paper. These proofs use
+`Ask` and `Laws` on lists of shares to count repeated pairings. The
+[encoding](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean)
+preserves all answers on descriptions in both directions.
 
 - [Completion](ReasonProblem/Possibility/Completion.lean) and
   [Separation](ReasonProblem/Possibility/Separation.lean) give

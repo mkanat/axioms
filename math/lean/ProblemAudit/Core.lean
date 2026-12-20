@@ -120,9 +120,11 @@ private def originAllowed (rules : Rules) (moduleName n : Name) : Bool :=
     rules.strictNamespaces.any (·.isPrefixOf (privateToUserName n))
   else if (`ReasonProblem).isPrefixOf moduleName then
     mathNamespaces.any (·.isPrefixOf (privateToUserName n))
-  else if moduleName == `ReasonSpace.Foundations.Core then (`ReasonSpace.Term).isPrefixOf n
-  else if moduleName == `ReasonSpace.Foundations.Regrouping then
-    [`ReasonSpace.Paper.Legal, `ReasonSpace.Paper.Regroup].any (·.isPrefixOf n)
+  else if moduleName == `ReasonSpace.Language.Descriptions then
+    [`ReasonSpace.Term, `ReasonSpace.Paper.Legal, `ReasonSpace.Paper.Regroup].any (·.isPrefixOf n)
+  else if moduleName == `ReasonSpace.Language.Comparisons then
+    [`ReasonSpace.Paper.occurs, `ReasonSpace.Paper.Permitted, `ReasonSpace.Paper.Answers].any
+      (·.isPrefixOf n)
   else if moduleName == `Mathlib.Basic.ExistsUnique then
     (`ExistsUnique).isPrefixOf (privateToUserName n)
   else moduleName == `Batteries.Logic && n == `congrArg₂

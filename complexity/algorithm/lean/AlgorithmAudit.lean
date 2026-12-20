@@ -30,6 +30,14 @@ example {I : Type} [Fintype I] (s : ReasonSpace.Paper.Laws I) {x a b : I}
     ∃ t : ReasonSpace.Paper.Laws I, FixedExcept x s t ∧ Prefers t x a b :=
   writable s xa xb ab
 
+open ReasonSpace.Paper in
+example {I : Type} [Fintype I] {r : Answers I} (rules : Rules r) {x a b : I}
+    (xa : x ≠ a) (xb : x ≠ b) (ab : a ≠ b) :
+    ∃ t : Answers I, Rules t ∧
+      (∀ u v w, ¬occurs x u → ¬occurs x v → ¬occurs x w → (r u v w ↔ t u v w)) ∧
+      t (.point x) (.point a) (.point b) ∧ ¬t (.point x) (.point b) (.point a) :=
+  writable_answers rules xa xb ab
+
 example {n w c u : ℕ} (h : Gains w c u) (goal : n ≤ w) : n ≤ c + u :=
   h.bound goal
 

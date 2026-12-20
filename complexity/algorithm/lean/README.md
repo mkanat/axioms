@@ -48,11 +48,13 @@ done
   accounts for the actual construction, execution and verification runs.
   Termination of the underlying procedures and the two-read midpoint lower bound
   are arguments in the paper.
-- [Change](ReasonAlgorithm/Change.lean) defines `FixedExcept` on two legal
-  systems on the same individuals. `writable` uses representation and its
-  converse to prove that either strict preference can be imposed without
-  altering any answer that omits the selected individual. The permission to make
-  the transition is
+- [Change](ReasonAlgorithm/Change.lean) proves `writable_answers` for any
+  answers on finite descriptions satisfying the space paper’s
+  [Rules](../../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean).
+  Either strict preference can be imposed while preserving every comparison
+  whose three descriptions omit the selected individual. The proof uses
+  `writable` and `FixedExcept` on the corresponding lists of shares. The
+  permission to make the transition is
   [Change](../../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation).
   `Gains.bound` proves $C+U\geq n$ for the witness counts of §4.4, using
   `Extends` for creations and `FixedExcept` for updates away from the anchors.

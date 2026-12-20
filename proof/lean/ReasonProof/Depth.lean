@@ -29,8 +29,8 @@ theorem blocks {J : Type} [Fintype J] (q : Question J) {s : Laws J} {n k : ℕ}
   have order : share k ≤ share i := pow_le_pow_of_le_one (by norm_num) (by norm_num) le
   apply no
   apply (m.weak ok.rev).mpr
-  rw [distance_mix w _ _ p]
-  rw [distance_mix w _ _ (p.trans_le le)] at a
+  rw [distance_mix w _ _ i]
+  rw [distance_mix w _ _ k] at a
   exact (mul_le_mul_of_nonneg_right (sub_le_sub_left order 1) dist_nonneg).trans a.le
 
 /-- The short side of the drawing is strictly between trials n-1 and n. -/

@@ -77,25 +77,32 @@ def laws (f) := ofDrawing (s.draw f) (s.injective f)
 
 theorem represents (f) : RepresentsAll (s.draw f) (s.laws f) := converse _ _
 
+def answers (f) := (s.laws f).answers
+
+theorem rules (f) : Rules (s.answers f) := by
+  rw [answers,(s.represents f).answers]
+  exact rules_of_drawing _ (s.injective f)
+
 theorem anchors : s.c ≠ s.a := s.row_inj.ne (by simp)
 
 @[simp] theorem origin (f) : s.draw f s.c = 0 := by simp [c,atRow]
 @[simp] theorem unit (f) : s.draw f s.a = 6 := by simp [a,atRow]
 
 theorem stops :
-    home (s.laws .home) s.c s.hand s.a ∧ away (s.laws .away) s.c s.hand s.a := by
-  unfold home away
+    home (s.answers .home) s.c s.hand s.a ∧ away (s.answers .away) s.c s.hand s.a := by
+  change (s.laws .home).M (atom s.c) (atom s.hand) (atom s.a) ∧
+    (s.laws .away).M (atom s.c) (atom s.hand) (two s.hand s.a)
   rw [(s.represents _).midpoint_test (s.offRow _).symm s.anchors (s.offRow _),
       (s.represents _).third (s.offRow _).symm s.anchors (s.offRow _)]
   norm_num [atHand, Phase.position, midpoint_eq_smul_add]
 
-theorem tie_iff (f) : tied (s.laws f) s.c s.hand s.a ↔ f = .home := by
-  unfold tied
+theorem tie_iff (f) : tied (s.answers f) s.c s.hand s.a ↔ f = .home := by
+  change (s.laws f).tie (atom s.hand) (atom s.c) (atom s.a) ↔ _
   rw [(s.represents _).tie (ask_atoms (s.offRow _) (s.offRow _) s.anchors)]
   cases f <;> norm_num [mark_atom, atHand, Phase.position, Real.dist_eq]
 
 theorem entry (f g) :
-    onReturn (s.laws f) (s.laws g) s.c s.hand s.a ↔ f = .away ∧ g = .home := by
+    onReturn (s.answers f) (s.answers g) s.c s.hand s.a ↔ f = .away ∧ g = .home := by
   rw [onReturn, s.tie_iff, s.tie_iff]
   cases f <;> simp
 
@@ -110,7 +117,7 @@ theorem fixed (f g) {x y z : W s.Label} (hx : x s.hand = 0) (hy : y s.hand = 0)
     rcases s.covers p with rfl|⟨i,rfl⟩
     · simp [ht]
     rw [s.atRow,s.atRow]
-  rw [(s.represents f).2,(s.represents g).2,Paper.read,Paper.read,same x hx,same y hy,same z hz]
+  rw [(s.represents f).2,(s.represents g).2,Paper.read,Paper.read,Predict,Predict,same x hx,same y hy,same z hz]
 
 def nextPosition (n : ℕ) : ℝ := 6 * ((n:ℝ)+2)
 
@@ -159,20 +166,20 @@ theorem preserves (f) : Extends (s.laws f) (s.extend.laws f) := by
 /-- The two decisions force the same continuation in every dimension. -/
 theorem forced_extension {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {p : Option s.Label → V} {next : Laws (Option s.Label)} (r : RepresentsAll p next) :
-    place next (s.prev,s.tip) ↔
+    place next.answers (s.prev,s.tip) ↔
       p none = (2:ℝ) • p (some s.tip) - p (some s.prev) := by
   have ne : s.prev ≠ s.tip := s.row_inj.ne (by simp)
-  unfold place
+  change next.M (atom (some s.prev)) (atom (some s.tip)) (atom none) ↔ _
   rw [r.midpoint_test (by simp [ne]) (by simp) (by simp),extend_iff]
 
 theorem placement_iff {v : ℝ} {next : Laws (Option s.Label)}
     (r : RepresentsAll (System.insert (s.draw .home) v) next) :
-    place next (s.prev,s.tip) ↔ v = nextPosition n := by
+    place next.answers (s.prev,s.tip) ↔ v = nextPosition n := by
   rw [s.forced_extension r]
   simp [System.insert,prev,tip,atRow,nextPosition]
   ring_nf
 
-theorem placed : place (s.extend.laws .home) (s.prev,s.tip) :=
+theorem placed : place (s.extend.answers .home) (s.prev,s.tip) :=
   (s.placement_iff (s.extend.represents .home)).mpr rfl
 
 end Stage

@@ -77,19 +77,19 @@ theorem eligible (k : Number a b t ∨ Ground.Question a b t) :
     Legal t ∧ Between a b (weights t) := by
   rcases k with l|⟨q,l⟩
   · obtain ⟨n,h⟩ := l.read
-    exact ⟨h.1,by rw [(Regroup.iff_weights _ _).mp h.2]; exact between a b n⟩
+    exact ⟨h.1,by rw [Regroup.iff_weights.mp h.2]; exact between a b n⟩
   have g : OnBoth a b (weights t) :=
-    (precisely r.first).mpr ⟨_,((Regroup.iff_weights _ _).mp l.2).symm⟩
+    (precisely r.first).mpr ⟨_,(Regroup.iff_weights.mp l.2).symm⟩
   exact ⟨l.1,g.1,g.2.2.2⟩
 
 theorem exact_roles (k : Legal t) (l : Between a b (weights t))
     (d : Classify s a b c (weights t) z) :
     (∀ n, z.1 = some n ↔ Gives a b t n) ∧ (∀ q, z.2 = some q ↔ Bears a b t q) := by
   refine ⟨fun n => (number r l d n).trans ?_,fun q => (question r l d q).trans ?_⟩
-  · exact ⟨fun e => ⟨k,(Regroup.iff_weights _ _).mpr e.symm⟩,
-      fun h => ((Regroup.iff_weights _ _).mp h.2).symm⟩
-  exact ⟨fun e => ⟨k,(Regroup.iff_weights _ _).mpr e.symm⟩,
-    fun h => ((Regroup.iff_weights _ _).mp h.2).symm⟩
+  · exact ⟨fun e => ⟨k,Regroup.iff_weights.mpr e.symm⟩,
+      fun h => (Regroup.iff_weights.mp h.2).symm⟩
+  exact ⟨fun e => ⟨k,Regroup.iff_weights.mpr e.symm⟩,
+    fun h => (Regroup.iff_weights.mp h.2).symm⟩
 
 omit r in
 private theorem option_eq {X : Type _} {x y : Option X}

@@ -1,4 +1,4 @@
-import ReasonSpace.Foundations.Core
+import ReasonSpace.Language.Descriptions
 
 /-! The finite instructions. A window holds two current expressions.
 The supplied comparison returns true exactly when the subject strictly

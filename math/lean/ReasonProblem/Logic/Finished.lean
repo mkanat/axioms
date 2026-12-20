@@ -1,5 +1,5 @@
 import ReasonProblem.Logic.Structural
-import ReasonSpace.Foundations.Regrouping
+import ReasonSpace.Language.Descriptions
 
 /-! Apply the general argument to the space paper's expressions.
 The reverse comparisons in FinishedComparison use the old induction rules. -/

@@ -22,7 +22,7 @@ theorem trial_legal (q : Question J) (p y : Term J)
   | succ k ih =>
     refine ⟨.group ih.1 hy ?_, ?_⟩
     · intro same
-      have eq := (Regroup.iff_weights _ _).mp same
+      have eq := Regroup.iff_weights.mp same
       rw [ih.2, ye, mix] at eq
       have bad : share k • (q.p - q.y) = 0 := add_left_cancel (eq.trans (add_zero _).symm)
       exact smul_ne_zero (by unfold share; positivity : share k ≠ 0) (sub_ne_zero.mpr q.ok.py) bad

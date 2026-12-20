@@ -9,7 +9,7 @@ noncomputable section
 open Classical
 
 def turn (s : World) (a : Term I) : Bool :=
-  if s.r A X (weights a) then false else true
+  if s.answers (.point 0) (.point 2) a then false else true
 
 def look (s : World) (n : Current.Count) := Reader.read (turn s) 0 1 (Current.useAt (0:I) 1 n)
 

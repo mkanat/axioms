@@ -26,27 +26,26 @@ theorem spellable (w : Term I) : ∃ v, copied v = w := by
     obtain ⟨v,rfl⟩ := b
     exact ⟨.joint u v,rfl⟩
 
-def participant (w : Word) := weights (copied w)
-def actual (s : World) : Prediction.Query := fun p x y =>
-  s.r (participant p) (participant x) (participant y)
+def actual (r : Answers I) : Prediction.Query := fun p x y =>
+  r (copied p) (copied x) (copied y)
 
 theorem permitted (p x y : Word) :
-    Permitted p x y ↔ Legal (copied p) ∧ Legal (copied x) ∧ Legal (copied y) ∧
-      Ask (participant p) (participant x) (participant y) :=
-  (allowed_iff _ _ _).symm.trans (Roles.can_ask (a := (0:I)) (b := 1) (c := 2)
+    Rewriting.Permitted p x y ↔ Legal (copied p) ∧ Legal (copied x) ∧ Legal (copied y) ∧
+      Paper.Permitted (copied p) (copied x) (copied y) :=
+  (allowed_iff _ _ _).symm.trans (Rewriting.question (a := (0:I)) (b := 1) (c := 2)
     (by decide) (by decide) (by decide) p x y)
 
-theorem reply (s : World) : Prediction.Answers (actual s) := by
+theorem reply {r : Answers I} (rules : Rules r) : Prediction.Answers (actual r) := by
   intro p x y h
-  rcases s.total ((permitted _ _ _).mp h).2.2.2 with u|u
+  rcases rules.total ((permitted p x y).mp h).2.2.2 with u|u
   · exact ⟨true,fun _ => u,fun _ => rfl⟩
-  by_cases e : actual s p x y
+  by_cases e : actual r p x y
   · exact ⟨true,fun _ => e,fun _ => rfl⟩
   exact ⟨false,iff_of_false Bool.false_ne_true e⟩
 
-theorem describes (s : World) :
-    Found (actual s) ↔ FiniteRule.discrepancy s := by
-  apply (finds (reply s)).trans
+theorem describes {r : Answers I} (rules : Rules r) :
+    Found (actual r) ↔ FiniteRule.disagrees r := by
+  apply (finds (reply rules)).trans
   constructor
   · rintro ⟨p,x,y,h,u⟩
     obtain ⟨a,b,c,d⟩ := (permitted p x y).mp h
@@ -61,28 +60,28 @@ theorem describes (s : World) :
 
 /-- The index suffices as a certificate. To check it one does not
 run the search up to that index. -/
-theorem certificate (s : World) :
-    (∃ n, Check (actual s) n true) ↔ FiniteRule.discrepancy s := by
-  apply Iff.trans _ (describes s)
+theorem certificate {r : Answers I} (rules : Rules r) :
+    (∃ n, Check (actual r) n true) ↔ FiniteRule.disagrees r := by
+  apply Iff.trans _ (describes rules)
   constructor
   · rintro ⟨n,g⟩
-    exact (finds (reply s)).mpr ⟨_,_,_,(hit g).mp rfl⟩
+    exact (finds (reply rules)).mpr ⟨_,_,_,(hit g).mp rfl⟩
   rintro ⟨n,_,g⟩
   exact ⟨n,g⟩
 
-theorem stops (s : World) : Found (actual s) ↔ s ≠ StabilitySearch.world FiniteRule.target :=
-  (describes s).trans (FiniteRule.meaning s)
+theorem stops (s : World) : Found (actual s.answers) ↔ s ≠ StabilitySearch.world FiniteRule.target :=
+  (describes s.rules).trans (FiniteRule.meaning s)
 
 theorem endless (s : World) :
-    (∀ n, Reaches (actual s) n) ↔ s = StabilitySearch.world FiniteRule.target :=
-  (continues (reply s)).trans ((not_congr (stops s)).trans not_not)
+    (∀ n, Reaches (actual s.answers) n) ↔ s = StabilitySearch.world FiniteRule.target :=
+  (continues (reply s.rules)).trans ((not_congr (stops s)).trans not_not)
 
 /-- The search actually stops in some worlds after every prescribed
 finite record of the one world in which it continues. -/
 theorem both_behaviors :
-    (∀ n, Reaches (actual (StabilitySearch.world FiniteRule.target)) n) ∧
+    (∀ n, Reaches (actual (StabilitySearch.world FiniteRule.target).answers) n) ∧
     ∀ qs, ∃ s, Evidence.Agree Completions.answer qs
-      (StabilitySearch.world FiniteRule.target) s ∧ Found (actual s) := by
+      (StabilitySearch.world FiniteRule.target) s ∧ Found (actual s.answers) := by
   refine ⟨(endless _).mpr rfl,fun qs => ?_⟩
   obtain ⟨k,h⟩ := (FiniteRule.keep_all qs).exists
   refine ⟨_,h,(stops _).mpr fun e => ?_⟩
@@ -92,8 +91,8 @@ theorem both_behaviors :
 
 theorem no_decision {S : Type} (rule : Decision.Strategy S FiniteRule.Q (Prop × Prop)) (start : S)
     (total : ∀ s : World, ∃ b, Decision.Returns Completions.answer rule s start b) :
-    ¬∀ s b, Decision.Returns Completions.answer rule s start b → (b = true ↔ Found (actual s)) :=
-  fun k => Decision.impossible rule start total (fun s b r => (k s b r).trans (describes s))
+    ¬∀ s b, Decision.Returns Completions.answer rule s start b → (b = true ↔ Found (actual s.answers)) :=
+  fun k => Decision.impossible rule start total (fun s b r => (k s b r).trans (describes s.rules))
 
 end
 end ReasonProblem.Forecast

@@ -41,7 +41,7 @@ theorem legal (ab : a ≠ b) (w : List Bool) : Legal (spell a b w) :=
 theorem formed_of_legal {u : Term I} (l : Legal u) : Numerals.Formed (weights u) := by
   induction l with
   | single i => exact .individual i
-  | group _ _ n a b => exact .collect a b fun e => n ((Regroup.iff_weights _ _).mpr e)
+  | group _ _ n a b => exact .collect a b fun e => n (Regroup.iff_weights.mpr e)
 
 theorem outside (ac : a ≠ c) (bc : b ≠ c) (w : List Bool) :
     weights (spell a b w) c = 0 := by

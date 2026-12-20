@@ -18,14 +18,17 @@ def fresh (j : Fin m) : Names n m := .inr j
 
 structure EndState (n : ℕ) where
   extra : ℕ
-  laws : Laws (Names n extra)
+  answers : Answers (Names n extra)
+  rules : Rules answers
 
 def Pref (s : EndState n) (i : Fin n) (a b : Names n s.extra) :=
-  s.laws.r (atom (old i)) (atom a) (atom b) ∧
-    ¬s.laws.r (atom (old i)) (atom b) (atom a)
+  s.answers (.point (old i)) (.point a) (.point b) ∧
+    ¬s.answers (.point (old i)) (.point b) (.point a)
 
 def Mid (s : EndState n) (i : Fin n) (j : Fin s.extra) :=
-  s.laws.M (atom B) (atom (fresh j)) (atom (old i))
+  let tie (p x y) := s.answers p x y ∧ s.answers p y x
+  tie (.point (fresh j)) (.point B) (.point (old i)) ∧
+    tie (.point B) (.point (fresh j)) (.joint (.point B) (.point (old i)))
 
 def changed (s : EndState n) := univ.filter fun i => ¬Pref s i B A
 
@@ -37,10 +40,13 @@ def goal (n d c : ℕ) : Problem (Fin n) Unit (EndState n) :=
 The proof works in every dimension. -/
 theorem unique {s : EndState n} {i i' : Fin n} {j : Fin s.extra}
     (h : Mid s i j) (g : Mid s i' j) : i = i' := by
-  obtain ⟨V,_,_,_,_,p,hp⟩ := s.laws.representation
+  obtain ⟨V,_,_,_,_,p,inj,eq⟩ := s.rules.representation
+  have hp := converse p inj
   have key (u : Fin n) (e : Mid s u j) :
-      (AffineEquiv.pointReflection ℝ (p (fresh j))) (p B) = p (old u) :=
-    midpoint_eq_iff.mp ((hp.midpoint_test (by simp [B,fresh])
+      (AffineEquiv.pointReflection ℝ (p (fresh j))) (p B) = p (old u) := by
+    unfold Mid at e
+    rw [eq, ← hp.answers] at e
+    exact midpoint_eq_iff.mp ((hp.midpoint_test (by simp [B,fresh])
       (by simp [B,old]) (by simp [fresh,old])).mp e).symm
   have same := hp.1 ((key i h).symm.trans (key i' g))
   simpa [old] using same
@@ -94,12 +100,14 @@ theorem distinct (D : Finset (Fin n)) {tag : Fin m → Fin n}
 
 def layout (D : Finset (Fin n)) {tag : Fin m → Fin n}
     (inj : Function.Injective tag) : EndState n :=
-  ⟨m,ofDrawing _ (distinct D inj)⟩
+  ⟨m,drawingAnswers (draw D tag),rules_of_drawing _ (distinct D inj)⟩
 
 theorem preference (D : Finset (Fin n)) {tag : Fin m → Fin n}
     (inj : Function.Injective tag) (i : Fin n) :
     (i ∈ D → Pref (layout D inj) i A B) ∧ (i ∉ D → Pref (layout D inj) i B A) := by
   have rep := converse _ (distinct D inj)
+  dsimp only [Pref,layout]
+  rw [← rep.answers]
   have h := rep.weak (ask_atoms (i := old i) (j := A) (a := B)
     (by simp [old,A]) (by simp [old,B]) (by simp [A,B]))
   have g := rep.weak (ask_atoms (i := old i) (j := B) (a := A)
@@ -131,7 +139,10 @@ theorem reversals (D : Finset (Fin n)) {tag : Fin m → Fin n}
 theorem placed (D : Finset (Fin n)) {tag : Fin m → Fin n}
     (inj : Function.Injective tag) (j : Fin m) (out : tag j ∉ D) :
     Mid (layout D inj) (tag j) j := by
-  apply ((converse _ (distinct D inj)).midpoint_test (a := B) (b := old (tag j))
+  have rep := converse _ (distinct D inj)
+  dsimp only [Mid,layout]
+  rw [← rep.answers]
+  apply (rep.midpoint_test (a := B) (b := old (tag j))
     (t := fresh j) (by simp [B,fresh]) (by simp [B,old]) (by simp [old,fresh])).mpr
   simp [draw,coordinate,B,old,fresh,out,midpoint_eq_smul_add,invOf_eq_inv]
 

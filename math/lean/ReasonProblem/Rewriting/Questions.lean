@@ -15,9 +15,18 @@ variable {I : Type} {a b c i : I} {t u v w x y : Term I} {n : Count}
 def Three (p x y : Term I) :=
   ∃ i, Occurs i p ∧ ∃ j, Occurs j x ∧ ∃ k, Occurs k y ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k
 
+/-- Constructing the three participants also requires legal spellings. -/
 def Permitted (p x y : Term I) :=
-  (Legal p ∧ Legal x ∧ Legal y) ∧
-    (¬Regroup p x ∧ ¬Regroup p y ∧ ¬Regroup x y) ∧ Three p x y
+  Legal p ∧ Legal x ∧ Legal y ∧ ReasonSpace.Paper.Permitted p x y
+
+theorem checks (p x y : Term I) :
+    Permitted p x y ↔ (Legal p ∧ Legal x ∧ Legal y) ∧
+      (¬Regroup p x ∧ ¬Regroup p y ∧ ¬Regroup x y) ∧ Three p x y := by
+  constructor
+  · rintro ⟨a,b,c,d,e,f,i,j,k,l,m,n,h⟩
+    exact ⟨⟨a,b,c⟩,⟨d,e,f⟩,i,l,j,m,k,n,h⟩
+  rintro ⟨⟨a,b,c⟩,⟨d,e,f⟩,i,l,j,m,k,n,h⟩
+  exact ⟨a,b,c,d,e,f,i,j,k,l,m,n,h⟩
 
 theorem reps {p x y p' x' y' : Term I}
     (a : Regroup p p') (b : Regroup x x') (c : Regroup y y') :
@@ -55,13 +64,13 @@ theorem apart [DecidableEq I] (x y : Term I) :
 
 theorem allowed_iff [DecidableEq I] (p x y : Term I) :
     allowed p x y = true ↔ Permitted p x y :=
-  (both_iff _ _).trans (and_congr
+  Iff.trans ((both_iff _ _).trans (and_congr
     ((both_iff _ _).trans (and_congr (legal_iff _)
       ((both_iff _ _).trans (and_congr (legal_iff _) (legal_iff _)))))
     ((both_iff _ _).trans (and_congr
       ((both_iff _ _).trans (and_congr (apart _ _)
         ((both_iff _ _).trans (and_congr (apart _ _) (apart _ _)))))
-      (three_iff p x y))))
+      (three_iff p x y))))) (checks p x y).symm
 
 variable {J K : Type} {σ τ : I → Term J}
 
@@ -98,9 +107,9 @@ theorem preserved (l : ∀ i, Legal (σ i) ↔ Legal (τ i))
   have a := substitute e p
   have b := substitute e x
   have c := substitute e y
-  and_congr (and_congr (preserves l e p) (and_congr (preserves l e x) (preserves l e y)))
+  (checks _ _ _).trans ((and_congr (and_congr (preserves l e p) (and_congr (preserves l e x) (preserves l e y)))
     (and_congr (and_congr (not_congr (sides a b))
-      (and_congr (not_congr (sides a c)) (not_congr (sides b c)))) (reps a b c))
+      (and_congr (not_congr (sides a c)) (not_congr (sides b c)))) (reps a b c))).trans (checks _ _ _).symm)
 
 theorem answers [DecidableEq J] (l : ∀ i, Legal (σ i) ↔ Legal (τ i))
     (e : ∀ i, Regroup (σ i) (τ i)) (p x y : Term I) :

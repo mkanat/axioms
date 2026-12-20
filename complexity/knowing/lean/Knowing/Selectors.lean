@@ -77,7 +77,7 @@ def fits (f : Formula n) (ρ : Pins n) (v : Name n f.length → Reply) (q : Repl
 
 /-- Quantify over complete lawful spaces, including all their unasked questions. -/
 def possible (f : Formula n) (ρ : Pins n) (q : Reply) : Prop :=
-  ∃ s : Laws (Label (Name n f.length)), fits f ρ (answer s) q
+  ∃ s : Completion (Name n f.length), fits f ρ (answer s) q
 
 def forced (f : Formula n) (ρ : Pins n) : Prop :=
   (∃ q, possible f ρ q) ∧ ∀ q, possible f ρ q → q = some true

@@ -27,7 +27,7 @@ theorem legal {a b : Term J} (h : Legal a) (k : Legal b) : Legal (combine a b) :
   unfold combine
   split
   · exact h
-  next e => exact Legal.group h k (mt (Regroup.iff_weights a b).mp e)
+  next e => exact Legal.group h k (mt Regroup.iff_weights.mp e)
 
 theorem value (a b : Term J) : weights (combine a b) = pair (weights a) (weights b) := by
   unfold combine
@@ -74,7 +74,7 @@ theorem written_back (t : Term J) (h : Legal t) :
   | single i => simp [write,add,act]
   | @group u v _ _ d ih jh =>
     intro l
-    have k := mt (Regroup.iff_weights u v).mpr d
+    have k := mt Regroup.iff_weights.mpr d
     rw [write,List.foldl_append,List.foldl_append,jh,ih]
     simp [add,act,combine,k]
 

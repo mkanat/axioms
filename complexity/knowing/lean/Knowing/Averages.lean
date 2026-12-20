@@ -131,7 +131,7 @@ theorem complete [Fintype V] (x : I → ℝ) (h : ∀ j ∈ A, 0 < P.ideal x j) 
 
 /-- The equivalence is simultaneous for all choices of later demands. -/
 theorem exact [Fintype I] [Fintype V] :
-    (∃ s : Laws (Label (Names I V)), record P A (Scores.satisfies s)) ↔
+    (∃ s : Completion (Names I V), record P A (Scores.satisfies s)) ↔
     ∃ x, ∀ j ∈ A, 0 < P.ideal x j := by
   rw [Scores.profiles (record P A)]
   exact ⟨fun ⟨q,h⟩ => ⟨_,sound P A (q:=q) h⟩,fun ⟨x,h⟩ => complete P A x h⟩

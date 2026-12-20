@@ -42,8 +42,18 @@ theorem sound : ∀ l, Refuted D l → ∀ s, Meets l s → (∀ d, D d s) → F
     · exact g
     exact b u t
   have no : ¬s.r q.p q.y q.x := fun yes => exclude 0 (fun w => (w yes).elim)
-  obtain ⟨i, p, ok, h⟩ := s.stable q.ok no
-  exact exclude i (fun _ => ⟨i, p, le_rfl, ok, h⟩)
+  -- The branch is indexed by the length of the finite pairing witness.
+  obtain ⟨p,hp⟩ := q.ok.subject.finite
+  obtain ⟨x,hx⟩ := q.ok.first.finite
+  obtain ⟨y,hy⟩ := q.ok.second.finite
+  have ok : ReasonSpace.Paper.Permitted p x y :=
+    (permitted_iff ..).mpr (by rw [hp,hx,hy]; exact q.ok)
+  obtain ⟨z,steps,allowed,miss⟩ := s.rules.stable ok (by
+    rw [Laws.answers,hp,hy,hx]; exact no)
+  obtain ⟨i,pos,hz⟩ := steps.count
+  refine exclude i (fun _ => ⟨i,pos,le_rfl,?_⟩)
+  rw [← hp,← hx,← hy,← hz]
+  exact ⟨(permitted_iff ..).mp allowed,miss⟩
 
 /-! Completeness uses classical reasoning in the proof, in particular when
 selecting bounds which keep a partial proposal open. -/

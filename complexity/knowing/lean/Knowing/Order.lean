@@ -85,7 +85,7 @@ theorem book_iff (x : I → ℝ) :
 variable [Fintype I]
 
 theorem forced (i : I) (valid : ∃ x, Fits R x) :
-    (∀ s : Laws (Label I), book R (Scores.satisfies s) → Scores.satisfies s true (.point i)) ↔
+    (∀ s : Completion I, book R (Scores.satisfies s) → Scores.satisfies s true (.point i)) ↔
     ReflTransGen (Edge R) (i,false) (i,true) := by
   let T := fun r : Bool → Term I → Prop => book R r ∧ ¬r true (.point i)
   have spec := Scores.profiles T

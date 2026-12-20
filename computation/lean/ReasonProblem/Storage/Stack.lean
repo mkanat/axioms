@@ -44,7 +44,7 @@ theorem single (a b : I) : Safe a b (.point a) ∧ Safe a b (.point b) := by
 
 theorem joining {x y : Term I} (u : Safe a b x) (v : Safe a b y)
     (ne : value b x ≠ value b y) : Safe a b (.joint x y) := by
-  refine ⟨.group u.1 v.1 (fun e => ne (congrFun ((Regroup.iff_weights _ _).mp e) b)),?_⟩
+  refine ⟨.group u.1 v.1 (fun e => ne (congrFun (Regroup.iff_weights.mp e) b)),?_⟩
   intro j l r
   change pair (weights x) (weights y) j = 0
   rw [pair_apply,u.2 j l r,v.2 j l r]

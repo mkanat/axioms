@@ -11,18 +11,18 @@ open scoped Classical
 
 theorem scan_spec {I : Type} [Fintype I] {p : I → ℝ} {s : Laws I}
     (r : RepresentsAll p s) (c : I) (xs : List I) :
-    (farthest s c xs = c ∨ farthest s c xs ∈ xs) ∧
-    ∀ x ∈ xs, dist (p c) (p x) ≤ dist (p c) (p (farthest s c xs)) := by
+    (farthest s.answers c xs = c ∨ farthest s.answers c xs ∈ xs) ∧
+    ∀ x ∈ xs, dist (p c) (p x) ≤ dist (p c) (p (farthest s.answers c xs)) := by
   induction xs with
   | nil => simp [farthest]
   | cons x xs ih =>
-    let y := farthest s c xs
-    let z := farthest s c (x :: xs)
+    let y := farthest s.answers c xs
+    let z := farthest s.answers c (x :: xs)
     have choice : (z = y ∧ dist (p c) (p x) ≤ dist (p c) (p y)) ∨
         (z = x ∧ dist (p c) (p y) ≤ dist (p c) (p x)) := by
       dsimp only [z]
       rw [farthest]
-      rw [show farthest s c xs = y from rfl]
+      rw [show farthest s.answers c xs = y from rfl]
       by_cases e : x = c ∨ x = y
       · left
         rw [ite_eq_left e]
@@ -33,8 +33,8 @@ theorem scan_spec {I : Type} [Fintype I] {p : I → ℝ} {s : Laws I}
       · right
         simp [yc,dist_nonneg]
       have cmp := r.favors (ask_atoms (Ne.symm yc) (Ne.symm xc) (Ne.symm xy))
-      simp only [mark_atom] at cmp
-      simp only [ite_eq_right yc,cmp]
+      simp only [Laws.favors,mark_atom] at cmp
+      simp only [ite_eq_right yc,Laws.answers,weights_point,cmp]
       split
       · exact .inr ⟨rfl, by linarith⟩
       · exact .inl ⟨rfl, le_of_not_gt (by assumption)⟩
@@ -55,22 +55,23 @@ theorem distance (f i) : dist (s.draw f s.c) (s.draw f (s.row i)) = 6 * (i.val :
 
 theorem scan (f) (xs : List s.Label) (i : Fin (n+2)) (target : s.row i ∈ xs)
     (bound : ∀ x ∈ xs, ∃ j ≤ i, x = s.row j) :
-    farthest (s.laws f) s.c xs = s.row i := by
+    farthest (s.answers f) s.c xs = s.row i := by
   obtain ⟨mem,maximal⟩ := scan_spec (s.represents f) s.c xs
-  obtain ⟨j,le,e⟩ : ∃ j ≤ i, farthest (s.laws f) s.c xs = s.row j :=
+  obtain ⟨j,le,e⟩ : ∃ j ≤ i, farthest (s.answers f) s.c xs = s.row j :=
     mem.elim (fun h => ⟨0,Fin.zero_le _,h⟩) (bound _)
   have h := maximal _ target
+  change _ ≤ dist _ (s.draw f (farthest (s.answers f) s.c xs)) at h
   rw [e,s.distance,s.distance] at h
   have ij : i.val ≤ j.val := by exact_mod_cast (le_of_mul_le_mul_left h (by norm_num : (0:ℝ) < 6))
   exact e.trans (congrArg s.row (le_antisymm le ij))
 
 theorem reader (f) (xs : List s.Label) (all : ∀ x, x ∈ xs) :
-    lastTwo (s.laws f) s.c s.hand xs = (s.prev,s.tip) := by
+    lastTwo (s.answers f) s.c s.hand xs = (s.prev,s.tip) := by
   let fixed := xs.filter (· ≠ s.hand)
   have mem (i) : s.row i ∈ fixed := by simp [fixed,all,(s.offRow i).symm]
   have row (x) (hx : x ∈ fixed) : ∃ i, x = s.row i :=
     (s.covers x).resolve_left (of_decide_eq_true (List.mem_filter.mp hx).2)
-  have tip : farthest (s.laws f) s.c fixed = s.tip := by
+  have tip : farthest (s.answers f) s.c fixed = s.tip := by
     apply s.scan f fixed _ (mem _)
     intro x hx
     obtain ⟨i,e⟩ := row x hx
@@ -91,15 +92,15 @@ theorem reader (f) (xs : List s.Label) (all : ∀ x, x ∈ xs) :
   exact ⟨i,Nat.le_of_lt_succ lt,rfl⟩
 
 theorem rule (f g) (xs : List s.Label) (all : ∀ x, x ∈ xs) :
-    request (s.laws f) (s.laws g) s.c s.hand s.a xs =
+    request (s.answers f) (s.answers g) s.c s.hand s.a xs =
       if f = .away ∧ g = .home then some (s.prev,s.tip) else none := by
   simp only [request,s.entry,s.reader g xs all]
 
 /-- The request made at the actual return is satisfied by a one-label
 extension with all old answers preserved. -/
 theorem tick (xs : List s.Label) (all : ∀ x, x ∈ xs) :
-    ∃ ends, request (s.laws .away) (s.laws .home) s.c s.hand s.a xs = some ends ∧
-      Extends (s.laws .home) (s.extend.laws .home) ∧ place (s.extend.laws .home) ends :=
+    ∃ ends, request (s.answers .away) (s.answers .home) s.c s.hand s.a xs = some ends ∧
+      Extends (s.laws .home) (s.extend.laws .home) ∧ place (s.extend.answers .home) ends :=
   ⟨_,by simp [s.rule _ _ xs all],s.preserves _,s.placed⟩
 
 def markAt (i : Fin (n+1)) := s.row i.succ
@@ -127,20 +128,20 @@ theorem duration (f) {i j k l : Fin (n+1)} (ij : i ≤ j) (kl : k ≤ l) :
   rw [s.gap f ij, s.gap f kl, mul_le_mul_iff_right₀ (by norm_num : (0:ℝ) < 6)]
   exact Nat.cast_le
 
-/-- The duration test expressed solely in the order derived from Laws.
+/-- The duration test expressed solely in the order derived from the answers.
 This also covers shared endpoints and intervals of length zero. -/
 theorem compare_intervals (f) {i j k l : Fin (n+1)} (ij : i ≤ j) (kl : k ≤ l) :
-    gapLE (s.laws f) (s.markAt i) (s.markAt j) (s.markAt k) (s.markAt l) ↔
+    gapLE (s.answers f) (s.markAt i) (s.markAt j) (s.markAt k) (s.markAt l) ↔
     j.val - i.val ≤ l.val - k.val :=
-  (gapLE_iff (s.represents f) ..).trans (s.duration f ij kl)
+  (gapLE_iff (s.injective f) (s.represents f).answers ..).trans (s.duration f ij kl)
 
 theorem disjoint_duration (f) {i j k l : Fin (n+1)} (ij : i < j) (kl : k < l)
-    (ik : i ≠ k) (il : i ≠ l) (jk : j ≠ k) (jl : j ≠ l) :
+    (ik : i ≠ k) (il : i ≠ l) (jl : j ≠ l) :
     (s.laws f).r (two (s.markAt i) (s.markAt k)) (two (s.markAt j) (s.markAt k))
       (two (s.markAt i) (s.markAt l)) ↔ j.val - i.val ≤ l.val - k.val := by
   have inj : Function.Injective s.markAt := s.row_inj.comp (Fin.succ_injective _)
   rw [(s.represents f).disjoint (inj.ne ij.ne) (inj.ne ik) (inj.ne il)
-    (inj.ne jk) (inj.ne jl) (inj.ne kl.ne),s.duration f ij.le kl.le]
+    (inj.ne jl) (inj.ne kl.ne),s.duration f ij.le kl.le]
 
 /-- The selected tip becomes the predecessor and the new label becomes
 the tip. The same two anchors still identify the hand's stops. -/
@@ -155,10 +156,10 @@ end Stage
 creation. Arbitrarily many returns use the very same rule. -/
 theorem cycle_spec (n : ℕ) (xs : List (after n).Label) (all : ∀ x, x ∈ xs) :
     let s := after n
-    request (s.laws .home) (s.laws .away) s.c s.hand s.a xs = none ∧
-    ∃ ends, request (s.laws .away) (s.laws .home) s.c s.hand s.a xs = some ends ∧
+    request (s.answers .home) (s.answers .away) s.c s.hand s.a xs = none ∧
+    ∃ ends, request (s.answers .away) (s.answers .home) s.c s.hand s.a xs = some ends ∧
       Extends (s.laws .home) ((after (n+1)).laws .home) ∧
-      place ((after (n+1)).laws .home) ends := by
+      place ((after (n+1)).answers .home) ends := by
   dsimp only
   exact ⟨by simp [(after n).rule _ _ xs all], (after n).tick xs all⟩
 
