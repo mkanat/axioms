@@ -2187,49 +2187,36 @@ So you can see, circles in our universe must be round.
 
 ### 44. Betweenness
 
-_Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
-yet been edited._
+We know how to put B exactly halfway between A and C. How would we know if other
+points are between A and C?
 
-Okay, so we know how to put B _halfway_ between A and C. But how could we tell
-if B was _anywhere_ between them, just by asking Similarity questions?
+Let's pick two Collections in our universe. We'll draw one as a green circle and
+the other as an orange circle.
 
-Let's take the triangle from Figure 43 and ask A, B, and C the same question.
-Are you more similar to $(A,C)$ or to $(B,(A,C))$?
+![B is on the line between A and C. A and C are both closer to the green circle than to the orange circle.](figures/betweenness_agreement.svg)
 
-![A and C are closer to the green circle for (A,C). B is closer to the orange circle for (B,(A,C)). The dashed line is the bisector of the two marks.](figures/betweenness_agreement.svg)
+_Figure 61: Which circle is closer to B?_
 
-_Figure 61: A and C agree. Does B agree with them?_
+We aren't going to name them, because then we'd have to draw a bunch of other
+points and complicate the example. Just imagine those Collections exist somehow.
 
-The green circle is $(A,C)$. The orange circle is $(B,(A,C))$, halfway from B to
-the green circle.
+You'll notice that A, B, and C all agree about how similar they are to the two
+Collections (they are all more similar to the green one and less similar to the
+orange one).
 
-Which circle is closer to A? The green one. How about C? Also the green one. But
-B is closer to the orange one!
-
-Could that happen if B were on the straight line between A and C? Look at the
-dashed line. It's the _bisector_ of the two marks. Every point on it is equally
-far from both marks. Everything on the green circle's side is closer to the
-green circle. A and C are both on that side. How could you go straight from A to
-C and ever get over to the orange circle's side?
+In fact, that is what it means for one point to be "between" two other points in
+our universe.
 
 **Betweenness**: B is between A and C if it agrees with A and C every time they
 both favor the same Collection.
 
-In other words, whenever A and C are both _more_ similar to one Collection than
-to another, B must also be more similar to that one. By "every time" we mean for
-every pair of Collections we can make out of A, B, and C, including Collections
-of Collections. As usual, we only count questions all three can answer.
-
-What if B is even a little bit off the line, or on the line but past one of the
-ends? Can we _always_ find two Collections that give B away, using just those
-three points? Yes. That's the interesting part of the
-[proof of Betweenness](formalized.md#32-proof-of-betweenness-t5).
-
-Fortunately, to put B exactly halfway between A and C, we don't have to go
-through every possible question. The two decisions we made in [Section 12]
-already guarantee it.
+The [formal proof of Betweenness](formalized.md#32-proof-of-betweenness-t5)
+provides the full explanation of how our axioms force this rule.
 
 ### 45. Preservation
+
+_Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
+yet been edited._
 
 Say A is more similar to B than to C. What happens if we consider each of the
 three together with D? Is $(A,D)$ more similar to $(B,D)$ or to $(C,D)$?

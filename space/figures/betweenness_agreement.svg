@@ -1,28 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="206" viewBox="0 0 560 206"
      role="img" aria-labelledby="title desc">
-  <title id="title">A and C agree, but B disagrees</title>
-  <desc id="desc">The green circle marks (A,C). The orange circle marks (B,(A,C)),
-    halfway from B to the green circle. The dashed bisector separates A and C,
-    which are closer to the green circle, from B, which is closer to the orange one.</desc>
+  <title id="title">Which Collection does B favor?</title>
+  <desc id="desc">B lies on the segment from A to C. A and C are both closer to the green circle than to the orange circle.</desc>
   <style>
     text { font: 600 18px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; }
     .point { stroke: white; stroke-width: 1.5; }
   </style>
   <rect width="560" height="206" fill="white"/>
   <g fill="#111827" stroke-linecap="round">
-    <path d="M155 171H405" stroke="#64748b" stroke-width="1.8"/>
-    <path d="M280 36V103.5 M280 132V171" stroke="#94a3b8" stroke-width="1.6"/>
-    <path d="M155 171L280 36L405 171" fill="none" stroke="#1d4ed8" stroke-width="3"/>
-    <path d="M95 137.25H465" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
-    <circle class="point" cx="155" cy="171" r="5.5"/>
-    <circle class="point" cx="405" cy="171" r="5.5"/>
-    <circle class="point" cx="280" cy="36" r="5.5" fill="#1d4ed8"/>
-    <text x="155" y="195">A</text>
-    <text x="405" y="195">C</text>
-    <text x="280" y="23" fill="#1d4ed8">B</text>
-    <circle cx="280" cy="171" r="6" fill="white" stroke="#0f766e" stroke-width="3"/>
-    <text x="280" y="197" fill="#0f766e">(A,C)</text>
-    <circle cx="280" cy="103.5" r="6" fill="white" stroke="#c2410c" stroke-width="3"/>
-    <text x="280" y="127" fill="#b93808">(B,(A,C))</text>
+    <path d="M100 40L460 88" stroke="#1d4ed8" stroke-width="2.8"/>
+    <circle class="point" cx="100" cy="40" r="5.5"/>
+    <circle class="point" cx="235" cy="58" r="5.5" fill="#1d4ed8"/>
+    <circle class="point" cx="460" cy="88" r="5.5"/>
+    <text x="100" y="27">A</text>
+    <text x="235" y="45" fill="#1d4ed8">B</text>
+    <text x="460" y="75">C</text>
+    <circle cx="280" cy="26" r="8" fill="white" stroke="#0f766e" stroke-width="3.5"/>
+    <circle cx="280" cy="190" r="8" fill="white" stroke="#c2410c" stroke-width="3.5"/>
   </g>
 </svg>
