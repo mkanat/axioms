@@ -79,8 +79,7 @@ theorem detour (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
   have m : ∀ {x y}, C x → C y → C (pair x y) := by
     intro x y l r
     exact ⟨l.1.left r.1.toValid,by
-      rw [show atShift (pair x y) (cut k z) = pair (atShift x (cut k z))
-        (atShift y (cut k z)) by unfold atShift pair;module]
+      rw [atShift_pair]
       exact l.2.left r.2.toValid⟩
   refine chain (C := C) (A := fun t => s.Sign t z u) m ⟨hp,a⟩ ⟨hq,b⟩ _ e k ?_
   intro x y l r h

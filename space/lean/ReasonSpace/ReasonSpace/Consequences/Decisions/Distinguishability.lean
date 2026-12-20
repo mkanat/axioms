@@ -25,7 +25,7 @@ theorem RepresentsAll.sameAnswers_iff (h : RepresentsAll p s) (N : 3 ≤ Fintype
     (ha : Valid a) (hb : Valid b) :
     SameAnswers s.r a b ↔ mark p a = mark p b := by
   rw [h.2]
-  refine ⟨fun same => ?_,sameAnswers p⟩
+  refine ⟨fun same => ?_,sameAnswers_of_mark_eq p⟩
   by_contra ne
   let _ : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   obtain ⟨x,hx,ax,dx⟩ := close_offer p ha hb ne

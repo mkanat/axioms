@@ -17,7 +17,7 @@ theorem Laws.midpoint_definition (s : Laws I) (ab : a ≠ b) (ac : a ≠ c) (bc 
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
   rw [h.midpoint_test ab ac bc,h.between ab ac bc,
     h.tie (ask_atoms ab.symm bc ac),mark_atom,mark_atom,mark_atom,
-    dist_comm (p b) (p a),← midpoint_iff]
+    dist_comm (p b) (p a),← eq_midpoint_iff_dist]
   rintro ⟨g,k⟩
   exact ⟨k,by linarith [dist_add_dist_of_mem_segment g]⟩
 
@@ -71,7 +71,7 @@ theorem RepresentsAll.indistinguishable (h : RepresentsAll p s)
     (x : s.M (atom a) (atom b) (atom c)) :
     SameAnswers s.r (atom b) (two a c) := by
   rw [h.2]
-  apply sameAnswers
+  apply sameAnswers_of_mark_eq
   rw [two,mark_pair,h.mid_of x]
 
 /-- The plane determined by the perpendicular point already has rank two.

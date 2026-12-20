@@ -56,7 +56,7 @@ example (r : Weak (Fin 3)) (rule : Rule) : Holds r rule ↔
     | .separation => 3 ≤ Fintype.card (Fin 3) → ∀ {i j : Fin 3}, i ≠ j →
         ¬ SameAnswers r (atom i) (atom j)
     | .balance => ∀ {x y}, Ask (pair x y) x y → r (pair x y) x y
-    | .closer => ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
+    | .affinity => ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
     | .stable => ∀ {p x y}, Ask p x y → ¬ r p y x →
         ∃ k, 0 < k ∧ Ask p x (mix p y k) ∧ ¬ r p (mix p y k) x := by
   cases rule <;> exact Iff.rfl

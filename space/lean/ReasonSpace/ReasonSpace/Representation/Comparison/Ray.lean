@@ -22,8 +22,11 @@ theorem halve (a : Ask p x y) (m : Ask (pair x y) x y)
     (b : Ask (pair p (pair x y)) x y) : s.r p x y ↔ s.r (pair p (pair x y)) x y :=
   s.pull a b (s.balance m) (by rw [pair_comm x y]; exact s.balance (by rw [pair_comm];exact m.rev))
 
-/-- A skipped comparison at the first halving. The offsets from the mean
-are 2, 1/2, -1/2, 1/4, 3/4 and 3/8 times the offset of x. -/
+/-- A skipped comparison at the first halving. When halving the subject toward the mean
+lands exactly on `x`, that question is unavailable. The answers at `p` then agree in both
+directions with the answers at `pair x (pair x y)`, which is a permissible subject. The
+auxiliary subjects lie at offsets 2, 1/2, -1/2, 1/4, 3/4 and 3/8 times the offset of x
+from the mean. -/
 theorem skip (a : Ask p x y) (f : Full (pair x y)) (e : pair p (pair x y) = x) :
     (s.r p x y ↔ s.r (pair x (pair x y)) x y) ∧
     (s.r p y x ↔ s.r (pair x (pair x y)) y x) ∧ Ask (pair x (pair x y)) x y := by

@@ -75,14 +75,15 @@ theorem RepresentsAll.between (h : RepresentsAll p s) (at' : a ≠ t) (ab : a �
       (ne X b (mx.trans_ne ub)).symm
     have m := gx.onRight (pos_atom t)
     have ia : Ask (atom a) X Y :=
-      ⟨atom_valid _,gx,gy,ne _ _ (mx.trans_ne ua),ne _ _ (my.trans_ne va),e,
-        a,b,t,pos_atom _,l,m,ab,at',tb.symm⟩
+      { subject := atom_valid _, first := gx, second := gy, px := ne _ _ (mx.trans_ne ua),
+        py := ne _ _ (my.trans_ne va), xy := e, reps := ⟨a,b,t,pos_atom _,l,m,ab,at',tb.symm⟩ }
     have ib : Ask (atom b) X Y :=
-      ⟨atom_valid _,gx,gy,ne _ _ (mx.trans_ne ub),ne _ _ (my.trans_ne vb),e,
-        b,a,t,pos_atom _,r,m,ab.symm,tb.symm,at'⟩
+      { subject := atom_valid _, first := gx, second := gy, px := ne _ _ (mx.trans_ne ub),
+        py := ne _ _ (my.trans_ne vb), xy := e, reps := ⟨b,a,t,pos_atom _,r,m,ab.symm,tb.symm,at'⟩ }
     have it : Ask (atom t) X Y :=
-      ⟨atom_valid _,gx,gy,ne _ _ (mx.trans_ne ut),ne _ _ (my.trans_ne vt),e,
-        t,a,b,pos_atom _,r,(atom_valid _).onLeft l,at'.symm,tb,ab⟩
+      { subject := atom_valid _, first := gx, second := gy, px := ne _ _ (mx.trans_ne ut),
+        py := ne _ _ (my.trans_ne vt), xy := e,
+        reps := ⟨t,a,b,pos_atom _,r,(atom_valid _).onLeft l,at'.symm,tb,ab⟩ }
     have g : Restricted a t b X := ⟨gx, fun i hi => ((edge_valid a b w).2 i hi).imp_right Or.inr⟩
     have k : Restricted a t b Y := by
       refine ⟨gy,fun j hj => ?_⟩

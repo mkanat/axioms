@@ -12,11 +12,6 @@ theorem cut_miss (hz : z ≠ 0) (y : G I) : ∀ᶠ n in atTop, cut n z ≠ y := 
   · subst y;exact Eventually.of_forall fun n => cut_ne n hz
   exact cut_avoid z e
 
-/-- The mean of the alternatives `p+z-u` and `p+z+u` is `p+z`. -/
-theorem slots_center (p : W I) (z u : G I) :
-    pair (atShift p (z-u)) (atShift p (z+u)) = atShift p z := by
-  simp only [atShift,pair,AddSubgroup.coe_add,AddSubgroup.coe_sub];module
-
 namespace Laws
 variable (s : Laws I)
 

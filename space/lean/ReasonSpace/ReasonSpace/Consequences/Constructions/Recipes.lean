@@ -80,6 +80,11 @@ truncates at zero, so `k - 2` is `max (k - 2) 0` and the bound holds for every
 initial label count. -/
 def budget (k n : ℕ) := 2 * n * (k - 2) + n * (n + 1)
 
+/-- Question bound. A plan of `n` steps starting from `k` labels asks at most `budget k n`
+questions on every branch. A question is one weak bit requested from the Observer. Each scan
+asks two per label other than the endpoints, whether it ends by reusing a label or not, and
+creating a fresh label costs the two decisions of its request. Each step adds at most one
+label, which is why the count grows with the step. -/
 theorem Steps.within [Fintype I] [DecidableEq I] {plan : Plan I} {n limit : ℕ}
     (steps : Steps plan n) (enough : budget (Fintype.card I) n ≤ limit) :
     Within plan limit := by

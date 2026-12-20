@@ -2,7 +2,20 @@ import ReasonSpace.Representation.InnerProduct.Coefficients
 
 /-! §24. Continuous extension of the recovered measure to real lists. -/
 noncomputable section
-namespace ReasonSpace.OrderModel
+namespace ReasonSpace
+
+/-- A function that scales by absolute values and obeys the triangle inequality is
+nonnegative. -/
+theorem nonneg_of_smul_add {X : Type*} [AddCommGroup X] [Module ℝ X] {F : X → ℝ}
+    (sm : ∀ x (r : ℝ), F (r • x) = |r| * F x) (add : ∀ x y, F (x+y) ≤ F x + F y) (x : X) :
+    0 ≤ F x := by
+  have h₀ : F 0 = 0 := by simpa using sm x 0
+  have hn : F (-x) = F x := by simpa using sm x (-1)
+  have h := add x (-x)
+  rw [add_neg_cancel,h₀,hn] at h
+  linarith
+
+namespace OrderModel
 open scoped NNReal
 variable {P G R : Type*} [Fintype P] [AddCommGroup G] [PartialOrder R]
 variable (m : OrderModel G R) {e : G}
@@ -62,15 +75,6 @@ variable {m} {p : P → G} (f : m.Ext e p)
 /-- Real lists indexed by `P`, the domain of the extended measure. -/
 abbrev X (P : Type*) := P → ℝ
 
-/-- The extended measure is nonnegative. -/
-theorem nonneg (x : X P) : 0 ≤ f.F x := by
-  refine Dense.induction (Code.dense (P := P))
-    (P := fun t => 0 ≤ f.F t) ?_ ?closed x
-  case closed => exact isClosed_le continuous_const f.cont
-  rintro x ⟨a⟩
-  rw [f.read a]
-  exact div_nonneg (m.nonneg _) (by positivity)
-
 /-- The extended measure satisfies the triangle inequality. -/
 theorem add (x y : X P) : f.F (x+y) ≤ f.F x + f.F y := by
   suffices ∀ z : X P × X P, f.F (z.1+z.2) ≤ f.F z.1 + f.F z.2 from this (x,y)
@@ -112,5 +116,9 @@ theorem smul (x : X P) (r : ℝ) : f.F (r • x) = |r| * f.F x := by
     ← mul_assoc,abs_div,abs_of_pos (show (0:ℝ) < q.den by positivity),
     mul_div_cancel₀ _ (by positivity)]
 
+/-- The extended measure is nonnegative. -/
+theorem nonneg (x : X P) : 0 ≤ f.F x := nonneg_of_smul_add f.smul f.add x
+
 end Ext
-end ReasonSpace.OrderModel
+end OrderModel
+end ReasonSpace

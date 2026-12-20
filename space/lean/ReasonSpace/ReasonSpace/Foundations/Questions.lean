@@ -27,13 +27,14 @@ structure Ask (p x y : W I) : Prop where
 /-- Reversing the alternatives keeps a question permissible. -/
 theorem Ask.rev (h : Ask p x y) : Ask p y x := by
   obtain ⟨i,j,k,a,b,c,d,e,f⟩ := h.reps
-  exact ⟨h.subject,h.second,h.first,h.py,h.px,h.xy.symm,i,k,j,a,c,b,e,d,f.symm⟩
+  exact { subject := h.subject, first := h.second, second := h.first, px := h.py, py := h.px,
+          xy := h.xy.symm, reps := ⟨i,k,j,a,c,b,e,d,f.symm⟩ }
 
 /-- The first alternative can ask about the second alternative and the old subject. -/
 theorem Ask.turn (h : Ask p x y) : Ask x y p := by
   obtain ⟨i,j,k,a,b,c,d,e,f⟩ := h.reps
-  exact ⟨h.first,h.second,h.subject,h.xy,h.px.symm,h.py.symm,j,k,i,
-    b,c,a,f,d.symm,e.symm⟩
+  exact { subject := h.first, first := h.second, second := h.subject, px := h.xy, py := h.px.symm,
+          xy := h.py.symm, reps := ⟨j,k,i,b,c,a,f,d.symm,e.symm⟩ }
 
 /-- A permissible question needs at least three labels. -/
 theorem Ask.three (h : Ask p x y) : 3 ≤ Fintype.card I := by
@@ -80,14 +81,16 @@ theorem Full.ask (a : Full p) (N : 3 ≤ Fintype.card I) (b : Valid x) (c : Vali
     lt_of_le_of_lt Finset.card_le_two (by rw [Finset.card_univ]; exact N)
   obtain ⟨k, _, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card lt
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk
-  exact ⟨a.toValid,b,c,px,py,xy,k,i,j,a.pos _,u,v,hk.1,hk.2,d⟩
+  exact { subject := a.toValid, first := b, second := c, px := px, py := py, xy := xy,
+          reps := ⟨k,i,j,a.pos _,u,v,hk.1,hk.2,d⟩ }
 
 /-- Three distinct individual labels form a permissible question. -/
 theorem ask_atoms {i j a : I} (ij : i ≠ j) (ia : i ≠ a) (ja : j ≠ a) :
     Ask (atom i) (atom j) (atom a) := by
   classical
-  exact ⟨atom_valid i,atom_valid j,atom_valid a,atom_inj.ne ij,atom_inj.ne ia,atom_inj.ne ja,
-    i,j,a,by simp,by simp,by simp,ij,ia,ja⟩
+  exact { subject := atom_valid i, first := atom_valid j, second := atom_valid a,
+          px := atom_inj.ne ij, py := atom_inj.ne ia, xy := atom_inj.ne ja,
+          reps := ⟨i,j,a,by simp,by simp,by simp,ij,ia,ja⟩ }
 
 /-- When the Collection of two alternatives is full, it can serve as subject of a question
 about them. -/
@@ -142,7 +145,7 @@ structure Laws (I : Type*) [Fintype I] where
   /-- Balance. The Collection ties its members by applying this in both orders. -/
   balance : ∀ {x y}, Ask (pair x y) x y → r (pair x y) x y
   /-- Affinity. A distinguishable member favors the Collection over the other member. -/
-  closer : ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
+  affinity : ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
   /-- Stability requires a finite witness. Participation already excludes zero
   since `mix p y 0 = p`. We keep positivity explicit as in the paper. -/
   stable : ∀ {p x y}, Ask p x y → ¬ r p y x →
@@ -157,12 +160,13 @@ def blank (I : Type*) [Fintype I] (n : Fintype.card I < 3) : Laws I where
   agreement := fun _ h => h.elim
   separation := fun h => (n.not_ge h).elim
   balance := fun h => (n.not_ge h.three).elim
-  closer := fun h => (n.not_ge h.three).elim
+  affinity := fun h => (n.not_ge h.three).elim
   stable := fun h => (n.not_ge h.three).elim
 
-/-- Below three labels the domain clause forces the empty relation, which
-already satisfies every other clause. So a relation is the answer relation of
-some system of laws exactly when it answers only permissible questions. -/
+/-- Below three labels no question has three distinct representatives (`Ask.three`).
+So the domain clause forces the empty relation, which already satisfies every other
+clause. A relation is the answer relation of some system of laws exactly when it
+answers only permissible questions. -/
 theorem fewer_than_three (n : Fintype.card I < 3) (r : Weak I) :
     (∃ s : Laws I, s.r = r) ↔ ∀ {p x y}, r p x y → Ask p x y := by
   refine ⟨fun ⟨s,e⟩ _ _ _ h => s.domain (e ▸ h), fun d => ⟨blank I n,?_⟩⟩
@@ -176,8 +180,8 @@ theorem Ask.eventually_mix (a : Ask p x y) :
   filter_upwards [Filter.eventually_gt_atTop 0,l.eventually_ne a.py.symm,
     l.eventually_ne a.xy.symm] with k hk ne nx
   obtain ⟨i,j,t,u,v,w,o,r,s⟩ := a.reps
-  refine ⟨hk,a.subject,a.first,a.subject.mixed a.second k,a.px,ne.symm,nx.symm,
-    i,j,t,u,v,?_,o,r,s⟩
+  refine ⟨hk,{ subject := a.subject, first := a.first, second := a.subject.mixed a.second k,
+               px := a.px, py := ne.symm, xy := nx.symm, reps := ⟨i,j,t,u,v,?_,o,r,s⟩ }⟩
   cases k with
   | zero => omega
   | succ n =>
@@ -212,8 +216,8 @@ theorem opposite (a : Ask p x y) (b : Ask q x y) (e : pair p q = pair x y) :
     obtain ⟨i,j,k,g,r,l,m,n,o⟩ := a.reps
     have d : 0 < pair x y i := by
       rw [← e];exact pair_pos_left g (b.subject.nn _)
-    exact ⟨a.first.pairing a.second,a.first,a.second,left_ne a.xy,right_ne a.xy,a.xy,
-      i,j,k,d,r,l,m,n,o⟩
+    exact { subject := a.first.pairing a.second, first := a.first, second := a.second,
+            px := left_ne a.xy, py := right_ne a.xy, xy := a.xy, reps := ⟨i,j,k,d,r,l,m,n,o⟩ }
   have f : s.r (pair x y) y x := by rw [pair_comm];exact s.balance (by rw [pair_comm];exact t.rev)
   constructor
   · intro r

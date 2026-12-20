@@ -14,7 +14,7 @@ abbrev Relation := Weak Label
 
 /-- The eight fields of `Laws` after the relation itself. -/
 inductive Rule where
-  | domain | total | trans | agreement | separation | balance | closer | stable
+  | domain | total | trans | agreement | separation | balance | affinity | stable
   deriving DecidableEq
 
 open Rule
@@ -29,7 +29,7 @@ def Holds (r : Relation) : Rule → Prop
   | separation => 3 ≤ Fintype.card Label → ∀ {i j : Label}, i ≠ j →
       ¬ SameAnswers r (atom i) (atom j)
   | balance => ∀ {x y}, Ask (pair x y) x y → r (pair x y) x y
-  | closer => ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
+  | affinity => ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
   | stable => ∀ {p x y}, Ask p x y → ¬ r p y x →
       ∃ k, 0 < k ∧ Ask p x (mix p y k) ∧ ¬ r p (mix p y k) x
 
@@ -37,7 +37,7 @@ def Holds (r : Relation) : Rule → Prop
 theorem all_iff (r : Relation) : (∀ j, Holds r j) ↔ ∃ s : Laws Label, s.r = r := by
   constructor
   · intro h
-    exact ⟨⟨r,h domain,h total,h Rule.trans,h agreement,h separation,h balance,h closer,
+    exact ⟨⟨r,h domain,h total,h Rule.trans,h agreement,h separation,h balance,h affinity,
       h stable⟩,rfl⟩
   rintro ⟨s,rfl⟩ j
   cases j
@@ -47,7 +47,7 @@ theorem all_iff (r : Relation) : (∀ j, Holds r j) ↔ ∃ s : Laws Label, s.r 
   · exact s.agreement
   · exact s.separation
   · exact s.balance
-  · exact s.closer
+  · exact s.affinity
   · exact s.stable
 
 /-- `r` satisfies every rule except `missing`, which it violates. -/

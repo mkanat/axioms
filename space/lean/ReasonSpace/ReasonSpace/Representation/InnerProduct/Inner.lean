@@ -9,13 +9,13 @@ universe u
 /-- Quotient out every null direction. We construct the inner product
 afterwards, from the parallelogram law alone. -/
 theorem inner_quotient {X : Type u} [AddCommGroup X] [Module ℝ X]
-    (F : X → ℝ) (nn : ∀ x, 0 ≤ F x) (sm : ∀ x (r : ℝ), F (r • x) = |r| * F x)
+    (F : X → ℝ) (sm : ∀ x (r : ℝ), F (r • x) = |r| * F x)
     (add : ∀ x y, F (x+y) ≤ F x + F y)
     (par : ∀ x y, F (x+y)^2 + F (x-y)^2 = 2*(F x^2+F y^2)) :
     ∃ (V : Type u) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V)
       (g : X →ₗ[ℝ] V), Function.Surjective g ∧ ∀ x, ‖g x‖ = F x := by
   let : Norm X := ⟨F⟩
-  let c : SeminormedSpace.Core ℝ X := ⟨nn,
+  let c : SeminormedSpace.Core ℝ X := ⟨nonneg_of_smul_add sm add,
       fun r x => (sm x r).trans (by rw [Real.norm_eq_abs];rfl),add⟩
   let := SeminormedAddCommGroup.ofCore c
   let : NormedSpace ℝ X := { norm_smul_le := fun r x => (c.norm_smul r x).le }

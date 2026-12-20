@@ -11,8 +11,7 @@ variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
 /-- Marks are affine along the segment from one list to another. -/
 theorem weight_mark (p : I → V) (x y : W I) (r : ℝ) :
     mark p (x + r • (y-x)) = mark p x + r • (mark p y - mark p x) := by
-  simp only [mark,Pi.add_apply,Pi.smul_apply,Pi.sub_apply,smul_eq_mul,add_smul,mul_smul,
-    sub_smul,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.smul_sum,smul_sub]
+  simp only [mark_eq_linearCombination,map_add,map_smul,map_sub]
 
 theorem distance_move (p : I → V) (x y : W I) {r : ℝ} (hr : 0 ≤ r) :
     dist (mark p x) (mark p (x + r • (y-x))) = r * dist (mark p x) (mark p y) := by

@@ -70,16 +70,14 @@ theorem small (h : Ask t x y) (a : Full t) (b : Full x) (d : Full y)
   let j := diff h.second h.subject
   have X : atShift t i = x := at_diff ..
   have Y : atShift t j = y := at_diff ..
-  have k : Room f.p i := ⟨X.symm ▸ b,by
-    change Full (atShift t (-i))
-    rw [show atShift t (-i) = (2:ℝ) • t-x by
-      simp only [atShift,i,diff_eq,AddSubgroup.coe_neg];module]
-    exact u⟩
-  have l : Room f.p j := ⟨Y.symm ▸ d,by
-    change Full (atShift t (-j))
-    rw [show atShift t (-j) = (2:ℝ) • t-y by
-      simp only [atShift,j,diff_eq,AddSubgroup.coe_neg];module]
-    exact v⟩
+  have room {w : W I} (hw : Valid w) (g : Full w) (r : Full ((2:ℝ) • t-w)) :
+      Room f.p (diff hw h.subject) := by
+    refine ⟨by change Full (atShift t _); rwa [at_diff],?_⟩
+    change Full (atShift t (-diff hw h.subject))
+    rwa [show atShift t (-diff hw h.subject) = (2:ℝ) • t-w by
+      simp only [atShift,diff_eq,AddSubgroup.coe_neg];module]
+  have k : Room f.p i := room h.first b u
+  have l : Room f.p j := room h.second d v
   have g := f.le_iff k l (fun e => h.px (by rw [← X,e,atShift_zero]))
     (fun e => h.py (by rw [← Y,e,atShift_zero])) (fun e => h.xy (by rw [← X,← Y,e]))
   change f.le i j ↔ s.r t (atShift t i) (atShift t j) at g
@@ -97,53 +95,54 @@ theorem full (h : Ask t x y) (a : Full x) (b : Full y) :
     ((f.back h.subject).and ((near_reflect b h).and g))).exists
   exact (s.along h f n j).trans ((H.small j k a b l m).trans (pred_mix ..))
 
-/-- §23 Step 2. When the second alternative `y` is full, the answer is the drawing's
-comparison. -/
-theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y := by
+/-- §23 Step 2 for both answers. When the second alternative `y` is full, move the
+subject toward `pair x y` and reflect `x` through it. Both answers about `x` and `y`
+are then the drawing's comparisons. -/
+private theorem full_right (h : Ask t x y) (b : Full y) :
+    (s.r t x y ↔ Predict p t x y) ∧ (s.r t y x ↔ Predict p t y x) := by
   have f := b.right h.first
   by_cases d : t = pair x y
-  · subst t; exact iff_of_true (s.balance h) (tie_mid ..).le
+  · subst t
+    exact ⟨iff_of_true (s.balance h) (tie_mid ..).le,iff_of_true
+      (by rw [pair_comm]; exact s.balance (by rw [pair_comm]; exact h.rev)) (tie_mid ..).ge⟩
   obtain ⟨n,j,k,l⟩ := ((near_ask f h).and ((f.back h.subject).and (near_reflect b h))).exists
   let m := mix t (pair x y) n
   let z := (2:ℝ) • m - x
   have mid : pair x z = m := by unfold z pair;module
   obtain ⟨zy,mz⟩ := reflect_ne d n j.px
   have g := k.ask c.three l.toValid h.second mz j.py zy
-  have e : s.r m x y ↔ s.r m z y :=
-    ⟨s.refl_aux k j g mid,s.refl_aux k g j ((pair_comm ..).trans mid)⟩
   have a := tie_mid p x z
   rw [mid] at a
-  refine (s.along h f n j).trans (e.trans ((H.full g l b).trans ?_))
-  change Predict p m z y ↔ _
-  unfold Predict
-  rw [← a]
-  exact pred_mix ..
+  have along : s.r t y x ↔ s.r m y x := by
+    have e := s.along h.rev (by rw [pair_comm]; exact f) n (by rw [pair_comm]; exact j.rev)
+    rwa [pair_comm y x] at e
+  have pred : Predict p m y x ↔ Predict p t y x := by
+    have e := pred_mix p t y x n
+    rwa [pair_comm y x] at e
+  constructor
+  · have e : s.r m x y ↔ s.r m z y :=
+      ⟨s.refl_aux k j g mid,s.refl_aux k g j ((pair_comm ..).trans mid)⟩
+    refine (s.along h f n j).trans (e.trans ((H.full g l b).trans ?_))
+    change Predict p m z y ↔ _
+    unfold Predict
+    rw [← a]
+    exact pred_mix ..
+  · have e : s.r m y x ↔ s.r m y z :=
+      ⟨s.refl_aux' k j.rev g.rev mid,s.refl_aux' k g.rev j.rev ((pair_comm ..).trans mid)⟩
+    refine along.trans (e.trans ((H.full g.rev b l).trans ?_))
+    change Predict p m y z ↔ _
+    unfold Predict
+    rw [← a]
+    exact pred
+
+/-- §23 Step 2. When the second alternative `y` is full, the answer is the drawing's
+comparison. -/
+theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y :=
+  (H.full_right h b).1
 
 /-- §23 Step 2, reversed. When the first alternative `x` is full, the answer is the
 drawing's comparison. -/
-theorem left (h : Ask t x y) (a : Full x) : s.r t x y ↔ Predict p t x y := by
-  have f := a.left h.second
-  by_cases d : t = pair x y
-  · subst t; exact iff_of_true (s.balance h) (tie_mid ..).le
-  have w := near_reflect a h.rev
-  rw [pair_comm y x] at w
-  obtain ⟨n,j,k,l⟩ := ((near_ask f h).and ((f.back h.subject).and w)).exists
-  let m := mix t (pair x y) n
-  let z := (2:ℝ) • m - y
-  have mid : pair y z = m := by unfold z pair;module
-  have r := reflect_ne (by rwa [pair_comm]) n (by rw [pair_comm]; exact j.py)
-  rw [pair_comm y x] at r
-  obtain ⟨zx,mz⟩ := r
-  have xz : x ≠ z := zx.symm
-  have g := k.ask c.three h.first l.toValid j.px mz xz
-  have e : s.r m x y ↔ s.r m x z :=
-    ⟨s.refl_aux' k j g mid,s.refl_aux' k g j ((pair_comm ..).trans mid)⟩
-  have b := tie_mid p y z
-  rw [mid] at b
-  refine (s.along h f n j).trans (e.trans ((H.full g a l).trans ?_))
-  change Predict p m x z ↔ _
-  unfold Predict
-  rw [← b]
-  exact pred_mix ..
+theorem left (h : Ask t x y) (a : Full x) : s.r t x y ↔ Predict p t x y :=
+  (H.full_right h.rev a).2
 end Base.Encodes
 end ReasonSpace.Paper

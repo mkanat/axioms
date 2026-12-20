@@ -67,7 +67,7 @@ theorem tie : Holds (compareBy K) balance := by
   exact ⟨q,by simpa only [e] using h.zero⟩
 
 /-- A cone comparison satisfies Affinity. -/
-theorem strict : Holds (compareBy K) closer := by
+theorem strict : Holds (compareBy K) affinity := by
   intro x y q _ k
   have e (i : Label) : gap x y (pair x y) i = 3/4 * (y i - x i)^2 := by
     simp only [gap,pair_apply]; ring

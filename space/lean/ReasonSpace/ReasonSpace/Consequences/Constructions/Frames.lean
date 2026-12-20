@@ -11,7 +11,7 @@ universe u
 variable {I : Type u} [Fintype I] {D : Type*}
   {s : Laws I} {b u x : I} {lo hi : D → I}
 
-/-- The model drawing, and the drawing with origin at a and unit point b. -/
+/-- The display of the model drawing of `s`. -/
 abbrev Laws.display {I : Type u} [Fintype I] (s : Laws I) : Display.{u} s.model.space :=
   ⟨I,inferInstance,s,s.point,s.model.represents⟩
 

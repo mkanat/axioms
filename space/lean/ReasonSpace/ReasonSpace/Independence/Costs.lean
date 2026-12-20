@@ -83,7 +83,7 @@ private theorem rate_agree (p q x y : ℝ) (u : rate p x ≤ rate p y) (v : rate
 
 /-- Ranking by the `directed` cost along a line breaks only Balance. Forward moves cost more,
 so the Collection of `A` and `pair B O` does not tie its members. -/
-theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
+theorem balance_independent : OmitsOnly (prefer directed) balance := by
   check_omission
   · exact restricted_domain _
   · exact (prefer_total_trans directed).1

@@ -20,15 +20,28 @@ theorem shifted_dist (p : I → V) (t : W I) (a b : I) (m n k : ℕ) :
       share n * (share m * k) * dist (p a) (p b) := by
   have e (v : W I) (r : ℝ) :
       mark p (t+r • v) = mark p t + r • mark p v := by
-    simp only [mark,Pi.add_apply,Pi.smul_apply,smul_eq_mul,add_smul,mul_smul,
-      Finset.sum_add_distrib,Finset.smul_sum]
+    simp only [mark_eq_linearCombination,map_add,map_smul]
   have f : mark p (atom a-atom b) = p a-p b := by
-    rw [← mark_atom p a,← mark_atom p b]
-    simp only [mark,Pi.sub_apply,sub_smul,Finset.sum_sub_distrib]
+    rw [mark_eq_linearCombination,map_sub,← mark_eq_linearCombination,
+      ← mark_eq_linearCombination,mark_atom,mark_atom]
   rw [atShift,cut_val,cut_val,AddSubgroup.coe_nsmul,diff_eq,
     ← Nat.cast_smul_eq_nsmul ℝ,smul_smul,smul_smul,e,f,dist_comm,dist_eq_norm,
     add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by unfold share; positivity),
     dist_eq_norm,mul_assoc (share n)]
+
+/-- Shifting `t` by a halved change from `j` to `i` moves its mark by that fraction of the
+length `ij`, in any drawing. -/
+private theorem unit_shift (p : I → V) (t : W I) (i j : I) (n : ℕ) :
+    dist (mark p t)
+      (mark p (atShift t (cut n (cut 0 ((1:ℕ) • diff (atom_valid i) (atom_valid j))))))
+      = share n * dist (p i) (p j) := by
+  simpa only [share,pow_zero,Nat.cast_one,mul_one] using shifted_dist p t i j 0 n 1
+
+omit [Fintype I] [InnerProductSpace ℝ V] in
+/-- With only two labels `a` and `b`, every length between distinct labels is `ab`. -/
+private theorem two_label_dist (two : ∀ x : I, x = a ∨ x = b) (ij : i ≠ j) (p : I → V) :
+    dist (p i) (p j) = dist (p a) (p b) := by
+  rcases two i with h|h <;> rcases two j with k|k <;> simp_all [dist_comm]
 
 namespace RepresentsAll
 /-- With at least three labels, a ratio of lengths in one drawing of the answers never
@@ -47,16 +60,14 @@ theorem gap (hp : RepresentsAll p s) (hq : RepresentsAll q s) (N : 3 ≤ Fintype
   obtain ⟨n,c,d⟩ := ((g.shift v).and (g.shift w)).exists
   let X := atShift u (cut n v)
   let Y := atShift u (cut n w)
-  have unit (z : I → V) : dist (mark z u) (mark z X) = share n * dist (z i) (z j) := by
-    simpa only [X,v,share,pow_zero,Nat.cast_one,mul_one] using shifted_dist z u i j 0 n 1
   have pos := share_pos n
   have e : dist (mark p u) (mark p Y) < dist (mark p u) (mark p X) := by
-    rw [unit,show dist (mark p u) (mark p Y) = _ from shifted_dist p u a b m n k,mul_assoc]
+    rw [show dist (mark p u) (mark p X) = _ from unit_shift p u i j n,
+      show dist (mark p u) (mark p Y) = _ from shifted_dist p u a b m n k,mul_assoc]
     exact mul_lt_mul_of_pos_left r pos
   have f : dist (mark q u) (mark q X) < dist (mark q u) (mark q Y) := by
-    have eq : dist (mark q u) (mark q X) = share n * dist (q i) (q j) := by
-      simpa only [X,v,share,pow_zero,Nat.cast_one,mul_one] using shifted_dist q u i j 0 n 1
-    rw [eq,show dist (mark q u) (mark q Y) = _ from shifted_dist q u a b m n k,mul_assoc]
+    rw [show dist (mark q u) (mark q X) = _ from unit_shift q u i j n,
+      show dist (mark q u) (mark q Y) = _ from shifted_dist q u a b m n k,mul_assoc]
     exact mul_lt_mul_of_pos_left l pos
   have ux : u ≠ X := fun z => dist_pos.mp (dist_nonneg.trans_lt e) (congrArg _ z)
   have uy : u ≠ Y := fun z => dist_pos.mp (dist_nonneg.trans_lt f) (congrArg _ z)
@@ -75,11 +86,8 @@ theorem ratio (hp : RepresentsAll p s) (hq : RepresentsAll q s)
   · exact le_antisymm (hp.gap hq N ab) (hq.gap hp N ab)
   have two (x : I) : x = a ∨ x = b := or_iff_not_imp_left.mpr fun d =>
     of_not_not fun e => N (ask_atoms d e ab).three
-  have eq (f : I → V) : dist (f i) (f j) = dist (f a) (f b) := by
-    rcases two i with h|h <;> rcases two j with k|k <;> simp_all [dist_comm]
-  have eq' : dist (q i) (q j) = dist (q a) (q b) := by
-    rcases two i with h|h <;> rcases two j with k|k <;> simp_all [dist_comm]
-  rw [eq,eq',div_self (dist_pos.mpr (hp.1.ne ab)).ne',div_self (dist_pos.mpr (hq.1.ne ab)).ne']
+  rw [two_label_dist two ij,two_label_dist two ij,div_self (dist_pos.mpr (hp.1.ne ab)).ne',
+    div_self (dist_pos.mpr (hq.1.ne ab)).ne']
 
 /-- The drawing translated to put `a` at the origin and scaled by the distance from `a` to `b`. -/
 def normalized (p : I → V) (a b i : I) := (dist (p a) (p b))⁻¹ • (p i-p a)

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.Convex
+import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Tactic.Module
 
 /-! Midpoint and distance identities in a real inner product space. -/
@@ -15,12 +16,15 @@ theorem mid_dist (a b c : V) :
   norm_num
   ring
 
+/-- An endpoint is half the length from the midpoint (mathlib's `dist_left_midpoint`). -/
 theorem dist_left_mid (x y : V) : dist x (midpoint ℝ x y) = dist x y / 2 := by
-  simpa [midpoint_comm] using mid_dist x y x
+  rw [dist_left_midpoint,Real.norm_two,inv_mul_eq_div]
+/-- The midpoint is half the length from the first endpoint. -/
 theorem dist_mid_left (x y : V) : dist (midpoint ℝ x y) x = dist x y / 2 := by
-  rw [dist_comm, dist_left_mid]
+  rw [dist_midpoint_left,Real.norm_two,inv_mul_eq_div]
+/-- The midpoint is half the length from the second endpoint. -/
 theorem dist_mid_right (x y : V) : dist (midpoint ℝ x y) y = dist x y / 2 := by
-  simpa using mid_dist x y y
+  rw [dist_midpoint_right,Real.norm_two,inv_mul_eq_div]
 
 /-- The median formula (Apollonius). -/
 theorem median (a b x : V) :
@@ -32,20 +36,25 @@ theorem median (a b x : V) :
   rw [real_inner_comm b a, real_inner_comm x a, real_inner_comm x b]
   ring
 
-omit [InnerProductSpace ℝ V] in
-theorem dist_sq_le {a b c d : V} :
+section Squares
+variable {α : Type*} [PseudoMetricSpace α]
+
+/-- Distances compare as their squares do. -/
+theorem dist_sq_le {a b c d : α} :
     dist a b ^ 2 ≤ dist c d ^ 2 ↔ dist a b ≤ dist c d :=
-  pow_le_pow_iff_left₀ dist_nonneg dist_nonneg (by decide)
+  sq_le_sq₀ dist_nonneg dist_nonneg
 
-omit [InnerProductSpace ℝ V] in
-theorem dist_sq_lt {a b c d : V} :
+/-- Distances compare strictly as their squares do. -/
+theorem dist_sq_lt {a b c d : α} :
     dist a b ^ 2 < dist c d ^ 2 ↔ dist a b < dist c d :=
-  pow_lt_pow_iff_left₀ dist_nonneg dist_nonneg two_ne_zero
+  sq_lt_sq₀ dist_nonneg dist_nonneg
 
-omit [InnerProductSpace ℝ V] in
-theorem dist_sq_eq {a b c d : V} :
+/-- Distances are equal exactly when their squares are. -/
+theorem dist_sq_eq {a b c d : α} :
     dist a b ^ 2 = dist c d ^ 2 ↔ dist a b = dist c d :=
   pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero
+
+end Squares
 
 /-- If two points each weakly favor `x` over `y` by distance, so does their midpoint,
 strictly if either does. -/

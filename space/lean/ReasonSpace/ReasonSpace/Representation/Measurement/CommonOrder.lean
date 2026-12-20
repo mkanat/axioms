@@ -100,7 +100,7 @@ theorem common (x y : G I) : c.le x y ↔ d.le x y := by
   exact c.across d x h x y
 
 /-- Two full bases give every pair of changes the same sign (§21). -/
-theorem common_B (x y : G I) : c.Sign x y ↔ d.Sign x y := by
+theorem common_sign (x y : G I) : c.Sign x y ↔ d.Sign x y := by
   rw [← c.decomp,← d.decomp,c.common d]
 
 end Base

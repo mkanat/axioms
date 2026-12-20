@@ -46,9 +46,11 @@ theorem keep_ask : Ask (keep t) (keep x) (keep y) ↔ Ask t x y := by
     exact ⟨i,j,k,g,h,l,r,u,v⟩
   intro a
   obtain ⟨i,j,k,g,h,l,r,u,v⟩ := a.reps
-  exact ⟨keep_valid.mpr a.subject,keep_valid.mpr a.first,keep_valid.mpr a.second,
-    keep_inj.ne a.px,keep_inj.ne a.py,keep_inj.ne a.xy,some i,some j,some k,g,h,l,
-    mt Option.some.inj r,mt Option.some.inj u,mt Option.some.inj v⟩
+  exact { subject := keep_valid.mpr a.subject, first := keep_valid.mpr a.first,
+          second := keep_valid.mpr a.second, px := keep_inj.ne a.px, py := keep_inj.ne a.py,
+          xy := keep_inj.ne a.xy,
+          reps := ⟨some i,some j,some k,g,h,l,
+            mt Option.some.inj r,mt Option.some.inj u,mt Option.some.inj v⟩ }
 
 /-- `next` gives the same answer as `s` to every question in the old language. -/
 def Extends (s : Laws I) (next : Laws (Option I)) :=

@@ -126,8 +126,9 @@ theorem Laws.axes (s : Laws I) {a b c d e f g : I}
     rw [pair_comm]
     exact two_apart h l _
   have q : Ask (two f g) (two a c) (two d e) :=
-    ⟨two_valid ..,two_valid ..,two_valid ..,ne fa fc,ne fd fe,ne ad ae,
-     f,a,d,two_left_pos ..,two_left_pos ..,two_left_pos ..,fa,fd,ad⟩
+    { subject := two_valid .., first := two_valid .., second := two_valid .., px := ne fa fc,
+      py := ne fd fe, xy := ne ad ae,
+      reps := ⟨f,a,d,two_left_pos ..,two_left_pos ..,two_left_pos ..,fa,fd,ad⟩ }
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
   rw [h.tie q]
   simp only [two,mark_pair,← h.mid_of x,
@@ -140,8 +141,9 @@ theorem Laws.arms (s : Laws I) {b c d f : I} (fb : f ≠ b) (cb : c ≠ b) (db :
     Ask (two b f) (two b c) (two b d) ∧
     (s.r (two b f) (two b c) (two b d) ↔ s.r (atom f) (atom c) (atom d)) := by
   have legal : Ask (two b f) (two b c) (two b d) :=
-    ⟨two_valid .., two_valid .., two_valid .., two_apart fb fc _, (two_apart db fd.symm _).symm,
-      two_apart cb cd _, f, c, d, two_right_pos .., two_right_pos .., two_right_pos .., fc, fd, cd⟩
+    { subject := two_valid .., first := two_valid .., second := two_valid ..,
+      px := two_apart fb fc _, py := (two_apart db fd.symm _).symm, xy := two_apart cb cd _,
+      reps := ⟨f,c,d,two_right_pos ..,two_right_pos ..,two_right_pos ..,fc,fd,cd⟩ }
   refine ⟨legal, ?_⟩
   unfold two at legal ⊢
   rw [pair_comm (atom b) (atom f), pair_comm (atom b) (atom c),

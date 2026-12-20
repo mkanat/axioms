@@ -21,8 +21,7 @@ theorem mark_eq_linearCombination (a : W I) : mark p a = Fintype.linearCombinati
 /-- The mark of a Collection is the midpoint of its members' marks. -/
 theorem mark_pair (a b : W I) :
     mark p (pair a b) = midpoint ℝ (mark p a) (mark p b) := by
-  simp only [pair,mark,Pi.smul_apply,Pi.add_apply,smul_eq_mul,mul_smul,add_smul,
-    Finset.sum_add_distrib,Finset.smul_sum,smul_add,midpoint_eq_smul_add,invOf_eq_inv]
+  simp only [mark_eq_linearCombination,pair,map_smul,map_add,midpoint_eq_smul_add,invOf_eq_inv]
 
 /-- The mark of a Collection is equally far from the marks of its two members. -/
 theorem tie_mid (x y : W I) :
@@ -53,7 +52,7 @@ theorem RepresentsAll.weak {s : Laws I} {t : W I} (hp : RepresentsAll p s) (h : 
   rw [hp.2,read,Predict,and_iff_right h]
 
 /-- Participants with the same mark give the same answers in the drawing. -/
-theorem sameAnswers (e : mark p a = mark p b) : SameAnswers (read p) a b := by
+theorem sameAnswers_of_mark_eq (e : mark p a = mark p b) : SameAnswers (read p) a b := by
   intro u v h k; simp [read,Predict,h,k,e]
 
 /-- The mark of each label is approximated by the marks of full lists. -/
@@ -113,9 +112,9 @@ def ofDrawing (inj : Function.Injective p) : Laws I where
     exact k.not_ge w.2
   separation := separated p inj
   balance := fun {x y} h => ⟨h, (tie_mid p x y).le⟩
-  closer := by
+  affinity := by
     intro x y _ u v
-    have ne : mark p x ≠ mark p y := fun e => u (sameAnswers p e)
+    have ne : mark p x ≠ mark p y := fun e => u (sameAnswers_of_mark_eq p e)
     have k := v.2
     rw [Predict, mark_pair, dist_left_mid] at k
     exact (half_lt_self (dist_pos.mpr ne)).not_ge k

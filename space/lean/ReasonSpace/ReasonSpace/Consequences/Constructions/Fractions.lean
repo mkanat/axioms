@@ -1,4 +1,5 @@
 import ReasonSpace.Consequences.Constructions.Creation
+import ReasonSpace.Consequences.Constructions.Candidates
 
 /-! §36.1. One tie for any rational multiple of an existing unit.
 The description is computed before any drawing is chosen. -/
@@ -71,8 +72,9 @@ theorem legal (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     simp [ab,tb] at e
     exact pos_of_mul_pos_right (e.symm ▸ Nat.cast_pos.mpr f.pos) (by positivity)
   have u := (atom_valid t).onRight r
-  refine ⟨atom_valid _,v,(atom_valid _).pairing v,apart _ at'.symm l,apart _ tb u,?_,
-    t,a,b,pos_atom _,l,u,at'.symm,tb,ab⟩
+  refine { subject := atom_valid _, first := v, second := (atom_valid _).pairing v,
+           px := apart _ at'.symm l, py := apart _ tb u, xy := ?_,
+           reps := ⟨t,a,b,pos_atom _,l,u,at'.symm,tb,ab⟩ }
   intro h
   have e := congrFun h b
   simp only [pair_apply,atom_apply,ite_eq_right tb] at e
@@ -251,24 +253,9 @@ end
 
 variable [DecidableEq I]
 
-/-- The listed labels other than the endpoints `a` and `b`. -/
-def candidates (a b : I) (xs : List I) : List I :=
-  xs.filter fun t => decide (a ≠ t ∧ t ≠ b)
-
-/-- One question per remaining label in the worst case. The single decision
-on creation is separate. -/
-theorem candidate_count [Fintype I] (ab : a ≠ b) (xs : List I)
-    (nodup : xs.Nodup) (full : ∀ i, i ∈ xs) :
-    (candidates a b xs).length = Fintype.card I - 2 := by
-  have e : (candidates a b xs).toFinset = Finset.univ \ {a,b} := by
-    ext i
-    simp [candidates,full,ne_comm (a := a)]
-  rw [← List.toFinset_card_of_nodup (show (candidates a b xs).Nodup from nodup.filter _),
-    e,Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Finset.card_pair ab]
-
 /-- Stop at the first tie. Endpoints are never queried. -/
 def search (a b : I) (xs : List I) (tie : Term I → Term I → Term I → Bool) : Option I :=
-  (candidates a b xs).find? fun t =>
+  (FiniteSearch.candidates a b xs).find? fun t =>
     let q := f.question a t b
     tie q.1 q.2 (.joint q.1 q.2)
 
@@ -287,8 +274,8 @@ theorem search_correct [Fintype I] (s : Laws I) (ab : a ≠ b) (xs : List I) (fu
       tie q.1 q.2 (.joint q.1 q.2) = true ↔ f.test s a t b := by
     let q := f.question a t b
     exact ok q.1 q.2 (.joint q.1 q.2) (f.legal ai ab ib)
-  have mem (t : I) : t ∈ candidates a b xs ↔ a ≠ t ∧ t ≠ b := by
-    simp [candidates,full]
+  have mem (t : I) : t ∈ FiniteSearch.candidates a b xs ↔ a ≠ t ∧ t ≠ b := by
+    simp [FiniteSearch.candidates,full]
   unfold search
   split
   · rename_i t hit

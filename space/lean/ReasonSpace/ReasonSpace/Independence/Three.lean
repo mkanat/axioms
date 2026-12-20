@@ -40,7 +40,8 @@ private theorem near_ask {i j k : Label} (ij : i ≠ j) (ik : i ≠ k) (jk : j �
     intro e
     have h := congrFun e j
     norm_num [near,mix,share,ij,jk.symm] at h
-  exact ⟨atom_valid _,v _,v _,apart _ ik a,apart _ ij b,c,i,k,j,pos_atom _,a,b,ik,ij,jk.symm⟩
+  exact { subject := atom_valid _, first := v _, second := v _, px := apart _ ik a,
+          py := apart _ ij b, xy := c, reps := ⟨i,k,j,pos_atom _,a,b,ik,ij,jk.symm⟩ }
 
 /-- The subjects `atom i` and `atom j` answer the question about `near i k` and
 `near j k` differently. -/

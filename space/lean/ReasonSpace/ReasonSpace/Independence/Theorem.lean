@@ -23,8 +23,8 @@ theorem independent (j : Rule) :
   | trans => exact ⟨_,transitivity_independent⟩
   | agreement => exact ⟨_,agreement_independent⟩
   | separation => exact ⟨_,separation_independent⟩
-  | balance => exact ⟨_,midpoint_balance_independent⟩
-  | closer => exact ⟨_,strict_balance_independent⟩
+  | balance => exact ⟨_,balance_independent⟩
+  | affinity => exact ⟨_,affinity_independent⟩
   | stable => exact ⟨_,stability_independent⟩
 
 /-- With the domain clause retained, even agreement on permissible

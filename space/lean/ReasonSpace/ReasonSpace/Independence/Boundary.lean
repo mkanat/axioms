@@ -49,7 +49,7 @@ theorem domain_independent (s : Laws Label) : OmitsOnly (extra s) domain := by
     exact h x y a b
   · exact fun h => Or.inl (s.balance h)
   · intro x y h d k
-    apply s.closer h _ ((extra_on_questions s h.rev).mp k)
+    apply s.affinity h _ ((extra_on_questions s h.rev).mp k)
     intro g
     apply d
     intro u v a b

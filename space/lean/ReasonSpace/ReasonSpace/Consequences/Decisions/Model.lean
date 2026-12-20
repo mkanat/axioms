@@ -41,6 +41,24 @@ abbrev point := s.model.point
 /-- The distance between two labels in the chosen model. -/
 abbrev length (i j : I) := dist (s.point i) (s.point j)
 
+/-- Lengths in the model are symmetric. -/
+theorem length_comm (i j : I) : s.length i j = s.length j i := dist_comm ..
+
+/-- Two labels are at positive length exactly when they are distinct. -/
+theorem length_pos (i j : I) : 0 < s.length i j ↔ i ≠ j := by
+  rw [length,dist_pos,s.model.represents.1.ne_iff]
+
+/-- Lengths in the model obey the triangle inequality. -/
+theorem length_triangle (i j k : I) : s.length i k ≤ s.length i j + s.length j k :=
+  dist_triangle ..
+
+/-- For three distinct labels, the lengths add along `i`, `j`, `k` exactly when `j` is
+between `i` and `k`. -/
+theorem length_add_iff (i j k : I) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    s.length i k = s.length i j + s.length j k ↔ s.between i j k := by
+  rw [← not_iff_not,← s.model.represents.triangle ij ik jk]
+  exact ⟨fun h => lt_of_le_of_ne (dist_triangle ..) h, fun h => h.ne⟩
+
 /-- §28. Lengths in the model are symmetric, positive exactly between distinct labels and
 obey the triangle inequality; for three distinct labels they add exactly at betweenness. -/
 theorem distances :
@@ -48,21 +66,8 @@ theorem distances :
     (∀ i j, 0 < s.length i j ↔ i ≠ j) ∧
     (∀ i j k, s.length i k ≤ s.length i j + s.length j k) ∧
     (∀ i j k, i ≠ j → i ≠ k → j ≠ k →
-      (s.length i k = s.length i j + s.length j k ↔ s.between i j k)) := by
-  refine ⟨fun _ _ => dist_comm ..,fun _ _ => ?_,fun _ _ _ => dist_triangle ..,?_⟩
-  · rw [length,dist_pos,s.model.represents.1.ne_iff]
-  intro i j k ij ik jk
-  rw [← not_iff_not,← s.model.represents.triangle ij ik jk]
-  exact ⟨fun h => lt_of_le_of_ne (dist_triangle ..) h, fun h => h.ne⟩
-
-/-- Two labels are at positive length exactly when they are distinct. -/
-theorem length_pos (i j : I) : 0 < s.length i j ↔ i ≠ j := s.distances.2.1 i j
-
-/-- For three distinct labels, the lengths add along `i`, `j`, `k` exactly when `j` is
-between `i` and `k`. -/
-theorem length_add_iff (i j k : I) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
-    s.length i k = s.length i j + s.length j k ↔ s.between i j k :=
-  s.distances.2.2.2 i j k ij ik jk
+      (s.length i k = s.length i j + s.length j k ↔ s.between i j k)) :=
+  ⟨s.length_comm,s.length_pos,s.length_triangle,s.length_add_iff⟩
 
 /-- §28. From the Collection of `a` and `c`, comparing the Collections `bc` and `ad`
 compares the lengths `ab` and `cd`. -/

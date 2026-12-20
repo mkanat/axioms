@@ -86,7 +86,7 @@ theorem coordinates :
   let i := Classical.arbitrary I
   obtain ⟨f⟩ := c.model.extension c.stable hv (c.basis i)
   obtain ⟨V,group,inner,g,sur,norm⟩ :=
-    inner_quotient f.F f.nonneg f.smul f.add f.parallelogram
+    inner_quotient f.F f.smul f.add f.parallelogram
   have e : g (atom i) = 0 := by
     let d : Code (atom i) := ⟨1,by decide,fun j => if i = j then 1 else 0,by intro j;simp⟩
     have t : d.eval (c.basis i) = 0 := by

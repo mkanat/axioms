@@ -75,7 +75,7 @@ end
 -- module, including private helpers and auxiliary declarations.
 run_cmd do
   let env ← getEnv
-  let mut count : Nat := 0
+  let mut checked : NameSet := {}
   for (name, info) in env.constants do
     let some idx := env.getModuleIdxFor? name | continue
     unless (`ReasonSpace).isPrefixOf env.header.moduleNames[idx.toNat]! do continue
@@ -86,10 +86,14 @@ run_cmd do
       for dep in ← Lean.collectAxioms name do
         unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
           throwError "{name} depends on unexpected axiom {dep}"
-      count := count + 1
+      checked := checked.insert name
     | _ => pure ()
-  unless count > 100 do throwError "ReasonSpace declarations missing from audit"
-  logInfo m!"Checked {count} declarations in ReasonSpace modules against the standard Lean foundations."
+  -- A broken filter would make the scan vacuous, so require the headline results.
+  for name in [``Paper.Laws.representation, ``Paper.ofDrawing, ``Paper.converse,
+      ``Paper.certificate, ``Paper.Laws.continues, ``Paper.Cross.square,
+      ``Paper.Laws.third_possible, ``Paper.Frame.ladder, ``Paper.Independence.independent] do
+    unless checked.contains name do throwError "Axiom scan missed {name}"
+  logInfo m!"Checked {checked.size} declarations in ReasonSpace modules against the standard Lean foundations."
 
 -- Check imports even when no declaration from the imported file is used.
 private def proofLayer (m : Name) : Lean.Elab.Command.CommandElabM Nat := do

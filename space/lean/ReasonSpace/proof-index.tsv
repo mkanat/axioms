@@ -9,7 +9,7 @@ drawing	ReasonSpace.Paper.RepresentsAll
 Regrouping rules	ReasonSpace.Paper.Regroup
 identity by contributions	ReasonSpace.Paper.Regroup.iff_weights
 legal descriptions	ReasonSpace.Paper.valid_iff_legal
-Common sign at all full bases (§21)	ReasonSpace.Paper.Base.common_B
+Common sign at all full bases (§21)	ReasonSpace.Paper.Base.common_sign
 forward theorem	ReasonSpace.Paper.Laws.representation
 construction of the converse	ReasonSpace.Paper.ofDrawing
 converse theorem	ReasonSpace.Paper.converse
@@ -63,7 +63,7 @@ permissible questions	ReasonSpace.Paper.FiniteSearch.legal
 reuse or creation	ReasonSpace.Paper.FiniteSearch.choose_correct
 Question bound	ReasonSpace.Paper.FiniteSearch.Steps.within
 reachable targets	ReasonSpace.Paper.FiniteSearch.reachable
-certified histories	ReasonSpace.Paper.FiniteSearch.Certified
+certified histories	ReasonSpace.Paper.FiniteSearch.Certified.history
 Collection program	ReasonSpace.Paper.FiniteSearch.description_program
 ruler program	ReasonSpace.Paper.FiniteSearch.ruler_program
 Exact thirds by all three tests	ReasonSpace.Paper.Laws.third
@@ -125,8 +125,8 @@ Separation tests	ReasonSpace.Paper.Independence.separates
 closed comparisons	ReasonSpace.Paper.Independence.closed_stable
 Transitivity	ReasonSpace.Paper.Independence.transitivity_independent
 Agreement	ReasonSpace.Paper.Independence.agreement_independent
-Balance	ReasonSpace.Paper.Independence.midpoint_balance_independent
-Affinity	ReasonSpace.Paper.Independence.strict_balance_independent
+Balance	ReasonSpace.Paper.Independence.balance_independent
+Affinity	ReasonSpace.Paper.Independence.affinity_independent
 Stability	ReasonSpace.Paper.Independence.stability_independent
 totality	ReasonSpace.Paper.Independence.totality_independent
 Separation	ReasonSpace.Paper.Independence.separation_independent
@@ -142,7 +142,7 @@ fraction question	ReasonSpace.Paper.Fraction.question
 legality	ReasonSpace.Paper.Fraction.legal
 one-tie equivalence	ReasonSpace.Paper.Fraction.location_iff
 unique reuse or creation	ReasonSpace.Paper.Fraction.possible
-candidate count	ReasonSpace.Paper.Fraction.candidate_count
+candidate count	ReasonSpace.Paper.FiniteSearch.candidate_count
 fraction search	ReasonSpace.Paper.Fraction.search
 search correctness	ReasonSpace.Paper.Fraction.search_correct
 Four golden ratio ties	ReasonSpace.Paper.Golden.Four

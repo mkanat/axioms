@@ -20,7 +20,7 @@ theorem Base.Encodes.represents {c : Base s} {V : Type u} [NormedAddCommGroup V]
   by_contra ne
   apply s.separation c.three ne
   rw [eq]
-  apply sameAnswers
+  apply sameAnswers_of_mark_eq
   simpa using e
 
 /-- Main paper §37. In particular no geometric space, common context law,

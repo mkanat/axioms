@@ -1,4 +1,5 @@
 import ReasonSpace.Representation.Euclidean
+import Mathlib.Analysis.Convex.StrictConvexBetween
 
 noncomputable section
 open scoped RealInnerProductSpace
@@ -7,15 +8,11 @@ namespace ReasonSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- A point equidistant from both ends at half their distance is the midpoint. -/
-theorem midpoint_iff (x t y : V) :
+theorem eq_midpoint_iff_dist (x t y : V) :
     (dist x t = dist t y ∧ dist x y / 2 = dist x t) ↔ t = midpoint ℝ x y := by
   constructor
   · rintro ⟨h,k⟩
-    have e := median x y t
-    rw [dist_comm y t, ← h, ← k] at e
-    apply dist_eq_zero.mp
-    rw [dist_comm]
-    nlinarith
+    exact eq_midpoint_of_dist_eq_half k.symm (h.symm.trans k.symm)
   · rintro rfl
     exact ⟨(dist_left_mid x y).trans (dist_mid_right x y).symm,(dist_left_mid x y).symm⟩
 

@@ -54,12 +54,14 @@ theorem RepresentsAll.square (h : RepresentsAll p s)
   have bd : b ≠ d := by rintro rfl; simp [o] at hv
   have cd : c ≠ d := by rintro rfl; rw [real_inner_self_eq_norm_sq,hu] at orth; norm_num at orth
   have a : Ask (two b i) (atom c) (atom d) :=
-    ⟨two_valid ..,atom_valid _,atom_valid _,(apart _ bc.symm (two_left_pos ..)).symm,
-      (apart _ bd.symm (two_left_pos ..)).symm,atom_inj.ne cd,
-      b,c,d,two_left_pos ..,pos_atom _,pos_atom _,bc,bd,cd⟩
+    { subject := two_valid .., first := atom_valid _, second := atom_valid _,
+      px := (apart _ bc.symm (two_left_pos ..)).symm,
+      py := (apart _ bd.symm (two_left_pos ..)).symm, xy := atom_inj.ne cd,
+      reps := ⟨b,c,d,two_left_pos ..,pos_atom _,pos_atom _,bc,bd,cd⟩ }
   have j : Ask (atom c) (two b i) (two c d) := by
-    refine ⟨atom_valid _,two_valid ..,two_valid ..,a.px.symm,apart _ cd (two_right_pos ..),
-      ?_,c,b,d,pos_atom _,two_left_pos ..,two_right_pos ..,bc.symm,cd,bd⟩
+    refine { subject := atom_valid _, first := two_valid .., second := two_valid ..,
+             px := a.px.symm, py := apart _ cd (two_right_pos ..), xy := ?_,
+             reps := ⟨c,b,d,pos_atom _,two_left_pos ..,two_right_pos ..,bc.symm,cd,bd⟩ }
     unfold two
     rw [pair_comm (atom b)]
     exact two_apart bc bd _

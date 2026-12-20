@@ -1,4 +1,5 @@
-import ReasonSpace.Consequences.Constructions.Fractions
+import ReasonSpace.Consequences.Constructions.Creation
+import ReasonSpace.Consequences.Constructions.Candidates
 
 /-! A check of the adaptive search in §35. The program has access to
 label identity, an enumeration and the two legal tie answers only.
@@ -74,12 +75,12 @@ when the scan exhausts a duplicate-free enumeration. -/
 theorem scan_bound [DecidableEq I] [Fintype I] (o : Op) {a b : I} (ab : a ≠ b)
     (xs : List I) (nodup : xs.Nodup) (full : ∀ i, i ∈ xs) :
     (scan o a b ab xs).bound = 2 * (Fintype.card I - 2) := by
-  rw [← Fraction.candidate_count ab xs nodup full]
+  rw [← candidate_count ab xs nodup full]
   clear nodup full
   induction xs with
-  | nil => simp [scan,Tree.bound,Fraction.candidates]
+  | nil => simp [scan,Tree.bound,candidates]
   | cons i xs ih =>
-    unfold Fraction.candidates at *
+    unfold candidates at *
     by_cases ai : a = i
     · subst i; simp [scan,ih]
     by_cases bi : b = i

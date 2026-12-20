@@ -49,8 +49,10 @@ theorem cut_nat (n k : ℕ) (x : G I) : cut n (k • x) = k • cut n x := by
   ext1;simp [cut_val,smul_comm]
 theorem cut_sub (n : ℕ) (x y : G I) : cut n (x-y) = cut n x - cut n y := by
   rw [sub_eq_add_neg,cut_add,cut_neg,sub_eq_add_neg]
-theorem cut_more (n m : ℕ) (x : G I) : cut (n+m) x = cut n (cut m
-    x) := Function.iterate_add_apply ..
+theorem cut_more (n m : ℕ) (x : G I) : cut (n+m) x = cut n (cut m x) :=
+  Function.iterate_add_apply ..
+/-- Nested halvings flatten into one. This is the normalizing direction of `cut_more`. -/
+theorem cut_cut (n m : ℕ) (x : G I) : cut n (cut m x) = cut (n+m) x := (cut_more n m x).symm
 /-- Halving commutes with repeated halving. -/
 theorem cut_half (n : ℕ) (x : G I) : cut n (half x) = half (cut n x) :=
   (cut_more n 1 x).symm.trans (cut_succ n x)
@@ -75,7 +77,7 @@ theorem cut_double (n : ℕ) (x : G I) : (2^n:ℕ) • cut n x = x := by
   push_cast;rw [smul_smul,inv_pow,mul_inv_cancel₀ (by positivity),one_smul]
 
 /-- Repeated halving of a change tends to the zero change. -/
-theorem eventually_cut (x : G I) : Tendsto (fun n => (cut n x).val) atTop (𝓝 0) := by
+theorem tendsto_cut (x : G I) : Tendsto (fun n => (cut n x).val) atTop (𝓝 0) := by
   simpa [cut_val] using share_tendsto.smul (tendsto_const_nhds (x := x.val))
 
 /-- The list `p` moved by the change `v`. -/
@@ -87,6 +89,13 @@ theorem atShift_inj (p : W I) : Function.Injective (atShift p) :=
   fun _ _ e => Subtype.ext (add_left_cancel e)
 theorem atShift_ne (p : W I) (ne : x ≠ 0) : atShift p x ≠ p :=
   ((atShift_inj p).ne ne).trans_eq (atShift_zero p)
+/-- Shifting a Collection shifts both members. -/
+theorem atShift_pair (p q : W I) (x : G I) :
+    atShift (pair p q) x = pair (atShift p x) (atShift q x) := by
+  unfold pair atShift; module
+/-- Opposite shifts of a list average back to the list. -/
+theorem pair_atShift_neg (p : W I) (x : G I) : pair (atShift p x) (atShift p (-x)) = p := by
+  simp only [pair,atShift,AddSubgroup.coe_neg]; module
 theorem at_diff (a : Valid p) (b : Valid q) : atShift q (diff a b) = p := by
   simp [atShift,diff_eq]
 
@@ -94,7 +103,7 @@ theorem at_diff (a : Valid p) (b : Valid q) : atShift q (diff a b) = p := by
 theorem Full.shift (a : Full p) (x : G I) :
     ∀ᶠ n in atTop, Full (atShift p (cut n x)) := by
   have l : Tendsto (fun n => atShift p (cut n x)) atTop (𝓝 p) := by
-    simpa [atShift] using (tendsto_const_nhds (x := p)).add (eventually_cut x)
+    simpa [atShift] using (tendsto_const_nhds (x := p)).add (tendsto_cut x)
   have h : ∀ᶠ n in atTop, ∀ i, 0 < atShift p (cut n x) i :=
     eventually_all.mpr fun i => ((tendsto_pi_nhds.mp l) i).eventually (lt_mem_nhds (a.pos i))
   filter_upwards [h] with n hn
@@ -104,7 +113,7 @@ theorem Full.shift (a : Full p) (x : G I) :
 /-- Repeated halving of a change eventually avoids any given nonzero change. -/
 theorem cut_avoid (x : G I) (hy : y ≠ 0) : ∀ᶠ n in atTop, cut n x ≠ y := by
   have e : y.val ≠ 0 := fun h => hy (Subtype.ext h)
-  filter_upwards [(eventually_cut x).eventually (eventually_ne_nhds e.symm)] with n hn
+  filter_upwards [(tendsto_cut x).eventually (eventually_ne_nhds e.symm)] with n hn
   exact fun h => hn (congrArg Subtype.val h)
 
 /-- The lists `mix q p n`, moving from the full list `p` toward the valid list `q`, are eventually

@@ -18,6 +18,10 @@ structure Room (p : W I) (x : G I) : Prop where
   /-- The shift by `-x` is full. -/
   neg : Full (atShift p (-x))
 
+/-- `Box` is room for both alternatives. -/
+theorem box_iff_room {z u : G I} : Box p z u ↔ Room p (z-u) ∧ Room p (z+u) :=
+  ⟨fun h => ⟨⟨h.lo,h.nlo⟩,⟨h.hi,h.nhi⟩⟩,fun ⟨a,b⟩ => ⟨a.pos,b.pos,a.neg,b.neg⟩⟩
+
 /-- At a full list, every sufficiently halved change has room in both directions. -/
 theorem Full.room (a : Full p) (x : G I) : ∀ᶠ n in atTop, Room p (cut n x) := by
   filter_upwards [a.shift x,a.shift (-x)] with n l r
@@ -138,15 +142,13 @@ theorem le_iff (a : Room c.p x) (b : Room c.p y) (hx : x ≠ 0) (hy : y ≠ 0) (
     c.le x y ↔ s.r c.p (atShift c.p x) (atShift c.p y) := by
   by_cases e : x+y = 0
   · have eq : pair (atShift c.p x) (atShift c.p y) = c.p := by
-      have h : x.val+y.val = 0 := congrArg Subtype.val e
-      unfold pair atShift;rw [add_add_add_comm,h,add_zero];module
+      rw [eq_neg_of_add_eq_zero_right e,pair_atShift_neg]
     refine iff_of_true (.inl e) ?_
     have r := s.balance (x := atShift c.p x) (y := atShift c.p y)
       (by rw [eq]; exact c.question a b hx hy ne)
     rwa [eq] at r
-  have f : Box c.p (half (x+y)) (half (y-x)) := by
-    constructor <;> simp only [half_add_sub,
-        half_add_add] <;> first | exact a.pos | exact b.pos | exact a.neg | exact b.neg
+  have f : Box c.p (half (x+y)) (half (y-x)) :=
+    box_iff_room.mpr ⟨by rwa [half_add_sub],by rwa [half_add_add]⟩
   have g : Guard (half (x+y)) (half (y-x)) :=
     ⟨half_ne_zero e,half_ne_zero (sub_ne_zero.mpr ne.symm),by rwa [half_add_sub],
         by rwa [half_add_add]⟩

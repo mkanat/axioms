@@ -35,7 +35,7 @@ theorem first (m : Jump s o a x) : Prefers s o a x := by
   have ox : o ≠ x := mt (congrArg atom) q.xy
   have ax : a ≠ x := mt (congrArg atom) q.py
   have k := (s.model.represents.midpoint_test oa ox ax).mp m
-  have half : s.length o x / 2 = s.length o a := ((midpoint_iff ..).mpr k).2
+  have half : s.length o x / 2 = s.length o a := ((eq_midpoint_iff_dist ..).mpr k).2
   exact compare oa (half ▸ half_lt_self ((s.distances.2.1 _ _).mpr ox))
 
 /-- Second check. The premise guarantees all the required distinctions. -/

@@ -12,8 +12,9 @@ variable {I V : Type*} [Fintype I] {s : Laws I}
 def Laws.tie (s : Laws I) (t x y : W I) := s.r t x y ∧ s.r t y x
 /-- The subject `t` strictly prefers `x` to `y`. -/
 def Laws.favors (s : Laws I) (t x y : W I) := s.r t x y ∧ ¬s.r t y x
-/-- The two midpoint decisions of §12. In `M x z y`, the middle argument
-`z` ties the endpoints and `x` ties `z` with the Collection of the endpoints. -/
+/-- The two midpoint decisions of §12, written $M(X,T,Y)$ in the paper. In `M x z y`,
+the middle argument `z` ties the endpoints and `x` ties `z` with the Collection of
+the endpoints. -/
 def Laws.M (s : Laws I) (x z y : W I) := s.tie z x y ∧ s.tie x z (pair x y)
 
 /-- On a permissible question, a tie is equality of distances. -/
@@ -26,12 +27,13 @@ theorem RepresentsAll.favors (h : RepresentsAll p s) (g : Ask z x y) :
     s.favors z x y ↔ dist (mark p z) (mark p x) < dist (mark p z) (mark p y) := by
   rw [Laws.favors,h.weak g,h.weak g.rev,lt_iff_le_not_ge]
 
-/-- The actual two questions used in §12, including when a mark coincides
-with a different participant. -/
+/-- §12. On permissible questions, the two midpoint decisions `M x z y` hold exactly when
+the mark of `z` is the midpoint of the marks of `x` and `y`. This includes the case
+where a mark coincides with that of a different participant. -/
 theorem RepresentsAll.mid (h : RepresentsAll p s) (k : Ask z x y) (j : Ask x z (pair x y)) :
     s.M x z y ↔ mark p z = midpoint ℝ (mark p x) (mark p y) := by
   rw [Laws.M,h.tie k,h.tie j,mark_pair,dist_left_mid,dist_comm (mark p z) (mark p x),
-    ← midpoint_iff]
+    ← eq_midpoint_iff_dist]
   exact and_congr Iff.rfl eq_comm
 
 /-- The location forced by a midpoint decision. -/
@@ -48,8 +50,9 @@ theorem RepresentsAll.tie_of (h : RepresentsAll p s) (t : s.tie z x y) :
 theorem midpoint_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (atom b) ∧ Ask (atom a) (atom t) (two a b) :=
   ⟨ask_atoms at'.symm tb ab,
-    ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at',apart _ ab (two_right_pos ..),
-      apart _ tb (two_right_pos ..),a,t,b,pos_atom _,pos_atom _,two_right_pos ..,at',ab,tb⟩⟩
+    { subject := atom_valid _, first := atom_valid _, second := two_valid .., px := atom_inj.ne at',
+      py := apart _ ab (two_right_pos ..), xy := apart _ tb (two_right_pos ..),
+      reps := ⟨a,t,b,pos_atom _,pos_atom _,two_right_pos ..,at',ab,tb⟩ }⟩
 
 /-- The midpoint decisions on labels place the middle point at the midpoint. -/
 theorem RepresentsAll.midpoint_test (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b)
@@ -71,12 +74,15 @@ theorem Laws.M.symm (m : s.M (atom a) (atom t) (atom b)) : s.M (atom b) (atom t)
 theorem third_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (two t b) ∧ Ask (atom a) (atom t) (pair (atom a) (two t b)) := by
   have l : Ask (atom t) (atom a) (two t b) :=
-    ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at'.symm,apart _ tb (two_right_pos ..),
-      apart _ ab (two_right_pos ..),t,a,b,pos_atom _,pos_atom _,two_right_pos ..,at'.symm,tb,ab⟩
+    { subject := atom_valid _, first := atom_valid _, second := two_valid ..,
+      px := atom_inj.ne at'.symm, py := apart _ tb (two_right_pos ..),
+      xy := apart _ ab (two_right_pos ..),
+      reps := ⟨t,a,b,pos_atom _,pos_atom _,two_right_pos ..,at'.symm,tb,ab⟩ }
   have pos := (atom_valid a).onRight (two_right_pos t b)
   have r : Ask (atom a) (atom t) (pair (atom a) (two t b)) :=
-    ⟨l.first,l.subject,l.first.pairing l.second,l.px.symm,apart _ ab pos,apart _ tb pos,
-      a,t,b,pos_atom _,pos_atom _,pos,at',ab,tb⟩
+    { subject := l.first, first := l.subject, second := l.first.pairing l.second, px := l.px.symm,
+      py := apart _ ab pos, xy := apart _ tb pos,
+      reps := ⟨a,t,b,pos_atom _,pos_atom _,pos,at',ab,tb⟩ }
   exact ⟨l,r⟩
 
 /-- The decisions for a third place `t` one third of the way from `a` to `b`. -/
@@ -86,11 +92,13 @@ theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ 
   obtain ⟨l,r⟩ := third_questions at' ab tb
   simpa only [two,mark_atom,mark_pair,third_iff] using h.mid l r
 
-/-- Compare AB with CD through the Collections (A,C), (B,C) and (A,D). -/
+/-- Comparing AB with CD uses the Collections (A,C), (B,C) and (A,D). This lemma shows
+only that the question is permissible. `RepresentsAll.disjoint` compares the lengths. -/
 theorem ask_disjoint (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bd : b ≠ d) (cd : c ≠ d) :
     Ask (two a c) (two b c) (two a d) := by
-  refine ⟨two_valid ..,two_valid ..,two_valid ..,?_,two_apart ac.symm cd _,
-    two_apart ac.symm cd _,a,b,d,two_left_pos ..,two_left_pos ..,two_right_pos ..,ab,ad,bd⟩
+  refine { subject := two_valid .., first := two_valid .., second := two_valid .., px := ?_,
+           py := two_apart ac.symm cd _, xy := two_apart ac.symm cd _,
+           reps := ⟨a,b,d,two_left_pos ..,two_left_pos ..,two_right_pos ..,ab,ad,bd⟩ }
   unfold two
   rw [pair_comm (atom a)];exact two_apart ab ac _
 
@@ -103,7 +111,8 @@ theorem RepresentsAll.disjoint (h : RepresentsAll p s) (ab : a ≠ b) (ac : a �
   rw [midpoint_comm (p a) (p c),midpoint_comm (p a) (p d),mid_dist]
   exact div_le_div_iff_of_pos_right (by norm_num)
 
-/-- Common context is derived even for overlapping members. -/
+/-- Adding a common member `o` to the subject and both alternatives leaves the answer
+unchanged, even when `o` overlaps their members. -/
 theorem Laws.preservation (s : Laws I) {o : W I} (h : Ask z x y)
     (g : Ask (pair z o) (pair x o) (pair y o)) :
     s.r (pair z o) (pair x o) (pair y o) ↔ s.r z x y := by

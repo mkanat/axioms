@@ -36,11 +36,8 @@ theorem test_ask (N : 3 ≤ Fintype.card I)
 theorem add_small (N : 3 ≤ Fintype.card I) (hp : Full p)
     (hz : Guard z u) (hw : Guard w u) (hv : Guard (half (z+w)) u)
     (a : s.Sign p z u) (b : s.Sign p w u) : s.Sign p (z+w) u := by
-  have good (v : G I) : ∀ᶠ i in atTop, Box (atShift p (-cut i v)) (cut i v) (cut i u) := by
-    filter_upwards [hp.shift (-v+(v-u)),hp.shift (-v+(v+u)),
-      hp.shift (-v+ -(v-u)),hp.shift (-v+ -(v+u))] with i c d e f
-    simp only [cut_neg,cut_add,cut_sub] at *
-    constructor <;> rw [atShift_add] <;> assumption
+  have good (v : G I) : ∀ᶠ i in atTop, Box (atShift p (-cut i v)) (cut i v) (cut i u) :=
+    (hp.box_at (-v) v u).mono fun i h => by rwa [cut_neg] at h
   obtain ⟨i,c,d,f⟩ := ((good z).and ((good w).and (good (half (z+w))))).exists
   have read (v : G I) (g : Guard v u)
       (box : Box (atShift p (-cut i v)) (cut i v) (cut i u)) :
@@ -90,12 +87,8 @@ theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
       calc _ = (2:ℝ) • (v+half v).val := by rw [AddSubgroup.coe_add,half_val];module
            _ = 0 := by rw [e];simp
     exact smul_ne_zero (by norm_num : (3:ℝ) ≠ 0) (fun f => hv (Subtype.ext f)) j
-  have near : ∀ᶠ n in atTop, Box (atShift p (cut n (cut i z))) (-(cut n (cut i z))) (cut n w) := by
-    let v := cut i z
-    filter_upwards [hp.shift (v+(-v-w)),hp.shift (v+(-v+w)),
-      hp.shift (v+ -(-v-w)),hp.shift (v+ -(-v+w))] with n j k l m
-    simp only [cut_neg,cut_add,cut_sub] at *
-    constructor <;> rw [atShift_add] <;> assumption
+  have near : ∀ᶠ n in atTop, Box (atShift p (cut n (cut i z))) (-(cut n (cut i z))) (cut n w) :=
+    (hp.box_at (cut i z) (-cut i z) w).mono fun n h => by rwa [cut_neg] at h
   obtain ⟨n,c,d,f⟩ := (near.and ((hp.shift (cut i z)).and
     (hp.box (cut i z + half (cut i z)) (half (cut i z))))).exists
   let v := cut n (cut i z)
@@ -125,7 +118,7 @@ theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
     ext1;simp only [AddSubgroup.coe_add,half_val];module
   rw [hv,add_sub_cancel_right, pair_half, pair_comm] at ht
   have e : SameAnswers s.r p (atShift p v) :=
-    of_not_not fun k => s.closer (s.domain ht).rev k ht
+    of_not_not fun k => s.affinity (s.domain ht).rev k ht
   have ap := c.ask N gn.neg
   change Ask (atShift p v) (atShift (atShift p v) (-v-y)) (atShift (atShift p v) (-v+y)) at ap
   have first : atShift (atShift p v) (-v-y) = atShift p (-y) := by rw [atShift_add];congr 1;abel
@@ -133,8 +126,7 @@ theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
   rw [first,last] at ap
   have pl := hp.ask N ap.second ap.first (atShift_ne _ gn.nu).symm
     (atShift_ne _ (neg_ne_zero.mpr gn.nu)).symm ap.xy.symm
-  have mean : pair (atShift p y) (atShift p (-y)) = p := by
-    simp only [pair,atShift,AddSubgroup.coe_neg];module
+  have mean : pair (atShift p y) (atShift p (-y)) = p := pair_atShift_neg p y
   have tie := (e _ _ pl ap.rev).mp (by
     have h0 := s.balance (x := atShift p y) (y := atShift p (-y)) (by rw [mean];exact pl)
     rw [mean] at h0;exact h0)

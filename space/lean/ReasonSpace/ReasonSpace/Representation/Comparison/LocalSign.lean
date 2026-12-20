@@ -12,20 +12,18 @@ theorem Guard.both (a : Guard z u) (n : ℕ) : Guard (cut n z) (cut n u) :=
     by rw [← cut_add];exact cut_ne n a.add⟩
 
 /-- If two subjects satisfy `Box` for `z` and `u`, so does their mean. -/
-theorem Box.move (h : Box p z u) (g : Box q z u) : Box (pair p q) z u := by
-  have e (x : G I) : atShift (pair p q) x = pair (atShift p x) (atShift q x) := by
-    unfold pair atShift; module
-  constructor <;> rw [e]
-  exact h.lo.left g.lo.toValid
-  exact h.hi.left g.hi.toValid
-  exact h.nlo.left g.nlo.toValid
-  exact h.nhi.left g.nhi.toValid
+theorem Box.move (h : Box p z u) (g : Box q z u) : Box (pair p q) z u where
+  lo := by rw [atShift_pair]; exact h.lo.left g.lo.toValid
+  hi := by rw [atShift_pair]; exact h.hi.left g.hi.toValid
+  nlo := by rw [atShift_pair]; exact h.nlo.left g.nlo.toValid
+  nhi := by rw [atShift_pair]; exact h.nhi.left g.nhi.toValid
 
 namespace Laws
 variable (s : Laws I)
 
-/-- §16. The extension at the two missing diagonals is a sign of
-changes. No participant is ever asked about itself. -/
+/-- §16. The sign `F_P(z,u) ≥ 0`. It holds trivially when `z` or `u` is zero.
+Otherwise it is the weak answer `slot` after halving `z` and `u` separately until
+`Box` and `Guard` hold, so no participant is ever asked about itself. -/
 def Sign (p : W I) (z u : G I) : Prop :=
   z = 0 ∨ u = 0 ∨ ∃ i j, Box p (cut i z) (cut j u) ∧
     Guard (cut i z) (cut j u) ∧ s.slot p (cut i z) (cut j u)
@@ -41,10 +39,10 @@ theorem sign_iff_slot {i j : ℕ} (h : Box p (cut i z) (cut j u)) (g : Guard (cu
   have N := (s.domain r).three
   obtain ⟨m,f⟩ := (Guard.small (cut_ne k g.nz) (cut_ne l g.nu)).exists
   have e : Guard (cut m (cut i (cut k z))) (cut j (cut l u)) := by
-    rwa [← cut_more i k,← cut_more j l,Nat.add_comm i k,Nat.add_comm j l,cut_more k i,cut_more l j]
+    simp only [cut_cut] at f ⊢; rwa [Nat.add_comm i k,Nat.add_comm j l]
   have a := s.slot_cuts N h g (i := m+k) (j := l) (by rw [cut_more];exact f)
   have b := s.slot_cuts N t d (i := m+i) (j := j) (by rw [cut_more];exact e)
-  simp only [← cut_more] at a b
+  simp only [cut_cut] at a b
   rw [show m+k+i = m+i+k by omega,Nat.add_comm l j] at a
   exact a.mpr (b.mp r)
 

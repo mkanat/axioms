@@ -45,24 +45,25 @@ theorem Box.sym (h : Box p z u) : Box p u z :=
   ⟨by rw [← neg_sub];exact h.nlo,by rw [add_comm];exact h.hi,
     by rw [neg_sub];exact h.lo,by rw [add_comm];exact h.nhi⟩
 
-theorem Box.neg (h : Box p z u) : Box p (-z) u := by
-  constructor <;> simp only [show -z-u = -(z+u) by abel,show -z+u = -(z-u) by abel,neg_neg]
-  exact h.nhi
-  exact h.nlo
-  exact h.hi
-  exact h.lo
+theorem Box.neg (h : Box p z u) : Box p (-z) u where
+  lo := by rw [show -z-u = -(z+u) by abel]; exact h.nhi
+  hi := by rw [show -z+u = -(z-u) by abel]; exact h.nlo
+  nlo := by rw [show -(-z-u) = z+u by abel]; exact h.hi
+  nhi := by rw [show -(-z+u) = z-u by abel]; exact h.lo
+
+/-- The mean of the alternatives `p+z-u` and `p+z+u` is `p+z`. -/
+theorem slots_center (p : W I) (z u : G I) :
+    pair (atShift p (z-u)) (atShift p (z+u)) = atShift p z := by
+  simp only [atShift,pair,AddSubgroup.coe_add,AddSubgroup.coe_sub];module
 
 /-- The mean `p+z` of the two alternatives is full. -/
 theorem Box.mean (h : Box p z u) : Full (atShift p z) := by
-  have e : atShift p z = pair (atShift p (z-u)) (atShift p (z+u)) := by
-    simp only [atShift,pair,AddSubgroup.coe_add,AddSubgroup.coe_sub];module
-  rw [e]; exact h.lo.left h.hi.toValid
+  rw [← slots_center p z u]; exact h.lo.left h.hi.toValid
 
 /-- The base is the mean of two opposite full lists. -/
 theorem Box.full (h : Box p z u) : Full p := by
   have f := h.mean.left h.neg.mean.toValid
-  rwa [show pair (atShift p z) (atShift p (-z)) = p by
-    simp only [pair,atShift,AddSubgroup.coe_neg]; module] at f
+  rwa [pair_atShift_neg] at f
 
 /-- Halving the first argument preserves `Box`. -/
 theorem Box.halve (h : Box p z u) : Box p (half z) u := by
@@ -84,11 +85,19 @@ theorem Box.cutL (h : Box p z u) (n : ℕ) : Box p (cut n z) u := by
   | zero => exact h
   | succ n ih => rw [cut_succ];exact ih.halve
 
+/-- Around a full list, move the subject by a halved `d` and halve both arguments
+by the same factor. Eventually the moved subject satisfies `Box`. -/
+theorem Full.box_at (h : Full p) (d z u : G I) :
+    ∀ᶠ n in atTop, Box (atShift p (cut n d)) (cut n z) (cut n u) := by
+  filter_upwards [h.shift (d+(z-u)),h.shift (d+(z+u)),
+    h.shift (d+ -(z-u)),h.shift (d+ -(z+u))] with n a b c e
+  simp only [cut_neg,cut_add,cut_sub] at a b c e
+  exact ⟨by rw [atShift_add];exact a,by rw [atShift_add];exact b,
+    by rw [atShift_add];exact c,by rw [atShift_add];exact e⟩
+
 /-- At a full list, sufficiently halved arguments satisfy `Box`. -/
 theorem Full.box (h : Full p) (z u : G I) : ∀ᶠ n in atTop, Box p (cut n z) (cut n u) := by
-  filter_upwards [h.shift (z-u),h.shift (z+u),h.shift (-(z-u)),h.shift (-(z+u))] with n a b c d
-  simp only [cut_neg,cut_add,cut_sub] at *
-  exact ⟨a,b,c,d⟩
+  simpa using h.box_at 0 z u
 
 theorem sep_slots (z : G I) (h : u ≠ 0) : z-u ≠ z+u := by
   intro e

@@ -54,12 +54,12 @@ def Settles.law (u : Settles s r) (sep : Separates r) (st : Stable r) : Laws J w
     intro x y ok
     obtain ⟨n,f⟩ := (u (pair x y) x y).exists
     exact f.mp ((s n).balance ok)
-  closer := by
+  affinity := by
     intro x y ok ne h
     apply ne
     apply u.sameness
     filter_upwards [u.truth h] with n k
-    exact not_not.mp (fun no => (s n).closer ok no k)
+    exact not_not.mp (fun no => (s n).affinity ok no k)
   stable := st
 
 theorem Settles.criterion (u : Settles s r) :
