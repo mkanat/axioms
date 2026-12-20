@@ -27,8 +27,9 @@ All drawings that give the same complete set of answers have the same shape and
 dimension. Choosing a unit of length fixes every distance.
 
 To the author's knowledge, this is the first characterization of Euclidean
-geometry up to similarity using only comparisons among finitely many points and
-the Collections we can form from them in this way.
+geometry up to similarity without assuming any geometry in advance, using only
+comparisons among finitely many points and the Collections we can form from them
+in this way.
 
 The [Lean development](lean/ReasonSpace/README.md) verifies
 [both directions of the theorem and the independence of the six laws](#lean-proof-index).
@@ -2799,7 +2800,8 @@ points.
 ### From Similarity to an Ordering (§§5–9 and 40–41)
 
 [Robb](#ref-robb) developed a geometry of time and space from the relation
-_after_. [Pieri](#ref-pieri) took points and equidistance as primitive.
+_after_. [Pieri](#ref-pieri), p. 345, started with points and a relation
+expressing that one point is equidistant from two others.
 [Van Benthem and Bezhanishvili](#ref-van-benthem-bezhanishvili), §4.2, discuss a
 relation especially close to Similarity. For fixed $P$, they ask whether $X$ is
 nearer to $P$ than $Y$ is. Our Observer can ask this question before any
@@ -2810,20 +2812,27 @@ subjects fit one ordering.
 local rankings and rankings compatible with a metric. In Figure 4 each of three
 Entities ranks its two alternatives transitively. Together their rankings
 require a strict cycle among the three distances.
+[Victor, Aguilar and Waraich](#ref-victor) consider probabilities of choosing
+one of two alternatives. After Proposition 2.1 they explain why checking each
+triple separately for compatibility with symmetry can miss longer cycles. Our
+laws must ensure consistency across all permissible questions, including those
+involving Collections.
 
 [Baron and Darling](#ref-baron-darling), Lemma 5.5, show that a finite system of
-strict local rankings admits a metric precisely when the rankings extend to a
-common linear order on unordered pairs. Such an extension can leave a choice.
-Place $A,B,C,D$ in that order on a line with successive gaps $1,4,2$, then
-change the gaps to $2,4,1$. At each point the ranking of the other three is
-unchanged, yet $AB<CD$ in the first drawing and $AB>CD$ in the second. Ask
-$(A,C)$ about $(B,C)$ and $(A,D)$. The answer reverses because the distances are
-$AB/2$ and $CD/2$ (§28 of this formalization).
+strict local rankings admits a metric exactly when a common partial order on
+pairs extends all the local rankings. Such a partial order on a finite set can
+always be extended to a linear order. There may be several extensions. Place
+$A,B,C,D$ in that order on a line with successive gaps $1,4,2$, then change the
+gaps to $2,4,1$. At each point the ranking of the other three is unchanged, yet
+$AB<CD$ in the first drawing and $AB>CD$ in the second. Ask $(A,C)$ about
+$(B,C)$ and $(A,D)$. The answer reverses because the distances are $AB/2$ and
+$CD/2$ (§28 of this formalization).
 
-[Aiello and van Benthem](#ref-aiello), §§4.1 and 4.3, discuss how to express
-four-point equidistance using comparative nearness in the Euclidean plane. Once
-equidistance is available, one can choose a point $E$ with $AE=CD$ and compare
-$B$ with $E$ at $A$. A finite set of Entities need not contain such a point.
+[Aiello and van Benthem](#ref-aiello), §§4.1 and 4.3 (Fact 5), discuss how to
+express four-point equidistance using comparative nearness in the Euclidean
+plane. Once equidistance is available, one can choose a point $E$ with $AE=CD$
+and compare $B$ with $E$ at $A$. A finite set of Entities need not contain such
+a point.
 
 [Menger](#ref-menger), III, pp. 142–143, describes a qualitative distance
 structure in which any two point-pairs can be compared. He then considers
@@ -2844,7 +2853,8 @@ ordering of pairwise distances, ties included.
 
 To the author's knowledge, this is the first derivation of a uniquely determined
 global ordering of all pairwise differences from local similarity judgments
-among finitely many Entities and their recursively formed Collections, without
+among finitely many Entities and their recursively formed Collections under the
+formation and Participation rules of §8 of this formalization, without
 presupposing a metric, an ambient geometry, or a global ordering of differences.
 
 ### How much geometry can ordinal data determine? (§§10–11 and 37)
@@ -2855,20 +2865,22 @@ even when the distance scale is unknown.
 [Tversky and Krantz](#ref-tversky-krantz) give conditions for representing
 dissimilarity judgments on stimuli with specified dimensions.
 [D'Agostino and Dardanoni](#ref-dagostino-dardanoni), Theorem 1, give five
-properties that single out the increasing functions of Euclidean distance among
-continuous distance measures on real vectors. There the coordinates and a
-numerical measure are given in advance. [Tabaghi and coauthors](#ref-tabaghi)
-study what patterns of ordinal comparisons imply about the dimension and
-curvature of a space used to realize them. In our problem the dimensions
-themselves have to be recovered.
+properties characterizing distance measures on $D^n$ as $n$ varies. They
+consider $D=[0,a]$ with $a\ge 1$, the nonnegative reals and the real line. The
+measure is $H(\sum_i(x_i-y_i)^2)$ for a single continuous, strictly increasing
+function $H$ with $H(0)=0$. There the coordinates and a numerical measure are
+given in advance. [Tabaghi and coauthors](#ref-tabaghi) study what patterns of
+ordinal comparisons imply about the dimension and curvature of a space used to
+realize them. In our problem the dimensions themselves have to be recovered.
 
 Two results help distinguish the questions in §11.
 
-- [Schoenberg](#ref-schoenberg) gives a criterion for realizing prescribed
-  numerical distances by Euclidean points. In the version with a chosen origin,
-  the associated Gram matrix must be positive semidefinite. Its rank gives the
-  dimension of the affine span. Compare [Menger](#ref-menger-euclidean) and the
-  historical account by [Liberti and Lavor](#ref-liberti-lavor).
+- [Schoenberg](#ref-schoenberg), Theorem 1, pp. 724–725, gives a criterion for
+  realizing prescribed numerical distances by Euclidean points. In the version
+  with a chosen origin, the associated Gram matrix must be positive
+  semidefinite. Its rank gives the dimension of the affine span. Compare
+  [Menger](#ref-menger-euclidean) and the historical account by
+  [Liberti and Lavor](#ref-liberti-lavor).
 - [Almendra-Hernández and Martínez-Sandoval](#ref-almendra-martinez),
   Proposition 8, address the case in which only the ordering, including ties, is
   prescribed. Their construction perturbs the distances of a regular simplex
@@ -2889,19 +2901,19 @@ answers can still admit many drawings.
 
 [Arias-Castro](#ref-arias-castro), Theorem 1, shows that on a dense subset of a
 bounded, connected open set in Euclidean space, even local preservation of
-relative nearness forces a map into the same Euclidean dimension to agree with a
-similarity. In a drawing from T1, repeated pairing gives a dense set in the
-convex hull of the original marks, since it realizes all convex combinations
-with dyadic coefficients. This helps explain the information available for
-uniqueness in T3. The forward direction of T1 addresses the prior question of
-whether any drawing realizes the answers at all.
+relative nearness forces an injective map into the same Euclidean dimension to
+agree with a similarity. In a drawing from T1, repeated pairing gives a dense
+set in the convex hull of the original marks, since it realizes all convex
+combinations with dyadic coefficients. This helps explain the information
+available for uniqueness in T3. The forward direction of T1 addresses the prior
+question of whether any drawing realizes the answers at all.
 
 [Arias-Castro, Berenfeld and Kane](#ref-arias-berenfeld-kane), Theorem 3.2, show
-that on a Euclidean set with nonempty interior, a weakly isotonic map into the
-same Euclidean dimension is a similarity. Thus comparisons with a shared
-endpoint can already determine the order of disjoint distances in that setting.
-Here the original Entities can form a finite set with empty interior, and the
-proof must establish Euclidean realizability.
+that on a Euclidean set with nonempty interior, an injective weakly isotonic map
+into the same Euclidean dimension is a similarity. Thus comparisons with a
+shared endpoint can already determine the order of disjoint distances in that
+setting. Here the original Entities can form a finite set with empty interior,
+and the proof must establish Euclidean realizability.
 
 ### Three ways to discuss dimension (§§11.1–11.2 and 21)
 
@@ -2914,12 +2926,13 @@ The three tests in §11.1 address different questions.
    in Figure 9 have the same largest equidistant subsets. See the
    distance-matrix discussion above.
 2. **Reflection.** The upper dimension axiom in
-   [Tarski's plane geometry](#ref-tarski-givant) makes three points equidistant
-   from the same two distinct points collinear. In the plane, fixing the
-   distances to two distinct centers permits at most two locations, interchanged
-   by reflection when distinct. An upper dimension axiom can restrict existing
-   points. Failure to find a third location among those points alone cannot
-   establish such a bound.
+   [Tarski's plane geometry](#ref-tarski-givant) (p. 182, Ax. 9($n$) with $n=2$)
+   says that if three points are each equidistant from the same two distinct
+   points, the three are collinear. In the plane, fixing the distances to two
+   distinct centers permits at most two locations, interchanged by reflection
+   when distinct. An upper dimension axiom can restrict existing points. Failure
+   to find a third location among those points alone cannot establish such a
+   bound.
 3. **Generating a space by lines.** [Fano](#ref-fano), pp. 106–107, takes up a
    question posed by Corrado Segre. Which postulates suffice to derive a
    coordinate description? [Veblen and Young](#ref-veblen-young), Chapter I,
@@ -2957,6 +2970,14 @@ give identical answers? In the square of §16.1 the pairs of opposite corners
 have disjoint supports, yet their marks coincide. The algebra of contributions
 alone supplies no notion of nearness and cannot establish this coincidence.
 
+What if a metric is already available? [Capraro and Fritz](#ref-capraro-fritz),
+Theorem 9, start with a complete metric space and operations for all finite
+probability weights satisfying their convexity axioms. They obtain an affine
+isometry onto a closed convex subset of a Banach space. Here we start with equal
+contributions from each member of a pair and qualitative comparisons. We must
+determine which lists have the same mark, obtain a metric on the resulting
+classes and show that it comes from an inner product.
+
 ### Agreement, Betweenness and the first straight line (§§12, 29–30, 38 and 44)
 
 The committee example has a precise counterpart in the literature on
@@ -2970,19 +2991,22 @@ permits all three questions.
 [Gilboa and Schmeidler](#ref-gilboa-schmeidler), §2, use a rule of the same form
 for rankings of eventualities by memories of past cases. Their Combination axiom
 preserves a weak preference shared by two disjoint memories when the memories
-are united, strictly if either is strict. Together with axioms of Order,
-Archimedean comparison and Diversity, it yields a representation that adds
-numbers over the cases in a memory. A memory has the role of our subject.
-Diversity requires some memory to produce each strict ordering of any four
-eventualities, and hence of any three among them. That fails here, since a
-Collection is never the least similar of itself and its two members. Their
-Archimedean axiom repeats a memory, while Stability moves an alternative. They
-assume no relation between cases and eventualities. Here the same participants
-serve as subjects and alternatives. Balance and Affinity relate the two roles.
+are united, strictly if either is strict. Their Richness assumption supplies
+infinitely many equivalent copies of each case. Under that assumption,
+Combination together with Order, the Archimedean axiom and Diversity yields a
+representation that adds numbers over the cases in a memory. A memory has the
+role of our subject. Diversity requires some memory to produce each strict
+ordering of any four eventualities, and hence of any three among them. That
+fails here, since a Collection is never the least similar of itself and its two
+members. Their Archimedean axiom uses disjoint equivalent copies of a memory,
+while Stability moves an alternative. They assume no relation between cases and
+eventualities. Here the same participants serve as subjects and alternatives.
+Balance and Affinity relate the two roles.
 
 [Azrieli](#ref-azrieli), Theorem 1, characterizes rankings of candidates by
-voters at every location $y$ in a given $\mathbb{R}^d$. Candidate $i$ has a
-position $x_i$ and a score $v_i$. Voters rank candidates by $v_i-\|x_i-y\|^2$.
+voters at every location $y$ in a given $\mathbb{R}^d$, $d\ge 2$. Under axioms
+(A1)–(A4), candidates have positions $x_i$ and scores $v_i$ with the pairs
+$(x_i,v_i)$ in general position. Voters rank candidates by $v_i-\|x_i-y\|^2$.
 The difference of two such expressions is affine in $y$, so a preference shared
 by two voters holds at their midpoint, strictly if either preference is strict.
 This is Agreement. Here we have to recover the locations of the subjects
@@ -2995,6 +3019,14 @@ candidate positions. All representations differ in their positions only by a
 translation and a common positive scale factor, so even distances between
 disjoint candidate pairs have a fixed order. The voter locations and dimension
 are given in advance.
+
+[Eguia](#ref-eguia), Theorem 4 of the 2008 manuscript, derives a common spatial
+representation from preferences over lotteries. Under his conditions each agent
+ranks alternatives by a weighted squared distance from an ideal point. The
+weights are positive and common to the agents, so rescaling each coordinate by
+the square root of its weight gives ordinary squared Euclidean distance. The
+ordered attributes specify the axes in advance. In our system a mixture can
+itself be a subject, and the answers determine how many dimensions are needed.
 
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
 shared attributes. In §44 the shared attributes are strict preferences for one
@@ -3060,11 +3092,13 @@ dyadic combinations to real vectors.
 
 [Euclid](#ref-euclid), Book V, Definitions 4–5, compares magnitudes and ratios
 by taking multiples. [Hölder](#ref-holder) gives an axiomatic account of
-numerical measurement. The connection here is the need to exclude a positive
-change so small that no finite multiple can exceed a chosen unit. Stability
-concerns a single strict preference and a succession of finite Collections. We
-derive the comparison of multiples without giving the Observer an operation for
-adding lengths.
+numerical measurement. As [Błaszczyk and Fila](#ref-blaszczyk-fila), §6.4,
+explain, Hölder deduces the Archimedean property from axioms that include a
+condition on Dedekind cuts. The connection here is the need to exclude a
+positive change so small that no finite multiple can exceed a chosen unit.
+Stability concerns a single strict preference and a succession of finite
+Collections. We derive the comparison of multiples without giving the Observer
+an operation for adding lengths.
 
 Even with a norm, we must still recover an inner product. The condition
 $\|x+y\|=\|x-y\|$ is called isosceles orthogonality. [James](#ref-james)
@@ -3098,9 +3132,10 @@ refers to initial or previously constructed points. His
 [constructive affine geometry](#ref-suppes-affine) takes bisection, doubling and
 linearity as primitive. Here the same two Similarity decisions serve for either
 construction, depending on which of the three points we create.
-[Beeson](#ref-beeson) and [Burke](#ref-burke) give other accounts of
-constructive geometry. Their logical restrictions differ from the restriction on
-which Entities the Observer can use.
+[Beeson](#ref-beeson) relates constructive axioms to ruler and compass
+constructions. [Burke](#ref-burke) develops a quantifier-free first-order system
+for constructive geometry. Their logical restrictions differ from the
+restriction on which Entities the Observer can use.
 
 [Euclid](#ref-euclid), I.10, treats bisection. The proportionality theorem VI.2
 describes the geometry of the grid construction, and VI.9 explicitly constructs
@@ -3160,8 +3195,8 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   arXiv:1501.02861v2, 2016, Theorem 1.
 - <a id="ref-arias-berenfeld-kane"></a>Arias-Castro, Ery, Clément Berenfeld, and
   Daniel Kane.
-  [Theoretical Foundations of Ordinal Multidimensional Scaling, Including Internal Unfolding and External Unfolding](https://arxiv.org/abs/2310.00211).
-  arXiv:2310.00211, Theorem 3.2.
+  [Theoretical Foundations of Ordinal Multidimensional Scaling, Including Internal Unfolding and External Unfolding](https://arxiv.org/abs/2310.00211v3).
+  arXiv:2310.00211v3, 2025, Theorem 3.2.
 - <a id="ref-azrieli"></a>Azrieli, Yaron.
   [An Axiomatic Foundation for Multidimensional Spatial Models of Elections with a Valence Dimension](https://mpra.ub.uni-muenchen.de/17614/2/MPRA_paper_17614.pdf).
   MPRA Paper 17614, 2009, Theorem 1 and Proposition 1.
@@ -3169,18 +3204,25 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   [On Betweenness and Equidistance in Metric Spaces](https://doi.org/10.68381/jca30021).
   _Journal of Convex Analysis_ 30 (2023), 371–400.
 - <a id="ref-baron-darling"></a>Baron, Jacob D., and R. W. R. Darling.
-  [K-Nearest Neighbor Approximation via the Friend-of-a-Friend Principle](https://arxiv.org/abs/1908.07645).
-  arXiv:1908.07645, Lemma 5.5.
+  [K-Nearest Neighbor Approximation via the Friend-of-a-Friend Principle](https://arxiv.org/abs/1908.07645v4).
+  arXiv:1908.07645v4, 2020, Lemma 5.5.
 - <a id="ref-beeson"></a>Beeson, Michael.
   [A Constructive Version of Tarski's Geometry](https://doi.org/10.1016/j.apal.2015.07.006).
   _Annals of Pure and Applied Logic_ 166 (2015), 1199–1273.
-- <a id="ref-burke"></a>Burke, John R.
-  [A Finite, Feasible, Quantifier-free Foundation for Constructive Geometry](https://arxiv.org/abs/2009.06786).
+- <a id="ref-blaszczyk-fila"></a>Błaszczyk, Piotr, and Marlena Fila.
+  [Cantor on Infinitesimals. Historical and Modern Perspective](https://doi.org/10.18778/0138-0680.2020.09).
+  _Bulletin of the Section of Logic_ 49 (2020), 149–179.
+- <a id="ref-burke"></a>Burke, John.
+  [A Finite, Feasible, Quantifier-Free Foundation for Constructive Geometry](https://arxiv.org/abs/2009.06786).
   arXiv:2009.06786, 2020.
 - <a id="ref-calegari"></a>Calegari, Danny.
   [Hyperbolic Geometry](https://math.uchicago.edu/~dannyc/books/3manifolds/3_manifolds_chapter_2.pdf).
   University of Chicago notes on 3-manifolds, Chapter 2, §1.2.3, equations
   (1.9)–(1.10).
+- <a id="ref-capraro-fritz"></a>Capraro, Valerio, and Tobias Fritz.
+  [On the axiomatization of convex subsets of Banach spaces](https://doi.org/10.1090/S0002-9939-2013-11465-6).
+  _Proceedings of the American Mathematical Society_ 141 (2013), 2127–2135.
+  [Author version](https://arxiv.org/abs/1105.1270), Theorem 9.
 - <a id="ref-chvatal"></a>Chvátal, Vašek.
   [Sylvester-Gallai Theorem and Metric Betweenness](https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-19.html).
   DIMACS Technical Report 2002-19, 2002.
@@ -3195,6 +3237,9 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-demange"></a>Demange, Gabrielle.
   [Majority Relation and Median Representative Ordering](https://doi.org/10.1007/s13209-011-0052-9).
   _SERIEs_ 3 (2012), 95–109.
+- <a id="ref-eguia"></a>Eguia, Jon X.
+  [Foundations of Spatial Preferences](https://haas.berkeley.edu/wp-content/uploads/archive/eguia_fsp.pdf).
+  Manuscript of December 4, 2008, Theorem 4.
 - <a id="ref-escardo-simpson"></a>Escardó, Martín H., and Alex K. Simpson.
   [A Universal Characterization of the Closed Euclidean Interval](https://martinescardo.github.io/papers/lics2001-revised.pdf).
   _Proceedings of the 16th Annual IEEE Symposium on Logic in Computer Science_,
@@ -3237,9 +3282,7 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   [The Factors](https://www.scientologyreligion.org/background-and-beliefs/the-factors.html).
   April 23, 1953.
 - <a id="ref-hubbard-axioms"></a>Hubbard, L. Ron.
-  [The Axioms of Scientology](https://www.scientologyreligion.org/background-and-beliefs/the-axioms-of-scientology.html).
-  In _The Creation of Human Ability_, first published in 1954 as _Scientology:
-  Auditor's Handbook_.
+  [The Axioms of Scientology](https://www.scientologyreligion.org/background-and-beliefs/the-axioms-of-scientology.html). 1954.
 - <a id="ref-huntington-kline"></a>Huntington, Edward V., and J. Robert Kline.
   [Sets of Independent Postulates for Betweenness](https://www.jstor.org/stable/1988957).
   _Transactions of the American Mathematical Society_ 18 (1917), 301–325.
@@ -3274,14 +3317,14 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-liberti-lavor"></a>Liberti, Leo, and Carlile Lavor.
   [Six Mathematical Gems from the History of Distance Geometry](https://doi.org/10.1111/itor.12170).
   _International Transactions in Operational Research_ 23 (2016), 897–920.
+- <a id="ref-mathlib"></a>Macbeth, Heather.
+  [Inner product space derived from a norm](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/OfNorm.lean).
+  Lean mathlib, module `Mathlib.Analysis.InnerProductSpace.OfNorm`, construction
+  `InnerProductSpace.ofNorm`.
 - <a id="ref-mardare"></a>Mardare, Radu, Prakash Panangaden, and Gordon D.
   Plotkin.
   [Free Complete Wasserstein Algebras](https://lmcs.episciences.org/4826).
   _Logical Methods in Computer Science_ 14, no. 3 (2018), article 19.
-- <a id="ref-mathlib"></a>Mathlib contributors.
-  [Inner Product Space Derived from a Norm](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/OfNorm.lean).
-  Lean mathlib, module `Mathlib.Analysis.InnerProductSpace.OfNorm`, construction
-  `InnerProductSpace.ofNorm`.
 - <a id="ref-menger"></a>Menger, Karl.
   [Untersuchungen über allgemeine Metrik](https://doi.org/10.1007/BF01455705).
   _Mathematische Annalen_ 100 (1928), 75–163.
@@ -3293,8 +3336,8 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   University of California, Davis, manuscript of July 16, 1999.
 - <a id="ref-nielsen"></a>Nielsen, Frank, Jean-Daniel Boissonnat, and Richard
   Nock.
-  [Bregman Voronoi Diagrams: Properties, Algorithms and Applications](https://arxiv.org/abs/0709.2196).
-  arXiv:0709.2196, 2007, Lemma 2.
+  [Bregman Voronoi Diagrams: Properties, Algorithms and Applications](https://arxiv.org/abs/0709.2196v1).
+  arXiv:0709.2196v1, 2007, Lemma 2.
 - <a id="ref-ovcharov"></a>Ovcharov, Evgeni Y.
   [Proper Scoring Rules and Bregman Divergences](https://arxiv.org/abs/1502.01178v2).
   arXiv:1502.01178v2, 2015, §2.
@@ -3344,10 +3387,14 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-veblen-young"></a>Veblen, Oswald, and John Wesley Young.
   [_Projective Geometry_, vol. I](https://books.google.com/books?id=zfrNQ9xdMhoC).
   Ginn, 1910.
+- <a id="ref-victor"></a>Victor, Jonathan D., Guillermo Aguilar, and Suniyya A.
+  Waraich.
+  [Ordinal Characterization of Similarity Judgments](https://doi.org/10.46298/mna.12457).
+  _Mathematical Neuroscience and Applications_ 5 (2025), article 1, 1–64.
 - <a id="ref-mathlib-volume"></a>Wang, Weiyi.
   [Volume measure for Euclidean geometry](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/Measure.lean)
   and
-  [Volume of a simplex and its measure](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/MeasureSimplex.lean).
+  [Connect the algebraic definition and measure theory for the volume of a simplex](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/MeasureSimplex.lean).
   Lean mathlib, version 4.36.0 (2026).
 - <a id="ref-zaslavsky"></a>Zaslavsky, Thomas.
   [Perpendicular Dissections of Space](https://arxiv.org/abs/1001.4435).
