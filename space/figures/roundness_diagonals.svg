@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 660 242" role="img" aria-labelledby="title desc">
+  <title id="title">The diagonal of one square is the side of the next</title>
+  <desc id="desc">A blue square of side 1 has a green diagonal of length d. The same green segment is a side of a tilted square whose orange diagonal spans two unit lengths.</desc>
+  <style>
+    text { font: bold 20px "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .blue { fill: #1d4ed8; }
+    .green { fill: #0f766e; font-style: italic; }
+    .orange { fill: #b45309; }
+  </style>
+  <rect width="660" height="242" fill="white"/>
+  <g transform="translate(120 75)">
+    <rect width="105" height="105" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+    <path d="M0 105L105 0" stroke="#0f766e" stroke-width="4"/>
+    <text class="blue" x="52.5" y="-10">1</text>
+    <text class="blue" x="-15" y="59">1</text>
+    <text class="green" x="67" y="74">d</text>
+  </g>
+  <g transform="translate(480 121)">
+    <path stroke="#cbd5e1" stroke-width="1.6" d="M-105 -105H105V105H-105Z M0 -105V-32 M0 0V105"/>
+    <rect width="105" height="105" fill="#eff6ff"/>
+    <path d="M0 0V105H105V0" stroke="#1d4ed8" stroke-width="2.2"/>
+    <path d="M0 105L-105 0L0 -105L105 0Z" stroke="#0f766e" stroke-width="3.5"/>
+    <path d="M-105 0H105" stroke="#b45309" stroke-width="4"/>
+    <text class="orange" y="-11" x="0">2</text>
+    <text class="green" x="67" y="74">d</text>
+  </g>
+</svg>

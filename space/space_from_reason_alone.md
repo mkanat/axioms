@@ -2101,56 +2101,89 @@ out. That's why this principle is called "flatness."
 _Note: From this point forward, Part V was written by GPT-6.3 Astra and has not
 yet been edited._
 
-Now look at the square in Figure 53. We put M halfway between C and D. Is M
-equally similar to B and R?
+How do we know that a circle has to be round?
 
-![In square BCRD, M is halfway along the blue diagonal CD. The dashed diagonal BR passes through M.](figures/roundness_square.svg)
+First off, what is a circle? Well, just to simplify this for our explanation, to
+draw a circle, you pick a point on some flat plane and then draw all the points
+that are a specific distance from that point.
 
-_Figure 53: Is M halfway between B and R, too?_
+That all sounds normal, but what if we change our definition of "distance?"
 
-We could answer that by looking at where the diagonals cross. But what if we
-only knew what C and D thought about B and R?
+Ordinarily, to find the distance between two points, we square the horizontal
+and vertical distances, add the squares together, and take the square root.
 
-Ask C. It's equally similar to B and R, because $BC$ and $CR$ are sides of our
-square. How about D? Same answer. So by Agreement ([Section 29]), $(C,D)$ has to
-give us that answer, too. And M is right at the mark for $(C,D)$. So $BM = MR$.
+![Two points are 4 units apart horizontally and 3 vertically. The square root of 4 squared plus 3 squared is the square root of 25, or 5.](figures/ordinary_distance.svg)
 
-In general, if P and Q are each equally similar to A and B, their midpoint has
-to be equally similar to A and B, too.
+_Figure 53: The old Pythagorean Theorem._
 
-You might wonder why we call that "Roundness." What does it have to do with the
-shape of a circle?
+So if you draw a circle using that rule, it looks like this:
 
-Well, there's a way of measuring distances called the $L_4$ metric. If you draw
-a "circle" (everything equally far from one point) using that rule, you get
-something that looks like a square with very rounded corners. You can still
-double a triangle and have all three sides come out exactly twice as long. So it
-passes our test for Flatness. But watch what happens to Agreement.
+![An ordinary circle with its center marked.](figures/roundness_circle.svg)
 
-Look at the green curve in Figure 54. It's called a _bisector_. It shows all the
-places in the drawing equally far from A and B, using this way of measuring
-distances.
+_Figure 54: A circle drawn using squares and a square root._
 
-![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
+What if instead we raised the horizontal and vertical distances to the _fourth_
+power, added the results together, and took the fourth root? That would make a
+"circle" look like this:
 
-_Figure 54: P and Q are each equally similar to A and B. Their midpoint M is
-more similar to A._
+![A circle drawn using fourth powers looks like a square with rounded corners.](figures/roundness_square.svg)
 
-Go exactly halfway from P to Q. Where are you? _Off the curve_! M is closer to
-A. If we put the mark for $(P,Q)$ there, the Collection disagrees with _both_ of
-its members.
+_Figure 55: A circle drawn using fourth powers and a fourth root._
 
-![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
+If we measure the sides of an equilateral triangle that way and then shrink it
+by half, it's still an equilateral triangle. So Flatness doesn't solve this.
+What _does_ prevent circles in our universe from looking like that? It's this
+rule:
 
-_Figure 55: Ask the same question in ordinary Euclidean space._
+**Roundness**: If P and Q are each equally similar to A and B, then $(P,Q)$ is
+equally similar to A and B.
 
-Here the bisector is a straight line. Pick P and Q anywhere on it and their
-midpoint will still be on it. So P, Q and $(P,Q)$ all give us the same answer,
-"equally similar."
+![P and Q are each equally far from A and B. The mark for (P,Q) is also equally far from A and B.](figures/roundness_comparison.svg)
 
-Think about how little the Observer had to know about geometry to rule out
-Figure 54. When we stated Agreement, we were talking about whether a banana and
-a date were more like an apple or a zebra!
+_Figure 56: If P and Q are each equally similar to A and B, so is $(P,Q)$._
+
+Basically, this says that if two points are equally far from A and B, their
+midpoint must be, too. The
+[formal proof](formalized.md#40-proof-of-roundness-paper-43-t6) explains how our
+axioms force this.
+
+#### 43.1 Preventing Our Rounded Square
+
+How does Roundness prevent a circle from looking like our fourth-power rounded
+square from before? Let's draw them side by side. In each drawing, call the
+center P. Put A at the top. To find B, go diagonally up and to the right from P.
+On the rounded square, that takes us to the "corner."
+
+![An ordinary circle on the left and a rounded square on the right. In both, A is directly above P and B is diagonally up and to the right of P.](figures/roundness_top_corner.svg)
+
+_Figure 57: An ordinary circle and a fourth-power rounded square, side by side._
+
+The center P is equally far from A and B. Where else could we put a point that's
+equally far from A and B?
+
+Well, how about right between them? Let's call that point Q.
+
+![A line joins A and B in each drawing. Q is halfway along that line.](figures/roundness_midpoint_q.svg)
+
+_Figure 58: In both drawings, $QA = QB$._
+
+All good so far. But now put M halfway between P and Q.
+
+![In each drawing the dashed line joins P to Q. The orange point M is halfway along it.](figures/roundness_midpoint_m.svg)
+
+_Figure 59: M is halfway between P and Q._
+
+By Roundness, M has to be equally far from A and B. In other words, $MA = MB$
+must be true.
+
+Well, we know that $PA = PB$, because that's how we defined "a circle." Let's
+call the length of $PA$ 1. How long are $MA$ and $MB$?
+
+![Q is halfway between A and B, and M is halfway between P and Q. On the left, MA and MB are both about 0.600. On the right, MA is about 0.543 and MB is about 0.651.](figures/roundness_corner.svg)
+
+_Figure 60: Length measurements._
+
+So you can see, circles in our universe must be round.
 
 ### 44. Betweenness
 
@@ -2162,7 +2195,7 @@ Are you more similar to $(A,C)$ or to $(B,(A,C))$?
 
 ![A and C are closer to the green circle for (A,C). B is closer to the orange circle for (B,(A,C)). The dashed line is the bisector of the two marks.](figures/betweenness_agreement.svg)
 
-_Figure 56: A and C agree. Does B agree with them?_
+_Figure 61: A and C agree. Does B agree with them?_
 
 The green circle is $(A,C)$. The orange circle is $(B,(A,C))$, halfway from B to
 the green circle.
@@ -2171,10 +2204,10 @@ Which circle is closer to A? The green one. How about C? Also the green one. But
 B is closer to the orange one!
 
 Could that happen if B were on the straight line between A and C? Look at the
-dashed line. It's the bisector of the two marks, just like the one we saw in
-[Section 43]. Everything on the green circle's side is closer to the green
-circle. A and C are both on that side. How could you go straight from A to C and
-ever get over to the orange circle's side?
+dashed line. It's the _bisector_ of the two marks. Every point on it is equally
+far from both marks. Everything on the green circle's side is closer to the
+green circle. A and C are both on that side. How could you go straight from A to
+C and ever get over to the orange circle's side?
 
 **Betweenness**: B is between A and C if it agrees with A and C every time they
 both favor the same Collection.
@@ -2202,10 +2235,10 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 57: Consider each of the three Entities together with the same fourth
+_Figure 62: Consider each of the three Entities together with the same fourth
 Entity._
 
-Put a finger on each of A, B, and C in Figure 57. Move all three halfway toward
+Put a finger on each of A, B, and C in Figure 62. Move all three halfway toward
 D. Where did you end up? On the three open circles. By Flatness, we've cut both
 $AB$ and $AC$ in half, so the shorter one is still shorter. If they had been
 equal, they'd still be equal.
@@ -2222,7 +2255,7 @@ If I tell you how long $AB$ and $BD$ are, can you tell me how long $AD$ is?
 
 ![B is halfway between A and C. The two drawings agree on AB and BD. D is closer to A on the left and equally similar to A and C on the right.](figures/pythagoras_perpendicular.svg)
 
-_Figure 58: The blue and red lengths stayed the same. What happened to the two
+_Figure 63: The blue and red lengths stayed the same. What happened to the two
 green lengths?_
 
 Well, which picture did I draw? There's one decision from [Section 14] I haven't
@@ -2234,11 +2267,11 @@ can make a Euclidean drawing of those decisions. Once you've drawn it, all you
 need is a pair of scissors.
 
 Cut out four copies of the triangle ABD on the right. Arrange them inside a
-square, as in the picture on the left in Figure 59.
+square, as in the picture on the left in Figure 64.
 
 ![Four white copies of triangle ABD leave a green square of side AD. Rearranging the same triangles in the same space leaves a blue square of side AB and a red square of side BD.](figures/pythagoras_squares.svg)
 
-_Figure 59: How much of the big square did we leave uncovered?_
+_Figure 64: How much of the big square did we leave uncovered?_
 
 Each side of the green square is $AD$. How do we know it's a square? Look at any
 corner of the green part. The two angles of the white triangles there are the
@@ -2260,7 +2293,7 @@ What's interesting is that we get this result in the
 [formal proof](formalized.md#25-proof-of-the-parallelogram-identity) even
 _before_ we've finished proving that we can draw the space.
 
-In fact, we find out something that holds in _both_ pictures in Figure 58. As
+In fact, we find out something that holds in _both_ pictures in Figure 63. As
 long as B is halfway between A and C, here's what the
 [**parallelogram identity**](formalized.md#37-proof-of-the-perpendicular-point-and-shared-center-t6)
 tells us about the two green lengths.
@@ -2280,7 +2313,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 ![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
 
-_Figure 60: Going through B takes two units in both pictures._
+_Figure 65: Going through B takes two units in both pictures._
 
 Could I have decided it was _three_ units from A to C?
 
@@ -2396,7 +2429,7 @@ lengths are tied in the same ordering.
 
 #### 52.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 61. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 66. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
 No. We know from [Section 47] that going from A to C by way of B takes us
@@ -2405,7 +2438,7 @@ We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 61: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 66: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
@@ -2414,7 +2447,7 @@ add their areas, because a line has no area.
 #### 52.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 61. We've covered up exactly the same amount of each line,
+blue parts of Figure 66. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
@@ -2428,14 +2461,14 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 62: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 67: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
 #### 52.5 The Whole Is Greater Than the Part
 
-Look at Figure 61 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 66 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
 be in the same place ([Section 48]). So $AB < AC$, and going the other way,
 $BC < AC$.
@@ -2465,7 +2498,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 ![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
 
-_Figure 63: What shape is the little blue triangle?_
+_Figure 68: What shape is the little blue triangle?_
 
 The little blue triangle is exactly the same shape as the big one. Both have two
 equal sides, and they share the angle at A.
@@ -2491,12 +2524,12 @@ _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
 turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 64. They even
+Collections of five points can give us the whole picture in Figure 69. They even
 put C between A and B for us.
 
 ![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
 
-_Figure 64: A different triangle. Exactly the same division of the line._
+_Figure 69: A different triangle. Exactly the same division of the line._
 
 Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
 You get the Golden Ratio again!
@@ -2626,7 +2659,6 @@ haven't decided in advance that T is on the line.
 [Section 40]: #40-symmetry
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness
-[Section 43]: #43-roundness
 [Section 44]: #44-betweenness
 [Section 46]: #46-the-pythagorean-theorem
 [Section 47]: #47-the-triangle-inequality

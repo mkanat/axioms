@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 660 220" role="img" aria-labelledby="title desc">
+  <title id="title">Roundness</title>
+  <desc id="desc">The two blue lines from P to A and B are equal, as are the two from Q. The orange mark for (P,Q) lies halfway between P and Q. Its two orange lines to A and B are equal too.</desc>
+  <style>
+    text { font: bold 18px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    circle { stroke: white; stroke-width: 1.6; }
+    .blue { fill: #1d4ed8; }
+    .orange { fill: #b45309; }
+  </style>
+  <rect width="660" height="220" fill="white"/>
+  <g transform="translate(330 0)">
+    <path d="M0 32V156" stroke="#94a3b8" stroke-dasharray="4 5" stroke-width="2"/>
+    <g stroke="#1d4ed8">
+      <path d="M-180 188L0 32L180 188 M-180 188L0 156L180 188" stroke-width="3"/>
+      <g stroke-width="2">
+        <path d="M-6 0H6" transform="translate(-90 110) rotate(49.09)"/>
+        <path d="M-6 0H6" transform="translate(90 110) rotate(-49.09)"/>
+        <path d="M-2.5 -5.5V5.5 M2.5 -5.5V5.5" transform="translate(-90 172) rotate(-10.08)"/>
+        <path d="M-2.5 -5.5V5.5 M2.5 -5.5V5.5" transform="translate(90 172) rotate(10.08)"/>
+      </g>
+    </g>
+    <g stroke="#b45309">
+      <path d="M-180 188L0 94L180 188" stroke-width="3.5"/>
+      <g stroke-width="2">
+        <path d="M-5 -5.5V5.5 M0 -5.5V5.5 M5 -5.5V5.5" transform="translate(-90 141) rotate(-27.57)"/>
+        <path d="M-5 -5.5V5.5 M0 -5.5V5.5 M5 -5.5V5.5" transform="translate(90 141) rotate(27.57)"/>
+      </g>
+    </g>
+    <circle cx="-180" cy="188" r="6" fill="#111827"/>
+    <circle cx="180" cy="188" r="6" fill="#111827"/>
+    <circle cy="32" r="6" class="blue"/>
+    <circle cy="156" r="6" class="blue"/>
+    <circle cy="94" r="7" class="orange"/>
+    <text x="-180" y="210">A</text>
+    <text x="180" y="210">B</text>
+    <text y="19" class="blue">P</text>
+    <text y="179" class="blue">Q</text>
+    <text x="35" y="94" class="orange">(P,Q)</text>
+  </g>
+</svg>

@@ -1,24 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="180" viewBox="0 0 660 220" role="img" aria-labelledby="title desc">
-  <title id="title">The diagonals of a square</title>
-  <desc id="desc">M is halfway between opposite corners C and D of square BCRD. The other diagonal joins B to R through M.</desc>
-  <style>
-    text { font: bold 18px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
-    path { fill: none; stroke-linecap: round; }
-    circle { stroke: white; stroke-width: 1.5; }
-  </style>
-  <rect width="660" height="220" fill="white"/>
-  <rect x="250" y="30" width="160" height="160" fill="#eff6ff" stroke="#475569" stroke-width="2.4"/>
-  <path d="M250 30L410 190" stroke="#1d4ed8" stroke-width="3"/>
-  <path d="M286 74L294 66 M366 154L374 146" stroke="#1d4ed8" stroke-width="2"/>
-  <path d="M250 190L410 30" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 5"/>
-  <circle cx="250" cy="30" r="5.5" fill="#1d4ed8"/>
-  <circle cx="410" cy="190" r="5.5" fill="#1d4ed8"/>
-  <circle cx="250" cy="190" r="5.5" fill="#b45309"/>
-  <circle cx="410" cy="30" r="5.5" fill="#b45309"/>
-  <circle cx="330" cy="110" r="5.5" fill="#111827"/>
-  <text x="235" y="28">D</text>
-  <text x="425" y="28">R</text>
-  <text x="235" y="204">B</text>
-  <text x="425" y="204">C</text>
-  <text x="330" y="93">M</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="167" viewBox="0 0 660 184" role="img" aria-labelledby="title desc">
+  <title id="title">A circle using fourth powers</title>
+  <desc id="desc">The blue outline looks like a square with rounded corners. Every point on it is the same distance from the center using fourth powers and a fourth root.</desc>
+  <rect width="660" height="184" fill="white"/>
+  <path d="M408.00,92.00 408.00,98.50 407.98,105.00 407.92,111.48 407.76,117.92 407.42,124.26 406.83,130.41 405.89,136.27
+      404.56,141.71 402.82,146.61 400.69,150.91 398.25,154.56 395.59,157.59 392.56,160.25 388.91,162.69 384.61,164.82
+      379.71,166.56 374.27,167.89 368.41,168.83 362.26,169.42 355.92,169.76 349.48,169.92 343.00,169.98 336.50,170.00
+      330.00,170.00 323.50,170.00 317.00,169.98 310.52,169.92 304.08,169.76 297.74,169.42 291.59,168.83 285.73,167.89
+      280.29,166.56 275.39,164.82 271.09,162.69 267.44,160.25 264.41,157.59 261.75,154.56 259.31,150.91 257.18,146.61
+      255.44,141.71 254.11,136.27 253.17,130.41 252.58,124.26 252.24,117.92 252.08,111.48 252.02,105.00 252.00,98.50
+      252.00,92.00 252.00,85.50 252.02,79.00 252.08,72.52 252.24,66.08 252.58,59.74 253.17,53.59 254.11,47.73
+      255.44,42.29 257.18,37.39 259.31,33.09 261.75,29.44 264.41,26.41 267.44,23.75 271.09,21.31 275.39,19.18
+      280.29,17.44 285.73,16.11 291.59,15.17 297.74,14.58 304.08,14.24 310.52,14.08 317.00,14.02 323.50,14.00
+      330.00,14.00 336.50,14.00 343.00,14.02 349.48,14.08 355.92,14.24 362.26,14.58 368.41,15.17 374.27,16.11
+      379.71,17.44 384.61,19.18 388.91,21.31 392.56,23.75 395.59,26.41 398.25,29.44 400.69,33.09 402.82,37.39
+      404.56,42.29 405.89,47.73 406.83,53.59 407.42,59.74 407.76,66.08 407.92,72.52 407.98,79.00 408.00,85.50Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6"/>
+  <circle cx="330" cy="92" r="5.5" fill="#111827" stroke="white" stroke-width="1.5"/>
 </svg>

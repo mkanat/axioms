@@ -3139,8 +3139,8 @@ characterizes inner product norms by the homogeneity of this relation. See also
 [Hao and Wu](#ref-hao-wu), §1. [Panda and Kapoor](#ref-panda-kapoor), Corollary
 1.3, and [Bankston and McCluskey](#ref-bankston-mccluskey), Corollary 5.2, give
 closely related characterizations by convexity of equidistance sets in normed
-spaces. In Figure 54 the failure is visible in just two points of one bisector
-whose arithmetic midpoint leaves it.
+spaces. In Figure F8 two points lie on one bisector, but their arithmetic
+midpoint lies off it.
 
 Those characterizations start with a normed vector space. Agreement constrains
 only permissible answers. We must derive a norm and extend the dyadic

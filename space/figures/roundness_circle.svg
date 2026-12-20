@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="167" viewBox="0 0 660 184" role="img" aria-labelledby="title desc">
+  <title id="title">An ordinary circle</title>
+  <desc id="desc">The blue circle shows the points at a fixed distance from the center using squares and a square root.</desc>
+  <rect width="660" height="184" fill="white"/>
+  <circle cx="330" cy="92" r="78" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6"/>
+  <circle cx="330" cy="92" r="5.5" fill="#111827" stroke="white" stroke-width="1.5"/>
+</svg>
