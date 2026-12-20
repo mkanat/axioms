@@ -165,6 +165,10 @@ their size are proposals for what the Observer does.
 
 ## How could we tell?
 
+[One release](one_release.md) and a second tick can distinguish this Rule from
+seven others. A [small first fall](two_changes.md) also lets us test it without
+setting a particular separation in ruler gaps.
+
 [Measurements at three distances](testing_the_count.md) can test the jumps
 without a value for $h$. They can sometimes tell us how many gaps span a
 separation. We have yet to determine that number for a laboratory source.

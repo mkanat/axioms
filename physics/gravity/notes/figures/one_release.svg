@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="283" viewBox="0 0 640 283" role="img" aria-labelledby="title desc">
+  <title id="title">Three Rules agree at the first tick</title>
+  <desc id="desc">The first step is four thirteenths of a gap in all three trials. The second step repeats the first and adds a pull. With the present pair, the addition is stronger. With the recorded pair it is unchanged. With refinement it is weaker.</desc>
+  <defs>
+    <style>
+      text {font:15px "Liberation Sans",sans-serif;fill:#425774}
+      .rule {font-weight:bold;fill:#233b58}
+      .answer {font-weight:bold;fill:#036553}
+    </style>
+    <circle id="start" r="5" fill="#fff" stroke="#425774" stroke-width="2"/>
+  </defs>
+  <rect width="640" height="283" rx="8" fill="white"/>
+  <path d="M52 37H598" stroke="#8ba0b7" stroke-width="1.5"/>
+  <use href="#start" x="52" y="37"/><use href="#start" x="598" y="37"/>
+  <text x="52" y="24" text-anchor="middle" class="rule">A</text>
+  <text x="325" y="24" text-anchor="middle">One and a half ruler gaps</text>
+  <text x="598" y="24" text-anchor="middle" class="rule">B</text>
+  <path d="M52 46V78M164 82V254M276 123V254M388 123V254" stroke="#a8b7c9" stroke-dasharray="4 4" fill="none"/>
+  <path d="M52 82H164" stroke="#315e99" stroke-width="5"/>
+  <use href="#start" x="52" y="82"/><circle cx="164" cy="82" r="5.5" fill="#315e99"/>
+  <text x="181" y="87" class="rule">First step for all three</text>
+  <text x="15" y="116" class="rule">Second step</text>
+  <text x="220" y="116" text-anchor="middle">Repeated</text>
+  <text x="332" y="116" text-anchor="middle" class="answer">Added</text>
+  <g transform="translate(0 148)">
+    <text x="15" y="5" class="rule">Present pair</text>
+    <path d="M164 0H276" stroke="#9baec6" stroke-width="5"/>
+    <path d="M276 0H480.202" stroke="#087762" stroke-width="5"/>
+    <use href="#start" x="164"/>
+    <path d="M276 -6V6" stroke="#344961" stroke-width="1.7"/>
+    <circle cx="480.202" r="5.5" fill="#087762"/>
+    <text x="494.202" y="5" class="answer">stronger</text>
+  </g>
+  <g transform="translate(0 201)">
+    <text x="15" y="5" class="rule">Recorded pair</text>
+    <path d="M164 0H276" stroke="#9baec6" stroke-width="5"/>
+    <path d="M276 0H388.000" stroke="#087762" stroke-width="5"/>
+    <use href="#start" x="164"/>
+    <path d="M276 -6V6" stroke="#344961" stroke-width="1.7"/>
+    <circle cx="388.000" r="5.5" fill="#087762"/>
+    <text x="402.000" y="5" class="answer">same</text>
+  </g>
+  <g transform="translate(0 254)">
+    <text x="15" y="5" class="rule">Refinement</text>
+    <path d="M164 0H276" stroke="#9baec6" stroke-width="5"/>
+    <path d="M276 0H342.051" stroke="#087762" stroke-width="5"/>
+    <use href="#start" x="164"/>
+    <path d="M276 -6V6" stroke="#344961" stroke-width="1.7"/>
+    <circle cx="342.051" r="5.5" fill="#087762"/>
+    <text x="356.051" y="5" class="answer">weaker</text>
+  </g>
+</svg>

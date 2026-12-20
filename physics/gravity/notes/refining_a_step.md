@@ -135,6 +135,70 @@ an isolated pair survives. This proposal leaves open the problem of sustained
 shrinking of nearly circular orbits. It also requires retaining a growing
 history and a way of handling coincident destinations.
 
+## Could an arbitrarily old position still matter?
+
+Yes. We can even make an earlier move **toward** the probe reduce its first free
+step.
+
+Hold two Entities at separation $R$ from their first record until release $k$
+ticks later, with $k\ge 2$. Keep the center fixed. Call the first free step of
+one Entity $a$. Consider a small enough fall that $0<a\le R/8$. We can do the
+following test without knowing the size $h$ of a ruler gap.
+
+At release the oldest comparison uses $L=2^k$ subdivisions per gap. Write $m$
+for the count it takes to cover $R$. From the cancellation above,
+
+$$
+\frac aR=\phi(m/L),\qquad
+\phi(q)=\frac1{q^3+q}.
+$$
+
+**We can recover $m$ from the fall.** Test integers in increasing order until
+$a/R$ is at least the proposed fraction. Each test compares two integer
+multiples of recorded lengths. The fractions decrease strictly to zero. If we
+pass the answer without a tie, the refinement proposal already fails.
+
+Now repeat the preparation with the same number of records. Change just the
+oldest separation to
+
+$$
+S=\frac{m-1}{m}R.
+$$
+
+Both pairs have the same positions and previous steps on release. The
+[Rules that consult only those two readings](one_release.md) have to give the
+same answer again.
+
+For refinement the new count at age $k$ is exactly $m-1$. Indeed,
+$m-1<LR/h\le m$. Multiply through by $(m-1)/m$. We get
+
+$$
+m-2+1/m < LS/h\le m-1.
+$$
+
+Here the minimum of two parts is harmless. The small first fall gives $m/L>7/4$,
+so $m\ge 8$ and even the coarser count is at least four.
+
+What improvement does a record supply at age $k$? If its count is even, the
+previous comparison in twice as large units already gave the same estimate. If
+odd, the previous estimate was one subdivision longer. The adjacent counts have
+opposite parity.
+
+| Original count | Oldest record at $R$ | Oldest record at $S$ | New step divided by $R$ |
+| -------------- | -------------------- | -------------------- | ----------------------- |
+| Even           | No improvement       | Adds an improvement  | $\phi((m-1)/L)$         |
+| Odd            | Adds an improvement  | No improvement       | $\phi((m+1)/L)$         |
+
+For example, hold at $9/4$ gaps with $k=2$. The count is nine. Change only the
+oldest separation to two gaps. The first step falls from $64/873$ of the line to
+$8/145$. In either row the fraction stays positive and below a half, so the two
+proposed destinations remain distinct.
+
+[OlderRecord.lean](checks/OlderRecord.lean) checks the count and both directions
+of the effect. The calculation assumes that the two preparations begin with
+their first retained records. An unknown history before the preparation may
+contribute too.
+
 ## Checking the two preparations
 
 ```python

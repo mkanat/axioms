@@ -13,6 +13,10 @@ marks. We can also make a prediction about
 duration of a tick. The absolute pull of a laboratory source remains an open
 question.
 
+We can distinguish [eight proposals with one release](one_release.md) by
+watching the same Entity for two ticks. For a small enough fall, there is also a
+[comparison with no known ruler gap](two_changes.md).
+
 What if the [first ruler represents one](original_ruler.md)? Comparing motion
 over different numbers of marks gives us a way to choose between the ratio and
 the share under an additional physical hypothesis. With that choice we can
