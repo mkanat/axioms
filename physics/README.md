@@ -3,7 +3,8 @@
 ## Gravity from Similarity
 
 [Read the paper](gravity_from_similarity.md) ·
-[PDF](gravity_from_similarity.pdf) · [TeX](gravity_from_similarity.tex)
+[PDF](gravity_from_similarity.pdf) · [TeX](gravity_from_similarity.tex) ·
+[Research notes](gravity/)
 
 Release three points from rest. A moment later every pair is closer together.
 Can you tell that anything happened if all you can ask about is the three
