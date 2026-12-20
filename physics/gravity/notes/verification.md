@@ -103,6 +103,66 @@ journal's author order with family names checked against the preprint. The
 published PDF supplied An's article number 11425. The entries preserve the names
 Jürg Dual and Mika A. Sillanpää.
 
+## The turn and shrinkage of an orbit
+
+The [orbital test](orbit_and_shape.md) uses two additional sources. The
+[bibliography](references.bib) contains the full entries.
+
+- [Kramer et al. (2006)](https://arxiv.org/pdf/astro-ph/0609417#page=21) report
+  the ratio of the projected axes. See
+  [their source](https://arxiv.org/src/astro-ph/0609417), `ksm+06.tex`, lines
+  354–364, 901–902 and 919. We used the ratio without using the masses derived
+  from the timing model.
+- [Maia et al. (2017)](https://arxiv.org/pdf/1705.07934#page=3) give the leading
+  Burke–Thorne reaction. See [their source](https://arxiv.org/src/1705.07934),
+  `SOpaper.tex`, lines 160–170 for a single body and 510–514 for relative
+  motion.
+
+For the leading advance, projected orbit, inclination and two reductions of the
+period change, see the [2021 Kramer source](https://arxiv.org/src/2112.06795v2)
+above at lines 685, 990–1008 and 1117–1143. For the emitted power, eccentricity
+dependence and Hulse–Taylor check, see the
+[Will source](https://arxiv.org/src/1403.7377v1) at lines 4604–4633, 4980–5003
+and 5160–5168. The [ruler test](ruler_limit.md) uses the
+[Herbst preprint](https://arxiv.org/src/2611.08619v1), lines 142, 172, 823–824
+and the fifteen plotted points checked above.
+
+### Verification of the two additional papers
+
+We checked the existing timing papers first, then the earlier Double Pulsar
+measurement and the leading reaction formula. Both new lookups used INSPIRE-HEP,
+Scholar, Crossref, DataCite and arXiv. INSPIRE-HEP, DataCite and arXiv returned
+both records. Scholar gave no usable record. PubMed also returned Kramer.
+Crossref returned Maia and resolved Kramer in a separate lookup by journal DOI.
+Paperclip gave both abstracts and numbered texts. We checked the arXiv LaTeX for
+both papers. The PDFs came from arXiv for Kramer and the UNESP repository for
+Maia. The source files covered the cited claims, so no further retrieval was
+needed.
+
+We proofread both entries against the title pages. The journal record supplied
+all fifteen names for Kramer. The byline resolves one index's “Krämer” to
+“Kramer”. We retained the accent in Natália Maia and protected the series number
+in the title.
+
+From the repository root the [first check](checks/orbit_and_shape.py) compares
+the orbital work and outgoing power by numerical integration. It also computes
+the rate predictions and gold-sphere limit. The
+[second check](checks/rounded_orbit.py) follows the proposed steps over one
+orbit for each of four artificial pairs.
+
+```sh
+python3 physics/gravity/notes/checks/orbit_and_shape.py
+python3 physics/gravity/notes/checks/rounded_orbit.py 64 640 6400 64000
+```
+
+To check the [work derivative and the three releases](checks/SidewaysStep.lean)
+in the space paper's Lean environment, run
+
+```sh
+cd space/lean/ReasonSpace
+lake env lean ../../../physics/gravity/notes/checks/SidewaysStep.lean
+```
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

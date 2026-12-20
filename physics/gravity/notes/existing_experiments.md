@@ -23,6 +23,12 @@ compact groups under the assumptions in the linked tests. A successful
 laboratory comparison cannot undo a failed orbital prediction. The inverse
 square remains useful as a measured approximation.
 
+The [next proposal](orbit_and_shape.md) gives a connection between the turn of
+an orbit and its shortening. The Double Pulsar passes that check. The
+[gold-sphere measurement](ruler_limit.md) rules out using the same ruler for
+both roles in that proposal with a Planck tick and distinct material Entities in
+each atom.
+
 ## Does putting something in the way weaken the pull?
 
 **This one has been tried.** At ETH Zürich, two rotating tungsten bars made a

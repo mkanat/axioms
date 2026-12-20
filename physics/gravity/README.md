@@ -6,6 +6,8 @@
 
 ## Research Notes
 
+[Can the turn of an orbit tell us how fast it shrinks?](notes/orbit_and_shape.md)
+·
 [Which gravity Rules have we ruled out or set aside?](notes/existing_experiments.md#which-rules-are-we-still-pursuing)
 · [Research notes on experimental tests](notes/experimental_benchmarks.md) ·
 [Could gravity come from the creation of the present?](notes/gravity_and_the_present.md)
