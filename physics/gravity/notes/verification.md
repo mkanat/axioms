@@ -178,6 +178,17 @@ files. The graph in the first note shows the integrated time from 25 Hz to each
 frequency minus the corresponding time for constant $K$ with the same first
 interval.
 
+The [follow-up](four_doublings.md) uses the same files. The
+[later fit](checks/GW170817.md#two-more-doublings) uses a separate 16-second
+record with two-second tapers. For each earlier 128-second noise block it uses
+the first 16 seconds. The [projection comparison](projection_test.md) also has a
+[standalone interval calculation](checks/projection_bounds.py) using only the
+Python standard library. From the repository root, run
+
+```sh
+python3 physics/gravity/notes/checks/projection_bounds.py
+```
+
 We checked [Abbott et al. (2019)](https://arxiv.org/pdf/1811.00364#page=2) to
 see what the published phase tests could tell us. See
 [the source](https://arxiv.org/src/1811.00364) in `main_PRL_Resub2.tex`, lines
@@ -196,6 +207,77 @@ measurement or the physical hypotheses. Run from the repository root with
 cd space/lean/ReasonSpace
 lake env lean ../../../physics/gravity/notes/checks/FrequencySweep.lean
 ```
+
+## The second recording
+
+For the [second event](second_recording.md) we used Livingston's 4096-second,
+4096 Hz file from the [GW190425 release](https://doi.org/10.7935/qf3a-3z67). The
+[code and results](checks/GW190425.md) give the direct download link, check the
+file by SHA-256 and run the same searches with data and noise estimates from
+that file alone. We kept the two bands from GW170817. We chose the
+one-tenth-second window for describing the recovery trials after seeing the
+passage times. We report all trials.
+
+The data for both tests come from the
+[Gravitational Wave Open Science Center](https://gwosc.org/acknowledgement/), a
+service of the LIGO Scientific Collaboration, the Virgo Collaboration and the
+KAGRA Collaboration. We consulted the following three papers.
+
+| Paper                                                                       | What we checked                                                                                   | Location                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [R. Abbott et al., first and second runs](https://arxiv.org/abs/1912.11716) | Availability of cleaned GW170817 data and sampling rates                                          | [Source](https://arxiv.org/src/1912.11716), `paper.tex`, lines 1964–1965 and 1990–1991 |
+| [R. Abbott et al., third run](https://arxiv.org/abs/2302.03676)             | Strain files and data quality information                                                         | [Source](https://arxiv.org/src/2302.03676), `data.tex`, lines 6–11 and 79–81           |
+| [B. P. Abbott et al., GW190425](https://arxiv.org/pdf/2001.01761#page=7)    | Detector coverage, disturbance about a minute before coalescence and treatment of the disturbance | Sections 2 and 4, PDF pages 7–8, numbered text lines 51, 53, 71 and 134                |
+
+For each paper we checked INSPIRE-HEP, Scholar, Crossref, DataCite and arXiv in
+that order. Scholar gave no usable record. Crossref needed a second lookup by
+DOI for the first paper. The other indexes returned all three. Paperclip
+supplied abstracts and numbered texts. We checked the first two papers against
+the arXiv LaTeX and the PDFs from OpenAlex and
+[KU Leuven](https://lirias.kuleuven.be/retrieve/827bfeec-01d8-412b-b581-67916f7868e0).
+The GW190425 arXiv submission contained only a PDF. Its text and title page were
+sufficient for the checks.
+
+The [bibliography](references.bib) follows the printed titles and first authors,
+with abbreviated collaboration bylines. We did not verify every member. The
+first paper prints R. Abbott. The third-run paper was published on July 28, 2023
+in the August issue.
+
+## Comparing earlier turns
+
+The [proposal](round_trip.md) uses a known coefficient as a clue. We checked
+[Blanchet, Damour and Iyer (1995)](https://arxiv.org/pdf/gr-qc/9501029#page=29)
+in their [LaTeX](https://arxiv.org/src/gr-qc/9501029), file `9501029.tex`, lines
+1843–1860 and 2027–2048. Equations (4.14) and (4.15) give the history integral
+and the $4\pi$ contribution to the radiated power.
+[Equation (4.26)](https://arxiv.org/pdf/gr-qc/9501029#page=31) gives the
+opposite sign in the time per unit of their frequency variable. The
+[squared differences and round trips](return_calculation.md) are our proposed
+construction.
+
+For this paper INSPIRE-HEP, Scholar, Crossref, DataCite, arXiv and PubMed were
+queried in that order. Only Scholar gave no usable entry. Paperclip provided the
+abstract and numbered text. The arXiv source and PDF were sufficient for the
+equations. We checked the spelling of waveform, the hyphens in
+second-post-Newtonian and all three authors against the title page and
+[journal entry](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.51.5360).
+The [full entry](references.bib) uses the page range from
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/10018299/).
+
+The [return check](checks/round_trip.py) tests a finite sum against the analytic
+limit with a bound on the omitted terms. It checks the slope estimates and
+repeats the timing calculation at two integration resolutions. From the
+repository root run
+
+```sh
+python3 physics/gravity/notes/checks/round_trip.py
+```
+
+The [middle comparison](checks/GW170817.md#a-separate-search-from-50-to-200-hz)
+uses 32 seconds from the same GW170817 data. The
+[check of the outer bands](checks/returns.md) uses the files listed above and
+includes the fits to GW190425. All the fits and numerical comparisons in these
+notes are our own.
 
 ## Individual ion comparisons
 

@@ -32,6 +32,18 @@ approximation and drop the two terms as a complete Rule. The
 both roles in that proposal with a Planck tick and distinct material Entities in
 each atom.
 
+We also tried keeping the inward pull and
+[projecting the leading loss](projection_test.md) one or more times. Two
+projections can reproduce the change of direction in the
+[four doublings](four_doublings.md). No fixed whole number of these projections
+reproduces the size of the effect in both bands under the conditions of that
+test.
+
+The next proposal [compares the pair with its own past](round_trip.md). Its
+first two corrections describe much of the observed timing. The full circular
+calculation turns down too quickly, and the short expression has trouble
+[predicting the frequencies left out of the fit](predicting_the_signal.md).
+
 ## Does putting something in the way weaken the pull?
 
 **This one has been tried.** At ETH Zürich, two rotating tungsten bars made a

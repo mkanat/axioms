@@ -6,8 +6,10 @@
 
 ## Research Notes
 
+[What if the pair is compared with its own past?](notes/round_trip.md) ·
 [How long does it take the signal to double in frequency?](notes/two_doublings.md)
-· [How few Entities could be in one ion?](notes/counting_ions.md) ·
+· [What happens over four doublings?](notes/four_doublings.md) ·
+[How few Entities could be in one ion?](notes/counting_ions.md) ·
 [Can the turn of an orbit tell us how fast it shrinks?](notes/orbit_and_shape.md)
 ·
 [Which gravity Rules have we ruled out or set aside?](notes/existing_experiments.md#which-rules-are-we-still-pursuing)

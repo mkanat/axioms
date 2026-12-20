@@ -91,6 +91,12 @@ These are our estimates from the
 different questions. The tests here give us a reason to stop pursuing this
 particular extrapolation. The leading Double Pulsar calculation stands.
 
+## What happens later in the same recording?
+
+We [repeated the test from 100 to 400 Hz](four_doublings.md). The small
+departure from the leading law changes direction. That gives us a second
+requirement for a Rule.
+
 ## Where to look next
 
 Imagine two ways to make the stars spiral together. We could change the pull
