@@ -13,6 +13,11 @@ marks. We can also make a prediction about
 duration of a tick. The absolute pull of a laboratory source remains an open
 question.
 
+What if the [first ruler represents one](original_ruler.md)? Comparing motion
+over different numbers of marks gives us a way to choose between the ratio and
+the share under an additional physical hypothesis. With that choice we can
+construct [exact motion on a line and in a circle](exact_motion.md).
+
 ## A square
 
 Put two material Entities at opposite corners of a square, one ruler gap on a

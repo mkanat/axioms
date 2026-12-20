@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="267" viewBox="0 0 600 267" role="img" aria-labelledby="title description">
+  <title id="title">Two readings of the same motion</title>
+  <desc id="description">One unit is the same in both rows. Reading at every mark shows positions 0, 1, 3, 6, 10 and steps of lengths 1, 2, 3, 4. Reading every other mark shows positions 0, 3, 10 and steps of lengths 3 and 7.</desc>
+  <defs>
+    <style>
+      text {font:14px "Liberation Sans",sans-serif;fill:#435878}
+      .row {font-weight:bold;fill:#1c3050}
+      .one text {font-weight:bold;fill:#215c9d}
+      .two text {font-weight:bold;fill:#026652}
+    </style>
+    <path id="tick" d="M0 -4V4" stroke="#8396ac" stroke-width="1.1"/>
+    <g id="ticks">
+      <use href="#tick" x="50"/><use href="#tick" x="100"/><use href="#tick" x="150"/>
+      <use href="#tick" x="200"/><use href="#tick" x="250"/><use href="#tick" x="300"/>
+      <use href="#tick" x="350"/><use href="#tick" x="400"/><use href="#tick" x="450"/>
+    </g>
+  </defs>
+  <rect width="600" height="267" rx="8" fill="white"/>
+  <path d="M50 20V32M50 26H100M100 20V32" stroke="#233955" stroke-width="1.8" fill="none"/>
+  <text x="112" y="31" class="row">One original unit</text>
+  <path d="M50 105V115M200 105V115M550 105V115M50 137V148M200 137V148M550 137V148M50 175V209M200 175V209M550 175V209" stroke="#aebdce" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="50" y="65" class="row">Read every mark</text>
+  <text x="550" y="65" text-anchor="end">Steps increase by 1</text>
+  <use href="#ticks" x="50" y="105"/>
+  <use href="#ticks" x="50" y="209"/>
+  <path d="M50 105H550" stroke="#215c9d" stroke-width="2.5" fill="none"/>
+  <g class="one" fill="#215c9d" text-anchor="middle">
+    <text x="75" y="95">1</text><text x="150" y="95">2</text><text x="275" y="95">3</text><text x="450" y="95">4</text>
+    <circle cx="50" cy="105" r="5"/><circle cx="100" cy="105" r="5"/><circle cx="200" cy="105" r="5"/>
+    <circle cx="350" cy="105" r="5"/><circle cx="550" cy="105" r="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="50" y="129">0</text><text x="100" y="129">1</text><text x="200" y="129">3</text>
+    <text x="350" y="129">6</text><text x="550" y="129">10</text>
+  </g>
+  <text x="50" y="166" class="row">Read every other mark</text>
+  <text x="550" y="166" text-anchor="end">Steps increase by 4</text>
+  <path d="M50 209H550" stroke="#057461" stroke-width="2.5" fill="none"/>
+  <g class="two" fill="#057461" text-anchor="middle">
+    <text x="125" y="199">3</text><text x="375" y="199">7</text>
+    <circle cx="50" cy="209" r="5"/><circle cx="200" cy="209" r="5"/><circle cx="550" cy="209" r="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="50" y="233">0</text><text x="200" y="233">3</text><text x="550" y="233">10</text>
+  </g>
+</svg>
