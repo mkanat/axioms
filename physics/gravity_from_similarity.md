@@ -64,7 +64,8 @@ cause the creation of a clock mark. We take one return as our unit of time.
 Suppose we have retained the position $P$ of a body one tick ago and its
 position $X$ now. If we make $M(P,X,F)$ hold at the next reading, the body takes
 another step of exactly the same size in exactly the same direction. If it was
-at rest, it stays put. Call this rule **persistence of motion**.
+at rest, it stays put. The two decisions that extend a ruler give us a rule for
+inertia, which we'll call **persistence of motion**.
 
 Here and below a body is one individual Entity selected to take part in the
 rule. The clock and the records have other jobs. An Entity has no intrinsic
@@ -80,15 +81,15 @@ readings in the same drawing.
 
 ## 3. How could another body change that motion?
 
-Consider a second body $Y$. We can form $(X,Y)$ without putting anything between
-the bodies. Now consider $X$ together with that Collection.
+Consider a second body $Y$. The Collection $(X,Y)$ acts halfway between the two
+bodies, even if there's nothing there. That midpoint gives each body a direction
+to fall. We propose the following hypothesis.
 
-$$
-Q=(X,(X,Y)).
-$$
+> Gravity is a Rule by which the existence of a Collection influences the
+> subsequent Similarity relationships of its members.
 
-The mark of $Q$ is one quarter of the way from $X$ to $Y$. Here is our first
-choice about gravity.
+Consider $X$ together with $(X,Y)$. Call the result $Q=(X,(X,Y))$. Its mark is
+one quarter of the way from $X$ to $Y$. Here is our first rule of attraction.
 
 > Add the step from $X$ to $Q$ to the step the body was already taking.
 
@@ -161,8 +162,8 @@ the space paper, applied to the subsystem we are watching.
 
 ## 5. Let a third body have a say
 
-There is a question we can ask about the pair $A,C$ that gives a different
-answer from the corresponding question about $A,B$.
+To change the shape of the arrangement, let's use Similarity to decide how
+strongly each pair attracts. Ask this about each pair.
 
 > Is there another body that both members of this pair favor over each other?
 
@@ -290,7 +291,8 @@ size times the change in its center's step. $\square$
 In particular, the center of all the bodies continues its motion unchanged. For
 a given total contribution from outside a group, doubling the number of members
 halves the change in its center's step. In this sense **the number of
-individuals measures inertia**.
+individuals measures inertial mass**. We gave $A$, $B$ and $C$ the same rule.
+The pair has twice the inertia of $C$ simply because it has two members.
 
 There are two qualifications. First, the arithmetic center of a triangle gives
 each vertex a third of the weight. The Collection $(A,(B,C))$ gives half to $A$.
@@ -298,10 +300,9 @@ No regrouping can fix this. Every share in a finite Collection is an integer
 divided by a power of two. None can equal a third. The mean is useful in the
 proof even when the Observer has no Collection for it.
 
-Second, adding a body can weaken an existing attraction as well as supply a new
-one. Two groups of the same size can exert different pulls. Even for one pair,
-doubling the gap while keeping the count fixed doubles the size of its
-contribution. The rule measures attenuation by the presence of other bodies.
+Second, two groups of the same size can exert different pulls. Adding a body can
+weaken an existing attraction. For a fixed count, doubling the gap between two
+bodies doubles their contribution to each other's motion.
 
 ## 8. Can two bodies keep falling without getting closer?
 
@@ -350,11 +351,16 @@ Now $v\cdot w=3r^2/4$ and $\|w\|^2=(9/4+1-9/4)r^2=r^2$. Thus $v,w$ satisfy the
 same two conditions as $u,v$. Induction proves the claim. $\square$
 
 In fact $w$ is the reflection of $u$ across the line through $O$ and $v$. The
-body turns by the same angle at every tick. With only the two current bodies
-there isn't even a permissible Similarity question. With the earlier positions
-recorded, the Observer can test $M(U,V,W)$. The first decision gives a tie. The
-second fails. The gap from $U$ to $V$ exceeds the gap from $U$ to $(U,W)$, as we
-can also see from the right triangle in Figure 3.
+body turns by the same angle at every tick.
+
+Without attraction, the next position would be $2v-u$. Since $\|2v-u\|^2=2r^2$,
+the gap between the bodies would grow from $2r$ to $2\sqrt{2}r$ in one tick.
+
+With only the two current bodies there isn't even a permissible Similarity
+question. With the earlier positions recorded, the Observer can test $M(U,V,W)$.
+The first decision gives a tie. The second fails. The gap from $U$ to $V$
+exceeds the gap from $U$ to $(U,W)$, as we can also see from the right triangle
+in Figure 3.
 
 ## 9. How the Observer can carry out a tick
 
@@ -447,33 +453,26 @@ the largest power of two appearing as a denominator. The two sides have equal
 total coefficients because the persistence terms have total coefficient one and
 each added difference has total zero.
 
-There are two uses for this procedure. We can compare two proposed destinations
-by comparing their expressions in the old records. That uses only existing
-participants. We can also impose a destination by putting the individual being
-changed on the left and requiring the two ties. The equation fixes its position
-uniquely.
+To test whether two bodies would land together, compare the two expressions in
+their old records. To move a body, put it on the left and require the two ties.
+The equation fixes its position uniquely.
 
 ### 9.3 How to move one body at a time
 
-At each reading perform the following operations in a fixed order within each
-group.
+Each tick takes three passes through the bodies in the same order.
 
-1. Record every present position. Use the records and the comparisons at this
-   reading to determine the rule for each body. Test all pairs of destinations
-   by Section 9.2. Stop if any coincide.
-2. Move each body temporarily halfway between its recorded position and $E$.
-   These places are all at height $1/2$, are distinct and are clear of the
-   entire apparatus.
-3. Move each body to its destination using Section 9.2. Every destination is at
-   height zero because all the recorded positions used in the rule are at height
-   zero. The level was cleared in step 2, and the destinations passed the
-   pairwise test. All comparisons for the counts can still be read from the
-   records, using one distinct record per body.
+1. Record every position. Test each pair of destinations as in Section 9.2. Stop
+   if any coincide.
+2. Move each body halfway between its recorded position and $E$. These temporary
+   positions are distinct. All lie at height $1/2$, where the apparatus has no
+   points.
+3. Move each body to its destination. We can still make every comparison using
+   one record per body. All recorded positions have height zero, so the rule
+   gives destinations at height zero. Step 2 cleared that level.
 4. Extend the clock by one mark.
 
-In particular, two bodies can exchange places. No intermediate arrangement
-requires two individuals at the same place. The temporary positions belong to
-the procedure and are excluded from the readings of the motion.
+Even two bodies exchanging places stay distinct throughout. We read the motion
+only at the clock marks, after the temporary moves are over.
 
 To give each operation its own trigger, start with $T_0=U_0$ and form
 $T_j=(U_{-1},T_{j-1})$ for $1\le j\le 3n$. Take the hand $H$ through the stops
@@ -493,7 +492,7 @@ Returning home creates the clock mark. Each sweep takes finite work and can be
 repeated as long as the destinations stay distinct. For the orbit in Section 8
 this includes every finite number of returns.
 
-## 10. What have we assumed?
+## 10. What would gravity be?
 
 The space paper tells us where a Collection acts. The time paper lets the
 Observer make one change cause another. The Observer still has to decide which
@@ -503,3 +502,11 @@ give us the orbit.
 The extra halving gives $B$ two jobs in Figure 1. By being where it is, $B$
 weakens the attraction between $A$ and $C$. By answering one Similarity
 question, $B$ lets us see the result.
+
+> Space is the arrangement of Similarity relationships. Motion is the Change of
+> those relationships over time. Gravity could be the tendency of those
+> relationships to change in favor of greater Similarity between existing
+> things.
+
+The orbit shows why we say _tendency_. The bodies stay the same distance apart
+because they keep falling toward one another.
