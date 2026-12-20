@@ -1,4 +1,12 @@
 # Gravity
 
-[Gravity from Similarity](../gravity_from_similarity.md) ·
-[Research notes on experimental tests](notes/experimental_benchmarks.md)
+## Papers
+
+[Gravity from Similarity](../gravity_from_similarity.md)
+
+## Research Notes
+
+[Research notes on experimental tests](notes/experimental_benchmarks.md) ·
+[Could gravity come from the creation of the present?](notes/gravity_and_the_present.md)
+·
+[How many Entities are in a falling atom?](notes/entity_counts_and_the_2014_experiment.md)
