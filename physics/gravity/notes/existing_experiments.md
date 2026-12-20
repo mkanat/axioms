@@ -6,6 +6,23 @@ _Research notes, December 20, 2026_
 individual Entities for two ticks. Every experiment below uses Collections and
 many ticks. We can still ask some of the same questions.
 
+## Which Rules are we still pursuing?
+
+**None of these eight as a complete explanation of gravity.** We keep the
+calculations so we can see why we stopped.
+
+| Rule                                                                                    | Reason to stop                                                                                                                                                               |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screening                                                                               | The shield experiment below goes against the simple halving prediction. We are setting this idea aside. The experiment did not determine the screening count for every pair. |
+| Inverse square and present projection                                                   | The [direction of orbital drift](turning_points.md#5-comparison-with-the-double-pulsar) is wrong.                                                                            |
+| Recorded projection and repeating motion before taking equal shares                     | The [relative rates of orbital decay](#what-can-we-learn-from-orbits) are wrong by factors of about 26 and 13 respectively.                                                  |
+| Counting gaps, taking equal shares of the present line and refining earlier comparisons | Even allowing the counts to change, [the largest possible orbital advance](counting_and_orbits.md) falls short of the Double Pulsar measurement.                             |
+
+The orbital decisions apply to the Rules acting alone on an isolated pair of
+compact groups under the assumptions in the linked tests. A successful
+laboratory comparison cannot undo a failed orbital prediction. The inverse
+square remains useful as a measured approximation.
+
 ## Does putting something in the way weaken the pull?
 
 **This one has been tried.** At ETH Zürich, two rotating tungsten bars made a
@@ -141,9 +158,9 @@ the linked calculations. The numbers come from
 [Will, Tables 7 and 8](https://arxiv.org/pdf/1403.7377#page=67), with the
 reported corrections to period changes.
 
-These disagreements survive changing a common unit or multiplier. Distinguishing
-the remaining possibilities still requires a prediction for the Collections used
-in each experiment. We have no observation here of the
-[two successive pulls](two_changes.md) of a single Entity.
+These disagreements survive changing a common unit or multiplier. The
+[bound for changing counts](counting_and_orbits.md) also uses the Double Pulsar.
+We have no observation here of the [two successive pulls](two_changes.md) of a
+single Entity.
 
 [Sources and checks](verification.md#experiments-that-distinguish-the-rules)
