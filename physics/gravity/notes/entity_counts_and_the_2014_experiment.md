@@ -59,6 +59,10 @@ as long as we keep track of how many Entities there are in each part of the
 cylinder. The experiment below gives us no evidence that atoms of the same
 isotope actually vary this way.
 
+We later [tested the size of these example counts](counting_ions.md). They are
+too small if a single proportionality between inertia and count also holds for
+individual ions in a magnetic field.
+
 ## Where does the measured strength of gravity enter?
 
 Suppose the Observer adds one mark every Planck time $t_P$. Let $h$ be the

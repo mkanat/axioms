@@ -163,6 +163,90 @@ cd space/lean/ReasonSpace
 lake env lean ../../../physics/gravity/notes/checks/SidewaysStep.lean
 ```
 
+## Timing the two doublings
+
+The [test](two_doublings.md), [calculation](chirp_calculation.md) and
+[amplitude comparison](signal_strength.md) use the
+[GWOSC data release for GW170817](https://gwosc.org/events/GW170817/). We used
+the two cleaned 4096 Hz files in
+[LIGO P1700349](https://dcc.ligo.org/LIGO-P1700349/public) and checked their
+published MD5 checksums. The [analysis code](checks/GW170817.md) pins the same
+files by SHA-256. It includes the fitted phase, numerical orbit, noise tests,
+separate frequency windows and a search using the proposed phase directly. The
+[calculation](chirp_calculation.md#reproducing-the-calculation) links both
+files. The graph in the first note shows the integrated time from 25 Hz to each
+frequency minus the corresponding time for constant $K$ with the same first
+interval.
+
+We checked [Abbott et al. (2019)](https://arxiv.org/pdf/1811.00364#page=2) to
+see what the published phase tests could tell us. See
+[the source](https://arxiv.org/src/1811.00364) in `main_PRL_Resub2.tex`, lines
+114–136 and 190. Those tests change one coefficient at a time. The paper
+explains why testing a specific theory requires following its effects through
+the waveform. The times and scores in these notes are our own estimates from the
+recordings.
+
+The [Lean check](checks/FrequencySweep.lean) verifies the derivative of $Z/y$,
+the balance equation rearrangement, the cancellation of the linear term, the
+inequality between two frequencies under the stated tangent conditions and its
+extension to positive weighted finite sums. It does not verify an instrumental
+measurement or the physical hypotheses. Run from the repository root with
+
+```sh
+cd space/lean/ReasonSpace
+lake env lean ../../../physics/gravity/notes/checks/FrequencySweep.lean
+```
+
+## Individual ion comparisons
+
+The [count estimate](counting_ions.md) uses the following measurements.
+
+| Paper                                                              | What we checked                                                                                          | Source                                                                                                              |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| [Schüssler et al. (2020)](https://arxiv.org/pdf/2005.04892#page=3) | Rhenium ratio and comparison of uncertainties                                                            | [Source](https://arxiv.org/src/2005.04892), `main.tex`, lines 232–246                                               |
+| [Kromer et al. (2023)](https://arxiv.org/pdf/2310.19365#page=3)    | Ratio direction, comparison of individual ions, repeated blocks, magnetic drift, average and systematics | [Source](https://arxiv.org/src/2310.19365), `main.tex`, lines 145–150, 154–159 and 168–172, and `Fig1.pdf`, panel c |
+
+The [Python check](checks/lead_ions.py) reads the two sets of vertical strokes
+in the original vector figure. The grid lines for 0, 1, 2 and 3 times $10^{-10}$
+are at vertical coordinates 244.762, 220.230, 195.699 and 171.168 in absolute
+PDF units. Weighting by inverse squared half-height gives
+$1.60754\times10^{-10}$, close to the authors' statistical mean
+$1.609\times10^{-10}$. The argument uses the individual bars. We do not treat
+them as 181 independent ion pairs. To reproduce the count limit, run
+
+```sh
+python3 physics/gravity/notes/checks/lead_ions.py
+```
+
+Append the path to `Fig1.pdf` from the lead source to check the bars as well.
+The conversions use the
+[NIST lead table](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Pb),
+the
+[SI definition of the mole](https://www.bipm.org/en/measurement-units/si-defining-constants)
+and the [earlier gold measurement](ruler_limit.md#how-much-did-the-sphere-pull).
+
+### How we checked the three new references
+
+After the earlier orbital sources and the data release, we checked Abbott,
+Schüssler and Kromer. For each, the metadata lookup tried INSPIRE-HEP, Scholar,
+Crossref, DataCite, arXiv and PubMed in that order. INSPIRE-HEP returned Abbott
+only. Scholar returned no usable entry. Crossref returned Abbott and Schüssler,
+and a second query by journal DOI returned Kromer. DataCite, arXiv and PubMed
+returned all three. Paperclip supplied the abstracts and numbered texts. We
+checked the arXiv LaTeX for each. The publisher PDF request for Abbott returned
+HTML, so we used the
+[University of Western Australia copy](https://api.research-repository.uwa.edu.au/ws/files/105412333/Tests_of_General_Relativity.pdf).
+The other PDFs came from arXiv for Schüssler and the publisher for Kromer. The
+sources contained the relevant passages and figure, so we stopped there.
+
+The [full entries](references.bib) follow the title pages. Abbott uses the
+published abbreviated byline and the two collaboration names. We did not check
+each collaboration member. For Schüssler we retained the authors' hyphen in
+Penning-trap, Yu. N. Novikov, Ch. Schweiger, Braß and Crespo López-Urrutia. For
+Kromer we used the journal DOI in place of the preprint DOI and restored the
+periods in Christoph H. Keitel and Yuri N. Novikov. We verified Zoltán Harman
+against the paper.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

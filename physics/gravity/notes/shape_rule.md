@@ -5,6 +5,9 @@ _Research notes, December 20, 2026_
 [What we can measure](orbit_and_shape.md) ·
 [How large could the original ruler be?](ruler_limit.md)
 
+The leading effects below pass the Double Pulsar comparison. Extending just
+these terms to a faster pair fails a [test with GW170817](two_doublings.md).
+
 Rotate a pair through half a turn about its center. Along any fixed ruler the
 **squared** separation of its two projections has returned to its starting
 value. It repeats twice in every orbit. The separation itself could have been

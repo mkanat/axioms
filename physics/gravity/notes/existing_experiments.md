@@ -24,7 +24,10 @@ laboratory comparison cannot undo a failed orbital prediction. The inverse
 square remains useful as a measured approximation.
 
 The [next proposal](orbit_and_shape.md) gives a connection between the turn of
-an orbit and its shortening. The Double Pulsar passes that check. The
+an orbit and its shortening. The Double Pulsar passes that check. But the
+[signal from a faster pair](two_doublings.md) takes longer to double in
+frequency than those two terms together permit. We keep the leading
+approximation and drop the two terms as a complete Rule. The
 [gold-sphere measurement](ruler_limit.md) rules out using the same ruler for
 both roles in that proposal with a Planck tick and distinct material Entities in
 each atom.

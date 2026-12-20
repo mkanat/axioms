@@ -103,6 +103,10 @@ $$
 We have used **no tick duration** to get this far. This bound concerns one
 retained ruler. The space construction still lets us halve it.
 
+If the same count also determines an ion's inertia in a magnetic field, an
+[individual-ion comparison](counting_ions.md#how-much-could-one-entity-pull)
+gives a much smaller upper estimate.
+
 ## Now try using the same ruler
 
 Setting $U=h=V\tau$ gives $N_s=K/(V^3\tau)$. For the measured strength and the

@@ -11,6 +11,10 @@ less**. Can we use the first measurement to predict the second?
 elongated is the orbit? How much bigger is one star's orbit than the other's?
 Both stars were visible as pulsars, so observers could measure both orbits.
 
+We later tested the
+[same two terms much closer to a collision](two_doublings.md). They give the
+wrong rate of change there if we use them as the whole Rule.
+
 ## What to try at the next present
 
 Imagine that the separation stays the same for one tick, but the line between
@@ -155,9 +159,10 @@ atom, we have to give up that combination of assumptions if each atom has at
 least one distinct material Entity.
 
 Keeping the rulers separate leaves the strength of a single Entity's pull
-unexplained. We have an equation connecting observations and a candidate for the
-motion of an isolated pair. We still lack a prediction of the absolute pull from
-the arrangement of material Entities alone.
+unexplained. An [experiment on individual ions](counting_ions.md) lets us put an
+upper estimate on that strength under an additional hypothesis about inertia. We
+still lack a prediction of the absolute pull from the arrangement of material
+Entities alone.
 
 [Step and derivation](shape_rule.md) ·
 [Numerical checks](checks/orbit_and_shape.py) ·
