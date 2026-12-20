@@ -4,8 +4,7 @@ import ReasonSpace.Consequences.Constructions.Grid
 noncomputable section
 namespace ReasonSpace.Paper
 open scoped RealInnerProductSpace
-variable {I V D : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  {s : Laws I} {p : I → V} {v : D → V}
+variable {I V D : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V] {v : D → V}
 
 /-- A nonzero vector equidistant from each unit vector and its negative raises the rank of an
 orthonormal family by one. -/
@@ -55,15 +54,4 @@ theorem Laws.adjoin_pair (s : Laws I) (b u : I) (bu : b ≠ u) :
   rw [a',add_sub_cancel] at t
   rw [l.tie (ask_atoms (by simp) (by simp) (by simp [ac])),mark_atom,mark_atom,mark_atom]
   exact t
-
-/-- One fresh label at the unit distance `bu` from the center `b` that ties the ends of every
-ruler through `b`. -/
-theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
-    ∃ next : Laws (Option I), Extends s next ∧
-      next.tie (atom (some b)) (atom none) (atom (some u)) ∧
-      ∀ a c : I, a ≠ c → s.M (atom a) (atom b) (atom c) →
-        next.tie (atom none) (atom (some a)) (atom (some c)) := by
-  obtain ⟨t,h,k,g,_⟩ := s.adjoin_pair b u bu
-  exact ⟨t,h,k,g⟩
-
 end ReasonSpace.Paper

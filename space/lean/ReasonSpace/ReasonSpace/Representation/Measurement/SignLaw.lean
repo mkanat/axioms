@@ -6,14 +6,9 @@ variable {G R : Type*} [AddCommGroup G] [PartialOrder R] (m : OrderModel G R)
 variable {x y u : G}
 
 /-- A nonzero change ranks strictly above zero. -/
-theorem positive (hu : u ≠ 0) : m.L 0 < m.L u := by
-  by_contra h
-  have a := m.grow hu
-  have b := m.least u
-  have e := le_antisymm (by_contra fun k => h (lt_of_le_not_ge b k)) b
-  have f := (m.twice u 0).mpr e.le
-  rw [add_zero] at f
-  exact a.not_ge (f.trans b)
+theorem positive (hu : u ≠ 0) : m.L 0 < m.L u :=
+  lt_of_le_not_ge (m.least u) fun h =>
+    (m.grow hu).not_ge (((m.twice u 0).mpr h).trans (by rw [add_zero]; exact m.least u))
 
 /-- `F(-x,u) ≥ 0` exactly when `F(x,-u) ≥ 0`. -/
 theorem reverse (x u : G) : m.Sign (-x) u ↔ m.Sign x (-u) := by

@@ -43,10 +43,11 @@ lake test
 
 [Assumptions.lean](Audit/Assumptions.lean) checks the constructors and types for
 finite descriptions, formation, regrouping, valid lists, Participation and the
-comparison laws against §§3, 8 and 9. It also checks the definitions of equal
-contribution, distinguishability and the finite mixtures in Stability. These
-checks catch changes to the premises inside `Laws` even when the representation
-theorem's signature is unchanged.
+comparison laws against §§3, 8 and 9. It pins the equivalences that connect
+formation, legal descriptions and regrouping to valid lists, as well as Lemma 13
+and T9. It also checks the definitions of equal contribution, distinguishability
+and the finite mixtures in Stability. These checks catch changes to the premises
+inside `Laws` even when the representation theorem's signature is unchanged.
 
 [Conclusions.lean](Audit/Conclusions.lean) checks how a drawing represents
 answers, how a record is satisfied, what a matrix certifies, and how creation
@@ -253,18 +254,18 @@ Observer has no operation for taking a limit or listing all possible questions.
 The historical survey, interpretations and individual figure captions are
 outside the Lean theorem statements.
 
-[ReasonSpace.OrderModel.Ext.parallelogram]: ReasonSpace/Representation/InnerProduct/Plane.lean#L102
+[ReasonSpace.OrderModel.Ext.parallelogram]: ReasonSpace/Representation/InnerProduct/Plane.lean#L95
 [ReasonSpace.OrderModel.Ext.reflects]: ReasonSpace/Representation/InnerProduct/Reflection.lean#L78
 [ReasonSpace.OrderModel.compares]: ReasonSpace/Representation/Measurement/Measure.lean#L111
 [ReasonSpace.OrderModel.extension]: ReasonSpace/Representation/InnerProduct/Extension.lean#L37
 [ReasonSpace.Paper.Ask]: ReasonSpace/Foundations/Questions.lean#L11
-[ReasonSpace.Paper.Base.Encodes.recover]: ReasonSpace/Representation/Recovery.lean#L81
+[ReasonSpace.Paper.Base.Encodes.recover]: ReasonSpace/Representation/Recovery.lean#L63
 [ReasonSpace.Paper.Base.Encodes.right]: ReasonSpace/Representation/Boundary.lean#L140
 [ReasonSpace.Paper.Base.common]: ReasonSpace/Representation/Measurement/CommonOrder.lean#L94
 [ReasonSpace.Paper.Base.coordinates]: ReasonSpace/Representation/Coordinates.lean#L72
 [ReasonSpace.Paper.Base.model]: ReasonSpace/Representation/Measurement/LocalOrder.lean#L71
 [ReasonSpace.Paper.Base.null]: ReasonSpace/Representation/Comparison/Ranking.lean#L108
-[ReasonSpace.Paper.Base.stable]: ReasonSpace/Representation/Measurement/LocalMeasure.lean#L44
+[ReasonSpace.Paper.Base.stable]: ReasonSpace/Representation/Measurement/LocalMeasure.lean#L49
 [ReasonSpace.Paper.Cross]: ReasonSpace/Consequences/Geometry/Cross.lean#L20
 [ReasonSpace.Paper.Cross.coordinates]: ReasonSpace/Consequences/Geometry/Cross.lean#L37
 [ReasonSpace.Paper.Cross.square]: ReasonSpace/Consequences/Geometry/Cross.lean#L64
@@ -276,21 +277,21 @@ outside the Lean theorem statements.
 [ReasonSpace.Paper.Independence.independent]: ReasonSpace/Independence/Theorem.lean#L11
 [ReasonSpace.Paper.Laws]: ReasonSpace/Foundations/Questions.lean#L139
 [ReasonSpace.Paper.Laws.model]: ReasonSpace/Consequences/Decisions/Model.lean#L33
-[ReasonSpace.Paper.Laws.move]: ReasonSpace/Representation/Comparison/Move.lean#L49
+[ReasonSpace.Paper.Laws.move]: ReasonSpace/Representation/Comparison/Move.lean#L51
 [ReasonSpace.Paper.Laws.ray]: ReasonSpace/Representation/Comparison/Direction.lean#L131
 [ReasonSpace.Paper.Laws.representation]: ReasonSpace/Representation/Theorem.lean#L28
 [ReasonSpace.Paper.Laws.shape]: ReasonSpace/Consequences/Decisions/Model.lean#L81
 [ReasonSpace.Paper.Laws.sign_add]: ReasonSpace/Representation/Comparison/Addition.lean#L57
 [ReasonSpace.Paper.Laws.sign_iff_slot]: ReasonSpace/Representation/Comparison/LocalSign.lean#L33
-[ReasonSpace.Paper.Laws.third_possible]: ReasonSpace/Consequences/Constructions/Steps.lean#L162
+[ReasonSpace.Paper.Laws.third_possible]: ReasonSpace/Consequences/Constructions/Steps.lean#L185
 [ReasonSpace.Paper.Regroup]: ReasonSpace/Foundations/Regrouping.lean#L12
 [ReasonSpace.Paper.Regroup.iff_weights]: ReasonSpace/Foundations/Regrouping.lean#L73
-[ReasonSpace.Paper.RepresentsAll]: ReasonSpace/Representation/Drawing.lean#L46
+[ReasonSpace.Paper.RepresentsAll]: ReasonSpace/Representation/Drawing.lean#L58
 [ReasonSpace.Paper.RepresentsAll.create]: ReasonSpace/Consequences/Constructions/Creation.lean#L93
 [ReasonSpace.Paper.SameAnswers]: ReasonSpace/Foundations/Questions.lean#L131
-[ReasonSpace.Paper.Valid]: ReasonSpace/Foundations/Shares.lean#L78
+[ReasonSpace.Paper.Valid]: ReasonSpace/Foundations/Shares.lean#L95
 [ReasonSpace.Paper.certificate]: ReasonSpace/Consequences/Decisions/Certificates.lean#L88
-[ReasonSpace.Paper.formed_iff]: ReasonSpace/Foundations/Formation.lean#L15
-[ReasonSpace.Paper.ofDrawing]: ReasonSpace/Representation/Drawing.lean#L101
+[ReasonSpace.Paper.formed_iff]: ReasonSpace/Foundations/Formation.lean#L17
+[ReasonSpace.Paper.ofDrawing]: ReasonSpace/Representation/Drawing.lean#L110
 [ReasonSpace.Paper.valid_iff_legal]: ReasonSpace/Foundations/Regrouping.lean#L92
 [ReasonSpace.inner_quotient]: ReasonSpace/Representation/InnerProduct/Inner.lean#L12

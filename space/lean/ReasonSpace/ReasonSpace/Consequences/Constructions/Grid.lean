@@ -18,6 +18,7 @@ inductive Reach (v : D → V) : V → Prop
   /-- The reflection of `x` through `t`. -/
   | extend {x t} : Reach v x → Reach v t → Reach v ((2:ℝ) • t - x)
 
+/-- Reachable points are closed under doubling. -/
 theorem Reach.double {x : V} (h : Reach v x) : Reach v ((2:ℝ) • x) := by
   simpa using Reach.extend .origin h
 
@@ -26,6 +27,7 @@ theorem Reach.add {x y : V} (h : Reach v x) (g : Reach v y) : Reach v (x+y) := b
   rw [← grid_add]
   exact h.double.mean g.double
 
+/-- Every natural multiple of a unit point is reachable. -/
 theorem Reach.nat (i : D) (n : ℕ) : Reach v ((n:ℝ) • v i) := by
   induction n with
   | zero => simpa using (Reach.origin (v := v))
@@ -61,15 +63,6 @@ theorem outside_span {x : V} (ne : x ≠ 0)
 variable [Fintype D]
 /-- The point with coordinates `r` along the vectors `v`. -/
 def grid (v : D → V) (r : D → ℝ) := ∑ i, r i • v i
-
-/-- Every grid point with coordinates `m i / 2 ^ n` is reachable. -/
-theorem Reach.grid_point (v : D → V) (n : ℕ) (m : D → ℤ) :
-    Reach v (grid v fun i => share n * m i) := by
-  classical
-  unfold grid
-  induction (Finset.univ : Finset D) using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact .origin
-  | insert i s hi h => rw [Finset.sum_insert hi];exact (Reach.ruler ..).add h
 
 /-- For orthonormal vectors, squared grid distances are sums of squared coordinate differences. -/
 theorem grid_distance (h : Orthonormal ℝ v) (r t : D → ℝ) :

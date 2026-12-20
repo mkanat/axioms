@@ -152,7 +152,7 @@ theorem square_program {s : Laws I} {b c d : I} (bc : b ≠ c) :
   rw [e] at h
   exact h
 
-variable [Fintype D] {s : Laws I} {b u : I} {lo hi : D → I}
+variable [Fintype D] {s : Laws I} {b u : I}
 
 /-- The lattice recipe over all axes is certified to reach its grid point. -/
 theorem grid_program (bu : b ≠ u) (hi : D → I) (axes : List D)
@@ -201,5 +201,29 @@ theorem Frame.approximate [Fintype D] {b u : I} {lo hi : D → I} (f : Frame s b
   obtain ⟨x,c,d⟩ := k s f
   obtain ⟨e,h,i,rfl⟩ := c.history s (s.unitDrawing f.unit).1
   exact ⟨e,h,i,d⟩
+
+/-- A finite history realizes every grid point with coordinates `m i / 2 ^ n`. -/
+theorem Frame.exact_grid [Fintype D] {b u : I} {lo hi : D → I} (f : Frame s b u lo hi)
+    (n : ℕ) (m : D → ℤ) :
+    ∃ e, (s.unitDisplay f.unit).History e ∧
+      e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
+  classical
+  exact (grid_program f.unit hi Finset.univ.toList (Finset.nodup_toList _) (by simp) n m).history s
+    (s.unitDrawing f.unit).1
+
+/-- For every integer vector `m`, a finite history has a label whose squared distances to the
+two ends of each ruler `i` differ by `4 * m i`. For example, components -2, 0 and 2 realize
+all three answers independently. The zero vector reuses the center. -/
+theorem Frame.sign_patterns [Fintype D] {b u : I} {lo hi : D → I} (f : Frame s b u lo hi)
+    (m : D → ℤ) :
+    ∃ e, (s.unitDisplay f.unit).History e ∧ ∃ x : e.labels, ∀ i,
+      dist (e.drawing x) (s.atUnit b u (lo i)) ^ 2 -
+      dist (e.drawing x) (s.atUnit b u (hi i)) ^ 2 = 4 * (m i : ℝ) := by
+  obtain ⟨e,h,x,g⟩ := f.exact_grid 0 m
+  refine ⟨e,h,x,fun i => ?_⟩
+  obtain ⟨q,o,_⟩ := s.unitDrawing f.unit
+  rw [g,q.neg_of_mid_zero o (f.ends i)]
+  simpa only [share,pow_zero,one_mul,grid,Function.comp_apply] using
+    orientation f.orthonormal (fun j => (m j : ℝ)) i
 
 end ReasonSpace.Paper

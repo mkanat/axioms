@@ -79,7 +79,6 @@ theorem square (br : b ≠ r) (cr : c ≠ r) (dr : d ≠ r) :
 theorem corner (m : s.M (atom c) (two b r) (atom d)) :
     let q := s.atUnit b c
     q r = q c + q d := by
-  obtain ⟨bc,bd,cd⟩ := f.arms
   obtain ⟨h,o,_,u,v,k⟩ := f.coordinates
   have g := (h.square o u v k).mp m
   rw [o] at g

@@ -43,7 +43,7 @@ theorem RepresentsAll.sameAnswers_iff (h : RepresentsAll p s) (N : 3 ≤ Fintype
   exact v.not_ge ((same x y qa qb).mp ⟨qa,u.le⟩).2
 
 /-- Agreement as subjects implies agreement in both remaining roles
-whenever both questions are permissible, even for stocks below three. -/
+whenever both questions are permissible. -/
 theorem Laws.same_alternatives (s : Laws I) (same : SameAnswers s.r a b) :
     (∀ x y, Ask x a y → Ask x b y → (s.r x a y ↔ s.r x b y)) ∧
     (∀ x y, Ask x y a → Ask x y b → (s.r x y a ↔ s.r x y b)) := by

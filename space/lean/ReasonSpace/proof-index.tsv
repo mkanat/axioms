@@ -62,6 +62,7 @@ finite recipes	ReasonSpace.Paper.Laws.recipe
 search bound	ReasonSpace.Paper.FiniteSearch.bound
 permissible questions	ReasonSpace.Paper.FiniteSearch.legal
 reuse or creation	ReasonSpace.Paper.FiniteSearch.choose_correct
+independence of the scan order	ReasonSpace.Paper.FiniteSearch.choose_independent
 Question bound	ReasonSpace.Paper.FiniteSearch.Steps.within
 reachable targets	ReasonSpace.Paper.FiniteSearch.reachable
 certified histories	ReasonSpace.Paper.FiniteSearch.Certified.history
@@ -151,3 +152,4 @@ forced vectors	ReasonSpace.Paper.Golden.Four.vectors
 distance to the Collection	ReasonSpace.Paper.Golden.Four.distance
 triangle side ratio	ReasonSpace.Paper.Golden.Four.triangle
 coordinates satisfying the ties	ReasonSpace.Paper.Golden.exists_four
+`Laws.Sign`	ReasonSpace.Paper.Laws.Sign

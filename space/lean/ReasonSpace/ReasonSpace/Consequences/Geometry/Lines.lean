@@ -56,13 +56,8 @@ through the other two. -/
 theorem RepresentsAll.linear (h : RepresentsAll p s)
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (l : s.straight a b c) :
     ∃! r : ℝ, AffineMap.lineMap (p a) (p c) r = p b := by
-  rw [Laws.straight,h.between ab ac bc,h.between ab.symm bc ac,h.between ac ab bc.symm] at l
-  have g : p b ∈ line[ℝ,p a,p c] := by
-    rcases l with k|k|k
-    · exact (mem_segment_iff_wbtw.mp k).mem_affineSpan
-    all_goals
-      exact (mem_segment_iff_wbtw.mp k).collinear.mem_affineSpan_of_mem_of_ne (by simp)
-        (by simp) (by simp) (h.1.ne ac)
+  have g : p b ∈ line[ℝ,p a,p c] := ((h.straight_iff ab ac bc).mp l).mem_affineSpan_of_mem_of_ne
+    (by simp) (by simp) (by simp) (h.1.ne ac)
   obtain ⟨r,t⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp g
   exact ⟨r,t,fun _ e => AffineMap.lineMap_injective ℝ (h.1.ne ac) (e.trans t.symm)⟩
 

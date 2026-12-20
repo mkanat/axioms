@@ -189,19 +189,22 @@ def Request (o : Op) (a b : I) (next : Laws (Option I)) :=
   | .bisect => next.M (atom (some a)) (atom none) (atom (some b))
   | .extend => next.M (atom (some a)) (atom (some b)) (atom none)
 
-/-- Create the missing target and request its two decisions on the enlarged labels. -/
-theorem _root_.ReasonSpace.Paper.RepresentsAll.request (h : RepresentsAll p s) (o : Op) {a b :
-    I} (ab : a ≠ b)
-    (free : target o (p a) (p b) ∉ Set.range p) :
-    ∃ next : Laws (Option I), Extends s next ∧
-      RepresentsAll (System.insert p (target o (p a) (p b))) next ∧ Request o a b next := by
-  obtain ⟨next,ext,v⟩ := h.create free
-  refine ⟨next,ext,v,?_⟩
+/-- Any extension drawn with the fresh label at the target has the requested decisions. -/
+theorem request_of (o : Op) {a b : I} (ab : a ≠ b) {next : Laws (Option I)}
+    (v : RepresentsAll (System.insert p (target o (p a) (p b))) next) : Request o a b next := by
   cases o
   · rw [Request,v.midpoint_test (by simp) (by simp [ab]) (by simp)]
     rfl
   · rw [Request,v.midpoint_test (by simp [ab]) (by simp) (by simp),extend_iff]
     rfl
+
+/-- Create the missing target and request its two decisions on the enlarged labels. -/
+theorem _root_.ReasonSpace.Paper.RepresentsAll.request (h : RepresentsAll p s) (o : Op)
+    {a b : I} (ab : a ≠ b) (free : target o (p a) (p b) ∉ Set.range p) :
+    ∃ next : Laws (Option I), Extends s next ∧
+      RepresentsAll (System.insert p (target o (p a) (p b))) next ∧ Request o a b next :=
+  let ⟨next,ext,v⟩ := h.create free
+  ⟨next,ext,v,request_of o ab v⟩
 
 /-- The search returns a label drawn at the target, or certifies that the target is unoccupied and
 that a fresh label there extends the system with the requested decisions. -/

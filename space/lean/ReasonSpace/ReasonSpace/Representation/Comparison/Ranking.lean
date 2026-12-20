@@ -177,7 +177,8 @@ theorem trans (a : c.le x y) (b : c.le y z) : c.le x z := by
   rw [← c.scale x z k,c.le_iff l r f h ((cut_inj k).ne xz)]
   exact s.trans a b (c.question l r f h ((cut_inj k).ne xz))
 
-/-- Lemma 17: shifting the base by `y` preserves the comparison of `x` with `y`. -/
+/-- Special case of Lemma 17: shifting the base by `y` preserves the comparison of `x` with `y`.
+Any two full bases are handled later by `Base.common_sign` (§21). -/
 theorem shift_eq (d : Base s) (h : atShift c.p y = d.p) (x : G I) :
     c.le x y ↔ d.le x y := by
   rw [c.compare,d.compare]

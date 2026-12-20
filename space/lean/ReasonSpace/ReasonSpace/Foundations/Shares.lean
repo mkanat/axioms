@@ -1,10 +1,27 @@
-import ReasonSpace.Foundations.Grouping
+import ReasonSpace.Foundations.Core
+import Mathlib.Tactic.Module
+import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.BigOperators.Field
 
 /-! Finite descriptions. Real entries are only a convenient way of storing
 counts with a common power-of-two denominator. -/
 noncomputable section
+namespace ReasonSpace
+variable {P : Type*}
+
+/-- The share of each label in a description: a leaf contributes all of its
+weight to its label, and a join halves the weight of each side. -/
+def weights (a : Term P) : P → ℝ := by
+  classical
+  exact a.eval (fun f g => (2:ℝ)⁻¹ • (f+g)) (fun x y => if x = y then 1 else 0)
+
+/-- The weights of a join average the weights of its two sides. -/
+theorem fork (a b : Term P) :
+    weights (.joint a b) = (2:ℝ)⁻¹ • (weights a + weights b) := rfl
+
+end ReasonSpace
+
 namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*}

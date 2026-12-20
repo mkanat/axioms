@@ -92,7 +92,7 @@ run_cmd do
       continue
     match info with
     | .axiomInfo _ => throwError "Unexpected axiom {name}"
-    | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>
+    | .thmInfo _ | .defnInfo _ | .opaqueInfo _ | .inductInfo _ | .ctorInfo _ | .recInfo _ =>
       for dep in ← Lean.collectAxioms name do
         unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
           throwError "{name} depends on unexpected axiom {dep}"

@@ -25,8 +25,7 @@ private theorem scan_thirds (ok : ThirdAnswers s bits) (ab : a ≠ b) (xs : List
     | none => ∀ i ∈ xs, ¬ s.M (atom a) (atom i) (two i b) := by
   refine scan_spec (answers := bits) .bisect ab xs
     (fun t => s.M (atom a) (atom t) (two t b))
-    (fun m => (s.domain m.1.1).px rfl)
-    (fun m => (s.domain m.1.1).py (by rw [two,pair_self])) ?_
+    (fun m => (Laws.halfTie_ne m.1).1 rfl) (fun m => (Laws.halfTie_ne m.1).2 rfl) ?_
   intro i ai bi q
   rw [Bool.and_eq_true,(ok q).1,(ok q).2]
   rfl

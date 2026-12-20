@@ -17,6 +17,7 @@ example : mark p a = ∑ i, a i • p i := rfl
 example : ReasonSpace.Paper.read p a x y ↔
     Ask a x y ∧ dist (mark p a) (mark p x) ≤ dist (mark p a) (mark p y) := Iff.rfl
 example : RepresentsAll p s ↔ Function.Injective p ∧ s.r = ReasonSpace.Paper.read p := Iff.rfl
+example (inj : Function.Injective p) : RepresentsAll p (ofDrawing p inj) := converse p inj
 
 -- Both recorded bits and the entire matrix criterion (§§5, 29).
 example : ∀ a x y : W I, Ask a x y → ∀ f b : Bool, (f ∨ b) → Entry I := @Entry.mk I _

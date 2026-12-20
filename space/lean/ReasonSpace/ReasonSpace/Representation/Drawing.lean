@@ -28,12 +28,24 @@ theorem tie_mid (x y : W I) :
     dist (mark p (pair x y)) (mark p x) = dist (mark p (pair x y)) (mark p y) := by
   rw [mark_pair, dist_midpoint_left, dist_midpoint_right]
 
-/-- Mixing `a` toward `b` `n` times moves its mark halfway toward the mark of `b`, `n` times. -/
-theorem mark_mix (a b : W I) (n : ℕ) :
-    mark p (mix a b n) = (fun z => midpoint ℝ z (mark p b))^[n] (mark p a) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [mix_succ,mark_pair,ih,Function.iterate_succ_apply']
+/-- Marks are affine along the segment from one list to another. -/
+theorem weight_mark (x y : W I) (r : ℝ) :
+    mark p (x + r • (y-x)) = mark p x + r • (mark p y - mark p x) := by
+  simp only [mark_eq_linearCombination,map_add,map_smul,map_sub]
+
+/-- Moving a list the fraction `r` of the way to another moves its mark the same fraction. -/
+theorem distance_move (x y : W I) {r : ℝ} (hr : 0 ≤ r) :
+    dist (mark p x) (mark p (x + r • (y-x))) = r * dist (mark p x) (mark p y) := by
+  rw [weight_mark,dist_comm,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,
+    abs_of_nonneg hr,dist_comm,dist_eq_norm]
+
+/-- Mixing `x` toward `y` `k` times moves its mark the fraction `1 - share k` of the way
+to the mark of `y`. -/
+theorem distance_mix (x y : W I) (k : ℕ) :
+    dist (mark p x) (mark p (mix x y k)) = (1-share k) * dist (mark p x) (mark p y) := by
+  have h : share k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  rw [show mix x y k = x + (1-share k) • (y-x) by unfold mix;module,
+    distance_move _ _ _ (sub_nonneg.mpr h)]
 
 /-- The drawing's distance comparison, before Participation is checked. -/
 def Predict (a x y : W I) := dist (mark p a) (mark p x) ≤ dist (mark p a) (mark p y)
@@ -60,14 +72,11 @@ theorem approx_label (i : I) {r : ℝ} (h : 0 < r) :
     ∃ x, Full x ∧ dist (p i) (mark p x) < r := by
   have : Nonempty I := ⟨i⟩
   obtain ⟨x,hx⟩ := exists_full (I := I)
-  let d := dist (mark p x) (p i)
-  obtain ⟨k,hk⟩ := exists_pow_lt_of_lt_one (div_pos h (show 0 < d+1 by unfold d;positivity))
-    (by norm_num : (1/2:ℝ) < 1)
-  rw [lt_div_iff₀ (by unfold d;positivity : 0 < d+1)] at hk
+  obtain ⟨k,hk⟩ := ((share_tendsto.mul_const (dist (p i) (mark p x))).eventually
+    (gt_mem_nhds (by simpa using h))).exists
   refine ⟨_,hx.mixed (atom_valid i) k,?_⟩
-  rw [dist_comm,mark_mix,mark_atom,toward]
-  unfold d at hk
-  linarith [show 0 < (1/2:ℝ)^k by positivity]
+  rwa [show mix x (atom i) k = atom i + share k • (x-atom i) by unfold mix;rfl,
+    ← mark_atom p i,distance_move p _ _ (share_pos k).le,mark_atom]
 
 /-- With at least three labels, an injective drawing distinguishes distinct labels. -/
 theorem separated (inj : Function.Injective p) (N : 3 ≤ Fintype.card I) {i j : I} (ne : i ≠ j) :

@@ -6,12 +6,17 @@ noncomputable section
 namespace ReasonSpace.Paper
 variable {I : Type*} [Fintype I] {s : Laws I} {p : W I} {x y : G I}
 
-/-- If `x` has room at the full list `p`, so does `x - cut k x`. -/
-theorem Room.mix (h : Room p x) (hp : Full p) (k : ℕ) : Room p (x - cut k x) := by
+/-- Room on both sides of the subject makes the subject full. -/
+theorem Room.full (h : Room p x) : Full p := by
+  have f := h.pos.left h.neg.toValid
+  rwa [pair_atShift_neg] at f
+
+/-- If `x` has room at `p`, so does `x - cut k x`. -/
+theorem Room.mix (h : Room p x) (k : ℕ) : Room p (x - cut k x) := by
   constructor
-  · rw [← mix_atShift];exact hp.mixed h.pos.toValid k
+  · rw [← mix_atShift];exact h.full.mixed h.pos.toValid k
   · rw [show -(x-cut k x) = -x - cut k (-x) by rw [cut_neg];abel,← mix_atShift]
-    exact hp.mixed h.neg.toValid k
+    exact h.full.mixed h.neg.toValid k
 
 namespace Base
 variable (c : Base s)
@@ -30,7 +35,7 @@ theorem stable_raw (hx : c.proj x ≠ 0) (ne : ¬ c.le y x) :
   rw [mix_atShift] at d g
   have nz : cut n y-cut k (cut n y) ≠ 0 := fun e => d.py (by rw [e,atShift_zero])
   have eq : cut n x ≠ cut n y-cut k (cut n y) := fun e => d.xy (by rw [e])
-  rw [← c.le_iff (r.mix c.hp _) l nz (cut_ne n a) eq.symm] at g
+  rw [← c.le_iff (r.mix _) l nz (cut_ne n a) eq.symm] at g
   have two : 1 < (2:ℕ)^k := one_lt_pow₀ (by decide) hk.ne'
   refine ⟨2^k-1,by omega,?_⟩
   rw [Nat.sub_add_cancel two.le,← c.scale _ _ n,cut_nat,cut_nat,← c.scale _ _ k,
@@ -77,15 +82,7 @@ theorem size_cut (e : G I) (h : c.proj e ≠ 0) (x : G I) (k : ℕ) :
   rw [g,share,inv_pow,inv_mul_cancel_left₀ (by positivity)]
 
 /-- A non-null change has size one in units of itself. -/
-theorem unit (h : c.proj x ≠ 0) : c.size x x = 1 := by
-  let m := c.model
-  have b := m.bounded c.stable h (c.proj x)
-  apply le_antisymm
-  · apply csSup_le ⟨0,m.zero_in _ _⟩
-    rintro _ ⟨a,d,hd,k,rfl⟩
-    rw [div_le_iff₀ (by positivity : (0:ℝ)<d),one_mul]
-    exact_mod_cast (m.ray h).le_iff_le.mp k
-  · exact le_csSup b ⟨1,1,by decide,le_rfl,by norm_num⟩
+theorem unit (h : c.proj x ≠ 0) : c.size x x = 1 := c.model.N_self h
 
 /-- `size` is nonnegative. -/
 theorem nonneg (e x : G I) : 0 ≤ c.size e x :=

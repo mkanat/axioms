@@ -20,6 +20,11 @@ question of paper §12. -/
 def Laws.halfTie (s : Laws I) (a t b : I) :=
   s.tie (atom a) (atom t) (two a b)
 
+/-- Neither endpoint passes the first third tie. -/
+theorem Laws.halfTie_ne (k : s.halfTie t a b) : a ≠ t ∧ t ≠ b :=
+  have q := s.domain k.1
+  ⟨mt (congrArg atom) q.px.symm, fun e => q.py (by rw [two,e,pair_self])⟩
+
 /-- In a represented system, `halfTie a t b` says `t` lies at half the distance of `b` from `a`. -/
 theorem half_dist (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     s.halfTie a t b ↔ dist (p a) (p t) = dist (p a) (p b) / 2 := by
@@ -64,9 +69,10 @@ theorem shallow_third (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb
 
 /-- With an individual at the midpoint of A and B, both tests are of the single
 paper §12 form. A direct third can be tested or requested. -/
-theorem narrow_third (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b)
-    (am : a ≠ m) (mb : m ≠ b) (tm : t ≠ m) (mid : s.M (atom a) (atom m) (atom b)) :
+theorem narrow_third (r : RepresentsAll p s) (at' : a ≠ t) (tb : t ≠ b) (tm : t ≠ m)
+    (mid : s.M (atom a) (atom m) (atom b)) :
     (s.halfTie t a b ∧ s.halfTie t m a) ↔ p t = (1/3:ℝ) • ((2:ℝ) • p a + p b) := by
+  obtain ⟨am,ab,mb⟩ := mid.ne
   rw [r.midpoint_test am ab mb] at mid
   rw [half_dist r at'.symm tb ab,half_dist r tm at'.symm am.symm,mid,← third_geometry]
   rw [dist_left_mid]
@@ -83,26 +89,47 @@ theorem Laws.recover {z x y : W I} (j : Ask z x y) :
       (s.r z y x ↔ Display.comparePoints e.decisions i l k) :=
   s.display.recover_question j
 
-/-- The target of bisection or extension of two distinct labels is an existing label with both
-decisions, or a fresh label with the requested decisions. -/
+/-- The target of bisection or extension of two distinct labels is a unique existing label with
+both decisions, or a fresh label with the requested decisions. -/
 theorem Laws.place {a b : I} (ab : a ≠ b) (o : Op) :
-    (∃ t, match o with
+    (∃! t, match o with
       | .bisect => s.M (atom a) (atom t) (atom b)
       | .extend => s.M (atom a) (atom b) (atom t)) ∨
     ∃ next : Laws (Option I), Extends s next ∧ Request o a b next := by
   have h := s.model.represents
-  let x := target o (s.point a) (s.point b)
-  by_cases used : x ∈ Set.range s.point
-  · obtain ⟨i,g⟩ := used
-    have e := endpoints h o a b ab
-    have ai : a ≠ i := fun w => e.1 ((congrArg s.point w).trans g)
-    have bi : b ≠ i := fun w => e.2 ((congrArg s.point w).trans g)
-    refine Or.inl ⟨i,?_⟩
+  have e := endpoints h o a b ab
+  refine h.reuse_or_create (x := target o (s.point a) (s.point b)) (fun i => ?_)
+    fun _ v => request_of o ab v
+  by_cases ai : a = i
+  · subst i
+    refine iff_of_false ?_ e.1
     cases o
-    · exact (h.midpoint_test ai ab bi.symm).mpr g
-    exact (h.midpoint_test ab ai bi).mpr ((extend_iff ..).mpr g)
-  obtain ⟨next,k,_,l⟩ := h.request o ab used
-  exact Or.inr ⟨next,k,l⟩
+    · exact fun m => m.ne.1 rfl
+    · exact fun m => m.ne.2.1 rfl
+  by_cases bi : b = i
+  · subst i
+    refine iff_of_false ?_ e.2
+    cases o <;> exact fun m => m.ne.2.2 rfl
+  cases o
+  · exact h.midpoint_test ai ab (Ne.symm bi)
+  · exact (h.midpoint_test ab ai bi).trans (extend_iff ..)
+
+variable {s} in
+/-- §35. Independence of the scan order: any two enumerations of the current labels give the
+same result. A successful scan returns the unique label at the target, and a failed scan
+proves that no label is there. The drawing occurs only in the proof. -/
+theorem FiniteSearch.choose_independent [DecidableEq I] {answers : Test I → Bool × Bool}
+    (ok : Agrees s answers) (o : Op) (a b : I)
+    (xs ys : List I) (hx : ∀ i, i ∈ xs) (hy : ∀ i, i ∈ ys) :
+    (choose o a b xs).run answers = (choose o a b ys).run answers := by
+  have h := s.model.represents
+  have x := choose_correct h ok o a b xs hx
+  have y := choose_correct h ok o a b ys hy
+  cases ex : (choose o a b xs).run answers <;> rw [ex] at x <;>
+    cases ey : (choose o a b ys).run answers <;> rw [ey] at y
+  · exact (x.1 ⟨_,y⟩).elim
+  · exact (y.1 ⟨_,x⟩).elim
+  · exact congrArg some (h.1 (x.trans y.symm))
 
 /-- The two ties hold exactly when the label lies one third of the way from
 A to B in the model. Participation rules out either endpoint as a witness.
@@ -112,9 +139,7 @@ theorem Laws.third_position (ab : a ≠ b) :
       s.point t = (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b) := by
   constructor
   · intro m
-    have h := s.domain m.1.1
-    have at' : a ≠ t := mt (congrArg atom) h.px.symm
-    have tb : t ≠ b := fun e => h.py (by rw [two,e,pair_self])
+    obtain ⟨at',tb⟩ := Laws.halfTie_ne m.1
     exact (s.model.represents.third at' ab tb).mp m
   intro eq
   let f : Fraction := ⟨1,3,by decide,by decide,by decide⟩
@@ -146,9 +171,7 @@ theorem Laws.third (ab : a ≠ b) :
   swap
   · exact ⟨g,iff_of_false (fun m => k m.1) (fun l => k l.1),
       fun _ _ => iff_of_false (fun m => k m.1) (fun l => k l.1)⟩
-  have q := s.domain k.1
-  have at' : a ≠ t := mt (congrArg atom) q.px.symm
-  have tb : t ≠ b := fun e => q.py (by rw [two,e,pair_self])
+  obtain ⟨at',tb⟩ := Laws.halfTie_ne k
   refine ⟨g,g.trans (shallow_third h at' ab tb).symm,fun m mid => ?_⟩
   obtain ⟨am,-,mb⟩ := mid.ne
   have tm : t ≠ m := by
@@ -156,7 +179,7 @@ theorem Laws.third (ab : a ≠ b) :
     have e := (half_dist h at'.symm tb ab).mp k
     rw [(h.midpoint_test am ab mb).mp mid,dist_mid_left,dist_mid_right] at e
     exact ab (h.1 (dist_eq_zero.mp (by linarith [dist_nonneg (x := s.point a) (y := s.point b)])))
-  exact g.trans (narrow_third h at' ab tb am mb tm mid).symm
+  exact g.trans (narrow_third h at' tb tm mid).symm
 
 /-- Reuse the unique existing third, or add one fresh label preserving all old answers. -/
 theorem Laws.third_possible (ab : a ≠ b) :
@@ -174,7 +197,7 @@ theorem Laws.recipe {J : Type*} [Fintype J] [DecidableEq J] (w : Laws J) (r : Re
 theorem Laws.make_cross {c : I} (mid : s.M (atom a) (atom b) (atom c)) :
     ∃ next : Laws (Option I), Extends s next ∧ Cross next (some a) (some b) (some c) none := by
   have q := s.domain mid.1.1
-  obtain ⟨next,h,t,k⟩ := s.enlarge_frame b a (mt (congrArg atom) q.px)
+  obtain ⟨next,h,t,k,-⟩ := s.adjoin_pair b a (mt (congrArg atom) q.px)
   exact ⟨next,h,h.mid mid,t,k a c (mt (congrArg atom) q.xy) mid⟩
 
 /-- The fourth corner of the square on `b`, `c` and `d` is a unique existing label, or an extension

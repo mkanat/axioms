@@ -104,6 +104,16 @@ theorem reflects {x y : X P} (h : f.F (x-y) = f.F (x+y)) (r : ℝ) :
 /-- The extended measure is even. -/
 theorem neg (x : X P) : f.F (-x) = f.F x := by simpa using f.smul x (-1)
 
+/-- The reflection law scaled: a tie between `x - y` and `x + y` persists for every real
+combination `u • x ∓ v • y`. -/
+theorem reflects_smul {x y : X P} (h : f.F (x-y) = f.F (x+y)) (u v : ℝ) :
+    f.F (u • x - v • y) = f.F (u • x + v • y) := by
+  by_cases e : u = 0
+  · simp [e,f.neg]
+  have k := congrArg (fun t => |u| * t) (f.reflects h (v/u))
+  change |u| * _ = |u| * _ at k
+  rwa [← f.smul,← f.smul,smul_sub,smul_add,smul_smul,mul_div_cancel₀ _ e] at k
+
 /-- Lemma 24, exchange law: for lists of equal measure, exchanging the two coefficients of a
 combination keeps its measure. -/
 theorem swap {x y : X P} (h : f.F x = f.F y) (a b : ℝ) :
@@ -111,11 +121,6 @@ theorem swap {x y : X P} (h : f.F x = f.F y) (a b : ℝ) :
   have k : f.F ((x+y)-(y-x)) = f.F ((x+y)+(y-x)) := by
     rw [show x+y-(y-x) = (2:ℝ) • x by module,show x+y+(y-x) = (2:ℝ) • y by module,
       f.smul,f.smul,h]
-  by_cases e : a+b = 0
-  · rw [show a • y + b • x = -(a • x + b • y) by rw [show a = -b by linarith];module,f.neg]
-  have t := congrArg (fun z => |(a+b)/2| * z) (f.reflects k ((a-b)/(a+b)))
-  rw [← f.smul,← f.smul,smul_sub,smul_add ((a+b)/2) (x+y),smul_smul,
-    show (a+b)/2*((a-b)/(a+b)) = (a-b)/2 by field_simp] at t
-  convert t using 2 <;> module
+  convert f.reflects_smul k ((a+b)/2) ((a-b)/2) using 2 <;> module
 
 end ReasonSpace.OrderModel.Ext

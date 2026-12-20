@@ -45,7 +45,9 @@ theorem tiny_move (N : 3 ≤ Fintype.card I)
   rw [slots_center,← e,one_smul,two_nsmul]
   simp only [atShift,half_val];module
 
-/-- Lemma 17 along the first argument: shifting a full subject by `z` preserves `F(z,u)`. -/
+/-- Special case of Lemma 17 along the first argument: shifting a full subject by `z` preserves
+`F(z,u)`. The general shift, between any two full lists, is `Base.common_sign` in §21,
+which builds on this lemma. -/
 theorem move (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
     (e : atShift p z = q) (u : G I) : s.Sign p z u ↔ s.Sign q z u := by
   by_cases hz : z = 0
@@ -59,19 +61,19 @@ theorem move (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
   refine chain (C := C) (A := fun t => s.Sign t z u) (fun a b => a.move b) l r z e (k+1) ?_
   intro x y a b f
   have t := d.sym.both k
-  rw [show cut k (half z) = half (cut k z) from
-    (cut_more k 1 z).symm.trans (cut_succ k z)] at t
+  rw [cut_half] at t
   have reduce (j : W I) : s.Sign j z u ↔ s.Sign j (cut k z) (cut k (cut i u)) := by
     rw [s.sign_cut,s.sign_cut₂,s.sign_cut₂]
   exact (reduce x).trans ((s.tiny_move N a b (g.sym.both k) t
     (by rw [cut_succ] at f;exact f)).trans (reduce y).symm)
 
-/-- Lemma 17 along the second argument: shifting a full subject by `u` preserves `F(z,u)`. -/
+/-- Special case of Lemma 17 along the second argument: shifting a full subject by `u`
+preserves `F(z,u)`. -/
 theorem move₂ (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
     (e : atShift p u = q) (z : G I) : s.Sign p z u ↔ s.Sign q z u := by
   rw [s.sign_sym,s.move N hp hq e,s.sign_sym]
 
-/-- Lemma 17: shifting a full subject by `z+u` preserves `F(z,u)`. -/
+/-- Special case of Lemma 17: shifting a full subject by `z+u` preserves `F(z,u)`. -/
 theorem detour (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
     (e : atShift p (z+u) = q) : s.Sign p z u ↔ s.Sign q z u := by
   obtain ⟨k,a,b⟩ := ((hp.shift z).and (hq.shift z)).exists

@@ -1,6 +1,4 @@
-import ReasonSpace.Foundations.Core
-import Mathlib.Tactic.Module
-import Mathlib.Basic.Real.Basic
+import ReasonSpace.Foundations.Shares
 import Mathlib.Data.Multiset.AddSub
 
 /-! §13. Any grouping operation gives descriptions with equal shares the same effect. -/
@@ -8,16 +6,6 @@ noncomputable section
 
 namespace ReasonSpace
 variable {P E : Type*}
-
-/-- The share of each label in a description: a leaf contributes all of its
-weight to its label, and a join halves the weight of each side. -/
-def weights (a : Term P) : P → ℝ := by
-  classical
-  exact a.eval (fun f g => (2:ℝ)⁻¹ • (f+g)) (fun x y => if x = y then 1 else 0)
-
-/-- The weights of a join average the weights of its two sides. -/
-theorem fork (a b : Term P) :
-    weights (.joint a b) = (2:ℝ)⁻¹ • (weights a + weights b) := rfl
 
 namespace Grouping
 variable (g : Grouping E) (p : P → E)

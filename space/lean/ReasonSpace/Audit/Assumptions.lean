@@ -29,7 +29,10 @@ example : I → Term I := point
 example : Term I → Term I → Term I := joint
 example (a i : I) [DecidableEq I] : atom a i = if a = i then 1 else 0 := atom_apply a i
 example (x y : W I) : pair x y = (2:ℝ)⁻¹ • (x+y) := rfl
+example (i : I) : weights (point i) = atom i := rfl
 example (x y : Term I) : weights (joint x y) = pair (weights x) (weights y) := rfl
+-- The formation and regrouping rules matter through these equivalences with valid lists.
+example {x y : Term I} : Regroup x y ↔ weights x = weights y := Regroup.iff_weights
 example (p y : W I) (k : ℕ) : mix p y k = y + ((2:ℝ)⁻¹)^k • (p-y) := rfl
 
 example : ∀ i : I, Formed (atom i) := Formed.single
@@ -56,6 +59,21 @@ example : ∀ {p : W I}, (∀ᶠ n : ℕ in atTop, ∀ i, ∃ m : ℤ, (m:ℝ) =
 example : ∀ {p x y : W I}, Valid p → Valid x → Valid y → p ≠ x → p ≠ y → x ≠ y →
     (∃ i j k, 0 < p i ∧ 0 < x j ∧ 0 < y k ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k) → Ask p x y :=
   @Ask.mk I _
+
+example : ∀ {p : W I}, Valid p → (∀ i, 0 < p i) → Full p := @Full.mk I _
+
+-- Formation, legal descriptions and valid lists describe the same participants (§§3, 8, 13).
+example {x : W I} : Formed x ↔ Valid x := formed_iff
+example (w : W I) : Valid w ↔ ∃ t : Term I, Legal t ∧ weights t = w := valid_iff_legal w
+example {p : W I} : Valid p → ∃ t : Term I, weights t = p := Valid.finite
+example (t : Term I) : Valid (weights t) := valid_weights t
+
+-- Lemma 13 and T9.
+example {p x y : W I} (N : 3 ≤ Fintype.card I) (hp : Valid p) (hx : Valid x) (hy : Valid y)
+    (px : p ≠ x) (py : p ≠ y) (xy : x ≠ y) (f : Full p ∨ Full x ∨ Full y) : Ask p x y :=
+  ask_of_full N hp hx hy px py xy f
+example (n : Fintype.card I < 3) (r : Weak I) :
+    (∃ s : Laws I, s.r = r) ↔ ∀ {p x y}, r p x y → Ask p x y := fewer_than_three n r
 
 example (r : Weak I) (p q : W I) : SameAnswers r p q ↔
     (∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)) := Iff.rfl

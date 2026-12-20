@@ -8,24 +8,6 @@ universe u
 variable {I : Type u} {V : Type*} [Fintype I] {s : Laws I} {c : Base s}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V} {t x y : W I}
 
-/-- Marks are affine along the segment from one list to another. -/
-theorem weight_mark (p : I → V) (x y : W I) (r : ℝ) :
-    mark p (x + r • (y-x)) = mark p x + r • (mark p y - mark p x) := by
-  simp only [mark_eq_linearCombination,map_add,map_smul,map_sub]
-
-theorem distance_move (p : I → V) (x y : W I) {r : ℝ} (hr : 0 ≤ r) :
-    dist (mark p x) (mark p (x + r • (y-x))) = r * dist (mark p x) (mark p y) := by
-  rw [weight_mark,dist_comm,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,
-    abs_of_nonneg hr,dist_comm,dist_eq_norm]
-
-/-- Mixing `x` toward `y` `k` times moves its mark the fraction `1 - share k` of the way
-to the mark of `y`. -/
-theorem distance_mix (p : I → V) (x y : W I) {k : ℕ} (hk : 0 < k) :
-    dist (mark p x) (mark p (mix x y k)) = (1-share k) * dist (mark p x) (mark p y) := by
-  have h : share k < 1 := share_lt_one hk.ne'
-  rw [show mix x y k = x + (1-share k) • (y-x) by unfold mix;module,
-    distance_move _ _ _ (sub_nonneg.mpr h.le)]
-
 /-- For `0 ≤ a` below the distance between the marks of `x` and `y`, some full list `u` has its
 mark at a distance from the mark of `x` strictly between `a` and that distance. It supplies the
 intermediate list `U` of §23 Step 3. -/
@@ -90,7 +72,7 @@ theorem recover (h : Ask t x y) : s.r t x y ↔ Predict p t x y := by
     by_contra g
     have pos := dist_nonneg.lt_of_ne (Ne.symm g)
     apply H.strict a.rev _ ((s.total a).resolve_right d)
-    rw [distance_mix p _ _ hn]
+    rw [distance_mix p _ _]
     have j := share_pos n
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left k (sub_nonneg.mpr (share_lt_one hn.ne').le))
       (mul_lt_of_lt_one_left pos (by linarith))
@@ -104,7 +86,7 @@ theorem recover (h : Ask t x y) : s.r t x y ↔ Predict p t x y := by
     apply e
     apply (H.left v.rev (f.mixed w.first _)).mpr
     unfold Predict
-    rw [distance_mix p _ _ hl,← ma,← mb]
+    rw [distance_mix p _ _,← ma,← mb]
     exact mul_le_of_le_one_left dist_nonneg (sub_le_self _ (share_pos _).le)
   have ask {u : W I} (f : Full u) : Ask u x y :=
     f.ask h.three h.first h.second (fun e => hx (e ▸ f)) (fun e => hy (e ▸ f)) h.xy

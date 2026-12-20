@@ -67,14 +67,4 @@ theorem mid_agree {p q x y : V} (a : dist p x ≤ dist p y) (b : dist q x ≤ di
   · linarith
   · rintro (h | h) <;> linarith
 
-/-- Halving toward `y` `k` times scales the distance to `y` by `(1/2)^k`. -/
-theorem toward (p y : V) (k : ℕ) :
-    dist ((fun z => midpoint ℝ z y)^[k] p) y = (1/2:ℝ)^k * dist p y := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Function.iterate_succ_apply', pow_succ]
-    rw [dist_mid_right, ih]
-    ring
-
 end ReasonSpace

@@ -50,12 +50,7 @@ theorem unit_plane (hx : f.F x = 1) (hy : f.F y = 1) (h : f.F (x-y) = f.F (x+y))
   let w := a • x + b • y
   let r := f.F w
   have hr : 0 ≤ r := f.nonneg w
-  have sym (u v : ℝ) : f.F (u • x - v • y) = f.F (u • x + v • y) := by
-    by_cases e : u = 0
-    · simp [e,f.neg]
-    have k := congrArg (fun t => |u| * t) (f.reflects h (v/u))
-    change |u| * _ = |u| * _ at k
-    rwa [← f.smul,← f.smul,smul_sub,smul_add,smul_smul,mul_div_cancel₀ _ e] at k
+  have sym := f.reflects_smul h
   have ha : |a| ≤ r := by
     have k := f.add (a • x - b • y) (a • x + b • y)
     rw [sym,show a • x - b • y + (a • x + b • y) = (2*a) • x by module,
@@ -91,10 +86,8 @@ theorem orthogonal (h : f.F (x-y) = f.F (x+y)) (a b : ℝ) :
   · rw [add_comm,f.null (by rw [f.smul,hx,mul_zero]),f.smul,hx,mul_pow,sq_abs];ring
   by_cases hy : f.F y = 0
   · rw [f.null (by rw [f.smul,hy,mul_zero]),f.smul,hy,mul_pow,sq_abs];ring
-  have t := congrArg (fun s => |(f.F x)⁻¹| * s) (f.reflects h (f.F x * (f.F y)⁻¹))
-  change |(f.F x)⁻¹| * _ = |(f.F x)⁻¹| * _ at t
-  rw [← f.smul,← f.smul,smul_sub,smul_add,smul_smul,inv_mul_cancel_left₀ hx] at t
-  have k := f.unit_plane (f.normalize hx) (f.normalize hy) t (a*f.F x) (b*f.F y)
+  have k := f.unit_plane (f.normalize hx) (f.normalize hy) (f.reflects_smul h _ _)
+    (a*f.F x) (b*f.F y)
   rw [smul_smul,smul_smul,mul_inv_cancel_right₀ hx,mul_inv_cancel_right₀ hy,mul_pow,mul_pow] at k
   exact k
 

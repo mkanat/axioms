@@ -221,21 +221,6 @@ theorem distinct {u v : V} (ne : u ≠ v) :
   simp only [location,add_sub_cancel_left] at k
   exact (mt (div_eq_one_iff_eq d).mp neq) (inj (by simpa only [one_smul] using k))
 
-/-- A missed search licenses a single fresh label with the one required tie. -/
-theorem create (s : Laws I) (ab : a ≠ b)
-    (miss : ∀ t, a ≠ t → t ≠ b → ¬ f.test s a t b) :
-    ∃ next : Laws (Option I), Extends s next ∧ f.test next (some a) none (some b) := by
-  obtain ⟨E,grp,ip,_,_,p,h⟩ := s.representation
-  have free : f.location (p a) (p b) ∉ Set.range p := by
-    rintro ⟨i,hi⟩
-    have e := f.distinct (h.1.ne ab)
-    rw [← hi] at e
-    have ai := mt (congrArg p) e.1
-    have ib := mt (congrArg p) e.2
-    exact miss i ai ib ((f.location_iff h ai ab ib).mpr hi)
-  obtain ⟨next,ext,r⟩ := h.create free
-  exact ⟨next,ext,(f.location_iff r (by simp) (by simp [ab]) (by simp)).mpr rfl⟩
-
 /-- The Observer needs only the two endpoints. The predicate identifying the
 result uses one tie, whether a label is reused or newly created. -/
 theorem possible (s : Laws I) (ab : a ≠ b) :
@@ -250,6 +235,12 @@ theorem possible (s : Laws I) (ab : a ≠ b) :
   have ai := mt (congrArg p) d.1
   have ib := mt (congrArg p) d.2
   exact ⟨ai,ib,(f.location_iff h ai ab ib).mpr e⟩
+
+/-- A missed search licenses a single fresh label with the one required tie. -/
+theorem create (s : Laws I) (ab : a ≠ b)
+    (miss : ∀ t, a ≠ t → t ≠ b → ¬ f.test s a t b) :
+    ∃ next : Laws (Option I), Extends s next ∧ f.test next (some a) none (some b) :=
+  (f.possible s ab).resolve_left fun ⟨t,⟨ai,ib,k⟩,_⟩ => miss t ai ib k
 
 end
 

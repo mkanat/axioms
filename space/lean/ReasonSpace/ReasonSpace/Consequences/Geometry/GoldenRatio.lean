@@ -201,7 +201,7 @@ theorem exists_four : ∃ s : Laws (Fin 5), Four s 0 1 2 3 4 := by
   obtain ⟨r0, hr, ht, lo, hi⟩ : 0 < √φ ∧ √φ^2 = φ ∧
       φ^2 = φ+1 ∧ 3/2 < φ ∧ φ < 2 :=
     ⟨Real.sqrt_pos.mpr Real.goldenRatio_pos, Real.sq_sqrt Real.goldenRatio_pos.le,
-      Real.goldenRatio_sq, by nlinarith [Real.goldenRatio_sq, Real.goldenRatio_pos], Real.goldenRatio_lt_two⟩
+      Real.goldenRatio_sq, bounds.1, bounds.2⟩
   generalize Real.goldenRatio = t at *
   generalize √t = r at *
   have ht3 : t^3 = 2*t+1 := by linear_combination (t+1) * ht

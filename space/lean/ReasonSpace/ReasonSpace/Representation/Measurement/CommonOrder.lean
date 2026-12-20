@@ -4,7 +4,7 @@ import ReasonSpace.Representation.Measurement.LocalMeasure
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
-variable {I : Type*} [Fintype I] {s : Laws I} {v x y : G I}
+variable {I : Type*} [Fintype I] {s : Laws I} {e v x y : G I}
 
 /-- A positive dyadic number lies strictly between a nonnegative `a` and any larger `b`. -/
 theorem dyadic_between {a b : ℝ} (ha : 0 ≤ a) (ab : a < b) :
@@ -21,27 +21,27 @@ theorem dyadic_between {a b : ℝ} (ha : 0 ≤ a) (ab : a < b) :
 namespace Base
 variable (c d : Base s)
 
-/-- If `v` shifts base `c` to base `d`, then `v` is non-null at `c` exactly when it is non-null at
+/-- If `e` shifts base `c` to base `d`, then `e` is non-null at `c` exactly when it is non-null at
 `d`. -/
-theorem active (e : atShift c.p v = d.p) : c.proj v ≠ 0 ↔ d.proj v ≠ 0 := by
-  have g (b : Base s) : b.proj v ≠ 0 ↔ ¬b.le (v+v) v := by
+theorem active (hs : atShift c.p e = d.p) : c.proj e ≠ 0 ↔ d.proj e ≠ 0 := by
+  have g (b : Base s) : b.proj e ≠ 0 ↔ ¬b.le (e+e) e := by
     refine ⟨fun h => b.grow h,fun h a => h ?_⟩
     apply (b.rank_le ..).mp
     rw [map_add,a,add_zero]
-  rw [g,g,c.shift_eq d e]
+  rw [g,g,c.shift_eq d hs]
 
-/-- If a non-null `v` shifts base `c` to base `d`, both bases give every change the same size in
-units of `v`. -/
-theorem ratio (e : atShift c.p v = d.p) (h : c.proj v ≠ 0) (x : G I) :
-    c.size v x = d.size v x := by
-  have t := (c.active d e).mp h
-  have r (b : Base s) (a : b.proj v ≠ 0) (n k : ℕ) :
-      b.le (cut n (k • x)) v ↔ share n*k*b.size v x ≤ 1 := by
-    rw [← b.cmp v a]
-    change b.size v _ ≤ b.size v v ↔ _
+/-- If a non-null `e` shifts base `c` to base `d`, both bases give every change the same size in
+units of `e`. As in the text, `e` is the unit and `v` the measured change. -/
+theorem ratio (hs : atShift c.p e = d.p) (h : c.proj e ≠ 0) (v : G I) :
+    c.size e v = d.size e v := by
+  have t := (c.active d hs).mp h
+  have r (b : Base s) (a : b.proj e ≠ 0) (n k : ℕ) :
+      b.le (cut n (k • v)) e ↔ share n*k*b.size e v ≤ 1 := by
+    rw [← b.cmp e a]
+    change b.size e _ ≤ b.size e e ↔ _
     rw [b.unit a,b.size_cut _ a,b.size_scale _ a,mul_assoc]
-  have eq (n k : ℕ) : share n*k*c.size v x ≤ 1 ↔ share n*k*d.size v x ≤ 1 := by
-    rw [← r c h,← r d t,c.shift_eq d e]
+  have eq (n k : ℕ) : share n*k*c.size e v ≤ 1 ↔ share n*k*d.size e v ≤ 1 := by
+    rw [← r c h,← r d t,c.shift_eq d hs]
   have aux (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) :
       ∃ n k : ℕ, share n*k*a ≤ 1 ∧ 1 < share n*k*b := by
     have hb := ha.trans_lt hab
@@ -61,11 +61,11 @@ theorem ratio (e : atShift c.p v = d.p) (h : c.proj v ≠ 0) (x : G I) :
   exact b.not_ge ((eq n k).mpr a)
 
 /-- If a non-null change shifts base `c` to base `d`, both bases compare changes alike. -/
-theorem cross (e : atShift c.p v = d.p) (h : c.proj v ≠ 0) (x y : G I) :
+theorem cross (hs : atShift c.p e = d.p) (h : c.proj e ≠ 0) (x y : G I) :
     c.le x y ↔ d.le x y := by
-  rw [← c.cmp _ h,← d.cmp _ ((c.active d e).mp h)]
-  change c.size v x ≤ c.size v y ↔ d.size v x ≤ d.size v y
-  rw [c.ratio d e h x,c.ratio d e h y]
+  rw [← c.cmp _ h,← d.cmp _ ((c.active d hs).mp h)]
+  change c.size e x ≤ c.size e y ↔ d.size e x ≤ d.size e y
+  rw [c.ratio d hs h x,c.ratio d hs h y]
 
 /-- Two full bases compare changes alike when some change is non-null at the first. -/
 theorem across (u : G I) (hu : c.proj u ≠ 0) (x y : G I) : c.le x y ↔ d.le x y := by

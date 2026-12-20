@@ -202,14 +202,4 @@ theorem Display.realize (d : Display.{u} V) (r : Recipe d.labels) :
     ∃ f : Display.{u} V, History d f ∧ f.Has (value d.drawing r) := by
   classical
   exact (certify d.drawing r).history d.decisions d.verifies
-
-/-- A finite history realizes every reachable point from a display that draws the origin and the
-unit points. -/
-theorem Reach.history {t : V} (h : Reach v t) (d : Display.{u} V)
-    (o : d.Has 0) (ends : ∀ i, d.Has (v i)) :
-    ∃ f : Display.{u} V, History d f ∧ f.Has t := by
-  obtain ⟨b,zero⟩ := o
-  obtain ⟨r,rfl⟩ := h.recipe zero ends
-  exact d.realize r
-
 end ReasonSpace.Paper

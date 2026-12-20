@@ -126,27 +126,6 @@ theorem grid_lengths (r t : D → ℝ) :
     dist (grid v r) (grid v t) ^ 2 = ∑ i, (r i - t i)^2 :=
   grid_distance f.orthonormal r t
 
-/-- A finite history realizes every grid point with coordinates `m i / 2 ^ n`. -/
-theorem exact_grid (n : ℕ) (m : D → ℤ) :
-    ∃ e, (s.unitDisplay f.unit).History e ∧
-      e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
-  exact (Reach.grid_point _ n m).history _ ⟨b,(s.unitDrawing f.unit).2.1⟩
-    (fun i => ⟨hi i,rfl⟩)
-
-/-- For every integer vector `m`, a finite history has a label whose squared distances to the
-two ends of each ruler `i` differ by `4 * m i`. For example, components -2, 0 and 2 realize
-all three answers independently. The zero vector reuses the center. -/
-theorem sign_patterns (m : D → ℤ) :
-    ∃ e, (s.unitDisplay f.unit).History e ∧ ∃ x : e.labels, ∀ i,
-      dist (e.drawing x) (s.atUnit b u (lo i)) ^ 2 -
-      dist (e.drawing x) (s.atUnit b u (hi i)) ^ 2 = 4 * (m i : ℝ) := by
-  obtain ⟨e,h,x,g⟩ := f.exact_grid 0 m
-  refine ⟨e,h,x,fun i => ?_⟩
-  obtain ⟨q,o,_⟩ := s.unitDrawing f.unit
-  rw [g,q.neg_of_mid_zero o (f.ends i)]
-  simpa only [share,pow_zero,one_mul,grid,Function.comp_apply] using
-    orientation f.orthonormal (fun j => (m j : ℝ)) i
-
 /-- The span of this frame has dimension at least three exactly when the
 frame has three distinct rulers. The rank is that of the frame itself, even
 when other labels lie outside its span. -/

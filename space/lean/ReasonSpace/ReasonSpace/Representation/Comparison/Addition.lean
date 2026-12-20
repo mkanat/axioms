@@ -17,10 +17,10 @@ variable (s : Laws I)
 
 /-- §18: under the reflection conditions at `q`, the sign `F_P(z,u)` at `p = q+z` is the answer at
 `q` about `p-u` and `p+u`. -/
-theorem test_at (N : 3 ≤ Fintype.card I) (hp : Full p)
+theorem test_at (N : 3 ≤ Fintype.card I)
     (a : Box q z u) (g : Guard z u) (e : atShift q z = p) :
     s.Sign p z u ↔ s.r q (atShift p (-u)) (atShift p u) := by
-  rw [← s.move N a.full hp e,s.local_read a g]
+  rw [← s.move N a.full (e ▸ a.mean) e,s.local_read a g]
   unfold slot
   rw [← e,atShift_add,atShift_add,sub_eq_add_neg]
 
@@ -43,7 +43,7 @@ theorem add_small (N : 3 ≤ Fintype.card I) (hp : Full p)
       (box : Box (atShift p (-cut i v)) (cut i v) (cut i u)) :
       s.Sign p v u ↔ s.r (atShift p (-cut i v)) (atShift p (-cut i u)) (atShift p (cut i u)) := by
     rw [← s.sign_cut i,← s.sign_cut₂ i]
-    exact s.test_at N hp box (g.both i) (at_back ..)
+    exact s.test_at N box (g.both i) (at_back ..)
   have e : pair (atShift p (-cut i z)) (atShift p (-cut i w)) =
       atShift p (-cut i (half (z+w))) := by
     rw [pair_sum,← cut_add,← cut_succ,cut_more i 1]

@@ -121,40 +121,26 @@ theorem simplex_rank (h : AffineIndependent ℝ p) :
   · rw [Set.range_eq_empty p, vectorSpan_empty, finrank_bot, Fintype.card_eq_zero]
   exact AffineIndependent.finrank_vectorSpan h (by have := Fintype.card_pos (α := I); omega)
 
+omit [Fintype I] in
 /-- Labels at a common positive distance from each other are affinely independent. -/
 theorem equilateral {d : ℝ} (hd : 0 < d)
     (eq : ∀ i j, i ≠ j → dist (p i) (p j) = d) : AffineIndependent ℝ p := by
   classical
   rcases isEmpty_or_nonempty I with _ | ⟨⟨o⟩⟩
   · exact affineIndependent_of_subsingleton ℝ p
-  let J := {i // i ≠ o}
-  let v (i : J) := p i - p o
-  have norm (i : J) : ‖v i‖ = d := by rw [show v i = _ from rfl,← dist_eq_norm,eq _ _ i.property]
-  have dot (i j : J) : ⟪v i,v j⟫ = d^2/2 + if i = j then d^2/2 else 0 := by
-    split
-    · subst j
-      rw [real_inner_self_eq_norm_sq,norm];ring
-    next ne =>
-      have g := norm_sub_sq_real (v i) (v j)
-      rw [norm,norm,show v i - v j = p i - p j by unfold v;abel,← dist_eq_norm,
-        eq _ _ (mt Subtype.ext ne)] at g
-      linarith
   rw [affineIndependent_iff_linearIndependent_vsub ℝ p o]
-  change LinearIndependent ℝ v
-  rw [Fintype.linearIndependent_iff]
-  intro f g
-  have row (i : J) : (∑ j, f j) + f i = 0 := by
-    have w := congrArg (fun x => ⟪v i,x⟫) g
-    simp only [inner_sum,real_inner_smul_right,dot,mul_add,mul_ite,mul_zero,
-      Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_ite_eq,Finset.mem_univ,
-      ite_true,inner_zero_right,← add_mul] at w
-    exact (mul_eq_zero.mp w).resolve_right (by positivity : d^2/2 ≠ 0)
-  have w := Finset.sum_congr (s₁ := Finset.univ) rfl (fun i _ => row i)
-  simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-    mul_zero] at w
-  have k : ((Fintype.card J:ℝ)+1) * (∑ j, f j) = 0 := by rw [add_mul,one_mul];exact w
-  have u := (mul_eq_zero.mp k).resolve_left (by positivity)
-  intro i
-  simpa [u] using row i
+  apply Matrix.linearIndependent_of_posDef_gram (𝕜 := ℝ)
+  have e : Matrix.gram ℝ (fun i : {x // x ≠ o} => p i -ᵥ p o) =
+      (d^2/2) • (1 + Matrix.gram ℝ (fun _ : {x // x ≠ o} => (1:ℝ))) := by
+    ext i j
+    have g := norm_sub_sq_real (p i - p o) (p j - p o)
+    rw [show p i - p o - (p j - p o) = p i - p j by abel,← dist_eq_norm,← dist_eq_norm,
+      ← dist_eq_norm,eq _ _ i.property,eq _ _ j.property] at g
+    by_cases ij : i = j
+    · subst ij; simp [Matrix.gram_apply,← dist_eq_norm,eq _ _ i.property]; ring
+    · rw [eq _ _ (mt Subtype.ext ij)] at g
+      simp [Matrix.gram_apply,ij]; linarith
+  rw [e]
+  exact (Matrix.PosDef.one.add_posSemidef (Matrix.posSemidef_gram ℝ _)).smul (by positivity)
 
 end ReasonSpace.Paper

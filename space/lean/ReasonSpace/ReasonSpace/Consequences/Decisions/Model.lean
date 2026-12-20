@@ -156,25 +156,12 @@ theorem Laws.unitDrawing (s : Laws I) (ab : a ≠ b) :
 
 
 omit [Fintype I] in
-/-- A change of origin and a nonzero common scale leave the span of
-differences unchanged. -/
-private theorem difference_span (hab : p a ≠ p b) (o : I) :
-    spanOf (RepresentsAll.normalized p a b) = spanOf (fun i => p i - p o) := by
-  rw [spanOf,spanOf,Finsupp.range_linearCombination,Finsupp.range_linearCombination]
-  have sub (x : I) (i j : I) :
-      p i - p j ∈ Submodule.span ℝ (Set.range (fun k => p k - p x)) := by
-    rw [← sub_sub_sub_cancel_right (p i) (p j) (p x)]
-    exact Submodule.sub_mem _ (Submodule.subset_span ⟨i,rfl⟩) (Submodule.subset_span ⟨j,rfl⟩)
-  apply le_antisymm <;> apply Submodule.span_le.mpr
-  · rintro _ ⟨i,rfl⟩
-    exact Submodule.smul_mem _ _ (sub o i a)
-  rintro _ ⟨i,rfl⟩
-  let M := Submodule.span ℝ (Set.range (RepresentsAll.normalized p a b))
-  have g (j : I) : p j - p a ∈ M := by
-    have u : RepresentsAll.normalized p a b j ∈ M := Submodule.subset_span ⟨j,rfl⟩
-    simpa only [RepresentsAll.normalized,smul_inv_smul₀ (dist_pos.mpr hab).ne'] using
-      M.smul_mem (dist (p a) (p b)) u
-  simpa using M.sub_mem (g i) (g o)
+/-- A nonzero common scale leaves the span of differences from `a` unchanged. -/
+private theorem difference_span (hab : p a ≠ p b) :
+    spanOf (RepresentsAll.normalized p a b) = spanOf (fun i => p i - p a) := by
+  rw [spanOf_eq_span,spanOf_eq_span,show RepresentsAll.normalized p a b =
+    fun i => (dist (p a) (p b))⁻¹ • (p i - p a) from rfl,Set.range_smul,
+    Submodule.span_smul_eq_of_isUnit _ _ (inv_ne_zero (dist_pos.mpr hab).ne').isUnit]
 
 omit [Fintype I] in
 /-- The directions of the affine span are the span of differences from any one point `o`. -/
@@ -196,7 +183,7 @@ theorem Laws.dimension (s : Laws I) :
   obtain ⟨o,b,ob⟩ := exists_pair_ne I
   obtain ⟨T,_⟩ := (s.shape ob q k).2
   rw [vectorSpan_eq_spanOf _ o,vectorSpan_eq_spanOf _ o,
-    ← difference_span (s.model.represents.1.ne ob) o,← difference_span (k.1.ne ob) o]
+    ← difference_span (s.model.represents.1.ne ob),← difference_span (k.1.ne ob)]
   exact T.toLinearEquiv.finrank_eq
 
 /-- A tie between two labels is equality of their distances from the subject. -/

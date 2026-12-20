@@ -183,4 +183,13 @@ theorem sum_bound {P : Type*} [Fintype P] (st : m.Stable) (he : e ≠ 0) (p : P 
     rw [Finset.sum_insert h,Finset.sum_insert h]
     exact (m.triangle st he _ _).trans (add_le_add (m.integral st he _ _).le ih)
 
+/-- A nonzero change has measure one in units of itself. The ratios at most one are
+admissible by strict increase along its own ray, so this needs no Stability. -/
+theorem N_self (he : e ≠ 0) : m.N e e = 1 := by
+  apply IsGreatest.csSup_eq
+  refine ⟨⟨1,1,by decide,le_rfl,by norm_num⟩,?_⟩
+  rintro _ ⟨a,b,hb,k,rfl⟩
+  rw [div_le_iff₀ (by positivity : (0:ℝ) < b),one_mul]
+  exact_mod_cast (m.ray he).le_iff_le.mp k
+
 end ReasonSpace.OrderModel

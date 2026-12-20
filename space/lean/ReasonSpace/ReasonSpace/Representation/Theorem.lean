@@ -25,21 +25,21 @@ theorem Base.Encodes.represents {c : Base s} {V : Type*} [NormedAddCommGroup V]
 
 /-- Main paper §37. In particular no geometric space, common context law,
 metric, or ranking of pair differences occurs among the premises. -/
-theorem Laws.representation (t : Laws I) :
+theorem Laws.representation (s : Laws I) :
     ∃ (V : Type u) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V),
       FiniteDimensional ℝ V ∧ Module.finrank ℝ V ≤ Fintype.card I - 1 ∧
-      ∃ p : I → V, RepresentsAll p t := by
+      ∃ p : I → V, RepresentsAll p s := by
   classical
   by_cases N : 3 ≤ Fintype.card I
   · let _ : Nonempty I := Fintype.card_pos_iff.mp (by omega)
     obtain ⟨b,h⟩ := exists_full (I := I)
-    let c : Base t := ⟨b,h,N⟩
+    let c : Base s := ⟨b,h,N⟩
     obtain ⟨V,g,r,d,k,p,H⟩ := c.coordinates
     exact ⟨V,g,r,d,k,p,H.represents⟩
   have empty (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : I → V) :
-      t.r = Paper.read p := by
+      s.r = Paper.read p := by
     funext a x y
-    exact propext ⟨fun h => (N (t.domain h).three).elim,fun h => (N h.1.three).elim⟩
+    exact propext ⟨fun h => (N (s.domain h).three).elim,fun h => (N h.1.three).elim⟩
   by_cases m : Fintype.card I < 2
   · let _ := Fintype.card_le_one_iff_subsingleton.mp (show Fintype.card I ≤ 1 by omega)
     let V := EuclideanSpace ℝ (ULift.{u} (Fin 0))

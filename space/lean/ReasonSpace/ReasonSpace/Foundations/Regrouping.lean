@@ -1,4 +1,4 @@
-import ReasonSpace.Foundations.Shares
+import ReasonSpace.Foundations.Grouping
 
 /-! Paper §31. A term is a written description. Two references to the
 same participant can occupy slots in a description, but they never form a

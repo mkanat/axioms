@@ -4,7 +4,9 @@ import ReasonSpace.Foundations.Shares
 namespace ReasonSpace.Paper
 variable {I : Type*}
 
-/-- Formation with *distinct* children. Equal subtrees can be discarded. -/
+/-- Formation with *distinct* children. Only distinct participants form a Collection.
+When two descriptions denote the same participant, either one already gives the
+required list. -/
 inductive Formed : W I → Prop
   /-- A single label is a formed participant. -/
   | single (i : I) : Formed (atom i)
