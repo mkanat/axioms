@@ -236,3 +236,5 @@ at most $4/480^2$ in the same inverse-square units. Even adding the best single
 platform in the search to that bound falls short of the best pair. Doubling the
 grid density and increasing the integration order leaves the quoted two-decimal
 maximum unchanged.
+
+[Can we recover the platform positions from the curves?](reading_the_cylinders.md)

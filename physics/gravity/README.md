@@ -9,7 +9,10 @@
 [What if gravity determines which step is a repeat?](notes/falling_probes.md) ·
 [Can we predict how hard one kilogram pulls?](notes/source_strength.md) ·
 [Light, clocks and orbits](notes/solar_and_laboratory.md) ·
-[Two predictions from the Double Pulsar](notes/pulse_and_light.md)
+[Two predictions from the Double Pulsar](notes/pulse_and_light.md) ·
+[Three falling clouds and two platforms](notes/reading_the_cylinders.md) ·
+[What if the two stars change shape?](notes/deforming_stars.md) ·
+[Can the low notes of a merger predict the high notes?](notes/merger_and_speed.md)
 
 ### Earlier proposals and experiments
 

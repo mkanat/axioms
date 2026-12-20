@@ -134,4 +134,5 @@ is how the pair actually loses motion.
 
 [Derivation](return_calculation.md) ·
 [Testing the signal in both recordings](predicting_the_signal.md) ·
-[Code and results](checks/returns.md)
+[Code and results](checks/returns.md) ·
+[What changes when the stars deform?](deforming_stars.md)

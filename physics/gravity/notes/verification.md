@@ -384,6 +384,52 @@ P. W. Worden Jr. where the preprint uses shorter names. We fixed the encoded
 ampersand in the A&A journal name, removed a footnote star from the CODATA title
 and protected capitalization including Einstein and Gravity Probe B.
 
+## Cylinder positions and three mergers
+
+[Heights from the figures](reading_the_cylinders.md) ·
+[Deforming stars](deforming_stars.md) ·
+[Black holes and signal speeds](merger_and_speed.md) · [BibTeX](references.bib)
+
+The cylinder calculation uses the plotted profiles in the original Rosi
+submissions above. The [method and coordinates](reading_the_cylinders.md)
+specify which parts were read, which were excluded and how the numerical
+positions in 2014 provide a control. These are model curves. There are no
+independently measured platform positions for the 2015 run in this calculation.
+
+| Source                                                                           | Where to check                                                                                                                |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [Buonanno et al.](https://arxiv.org/abs/0907.0700)                               | `BIOPS-09.tex`, lines 823–847. TaylorF2 through the seventh power of the velocity variable.                                   |
+| [Wade et al.](https://arxiv.org/abs/1402.5156)                                   | `Tidal_Paper.tex`, lines 89–117. The tidal parameters and phase. We used the two terms multiplying the symmetric combination. |
+| [Joint gamma-ray and gravitational-wave study](https://arxiv.org/abs/1710.05834) | Section 4.1, Eq. 1, numbered text lines 55–57. Distance, observed lag and allowed emission lag.                               |
+| [Mroué et al.](https://arxiv.org/abs/1304.6077)                                  | `paper.tex`, lines 53–73 and 111–118. Original numerical catalog.                                                             |
+| [Boyle et al.](https://arxiv.org/abs/1904.04831)                                 | `paper.tex`, lines 1167–1169 and 1230–1250. Complex mode convention, extrapolation and center-of-mass correction.             |
+| [Discovery of GW150914](https://arxiv.org/abs/1602.03837)                        | Figure 1 caption, numbered text line 19. Hanford–Livingston arrival difference.                                               |
+
+The [neutron-star check](checks/tides.md) includes an optional comparison of the
+phase with LALSuite. The [black-hole check](checks/merger.md) links the strain
+data and [SXS:BBH:0001](https://doi.org/10.5281/zenodo.3312723), level 5. The
+simulation metadata give a reference mass ratio of 0.99999999, reference
+eccentricity 0.0002569 and 28.119 orbits. The fits, splits and trials in the
+other detector records are our calculations. The discovery papers do not give
+these results.
+
+### Checking the six entries
+
+INSPIRE-HEP, Scholar, Crossref, DataCite and arXiv were consulted in that order.
+All except Scholar returned records. PubMed also returned Mroué and the
+discovery paper. Paperclip supplied abstracts and numbered text for all six, one
+line short for Buonanno. We used the arXiv LaTeX sources for both phase papers
+and both catalog papers. For the two PDF-only LIGO submissions we checked the
+extracted text against the papers. This supplied the needed passages and we
+stopped there.
+
+We proofread the [entries](references.bib) against the titles and bylines,
+including the capital in Bayesian and the names Mroué, Anıl Zenginoğlu and
+Hannes R. Rüter. For Boyle we supplied punctuation in initials and used the
+spelling Béla Szilágyi from Mroué. We identified the two large collaboration
+papers by first author and collaborations. We haven't verified every member of
+the collaborations individually.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
