@@ -39,7 +39,8 @@ The ratio also has a collision problem. At separation $r$ the two steps from
 rest add up to $2/r^2$. They meet precisely when $r^3=2$. More generally, a
 multiplier $c>0$ puts that first collision at $r^3=2c$. Changing the strength
 can move this problem to another separation. If every positive real separation
-is allowed, we need a Rule for what happens there.
+is allowed, we need a Rule for what happens there. One proposal is to
+[share the step](sharing_a_step.md) whenever the destinations coincide.
 
 ## Two and a half units apart
 

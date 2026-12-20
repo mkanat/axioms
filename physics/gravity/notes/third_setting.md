@@ -158,8 +158,10 @@ off each other in an isolated experiment. Measure the magnitudes $v_L,v_U$ of
 their opposite velocity changes. Suppose the push, like the pair contributions
 in
 [§7 of the gravity paper](../../gravity_from_similarity.md#7-how-much-inertia-does-a-pair-have),
-leaves the arithmetic center of all the Entities moving as before. Then
-$N_L v_L=N_U v_U$. The two experiments together should give
+leaves the arithmetic center of all the Entities moving as before. The
+[Rule for the motion of a pair](inertia.md) would give us this property even for
+loads whose members move differently. Then $N_L v_L=N_U v_U$. The two
+experiments together should give
 
 $$
 \boxed{\frac{S_L v_L}{S_U v_U}\simeq1.00937}.

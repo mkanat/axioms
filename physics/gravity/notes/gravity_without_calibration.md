@@ -23,6 +23,11 @@ For the tungsten cylinders, we can predict
 [five-reading thought experiment](five_readings.md) asks whether we could ever
 work out a source's Entity count from the shape of its pull.
 
+There is another way to use the first ruler.
+[Count the fewest gaps that span the separation](counting_gaps.md). This gives a
+different answer for the square below. [Three readings](testing_the_count.md)
+can sometimes tell us the count, even without knowing the length of a gap.
+
 ## A square
 
 Put two material Entities at opposite corners of a square, one ruler gap on a

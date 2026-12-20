@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="271" viewBox="0 0 640 271" role="img" aria-labelledby="title desc">
+  <title id="title">One question distinguishes the two proposed falls</title>
+  <desc id="desc">The upper line shows the recorded starting positions A and B, their midpoint, and the quarter-point Q. The lower lines enlarge the first quarter. A move of one eighth puts the Entity halfway from A to Q. A move of one tenth leaves it closer to A.</desc>
+  <defs>
+    <style>
+      text {font:15px "Liberation Sans",sans-serif;fill:#364f6e}
+      .name {font-weight:bold;fill:#203959}
+      .tie {font-weight:bold;fill:#046955}
+      .share {font-weight:bold;fill:#215c9d}
+    </style>
+    <circle id="record" r="5" stroke="#384f6b" stroke-width="2" fill="white"/>
+    <path id="collection" d="M-6 0L0 -6L6 0L0 6Z" stroke="#384f6b" fill="white" stroke-width="2"/>
+    <g id="detail">
+      <path d="M70 0H570" stroke="#778da8" stroke-width="1.8"/>
+      <use href="#record" x="70"/><use href="#collection" x="570"/>
+    </g>
+  </defs>
+  <rect width="640" height="271" rx="8" fill="white"/>
+  <g text-anchor="middle">
+    <text class="name" x="70" y="24">A</text><text class="name" x="195" y="24">Q</text>
+    <text x="320" y="24">Midpoint</text><text class="name" x="570" y="24">B</text>
+  </g>
+  <path d="M70 42H570" stroke="#9dafc1" stroke-width="2"/>
+  <path d="M70 42H195" stroke="#334c6c" stroke-width="3"/>
+  <use href="#record" x="70" y="42"/><use href="#record" x="570" y="42"/>
+  <use href="#collection" x="195" y="42"/><use href="#collection" x="320" y="42"/>
+  <path d="M70 54V91H570L195 54Z" fill="#edf3f8"/>
+  <path d="M70 54V91M195 54L570 91" stroke="#b6c5d7" stroke-dasharray="4 4" fill="none"/>
+  <text x="87" y="81">First quarter enlarged</text>
+  <path d="M320 126V238" stroke="#adbfd2" stroke-dasharray="5 5" stroke-width="1.2"/>
+  <g transform="translate(0 147)">
+    <text class="tie" x="70" y="-30">An eighth of AB</text>
+    <text class="tie" x="570" y="-30" text-anchor="end">Tie</text>
+    <use href="#detail"/>
+    <path d="M77 0H563" stroke="#037761" stroke-width="2.6"/>
+    <circle cx="320" r="6" fill="#037761"/>
+    <text x="50" y="5" class="name">A</text><text x="586" y="5" class="name">Q</text>
+  </g>
+  <g transform="translate(0 231)">
+    <text class="share" x="70" y="-30">A tenth of AB</text>
+    <text class="share" x="570" y="-30" text-anchor="end">Prefers A</text>
+    <use href="#detail"/>
+    <path d="M77 0H270" stroke="#215c9d" stroke-width="2.6"/>
+    <circle cx="270" r="6" fill="#215c9d"/>
+    <text x="50" y="5" class="name">A</text><text x="586" y="5" class="name">Q</text>
+  </g>
+</svg>

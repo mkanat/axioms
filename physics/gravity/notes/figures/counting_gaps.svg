@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404" role="img" aria-labelledby="title desc">
+  <title id="title">How far one Entity pulls another in one tick</title>
+  <desc id="desc">The count proposal increases from zero to one, then drops to one eighth just after one gap. It rises to one quarter, drops to two twenty-sevenths just after two gaps and rises to one ninth at three gaps. The smooth inverse square passes through each filled endpoint.</desc>
+  <defs>
+    <style>
+      text {font:15px "Liberation Sans",sans-serif;fill:#354e6e}
+      .label {font-weight:bold;fill:#172e4d}
+      .count {font-weight:bold;fill:#046955}
+    </style>
+  </defs>
+  <rect width="640" height="404" rx="8" fill="white"/>
+  <text class="label" x="18" y="30">Change of step in ruler gaps</text>
+  <path d="M286 25h27" stroke="#037761" stroke-width="3.5"/>
+  <text x="321" y="30" class="count">Count</text>
+  <path d="M408 25h32" stroke="#4262a3" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="449" y="30">Inverse square</text>
+  <path d="M56 70H596M56 205H596M56 272.5H596M56 306.25H596" stroke="#dce4ed" fill="none"/>
+  <path d="M236 70V340M416 70V340M596 70V340" fill="none" stroke="#a5b7c9" stroke-dasharray="4 5"/>
+  <path d="M56 56V340H610" stroke="#526987" fill="none" stroke-width="1.4"/>
+  <g text-anchor="end">
+    <text x="42" y="75">1</text>
+    <text x="42" y="210">1/2</text>
+    <text x="42" y="277.5">1/4</text>
+    <text x="42" y="311.25">1/8</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="56" y="365">0</text><text x="236" y="365">1</text>
+    <text x="416" y="365">2</text><text x="596" y="365">3</text>
+    <text x="326" y="391" class="label">Separation in ruler gaps</text>
+  </g>
+  <path d="M236 70 L240.49999999999997 83.01 L245 95.102 L249.5 106.36 L254.00000000000003 116.86 L258.5 126.667 L263 135.841 L267.5 144.436 L272 152.5 L276.5 160.075 L281 167.2 L285.5 173.91 L290 180.237 L294.5 186.209 L299 191.852 L303.5 197.19 L308 202.245 L312.5 207.036 L317 211.581 L321.5 215.898 L326 220 L330.5 223.902 L335 227.617 L339.5 231.156 L344 234.531 L348.5 237.751 L353 240.826 L357.5 243.765 L362 246.574 L366.5 249.263 L371 251.837 L375.5 254.303 L380 256.667 L384.5 258.934 L389 261.11 L393.5 263.2 L398 265.208 L402.5 267.138 L407 268.994 L411.5 270.78 L416 272.5 L420.5 274.156 L424.99999999999994 275.753 L429.50000000000006 277.291 L434 278.776 L438.5 280.208 L443 281.59 L447.49999999999994 282.925 L452.00000000000006 284.215 L456.5 285.461 L461 286.667 L465.5 287.832 L469.99999999999994 288.96 L474.50000000000006 290.052 L479 291.109 L483.5 292.133 L488 293.125 L492.49999999999994 294.087 L497.00000000000006 295.019 L501.5 295.923 L506 296.8 L510.5 297.651 L515 298.478 L519.5 299.28 L524 300.059 L528.5 300.816 L533 301.552 L537.5 302.267 L542 302.963 L546.5 303.639 L551 304.298 L555.5 304.938 L560 305.561 L564.5 306.168 L569 306.759 L573.5 307.335 L578 307.895 L582.5 308.442 L587 308.974 L591.5 309.494 L596 310" stroke="#4262a3" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+  <g stroke="#037761" fill="white">
+    <path d="M56 340L236 70M236 306.25L416 272.5M416 320L596 310" stroke-width="3.5"/>
+    <g stroke-width="2.4">
+      <circle cx="56" cy="340" r="4.5"/><circle cx="236" cy="306.25" r="5"/><circle cx="416" cy="320" r="5"/>
+    </g>
+    <g fill="#037761">
+      <circle cx="236" cy="70" r="5"/><circle cx="416" cy="272.5" r="5"/><circle cx="596" cy="310" r="5"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <text x="146" y="158" class="count">n = 1</text>
+    <text x="313" y="264" class="count">n = 2</text>
+    <text x="509" y="334" class="count">n = 3</text>
+  </g>
+</svg>

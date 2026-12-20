@@ -12,3 +12,4 @@
 [How many Entities are in a falling atom?](notes/entity_counts_and_the_2014_experiment.md)
 ·
 [What can we predict without calibrating gravity?](notes/gravity_without_calibration.md)
+· [How far does one Entity pull another?](notes/counting_gaps.md)
