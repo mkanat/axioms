@@ -12,7 +12,7 @@
     .green { stroke: #0f766e; }
   </style>
   <rect width="600" height="252" fill="white"/>
-  <!-- Each white triangle has legs 128 and 96, as in Figure 50. -->
+  <!-- Each white triangle has legs 128 and 96, as in pythagoras_perpendicular.svg. -->
   <g transform="translate(38 14)">
     <polygon points="128,0 224,128 96,224 0,96" fill="#ccf3e9"/>
     <path class="blue" d="M0 0H128 M224 0V128 M224 224H96 M0 224V96"/>

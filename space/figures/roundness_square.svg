@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="180" viewBox="0 0 660 220" role="img" aria-labelledby="title desc">
+  <title id="title">The diagonals of a square</title>
+  <desc id="desc">M is halfway between opposite corners C and D of square BCRD. The other diagonal joins B to R through M.</desc>
+  <style>
+    text { font: bold 18px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    path { fill: none; stroke-linecap: round; }
+    circle { stroke: white; stroke-width: 1.5; }
+  </style>
+  <rect width="660" height="220" fill="white"/>
+  <rect x="250" y="30" width="160" height="160" fill="#eff6ff" stroke="#475569" stroke-width="2.4"/>
+  <path d="M250 30L410 190" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M286 74L294 66 M366 154L374 146" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M250 190L410 30" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 5"/>
+  <circle cx="250" cy="30" r="5.5" fill="#1d4ed8"/>
+  <circle cx="410" cy="190" r="5.5" fill="#1d4ed8"/>
+  <circle cx="250" cy="190" r="5.5" fill="#b45309"/>
+  <circle cx="410" cy="30" r="5.5" fill="#b45309"/>
+  <circle cx="330" cy="110" r="5.5" fill="#111827"/>
+  <text x="235" y="28">D</text>
+  <text x="425" y="28">R</text>
+  <text x="235" y="204">B</text>
+  <text x="425" y="204">C</text>
+  <text x="330" y="93">M</text>
+</svg>

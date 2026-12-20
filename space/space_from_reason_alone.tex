@@ -1826,42 +1826,59 @@ We can put \emph{all} the differences into a single ordering, from smallest to l
 \subsection*{42. Flatness}\label{flatness}
 \addcontentsline{toc}{subsection}{42. Flatness}
 
-\emph{Note: From this point forward, Part V was written by GPT-6.3 Astra and has not yet been edited.}
+How do we know that lines in our universe are straight and not curved? You might think that we already settled that in \hyperref[why-does-this-work]{\color{black}Section 38.1} when we showed how one point is exactly between two others. However, there is another situation in which that \emph{could} be true.
 
-How did we know that trick with our fingers in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17} would work?
+Get a globe. Put A on the equator and C at the North Pole. Follow a line between those two points and put a new point B right between them. If we measure distances along the surface of the globe, B is in fact halfway between A and C.
 
-Go back to our square in Figure 20. This time let's use the construction from \hyperref[the-first-point-on-our-grid]{\color{black}Section 16}, where we didn't create a point at the crossing of the diagonals.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_globe.pdf}
+\captionof*{figure}{Figure 49: It's just as far from A to B as it is from B to C.}
+\end{minipage}\end{center}
 
-Now let's create one. We'll call it M and put it exactly halfway between C and D. There are two interesting things we can find out about M without making a single additional decision.
+So how do we \emph{know} if any space we have created is actually \emph{flat}?
+
+To demonstrate this, we have to draw triangles, not lines. Let's try drawing a flat triangle and a triangle on the surface of our globe, just by adding a new point, D.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_triangles.pdf}
+\captionof*{figure}{Figure 50: On the globe, we put D a quarter of the way around the
+equator from A.}
+\end{minipage}\end{center}
+
+If you look, you will see that both of those are triangles where \(AC = CD = AD\).
+
+However, now let's say we have B, which is the same midpoint between A and C that we were talking about earlier, and we add a new midpoint M between C and D.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/frame_2d_diagonals.pdf}
-\captionof*{figure}{Figure 49: How big is BM? And is it the same size as MR?}
+\captionof*{figure}{Figure 51: Is B more similar to A or to M?}
 \end{minipage}\end{center}
 
-Forget about R for a minute and look at Figure 49(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). We took A and D and considered each of them together with C.
+Now, notice something interesting: BCM in the flat triangle is also an equilateral triangle. In fact, they \emph{must} have this relationship. Our axioms force this statement:
 
-Put one finger on A and another on D. Now move both fingers halfway toward C. Where did you end up? At B and M. Your fingers are exactly half as far apart as they were, and the line between them still goes in exactly the same direction.
-
-Why? In going from \((A,C)\) to \((D,C)\), we leave C alone and replace A with D. Since A only had half the say, that's half the trip from A to D.
-
-This works for \emph{any} triangle. We'll call this property \textbf{Flatness}. In fact, this is how we got T exactly where we wanted it in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17}.
-
-What if we go twice as far instead of halfway? Start with triangle BCD in Figure 50. Extend B --- C out to C₂, making C the midpoint of B and C₂. Do the same thing with B --- D to get D₂. We've doubled BC and BD. Did we double CD?
+\textbf{Flatness}: If B is equally similar to A and C, then \((B,C)\) is equally similar to \((A,C)\) and C.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_midpoint_scaling.pdf}
-\captionof*{figure}{Figure 50: If we double two sides of a triangle, do we double the third?}
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_comparison.pdf}
+\captionof*{figure}{Figure 52: If the two blue sides are equal, the two orange sides are
+equal.}
 \end{minipage}\end{center}
 
-You might think, ``Well, of course!'' But in the hyperbolic example the third side gets \emph{more} than twice as long. On the sphere it gets \emph{less} than twice as long.
+The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#39-proof-of-flatness-paper-42-t6}{formal proof} explains how this is forced.
 
-In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Where did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never had to make a separate decision about which of those three pictures to use.
+This means that the sides of the smaller triangle must have the relationship \(BC = CM = MB\). But if you look carefully at the globe, you will see that the sides have the relationship \(CB = CM < BM\). So that sort of curvature is ruled out. That's why this principle is called ``flatness.''
 
 \subsection*{43. Roundness}\label{roundness}
 \addcontentsline{toc}{subsection}{43. Roundness}
 
-Let's go back to the other question about M in Figure 49(b). We put M halfway between C and D. Is M equally similar to B and R?
+\emph{Note: From this point forward, Part V was written by GPT-6.3 Astra and has not yet been edited.}
+
+Now look at the square in Figure 53. We put M halfway between C and D. Is M equally similar to B and R?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_square.pdf}
+\captionof*{figure}{Figure 53: Is M halfway between B and R, too?}
+\end{minipage}\end{center}
 
 We could answer that by looking at where the diagonals cross. But what if we only knew what C and D thought about B and R?
 
@@ -1873,11 +1890,11 @@ You might wonder why we call that ``Roundness.'' What does it have to do with th
 
 Well, there's a way of measuring distances called the \(L_4\) metric. If you draw a ``circle'' (everything equally far from one point) using that rule, you get something that looks like a square with very rounded corners. You can still double a triangle and have all three sides come out exactly twice as long. So it passes our test for Flatness. But watch what happens to Agreement.
 
-Look at the green curve in Figure 51. It's called a \emph{bisector}. It shows all the places in the drawing equally far from A and B, using this way of measuring distances.
+Look at the green curve in Figure 54. It's called a \emph{bisector}. It shows all the places in the drawing equally far from A and B, using this way of measuring distances.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_l4_bend.pdf}
-\captionof*{figure}{Figure 51: P and Q are each equally similar to A and B. Their midpoint M
+\captionof*{figure}{Figure 54: P and Q are each equally similar to A and B. Their midpoint M
 is more similar to A.}
 \end{minipage}\end{center}
 
@@ -1885,12 +1902,12 @@ Go exactly halfway from P to Q. Where are you? \emph{Off the curve}! M is closer
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_flat_l2.pdf}
-\captionof*{figure}{Figure 52: Ask the same question in ordinary Euclidean space.}
+\captionof*{figure}{Figure 55: Ask the same question in ordinary Euclidean space.}
 \end{minipage}\end{center}
 
 Here the bisector is a straight line. Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and \((P,Q)\) all give us the same answer, ``equally similar.''
 
-Think about how little the Observer had to know about geometry to rule out Figure 51. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
+Think about how little the Observer had to know about geometry to rule out Figure 54. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
 
 \subsection*{44. Betweenness}\label{betweenness}
 \addcontentsline{toc}{subsection}{44. Betweenness}
@@ -1901,7 +1918,7 @@ Let's take the triangle from Figure 43 and ask A, B, and C the same question. Ar
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/betweenness_agreement.pdf}
-\captionof*{figure}{Figure 53: A and C agree. Does B agree with them?}
+\captionof*{figure}{Figure 56: A and C agree. Does B agree with them?}
 \end{minipage}\end{center}
 
 The green circle is \((A,C)\). The orange circle is \((B,(A,C))\), halfway from B to the green circle.
@@ -1927,11 +1944,11 @@ It's still the one with B in it!
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
-\captionof*{figure}{Figure 54: Consider each of the three Entities together with the same
+\captionof*{figure}{Figure 57: Consider each of the three Entities together with the same
 fourth Entity.}
 \end{minipage}\end{center}
 
-Put a finger on each of A, B, and C in Figure 54. Move all three halfway toward D. Where did you end up? On the three open circles. By Flatness, we've cut both \(AB\) and \(AC\) in half, so the shorter one is still shorter. If they had been equal, they'd still be equal.
+Put a finger on each of A, B, and C in Figure 57. Move all three halfway toward D. Where did you end up? On the three open circles. By Flatness, we've cut both \(AB\) and \(AC\) in half, so the shorter one is still shorter. If they had been equal, they'd still be equal.
 
 This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
 
@@ -1944,7 +1961,7 @@ If I tell you how long \(AB\) and \(BD\) are, can you tell me how long \(AD\) is
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_perpendicular.pdf}
-\captionof*{figure}{Figure 55: The blue and red lengths stayed the same. What happened to
+\captionof*{figure}{Figure 58: The blue and red lengths stayed the same. What happened to
 the two green lengths?}
 \end{minipage}\end{center}
 
@@ -1952,11 +1969,11 @@ Well, which picture did I draw? There's one decision from \hyperref[perpendicula
 
 Now you \emph{can} tell me how long \(AD\) is. Remember, \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} guarantees we can make a Euclidean drawing of those decisions. Once you've drawn it, all you need is a pair of scissors.
 
-Cut out four copies of the triangle ABD on the right. Arrange them inside a square, as in the picture on the left in Figure 56.
+Cut out four copies of the triangle ABD on the right. Arrange them inside a square, as in the picture on the left in Figure 59.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_squares.pdf}
-\captionof*{figure}{Figure 56: How much of the big square did we leave uncovered?}
+\captionof*{figure}{Figure 59: How much of the big square did we leave uncovered?}
 \end{minipage}\end{center}
 
 Each side of the green square is \(AD\). How do we know it's a square? Look at any corner of the green part. The two angles of the white triangles there are the two smaller angles of our original triangle. Together they make a right angle. That leaves a right angle for the green part, too.
@@ -1971,7 +1988,7 @@ AD^2 = AB^2 + BD^2
 
 What's interesting is that we get this result in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#25-proof-of-the-parallelogram-identity}{formal proof} even \emph{before} we've finished proving that we can draw the space.
 
-In fact, we find out something that holds in \emph{both} pictures in Figure 55. As long as B is halfway between A and C, here's what the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#37-proof-of-the-perpendicular-point-and-shared-center-t6}{\textbf{parallelogram identity}} tells us about the two green lengths.
+In fact, we find out something that holds in \emph{both} pictures in Figure 58. As long as B is halfway between A and C, here's what the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#37-proof-of-the-perpendicular-point-and-shared-center-t6}{\textbf{parallelogram identity}} tells us about the two green lengths.
 
 \[
 AD^2 + CD^2 = 2AB^2 + 2BD^2
@@ -1988,7 +2005,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/triangle_inequality.pdf}
-\captionof*{figure}{Figure 57: Going through B takes two units in both pictures.}
+\captionof*{figure}{Figure 60: Going through B takes two units in both pictures.}
 \end{minipage}\end{center}
 
 Could I have decided it was \emph{three} units from A to C?
@@ -2064,13 +2081,13 @@ Remember when we first extended our ruler in Figure 12? We already knew that \(A
 \subsubsection*{52.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
 \addcontentsline{toc}{subsubsection}{52.2 If We Add Equals to Equals, the Wholes Are Equal}
 
-Let's put B between A and C, and E between D and F, as in Figure 58. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
+Let's put B between A and C, and E between D and F, as in Figure 61. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
 
 No.~We know from \hyperref[the-triangle-inequality]{\color{black}Section 47} that going from A to C by way of B takes us exactly as far as going straight from A to C. The same goes for D, E, and F. We've gone just as far on each step, so \(AC = DF\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions.pdf}
-\captionof*{figure}{Figure 58: Equal parts give us equal wholes. What if we start with the
+\captionof*{figure}{Figure 61: Equal parts give us equal wholes. What if we start with the
 wholes?}
 \end{minipage}\end{center}
 
@@ -2079,7 +2096,7 @@ Notice that the two parts of the top line share B. Did we count anything twice? 
 \subsubsection*{52.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
 \addcontentsline{toc}{subsubsection}{52.3 If We Subtract Equals from Equals, the Remainders Are Equal}
 
-This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 58. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
+This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 61. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
 
 Did we ever have to give the Observer the ability to add or subtract? All we asked it to do was put one point between two others and say which lengths were equal.
 
@@ -2090,7 +2107,7 @@ Let's go back to our first straight line, with B halfway between A and C. Draw a
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coincident_segments.pdf}
-\captionof*{figure}{Figure 59: B and the mark for \((A,C)\) are in exactly the same place.}
+\captionof*{figure}{Figure 62: B and the mark for \((A,C)\) are in exactly the same place.}
 \end{minipage}\end{center}
 
 You just drew right over the first line, all the way from one end to the other. How could the two lengths differ?
@@ -2098,7 +2115,7 @@ You just drew right over the first line, all the way from one end to the other. 
 \subsubsection*{52.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
 \addcontentsline{toc}{subsubsection}{52.5 The Whole Is Greater Than the Part}
 
-Look at Figure 58 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 48}). So \(AB < AC\), and going the other way, \(BC < AC\).
+Look at Figure 61 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 48}). So \(AB < AC\), and going the other way, \(BC < AC\).
 
 What if we're talking about volume? Cut a corner off a cube. However small the piece you cut off, as long as it has some volume, what's left has less volume than the whole cube. If all you left out was the \emph{point} at the corner, how much volume would you have left out? None at all!
 
@@ -2129,7 +2146,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/golden_triangle.pdf}
-\captionof*{figure}{Figure 60: What shape is the little blue triangle?}
+\captionof*{figure}{Figure 63: What shape is the little blue triangle?}
 \end{minipage}\end{center}
 
 The little blue triangle is exactly the same shape as the big one. Both have two equal sides, and they share the angle at A.
@@ -2149,11 +2166,11 @@ Three? Well, how did we know that C was between A and B?
 
 Go back to our definition of Betweenness in \hyperref[betweenness]{\color{black}Section 44}. It says what happens \emph{every time} A and B agree. We can't count that as one Similarity question.
 
-What if we don't even know whether any three points are on a straight line? It turns out that \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#452-proof-from-four-ties-alone}{four ties} among Collections of five points can give us the whole picture in Figure 61. They even put C between A and B for us.
+What if we don't even know whether any three points are on a straight line? It turns out that \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#452-proof-from-four-ties-alone}{four ties} among Collections of five points can give us the whole picture in Figure 64. They even put C between A and B for us.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/golden_four_ties.pdf}
-\captionof*{figure}{Figure 61: A different triangle. Exactly the same division of the line.}
+\captionof*{figure}{Figure 64: A different triangle. Exactly the same division of the line.}
 \end{minipage}\end{center}
 
 Try dividing the sloping side of the triangle, \(AD\), by the upright side, \(BD\). You get the Golden Ratio again!

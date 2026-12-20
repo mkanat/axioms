@@ -10,3 +10,5 @@
 [Could gravity come from the creation of the present?](notes/gravity_and_the_present.md)
 ·
 [How many Entities are in a falling atom?](notes/entity_counts_and_the_2014_experiment.md)
+·
+[What can we predict without calibrating gravity?](notes/gravity_without_calibration.md)

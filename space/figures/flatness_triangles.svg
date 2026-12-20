@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 660 264" role="img" aria-labelledby="title desc">
+  <title id="title">Triangle ACD on a plane and on a globe</title>
+  <desc id="desc">On the left the triangle has three equal sides. On the globe, A and D are a quarter of the way around the equator from each other. Each is a quarter of the way around the globe from the North Pole, C.</desc>
+  <style>
+    text { font: bold 18px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .side { stroke: #334155; stroke-width: 2.5; }
+    .base { stroke: #1d4ed8; stroke-width: 3.5; }
+    .points { stroke: white; stroke-width: 1.5; }
+  </style>
+  <rect width="660" height="264" fill="white"/>
+  <!-- Equilateral triangle with side 224. -->
+  <g transform="translate(165 228)">
+    <polygon points="-112,0 0,-193.99 112,0" fill="#eff6ff"/>
+    <path class="side" d="M-112 0L0 -193.99L112 0"/>
+    <path class="base" d="M-112 0H112"/>
+    <g class="points">
+      <circle cy="-193.99" r="5.5" fill="#111827"/>
+      <circle cx="-112" r="5.5" fill="#1d4ed8"/>
+      <circle cx="112" r="5.5" fill="#1d4ed8"/>
+    </g>
+    <text y="-206">C</text>
+    <text x="-119" y="21">A</text>
+    <text x="119" y="21">D</text>
+  </g>
+  <!-- Orthographic view from latitude 20 degrees. A and D are at longitudes
+       -45 and 45 degrees. -->
+  <g transform="translate(495 135)">
+    <circle r="108" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+    <path d="M-108 0A108 36.94 0 0 0 108 0" stroke="#94a3b8" stroke-width="1.6"/>
+    <path style="fill:#eff6ff" d="M-76.37 26.12C-76.37 -.8 -68.32 -29.36 -54 -53.29S-20.25 -94.56 0 -101.49C20.25 -94.56 39.68 -77.22 54 -53.29S76.37 -.8 76.37 26.12A108 36.94 0 0 1 -76.37 26.12Z"/>
+    <path class="side" d="M-76.37 26.12C-76.37 -.8 -68.32 -29.36 -54 -53.29S-20.25 -94.56 0 -101.49C20.25 -94.56 39.68 -77.22 54 -53.29S76.37 -.8 76.37 26.12"/>
+    <path class="base" d="M-76.37 26.12A108 36.94 0 0 0 76.37 26.12"/>
+    <g class="points">
+      <circle cy="-101.49" r="5.5" fill="#111827"/>
+      <circle cx="-76.37" cy="26.12" r="5.5" fill="#1d4ed8"/>
+      <circle cx="76.37" cy="26.12" r="5.5" fill="#1d4ed8"/>
+    </g>
+    <text y="-114">C</text>
+    <text x="-76" y="48">A</text>
+    <text x="76" y="48">D</text>
+  </g>
+</svg>

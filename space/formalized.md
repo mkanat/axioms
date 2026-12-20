@@ -2106,17 +2106,16 @@ midpoint form of the Euclidean similarity construction ([Euclid](#ref-euclid)).
 _Figure F7: The change between the two midpoints is $(d-a)/2$ for every choice
 of the common mark $c$._
 
-**Illustration.** For paper Figure 50, take right triangles with legs $a,b>0$
-and hypotenuse $c$, choosing $a+b<\pi/2$. In the hyperboloid model use $(1,0,0)$
-and the two ends $(\cosh a,\sinh a,0)$ and $(\cosh b,0,\sinh b)$. The Lorentz
-product, with the time coordinate positive, gives the hyperbolic cosine of the
-separation. On the unit sphere use $(1,0,0)$, $(\cos a,\sin a,0)$ and
-$(\cos b,0,\sin b)$. The ordinary inner product gives the cosine of the
-separation. Thus the right-angle cases of the cosine rules
-([Calegari](#ref-calegari)) give $\cosh c=\cosh a\cosh b$ or
-$\cos c=\cos a\cos b$ at unit curvature magnitude. Subtracting the expression
-for twice the old opposite side from that for the new side gives
-$2(\cosh^2 a-1)(\cosh^2 b-1)>0$ in the first case and
+**Illustration.** Take right triangles with legs $a,b>0$ and hypotenuse $c$,
+choosing $a+b<\pi/2$. In the hyperboloid model use $(1,0,0)$ and the two ends
+$(\cosh a,\sinh a,0)$ and $(\cosh b,0,\sinh b)$. The Lorentz product, with the
+time coordinate positive, gives the hyperbolic cosine of the separation. On the
+unit sphere use $(1,0,0)$, $(\cos a,\sin a,0)$ and $(\cos b,0,\sin b)$. The
+ordinary inner product gives the cosine of the separation. Thus the right-angle
+cases of the cosine rules ([Calegari](#ref-calegari)) give
+$\cosh c=\cosh a\cosh b$ or $\cos c=\cos a\cos b$ at unit curvature magnitude.
+Subtracting the expression for twice the old opposite side from that for the new
+side gives $2(\cosh^2 a-1)(\cosh^2 b-1)>0$ in the first case and
 $2(1-\cos^2 a)(1-\cos^2 b)>0$ in the second. Cosine decreases on the range of
 spherical lengths here. Thus doubling the legs more than doubles the hyperbolic
 hypotenuse and less than doubles the spherical one. These examples illustrate
@@ -3140,7 +3139,7 @@ characterizes inner product norms by the homogeneity of this relation. See also
 [Hao and Wu](#ref-hao-wu), §1. [Panda and Kapoor](#ref-panda-kapoor), Corollary
 1.3, and [Bankston and McCluskey](#ref-bankston-mccluskey), Corollary 5.2, give
 closely related characterizations by convexity of equidistance sets in normed
-spaces. In Figure 51 the failure is visible in just two points of one bisector
+spaces. In Figure 54 the failure is visible in just two points of one bisector
 whose arithmetic midpoint leaves it.
 
 Those characterizations start with a normed vector space. Agreement constrains
@@ -3154,9 +3153,9 @@ this inner product once the identity has been proved.
 The word _Roundness_ in §43 names a bisector property. The metric invariants
 called roundness and generalized roundness in [Faver and coauthors](#ref-faver)
 have different definitions. Likewise the midpoint scaling called _Flatness_
-holds in every normed vector space. The spherical and hyperbolic contrasts in
-Figure 50 are instances of the respective cosine rules given in
-[Calegari](#ref-calegari), §1.2.3.
+holds in every normed vector space. The spherical and hyperbolic examples in §39
+are instances of the respective cosine rules given in [Calegari](#ref-calegari),
+§1.2.3.
 
 ### Finite constructions, the ruler and the grid (§§8, 12–17, 20 and Appendix A)
 

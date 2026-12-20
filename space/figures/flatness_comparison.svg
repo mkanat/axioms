@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 660 264" role="img" aria-labelledby="title desc">
+  <title id="title">Flatness</title>
+  <desc id="desc">On the left, the two blue sides from B to A and C are equal. On the right, the two orange sides from (B,C) to (A,C) and C are equal.</desc>
+  <style>
+    text { font: bold 18px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .pair { stroke-width: 3.6; }
+    .tick { stroke-width: 2.2; }
+    .blue { fill: #1d4ed8; }
+    .orange { fill: #b45309; }
+    .comparison { font-size: 21px; }
+    circle { stroke: white; stroke-width: 1.5; }
+  </style>
+  <rect width="660" height="264" fill="white"/>
+  <g transform="translate(165 190)">
+    <polygon points="-130,0 0,-160 130,0" fill="#eff6ff"/>
+    <path d="M-130 0H130" stroke="#64748b" stroke-width="2"/>
+    <g stroke="#1d4ed8">
+      <path class="pair" d="M-130 0L0 -160L130 0"/>
+      <path class="tick" d="M-70 -84l10 8 M70 -84l-10 8"/>
+    </g>
+    <circle cx="-130" r="5.5" fill="#111827"/>
+    <circle cy="-160" r="6" class="blue"/>
+    <circle cx="130" r="5.5" fill="#111827"/>
+    <text x="-130" y="21">A</text>
+    <text y="-172" class="blue">B</text>
+    <text x="130" y="21">C</text>
+    <text class="comparison" y="59">A − <tspan class="blue">B</tspan> − C</text>
+  </g>
+  <g transform="translate(495 190)">
+    <polygon points="0,0 65,-80 130,0" fill="#fff1d6"/>
+    <path d="M-130 0L0 -160L130 0Z" stroke="#94a3b8" stroke-width="2"/>
+    <g stroke="#b45309">
+      <path class="pair" d="M0 0L65 -80L130 0"/>
+      <path class="tick" d="M27.5 -44l10 8 M102.5 -44l-10 8"/>
+    </g>
+    <circle cx="-130" r="5" fill="#64748b"/>
+    <circle cy="-160" r="5" fill="#64748b"/>
+    <circle cx="130" r="5.5" fill="#111827"/>
+    <circle r="5.5" fill="#111827"/>
+    <circle cx="65" cy="-80" r="6" class="orange"/>
+    <text x="-130" y="21">A</text>
+    <text y="-172">B</text>
+    <text x="130" y="21">C</text>
+    <text y="21">(A,C)</text>
+    <text x="98" y="-84" class="orange">(B,C)</text>
+    <text class="comparison" y="59">(A,C) − <tspan class="orange">(B,C)</tspan> − C</text>
+  </g>
+</svg>

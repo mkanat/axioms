@@ -5,7 +5,7 @@
 
 ## Where to find the measurements
 
-These are the five papers checked in full text for the December 20, 2026
+These are the five papers checked in full text for the initial December 20, 2026
 discussion. The locations below refer to the authors' LaTeX sources. The links
 in the research notes also point to the papers and to the institutional accounts
 of the experiments.
@@ -25,6 +25,37 @@ copy of the Kramer text was one line short. Springer returned HTML for the Will
 PDF. The arXiv sources covered both gaps. Titles and bylines were checked
 against title pages. The bibliography preserves the composite entries from those
 lookups.
+
+## Predictions without a calibration
+
+The [later calculations](gravity_without_calibration.md) use a sixth paper and
+additional measurements in three of the original papers.
+
+| Paper                                                            | Measurements                                                                                                                  | Location                                                                                                                                                      |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Rosi et al. (2014)](https://arxiv.org/pdf/1412.7954#page=4)     | Two-cloud separation, pulse timing, cylinder dimensions, both positions, total phase and fraction attributed to the cylinders | Pages 4–5 and 8. The arXiv source is PostScript. We checked the numbered text against the paper.                                                              |
+| [Rosi et al. (2015)](https://arxiv.org/pdf/1501.01500#page=2)    | Three-cloud spacing, pulse timing, cylinder layout and total phase                                                            | Figure 1 and [source](https://arxiv.org/src/1501.01500v1), `MAGIA_curvature_arXiv.tex`, lines 135, 139, 167 and 174. The schematic heights are our estimates. |
+| [Will (2014)](https://arxiv.org/pdf/1403.7377#page=67)           | Hulse–Taylor and J1738+0333 periods, eccentricities and period derivatives                                                    | Tables 7 and 8 and [source](https://arxiv.org/src/1403.7377v1), `article.tex`, lines 4984–5003, 5165–5168 and 5334–5355                                       |
+| [Kramer et al. (2021)](https://arxiv.org/pdf/2112.06795#page=20) | Timing eccentricity, orbital period, advance of periastron, fitted and intrinsic period change                                | Table IV and [source](https://arxiv.org/src/2112.06795v2), `strong_field_tests_0737.tex`, lines 639–667, 990–997, 1025 and 1121                               |
+
+For the 2014 atom experiment, INSPIRE-HEP, Crossref, DataCite, arXiv and PubMed
+returned metadata. Scholar returned no record. Paperclip supplied the abstract
+and numbered text. The paper's title and five names agree with the
+[bibliography](references.bib). No character repair was needed. The cited
+reports provided the measurements used in the comparisons. A search for exact
+2015 platform heights did not establish them independently.
+
+Run the [atom calculation](atom_experiments.md#reproducing-the-estimate) with
+Python 3 and NumPy. The
+[four-distance test](four_distances.md#checking-the-algebra),
+[orbit calculations](orbital_checks.md),
+[equal-share checks](equal_shares.md#checking-the-fractions) and
+[two preparation histories](refining_a_step.md#checking-the-two-preparations)
+use Python 3 alone for their numerical examples. The four-distance test also has
+a Lean proof for every starting separation. The
+[finite-decision argument](finite_decisions.md#what-lean-checks) includes a Lean
+proof of the mathematical implication and describes which premises are justified
+in prose.
 
 ## Numerical checks
 
