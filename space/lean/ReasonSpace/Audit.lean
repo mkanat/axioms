@@ -1,4 +1,5 @@
 import ReasonSpace
+import Audit.Language
 import Audit.Assumptions
 import Audit.Conclusions
 import Audit.Examples
@@ -10,7 +11,32 @@ import Lean.Elab.Command
 open Lean ReasonSpace
 universe u
 
--- Regression check on the statement of the representation theorem.
+-- The public theorem speaks about descriptions over a finite type. Even the
+-- enumeration used by the numerical proof is absent from the premises.
+section
+open Paper
+variable {I : Type u} (r : Term I → Term I → Term I → Prop)
+
+example [Finite I] : Rules r ↔
+    ∃ (V : Type u) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V),
+      FiniteDimensional ℝ V ∧ Module.finrank ℝ V ≤ Nat.card I - 1 ∧
+      ∃ p : I → V, Function.Injective p ∧ r = drawingAnswers p :=
+  euclideanRepresentation r
+
+example [Finite I] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (p : I → V) (inj : Function.Injective p) : Rules (drawingAnswers p) :=
+  rules_of_drawing p inj
+
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (p : I → V) (a x y : Term I) : drawingAnswers p a x y ↔
+    Permitted a x y ∧ dist (a.eval (midpoint ℝ) p) (x.eval (midpoint ℝ) p) ≤
+      dist (a.eval (midpoint ℝ) p) (y.eval (midpoint ℝ) p) := Iff.rfl
+
+example [Fintype I] (h : Rules r) : h.toLaws.answers = r := h.answers_toLaws
+example [Fintype I] (s : Laws I) : s.rules.toLaws.r = s.r := s.toLaws_rules
+end
+
+-- Check the intermediate theorem on lists of shares as well.
 example {I : Type} [Fintype I] (s : Paper.Laws I) :
     ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V),
       FiniteDimensional ℝ V ∧ Module.finrank ℝ V ≤ Fintype.card I - 1 ∧
@@ -142,7 +168,9 @@ run_cmd do
       checked := checked.insert name
     | _ => pure ()
   -- A broken filter would make the scan vacuous, so require the headline results.
-  for name in [``Paper.Laws.representation, ``Paper.ofDrawing, ``Paper.converse,
+  for name in [``Paper.euclideanRepresentation, ``Paper.Rules.representation,
+      ``Paper.rules_of_drawing, ``Paper.Rules.answers_toLaws, ``Paper.Laws.toLaws_rules,
+      ``Paper.Laws.representation, ``Paper.ofDrawing, ``Paper.converse,
       ``Paper.certificate, ``Paper.Laws.continues, ``Paper.Cross.square,
       ``Paper.Laws.third_possible, ``Paper.Frame.ladder, ``Paper.Independence.independent] do
     unless checked.contains name do throwError "Axiom scan missed {name}"
@@ -150,10 +178,11 @@ run_cmd do
 
 -- Check imports even when no declaration from the imported file is used.
 private def proofLayer (m : Name) : Lean.Elab.Command.CommandElabM Nat := do
-  if (`ReasonSpace.Foundations).isPrefixOf m then return 0
-  if (`ReasonSpace.Representation).isPrefixOf m then return 1
-  if (`ReasonSpace.Consequences).isPrefixOf m then return 2
-  if (`ReasonSpace.Independence).isPrefixOf m then return 3
+  if (`ReasonSpace.Language).isPrefixOf m then return 0
+  if (`ReasonSpace.Foundations).isPrefixOf m then return 1
+  if (`ReasonSpace.Representation).isPrefixOf m then return 2
+  if (`ReasonSpace.Consequences).isPrefixOf m then return 3
+  if (`ReasonSpace.Independence).isPrefixOf m then return 4
   throwError "Unknown ReasonSpace directory for {m}"
 
 run_cmd do
@@ -163,7 +192,9 @@ run_cmd do
     let layer ← proofLayer mod
     let some idx := env.getModuleIdx? mod | throwError "Missing module {mod}"
     for dep in env.header.moduleData[idx.toNat]!.imports do
-      if dep.module.getRoot == `Init || dep.module.getRoot == `Mathlib then continue
+      if dep.module.getRoot == `Init then continue
+      -- Keep the statements of the rules independent of mathlib.
+      if layer > 0 && dep.module.getRoot == `Mathlib then continue
       unless dep.module.getRoot == `ReasonSpace do
         throwError "Unexpected external import {dep.module} in {mod}"
       if (← proofLayer dep.module) > layer then

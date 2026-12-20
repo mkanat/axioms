@@ -1,19 +1,8 @@
+import ReasonSpace.Language.Descriptions
 import Mathlib.Tactic.TypeStar
 
-/-! The qualitative language. No field, coordinates or metric on the effects. -/
+/-! §8. The algebra used to prove the regrouping criterion. -/
 namespace ReasonSpace
-
-/-- A term can only mention the supplied point labels. -/
-inductive Term (P : Type*) where
-  /-- A single point label. -/
-  | point : P → Term P
-  /-- Two terms joined into one description. -/
-  | joint : Term P → Term P → Term P
-
-/-- Evaluate a term with the operation `j`, sending each point label through `p`. -/
-def Term.eval {P E : Type*} (j : E → E → E) (p : P → E) : Term P → E
-  | .point a => p a
-  | .joint t u => j (t.eval j p) (u.eval j p)
 
 /-- Each input has equal influence. A redundant fork just keeps its input.
 Algebraically this is an idempotent, commutative and medial binary operation. -/

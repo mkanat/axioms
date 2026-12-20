@@ -1,56 +1,60 @@
-import ReasonSpace.Representation.Recovery
+import ReasonSpace.Foundations.Encoding
+import ReasonSpace.Representation.ByShares
 
-/-! §26. The premise of representation contains only a finite type
-of labels and the comparative laws on its finite expressions. -/
-noncomputable section
+/-! §10. The Euclidean Representation Theorem on finite descriptions.
+The two directions meet at `euclideanRepresentation`. -/
 namespace ReasonSpace.Paper
-universe u
-variable {I : Type u} [Fintype I] {s : Laws I}
+universe u v
+variable {I : Type u} {V : Type v} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- §26. A drawing that encodes the derived order represents every answer, with distinct
-labels at distinct marks. -/
-theorem Base.Encodes.represents {c : Base s} {V : Type*} [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] {p : I → V} (h : c.Encodes p) : RepresentsAll p s := by
-  have eq : s.r = Paper.read p := by
-    funext t x y
-    exact propext ⟨fun a => ⟨s.domain a,(h.recover (s.domain a)).mp a⟩,
-      fun a => (h.recover a.1).mpr a.2⟩
-  refine ⟨?_,eq⟩
-  intro i j e
-  by_contra ne
-  apply s.separation c.three ne
-  rw [eq]
-  apply sameAnswers_of_mark_eq
-  simpa using e
+/-- Read a drawing directly. A leaf marks its label and a branch marks the
+midpoint of its two children. A forbidden question has no answer. -/
+def drawingAnswers (p : I → V) : Answers I := fun a x y =>
+  Permitted a x y ∧
+    dist (a.eval (midpoint ℝ) p) (x.eval (midpoint ℝ) p) ≤
+    dist (a.eval (midpoint ℝ) p) (y.eval (midpoint ℝ) p)
 
-/-- Main paper §37. In particular no geometric space, common context law,
-metric, or ranking of pair differences occurs among the premises. -/
-theorem Laws.representation (s : Laws I) :
-    ∃ (V : Type u) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V),
-      FiniteDimensional ℝ V ∧ Module.finrank ℝ V ≤ Fintype.card I - 1 ∧
-      ∃ p : I → V, RepresentsAll p s := by
-  classical
-  by_cases N : 3 ≤ Fintype.card I
-  · let _ : Nonempty I := Fintype.card_pos_iff.mp (by omega)
-    obtain ⟨b,h⟩ := exists_full (I := I)
-    let c : Base s := ⟨b,h,N⟩
-    obtain ⟨V,g,r,d,k,p,H⟩ := c.coordinates
-    exact ⟨V,g,r,d,k,p,H.represents⟩
-  have empty (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : I → V) :
-      s.r = Paper.read p := by
-    funext a x y
-    exact propext ⟨fun h => (N (s.domain h).three).elim,fun h => (N h.1.three).elim⟩
-  by_cases m : Fintype.card I < 2
-  · let _ := Fintype.card_le_one_iff_subsingleton.mp (show Fintype.card I ≤ 1 by omega)
-    let V := EuclideanSpace ℝ (ULift.{u} (Fin 0))
-    exact ⟨V,inferInstance,inferInstance,inferInstance,by simp [V],fun _ => 0,
-      fun _ _ _ => Subsingleton.elim ..,empty V _⟩
-  let V := EuclideanSpace ℝ (ULift.{u} (Fin 1))
-  let p : I → V := fun i => WithLp.toLp 2 fun _ => ((Fintype.equivFin I i).val:ℝ)
-  refine ⟨V,inferInstance,inferInstance,inferInstance,by simp [V];omega,p,?_,empty V p⟩
-  intro i j e
-  have a : ((Fintype.equivFin I i).val:ℝ) = (Fintype.equivFin I j).val :=
-    congrArg (fun v : V => v.ofLp (ULift.up 0)) e
-  exact (Fintype.equivFin I).injective (Fin.ext (Nat.cast_injective (R := ℝ) a))
+/-- Evaluating a description in the drawing agrees with using its shares. -/
+theorem mark_weights [Fintype I] (p : I → V) (t : Term I) :
+    mark p (weights t) = t.eval (midpoint ℝ) p := by
+  induction t with
+  | point i => simp [Term.eval]
+  | joint a b l g => rw [weights_joint,mark_pair,l,g,Term.eval]
+
+/-- A drawing of the encoded system recovers exactly the answers on descriptions. -/
+theorem RepresentsAll.answers [Fintype I] {s : Laws I} {p : I → V} (h : RepresentsAll p s) :
+    s.answers = drawingAnswers p := by
+  funext a x y
+  simp only [Laws.answers,h.2,read,Predict,drawingAnswers,permitted_iff,mark_weights]
+
+variable [Finite I]
+
+/-- T1, forward. The only inputs are a finite type of labels and the rules
+for answers about descriptions formed from those labels. -/
+theorem Rules.representation {r : Answers I} (h : Rules r) :
+    ∃ (E : Type u) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E),
+      FiniteDimensional ℝ E ∧ Module.finrank ℝ E ≤ Nat.card I - 1 ∧
+      ∃ p : I → E, Function.Injective p ∧ r = drawingAnswers p := by
+  let := Fintype.ofFinite I
+  obtain ⟨E,g,j,fd,dim,p,hp⟩ := h.toLaws.representation
+  exact ⟨E,g,j,fd,by rwa [Nat.card_eq_fintype_card],p,hp.1,h.answers_toLaws.symm.trans hp.answers⟩
+
+/-- T1, converse. Any injective drawing gives answers satisfying the rules. -/
+theorem rules_of_drawing (p : I → V) (inj : Function.Injective p) :
+    Rules (drawingAnswers p) := by
+  let := Fintype.ofFinite I
+  rw [← (converse p inj).answers]
+  exact (ofDrawing p inj).rules
+
+/-- Euclidean Representation Theorem (paper §37.1). The rules hold exactly
+when a single Euclidean drawing reproduces every answer, including ties. -/
+theorem euclideanRepresentation (r : Answers I) :
+    Rules r ↔
+      ∃ (E : Type u) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E),
+        FiniteDimensional ℝ E ∧ Module.finrank ℝ E ≤ Nat.card I - 1 ∧
+        ∃ p : I → E, Function.Injective p ∧ r = drawingAnswers p := by
+  refine ⟨Rules.representation, ?_⟩
+  rintro ⟨E,g,j,_,_,p,inj,rfl⟩
+  exact rules_of_drawing p inj
 
 end ReasonSpace.Paper

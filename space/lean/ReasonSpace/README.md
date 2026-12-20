@@ -7,29 +7,45 @@ axioms, proofs and an index of the Lean results.
 
 ## Where to start
 
-Import `ReasonSpace` for the whole paper. The folders follow the dependencies of
-the proof. Each may import from the same folder or an earlier one, as well as
-Lean's prelude and mathlib. The audit checks these boundaries.
+Start with the
+[Euclidean Representation Theorem][ReasonSpace.Paper.euclideanRepresentation]
+and its [premises][ReasonSpace.Paper.Rules]. Import
+`ReasonSpace.Representation.Theorem` for the theorem or `ReasonSpace` for the
+whole paper.
 
-1. **Foundations** defines finite expressions, formation, regrouping, shares,
-   permissible questions, the comparison laws and record entries. Start with
-   `ReasonSpace.Foundations.Questions` to see the assumptions.
-2. **Representation** proves the forward theorem and its converse. `Comparison`
-   derives the local ranking, `Measurement` gives it numerical values and
-   `InnerProduct` constructs the space. Import
-   `ReasonSpace.Representation.Theorem` for the representation result alone.
-3. **Consequences** contains `Decisions` for comparisons, uniqueness and finite
+The folders follow the dependencies of the proof. The audit checks that imports
+within ReasonSpace stay in the same folder or go to an earlier one.
+
+1. **Language** defines finite descriptions, regrouping, permissible questions
+   and the rules for answering them. These files use only Lean's prelude.
+2. **Foundations** proves that lists of shares encode the same participants and
+   answers. It also defines entries in a finite record.
+3. **Representation** proves the theorem. `Comparison` derives the local
+   ranking, `Measurement` gives it numerical values and `InnerProduct`
+   constructs the space. `ByShares` proves representation for the encoding.
+   `Theorem` gives both directions on the original descriptions.
+4. **Consequences** contains `Decisions` for comparisons, uniqueness and finite
    records, `Geometry` for lines, axes and figures, and `Constructions` for
    creation, grids and finite searches.
-4. **Independence** gives a three-label counterexample for each field of `Laws`.
+5. **Independence** gives a three-label counterexample for each field of `Laws`.
    The [independence theorem][ReasonSpace.Paper.Independence.independent] keeps
    formation, identity and permissible questions fixed. Only the counterexample
    to the domain convention
    [still agrees][ReasonSpace.Paper.Independence.domain_agrees_on_questions]
    with a drawing on all permissible questions.
 
-These are module paths. The paper's declarations remain in `ReasonSpace.Paper`,
-with supporting results in `ReasonSpace`.
+The paper's declarations are in `ReasonSpace.Paper`, with supporting results in
+`ReasonSpace`. To inspect the theorem and its axioms, run
+
+```sh
+lake env lean --stdin <<'LEAN'
+import ReasonSpace.Representation.Theorem
+open ReasonSpace.Paper
+#print Rules
+#check @euclideanRepresentation
+#print axioms euclideanRepresentation
+LEAN
+```
 
 ## Check the proofs
 
@@ -41,13 +57,18 @@ lake build
 lake test
 ```
 
+[Language.lean](Audit/Language.lean) checks the rules on finite descriptions
+without importing mathlib. [Audit.lean](Audit.lean) checks the exact statement
+of the public theorem, the reading of a drawing and both round trips between
+descriptions and lists of shares.
+
 [Assumptions.lean](Audit/Assumptions.lean) checks the constructors and types for
 finite descriptions, formation, regrouping, valid lists, Participation and the
-comparison laws against §§3, 8 and 9. It pins the equivalences that connect
-formation, legal descriptions and regrouping to valid lists, as well as Lemma 13
-and T9. It also checks the definitions of equal contribution, distinguishability
-and the finite mixtures in Stability. These checks catch changes to the premises
-inside `Laws` even when the representation theorem's signature is unchanged.
+comparison laws against §§3, 8 and 9. It checks every dependency of `Rules`
+against the language, elementary logic and the unit and product types used for
+recursion. It also checks the equivalences between descriptions and lists, the
+definitions of equal contribution and distinguishability, the finite mixtures in
+Stability, Lemma 13 and T9.
 
 [Conclusions.lean](Audit/Conclusions.lean) checks how a drawing represents
 answers, how a record is satisfied, what a matrix certifies, and how creation
@@ -70,8 +91,14 @@ declaration. The audit runs without the paper. Lake reruns it when the index
 changes. Run `lake env lean Audit.lean` after adding a file outside the import
 graph, since Lake can reuse a cached test.
 
-For a separate Lean kernel replay, check the proof modules sequentially. The
-aggregate parallel invocation has crashed on this machine.
+To replay the proof and all its imports in a fresh Lean kernel, run
+
+```sh
+lake env leanchecker --fresh -v ReasonSpace
+```
+
+To replay just the project modules, check them sequentially. The aggregate
+parallel invocation has crashed on this machine.
 
 ```sh
 find ReasonSpace -name '*.lean' | sort | while read -r file; do
@@ -103,33 +130,47 @@ python3 tools/latex/build.py space/formalized.md
 
 ## What the theorem assumes
 
-Start with [Laws][ReasonSpace.Paper.Laws] in the namespace `ReasonSpace.Paper`.
-The type of individual labels has a finite enumeration. A participant has a
-finite description using those labels. [Regrouping][ReasonSpace.Paper.Regroup]
-identifies descriptions using only swaps, exchanges and repeated references.
-[The equivalence proof][ReasonSpace.Paper.Regroup.iff_weights] shows that two
-descriptions are related exactly when their lists of shares agree.
-[Legal descriptions][ReasonSpace.Paper.valid_iff_legal] use distinct members at
-every branch. The representation uses real entries for convenient arithmetic on
-counts. [Validity][ReasonSpace.Paper.Valid] requires a common power-of-two
-denominator, nonnegativity and total mass one.
-[Formation][ReasonSpace.Paper.formed_iff] proves that this is equivalent to a
-finite expression built by joining distinct participants.
+The [forward theorem][ReasonSpace.Paper.Rules.representation] starts with
+finitely many labels and an answer relation on finite descriptions. A leaf names
+an individual Entity. A branch groups its two children.
+[Regrouping][ReasonSpace.Paper.Regroup] identifies descriptions by swaps,
+exchanges and elimination of repeated references.
 
-[Ask][ReasonSpace.Paper.Ask] requires three different participants with three
-different representatives. The predicate `r t x y` records weak preference for
-`x` at `t`. Reversing the alternatives gives the other bit. Both bits are false
-on a forbidden question. [SameAnswers][ReasonSpace.Paper.SameAnswers] compares
-the answers of two subjects to every pair of alternatives they can both compare.
-The fields `balance` and `affinity` express Balance and Affinity. The positive
-integer witness in `stable` selects a finite Collection.
+[Participation][ReasonSpace.Paper.Permitted] requires three different
+participants and three different labels, one from each description. `r t x y`
+means that `t` is at least as similar to `x` as to `y`. Reversing the
+alternatives gives the other half of the answer. Both are false for a forbidden
+question. [The rules][ReasonSpace.Paper.Rules] require the same answers under
+regrouping. Stability uses
+[a first pairing and a rule for pairing again][ReasonSpace.Paper.RepeatedPair].
+Only the proof counts the steps.
 
-[Representation][ReasonSpace.Paper.Laws.representation] accepts just these laws
-on the current labels. It produces a finite-dimensional real inner product space
-of dimension at most the number of labels minus one, truncated at zero, and a
-[representation of all the answers][ReasonSpace.Paper.RepresentsAll].
-[The converse][ReasonSpace.Paper.ofDrawing] constructs the laws for every
-injective drawing. Neither theorem requires a universe of additional points.
+For `n` labels the theorem gives a single injective drawing in at most
+`max(0, n - 1)` dimensions.
+[Reading the drawing][ReasonSpace.Paper.drawingAnswers] uses the midpoint at
+each branch. [The converse][ReasonSpace.Paper.rules_of_drawing] shows that every
+injective drawing gives answers satisfying the rules.
+
+## How the proof uses shares
+
+[Encoding][ReasonSpace.Paper.Rules.toLaws] assigns a list of shares to each
+description. Two descriptions
+[have the same list][ReasonSpace.Paper.Regroup.iff_weights] exactly when they
+regroup into each other. A [valid list][ReasonSpace.Paper.Valid] has nonnegative
+entries with a common power-of-two denominator and total mass one. Every valid
+list [comes from a legal description][ReasonSpace.Paper.valid_iff_legal] with
+distinct children at each branch.
+
+On lists, [Ask][ReasonSpace.Paper.Ask] checks Participation and
+[SameAnswers][ReasonSpace.Paper.SameAnswers] compares two subjects on questions
+they can both answer. [Laws][ReasonSpace.Paper.Laws] packages the resulting
+rules. Translating to lists and back
+[preserves every answer][ReasonSpace.Paper.Rules.answers_toLaws].
+[The reverse round trip][ReasonSpace.Paper.Laws.toLaws_rules] also recovers the
+entire relation. The
+[representation proof on lists][ReasonSpace.Paper.Laws.representation] and
+[construction from a drawing][ReasonSpace.Paper.ofDrawing] therefore establish
+the result on descriptions.
 
 ## How the forward proof works
 
@@ -266,32 +307,40 @@ outside the Lean theorem statements.
 [ReasonSpace.Paper.Base.model]: ReasonSpace/Representation/Measurement/LocalOrder.lean#L71
 [ReasonSpace.Paper.Base.null]: ReasonSpace/Representation/Comparison/Ranking.lean#L108
 [ReasonSpace.Paper.Base.stable]: ReasonSpace/Representation/Measurement/LocalMeasure.lean#L49
-[ReasonSpace.Paper.Cross]: ReasonSpace/Consequences/Geometry/Cross.lean#L69
 [ReasonSpace.Paper.Cross.coordinates]: ReasonSpace/Consequences/Geometry/Cross.lean#L86
 [ReasonSpace.Paper.Cross.square]: ReasonSpace/Consequences/Geometry/Cross.lean#L102
+[ReasonSpace.Paper.Cross]: ReasonSpace/Consequences/Geometry/Cross.lean#L69
 [ReasonSpace.Paper.Display.History]: ReasonSpace/Consequences/Constructions/Recipes.lean#L33
-[ReasonSpace.Paper.Frame]: ReasonSpace/Consequences/Constructions/Frames.lean#L26
 [ReasonSpace.Paper.Frame.approximate]: ReasonSpace/Consequences/Constructions/Programs.lean#L194
+[ReasonSpace.Paper.Frame]: ReasonSpace/Consequences/Constructions/Frames.lean#L26
 [ReasonSpace.Paper.Full.shift]: ReasonSpace/Representation/Comparison/Shifts.lean#L111
 [ReasonSpace.Paper.Independence.domain_agrees_on_questions]: ReasonSpace/Independence/Theorem.lean#L48
 [ReasonSpace.Paper.Independence.independent]: ReasonSpace/Independence/Theorem.lean#L11
-[ReasonSpace.Paper.Laws]: ReasonSpace/Foundations/Questions.lean#L139
 [ReasonSpace.Paper.Laws.model]: ReasonSpace/Consequences/Decisions/Model.lean#L33
 [ReasonSpace.Paper.Laws.move]: ReasonSpace/Representation/Comparison/Move.lean#L51
 [ReasonSpace.Paper.Laws.ray]: ReasonSpace/Representation/Comparison/Direction.lean#L131
-[ReasonSpace.Paper.Laws.representation]: ReasonSpace/Representation/Theorem.lean#L28
+[ReasonSpace.Paper.Laws.representation]: ReasonSpace/Representation/ByShares.lean#L27
 [ReasonSpace.Paper.Laws.shape]: ReasonSpace/Consequences/Decisions/Model.lean#L81
 [ReasonSpace.Paper.Laws.sign_add]: ReasonSpace/Representation/Comparison/Addition.lean#L57
 [ReasonSpace.Paper.Laws.sign_iff_slot]: ReasonSpace/Representation/Comparison/LocalSign.lean#L33
 [ReasonSpace.Paper.Laws.third_possible]: ReasonSpace/Consequences/Constructions/Steps.lean#L185
-[ReasonSpace.Paper.Regroup]: ReasonSpace/Foundations/Regrouping.lean#L12
-[ReasonSpace.Paper.Regroup.iff_weights]: ReasonSpace/Foundations/Regrouping.lean#L73
-[ReasonSpace.Paper.RepresentsAll]: ReasonSpace/Representation/Drawing.lean#L58
+[ReasonSpace.Paper.Laws.toLaws_rules]: ReasonSpace/Foundations/Encoding.lean#L171
+[ReasonSpace.Paper.Laws]: ReasonSpace/Foundations/Questions.lean#L139
+[ReasonSpace.Paper.Permitted]: ReasonSpace/Language/Comparisons.lean#L17
+[ReasonSpace.Paper.Regroup.iff_weights]: ReasonSpace/Foundations/Regrouping.lean#L35
+[ReasonSpace.Paper.Regroup]: ReasonSpace/Language/Descriptions.lean#L29
+[ReasonSpace.Paper.RepeatedPair]: ReasonSpace/Language/Comparisons.lean#L23
 [ReasonSpace.Paper.RepresentsAll.create]: ReasonSpace/Consequences/Constructions/Creation.lean#L93
+[ReasonSpace.Paper.Rules.answers_toLaws]: ReasonSpace/Foundations/Encoding.lean#L185
+[ReasonSpace.Paper.Rules.representation]: ReasonSpace/Representation/Theorem.lean#L34
+[ReasonSpace.Paper.Rules.toLaws]: ReasonSpace/Foundations/Encoding.lean#L84
+[ReasonSpace.Paper.Rules]: ReasonSpace/Language/Comparisons.lean#L38
 [ReasonSpace.Paper.SameAnswers]: ReasonSpace/Foundations/Questions.lean#L131
 [ReasonSpace.Paper.Valid]: ReasonSpace/Foundations/Shares.lean#L95
 [ReasonSpace.Paper.certificate]: ReasonSpace/Consequences/Decisions/Certificates.lean#L88
-[ReasonSpace.Paper.formed_iff]: ReasonSpace/Foundations/Formation.lean#L17
+[ReasonSpace.Paper.drawingAnswers]: ReasonSpace/Representation/Theorem.lean#L12
+[ReasonSpace.Paper.euclideanRepresentation]: ReasonSpace/Representation/Theorem.lean#L51
 [ReasonSpace.Paper.ofDrawing]: ReasonSpace/Representation/Drawing.lean#L110
-[ReasonSpace.Paper.valid_iff_legal]: ReasonSpace/Foundations/Regrouping.lean#L92
+[ReasonSpace.Paper.rules_of_drawing]: ReasonSpace/Representation/Theorem.lean#L43
+[ReasonSpace.Paper.valid_iff_legal]: ReasonSpace/Foundations/Regrouping.lean#L54
 [ReasonSpace.inner_quotient]: ReasonSpace/Representation/InnerProduct/Inner.lean#L12

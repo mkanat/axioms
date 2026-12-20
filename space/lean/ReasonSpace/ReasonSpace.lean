@@ -1,5 +1,5 @@
 -- Results indexed in the mathematical formalization of Space From Reason Alone.
-import ReasonSpace.Foundations.Regrouping
+import ReasonSpace.Representation.Theorem
 import ReasonSpace.Consequences.Decisions.Orders
 import ReasonSpace.Consequences.Decisions.Distinguishability
 import ReasonSpace.Consequences.Decisions.RationalWitness

@@ -1,7 +1,9 @@
+import ReasonSpace.Language.Comparisons
 import ReasonSpace.Foundations.Formation
 import ReasonSpace.Foundations.Regrouping
 import ReasonSpace.Foundations.Questions
 import Lean.Elab.Command
+import Lean.Util.FoldConsts
 
 /-! Independent statement checks for §§3, 8 and 9. Check constructor types
 directly so that adding, removing or changing a premise breaks the audit. -/
@@ -14,6 +16,7 @@ universe u
 run_cmd do
   let env ← Lean.getEnv
   for (name, expected) in [
+    (``RepeatedPair, [``RepeatedPair.first, ``RepeatedPair.next]),
     (``Term, [``Term.point, ``Term.joint]),
     (``Formed, [``Formed.single, ``Formed.group]),
     (``Legal, [``Legal.single, ``Legal.group]),
@@ -21,6 +24,29 @@ run_cmd do
       ``Regroup.keep, ``Regroup.swap, ``Regroup.exchange])] do
     let some (.inductInfo info) := env.find? name | throwError "Missing inductive {name}"
     unless info.ctors == expected do throwError "Unexpected constructors for {name}"
+
+-- Inspect the rules themselves, including every inductive constructor.
+-- Only the language, elementary logic and the unit and product types used
+-- by structural recursion on descriptions may occur. Finiteness of the
+-- label type is a separate premise of T1, checked in Audit.lean.
+run_cmd do
+  let env ← Lean.getEnv
+  let mut todo := #[``Rules]
+  let mut seen : Lean.NameSet := {}
+  while let some n := todo.back? do
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some info := env.find? n | throwError "Missing declaration {n}"
+    let some idx := env.getModuleIdxFor? n | throwError "Missing module for {n}"
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless (`ReasonSpace.Language).isPrefixOf mod ||
+        [``Not, ``False, ``Or, ``Or.inr, ``Or.inl, ``Iff, ``Iff.intro, ``And, ``And.intro,
+         ``Ne, ``Eq, ``Eq.refl, ``Exists, ``Exists.intro, ``PUnit, ``PUnit.unit, ``PProd, ``PProd.mk].contains n do
+      throwError "Unexpected dependency of the comparison rules: {n} from {mod}"
+    if let .inductInfo ind := info then todo := todo ++ ind.ctors.toArray
+    for dep in info.getUsedConstantsAsSet do todo := todo.push dep
+  Lean.logInfo m!"Checked {seen.size} dependencies of Rules, including its constructors."
 
 section
 variable {I : Type u}

@@ -1,20 +1,29 @@
 Lean construction	ReasonSpace.inner_quotient
 the model	ReasonSpace.Paper.Laws.model
 normalization	ReasonSpace.Paper.RepresentsAll.normalize
-Finite formation	ReasonSpace.Paper.formed_iff
-Participation	ReasonSpace.Paper.Ask
-distinguishability	ReasonSpace.Paper.SameAnswers
-laws	ReasonSpace.Paper.Laws
-drawing	ReasonSpace.Paper.RepresentsAll
+Descriptions	ReasonSpace.Term
 Regrouping rules	ReasonSpace.Paper.Regroup
+Participation	ReasonSpace.Paper.Permitted
+distinguishability	ReasonSpace.Paper.Indistinguishable
+rules on descriptions	ReasonSpace.Paper.Rules
+Euclidean Representation Theorem	ReasonSpace.Paper.euclideanRepresentation
+drawing	ReasonSpace.Paper.drawingAnswers
+forward theorem	ReasonSpace.Paper.Rules.representation
+converse theorem	ReasonSpace.Paper.rules_of_drawing
+Finite formation	ReasonSpace.Paper.formed_iff
 identity by contributions	ReasonSpace.Paper.Regroup.iff_weights
 legal descriptions	ReasonSpace.Paper.valid_iff_legal
+permission on lists	ReasonSpace.Paper.permitted_iff
+laws on lists	ReasonSpace.Paper.Laws
+encoding	ReasonSpace.Paper.Rules.toLaws
+decoding	ReasonSpace.Paper.Laws.rules
+round trip on descriptions	ReasonSpace.Paper.Rules.answers_toLaws
+round trip on lists	ReasonSpace.Paper.Laws.toLaws_rules
 a full list permits a question	ReasonSpace.Paper.ask_of_full
 Common sign at all full bases (§21)	ReasonSpace.Paper.Base.common_sign
-forward theorem	ReasonSpace.Paper.Laws.representation
-construction of the converse	ReasonSpace.Paper.ofDrawing
-converse theorem	ReasonSpace.Paper.converse
 unique extension (Lemma 24)	ReasonSpace.OrderModel.Ext.F_unique
+representation on lists	ReasonSpace.Paper.Laws.representation
+construction of the converse	ReasonSpace.Paper.ofDrawing
 Interchangeable ties	ReasonSpace.Paper.Laws.substitute
 most similar	ReasonSpace.Paper.Laws.most
 preservation	ReasonSpace.Paper.Laws.preservation

@@ -197,10 +197,14 @@ it we need positions for $A,B,C$.
 
 A **drawing** assigns each individual label $i$ a **mark** $p_i$ in a real
 finite-dimensional inner product space. Different labels must have different
-marks. Use the shares of $X$ as weights on those marks, so $p_X=\sum_i X_i p_i$.
-Our example then has mark $p_A/2+p_B/4+p_C/4$. In general
-$p_{J(X,Y)}=(p_X+p_Y)/2$ by §3. Different participants may have the same mark. A
-Collection's mark need not be occupied by an individual point.
+marks. To draw a Collection, put its mark halfway between its members' marks.
+For $J(A,J(B,C))$, mark the midpoint of $B$ and $C$, then the midpoint of $A$
+and that mark.
+
+Thus $p_{J(X,Y)}=(p_X+p_Y)/2$. Applying this rule at each branch gives
+$p_X=\sum_i X_i p_i$ by §3. In our example the mark is $p_A/2+p_B/4+p_C/4$.
+Different participants may have the same mark. A Collection's mark need not be
+occupied by an individual point.
 
 A drawing **represents** an answer $\sigma(P;X,Y)$ if the nearer alternative is
 the one favored and equal distances give a tie. Thus $+$ means
@@ -241,18 +245,9 @@ These rules specify what we can ask. Section 9 constrains the answers.
 Collection, even if their supports overlap. It can serve in any role in a
 Similarity question or be a member of another Collection.
 
-**Equal Contribution (paper §30).** Each member contributes half of a
-Collection's total. The contribution of an individual label is the sum of its
-shares over all its occurrences, as in §3.
-
-**Uniqueness of Collections (paper §31).** Two descriptions identify the same
-participant exactly when every individual label makes the same total
-contribution to both. Either description may replace the other inside any larger
-description.
-
-**Equivalent formulation without arithmetic.** Two descriptions identify the
-same participant exactly when a finite sequence of the following replacements
-connects them. Each is allowed in either direction inside any description.
+**Regrouping (paper §§30–31).** Two descriptions name the same participant
+exactly when a finite sequence of these replacements connects them. We can make
+each replacement in either direction inside any description.
 
 $$
 [X,Y]\leftrightarrow[Y,X],\qquad
@@ -262,7 +257,21 @@ $$
 
 Each replacement preserves support. The last concerns references only. When
 reading a description from the leaves up, keep the common participant whenever
-the two children name the same one.
+the two children name the same one. Regrouping any of the three descriptions in
+a question leaves the answer unchanged.
+
+We can also tell whether two descriptions name the same participant by counting
+contributions. Section 13 proves that the following formulation gives exactly
+the same identifications.
+
+**Equal Contribution (paper §30).** Each member contributes half of a
+Collection's total. The contribution of an individual label is the sum of its
+shares over all its occurrences, as in §3.
+
+**Uniqueness of Collections (paper §31).** Two descriptions identify the same
+participant exactly when every individual label makes the same total
+contribution to both. Either description may replace the other inside any larger
+description.
 
 **Participation (paper §28).** A question is permissible exactly when its three
 participants are pairwise distinct and admit three different representatives,
@@ -294,10 +303,11 @@ distinguishable.
 **Affinity (paper §34).** If $T=J(X,Y)$ and $X,Y$ are distinguishable, then
 $T\succ_X Y$ and $T\succ_Y X$.
 
-**Stability (paper §35).** Given $X\succ_P Y$, put $Y_0=P$ and
-$Y_{k+1}=J(Y_k,Y)$. For some finite $k\ge1$, the question $\sigma(P;X,Y_k)$ is
-permissible and $X\succ_P Y_k$. No intermediate answer is required. In
-particular, a step with $Y_k=X$ must be skipped.
+**Stability (paper §35).** Suppose $X\succ_P Y$. Start with $J(P,Y)$. At each
+further step, group the result with $Y$ again. At some finite step we must
+obtain a Collection $Z$ for which the question $\sigma(P;X,Z)$ is permissible
+and $X\succ_P Z$. No intermediate answer is required. In particular, a step at
+which the Collection is $X$ must be skipped.
 
 The laws assume no numerical measure of difference, no ordering of differences
 between disjoint pairs of points and no dimension for the universe.
@@ -309,8 +319,9 @@ between disjoint pairs of points and no dimension for the universe.
 ### 10. Representation theorem (paper §37)
 
 **T1. Euclidean representation.** Fix the participants and permissible questions
-of §8 on $n$ labels. Give each permissible question one answer, with reversal of
-the alternatives as in §8. The following conditions are equivalent.
+of §8 on $n$ labels, identifying participants by regrouping. Give each
+permissible question one answer, with reversal of the alternatives as in §8. The
+following conditions are equivalent.
 
 1. The answers satisfy all six laws of §9.
 2. There is a drawing as in §7 representing every answer simultaneously.
@@ -433,11 +444,22 @@ introduces no new point. For dyadic distributions in free midpoint algebras see
 [Ježek and Kepka 1976](#ref-jezek-kepka). The averaging identities are related
 to the midpoint algebra of [Escardó and Simpson 2001](#ref-escardo-simpson).
 
-**Full lists.** Full lists exist by attaching the labels one at a time. Any
-three distinct lists including a full one pass Participation. The other two
-admit distinct representatives, since otherwise both would be concentrated on
-the same single label. Choose a third from the full list. A pair with a full
-member is full.
+**Transferring answers.** To compare three such lists, choose a description of
+each. A label has positive share exactly when it occurs in the description.
+Together with the identity test, this shows that Participation permits exactly
+the same questions in both languages. Regrouping preserves the answers, so the
+choice of descriptions cannot affect which participants we can distinguish.
+
+Joining descriptions takes the mean of their lists. Thus each pairing in
+Stability corresponds to one step of $Y_0=P$, $Y_{k+1}=J(Y_k,Y)$. Every positive
+step count gives such a finite chain, and every chain gives a positive step
+count. All six laws therefore carry over in both directions.
+
+**Full lists.** For $n\ge 3$, form a full list by attaching the labels one at a
+time. Any three distinct lists including a full one pass Participation. The
+other two admit distinct representatives, since otherwise both would be
+concentrated on the same single label. Choose a third from the full list. A pair
+with a full member is full.
 
 **Changes.** Let $D$ be the additive group of signed dyadic lists of sum zero.
 For a full $P$, any finite family of shifts $P+2^{-k}v$ with $v\in D$ is full
@@ -2680,14 +2702,23 @@ proves both minima.
 The main results belong to the `ReasonSpace.Paper` namespace. Lean proves some
 intermediate results in a different order.
 
-**Questions and laws (§§3–9).** `Ask P X Y` checks the three lists and
-Participation. For a system `s` the proposition `s.r P X Y` means
-$X\succeq_P Y$. Reading it again with the alternatives reversed gives the two
-truth values of §4. Two fields of `Laws` restrict this relation to permissible
-questions and require at least one direction there. The other six fields impose
-§9. For example, Balance requires one weak comparison. Applying it with the
-members reversed gives the other, hence a tie. As in §5, a record supplies
-premises for a theorem about completions.
+**The theorem (§10).** In `euclideanRepresentation`, the inputs are a finite
+type of labels and an answer relation on finite descriptions. The theorem says
+that `Rules` holds for this relation exactly when one Euclidean drawing gives
+every answer. To read a description in the drawing, start with the marks of its
+labels and take the midpoint at each branch.
+
+**Questions and laws (§§3–9).** `Permitted` checks Participation by looking at
+the labels that occur in the descriptions. The rule `regroup` lets us replace
+any description by another name for the same participant. The two orders of the
+alternatives give the two truth values of §4. The domain and totality rules
+specify when there is an answer. The remaining six rules are the laws of §9.
+
+**Encoding (§§8, 13).** For the proof we translate descriptions into lists of
+shares. In this language `Ask` checks Participation and `Laws` states the rules
+on answers. Regrouping needs no separate clause here because equivalent
+descriptions have identical lists. Lean proves that translating in either
+direction and back preserves every answer.
 
 **Local comparisons (§§14–19).**
 [`Laws.Sign`](lean/ReasonSpace/ReasonSpace/Representation/Comparison/LocalSign.lean#L27)
@@ -2753,9 +2784,11 @@ correspondence between the mathematical proof and the Lean proof.
 
 | Formalization        | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| §§1–9                | [Finite formation](lean/ReasonSpace/ReasonSpace/Foundations/Formation.lean#L17), [Participation](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L11), [distinguishability](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L131), [laws](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L139), [drawing](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L58)                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| §§3, 8, 13           | [Regrouping rules](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L12), [identity by contributions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L73), [legal descriptions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L92), [a full list permits a question](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L89)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| T1, §§13–27          | [Common sign at all full bases (§21)](lean/ReasonSpace/ReasonSpace/Representation/Measurement/CommonOrder.lean#L104), [unique extension (Lemma 24)](lean/ReasonSpace/ReasonSpace/Representation/InnerProduct/Extension.lean#L124), [forward theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L28), [construction of the converse](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L110), [converse theorem](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L133)                                                                                                                                                                                                                                                                                                                                                                   |
+| §§1–9                | [Descriptions](lean/ReasonSpace/ReasonSpace/Language/Descriptions.lean#L6), [Regrouping rules](lean/ReasonSpace/ReasonSpace/Language/Descriptions.lean#L29), [Participation](lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean#L17), [distinguishability](lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean#L34), [rules on descriptions](lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean#L38)                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| T1, §10              | [Euclidean Representation Theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L51), [drawing](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L12), [forward theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L34), [converse theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L43)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| §§3, 8, 13           | [Finite formation](lean/ReasonSpace/ReasonSpace/Foundations/Formation.lean#L17), [identity by contributions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L35), [legal descriptions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L54), [permission on lists](lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean#L27), [a full list permits a question](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L89)                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| §§8–9                | [laws on lists](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L139), [encoding](lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean#L84), [decoding](lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean#L146), [round trip on descriptions](lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean#L185), [round trip on lists](lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean#L171)                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| T1, §§13–27          | [Common sign at all full bases (§21)](lean/ReasonSpace/ReasonSpace/Representation/Measurement/CommonOrder.lean#L104), [unique extension (Lemma 24)](lean/ReasonSpace/ReasonSpace/Representation/InnerProduct/Extension.lean#L124), [representation on lists](lean/ReasonSpace/ReasonSpace/Representation/ByShares.lean#L27), [construction of the converse](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L110)                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | T2, §14 and Part III | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L16), [most similar](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L24), [preservation](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean#L119)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | T3, §28              | [Lengths and triangle inequality](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L64), [disjoint pairs](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L74), [ratios and isometry](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L81), [intrinsic dimension](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L174), [Figure 4 cycle](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L50)                                                                                                                                                                                                                                                                                                                                                                                        |
 | T3, §28.1            | [Answers as subjects](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L24), [substitution as alternatives](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L47)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
