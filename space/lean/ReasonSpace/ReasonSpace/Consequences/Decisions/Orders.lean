@@ -69,8 +69,17 @@ theorem Laws.equidistant (s : Laws I)
     exact same o j u ij ou
   exact (same i j o ij io).trans ((dist_comm _ _).trans (same o i u (Ne.symm io) ou))
 
-/-- §29. Test the three answers by adjoining one entry. If the question
-is forced, every feasible choice of bits has precisely its answer. -/
+/-- T4. If every label ties every two others, every drawing spans `card I - 1`
+dimensions. -/
+theorem RepresentsAll.equidistant {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {s : Laws I} {p : I → V} (h : RepresentsAll p s)
+    (ties : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k → s.tie (atom i) (atom j) (atom k)) :
+    Module.finrank ℝ (vectorSpan ℝ (Set.range p)) = Fintype.card I - 1 :=
+  (s.dimension p h).symm.trans (s.equidistant ties)
+
+/-- §29. Every completion of a record gives the answer `e` exactly when every
+feasible choice of bits for that question is `e`'s. Both sides hold vacuously for
+an inconsistent record; `forced_iff` adds consistency. -/
 theorem forced_answer (l : List (Entry I)) (e : Entry I) :
     (∀ s : Laws I, Fits s.r l → e.holds s.r) ↔
     ∀ f : Entry I, f.subject = e.subject → f.first = e.first → f.second = e.second →
@@ -97,5 +106,27 @@ theorem forced_answer (l : List (Entry I)) (e : Entry I) :
   obtain ⟨a,b⟩ := unique f rfl rfl rfl ((certificate _).mp ⟨s,ok⟩)
   rw [Entry.holds,← a,← b]
   exact truth
+
+/-- T3d. An answer is forced by a consistent record exactly when adjoining it keeps
+the matrix system feasible and adjoining any answer with other bits does not. -/
+theorem forced_iff (l : List (Entry I)) (e : Entry I) :
+    ((∃ s : Laws I, Fits s.r l) ∧ (∀ s : Laws I, Fits s.r l → e.holds s.r)) ↔
+    (∃ G, Certifies G (e :: l)) ∧
+    ∀ f : Entry I, f.subject = e.subject → f.first = e.first → f.second = e.second →
+      (f.forward ≠ e.forward ∨ f.backward ≠ e.backward) → ¬ ∃ G, Certifies G (f :: l) := by
+  constructor
+  · rintro ⟨⟨s,hs⟩,h⟩
+    refine ⟨(certificate _).mp ⟨s,fun i hi => ?_⟩,fun f a b d ne fe => ?_⟩
+    · rcases List.mem_cons.mp hi with rfl|m
+      · exact h s hs
+      exact hs i m
+    · obtain ⟨u,v⟩ := (forced_answer l e).mp h f a b d fe
+      exact ne.elim (· u) (· v)
+  rintro ⟨ok,h⟩
+  obtain ⟨s,hs⟩ := (certificate _).mpr ok
+  refine ⟨⟨s,fun i hi => hs i (List.mem_cons_of_mem _ hi)⟩,(forced_answer l e).mpr ?_⟩
+  intro f a b d fe
+  exact ⟨Classical.byContradiction fun ne => h f a b d (.inl ne) fe,
+    Classical.byContradiction fun ne => h f a b d (.inr ne) fe⟩
 
 end ReasonSpace.Paper

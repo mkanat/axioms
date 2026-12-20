@@ -112,8 +112,8 @@ theorem Box.ask (h : Box p z u) (N : 3 ≤ Fintype.card I) (g : Guard z u) :
 
 namespace Laws
 variable (s : Laws I)
-/-- Lemma 14: at a full subject `p`, a weak preference for `x` over `y` carries over to the
-reflection `a` of `x` about `p`. -/
+/-- Lemma 14 with the tie given by Balance: at a full subject `p`, a weak preference for `x`
+over `y` carries over to the reflection `a` of `x` about `p`. -/
 theorem refl_aux (hp : Full p) (h : Ask p x y) (k : Ask p a y)
     (e : pair x a = p) : s.r p x y → s.r p a y := by
   intro r
@@ -122,8 +122,8 @@ theorem refl_aux (hp : Full p) (h : Ask p x y) (k : Ask p a y)
   have z := hp.ask h.three k.first h.first k.px h.px xa
   exact s.trans (by rw [pair_comm] at e; exact e ▸ s.balance (by rw [e];exact z)) r k
 
-/-- Lemma 14: at a full subject `p`, a weak preference for `x` over `y` carries over to `x` over
-the reflection `b` of `y` about `p`. -/
+/-- Lemma 14 with the tie given by Balance: at a full subject `p`, a weak preference for `x`
+over `y` carries over to `x` over the reflection `b` of `y` about `p`. -/
 theorem refl_aux' (hp : Full p) (h : Ask p x y) (k : Ask p x b)
     (e : pair y b = p) : s.r p x y → s.r p x b := by
   intro r

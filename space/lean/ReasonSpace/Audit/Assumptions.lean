@@ -29,6 +29,7 @@ example : I → Term I := point
 example : Term I → Term I → Term I := joint
 example (a i : I) [DecidableEq I] : atom a i = if a = i then 1 else 0 := atom_apply a i
 example (x y : W I) : pair x y = (2:ℝ)⁻¹ • (x+y) := rfl
+example (i j : I) : two i j = pair (atom i) (atom j) := rfl
 example (i : I) : weights (point i) = atom i := rfl
 example (x y : Term I) : weights (joint x y) = pair (weights x) (weights y) := rfl
 -- The formation and regrouping rules matter through these equivalences with valid lists.

@@ -115,9 +115,8 @@ theorem compares (st : m.Stable) (he : e ≠ 0) (x y : G) :
   exact (m.strict st he (m.lt_of_not_ge k)).not_ge h
 
 /-- Reversing a change preserves its measure. -/
-theorem N_neg (st : m.Stable) (he : e ≠ 0) (x : G) : m.N e (-x) = m.N e x := by
-  rw [le_antisymm_iff,m.compares st he,m.compares st he,m.even]
-  simp
+theorem N_neg (x : G) : m.N e (-x) = m.N e x := by
+  simp only [N,cuts,smul_neg,m.even]
 
 /-- Integer bounds `a` and `b` on `n` times the measures of `x` and `y` bound `n` times the measure
 of `x+y` by `a+b`. -/
@@ -166,7 +165,7 @@ theorem integral (st : m.Stable) (he : e ≠ 0) (k : ℤ) (x : G) :
     m.N e (k • x) = |(k:ℝ)| * m.N e x := by
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg k
   · simpa using m.homogeneous st he n x
-  · rw [neg_smul,m.N_neg st he,Nat.cast_smul_eq_nsmul,m.homogeneous st he]
+  · rw [neg_smul,m.N_neg,Nat.cast_smul_eq_nsmul,m.homogeneous st he]
     simp
 
 /-- The measure of an integer combination is at most the same combination of measures, with absolute

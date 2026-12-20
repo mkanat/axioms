@@ -1,6 +1,6 @@
 import ReasonSpace.Consequences.Constructions.Grid
 
-/-! Increasing the rank, adding an axis, and creating the third of Appendix A. -/
+/-! Increasing the rank and adding an axis. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open scoped RealInnerProductSpace

@@ -14,6 +14,7 @@ Common sign at all full bases (§21)	ReasonSpace.Paper.Base.common_sign
 forward theorem	ReasonSpace.Paper.Laws.representation
 construction of the converse	ReasonSpace.Paper.ofDrawing
 converse theorem	ReasonSpace.Paper.converse
+unique extension (Lemma 24)	ReasonSpace.OrderModel.Ext.F_unique
 Interchangeable ties	ReasonSpace.Paper.Laws.substitute
 most similar	ReasonSpace.Paper.Laws.most
 preservation	ReasonSpace.Paper.Laws.preservation
@@ -26,9 +27,9 @@ Answers as subjects	ReasonSpace.Paper.RepresentsAll.sameAnswers_iff
 substitution as alternatives	ReasonSpace.Paper.Laws.same_alternatives
 Finite records	ReasonSpace.Paper.consistent_iff
 matrix certificate	ReasonSpace.Paper.certificate
-forced answers	ReasonSpace.Paper.forced_answer
+forced answers	ReasonSpace.Paper.forced_iff
 Weak orders and rank	ReasonSpace.Paper.realize_order
-equidistance	ReasonSpace.Paper.Laws.equidistant
+equidistance	ReasonSpace.Paper.RepresentsAll.equidistant
 Diamond distances	ReasonSpace.Paper.Figures.diamonds
 same ordering	ReasonSpace.Paper.Figures.same_order
 dimensions	ReasonSpace.Paper.Figures.diamond_ranks
@@ -74,10 +75,10 @@ exact dyadic range	ReasonSpace.Paper.Reach.iff_dyadic
 bisection limit	ReasonSpace.Paper.ruler_limit
 Decisions	ReasonSpace.Paper.Cross
 creation of D	ReasonSpace.Paper.Laws.make_cross
-perpendicularity	ReasonSpace.Paper.Cross.coordinates
+perpendicularity	ReasonSpace.Paper.RepresentsAll.perpendicular
 squared distances	ReasonSpace.Paper.Laws.squared_distances
 Pythagoras	ReasonSpace.Paper.Laws.pythagoras
-plane	ReasonSpace.Paper.Cross.plane_rank
+plane	ReasonSpace.Paper.RepresentsAll.plane_of_tie
 fifth point	ReasonSpace.Paper.Cross.frame
 Square equivalence	ReasonSpace.Paper.Cross.square
 fourth corner	ReasonSpace.Paper.Cross.corner

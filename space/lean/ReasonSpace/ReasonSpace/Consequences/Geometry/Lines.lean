@@ -51,8 +51,8 @@ theorem RepresentsAll.straight_iff (h : RepresentsAll p s)
     · exact .inr (.inr k.symm)
     · exact .inr (.inl k.symm)
 
-/-- On a straight triple, the middle point has a unique parameter on the line
-through the other two. -/
+/-- On a straight triple, the mark of `b` has a unique parameter on the line
+through the marks of `a` and `c`. -/
 theorem RepresentsAll.linear (h : RepresentsAll p s)
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (l : s.straight a b c) :
     ∃! r : ℝ, AffineMap.lineMap (p a) (p c) r = p b := by
@@ -68,31 +68,5 @@ theorem RepresentsAll.indistinguishable (h : RepresentsAll p s)
   rw [h.2]
   apply sameAnswers_of_mark_eq
   rw [two,mark_pair,h.mid_of x]
-
-/-- The plane determined by the perpendicular point already has rank two.
-The center and the opposite arm do not increase its rank. -/
-theorem plane {x y : V} (u : ‖x‖ = 1) (v : ‖y‖ = 1)
-    (tie : dist y (-x) = dist y x) :
-    Module.finrank ℝ (Submodule.span ℝ ({0,-x,x,y} : Set V)) = 2 := by
-  have k : ⟪y,x⟫ = 0 := by simpa using (neutral y 0 x).mp (by simpa)
-  let f (b : Bool) := if b then x else y
-  have orth : Orthonormal ℝ f := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    cases i <;> cases j <;> simp [f,u,v,k]
-    rw [real_inner_comm,k]
-  have e : Submodule.span ℝ ({0,-x,x,y} : Set V) = Submodule.span ℝ (Set.range f) := by
-    have a : x ∈ Submodule.span ℝ (Set.range f) := Submodule.subset_span ⟨true,rfl⟩
-    have b : y ∈ Submodule.span ℝ (Set.range f) := Submodule.subset_span ⟨false,rfl⟩
-    apply le_antisymm <;> apply Submodule.span_le.mpr
-    · rintro z hz
-      simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hz
-      rcases hz with rfl|rfl|rfl|rfl
-      · exact Submodule.zero_mem _
-      · exact Submodule.neg_mem _ a
-      · exact a
-      · exact b
-    rintro _ ⟨(_|_),rfl⟩ <;> apply Submodule.subset_span <;> simp [f]
-  rw [e,finrank_span_eq_card orth.linearIndependent,Fintype.card_bool]
 
 end ReasonSpace.Paper

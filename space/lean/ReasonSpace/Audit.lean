@@ -29,6 +29,21 @@ example (j : Rule) :
         Function.Injective p → r ≠ Paper.read p :=
   independent j
 
+-- Only the domain omission can keep every permissible answer of a drawing (T9).
+open Paper.Independence in
+example {r : Paper.Weak (Fin 3)} {j : Rule} (h : ∀ k, Holds r k ↔ k ≠ j) (keep : j ≠ .domain)
+    {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : Fin 3 → V)
+    (inj : Function.Injective p) :
+    ¬ ∀ t x y, Paper.Ask t x y → (r t x y ↔ Paper.read p t x y) :=
+  OmitsOnly.no_permitted_drawing h keep p inj
+
+open Paper.Independence in
+example {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : Fin 3 → V)
+    (inj : Function.Injective p) :
+    ∃ r : Paper.Weak (Fin 3), (∀ k, Holds r k ↔ k ≠ .domain) ∧
+      ∀ t x y, Paper.Ask t x y → (r t x y ↔ Paper.read p t x y) :=
+  domain_agrees_on_questions p inj
+
 -- The finite test and continuation also start in the paper's language.
 example {I : Type} [Fintype I] (l : List (Paper.Entry I)) :
     (∃ s : Paper.Laws I, Paper.Fits s.r l) ↔
@@ -57,6 +72,34 @@ example (ab : a ≠ b) :
     ∃ next : Laws (Option I), Extends s next ∧
       next.M (atom (some a)) (atom none) (two none (some b)) :=
   s.third_possible ab
+
+-- T6a uses only the midpoint decisions and one tie, with no decision about BD.
+example {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
+    (h : RepresentsAll p s) (line : s.M (atom a) (atom b) (atom c))
+    (tie : s.tie (atom d) (atom a) (atom c)) :
+    inner ℝ (p c - p b) (p d - p b) = 0 :=
+  h.perpendicular line tie
+
+example {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
+    (h : RepresentsAll p s) (line : s.M (atom a) (atom b) (atom c))
+    (tie : s.tie (atom d) (atom a) (atom c)) (bd : b ≠ d) :
+    Module.finrank ℝ (vectorSpan ℝ ({p b,p a,p c,p d} : Set V)) = 2 :=
+  h.plane_of_tie line tie bd
+
+-- Equidistance fixes the dimension of every drawing (T4).
+example {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
+    (h : RepresentsAll p s)
+    (ties : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k → s.tie (atom i) (atom j) (atom k)) :
+    Module.finrank ℝ (vectorSpan ℝ (Set.range p)) = Fintype.card I - 1 :=
+  h.equidistant ties
+
+-- A forced answer of a consistent record (T3d).
+example (l : List (Entry I)) (e : Entry I) :
+    ((∃ s : Laws I, Fits s.r l) ∧ (∀ s : Laws I, Fits s.r l → e.holds s.r)) ↔
+    (∃ G, Certifies G (e :: l)) ∧
+    ∀ f : Entry I, f.subject = e.subject → f.first = e.first → f.second = e.second →
+      (f.forward ≠ e.forward ∨ f.backward ≠ e.backward) → ¬ ∃ G, Certifies G (f :: l) :=
+  forced_iff l e
 
 -- Unpack the frame as well, so that an extra geometric assumption in
 -- the structure would fail the audit even if the theorem type stayed fixed.

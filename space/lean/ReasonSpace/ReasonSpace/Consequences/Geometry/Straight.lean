@@ -14,7 +14,8 @@ def Restricted (a t b : I) (x : W I) :=
   Valid x ∧ ∀ j, 0 < x j → j = a ∨ j = t ∨ j = b
 
 /-- `t` is between `a` and `b`: whenever both ends strictly favor one list over
-another, among lists on the three labels, so does `t`. -/
+another, among lists on the three labels, so does `t`. All three questions must
+be permissible, so the condition holds vacuously when two of the labels coincide. -/
 def Laws.between (s : Laws I) (a t b : I) :=
   ∀ x y, Restricted a t b x → Restricted a t b y →
     Ask (atom a) x y → Ask (atom b) x y → Ask (atom t) x y →

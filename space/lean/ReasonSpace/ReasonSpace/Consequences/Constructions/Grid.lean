@@ -1,7 +1,8 @@
 import ReasonSpace.Consequences.Constructions.Creation
 
-/-! §§35, 41–43. A finite recipe is a certificate about the drawing.
-Its two operations are exactly the equations tested in §33. -/
+/-! §§35, 41–43. Points reached by bisection and extension, which are exactly the
+equations tested in §33, grid points of a frame and their distances, dyadic
+approximation, and the opposite ends and arms of three axes. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open scoped RealInnerProductSpace

@@ -47,7 +47,7 @@ theorem extension (st : m.Stable) (he : e ≠ 0) (p : P → G) : Nonempty (m.Ext
       have u := m.triangle st he (a.eval p - b.eval p) (b.eval p)
       have v := m.triangle st he (-(a.eval p - b.eval p)) (a.eval p)
       rw [sub_add_cancel] at u
-      rw [m.N_neg st he,neg_sub,sub_add_cancel] at v
+      rw [m.N_neg,neg_sub,sub_add_cancel] at v
       exact abs_le.mpr ⟨by linarith,by linarith⟩
     apply diff.trans
     unfold Code.eval
@@ -118,6 +118,11 @@ theorem smul (x : X P) (r : ℝ) : f.F (r • x) = |r| * f.F x := by
 
 /-- The extended measure is nonnegative. -/
 theorem nonneg (x : X P) : 0 ≤ f.F x := nonneg_of_smul_add f.smul f.add x
+
+/-- Lemma 24: two continuous extensions of the measure agree, since they agree on
+the dense set of rational lists. -/
+theorem F_unique (g : m.Ext e p) : f.F = g.F :=
+  Continuous.ext_on Code.dense f.cont g.cont fun _ ⟨a⟩ => by rw [f.read a,g.read a]
 
 end Ext
 end OrderModel

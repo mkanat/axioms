@@ -63,7 +63,8 @@ theorem ladder [Fintype D] (f : Frame s b u lo hi) (n : ℕ) :
 
 end Frame
 
-/-- From any two labels fixing the unit one may start with no axes. -/
+/-- Starting from two labels that fix the unit and no axes, `n` ladder steps reach a
+frame of rank exactly `n`. -/
 theorem Laws.dimensions (s : Laws I) (ab : a ≠ b) (n : ℕ) :
     Frame.Ladder n n s a b (Empty.elim : Empty → I) Empty.elim := by
   have f : Frame s a b (Empty.elim : Empty → I) Empty.elim :=

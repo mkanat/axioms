@@ -266,9 +266,9 @@ outside the Lean theorem statements.
 [ReasonSpace.Paper.Base.model]: ReasonSpace/Representation/Measurement/LocalOrder.lean#L71
 [ReasonSpace.Paper.Base.null]: ReasonSpace/Representation/Comparison/Ranking.lean#L108
 [ReasonSpace.Paper.Base.stable]: ReasonSpace/Representation/Measurement/LocalMeasure.lean#L49
-[ReasonSpace.Paper.Cross]: ReasonSpace/Consequences/Geometry/Cross.lean#L20
-[ReasonSpace.Paper.Cross.coordinates]: ReasonSpace/Consequences/Geometry/Cross.lean#L37
-[ReasonSpace.Paper.Cross.square]: ReasonSpace/Consequences/Geometry/Cross.lean#L64
+[ReasonSpace.Paper.Cross]: ReasonSpace/Consequences/Geometry/Cross.lean#L69
+[ReasonSpace.Paper.Cross.coordinates]: ReasonSpace/Consequences/Geometry/Cross.lean#L86
+[ReasonSpace.Paper.Cross.square]: ReasonSpace/Consequences/Geometry/Cross.lean#L102
 [ReasonSpace.Paper.Display.History]: ReasonSpace/Consequences/Constructions/Recipes.lean#L33
 [ReasonSpace.Paper.Frame]: ReasonSpace/Consequences/Constructions/Frames.lean#L26
 [ReasonSpace.Paper.Frame.approximate]: ReasonSpace/Consequences/Constructions/Programs.lean#L194

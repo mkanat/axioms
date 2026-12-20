@@ -22,7 +22,8 @@ theorem along (z t : G) (n : ℕ) (hn : n ≠ 0) (h : m.L (z-n • t) ≤ m.L z)
   rw [← m.prefer,sub_sub_cancel,m.sym,m.natural _ _ hn,m.sym] at h
   exact h
 
-/-- Lemma 20(1): `z` cannot rank strictly above both `z-p • t` and `z+q • t`. -/
+/-- Lemma 20(1) for natural multiples: `z` cannot rank strictly above both
+`z-p • t` and `z+q • t`. -/
 theorem no_peak (z t : G) (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) :
     m.L z ≤ m.L (z-p • t) ∨ m.L z ≤ m.L (z+q • t) := by
   by_cases h : m.L z ≤ m.L (z-p • t)

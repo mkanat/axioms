@@ -5,7 +5,7 @@ noncomputable section
 namespace ReasonSpace.Paper.Independence
 open Rule
 
-/-- How much farther `x` is than `y` from `p` in the coordinate `i`, squared. -/
+/-- The squared distance from `p` to `x` in the coordinate `i`, minus that to `y`. -/
 def gap (p x y : Point) (i : Label) := (x i - p i)^2 - (y i - p i)^2
 
 /-- Both gaps are nonpositive. -/

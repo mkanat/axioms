@@ -16,6 +16,55 @@ theorem RepresentsAll.neg_of_mid_zero (h : RepresentsAll p s) (o : p b = 0)
   rw [mark_atom,mark_atom,mark_atom,o,midpoint_comm,extend_iff,smul_zero,zero_sub] at k
   exact k
 
+/-- With A and C on either side of B, the mark of A reflects that of C through B. -/
+theorem RepresentsAll.opposite_of_mid (h : RepresentsAll p s)
+    (line : s.M (atom a) (atom b) (atom c)) : p a = p b - (p c - p b) := by
+  have m := h.mid_of line
+  rw [mark_atom,mark_atom,mark_atom,midpoint_comm,extend_iff] at m
+  rw [m,two_smul]
+  abel
+
+/-- T6a. If B is the midpoint of AC and D ties A and C, then BD is perpendicular
+to BC in every drawing. No decision fixes the length of BD. -/
+theorem RepresentsAll.perpendicular (h : RepresentsAll p s)
+    (line : s.M (atom a) (atom b) (atom c)) (tie : s.tie (atom d) (atom a) (atom c)) :
+    ⟪p c - p b, p d - p b⟫ = 0 := by
+  rw [real_inner_comm, ← neutral, ← h.opposite_of_mid line, add_sub_cancel]
+  exact h.equal tie
+
+/-- T6a. If B is the midpoint of AC and a label D other than B ties A and C, the
+four marks span a plane in every drawing. No decision fixes the length of BD. -/
+theorem RepresentsAll.plane_of_tie (h : RepresentsAll p s)
+    (line : s.M (atom a) (atom b) (atom c)) (tie : s.tie (atom d) (atom a) (atom c))
+    (bd : b ≠ d) : Module.finrank ℝ (vectorSpan ℝ ({p b,p a,p c,p d} : Set V)) = 2 := by
+  let x := p c - p b
+  let y := p d - p b
+  have nx : x ≠ 0 := sub_ne_zero.mpr (h.1.ne line.ne.2.2.symm)
+  have ny : y ≠ 0 := sub_ne_zero.mpr (h.1.ne bd.symm)
+  have dot : ⟪x,y⟫ = 0 := h.perpendicular line tie
+  let f (t : Bool) := if t then x else y
+  have lin : LinearIndependent ℝ f := by
+    apply linearIndependent_of_ne_zero_of_inner_eq_zero
+    · intro i; cases i <;> simp [f,nx,ny]
+    intro i j ne
+    cases i <;> cases j <;> simp [f,dot] at ne ⊢
+    rw [real_inner_comm,dot]
+  have neg : p a - p b = -x := by rw [h.opposite_of_mid line]; unfold x; abel
+  have img : Set.range f = {x,y} := by
+    ext z
+    constructor
+    · rintro ⟨(_|_),rfl⟩ <;> simp [f]
+    · rintro (rfl|rfl)
+      · exact ⟨true,rfl⟩
+      · exact ⟨false,rfl⟩
+  have e : vectorSpan ℝ ({p b,p a,p c,p d} : Set V) = Submodule.span ℝ (Set.range f) := by
+    rw [vectorSpan_eq_span_vsub_set_right ℝ (Set.mem_insert (p b) _),
+      Set.image_insert_eq,Set.image_insert_eq,Set.image_insert_eq,Set.image_singleton]
+    simp only [vsub_eq_sub,sub_self,neg]
+    rw [img,Submodule.span_insert_zero,Submodule.span_insert_eq_span]
+    exact Submodule.neg_mem _ (Submodule.subset_span (by simp [x]))
+  rw [e,finrank_span_eq_card lin,Fintype.card_bool]
+
 /-- The two ties for D in addition to the midpoint decisions for B. -/
 structure Cross (s : Laws I) (a b c d : I) : Prop where
   line : s.M (atom a) (atom b) (atom c)
@@ -47,17 +96,6 @@ theorem coordinates :
   refine ⟨h,o,neg,u,v,?_⟩
   rw [real_inner_comm]
   simpa using (neutral (s.atUnit b c d) 0 (s.atUnit b c c)).mp (by simpa using t)
-
-/-- The four labels of a cross span a plane. -/
-theorem plane_rank :
-    let q := s.atUnit b c
-    Module.finrank ℝ (Submodule.span ℝ ({q b,q a,q c,q d} : Set s.model.space)) = 2 := by
-  obtain ⟨h,o,neg,u,v,_⟩ := f.coordinates
-  dsimp only
-  rw [o,neg]
-  apply plane u v
-  rw [← neg]
-  exact h.equal f.bisector
 
 /-- The fourth corner is specified entirely by legal questions. The last
 tie compares half of BR with half of CD. -/
@@ -119,7 +157,8 @@ theorem Laws.squared_distances (s : Laws I) (line : s.M (atom a) (atom b) (atom 
   rw [half]
   linarith
 
-/-- Perpendicularity as defined in paper §14, with no equal-leg hypothesis. -/
+/-- T6a. If B is the midpoint of AC and D ties A and C, then AD² = AB² + BD².
+No decision fixes the length of BD. -/
 theorem Laws.pythagoras (s : Laws I) (line : s.M (atom a) (atom b) (atom c))
     (tie : s.tie (atom d) (atom a) (atom c)) :
     s.length a d ^ 2 = s.length a b ^ 2 + s.length b d ^ 2 := by
