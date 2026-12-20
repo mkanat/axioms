@@ -2187,6 +2187,9 @@ So you can see, circles in our universe must be round.
 
 ### 44. Betweenness
 
+_Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
+yet been edited._
+
 Okay, so we know how to put B _halfway_ between A and C. But how could we tell
 if B was _anywhere_ between them, just by asking Similarity questions?
 
