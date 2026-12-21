@@ -2447,23 +2447,10 @@ position, they'd give the same answer to every Similarity question we could ask
 them both. Once we have at least three individual Entities, that would violate
 Separation ([Section 32]).
 
-### 48. Interchangeability
+### 48. Most Similar
 
 _Note: From here on, Part V is written by GPT-6.3 Astra and has not been
 edited._
-
-For this result and the next one, we don't even need the drawing. We can get
-them just from Transitivity.
-
-Let's say A is equally similar to B and C. Now I tell you A is more similar to B
-than to D. Do I have to tell you how A compares C to D?
-
-No. By Transitivity ([Section 24]), A must be more similar to C than to D. In
-general, B and C are interchangeable for A in any comparison with D, whenever we
-can ask all three questions. That doesn't mean they're interchangeable for
-anybody _else_.
-
-### 49. Most Similar
 
 Suppose I give you a group of Entities and ask you which one A is most similar
 to. Is there always an answer?
@@ -2479,7 +2466,7 @@ a tie for first place among _all_ of them.
 Here we're asking what _one_ Entity is most similar to. With Ordering
 ([Section 41]), the answers from _every_ Entity have to fit together.
 
-### 50. Euclid's Common Notions
+### 49. Euclid's Common Notions
 
 At the beginning of Book I of the _Elements_, Euclid gives us five
 [Common Notions](formalized.md#ref-euclid). How many of those do we have to take
@@ -2498,14 +2485,14 @@ as many dimensions as we like.
 So let's see how the five Common Notions work. I'll use lengths for the
 examples. We could just as well compare two areas, or two volumes.
 
-#### 50.1 Two Things Equal to the Same Thing Are Equal to Each Other
+#### 49.1 Two Things Equal to the Same Thing Are Equal to Each Other
 
 Remember when we first extended our ruler in Figure 12? We already knew that
 $AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
 the ruler don't have a single point in common. By [Section 41], all three
 lengths are tied in the same ordering.
 
-#### 50.2 If We Add Equals to Equals, the Wholes Are Equal
+#### 49.2 If We Add Equals to Equals, the Wholes Are Equal
 
 Let's put B between A and C, and E between D and F, as in Figure 78. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
@@ -2522,7 +2509,7 @@ Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
 add their areas, because a line has no area.
 
-#### 50.3 If We Subtract Equals from Equals, the Remainders Are Equal
+#### 49.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
 blue parts of Figure 78. We've covered up exactly the same amount of each line,
@@ -2532,7 +2519,7 @@ Did we ever have to give the Observer the ability to add or subtract? All we
 asked it to do was put one point between two others and say which lengths were
 equal.
 
-#### 50.4 Things That Coincide Are Equal
+#### 49.4 Things That Coincide Are Equal
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a
 line from A to B. Now draw a line from A to the mark for $(A,C)$.
@@ -2544,7 +2531,7 @@ _Figure 79: B and the mark for $(A,C)$ are in exactly the same place._
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
-#### 50.5 The Whole Is Greater Than the Part
+#### 49.5 The Whole Is Greater Than the Part
 
 Look at Figure 78 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
@@ -2558,12 +2545,12 @@ volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
 
-### 51. The Golden Ratio
+### 50. The Golden Ratio
 
 Just for fun, how few Similarity questions would we have to answer to get the
 **Golden Ratio**?
 
-#### 51.1 A Triangle Inside a Triangle
+#### 50.1 A Triangle Inside a Triangle
 
 Suppose we already know that C is between A and B. Let's call the mark for
 $(A,C)$ M. How far is B from M?
@@ -2593,7 +2580,7 @@ $$
 That's the Golden Ratio. So if $AM$ is one unit long, B is exactly $\varphi$
 units away from the mark for $(A,C)$, or about 1.618 units.
 
-#### 51.2 How Many Questions Was That?
+#### 50.2 How Many Questions Was That?
 
 Three? Well, how did we know that C was between A and B?
 
@@ -2721,7 +2708,6 @@ haven't decided in advance that T is on the line.
 [Section 18]: #18-which-side-of-the-line
 [Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
-[Section 24]: #24-transitivity
 [Section 28]: #28-participation
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
