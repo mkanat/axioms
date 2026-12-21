@@ -19,6 +19,8 @@
 [What counts inside a star?](notes/bound_sources.md) ·
 [Three falling stars](notes/three_falling_stars.md)
 
+[Can two echoes tell us how hard the cloud pulls?](notes/falling_cloud.md)
+
 ### What happens on one tick?
 
 [How many turns did the hand make?](notes/grouping_a_step.md) ·

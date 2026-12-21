@@ -700,6 +700,28 @@ title for Archibald, restored initial punctuation for Gralla and Wald, changed
 the all-caps Kaplan title to sentence case, protected the pulsar designation and
 repaired the escaped ampersands for A&A.
 
+## The falling cloud
+
+[Two echoes](falling_cloud.md) · [Derivation](cloud_calculation.md) ·
+[Checks](checks/cloud.md)
+
+| Paper                                                               | What we used                                                               | Where to check                                                                            |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Lasky, Lun and Burston](https://doi.org/10.1017/S1446181100012670) | Mass transport, the zero energy branch and layer crossing                  | [Source](https://arxiv.org/src/gr-qc/0606003), `Dust.tex`, lines 169, 275–286 and 360–421 |
+| [Kanai, Siino and Hosoya](https://doi.org/10.1143/PTP.125.1053)     | Uniform interior, falling surface and horizons                             | [Source](https://arxiv.org/src/1008.0470), `GC-PG.tex`, lines 331–373 and 404–421         |
+| [Gonçalves](https://doi.org/10.1103/PhysRevD.66.084021)             | Jump in the angular extrinsic curvature and motion of a massive thin shell | [Source](https://arxiv.org/src/gr-qc/0212124), `rshells.tex`, lines 108–138               |
+
+In order, INSPIRE-HEP, Scholar, Crossref, DataCite and arXiv were consulted for
+each. Scholar yielded no usable records. Crossref was silent for Lasky.
+Paperclip supplied numbered text and arXiv provided all three sources. The
+Oxford PDF returned 403. The arXiv text was sufficient, so we skipped further
+full-text searches. For Lasky we checked the Cambridge journal PDF and
+[journal archive](https://archive.austms.org.au/Publ/ANZIAM/V49P1/491-2496-LaLunBu/index.html)
+and restored the published title, initials, publication details and DOI in place
+of the preprint metadata. We checked the titles and bylines, protected the
+proper names and restored the accent in Painlevé. The echo inversion and finite
+record arguments are our calculations.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
