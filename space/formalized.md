@@ -4,27 +4,26 @@ _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 ## Abstract
 
-We prove that comparisons of similarity alone can determine the exact shape of a
-finite set of points, down to the ratio of any two distances. We assume no
-distances, coordinates or dimension at the outset.
+We present a series of logical axioms that force Euclidean space up to
+similarity without assuming any geometry or geometric concepts in advance.
 
-Comparing individual points takes us only so far. Even if we know which of three
-points is closest to each of the others, we may still be unable to tell a
-straight line from a triangle.
+Comparisons of similarity alone can determine the exact shape of a finite set of
+points, down to the ratio of any two distances, without assuming distances,
+coordinates or dimension at the outset.
 
-The key idea in [Space From Reason Alone](space_from_reason_alone.md) is that we
-can also compare groups. We can take two points together as a Collection, with
-each contributing equally. We can then compare that Collection with individual
-points or other Collections, and group them in turn.
+The key idea that enables this is that we can also compare groups of points
+similarly to how we compare individual points. Take two points together as a
+Collection, with each contributing equally. We can then compare that Collection
+with individual points or other Collections. Collections can also be nested
+inside other Collections and follow the same laws.
 
 We give six independent laws for these comparisons. If the answers obey all six,
-we can draw the points in Euclidean space so that distance reproduces every
-answer. More similar things are closer together, and equally similar things are
-equally far away. In this drawing each Collection lies halfway between its
-members. Conversely, every such drawing gives answers that obey all six laws.
+we prove that we can draw the points in Euclidean space so that distance
+reproduces every Similarity answer: more similar things are closer together, and
+equally similar things are equally far away. We prove that in this drawing, our
+axioms force each Collection to lie halfway between its members.
 
-All drawings that give the same complete set of answers have the same shape and
-dimension. Choosing a unit of length fixes every distance.
+Conversely, every such drawing gives Similarity answers that obey all six laws.
 
 To the author's knowledge, this is the first characterization of Euclidean
 geometry up to similarity without assuming any geometry in advance, using only
