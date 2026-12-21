@@ -828,6 +828,48 @@ in the
 The observational inputs reuse the [DESI distance files](checks/distances.md)
 and [Pantheon+ calibration data](checks/supernovae.md).
 
+## Neutrons above a mirror
+
+[Phase test](two_neutron_mirrors.md) · [Rate fits](neutron_scans.md) ·
+[Height ordering](ordered_levels.md) · [Mirror geometry](mirror_slopes.md) ·
+[Reproduction files and hashes](checks/neutron_scans.md)
+
+| Source                                                                         | What we checked                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Mohr, Taylor and Newell, 2006 adjustment](https://arxiv.org/abs/0801.0028)    | `main.tex`, lines 6779 and 7972, input B55. PTB neutron wavelength times velocity divided by W04 spacing.                                                                                                                                 |
+| [Mohr, Taylor and Newell, 2010 adjustment](https://arxiv.org/abs/1203.5425)    | `paper.tex`, lines 4645–4679 and 6748–6750. INRIM spacing B40 and the caveat about the surface in neutron reflection.                                                                                                                     |
+| [Cronenberg et al., conference report](https://arxiv.org/abs/1512.09134)       | `PoS-Cronenberg_HA-V6.tex`, line 94, earlier acceleration estimate.                                                                                                                                                                       |
+| [Cronenberg et al., Nature Physics](https://doi.org/10.1038/s41567-018-0205-x) | [Full text](https://arxiv.org/abs/1902.08775), Figure 2, analysis and Methods, numbered text lines 10–11 and 56. One acceleration fit supplies both Rabi frequencies.                                                                     |
+| [Sedmik et al.](https://arxiv.org/abs/1908.09723)                              | `Sedmik_etal_PPNS_Ramsey_Proof_of_Principle_arXiv.tex`, lines 222–265 and 281–322. Drive coupling, phase and velocity dependence.                                                                                                         |
+| [Micko et al.](https://arxiv.org/abs/2301.08583)                               | `jakobmicko.tex`, lines 121–150, 172–201. The two source figures supply 16 drive points and 28 frequency points, including errors. [ILL record](https://doi.ill.fr/10.5291/ILL-DATA.3-14-412) requires credentials for the data download. |
+| [Micko, TU Wien](https://doi.org/10.34726/hss.2023.105602)                     | Sections 3.3, 4.1–4.2, 5.3–5.5, Tables 3.3, 4.1, 5.3 and 5.4, Equations 6.1–6.3. Figure 5.21 supplied 50 plotted rates. The 2021 results include the preliminary experiment.                                                              |
+| [Bosina, TU Wien](https://doi.org/10.34726/hss.2024.105683)                    | Page 91, Table 3.3, signs and sizes of curvature and the mounting caveat. Checked the original table because PDF text extraction damages mathematical symbols.                                                                            |
+| [Lachaume, TU Wien](https://doi.org/10.34726/hss.2026.125742)                  | Equation 2.58, Sections 3.6, 4.2–4.5, Chapter 5, Appendices E, G and H. Figures 4.3 and 4.4 supplied 28 plotted rates and 37 profile points. Table 4.3 and the conclusion give different indications of the sign of the net correction.   |
+
+For the six articles the composite metadata used INSPIRE-HEP and DataCite.
+Crossref answered for all except Micko et al. The arXiv metadata lookup answered
+for the 2010 adjustment and Micko et al. Scholar was silent. We used the arXiv
+source archives for five articles. The Nature Physics submission was PDF only,
+with Paperclip numbered text. An initial Sedmik PDF request returned 403. A
+second location supplied the PDF.
+
+For the dissertations DataCite answered all three lookups and INSPIRE-HEP also
+returned Bosina. Crossref and Scholar were silent. The Micko and Lachaume PDFs
+from OpenAlex matched the direct university downloads byte for byte. Bosina's
+title in the indexes differed from the title page. The automatic fetch did not
+confirm the PDF. The two filenames under the
+[same university record](https://repositum.tuwien.at/handle/20.500.12708/194164)
+gave identical files. We verified the author, abstract and title page and used
+the university's 2023 title and date. The DOI and citation key retain 2024. We
+checked all nine bylines and titles. We normalized initials, protected names,
+used the university as the school, and corrected the spelling of the German
+gravity resonance keyword in the Lachaume metadata. The three dissertations were
+read as PDFs.
+
+The algebraic level bounds and the dynamical fits are calculations in these
+notes. The authors did not report our independent two-line fits or the fitted
+differential slopes.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

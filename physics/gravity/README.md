@@ -26,6 +26,13 @@
 [How many turns did the hand make?](notes/grouping_a_step.md) ·
 [How far could a charged particle get?](notes/cosmic_steps.md)
 
+### Neutrons above a mirror
+
+[What does the neutron bring to the second mirror?](notes/two_neutron_mirrors.md)
+· [Calculating the counts](notes/neutron_scans.md) ·
+[Can a new attraction raise one line and lower another?](notes/ordered_levels.md)
+· [Can a sloping mirror imitate an extra pull?](notes/mirror_slopes.md)
+
 ### Waves
 
 [A wave that arrives at one mark](notes/wave_at_a_mark.md) ·

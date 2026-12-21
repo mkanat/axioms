@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Can one extra acceleration fit every run?</title>
+  <desc id="description">The first and second 2021 frequency scans improve at positive acceleration. The 2024 scan improves at negative acceleration. The published profile for the 2024 scan corroborates this. The vertical axis measures worsening of each separate fit.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="29" y="27" class="heading" text-anchor="start">Cost of assuming a common extra pull</text>
+  <text x="27" y="56" class="green" text-anchor="start">2021 narrow</text>
+  <text x="165" y="56" class="blue" text-anchor="start">2021 wide</text>
+  <text x="305" y="56" class="gold" text-anchor="start">2024</text>
+  <text x="413" y="56" class="bold" text-anchor="start">Published 2024 profile</text>
+  <text x="43" y="339" text-anchor="end">0</text>
+  <path d="M53 334.0H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="281.955" text-anchor="end">5</text>
+  <path d="M53 277.0H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="224.909" text-anchor="end">10</text>
+  <path d="M53 219.9H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="167.864" text-anchor="end">15</text>
+  <path d="M53 162.9H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="110.818" text-anchor="end">20</text>
+  <path d="M53 105.8H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <path d="M53 77V334H655" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="53" y="355" text-anchor="middle">-24</text>
+  <path d="M53.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="139" y="355" text-anchor="middle">-18</text>
+  <path d="M139.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="225" y="355" text-anchor="middle">-12</text>
+  <path d="M225.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="311" y="355" text-anchor="middle">-6</text>
+  <path d="M311.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="397" y="355" text-anchor="middle">0</text>
+  <path d="M397.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="483" y="355" text-anchor="middle">6</text>
+  <path d="M483.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="569" y="355" text-anchor="middle">12</text>
+  <path d="M569.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="655" y="355" text-anchor="middle">18</text>
+  <path d="M655.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="354" y="380" class="bold" text-anchor="middle">Additional acceleration in millimetres per second squared</text>
+  <path d="M397.00 78V334" stroke="#617a98" stroke-width="1.4" fill="none" stroke-dasharray="5 3"/>
+  <path d="M397.0 104.5L399.3 112.4L401.6 120.2L404.0 127.9L406.3 135.5L408.6 142.9L410.9 150.2L413.3 157.3L415.6 164.4L417.9 171.3L420.2 178.0L422.6 184.7L424.9 191.2L427.2 197.6L429.5 203.8L431.9 209.9L434.2 215.9L436.5 221.7L438.8 227.4L441.2 232.9L443.5 238.4L445.8 243.6L448.1 248.7L450.5 253.7L452.8 258.5L455.1 263.2L457.4 267.8L459.8 272.2L462.1 276.4L464.4 280.5L466.7 284.5L469.1 288.3L471.4 291.9L473.7 295.4L476.0 298.8L478.4 302.0L480.7 305.0L483.0 307.9L485.3 310.7L487.6 313.3L490.0 315.7L492.3 318.0L494.6 320.1L496.9 322.1L499.3 324.0L501.6 325.6L503.9 327.2L506.2 328.5L508.6 329.7L510.9 330.8L513.2 331.7L515.5 332.5L517.9 333.1L520.2 333.5L522.5 333.8L524.8 334.0L527.2 334.0L529.5 333.8L531.8 333.5L534.1 333.1L536.5 332.4L538.8 331.7L541.1 330.8L543.4 329.7L545.8 328.5L548.1 327.2L550.4 325.7L552.7 324.0L555.1 322.2L557.4 320.3L559.7 318.2L562.0 316.0L564.4 313.6L566.7 311.1L569.0 308.4L571.3 305.6L573.6 302.7L576.0 299.6L578.3 296.4L580.6 293.0L582.9 289.6L585.3 285.9L587.6 282.2L589.9 278.3L592.2 274.3L594.6 270.1L596.9 265.8L599.2 261.4L601.5 256.9L603.9 252.2L606.2 247.4L608.5 242.5L610.8 237.5L613.2 232.3L615.5 227.0L617.8 221.6L620.1 216.1L622.5 210.5L624.8 204.7L627.1 198.8L629.4 192.9L631.8 186.8L634.1 180.6L636.4 174.3L638.7 167.8L641.1 161.3L643.4 154.7L645.7 148.0L648.0 141.1L650.4 134.2L652.7 127.2L655.0 120.0" stroke="#006653" stroke-width="2.5" fill="none"/>
+  <path d="M441.2 89.0L443.5 100.4L445.8 111.6L448.1 122.6L450.5 133.2L452.8 143.6L455.1 153.7L457.4 163.6L459.8 173.2L462.1 182.5L464.4 191.5L466.7 200.3L469.1 208.8L471.4 217.0L473.7 224.9L476.0 232.6L478.4 240.0L480.7 247.1L483.0 253.9L485.3 260.5L487.6 266.8L490.0 272.8L492.3 278.5L494.6 284.0L496.9 289.1L499.3 294.0L501.6 298.6L503.9 302.9L506.2 307.0L508.6 310.8L510.9 314.2L513.2 317.4L515.5 320.4L517.9 323.0L520.2 325.3L522.5 327.4L524.8 329.2L527.2 330.7L529.5 331.9L531.8 332.9L534.1 333.5L536.5 333.9L538.8 334.0L541.1 333.8L543.4 333.3L545.8 332.6L548.1 331.5L550.4 330.2L552.7 328.6L555.1 326.7L557.4 324.5L559.7 322.1L562.0 319.3L564.4 316.3L566.7 313.0L569.0 309.4L571.3 305.5L573.6 301.4L576.0 297.0L578.3 292.3L580.6 287.3L582.9 282.0L585.3 276.5L587.6 270.6L589.9 264.5L592.2 258.1L594.6 251.5L596.9 244.5L599.2 237.3L601.5 229.8L603.9 222.1L606.2 214.0L608.5 205.7L610.8 197.1L613.2 188.3L615.5 179.2L617.8 169.8L620.1 160.1L622.5 150.1L624.8 139.9L627.1 129.5L629.4 118.7L631.8 107.7L634.1 96.4L636.4 84.9" stroke="#215c9d" stroke-width="2.5" fill="none"/>
+  <path d="M53.0 267.2L57.4 271.9L61.9 276.3L66.3 280.6L70.8 284.8L75.2 288.7L79.7 292.5L84.1 296.1L88.5 299.6L93.0 302.8L97.4 306.0L101.9 308.9L106.3 311.7L110.8 314.3L115.2 316.7L119.7 319.0L124.1 321.1L128.5 323.1L133.0 324.9L137.4 326.5L141.9 328.0L146.3 329.3L150.8 330.4L155.2 331.4L159.6 332.2L164.1 332.9L168.5 333.4L173.0 333.7L177.4 333.9L181.9 334.0L186.3 333.9L190.7 333.6L195.2 333.2L199.6 332.7L204.1 332.0L208.5 331.2L213.0 330.2L217.4 329.1L221.8 327.8L226.3 326.4L230.7 324.9L235.2 323.2L239.6 321.4L244.1 319.5L248.5 317.4L252.9 315.2L257.4 312.9L261.8 310.5L266.3 307.9L270.7 305.2L275.2 302.4L279.6 299.5L284.1 296.4L288.5 293.2L292.9 290.0L297.4 286.6L301.8 283.1L306.3 279.5L310.7 275.7L315.2 271.9L319.6 268.0L324.0 264.0L328.5 259.8L332.9 255.6L337.4 251.3L341.8 246.9L346.3 242.3L350.7 237.7L355.1 233.0L359.6 228.2L364.0 223.3L368.5 218.3L372.9 213.3L377.4 208.1L381.8 202.9L386.2 197.6L390.7 192.2L395.1 186.7L399.6 181.1L404.0 175.5L408.5 169.8L412.9 164.0L417.4 158.1L421.8 152.2L426.2 146.2L430.7 140.1L435.1 133.9L439.6 127.7L444.0 121.4L448.5 115.0L452.9 108.6L457.3 102.1L461.8 95.5L466.2 88.9" stroke="#a7470b" stroke-width="2.5" fill="none"/>
+  <circle cx="70.92" cy="283.68" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="80.24" cy="291.80" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="89.56" cy="299.20" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="98.87" cy="305.93" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="108.19" cy="311.93" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="117.51" cy="317.18" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="126.82" cy="321.71" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="136.14" cy="325.51" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="145.46" cy="328.60" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="154.77" cy="331.00" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="164.09" cy="332.67" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="173.41" cy="333.67" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="182.72" cy="334.00" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="192.04" cy="333.63" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="201.36" cy="332.62" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="210.67" cy="330.98" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="219.99" cy="328.67" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="229.31" cy="325.75" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="238.62" cy="322.21" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="247.94" cy="318.08" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="257.26" cy="313.43" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="266.57" cy="308.20" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="275.89" cy="302.42" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="285.21" cy="296.08" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="294.52" cy="289.20" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="303.84" cy="281.88" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="313.16" cy="274.37" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="322.47" cy="266.38" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="331.79" cy="257.90" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="341.11" cy="248.96" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="350.42" cy="239.58" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="359.74" cy="229.76" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="369.06" cy="219.52" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="378.37" cy="208.85" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="387.69" cy="197.83" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="397.01" cy="186.50" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="406.32" cy="174.80" r="2.8" fill="#172f4d" stroke="#fff" stroke-width="0.7"/>
+  <text x="66" y="99" class="bold" text-anchor="start">Increase in χ²</text>
+</svg>
