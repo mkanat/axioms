@@ -2,7 +2,8 @@
 
 [Gravity](../../README.md) · [Which Change reaches us?](README.md)
 
-[One moving step](one_moving_step.md) · [Checks](../checks/track.md)
+[One moving step](one_moving_step.md) · [Move the receiver](#move-the-receiver)
+· [Both bodies move](#both-bodies-move) · [Checks](../checks/track.md)
 
 We will derive the moving layer in three parts. The argument is for one
 component at a time. We haven't decided how strong the source is, or which
@@ -599,3 +600,317 @@ body.
 
 [What survives at a join?](../field/empty_at_every_mark.md) ·
 [Check the coefficients](../checks/track.md)
+
+## Both bodies move
+
+[The unequal pushes](moving_pull.md#what-if-both-bodies-are-falling) ·
+[Finite calculation](#use-only-finite-comparisons) ·
+[Checks](../checks/track.md#both-bodies-move)
+
+Imagine two moving Collections. Do the preceding calculation twice, with each
+one as the receiver. Keep the original straight lines when calculating the first
+correction. Suppose they miss one another, each line covers all the arrivals we
+need and the velocities are below signal speed.
+
+We keep terms linear in the strength. The argument works for a fixed interval on
+which the corrections are small. It doesn't justify taking a straight line as
+the starting trial for a whole bound orbit. We neglect spin and internal
+structure.
+
+### The two phase rates
+
+Write $x_i$ for position and $v_i$ for motion per tick. From here on, the
+subscript tells us which body we mean, whatever its role. Set
+
+$$
+\begin{aligned}
+X&=x_1-x_2,\quad r=|X|,\quad n=X/r,\quad u=v_1-v_2,\\
+s_i&=1-|v_i|^2,\quad q=1-v_1\cdot v_2,\quad
+\delta=q^2-s_1s_2,\\
+r_i^2&=s_i r^2+(v_i\cdot X)^2,\quad f_i=1/r_i .
+\end{aligned}
+$$
+
+In the drawing of source $i$ the distance used [above](#move-the-receiver) is
+$R_i=r_i/\sqrt{s_i}$. Use rest phase rates $b_i$, free energies
+$e_i=b_i/\sqrt{s_i}$ and free momenta $p_i=e_i v_i$. Assume
+[strengths](../strength/source_strength.md) $M_i=\chi b_i$. For body one the
+extra phase per tick is $e_1 M_2(2q^2/s_2-s_1)/R_2$. Thus both receivers use the
+**same numerator**,
+
+$$
+C=\chi b_1 b_2\frac{2q^2-s_1s_2}{\sqrt{s_1s_2}},\qquad
+A_1=C f_2,\qquad A_2=C f_1 .
+$$
+
+This is where assigning unequal pull per unit rest energy would cause trouble.
+The two distances can still differ.
+
+Let $\nabla$ vary $X$ and use $\partial_i$ for the derivative with respect to
+$v_i$ at fixed positions. Put $D_i=\partial_i A_i$. We can write the receiver
+equations as
+
+$$
+\dot p_1=\nabla A_1-\dot D_1,\qquad
+\dot p_2=-\nabla A_2-\dot D_2.
+$$
+
+For example multiply the acceleration of body one by
+$e_1(I+v_1v_1^{\mathsf T}/s_1)$. Use
+$\dot f_2=-(s_2 v_1\cdot X-q v_2\cdot X)/r_2^3$ and
+
+$$
+\partial_1 C=C v_1/s_1+
+\chi e_1 e_2(2s_2 v_1-4qv_2).
+$$
+
+[The coefficients](../checks/Balance.lean) agree. In every term already
+containing $\chi$, a dot means the change along the **free** lines. For instance
+$\dot D_i=(u\cdot\nabla)D_i$.
+
+For the [sideways pass](moving_pull.md#what-if-both-bodies-are-falling),
+$s_1=1$, $s_2=16/25$, $q=1$, and $C/(\chi b_1b_2)=17/10$. Both $\dot D_i$ vanish
+at closest approach. The radial gradients have magnitudes $C/(r r_2)$ and
+$C/(r r_1)$ with $r_2=4r/5$ and $r_1=r$.
+
+### What belongs to the pair?
+
+We have to account for $\nabla(A_1-A_2)$. To do it, take the sideways part of
+each velocity. Write
+
+$$
+l_i=n\cdot v_i,\qquad a_i=v_i-l_i n,\qquad
+h_i=\sqrt{1-|a_i|^2}=r_i/r .
+$$
+
+Try the following vector,
+
+$$
+d=1-a_1\cdot a_2+h_1h_2,\qquad
+B=-\frac{a_1 f_1+a_2 f_2}{d}.
+$$
+
+The denominator is positive. This works even for equal velocities or a head-on
+approach before contact. To see where it comes from, ask for a vector whose
+projection on $u$ gives $f_2-f_1$. Take the dot product of $u$ with
+$a_1 f_1+a_2 f_2$. Replacing $|a_i|^2$ by $1-h_i^2$ gives exactly $d(f_1-f_2)$.
+That fixes the divisor for this choice of numerator.
+
+One more property is essential. **The matrix of derivatives of $B$ is
+symmetric.** Write $Y=a_1 f_1+a_2 f_2$. Since $\nabla l_i=a_i/r$ we have
+
+$$
+Y=\sum_i \frac{\nabla l_i}{\sqrt{s_i+l_i^2}},\qquad
+\nabla d=(l_1 h_2+l_2 h_1)Y.
+$$
+
+Each summand in $Y$ is a gradient of a function of $l_i$. Dividing by $d$ keeps
+the derivative matrix symmetric because $\nabla d$ is parallel to $Y$.
+Consequently
+
+$$
+\dot B=(u\cdot\nabla)B=\nabla(u\cdot B)=\nabla(f_2-f_1).
+$$
+
+Now put half of the common correction on each side,
+
+$$
+S_i=D_i-\tfrac12 C B,\qquad H=\tfrac12(A_1+A_2).
+$$
+
+Then $\dot p_1+\dot S_1=\nabla H$ and $\dot p_2+\dot S_2=-\nabla H$. The total
+quantities to keep are
+
+$$
+\boxed{\begin{aligned}
+P&=p_1+p_2+S_1+S_2,\\
+E&=e_1+e_2+v_1\cdot S_1+v_2\cdot S_2-H .
+\end{aligned}}
+$$
+
+For energy use $\dot e_i=v_i\cdot\dot p_i$ and $\dot H=u\cdot\nabla H$. The
+equal split makes exchanging the labels easy. The sum is what matters. This
+gives one assignment of energy and momentum to the pair, without specifying a
+place in space where each part resides.
+
+The calculation extends to several bodies at this order. Count the free
+quantities once per body and the extra terms once per unordered pair. All uses
+of another pair's corrections in $S_i$ or $H$ would be of higher order.
+
+### The exchange over a finite trip
+
+Let $Y=X+t u$ after $t$ ticks. Put $W_i=s_i I+v_i v_i^{\mathsf T}$, so
+$u^{\mathsf T}W_i u=\delta$. Use the
+[triangle calculation](#use-the-same-triangle) on the two lines with no ends
+inside the arriving record. The two endpoint gradients add. No infinite series
+remains in this part,
+
+$$
+T_i=C\int_0^t\nabla f_i(X+y u)\,dy
+=-\frac{2t C}{[r_i(X)+r_i(Y)]^2-t^2\delta}
+\left[\frac{W_i X}{r_i(X)}+\frac{W_i Y}{r_i(Y)}\right].
+$$
+
+The denominator is strictly positive because the transformed segment misses the
+origin. Make one transfer $T=(T_1+T_2)/2$,
+
+$$
+\boxed{\Delta p_1=T-\Delta S_1,\qquad
+\Delta p_2=-T-\Delta S_2.}
+$$
+
+The velocity and position corrections $M_j\boldsymbol K_i$ and
+$M_j\boldsymbol L_i$ can be obtained independently from the same triangle. Use
+overlap $[0,t]$ and weights $t-y$. The $C(0)$ term in the earlier displacement
+formula has multiplier $t$ here. The earlier $C(y)$ was a vector for one
+receiver.
+
+For an entire flyby with $X$ perpendicular to both velocities at closest
+approach and $\delta>0$, the $S_i$ vanish far away. Take the ends at $X\pm t u$
+and let $t$ grow. Either transfer gives
+
+$$
+\Delta p_1=-\frac{2C}{\sqrt\delta}\frac{X}{|X|^2}.
+$$
+
+This recovers the
+[known scattering result](../verification.md#balance-of-two-moving-bodies). For
+a very light, very fast receiver with fixed energy passing a stationary source
+the limiting transverse change divided by that energy has magnitude $4M_2/r$.
+These are limiting checks. The finite Rule uses finite endpoints.
+
+### Turning and the center of energy
+
+We can check the position correction too. The moment of the two momenta about an
+origin should stay constant and the first moment of the energy should change at
+rate $P$. Both tests require an extra term.
+
+It helps to name a scalar $J$ with $\nabla J=CB$. Set
+
+$$
+\lambda=\frac q{\sqrt{s_1s_2}},\quad
+\theta=\sum_i\mathrm{arsinh}(l_i/\sqrt{s_i}),\quad
+z_*=\tanh(\theta/2)
+=\frac{l_1\sqrt{s_2}+l_2\sqrt{s_1}}{h_1\sqrt{s_2}+h_2\sqrt{s_1}}.
+$$
+
+We have $\nabla\theta=Y$ from the sideways calculation and
+$d=\sqrt{s_1s_2}(\lambda+\cosh\theta)$. Hence we want $J_\theta=-C/d$ at fixed
+$\lambda$. Choose zero at $\theta=0$. Using the
+[earlier series](#use-the-same-triangle) $F$ gives
+
+$$
+J=-2\chi b_1b_2\frac{2\lambda^2-1}{\lambda+1}
+z_* F\left(\frac{\lambda-1}{\lambda+1}z_*^2\right).
+$$
+
+This can be checked by differentiation using $F+2zF'=1/(1-z)$. Both
+$\nabla J=CB$ and $\dot J=A_1-A_2$ follow. Define $Q_1=\partial_1J/2$,
+$Q_2=-\partial_2J/2$. When differentiating $\dot J$ we must differentiate $u$ as
+well. The result is
+
+$$
+S_i=\partial_i H+\dot Q_i .
+$$
+
+Use the following total angular momentum $L$ and first moment $G_*$,
+
+$$
+\begin{aligned}
+L&=\sum_i[x_i\times(p_i+S_i)-v_i\times Q_i],\\
+G_*&=\sum_i\left[x_i(e_i+v_i\cdot S_i-A_i/2)+
+(I-v_i v_i^{\mathsf T})Q_i\right].
+\end{aligned}
+$$
+
+Rotating the whole drawing leaves $H$ unchanged. Thus
+$X\times\nabla H+\sum_i v_i\times\partial_i H=0$. This gives $\dot L=0$.
+
+For the second check let $U_i=I-v_i v_i^{\mathsf T}$. Direct differentiation
+gives $\sum_i U_i\partial_i C=-(v_1+v_2)C$ and
+$U_i\partial_i f_i=v_i f_i+X(v_i\cdot\nabla f_i)$. Hence
+
+$$
+\sum_i U_i\partial_i H=
+\frac{-(v_1 A_1+v_2 A_2)+
+X(v_2\cdot\nabla A_1+v_1\cdot\nabla A_2)}2 .
+$$
+
+Differentiate $G_*$. The two coefficients multiplying $x_i$ have opposite
+derivatives, the first being
+$v_1\cdot\nabla H-\dot A_1/2=(v_2\cdot\nabla A_1+v_1\cdot\nabla A_2)/2$. The
+displayed identity cancels the remaining terms in $\dot G_*-P$. So $G_*-tP$
+stays constant.
+
+**Even very far apart**, a small pair momentum multiplied by a large distance or
+duration can still matter. For example use $b_2/b_1=9/5$ with incoming
+velocities $3/5$ and $-5/13$ along the same axis at nonzero impact parameter.
+Their free momenta cancel. At the two ends of the encounter the pair contributes
+about $+0.342846$ and $-0.342846$ along that axis to $G_*-tP$, in units of
+$\chi b_1 b_2$. The
+[published result for the bodies](../checks/track.md#compare-the-published-calculations)
+has the opposite signs.
+
+### Use only finite comparisons
+
+For a finite example, suppose the setup mark, initial separation $X$ and both
+trial motions are readable from
+[existing Collections](../present/the_last_two.md). Use lines whose earlier
+pieces already cover every arrival in the calculation. No later intervention is
+allowed on those pieces. Use rational strengths. To write the momentum changes
+in the same manner we also need a rational pair weight $\chi b_1 b_2$, or can
+work per unit weight.
+
+At the new mark count $t$ ticks since setup. At every integer $0\le j\le t$
+check $|X+j u|>2$ gaps. This is a convenient sufficient test for avoiding
+contact and keeping the source records in the past. It limits this example. If
+it fails the procedure gives no prediction.
+
+1. Ask about the lengths of $X,v_1,v_2,u,X+v_1,X-v_2$. These determine all the
+   scalar products. Find the least whole number $m$ bounding $|X|$ by doubling
+   and bisection. Use the
+   [list comparisons](../present/the_last_two.md#ask-about-the-two-readings-we-have)
+   on multiples of a ruler gap to bracket all six lengths.
+2. Use the same outward rounding, square roots, series tails and doubling of
+   binary places as [for one receiver](#finish-in-finitely-many-decisions).
+   Compute the coefficients of the vectors on $X,v_1,v_2$. For a vector with
+   interval widths $a,b,c$, its midpoint error is at most $(ma+b+c)/2$.
+3. Per unit pair weight require errors at most $\eta_t=1/(1+m+t)^3$ for
+   $T,S_i,Q_i,A_i$. Require error at most $s_i^{3/2}\eta_t$ in $\boldsymbol K_i$
+   and $\sqrt{s_i}\eta_t$ in $\boldsymbol L_i$ per unit companion strength.
+   Accept the midpoints together at the first successful stage. These are
+   choices for the finite proposal.
+
+All divisors are positive and the two series arguments are less than one. In
+particular $\lambda\ge1$ and $|z_*|<1$. The
+[convergence argument](#finish-in-finitely-many-decisions) applies to each of
+the finitely many outputs. The vector answers are rational sums of existing
+differences.
+
+Write the position at mark $t$ as $x_i(0)+t v_i+M_j\boldsymbol L_i(t)$ and the
+motion ready to repeat as $v_i+M_j\boldsymbol K_i(t)$. We can reevaluate from
+the setup at every mark. This requires keeping those **physical records**. It
+doesn't give the Observer a memory. It avoids adding the rounding errors of all
+previous marks.
+
+There are two senses in which the calculation balances.
+
+- **Exact for the momentum records.** Use the difference of the two rounded
+  transfers at the marks of interest in the boxed exchange, with the same
+  rounded shares at a common mark. The signed lists for the changes of
+  $p_1,p_2,S_1,S_2$ add to zero. Splitting the trip anywhere gives exactly the
+  same result.
+- **Bounded error for the motion.** We can also read the momentum from
+  $\boldsymbol K_i$ independently. The largest multiplier from the velocity
+  correction to momentum in the indicated units is $s_i^{-3/2}$. Thus this
+  reading is within $\eta_t$ of the smooth momentum change. It needn't agree
+  exactly with the rounded exchange. The total momentum and energy, formed from
+  the motion and the rounded pair terms, have errors at most $4\eta_t$ and
+  $5\eta_t$ per unit pair weight at one mark. For the difference between marks
+  add the two bounds. These statements concern the first-order terms only.
+
+[The finite procedure](../checks/balance.py) and
+[its tests](../checks/track.md#both-bodies-move) also check turning and the
+center of energy. Matching smooth first-order results is a test of consistency.
+We haven't determined $\chi$, supplied the response to a new turn in both
+sources, or followed the energy of outgoing radiation.

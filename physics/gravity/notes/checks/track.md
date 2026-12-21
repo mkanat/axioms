@@ -8,13 +8,15 @@
 
 ## Algebra
 
-Run the [moving step](Track.lean), [arrival](Arrival.lean) and
-[receiver](Receive.lean) proofs from `space/lean/ReasonSpace`.
+Run the [moving step](Track.lean), [arrival](Arrival.lean),
+[receiver](Receive.lean) and [pair](Balance.lean) proofs from
+`space/lean/ReasonSpace`.
 
 ```sh
 lake env lean ../../../physics/gravity/notes/checks/Track.lean
 lake env lean ../../../physics/gravity/notes/checks/Arrival.lean
 lake env lean ../../../physics/gravity/notes/checks/Receive.lean
+lake env lean ../../../physics/gravity/notes/checks/Balance.lean
 ```
 
 They cover the four updates in the enlarged drawing, the split of the total,
@@ -25,9 +27,10 @@ body at rest. They don't prove the assumptions about propagation, apparatus or
 scattering. The arrival proofs cover the share at each lag, the quadratic under
 the square root, joining the pieces of the receiver's trip and two examples.
 
-[Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/track.md)
-and [receiver.py](receiver.py) into the same directory. From that directory run
-the Python blocks in order. They use Python 3.13 with the standard library.
+[Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/track.md),
+[receiver.py](receiver.py) and [balance.py](balance.py) into the same directory.
+From that directory run the Python blocks in order. They use Python 3.13 with
+the standard library.
 
 ````sh
 awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' track.md | python3 -
@@ -947,4 +950,355 @@ for v in (zero, run, (Fr(-4, 5), 0, 0), (0, Fr(3, 5), 0)):
         # Move closest passage to the middle in the direction of u.
         X = shift((0, 0, h), shift(w, v, -1), -Fr(n, 2))
         print("flight", v, h, n, flight(X, v, w, n))
+```
+
+## Both bodies move
+
+[Unequal pushes](../propagation/moving_pull.md#what-if-both-bodies-are-falling)
+· [Derivation](../propagation/twice_the_track.md#both-bodies-move) ·
+[Finite procedure](balance.py) · [Algebra](Balance.lean)
+
+Use $X,v_1,v_2$ from the setup as a basis for the calculations. They may be
+linearly dependent. Put body two at the origin at setup. The rates, transfer,
+momentum shares and the vectors $Q_i$ are given per unit $\chi b_1 b_2$. The
+motion corrections are per unit $\chi b_j$ with $j$ the other body.
+
+[Balance.lean](Balance.lean) checks the conversion of the acceleration to
+momentum, the projection and symmetry identities, the cancellation of terms in
+the four balances, the rational transfers and the example at closest approach.
+It assumes the differential identities given in the text. It doesn't certify the
+interval code.
+
+For a second check, infer the momentum from the change in velocity alone. After
+dividing through by the pair weight, its correction for body $i$ is
+
+$$
+k_i=\frac1{\sqrt{s_i}}\left(\boldsymbol K_i+
+v_i\frac{v_i\cdot\boldsymbol K_i}{s_i}\right).
+$$
+
+At mark $t$ put $y_i=x_i(0)+t v_i$, $z_i=\boldsymbol L_i/\sqrt{s_i}$,
+$p_i^*=k_i+S_i$ and $e_i^*=v_i\cdot p_i^*-A_i/2$. The corresponding
+contributions to the four totals are
+
+$$
+\begin{aligned}
+p_i^*,\qquad e_i^*,\qquad
+&y_i\times p_i^*+z_i\times v_i-v_i\times Q_i,\\
+&y_i e_i^*+z_i+Q_i-v_i(v_i\cdot Q_i)-t p_i^* .
+\end{aligned}
+$$
+
+The errors in $k_i,z_i,Q_i,S_i,A_i$ are each at most $\eta_t$. For the sums of
+the first two quantities multiply this by 4 and 5 respectively. For the last two
+multiply by $2\sum_i |y_i|+4$ and $\tfrac52\sum_i|y_i|+4+4t$. We used unit
+bounds on the speeds and on $I-v_i v_i^{\mathsf T}$. The first moment includes
+the change in position.
+
+We tried 144 encounters including bodies going together, a stationary body,
+head-on motion and transverse passes. Check exchange of labels, split the trip
+and verify exact cancellation of the signed momentum records. Check all ten
+components again using the velocity and displacement. For 36 encounters compare
+both bodies with the earlier receiver program, following 1,970 separate
+contributions through their arrivals and departures.
+
+- The ordinary calculation used at most 512 binary places. We compared with a
+  second calculation dividing the error allowance by $2^{64}$. The largest
+  discrepancy in the listed rates and vectors was under 0.029 times the ordinary
+  allowance $\eta_t$. That is an absolute comparison.
+- Using the finer calculation, the largest change among the ten components was
+  below $6\times10^{-26}$ in the units above. The separate receiver used at
+  least 128 binary places and its discrepancies in speed and position were below
+  $10^{-16}$. The series can converge slowly even on a fine mesh.
+- One more example uses an irrational squared distance. Four examples outside
+  the stated domain check that the calculation stops and reports the problem.
+
+Continue the [program above](#algebra).
+
+```python
+from math import isqrt, log
+from random import Random
+from balance import encounter
+
+
+def norm3(v):
+    return sqrt(dot3(v, v))
+
+
+def neg(v):
+    return tuple(-t for t in v)
+
+
+def cross3(a, b):
+    return tuple(a[j - 2] * b[j - 1] - a[j - 1] * b[j - 2] for j in range(3))
+
+
+def combination(coefficients, base):
+    return tuple(sum(a * b for a, b in zip(coefficients, col)) for col in zip(*base))
+
+
+def compare_pair(base):
+    def ask(i, j, k, r):
+        a = combination((i, j, k), base)
+        return int(dot3(a, a) > r * r) - int(dot3(a, a) < r * r)
+
+    return ask
+
+
+def measured(row, base):
+    return (row.rate,) + tuple(
+        combination(v, base) for v in (row.speed, row.move, row.share, row.arm)
+    )
+
+
+def totals(t, answer, base):
+    # P, E, angular momentum and first moment of energy minus t P.
+    total = turn = boost = zero
+    energy = 0
+    x, v, w = base
+    for row, y, a in (
+        (answer.first, shift(x, v, t), v),
+        (answer.second, shift(zero, w, t), w),
+    ):
+        r, dv, dx, share, arm = measured(row, base)
+        # Keep a rational bracket for the square root too. This is a
+        # numerical check. The lower endpoint is used throughout.
+        free2 = Fr(1) / (1 - dot3(a, a))
+        free = Fr(isqrt((2**320 * free2.numerator) // free2.denominator), 2**160)
+        dp = shift(dv, a, dot3(a, dv) * free2)
+        p = shift(share, dp, free)
+        e = dot3(a, p) - r / 2
+        total = shift(total, p)
+        energy += e
+        turn = shift(
+            shift(shift(turn, cross3(y, p)), cross3(dx, a), free), cross3(a, arm), -1
+        )
+        boost = shift(shift(shift(boost, y, e), dx, free), shift(arm, a, -dot3(a, arm)))
+    return total + (energy,) + turn + shift(boost, total, -t)
+
+
+def records(x, v, w, n):
+    # Body v receives a continuous line of steps sent by w.
+    u = shift(v, w, -1)
+    dv = dx = zero
+    count = 0
+    last = first_age(x, w)
+    for _ in range(n):
+        end = first_age(shift(x, u), w)
+        dx = shift(dx, dv)
+        for d in range(end - 1, last + 1):
+            k, l, delay, bits = advance(shift(x, w, d), w, v, d, 128)
+            assert bits
+            dv, dx = shift(dv, k), shift(dx, l)
+            count += 1
+        x = shift(x, u)
+        last = end
+    return dv, dx, count
+
+
+def compare_encounter(base, n, with_records):
+    x, v, w = base
+    flip = (neg(x), w, v)
+    ask = compare_pair(base)
+    coarse = encounter(n, ask)
+    other = encounter(n, compare_pair(flip))
+    assert measured(coarse.first, base) == measured(other.second, flip)
+    assert measured(coarse.second, base) == measured(other.first, flip)
+    assert combination(coarse.transfer, base) == neg(combination(other.transfer, flip))
+    begin = encounter(0, ask)
+    mid = encounter(n // 2, ask)
+    a, b = coarse.reactions(begin)
+    for both, start, end in zip((a, b), mid.reactions(begin), coarse.reactions(mid)):
+        assert both == shift(start, end)
+    for row, old in ((coarse.first, begin.first), (coarse.second, begin.second)):
+        a = shift(a, shift(row.share, old.share, -1))
+    assert shift(a, b) == zero
+    worst = 0
+    fine = encounter(n, ask, extra_bits=64)
+    for x1, x2 in ((coarse.first, fine.first), (coarse.second, fine.second)):
+        tests = zip(measured(x1, base)[1:], measured(x2, base)[1:])
+        worst = max(
+            worst,
+            float(abs(x1.rate - x2.rate) / coarse.error),
+            *(norm3(shift(j, k, -1)) / float(coarse.error) for j, k in tests),
+        )
+    worst = max(
+        worst,
+        norm3(combination(shift(coarse.transfer, fine.transfer, -1), base))
+        / float(coarse.error),
+    )
+    assert worst < 1
+    count = 0
+    if with_records:
+        for row, (r, h, j) in ((fine.first, base), (fine.second, flip)):
+            k, l, nn = records(r, h, j, n)
+            count += nn
+            for goal, actual in zip((k, l), measured(row, base)[1:3]):
+                assert norm3(shift(goal, actual, -1)) < 1e-16
+    initial = encounter(0, ask, extra_bits=64)
+    residual = max(
+        abs(i - j) for i, j in zip(totals(n, fine, base), totals(0, initial, base))
+    )
+    # A separate direct test of the error from using the rounded K.
+    now, before = totals(n, coarse, base), totals(0, begin, base)
+    for j, measure in enumerate((4, 4, 4, 5, 2, 2, 2, Fr(5, 2), Fr(5, 2), Fr(5, 2))):
+        bound = measure * (coarse.error + begin.error)
+        if j >= 4:
+            radius = sum(norm3(y) for y in (shift(x, v, n), shift(zero, w, n)))
+            extra = 4 * n if j >= 7 else 0
+            bound = (measure * radius + 4 + extra) * coarse.error + (
+                measure * norm3(x) + 4
+            ) * begin.error
+        assert abs(now[j] - before[j]) <= bound
+    return coarse.bits, worst, float(residual), count
+
+
+def pair_trials():
+    rng = Random(8233)
+
+    def speed():
+        while True:
+            a = tuple(Fr(rng.randrange(-16, 17), 16) for _ in range(3))
+            if dot3(a, a) < 1:
+                return a
+
+    for j in range(144):
+        n = 1 + j % 12
+        v, w = speed(), speed()
+        x = tuple(Fr(rng.randrange(-80, 81), 8) for _ in range(3))
+        if j % 6 == 0:
+            w = v
+        if j % 6 == 1:
+            w = zero
+        if j % 6 == 2:
+            v, w = (Fr(3, 5), 0, 0), (-Fr(5, 13), 0, 0)
+            x = (-n - 4, 0, 0)
+        if j % 6 == 3:
+            w = neg(v)
+        if j % 6 == 4:
+            v, w = (0, Fr(3, 5), 0), (0, -Fr(5, 13), 0)
+            x = (3, -Fr(n, 2), 0)
+        while any(compare_pair((x, v, w))(1, t, -t, Fr(2)) <= 0 for t in range(n + 1)):
+            x = shift(x, (4, 0, 0))
+        yield compare_encounter((x, v, w), n, j < 36)
+
+
+trials = list(pair_trials())
+print(
+    "encounters, bits, fraction, residual, contributing steps",
+    len(trials),
+    *map(max, list(zip(*trials))[:3]),
+    sum(t[3] for t in trials),
+)
+assert max(t[2] for t in trials) < 1e-18
+
+
+def irrational_pair(i, j, k, r):
+    # X=(0,0,sqrt(9+sqrt(2))), v=(3/5,0,0), w=(0,-5/13,0).
+    b = r * r - 9 * i * i - Fr(3 * j, 5) ** 2 - Fr(5 * k, 13) ** 2
+    if b < 0:
+        return 1
+    return int(2 * i**4 > b * b) - int(2 * i**4 < b * b)
+
+
+a = encounter(7, irrational_pair)
+b = encounter(7, irrational_pair, extra_bits=64)
+for row, other in zip((a.first, a.second), (b.first, b.second)):
+    for vector, ref in zip((row.speed, row.move), (other.speed, other.move)):
+        x, v, w = map(abs, shift(vector, ref, -1))
+        assert 4 * x + v + w < a.error + b.error
+print("irrational", a.bits, b.bits)
+
+for x, v, w, n in [
+    ((2, 0, 0), zero, zero, 0),
+    ((7, 0, 0), (-Fr(3, 5), 0, 0), (Fr(3, 5), 0, 0), 5),
+    ((3, 0, 0), (1, 0, 0), zero, 1),
+    ((3, 0, 0), zero, zero, -1),
+]:
+    try:
+        encounter(n, compare_pair((x, v, w)))
+    except ValueError:
+        continue
+    raise AssertionError("outside the domain")
+```
+
+### Compare the published calculations
+
+Use the two ordered contributions in
+[Blanchet and Fokas](https://arxiv.org/abs/1806.08347). Their separate
+denominators vanish for purely radial relative motion. The earlier checks
+include that case directly. In 48 other geometries the largest Euclidean
+discrepancy in the four components of energy and momentum together was below
+$10^{-15}$ in floating arithmetic.
+
+For the center of energy use the
+[example](../propagation/twice_the_track.md#turning-and-the-center-of-energy)
+with speeds $3/5$ and $5/13$, $b_2/b_1=9/5$. In
+[Gralla and Lobo](https://arxiv.org/abs/2110.08681) the relative speed is $4/5$
+and its Lorentz factor is $5/3$. The ratio inside their logarithm is
+$(b_2+5b_1/3)/(b_1+5b_2/3)=13/15$. The bodies' outgoing longitudinal moment per
+unit pair weight is $-(115/48)\log(13/15)$ and their incoming one is its
+negative. Evaluate just the pair terms at large finite separation on the two
+sides of the pass. There is no need to follow $10^8$ steps. At each end use the
+current free positions as the setup and subtract the date times the pair
+momentum in the original drawing.
+
+[Locations, assumptions and limitations](../verification.md#balance-of-two-moving-bodies)
+
+```python
+def ordered(x, v, w):
+    # One ordered pair in the two conservation formulas by Blanchet & Fokas.
+    d = norm3(x)
+    n = shift(zero, x, 1 / d)
+    u = shift(v, w, -1)
+    a = 1 / sqrt(1 - dot3(v, v))
+    b = 1 / sqrt(1 - dot3(w, w))
+    e = (1 - dot3(v, w)) * a * b
+    dr, wn, wu = dot3(u, n), dot3(w, n), dot3(w, u)
+    y = 1 + (b * wn) ** 2
+    delta = dr * wn - wu
+    den = (dot3(u, u) - dr**2) * y + (b * delta) ** 2
+    z = shift(shift(zero, n, dr + b * b * wn * wu), u, -y)
+    r = shift(z, w, b * b * dot3(z, w))
+    first = (2 * e * e + 1) * a
+    second = -4 * e * b
+    third = (2 * e * e - 1) / (a * den)
+    p = shift(shift(shift(zero, v, first), w, second), r, third)
+    return tuple(
+        k / (d * sqrt(y)) for k in (*p, first + second + third * b * b * delta)
+    )
+
+
+def published():
+    rng = Random(7117)
+    largest = 0
+    for _ in range(48):
+        x = (5, 2, 9)
+        v, w = [tuple(Fr(rng.randrange(-8, 9), 16) for _ in range(3)) for j in range(2)]
+        base = x, v, w
+        goal = shift(ordered(x, v, w), ordered(neg(x), w, v))
+        got = totals(0, encounter(0, compare_pair(base), extra_bits=64), base)[:4]
+        largest = max(largest, norm3(shift(goal, got, -1)))
+    assert largest < 1e-12
+    print("energy and momentum", largest)
+    # Longitudinal contribution to the boost at the ends of a flyby.
+    v, w = (0, 0, Fr(3, 5)), (0, 0, -Fr(5, 13))
+    for t in (-(10**8), 10**8):
+        y1 = shift((3, 0, 0), v, t)
+        y2 = shift(zero, w, t)
+        base = (shift(y1, y2, -1), v, w)
+        both = encounter(0, compare_pair(base), extra_bits=64)
+        value = 0
+        for y, a, row in ((y1, v, both.first), (y2, w, both.second)):
+            f, _, _, p, arm = measured(row, base)
+            value += (
+                y[2] * (dot3(a, p) - f / 2) - t * p[2] + arm[2] - a[2] * dot3(a, arm)
+            )
+        # Add the contribution from the bodies in Gralla & Lobo.
+        expected = -(t / abs(t)) * 115 / 48 * log(13 / 15)
+        assert abs(value + expected) < 1e-13
+        print(t, float(value), expected)
+
+
+published()
 ```

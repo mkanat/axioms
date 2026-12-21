@@ -277,3 +277,9 @@ def update(d: int, ask: Compare, *, minimum_bits: int = 1) -> Change:
             except _RefineError:
                 pass
         n *= 2
+
+
+# Both receiver calculations use the same outward rounding and series tails.
+Band = _Band
+RefineError = _RefineError
+averages_series = _series

@@ -236,9 +236,49 @@ The [calculation and finite Rule](twice_the_track.md#move-the-receiver) use
 records of the contributing tracks. No later turn can affect the result before
 its arrival. The table gives the smooth targets. The
 [finite comparisons](../checks/track.md#move-the-receiver) have a bound on their
-absolute error. Even a zero in the table can be a little off. This is motion in
-a specified weak field. We still need a Rule for the two bodies that produced
-it.
+absolute error. Even a zero in the table can be a little off. For that collision
+we still need dynamics for the bodies doing the turning.
+
+## What if both bodies are falling?
+
+There is a case we can solve. Put one body on the right at rest. Let a second
+pass it on the left at $3/5$ of signal speed. At closest approach both are
+pulling on one another. Are the two pushes equal?
+
+**The one at rest gets the bigger push.** Use positive for rightward. Call the
+separation $r$ and express both rates of change of momentum in units of
+$\chi b_1 b_2/r^2$. Here $b_i$ is the rest energy of each body in phase units.
+The change in step alone can mislead us because the moving body's momentum
+changes differently with speed.
+
+| Whose momentum?         | Rate at closest approach |
+| ----------------------- | -----------------------: |
+| Body on the right       |                  $-17/8$ |
+| Body on the left        |                 $+17/10$ |
+| Both bodies together    |                 $-17/40$ |
+| The pair's contribution |                 $+17/40$ |
+
+Where did the last line come from? It would tell us nothing to enter whatever
+number balances the first two. We can calculate a momentum **at a single mark**
+using the separation and the two motions there. Do that at two marks and
+subtract. It gives the missing change. This works even if the marks are on the
+same side of closest approach.
+
+One way to understand the result is to ask what the pair contributes when the
+bodies are both at rest. Its momentum is zero. Its energy is $-\chi b_1 b_2/r$.
+Moving the bodies changes what the relationship contributes to both totals. We
+don't have to put another Entity between them or give the Observer a running
+tally.
+
+We used straight lines for the unperturbed motions, with each line already
+covering all the changes that reach the other body. Each body falls in the
+other's weak pull. The resulting bend in one path changes the pull on the other
+only at the next order for a fixed short encounter. A sharp turn from some other
+cause could change it at once **on arrival**. In that case using today's
+velocities on the whole line would give the wrong answer.
+
+[How the two pushes balance](twice_the_track.md#both-bodies-move) ·
+[Check 144 encounters](../checks/track.md#both-bodies-move)
 
 [What happens when light passes Jupiter?](jupiter_motion.md) ·
 [Verification](../verification.md#which-source-step-arrives)

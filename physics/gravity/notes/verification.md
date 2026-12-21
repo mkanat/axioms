@@ -1523,6 +1523,48 @@ final title, year and byline in
 [the indexed article](https://pubmed.ncbi.nlm.nih.gov/42848911/) differ from the
 entries for the preprint. We used the November 2026 issue.
 
+## Balance of two moving bodies
+
+[The pair at a mark](propagation/twice_the_track.md#both-bodies-move) ·
+[Calculations](checks/track.md#both-bodies-move)
+
+These are comparisons with analytic solutions in general relativity. The first
+post-Minkowskian approximation retains the terms linear in gravitational
+strength even at high speeds. We use it for two bodies without spin and do not
+count these comparisons as experiments.
+
+- [Blanchet and Fokas](https://arxiv.org/abs/1806.08347),
+  [source](https://arxiv.org/src/1806.08347v1) `two-body-relat.tex`, lines
+  189–193, 268–285 and 848–861. We compared the two ordered contributions to
+  energy and momentum in harmonic coordinates, and the transverse impulse. Their
+  $\epsilon_{12}$ is our $q/\sqrt{s_1s_2}$. We take $\chi$ as the common
+  strength factor in phase and ruler units. Matching coefficients doesn't set
+  its value.
+- [Ledvinka, Schäfer and Bičák](https://arxiv.org/abs/0807.0214),
+  [source](https://arxiv.org/src/0807.0214v1) `0807.0214.tex`, lines 472–495.
+  They calculate the complete encounter in the frame of zero total free
+  momentum. With $p=e_1|v_1|=e_2|v_2|$ for opposite motions, substitute
+  $q=1+p^2/(e_1e_2)$ and $\sqrt\delta=p(1/e_1+1/e_2)$ in our impulse. This gives
+  the three terms in their bracket. The coordinates and canonical momenta during
+  the pass needn't coincide.
+- [Gralla and Lobo](https://arxiv.org/abs/2110.08681),
+  [updated source](https://arxiv.org/src/2110.08681v2) `2pmscattering.tex`,
+  lines 781–809. We checked the incoming and outgoing longitudinal first moments
+  of the bodies at first order. The later transverse terms aren't part of our
+  comparison.
+- [Bini and Damour](https://arxiv.org/abs/2211.06340), Appendix D,
+  [source](https://arxiv.org/src/2211.06340v1) `RR_PM_11112022.tex`, lines
+  1260–1307. The angular momentum of the interaction can remain finite even at
+  the ends of a pass. We use their qualitative cancellation. In this version
+  line 1288 displays a second power of $G$ in a first-order discussion. Lines
+  1293–1303 also equate a ratio of inverse Lorentz factors with a ratio of
+  energies, which would require a mass factor for unequal bodies. The numerical
+  comparison uses Gralla and Lobo instead.
+
+For the [four entries](references.bib) we checked titles and bylines in the
+manuscripts. The lookups consulted INSPIRE, Crossref, DataCite and arXiv, also
+PubMed for Ledvinka and colleagues. Scholar gave no result.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

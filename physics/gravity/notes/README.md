@@ -101,14 +101,13 @@ still needs a prediction of the beam's vibration.
    [fixed electron count](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
    runs into trouble with radio observations if the distant and nearby sources
    live in comparable environments.
-2. **Let the bodies affect one another.** We have a
-   [finite update for simultaneous probes](present/finite_pull.md#put-all-three-probes-in-one-drawing)
-   and a
-   [finite response to a moving source](propagation/moving_pull.md#what-changes-on-the-very-next-mark).
-   The second uses only records whose changes have reached the trial path.
-   [Telescope phases](propagation/jupiter_motion.md#compare-the-radio-phases)
-   give one check. We still need both bodies and the traveling change to balance
-   when we repeat the Rule.
+2. **Follow a change through a turn.** We can now
+   [balance both bodies in a weak encounter](propagation/moving_pull.md#what-if-both-bodies-are-falling)
+   to first order. A pair can carry momentum even when the bodies are coasting
+   in the starting drawing. If either turns sharply,
+   [what arrives](propagation/moving_pull.md#now-let-the-source-turn) still
+   depends on its earlier motion. We need to follow the exchange through those
+   arrivals and include what escapes.
 3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
    of the fit and compare it with the answer. The
    [two cylinder experiments](laboratory/reading_the_cylinders.md) are a

@@ -21,6 +21,9 @@ moving source we need both the date that qualifies and the motion at that date.
 - [What changes at the next mark?](moving_pull.md#what-changes-on-the-very-next-mark)
   If a turn reaches us just at the end of the step, it can change the motion
   ready to repeat while leaving the distance traveled alone.
+- [Both bodies fall](moving_pull.md#what-if-both-bodies-are-falling). In a weak
+  encounter the two pushes can be unequal. The difference is accounted for by a
+  quantity we can read from the pair at a single mark.
 - [Aiming at the old position](moving_pull.md) would lengthen the Double
   Pulsar's period by about 175 seconds per orbit. Its period shrinks by about 11
   nanoseconds per orbit.
