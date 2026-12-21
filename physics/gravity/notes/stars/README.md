@@ -6,6 +6,9 @@
 
 - [From Mercury to light past the Sun](solar_and_laboratory.md). Measure the
   strength from motion and use it to predict what happens to light.
+- [A Galileo satellite](solar_and_laboratory.md#a-satellite-on-an-ellipse). Use
+  only the squared distances to predict what part of the maser signal the
+  authors plotted.
 - [Two pulsars](pulse_and_light.md). Use a binary orbit to check signal
   propagation, physical pulse rates and orbital shrinkage.
 - [The shape of the delay](pulse_shape.md). Three pulsars test how quickly the

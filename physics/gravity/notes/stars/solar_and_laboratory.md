@@ -30,6 +30,76 @@ corrected result was $(-9.8\pm2.3)\times10^{-20}$ per millimeter, compared with
 the prediction $-10.9\times10^{-20}$. This measures a frequency difference
 between physical systems. No reading of the Observer's time ruler was involved.
 
+## A satellite on an ellipse
+
+A second case gives us more height to work with. Two Galileo satellites went
+into the wrong orbits. As each goes around the Earth, its height changes by
+thousands of kilometers. What should the hydrogen maser aboard it do?
+
+Take the squared distance $S$ from the center of the Earth in square meters. In
+the weak, spherical approximation, the varying contribution of **height** to the
+accumulated reading in seconds is
+
+$$
+\boxed{B=-\frac{1}{2c^2}\frac{dS}{dt}}
+$$
+
+up to an offset and a steady drift. The changing **speed** contributes the same
+amount again. The slope of a squared distance is all we need. We can even use
+[finite differences](../checks/whole_step.md#a-satellite-on-an-ellipse).
+
+To see why, let $U=\mu/R$ be the positive potential inferred from the orbit, $K$
+half the squared speed and $E=K-U$. The
+[four-radius comparison](../field/small_squares.md#four-radii-and-one-source)
+gives a fractional rate change $-U/c^2$ to first order, with $\mu=Mc^2$ when $M$
+is in meters. The cost of moving is $-K/c^2$. With the inverse square pull,
+twice differentiating $S=\boldsymbol x\cdot\boldsymbol x$ gives
+
+$$
+\ddot S=4K-2U=2U+4E.
+$$
+
+The energy $E$ is constant in this approximation. Integrate once and remove a
+linear drift to get $B$. Since $K-U$ is constant, the two effects have identical
+variations. **One such orbit alone cannot tell us how much of that variation to
+attribute to each.**
+
+### What did they plot?
+
+Use the
+[ESA orbit prediction](https://edc.dgfi.tum.de/pub/slr/cpf_predicts/2016/galileo201/galileo201_cpf_160329_5901.esa)
+issued March 30, 2016. On March 31 and April 1, for GSAT0201, $B$ predicts a
+swing of **372.38 nanoseconds**. The 288 gold points in
+[Delva et al., Figure 4](https://arxiv.org/pdf/1812.03711#page=4) give **372.31
+nanoseconds**. Remove an offset and a steady drift each day. The root mean
+square difference is 0.090 nanoseconds with no adjustment to the size or phase
+of the signal.
+
+So the **plot** has the scale of the height term alone. The full variation would
+be about 745 nanoseconds from bottom to top. This agrees in scale with the
+roughly 370 nanoseconds **from the middle to a peak** for the combined
+correction in [Herrmann et al.](https://arxiv.org/abs/1812.09161). We don't have
+the processing steps for each dot. The plot is already a reduction of the radio
+observations. Neither the graph nor the orbit prediction is a new measurement of
+the pull.
+
+### What did the longer experiments test?
+
+Allow a fractional error in the height effect, keeping the speed effect fixed.
+[Delva et al.](https://arxiv.org/abs/1812.03711) obtained
+$(0.19\pm2.48)\times10^{-5}$.
+[Herrmann et al.](https://arxiv.org/abs/1812.09161) obtained
+$(4.5\pm3.1)\times10^{-5}$ for that choice and $(2.2\pm1.6)\times10^{-5}$ when
+varying the combined correction instead. Our leading coefficients predict zero
+for each fractional error. The two analyses share satellite observations. We
+don't average them.
+
+The fits depend on the orbit solutions, signal transfer and the allowance for
+magnetic fields, temperature and other disturbances. At that precision even
+Earth's departure from a sphere matters. Our two-day calculation doesn't
+reproduce those fits. It checks the size and shape of the part of the signal
+shown in the graph.
+
 ## Now send light past a source
 
 Keep only the change of internal rates in a static comparison. Give supported

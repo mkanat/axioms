@@ -601,3 +601,49 @@ drift_bounds()
 ```
 
 [Source and version checks](../verification.md)
+
+## Run the electron relation backward
+
+Use
+[the proposed equality](../strength/source_strength.md#could-an-electron-and-the-expansion-rate-give-us-the-strength)
+and the [CODATA values](https://arxiv.org/abs/2409.03787). In the Cepheid
+analysis above, impose the expansion rate required by the laboratory result
+$G=(6.67430\pm0.00015)\times10^{-11}$ in SI units and profile the matter
+fraction again. This is $68.7505\pm0.0015$ km/s/Mpc. The error shown propagates
+the laboratory $G$ uncertainty, which dominates the uncertainty on this side.
+Calculate the other estimate from
+[Dhawan et al.](https://arxiv.org/abs/2612.05932) with their three errors added
+in quadrature. The last lines test the additional assumption of applying the
+equality at **all** epochs, with constant electron properties.
+
+```python
+def compare_h1():
+    speed = 299792458
+    electron = 2.8179403205e-15
+    lab = 6.67430e-11
+    hbar = 6.62607015e-34 / (2 * np.pi)
+    mpc = 1.495978707e11 * 648000e6 / np.pi
+    per_h = np.pi / 2 * speed**2 * electron**3 / hbar * 1000 / mpc
+    required = lab / per_h
+    print("H1", required, required * 0.00015 / 6.67430)
+    fit = minimize_scalar(chiH, args=(required,), bounds=(0.1, 0.6), method="bounded")
+    best = minimize_scalar(
+        lambda om: calibrate(om)[0], bounds=(0.1, 0.6), method="bounded"
+    )
+    h = localH(calibrate(best.x)[2])
+    print(
+        "Cepheids: trial matter, delta chi-square, H0, G",
+        fit.x,
+        fit.fun - best.fun,
+        h,
+        per_h * h,
+    )
+    print("red giants", per_h * 68.65, per_h * np.linalg.norm([0.98, 1.21, 1.2]))
+    yr = 365.25 * 86400
+    rate = required * 1000 * yr / mpc
+    print("yearly drift for matter fraction 0.30", -1.5 * 0.30 * rate)
+    print("largest allowed matter fraction for negative drift", 2.9e-14 / (1.5 * rate))
+
+
+compare_h1()
+```

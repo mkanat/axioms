@@ -1436,6 +1436,55 @@ The four authors, title, DOI and article number agree with the first page. The
 [entry](references.bib) uses the February online publication date for the March
 issue.
 
+## Comparing a source at four radii
+
+The [sphere comparison](field/small_squares.md#four-radii-and-one-source),
+[Galileo check](stars/solar_and_laboratory.md#a-satellite-on-an-ellipse) and
+[electron calculation](strength/source_strength.md#could-an-electron-and-the-expansion-rate-give-us-the-strength)
+use three of Luke Hutchison's author manuscripts. We checked the
+[repository at 8e99584](https://github.com/lukehutch/gr-qc/tree/8e9958439c13f6d27b6e35a90c4f3454bb8612cd)
+against the full TeX files. We found no matching journal records in INSPIRE or
+the Crossref results. One Crossref request was rate limited.
+
+- [Paper I](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/01_spectral_gradient_mechanics/sgm_full.tex#L1128-L1140)
+  and
+  [the scope of the response law](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/01_spectral_gradient_mechanics/sgm_full.tex#L1358)
+  give Hamilton's equations with prescribed fields.
+- [Paper III](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/03_dynamical_fields/dynamical_fields_full.tex#L762)
+  identifies the remaining empirical strength input.
+- [Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L188-L217)
+  uses an area per cell, a rate equation and a match to the exterior radius. Our
+  finite argument uses a new scaling assumption. For the separate cosmological
+  test see
+  [H1a](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L615-L650),
+  [the epoch restriction](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1034)
+  and
+  [the conditional theorem statement](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/lean/PlanckToHubble/HorizonThermodynamics.lean#L800-L823).
+  We read the hypotheses in the Lean sources. We ran
+  [our own check](checks/Shell.lean) of the finite equations.
+
+[Delva et al.](https://arxiv.org/abs/1812.03711) give the satellite selection,
+orbit and time convention, potentials, daily fit and uncertainties in
+`syrte_great_PRL_v5.tex` lines 146–271. Figure 4 on page 4 uses the file
+`fig3.pdf`. We checked the plot against two ESA predictions in the
+[EUROLAS archive](https://edc.dgfi.tum.de/pub/slr/cpf_predicts/2016/galileo201)
+and a second satellite. The GFZ reprocessed products checked for the same dates
+omit the two eccentric satellites. The
+[calculation](checks/whole_step.md#reproduce-the-comparison-with-the-graph) uses
+only the ESA files. [Herrmann et al.](https://arxiv.org/abs/1812.09161) give the
+periodic term, preprocessing, choice of maser and two different multipliers in
+`Manuscript_arXiv.tex` lines 41–63, 88–106 and 170–176. Use the APS titles. Both
+papers have Crossref, PubMed and INSPIRE records.
+
+[CODATA](https://arxiv.org/abs/2409.03787), `submission.tex` line 6366, gives
+the classical electron radius.
+[Dhawan et al.](https://arxiv.org/abs/2612.05932), `sample701.tex` lines 296,
+1099 and 1141, report the supernova result, the overlap test and the sources of
+uncertainty. We restored the full author list from lines 217–267. We checked
+INSPIRE and DataCite and read the authors' preprint.
+[Jang et al.](https://arxiv.org/abs/2612.05933) supply its red-giant distances.
+Count this result once.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

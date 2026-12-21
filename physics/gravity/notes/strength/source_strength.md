@@ -286,4 +286,67 @@ even survives a fixed change in the weights of the inner and outer shells. Other
 sources of inertia, a changing population per expanding volume, or physical
 changes to the measuring apparatus would require another calculation.
 
+## Could an electron and the expansion rate give us the strength?
+
+[Luke Hutchison's Paper I](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/01_spectral_gradient_mechanics/sgm_full.tex#L1128-L1139)
+starts with a frequency $\omega$ that depends on position and momentum. For a
+system with energy $\hbar\omega$, Hamilton's equations give
+$\dot{\boldsymbol p}=-\hbar\nabla\omega$ at fixed momentum. For instance a
+supported mechanism with rate factor $\sqrt F$ gives the rest energy
+$mc^2\sqrt F$. Take the slope in a weak field with $\sqrt F\simeq1-W$. The
+acceleration is $c^2\nabla W$. The same $m$ cancels between the position
+dependence and inertia. We still have to say what **produces** $W$.
+[Paper III](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/03_dynamical_fields/dynamical_fields_full.tex#L762)
+explicitly leaves a measured input equivalent to $G$.
+
+[Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L615-L634)
+suggests a different experiment. Take the classical electron radius
+$r_e=\alpha\hbar/(m_e c)$, a length calculated from electromagnetic
+measurements. It needn't be the size of an electron. Suppose we count two
+electromagnetic modes per volume of a ball of radius $r_e$ and equate the
+resulting number in a ball of radius $c/H_0$ to the entropy assigned to its
+boundary in natural units. Hutchison calls this **H1a**. He uses $G$ to
+calculate $H_0$. Run the equality backward.
+
+$$
+2\left(\frac{c}{H_0 r_e}\right)^3
+=\frac{\pi c^5}{\hbar G H_0^2}
+\quad\Longrightarrow\quad
+\boxed{G_{\mathrm{trial}}=\frac{\pi c^2 r_e^3 H_0}{2\hbar}.}
+$$
+
+No gravitational measurement is needed in that formula if we can measure the
+expansion rate independently. In our tick units this says
+$\chi\tau^2=(\pi/2) H_0 (r_e/c)^3$. We can test the product without assuming any
+physical Planck length.
+
+- The
+  [Cepheid and supernova fit](../cosmology/two_distances.md#use-the-stars-to-set-the-scale)
+  gives $7.14\times10^{-11}$ in SI units, about **7% too high**. Fixing the
+  expansion rate required by laboratory gravity and refitting the matter
+  fraction increases $\chi^2$ by 23.64.
+- The [red-giant calibration](https://arxiv.org/abs/2612.05932) gives
+  $(6.66\pm0.19)\times10^{-11}$, compatible with the laboratory result. More
+  than the distance calibration changes between these analyses. They share some
+  of the stars. We can't choose a calibration by asking which one makes the
+  formula work.
+
+**What if the Rule reapplies the equality at every mark?** In the flat matter
+plus constant background model, with stable material standards, it would give
+$\dot G/G=\dot H/H=-3\Omega_m H/2$. For a matter fraction of 0.30 that is
+$-3.16\times10^{-11}$ per year. The
+[planetary comparison](#could-the-rest-of-the-universe-set-the-strength) allows
+a decrease of about $2.9\times10^{-14}$ per year. Drop this extension of the
+Rule under those assumptions.
+
+Hutchison restricts H1a to the present epoch and
+[discusses the difficulty of extending it](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1034).
+Our use of “present” means the newest mark **at any stage**. Why would one stage
+have a special status? Neither the rule for counting modes nor a way of
+identifying that stage follows from our axioms. The
+[finite comparison of spheres](../field/small_squares.md#four-radii-and-one-source)
+works independently of this guess.
+
+[Reproduce the two calibrations](../checks/supernovae.md#run-the-electron-relation-backward)
+
 [Calculations](../checks/field_tests.py) · [Source checks](../verification.md)

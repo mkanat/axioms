@@ -213,6 +213,103 @@ $r^2\psi^2 A'$ tending to $M$ gives $A=(1-W/2)/(1+W/2)$ in the exterior.
 Substitution satisfies the spatial equations as well. The radius measured from
 surface area is $r\psi^2$.
 
+## Four radii and one source
+
+Could we have found the last row more directly? Here is a way to get it for a
+single round, stationary source. The idea to compare **squared rates on
+concentric spheres** came from
+[Luke Hutchison's Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L188-L217).
+He divides a sphere into cells and integrates an equation for their use. Try
+keeping only the comparisons.
+
+Hold identical mechanisms at different radii. Count what each does in the same
+number of marks on the time ruler. Let $F(R)$ be the **square** of its rate in
+common units. Now $R$ is the radius measured around the sphere. This is the last
+radius in the preceding calculation, $R=r\psi^2$.
+
+Compare two spheres at 3 and 6. Imagine the same experiment at 5 and 10. We have
+multiplied the thickness of the region by $5/3$. Every corresponding patch on
+its boundary has grown in area by $(5/3)^2$. Suppose the same source has the
+same total effect to distribute over that area and we count the effect once for
+each unit of thickness. The second change in $F$ should then be **three fifths**
+of the first.
+
+That is a proposed Rule. In general write $d(a,b)=F(b)-F(a)$ and require
+
+$$
+d(ka,kb)=\frac{d(a,b)}{k}.
+$$
+
+We are making a physical choice both in applying this scaling to whole regions
+and in applying it to the square available to a supported mechanism. The
+geometry by itself tells us how areas scale.
+
+Go from $a$ to $2b$ two ways, once through $b$ and once through $2a$. Use the
+Rule for the second part of each trip.
+
+$$
+d(a,b)+\frac{a}{b}d(a,2a)
+=d(a,2a)+\frac12 d(a,b).
+$$
+
+So if $M=a\,d(a,2a)$,
+
+$$
+\boxed{d(a,b)=2M\left(\frac1a-\frac1b\right).}
+$$
+
+That same $M$ comes out at every starting radius. For example if the change from
+3 to 6 is five units, the change from 5 to 10 is three and the change from 3 to
+5 has to be four. Either way we get seven from 3 to 10. No shell at infinity or
+sum over infinitely many shells was needed.
+
+This determines differences. Set the common reference $F+2M/R$ to one for an
+isolated source, matching the weak solution. Then $F=1-2M/R$. For three actual
+mechanisms we can even eliminate the reference and the strength. If the squared
+readings are $X,Y,Z$ at $a,b,c$, respectively,
+
+$$
+a(c-b)(Y-X)=c(b-a)(Z-Y).
+$$
+
+A common change in how we read the mechanisms cancels. For equally spaced radii
+the first increase should be $c/a$ times the second.
+
+### Where does the spatial part come from?
+
+The rate comparison alone leaves that question open. Add our
+[falling description](cloud_calculation.md) with flat spatial drawings at each
+mark. Let $v$ be the inward speed of the local falling apparatus. Give a step
+lasting $t$ marks an outward displacement $x$ and a sideways displacement $y$.
+Its squared allowance in that apparatus is
+
+$$
+D=t^2-(x+vt)^2-y^2.
+$$
+
+To stay at the same radius costs $v^2$ per unit squared step. Thus $1-v^2=F$,
+giving $v^2=2M/R$. For $F>0$ complete the square,
+
+$$
+D=F\left(t-\frac{vx}{F}\right)^2-\frac{x^2}{F}-y^2.
+$$
+
+This is the local static comparison for the last row, in the new radius. The
+shift of the label for separated events drops out for the supported apparatus.
+All the mechanisms still share the same marks. The choice of falling apparatus
+matters. Holding the spatial comparison fixed in a stationary drawing instead
+gives the
+[wrong radio signal](../stars/solar_and_laboratory.md#now-send-light-past-a-source).
+
+The four-radius argument works exactly on finitely specified rational radii.
+Arbitrary Similarities need
+[an accuracy rule](../present/finite_pull.md#put-all-three-probes-in-one-drawing).
+See
+[a satellite comparison](../stars/solar_and_laboratory.md#a-satellite-on-an-ellipse)
+and [the algebra](../checks/whole_step.md#a-satellite-on-an-ellipse). The
+satellite tests the leading effect. It cannot choose between all the strong
+continuations in the table.
+
 This still leaves three difficult problems. We have to say what supplies the
 [absolute strength](../strength/source_strength.md), account for the
 [missing sources](../cosmology/light_and_motion.md) and give a finite Rule for

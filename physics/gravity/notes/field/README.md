@@ -23,8 +23,11 @@ space constrains what the tracks carry. Check the argument
 ## Beyond the weak approximation
 
 [Three small squares](small_squares.md) separates the weak result from the extra
-assumption giving Einstein's equation. [Seven falling balls](falling_probes.md)
-was our earlier route, starting from an existing account of general relativity.
+assumption giving Einstein's equation.
+[Four radii](small_squares.md#four-radii-and-one-source) give a finite
+comparison for a round stationary source.
+[Seven falling balls](falling_probes.md) was our earlier route, starting from an
+existing account of general relativity.
 
 [Two echoes from a falling cloud](falling_cloud.md) give a special case we can
 handle at finite marks. [The calculation](cloud_calculation.md) shows which part

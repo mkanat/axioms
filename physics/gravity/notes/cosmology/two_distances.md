@@ -153,9 +153,10 @@ these inputs a success on all the observations.
 
 ## What changes when we use other stars?
 
-[Jang and colleagues](https://arxiv.org/abs/2612.05933) used the tip of the red
-giant branch and a separately analyzed supernova sample. Their preprint reports
-68.65, with a statistical uncertainty of 0.98, supernova systematics of 1.21 and
+[Dhawan and colleagues](https://arxiv.org/abs/2612.05932) used the tip of the
+red giant branch from [Jang and colleagues](https://arxiv.org/abs/2612.05933)
+and a separately analyzed supernova sample. The combined analysis reports 68.65,
+with a statistical uncertainty of 0.98, supernova systematics of 1.21 and
 red-giant systematics of 1.2 in the same units. That value is quite compatible
 with 68.42. More than one part of the analysis changed. These numbers alone
 don't tell us which calibration is right.

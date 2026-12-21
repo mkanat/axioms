@@ -9,6 +9,8 @@ need a Rule for matter.
 [Giving each source a share of the universe's total](source_strength.md#could-the-rest-of-the-universe-set-the-strength)
 predicts a change in the strength as distant matter moves apart. We can compare
 that change with measurements of the Moon and planets.
+[Use an electron and the expansion rate](source_strength.md#could-an-electron-and-the-expansion-rate-give-us-the-strength)
+to see why a relation that works at one epoch can fail at successive marks.
 
 ## What can cancel?
 
