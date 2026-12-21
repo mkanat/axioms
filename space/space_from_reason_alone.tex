@@ -1868,6 +1868,22 @@ The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#39-pro
 
 This means that the sides of the smaller triangle must have the relationship \(BC = CM = MB\). But if you look carefully at the globe, you will see that the sides have the relationship \(CB = CM < BM\). So that sort of curvature is ruled out. That's why this principle is called ``flatness.''
 
+\subsubsection*{42.1 Changing Scale}\label{changing-scale}
+\addcontentsline{toc}{subsubsection}{42.1 Changing Scale}
+
+What if we wanted to shrink a triangle toward a point that wasn't one of its corners?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
+\captionof*{figure}{Figure 53: You can make Collections in between D and the triangle that
+would let you place points there and scale the triangle in the direction
+of D.}
+\end{minipage}\end{center}
+
+You can see that there are Collections involving D that we could use to shrink that triangle toward D. That changes the scale of the triangle without changing any of the Similarity relationships among its three points. A very similar rule to Flatness guarantees we can do this and preserve those Similarity relationships.
+
+\textbf{Preservation}: If A is more similar to B than to C, then \((A,D)\) is more similar to \((B,D)\) than to \((C,D)\). If A is equally similar to B and C, then \((A,D)\) is equally similar to \((B,D)\) and \((C,D)\).
+
 \subsection*{43. Roundness}\label{roundness}
 \addcontentsline{toc}{subsection}{43. Roundness}
 
@@ -1883,21 +1899,21 @@ Ordinarily, to find the distance between two points, we square the horizontal an
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/ordinary_distance.pdf}
-\captionof*{figure}{Figure 53: The old Pythagorean Theorem.}
+\captionof*{figure}{Figure 54: The old Pythagorean Theorem.}
 \end{minipage}\end{center}
 
 So if you draw a circle using that rule, it looks like this:
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_circle.pdf}
-\captionof*{figure}{Figure 54: A circle drawn using squares and a square root.}
+\captionof*{figure}{Figure 55: A circle drawn using squares and a square root.}
 \end{minipage}\end{center}
 
 What if instead we raised the horizontal and vertical distances to the \emph{fourth} power, added the results together, and took the fourth root? That would make a ``circle'' look like this:
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_square.pdf}
-\captionof*{figure}{Figure 55: A circle drawn using fourth powers and a fourth root.}
+\captionof*{figure}{Figure 56: A circle drawn using fourth powers and a fourth root.}
 \end{minipage}\end{center}
 
 If we measure the sides of an equilateral triangle that way and then shrink it by half, it's still an equilateral triangle. So Flatness doesn't solve this. What \emph{does} prevent circles in our universe from looking like that? It's this rule:
@@ -1906,7 +1922,7 @@ If we measure the sides of an equilateral triangle that way and then shrink it b
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_comparison.pdf}
-\captionof*{figure}{Figure 56: If P and Q are each equally similar to A and B, so is
+\captionof*{figure}{Figure 57: If P and Q are each equally similar to A and B, so is
 \((P,Q)\).}
 \end{minipage}\end{center}
 
@@ -1919,7 +1935,7 @@ How does Roundness prevent a circle from looking like our fourth-power rounded s
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_top_corner.pdf}
-\captionof*{figure}{Figure 57: An ordinary circle and a fourth-power rounded square, side by
+\captionof*{figure}{Figure 58: An ordinary circle and a fourth-power rounded square, side by
 side.}
 \end{minipage}\end{center}
 
@@ -1929,14 +1945,14 @@ Well, how about right between them? Let's call that point Q.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_midpoint_q.pdf}
-\captionof*{figure}{Figure 58: In both drawings, \(QA = QB\).}
+\captionof*{figure}{Figure 59: In both drawings, \(QA = QB\).}
 \end{minipage}\end{center}
 
 All good so far. But now put M halfway between P and Q.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_midpoint_m.pdf}
-\captionof*{figure}{Figure 59: M is halfway between P and Q.}
+\captionof*{figure}{Figure 60: M is halfway between P and Q.}
 \end{minipage}\end{center}
 
 By Roundness, M has to be equally far from A and B. In other words, \(MA = MB\) must be true.
@@ -1945,7 +1961,7 @@ Well, we know that \(PA = PB\), because that's how we defined ``a circle.'' Let'
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/roundness_corner.pdf}
-\captionof*{figure}{Figure 60: Length measurements.}
+\captionof*{figure}{Figure 61: Length measurements.}
 \end{minipage}\end{center}
 
 So you can see, circles in our universe must be round.
@@ -1959,7 +1975,7 @@ Let's pick two Collections in our universe. We'll draw one as a green circle and
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/betweenness_agreement.pdf}
-\captionof*{figure}{Figure 61: Which circle is closer to B?}
+\captionof*{figure}{Figure 62: Which circle is closer to B?}
 \end{minipage}\end{center}
 
 We aren't going to name them, because then we'd have to draw a bunch of other points and complicate the example. Just imagine those Collections exist somehow.
@@ -1972,29 +1988,10 @@ In fact, that is what it means for one point to be ``between'' two other points 
 
 The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#32-proof-of-betweenness-t5}{formal proof of Betweenness} provides the full explanation of how our axioms force this rule.
 
-\subsection*{45. Preservation}\label{preservation}
-\addcontentsline{toc}{subsection}{45. Preservation}
+\subsection*{45. The Pythagorean Theorem}\label{the-pythagorean-theorem}
+\addcontentsline{toc}{subsection}{45. The Pythagorean Theorem}
 
 \emph{Note: From this point forward, Part V is written by GPT-6.3 Astra and has not yet been edited.}
-
-Say A is more similar to B than to C. What happens if we consider each of the three together with D? Is \((A,D)\) more similar to \((B,D)\) or to \((C,D)\)?
-
-It's still the one with B in it!
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
-\captionof*{figure}{Figure 62: Consider each of the three Entities together with the same
-fourth Entity.}
-\end{minipage}\end{center}
-
-Put a finger on each of A, B, and C in Figure 62. Move all three halfway toward D. Where did you end up? On the three open circles. By Flatness, we've cut both \(AB\) and \(AC\) in half, so the shorter one is still shorter.
-
-\textbf{Preservation}: If A is more similar to B than to C, then \((A,D)\) is more similar to \((B,D)\) than to \((C,D)\). If A is equally similar to B and C, then \((A,D)\) is equally similar to \((B,D)\) and \((C,D)\).
-
-This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
-
-\subsection*{46. The Pythagorean Theorem}\label{the-pythagorean-theorem}
-\addcontentsline{toc}{subsection}{46. The Pythagorean Theorem}
 
 Let's go back to our four points in \hyperref[perpendicular-points]{\color{black}Section 14}. B is halfway between A and C. This time, let's make \(BD\) a little shorter than \(AB\).
 
@@ -2037,8 +2034,8 @@ AD^2 + CD^2 = 2AB^2 + 2BD^2
 
 So when we decide that \(AD = CD\), what do we have on the left? Two copies of \(AD^2\). Divide both sides by two and there's the Pythagorean Theorem again.
 
-\subsection*{47. The Triangle Inequality}\label{the-triangle-inequality}
-\addcontentsline{toc}{subsection}{47. The Triangle Inequality}
+\subsection*{46. The Triangle Inequality}\label{the-triangle-inequality}
+\addcontentsline{toc}{subsection}{46. The Triangle Inequality}
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2053,7 +2050,7 @@ Could I have decided it was \emph{three} units from A to C?
 
 Well, by the theorem in \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1}, if those decisions were consistent, we'd have to be able to draw all three distances in \emph{one} Euclidean drawing. So let's put C three units to the right of A. Where could we put B?
 
-How far to the right can I get in a one-unit step? At most one unit. Look at the first step in the picture on the left. By the Pythagorean Theorem (\hyperref[the-pythagorean-theorem]{\color{black}Section 46}), the square of the length of that step is the square of how far I went to the right \emph{plus} the square of how far I went up. So if I went up at all, I went \emph{less} than one unit to the right.
+How far to the right can I get in a one-unit step? At most one unit. Look at the first step in the picture on the left. By the Pythagorean Theorem (\hyperref[the-pythagorean-theorem]{\color{black}Section 45}), the square of the length of that step is the square of how far I went to the right \emph{plus} the square of how far I went up. So if I went up at all, I went \emph{less} than one unit to the right.
 
 Coming back down on the second step doesn't help. I get less than one unit to the right on that step, too. Even if I take both steps straight to the right, as in the other picture, I can only get two units. There's nowhere to put B!
 
@@ -2061,8 +2058,8 @@ Did it matter that the two steps were the same size? No.~The first step can take
 
 That's the \textbf{Triangle Inequality}, \(AC \leq AB + BC\). I get equality exactly when both steps go straight to the right. In other words, when B is between A and C (\hyperref[betweenness]{\color{black}Section 44}).
 
-\subsection*{48. Non-Coincidence}\label{non-coincidence}
-\addcontentsline{toc}{subsection}{48. Non-Coincidence}
+\subsection*{47. Non-Coincidence}\label{non-coincidence}
+\addcontentsline{toc}{subsection}{47. Non-Coincidence}
 
 In Figure 45, B and the mark for \((A,C)\) were in exactly the same place. Could two different \emph{points} be in the same place?
 
@@ -2072,8 +2069,8 @@ If two points occupied the same position, they'd give the same answer to every S
 
 So if we go to put a point somewhere and there's already a point there, we've found out something about that point. That's what happened with T in \hyperref[can-we-always-keep-going]{\color{black}Section 17.1}.
 
-\subsection*{49. Linear Consistency}\label{linear-consistency}
-\addcontentsline{toc}{subsection}{49. Linear Consistency}
+\subsection*{48. Linear Consistency}\label{linear-consistency}
+\addcontentsline{toc}{subsection}{48. Linear Consistency}
 
 Let's say A, B, and C are on a straight line, and A, C, and D are also on a straight line. How do I know it's the \emph{same} line?
 
@@ -2081,10 +2078,10 @@ In our drawing, there's only one straight line through A and C. So we can put al
 
 That's how we know that when we extend our ruler in \hyperref[the-one-dimensional-ruler-extending-and-subdividing-the-1d-line]{\color{black}Section 13}, the new point is on a straight line with \emph{every} point on the ruler. We only had to use two of them to extend it.
 
-And if B is halfway between A and C, D can't be halfway between them, too. That would put B and D in the same place, which we just ruled out in \hyperref[non-coincidence]{\color{black}Section 48}.
+And if B is halfway between A and C, D can't be halfway between them, too. That would put B and D in the same place, which we just ruled out in \hyperref[non-coincidence]{\color{black}Section 47}.
 
-\subsection*{50. Interchangeability}\label{interchangeability}
-\addcontentsline{toc}{subsection}{50. Interchangeability}
+\subsection*{49. Interchangeability}\label{interchangeability}
+\addcontentsline{toc}{subsection}{49. Interchangeability}
 
 For this result and the next one, we don't even need the drawing. We can get them just from Transitivity.
 
@@ -2092,8 +2089,8 @@ Let's say A is equally similar to B and C. Now I tell you A is more similar to B
 
 No.~By Transitivity (\hyperref[transitivity]{\color{black}Section 24}), A must be more similar to C than to D. In general, B and C are interchangeable for A in any comparison with D, whenever we can ask all three questions. That doesn't mean they're interchangeable for anybody \emph{else}.
 
-\subsection*{51. Most Similar}\label{most-similar}
-\addcontentsline{toc}{subsection}{51. Most Similar}
+\subsection*{50. Most Similar}\label{most-similar}
+\addcontentsline{toc}{subsection}{50. Most Similar}
 
 Suppose I give you a group of Entities and ask you which one A is most similar to. Is there always an answer?
 
@@ -2103,8 +2100,8 @@ Pick one. Compare it to each of the others in turn, always keeping the one A is 
 
 Here we're asking what \emph{one} Entity is most similar to. With Ordering (\hyperref[ordering]{\color{black}Section 41}), the answers from \emph{every} Entity have to fit together.
 
-\subsection*{52. Euclid's Common Notions}\label{euclids-common-notions}
-\addcontentsline{toc}{subsection}{52. Euclid's Common Notions}
+\subsection*{51. Euclid's Common Notions}\label{euclids-common-notions}
+\addcontentsline{toc}{subsection}{51. Euclid's Common Notions}
 
 At the beginning of Book I of the \emph{Elements}, Euclid gives us five \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#ref-euclid}{Common Notions}. How many of those do we have to take as axioms?
 
@@ -2114,17 +2111,17 @@ No.~Remember \hyperref[the-euclidean-representation-theorem]{\color{black}Sectio
 
 So let's see how the five Common Notions work. I'll use lengths for the examples. We could just as well compare two areas, or two volumes.
 
-\subsubsection*{52.1 Two Things Equal to the Same Thing Are Equal to Each Other}\label{two-things-equal-to-the-same-thing-are-equal-to-each-other}
-\addcontentsline{toc}{subsubsection}{52.1 Two Things Equal to the Same Thing Are Equal to Each Other}
+\subsubsection*{51.1 Two Things Equal to the Same Thing Are Equal to Each Other}\label{two-things-equal-to-the-same-thing-are-equal-to-each-other}
+\addcontentsline{toc}{subsubsection}{51.1 Two Things Equal to the Same Thing Are Equal to Each Other}
 
 Remember when we first extended our ruler in Figure 12? We already knew that \(AB = BC\). Then we made \(CP = BC\). So \(AB = CP\), even though those two parts of the ruler don't have a single point in common. By \hyperref[ordering]{\color{black}Section 41}, all three lengths are tied in the same ordering.
 
-\subsubsection*{52.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
-\addcontentsline{toc}{subsubsection}{52.2 If We Add Equals to Equals, the Wholes Are Equal}
+\subsubsection*{51.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
+\addcontentsline{toc}{subsubsection}{51.2 If We Add Equals to Equals, the Wholes Are Equal}
 
 Let's put B between A and C, and E between D and F, as in Figure 66. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
 
-No.~We know from \hyperref[the-triangle-inequality]{\color{black}Section 47} that going from A to C by way of B takes us exactly as far as going straight from A to C. The same goes for D, E, and F. We've gone just as far on each step, so \(AC = DF\).
+No.~We know from \hyperref[the-triangle-inequality]{\color{black}Section 46} that going from A to C by way of B takes us exactly as far as going straight from A to C. The same goes for D, E, and F. We've gone just as far on each step, so \(AC = DF\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions.pdf}
@@ -2134,15 +2131,15 @@ wholes?}
 
 Notice that the two parts of the top line share B. Did we count anything twice? No.~A point has no length. In the same way, two squares can share a side when we add their areas, because a line has no area.
 
-\subsubsection*{52.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
-\addcontentsline{toc}{subsubsection}{52.3 If We Subtract Equals from Equals, the Remainders Are Equal}
+\subsubsection*{51.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
+\addcontentsline{toc}{subsubsection}{51.3 If We Subtract Equals from Equals, the Remainders Are Equal}
 
 This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 66. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
 
 Did we ever have to give the Observer the ability to add or subtract? All we asked it to do was put one point between two others and say which lengths were equal.
 
-\subsubsection*{52.4 Things That Coincide Are Equal}\label{things-that-coincide-are-equal}
-\addcontentsline{toc}{subsubsection}{52.4 Things That Coincide Are Equal}
+\subsubsection*{51.4 Things That Coincide Are Equal}\label{things-that-coincide-are-equal}
+\addcontentsline{toc}{subsubsection}{51.4 Things That Coincide Are Equal}
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a line from A to B. Now draw a line from A to the mark for \((A,C)\).
 
@@ -2153,22 +2150,22 @@ Let's go back to our first straight line, with B halfway between A and C. Draw a
 
 You just drew right over the first line, all the way from one end to the other. How could the two lengths differ?
 
-\subsubsection*{52.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
-\addcontentsline{toc}{subsubsection}{52.5 The Whole Is Greater Than the Part}
+\subsubsection*{51.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
+\addcontentsline{toc}{subsubsection}{51.5 The Whole Is Greater Than the Part}
 
-Look at Figure 66 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 48}). So \(AB < AC\), and going the other way, \(BC < AC\).
+Look at Figure 66 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 47}). So \(AB < AC\), and going the other way, \(BC < AC\).
 
 What if we're talking about volume? Cut a corner off a cube. However small the piece you cut off, as long as it has some volume, what's left has less volume than the whole cube. If all you left out was the \emph{point} at the corner, how much volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
 
-\subsection*{53. The Golden Ratio}\label{the-golden-ratio}
-\addcontentsline{toc}{subsection}{53. The Golden Ratio}
+\subsection*{52. The Golden Ratio}\label{the-golden-ratio}
+\addcontentsline{toc}{subsection}{52. The Golden Ratio}
 
 Just for fun, how few Similarity questions would we have to answer to get the \textbf{Golden Ratio}?
 
-\subsubsection*{53.1 A Triangle Inside a Triangle}\label{a-triangle-inside-a-triangle}
-\addcontentsline{toc}{subsubsection}{53.1 A Triangle Inside a Triangle}
+\subsubsection*{52.1 A Triangle Inside a Triangle}\label{a-triangle-inside-a-triangle}
+\addcontentsline{toc}{subsubsection}{52.1 A Triangle Inside a Triangle}
 
 Suppose we already know that C is between A and B. Let's call the mark for \((A,C)\) M. How far is B from M?
 
@@ -2200,8 +2197,8 @@ How much did we enlarge the little triangle? Since all three blue lengths are eq
 
 That's the Golden Ratio. So if \(AM\) is one unit long, B is exactly \(\varphi\) units away from the mark for \((A,C)\), or about 1.618 units.
 
-\subsubsection*{53.2 How Many Questions Was That?}\label{how-many-questions-was-that}
-\addcontentsline{toc}{subsubsection}{53.2 How Many Questions Was That?}
+\subsubsection*{52.2 How Many Questions Was That?}\label{how-many-questions-was-that}
+\addcontentsline{toc}{subsubsection}{52.2 How Many Questions Was That?}
 
 Three? Well, how did we know that C was between A and B?
 

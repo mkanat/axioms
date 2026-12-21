@@ -1366,7 +1366,7 @@ The individual answers agree even though the dimensions differ. We saw how one
 Collection question separates these drawings. Can two different shapes still
 agree on _all_ the answers? And how much can a finite record settle?
 
-### Comparison rules (paper §§45, 50–51)
+### Comparison rules (paper §§42.1, 49–50)
 
 **T2a. Substitution and choice.** At a fixed subject, tied alternatives are
 interchangeable in every comparison available for both. Every nonempty finite
@@ -1395,7 +1395,7 @@ $(p_X-p_P)/2,(p_Y-p_P)/2$. Both distances are halved, preserving the comparison
 including ties. This calculation allows the support of $T$ to overlap any of the
 other supports.
 
-### Shape and distinguishability (paper §§9–11, 32, 40–41, 47–48)
+### Shape and distinguishability (paper §§9–11, 32, 40–41, 46–47)
 
 **T3a. Symmetry and ordering.** All comparisons of individual points agree with
 one weak order on unordered pairs of distinct labels. The answers determine this
@@ -1701,7 +1701,7 @@ rules out a displacement in any extra dimension as well.
 parameter. Two such lines sharing the two marks have the same span and order up
 to reversal. There is at most one individual at the mean.
 
-#### 33.1 Magnitudes and the Common Notions (paper §52)
+#### 33.1 Magnitudes and the Common Notions (paper §51)
 
 Fix distinct labels $a,b$ and use $ab$ as the unit. In the span of the
 normalized marks $v_i=(p_i-p_a)/\|p_b-p_a\|$, a set $I$ of existing labels
@@ -1718,7 +1718,7 @@ measure $m_d$. We compare finite magnitudes of the same dimension. To join two
 measurable figures, take their union when their intersection has measure zero in
 that dimension. To remove a measurable part, take the set difference.
 
-**Corollary to T1 and T3 (paper §52).** Fix a complete system, a unit $ab$, a
+**Corollary to T1 and T3 (paper §51).** Fix a complete system, a unit $ab$, a
 set of existing labels and a dimension $d$. There is a unique value $M$ such
 that in every drawing representing the system in that unit, the convex hull of
 the selected marks has $d$-dimensional measure $M$. In particular the volume of
@@ -1738,7 +1738,7 @@ $m=m_d$ and let $E,F,G,H$ be measurable figures of finite measure.
    figure with nonempty interior.
 
 **Segment form (T3 and T5).** Here are the five statements for the segments in
-paper §52. In statements 2, 3 and 5 assume $B$ is between $A$ and $C$. In 2 and
+paper §51. In statements 2, 3 and 5 assume $B$ is between $A$ and $C$. In 2 and
 3 also assume $E$ is between $D$ and $F$.
 
 1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
@@ -1791,8 +1791,8 @@ inequality when the remainder has positive measure.
 
 A set of finite $k$-dimensional measure has measure zero in every higher
 dimension ([Wang](#ref-mathlib-volume)). A point has finite measure in dimension
-zero and a segment in dimension one. Thus the shared side in paper §52.2
-contributes no area, and omitting one corner in paper §52.5 leaves the volume
+zero and a segment in dimension one. Thus the shared side in paper §51.2
+contributes no area, and omitting one corner in paper §51.5 leaves the volume
 unchanged.
 
 For the geometric assertion in 5, work in dimension $d$. Every point of a convex
@@ -2026,7 +2026,7 @@ fraction.
 
 ## Part VI. Perpendiculars, grids and dimension
 
-### From a straight triple to a square (paper §§14–16 and 42–46)
+### From a straight triple to a square (paper §§14–16 and 42–45)
 
 **T6a. Perpendicularity and Pythagoras.** For four distinct labels with
 $M(A,B,C)$, we have
@@ -2051,7 +2051,7 @@ particular the mean of two marks on it also lies on it.
 
 ### 37. Proof of the perpendicular point and shared center (T6)
 
-**T6a. Pythagoras (paper §46).** Put $B=0$ in the drawing. By §33 the midpoint
+**T6a. Pythagoras (paper §45).** Put $B=0$ in the drawing. By §33 the midpoint
 decisions give $C=u$ and $A=-u$. Write $D=v$. The parallelogram identity of §25
 gives
 
@@ -2428,13 +2428,13 @@ labels. With one fewer tie no number of labels suffices. With one fewer label no
 finite number of ties suffices. We first show why knowing that one point lies
 between two others changes the count.
 
-### Two constructions and the lower bounds (paper §53)
+### Two constructions and the lower bounds (paper §52)
 
 **T10. The golden ratio.** Let $\varphi=(1+\sqrt5)/2$. Throughout this part $M$
 abbreviates the Collection $J(A,C)$. Thus $MB$ is the distance from the mark of
 that Collection to the mark of $B$.
 
-**With Betweenness given (paper §53.1).** Take four distinct labels $A,B,C,D$
+**With Betweenness given (paper §52.1).** Take four distinct labels $A,B,C,D$
 with $\operatorname{Between}(A,C,B)$. Consider the three ties
 
 $$
@@ -2443,7 +2443,7 @@ $$
 
 They are consistent and force $AB/MB=MB/AM=\varphi$.
 
-**From four answers alone (paper §53.2).** On five distinct labels $A,B,C,D,E$,
+**From four answers alone (paper §52.2).** On five distinct labels $A,B,C,D,E$,
 the following four ties $X\sim_P Y$ are consistent and force both
 $MB/AM=\varphi$ and $AD/BD=\varphi$. Read each row as one question with subject
 in the middle. Within the table a string describes a participant, with one equal
@@ -3086,7 +3086,7 @@ Chvátal's §6 lists nine types on four points up to relabeling. Only three occu
 in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
-role of Linear Consistency in §49.
+role of Linear Consistency in §48.
 
 ### Agreement and Balance in numerical models (§§29 and 33)
 

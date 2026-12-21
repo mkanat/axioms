@@ -2096,6 +2096,26 @@ $BC = CM = MB$. But if you look carefully at the globe, you will see that the
 sides have the relationship $CB = CM < BM$. So that sort of curvature is ruled
 out. That's why this principle is called "flatness."
 
+#### 42.1 Changing Scale
+
+What if we wanted to shrink a triangle toward a point that wasn't one of its
+corners?
+
+![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
+
+_Figure 53: You can make Collections in between D and the triangle that would
+let you place points there and scale the triangle in the direction of D._
+
+You can see that there are Collections involving D that we could use to shrink
+that triangle toward D. That changes the scale of the triangle without changing
+any of the Similarity relationships among its three points. A very similar rule
+to Flatness guarantees we can do this and preserve those Similarity
+relationships.
+
+**Preservation**: If A is more similar to B than to C, then $(A,D)$ is more
+similar to $(B,D)$ than to $(C,D)$. If A is equally similar to B and C, then
+$(A,D)$ is equally similar to $(B,D)$ and $(C,D)$.
+
 ### 43. Roundness
 
 _Note: From this point forward, Part V was written by GPT-6.3 Astra and has not
@@ -2114,13 +2134,13 @@ and vertical distances, add the squares together, and take the square root.
 
 ![Two points are 4 units apart horizontally and 3 vertically. The square root of 4 squared plus 3 squared is the square root of 25, or 5.](figures/ordinary_distance.svg)
 
-_Figure 53: The old Pythagorean Theorem._
+_Figure 54: The old Pythagorean Theorem._
 
 So if you draw a circle using that rule, it looks like this:
 
 ![An ordinary circle with its center marked.](figures/roundness_circle.svg)
 
-_Figure 54: A circle drawn using squares and a square root._
+_Figure 55: A circle drawn using squares and a square root._
 
 What if instead we raised the horizontal and vertical distances to the _fourth_
 power, added the results together, and took the fourth root? That would make a
@@ -2128,7 +2148,7 @@ power, added the results together, and took the fourth root? That would make a
 
 ![A circle drawn using fourth powers looks like a square with rounded corners.](figures/roundness_square.svg)
 
-_Figure 55: A circle drawn using fourth powers and a fourth root._
+_Figure 56: A circle drawn using fourth powers and a fourth root._
 
 If we measure the sides of an equilateral triangle that way and then shrink it
 by half, it's still an equilateral triangle. So Flatness doesn't solve this.
@@ -2140,7 +2160,7 @@ equally similar to A and B.
 
 ![P and Q are each equally far from A and B. The mark for (P,Q) is also equally far from A and B.](figures/roundness_comparison.svg)
 
-_Figure 56: If P and Q are each equally similar to A and B, so is $(P,Q)$._
+_Figure 57: If P and Q are each equally similar to A and B, so is $(P,Q)$._
 
 Basically, this says that if two points are equally far from A and B, their
 midpoint must be, too. The
@@ -2156,7 +2176,7 @@ On the rounded square, that takes us to the "corner."
 
 ![An ordinary circle on the left and a rounded square on the right. In both, A is directly above P and B is diagonally up and to the right of P.](figures/roundness_top_corner.svg)
 
-_Figure 57: An ordinary circle and a fourth-power rounded square, side by side._
+_Figure 58: An ordinary circle and a fourth-power rounded square, side by side._
 
 The center P is equally far from A and B. Where else could we put a point that's
 equally far from A and B?
@@ -2165,13 +2185,13 @@ Well, how about right between them? Let's call that point Q.
 
 ![A line joins A and B in each drawing. Q is halfway along that line.](figures/roundness_midpoint_q.svg)
 
-_Figure 58: In both drawings, $QA = QB$._
+_Figure 59: In both drawings, $QA = QB$._
 
 All good so far. But now put M halfway between P and Q.
 
 ![In each drawing the dashed line joins P to Q. The orange point M is halfway along it.](figures/roundness_midpoint_m.svg)
 
-_Figure 59: M is halfway between P and Q._
+_Figure 60: M is halfway between P and Q._
 
 By Roundness, M has to be equally far from A and B. In other words, $MA = MB$
 must be true.
@@ -2181,7 +2201,7 @@ call the length of $PA$ 1. How long are $MA$ and $MB$?
 
 ![Q is halfway between A and B, and M is halfway between P and Q. On the left, MA and MB are both about 0.600. On the right, MA is about 0.543 and MB is about 0.651.](figures/roundness_corner.svg)
 
-_Figure 60: Length measurements._
+_Figure 61: Length measurements._
 
 So you can see, circles in our universe must be round.
 
@@ -2195,7 +2215,7 @@ the other as an orange circle.
 
 ![B is on the line between A and C. A and C are both closer to the green circle than to the orange circle.](figures/betweenness_agreement.svg)
 
-_Figure 61: Which circle is closer to B?_
+_Figure 62: Which circle is closer to B?_
 
 We aren't going to name them, because then we'd have to draw a bunch of other
 points and complicate the example. Just imagine those Collections exist somehow.
@@ -2213,33 +2233,12 @@ both favor the same Collection.
 The [formal proof of Betweenness](formalized.md#32-proof-of-betweenness-t5)
 provides the full explanation of how our axioms force this rule.
 
-### 45. Preservation
+<a id="46-the-pythagorean-theorem"></a>
+
+### 45. The Pythagorean Theorem
 
 _Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
 yet been edited._
-
-Say A is more similar to B than to C. What happens if we consider each of the
-three together with D? Is $(A,D)$ more similar to $(B,D)$ or to $(C,D)$?
-
-It's still the one with B in it!
-
-![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
-
-_Figure 62: Consider each of the three Entities together with the same fourth
-Entity._
-
-Put a finger on each of A, B, and C in Figure 62. Move all three halfway toward
-D. Where did you end up? On the three open circles. By Flatness, we've cut both
-$AB$ and $AC$ in half, so the shorter one is still shorter.
-
-**Preservation**: If A is more similar to B than to C, then $(A,D)$ is more
-similar to $(B,D)$ than to $(C,D)$. If A is equally similar to B and C, then
-$(A,D)$ is equally similar to $(B,D)$ and $(C,D)$.
-
-This works for any three participants and any common fourth participant,
-provided we can form all three Collections and ask both questions.
-
-### 46. The Pythagorean Theorem
 
 Let's go back to our four points in [Section 14]. B is halfway between A and C.
 This time, let's make $BD$ a little shorter than $AB$.
@@ -2298,7 +2297,7 @@ $$
 So when we decide that $AD = CD$, what do we have on the left? Two copies of
 $AD^2$. Divide both sides by two and there's the Pythagorean Theorem again.
 
-### 47. The Triangle Inequality
+### 46. The Triangle Inequality
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2316,7 +2315,7 @@ put C three units to the right of A. Where could we put B?
 
 How far to the right can I get in a one-unit step? At most one unit. Look at the
 first step in the picture on the left. By the Pythagorean Theorem
-([Section 46]), the square of the length of that step is the square of how far I
+([Section 45]), the square of the length of that step is the square of how far I
 went to the right _plus_ the square of how far I went up. So if I went up at
 all, I went _less_ than one unit to the right.
 
@@ -2332,7 +2331,9 @@ That's the **Triangle Inequality**, $AC \leq AB + BC$. I get equality exactly
 when both steps go straight to the right. In other words, when B is between A
 and C ([Section 44]).
 
-### 48. Non-Coincidence
+<a id="48-non-coincidence"></a>
+
+### 47. Non-Coincidence
 
 In Figure 45, B and the mark for $(A,C)$ were in exactly the same place. Could
 two different _points_ be in the same place?
@@ -2350,7 +2351,7 @@ So if we go to put a point somewhere and there's already a point there, we've
 found out something about that point. That's what happened with T in
 [Section 17.1].
 
-### 49. Linear Consistency
+### 48. Linear Consistency
 
 Let's say A, B, and C are on a straight line, and A, C, and D are also on a
 straight line. How do I know it's the _same_ line?
@@ -2363,9 +2364,9 @@ is on a straight line with _every_ point on the ruler. We only had to use two of
 them to extend it.
 
 And if B is halfway between A and C, D can't be halfway between them, too. That
-would put B and D in the same place, which we just ruled out in [Section 48].
+would put B and D in the same place, which we just ruled out in [Section 47].
 
-### 50. Interchangeability
+### 49. Interchangeability
 
 For this result and the next one, we don't even need the drawing. We can get
 them just from Transitivity.
@@ -2378,7 +2379,7 @@ general, B and C are interchangeable for A in any comparison with D, whenever we
 can ask all three questions. That doesn't mean they're interchangeable for
 anybody _else_.
 
-### 51. Most Similar
+### 50. Most Similar
 
 Suppose I give you a group of Entities and ask you which one A is most similar
 to. Is there always an answer?
@@ -2394,7 +2395,7 @@ a tie for first place among _all_ of them.
 Here we're asking what _one_ Entity is most similar to. With Ordering
 ([Section 41]), the answers from _every_ Entity have to fit together.
 
-### 52. Euclid's Common Notions
+### 51. Euclid's Common Notions
 
 At the beginning of Book I of the _Elements_, Euclid gives us five
 [Common Notions](formalized.md#ref-euclid). How many of those do we have to take
@@ -2413,19 +2414,19 @@ as many dimensions as we like.
 So let's see how the five Common Notions work. I'll use lengths for the
 examples. We could just as well compare two areas, or two volumes.
 
-#### 52.1 Two Things Equal to the Same Thing Are Equal to Each Other
+#### 51.1 Two Things Equal to the Same Thing Are Equal to Each Other
 
 Remember when we first extended our ruler in Figure 12? We already knew that
 $AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
 the ruler don't have a single point in common. By [Section 41], all three
 lengths are tied in the same ordering.
 
-#### 52.2 If We Add Equals to Equals, the Wholes Are Equal
+#### 51.2 If We Add Equals to Equals, the Wholes Are Equal
 
 Let's put B between A and C, and E between D and F, as in Figure 66. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
-No. We know from [Section 47] that going from A to C by way of B takes us
+No. We know from [Section 46] that going from A to C by way of B takes us
 exactly as far as going straight from A to C. The same goes for D, E, and F.
 We've gone just as far on each step, so $AC = DF$.
 
@@ -2437,7 +2438,7 @@ Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
 add their areas, because a line has no area.
 
-#### 52.3 If We Subtract Equals from Equals, the Remainders Are Equal
+#### 51.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
 blue parts of Figure 66. We've covered up exactly the same amount of each line,
@@ -2447,7 +2448,7 @@ Did we ever have to give the Observer the ability to add or subtract? All we
 asked it to do was put one point between two others and say which lengths were
 equal.
 
-#### 52.4 Things That Coincide Are Equal
+#### 51.4 Things That Coincide Are Equal
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a
 line from A to B. Now draw a line from A to the mark for $(A,C)$.
@@ -2459,11 +2460,11 @@ _Figure 67: B and the mark for $(A,C)$ are in exactly the same place._
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
-#### 52.5 The Whole Is Greater Than the Part
+#### 51.5 The Whole Is Greater Than the Part
 
 Look at Figure 66 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
-be in the same place ([Section 48]). So $AB < AC$, and going the other way,
+be in the same place ([Section 47]). So $AB < AC$, and going the other way,
 $BC < AC$.
 
 What if we're talking about volume? Cut a corner off a cube. However small the
@@ -2473,12 +2474,12 @@ volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
 
-### 53. The Golden Ratio
+### 52. The Golden Ratio
 
 Just for fun, how few Similarity questions would we have to answer to get the
 **Golden Ratio**?
 
-#### 53.1 A Triangle Inside a Triangle
+#### 52.1 A Triangle Inside a Triangle
 
 Suppose we already know that C is between A and B. Let's call the mark for
 $(A,C)$ M. How far is B from M?
@@ -2508,7 +2509,7 @@ $$
 That's the Golden Ratio. So if $AM$ is one unit long, B is exactly $\varphi$
 units away from the mark for $(A,C)$, or about 1.618 units.
 
-#### 53.2 How Many Questions Was That?
+#### 52.2 How Many Questions Was That?
 
 Three? Well, how did we know that C was between A and B?
 
@@ -2653,7 +2654,7 @@ haven't decided in advance that T is on the line.
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness
 [Section 44]: #44-betweenness
-[Section 46]: #46-the-pythagorean-theorem
-[Section 47]: #47-the-triangle-inequality
-[Section 48]: #48-non-coincidence
+[Section 45]: #45-the-pythagorean-theorem
+[Section 46]: #46-the-triangle-inequality
+[Section 47]: #47-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension
