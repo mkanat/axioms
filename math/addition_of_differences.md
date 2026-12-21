@@ -1,6 +1,6 @@
 # Adding Differences Before Measuring Them
 
-_Written by OpenAI Codex under the direction of Max Kanat-Alexander._
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 _December 21, 2026_
 
