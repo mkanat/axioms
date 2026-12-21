@@ -2113,6 +2113,30 @@ Crossref returned records for all except Fuwa. Scholar returned none. The arXiv
 metadata lookup returned Cooke, Fixsen and Giovanetti. We obtained the primary
 source texts from arXiv for all twelve.
 
+### Changing particle populations
+
+[Hutchison's Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1199-L1205)
+relates entropy and number for freely traveling blackbody radiation. Applying an
+inverse square root of a population during pair conversion is our proposal.
+[Burns et al.](https://arxiv.org/abs/2307.07061), `main.tex` lines 203–221 and
+245–250, give the two energy equations and the entropy balance. For the electron
+occupation use the denominator $\exp(E/T)+1$ in the implementation. The
+parentheses in the displayed density in line 208 of the source would give a
+different integral.
+
+- At the PRyMordial revision above, see `PRyM_thermo.py` lines 20–137 for
+  pressure, energy and the two collision functions. Compare `PRyM_main.py` lines
+  59–89 and 162–215 with the
+  [replacement history](checks/abundances.md#follow-the-changing-populations).
+- At the LINX revision above, see `abundances.py` lines 285–292 and 337–410 for
+  the supplied histories and the call to the weak rates. In `weak_rates.py`
+  lines 235–247 and 550–574, the signs of the chemical potential are opposite
+  for the two directions of the reaction and the thermal tables assume zero
+  asymmetry.
+- [Yanagisawa et al.](https://arxiv.org/pdf/2506.24050#page=16), `main.tex`
+  lines 618–623, describe the effect of the asymmetry on the neutron abundance.
+  We varied the input ourselves, using the abundances above.
+
 ## Readable messages
 
 [When both participants can reply](paths/two_messages.md) ·

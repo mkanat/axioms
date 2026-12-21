@@ -3,9 +3,10 @@
 [What this tests](../cosmology/abundances.md) ·
 [Sources and data locations](../verification.md#light-elements-and-laboratory-gravity)
 
-Use the laboratory apparatus only **after** estimating the expansion rate from
-the elements. A separate reverse test asks how easily extra radiation can change
-the answer.
+For the first comparison use the laboratory apparatus only **after** estimating
+the expansion rate from the elements. We also run the test in reverse for
+[extra radiation](#what-else-can-speed-up-expansion) and
+[changing particle counts](#follow-the-changing-populations).
 
 ## Put the strength in seconds
 
@@ -715,7 +716,7 @@ def sensitivity(data):
 
 
 source = Path(sys.argv[1]).resolve()
-if __name__ == "__main__" and sys.argv[1] != "linx":
+if __name__ == "__main__" and sys.argv[1] not in ("linx", "counts"):
     print("inputs", Y, sY, D, sD)
     if "checks" in sys.argv[2].split(","):
         inspect_rates()
@@ -848,4 +849,507 @@ if __name__ == "__main__" and sys.argv[1] == "linx":
         for net in sys.argv[3:]:
             compare(net)
     sys.exit()
+```
+
+## Follow the changing populations
+
+For [the population test](../cosmology/abundances.md#what-if-the-count-changes)
+keep $w=1$. Use both checkouts above and the same extracted script. Use a fresh
+process for each command.
+
+```sh
+export JAX_PLATFORMS=cpu JAX_ENABLE_X64=True
+python3 "$work/run.py" counts quick "$work/PRyMordial" "$work/LINX"
+python3 "$work/run.py" counts tight "$work/PRyMordial" "$work/LINX"
+python3 "$work/run.py" counts full "$work/PRyMordial"
+```
+
+### Where did the missing photons go?
+
+Use the same expanding volume throughout. Count only the thermal populations in
+each trial unless we explicitly include the small residual charge. Start with a
+rough calculation. Let neutrinos leave thermal contact before any pairs
+disappear. For a relativistic gas at zero chemical potential each fermion state
+contributes $7/8$ as much entropy and $3/4$ as many particles as a photon state
+at the same temperature. These ratios follow by subtracting twice the Bose
+occupation at twice the energy from the Bose occupation at the original energy
+to obtain the Fermi occupation.
+
+There are two photon states, four electron and positron states together, and six
+neutrino and antineutrino states. Use $a$ for the scale of the box. As the pairs
+disappear the electromagnetic entropy in the box stays fixed in this
+approximation. Its coefficient multiplying $(aT)^3$ falls from $2+4(7/8)=11/2$
+to 2 in common units. In units of the final photon number, we started with
+
+$$
+N_\gamma=\frac4{11},\qquad
+N_{e^-}+N_{e^+}=\frac32\frac4{11},\qquad
+N_\nu+N_{\bar\nu}=\frac94\frac4{11}.
+$$
+
+So the early electromagnetic particle count divided by its late value is
+$10/11$. Adding the neutrinos to both gives $19/20$. Perfect conversion of two
+particles into two particles could never give those changes on its own. The
+thermal distributions allow particle creation as well as destruction. The
+calculation below allows for heat transfer to the neutrinos.
+
+### Let the count change the expansion
+
+Use $\ell$ for the end of the calculation at 0.001 MeV. Assume no subsequent
+change of strength for this test. Define $C=N/N_\ell$ and $W=G/G_\ell=C^{-1/2}$.
+Use $\rho$ for the total energy density in the numerical units
+[above](#put-the-strength-in-seconds) and $A_\ell$ for the corresponding late
+coefficient. With the
+[launch comparison](../cosmology/expansion.md#squeeze-a-box) and conserved
+energy, $d(H^2)=A_\ell^2 W\,d\rho$. Thus for the cooling history,
+
+$$
+H^2(T)=A_\ell^2\left[\rho_\ell+
+\int_{\rho_\ell}^{\rho(T)} W\,d\rho\right].
+$$
+
+We assume flat space and a negligible integration constant **at the low
+temperature end** in these units. Simply using $H^2=A_\ell^2 W\rho$ would add a
+term proportional to $\rho\,dW$ in the change of $H^2$. That would test a
+different Rule.
+
+At two neighboring marks the trapezoid calculation just adds
+$A_\ell^2(W_1+W_2)(\rho_2-\rho_1)/2$ to the earlier $H^2$. A forward calculation
+could use the strength at each end directly. We use a late boundary condition to
+infer the earlier rate and divide by the final number to cancel the unknown
+normalization. These are operations by the investigator. No physical Rule is
+being given access to a future mark.
+
+Write $r=T_\nu/T$, $Z=aT/(a_\ell T_\ell)$ and $n=2\zeta(3)/\pi^2$. For the pair
+number density divided by $T^3$ use
+
+$$
+L(T)=\frac{2}{\pi^2}\int_0^\infty
+\frac{v^2\,dv}{\exp\sqrt{v^2+(m_e/T)^2}+1}.
+$$
+
+The entries in the table are proportional to $N$. Divide by the last value of
+the same entry to get $C$.
+
+| Code      | Quantity in the box                        |
+| --------- | ------------------------------------------ |
+| `fixed`   | $1$                                        |
+| `light`   | $Z^3$                                      |
+| `em`      | $Z^3(1+L/n)$                               |
+| `all`     | $Z^3(1+L/n+9r^3/4)$                        |
+| `nu`      | $Z^3(9r^3/4)$                              |
+| `entropy` | $Z^3[3(\rho_p+p_p)/T^4+4\rho_\nu/(r T^4)]$ |
+
+The subscript $p$ denotes the electromagnetic plasma, $\nu$ all three neutrino
+species with antiparticles. The entropy entry is proportional to the sum of the
+two entropies for vanishing chemical potentials. Its change per second, in units
+of $k_B$ for a box of volume $a^3$ in natural units, is $a^3Q(1/T_\nu-1/T)$ for
+heat $Q$ per volume per second going into neutrinos. The change is small. The
+thermal calculation gives $C(10\ \mathrm{MeV})\simeq0.99997$ for this case. The
+last places depend on the pressure tables and the assumption of thermal spectra.
+In particular we approximate the neutrino **number** using a single temperature
+inferred from their energy.
+
+For `negative` count the remaining electrons as well. Approximate their net
+charge magnitude in units of the electron charge by $f=0.877$ per nucleon and
+write $B=f b\,10^{-10}n$. Then
+
+$$
+C_{e^-}\simeq\frac{1+\sqrt{1+(L Z^3/B)^2}}{2}.
+$$
+
+To see this, measure both populations in units of the excess electrons. Their
+difference is one. In the dilute thermal gas the product is the product at zero
+chemical potential, $(LZ^3/2B)^2$, since the two fugacities cancel. At high
+temperature where the gas needn't be dilute, the difference is negligible and we
+use the Fermi integral for the sum. The same approximation for $f$ throughout
+skips neutron conversion. At $b=6$, even replacing $f$ throughout by 0.5 or 1
+gives helium fractions between $3.3\times10^{-6}$ and $5.9\times10^{-6}$. Treat
+the extreme cases as estimates. We haven't modeled the late ionization history,
+possible new particles, or changes in the reaction physics.
+
+### Evolve both temperatures
+
+Use $x=\log(10/T)$ with $T$ in MeV, $u=\log r$, $y=\log(aT/(a_iT_i))$,
+$U=T(d\rho_p/dT)/T^4$, $V=3(\rho_p+p_p)/T^4$, $R=\rho_\nu/T^4=(7\pi^2/40)r^4$
+and $q=Q/(HT^4)$. The two energy equations have sources $-Q$ and $Q$. With
+primes taken in $x$ they give
+
+$$
+D_a=\frac{d\log a}{dx}=\frac{U}{V+q},\qquad
+u'=1-D_a+\frac{D_a q}{4R},\qquad y'=D_a-1,\qquad t'=\frac{D_a}{H}.
+$$
+
+In the collision terms with a common neutrino temperature,
+$Q/T^4=J(T)(1-r^9)+K(T)r^4(1-r)$. Evaluate the functions at $r=0,1/2$ to get the
+coefficients and check them at $r=0.8$. Use Gaussian quadrature for the
+electrons from 0 to 50 in momentum divided by temperature. Use the
+[tabulated pressure corrections and collision rates](../verification.md#changing-particle-populations)
+from PRyMordial.
+
+Starting with $r=1$, $y=0$ at 10 MeV, integrate forward with an estimate of $H$,
+then recompute $H$ from the low temperature end. Repeat until the largest
+fractional change in $H$ on the grid falls below $2\times10^{-7}$. The starting
+value of $t$ just chooses the origin for the elapsed intervals.
+
+```python
+from scipy.interpolate import CubicSpline
+from scipy.special import roots_legendre, zeta
+from scipy.optimize import brentq
+
+
+def setup_count(work):
+    main = work / "PRyM/PRyM_main.py"
+    s = main.read_text()
+    i = s.index("        # Expansion rate from Friedmann")
+    j = s.index("        # Interpolation of Tnu(T)", i)
+    s = s[:i] + "        t_vec,Tg_vec,Tnu_vec,scale = PRyMini.history\n" + s[j:]
+    i = s.index("        # Non-instantaneous decoupling effects on the entropy")
+    j = s.index("        a_of_T_vec = np.vectorize(a_of_T)", i)
+    s = (
+        s[:i]
+        + """        lnalnT=interp1d(np.log(Tg_vec),np.log(scale),bounds_error=False,fill_value="extrapolate")
+        def a_of_T(T):
+            return np.exp(lnalnT(np.log(T)))
+"""
+        + s[j:]
+    )
+    main.write_text(s)
+
+
+def plasma(p, n, nodes):
+    import PRyM.PRyM_thermo as t
+
+    # Temperatures in MeV. Tabulate densities divided by T^4.
+    assert (
+        sha256(Path(t.__file__).read_bytes()).hexdigest()
+        == "31d593fbacfea1bb82e153c464bf9c604509b7e341530374e16a708c24b71251"
+    )
+    grid = np.linspace(0, np.log(10000.0), n)
+    T = 10 * np.exp(-grid)
+    T[0], T[-1] = 10.0, 0.001
+    u, v = roots_legendre(nodes)
+    u = 25 * (1 + u)
+    v *= 25 * 2 / pi**2 * u**2
+    E = np.hypot(u, (p.me / T)[:, None])
+    F = np.exp(-E) / (1 + np.exp(-E))
+    number = F @ v
+    rho = (F * E) @ v
+    pres = (F / E) @ (u * u * v) / 3
+    deriv = (E**2 * F * (1 - F)) @ v
+    corr = T * t.dPdT(T) / T**4
+    phot = pi**2 / 15
+    density = phot + rho + corr - t.PofT(T) / T**4
+    capacity = 4 * phot + deriv + t.d2PdT2(T) / T**2
+    inertia = 4 * phot + 3 * (rho + pres + corr)
+
+    def heat(z):
+        w = T * z
+        return (t.delta_rho_nue(T, w, w) + 2 * t.delta_rho_numu(T, w, w)) / T**4
+
+    ann = heat(0.0)
+    scattering = 32 * (heat(0.5) - (1 - 0.5**9) * ann)
+    np.testing.assert_allclose(
+        heat(0.8),
+        (1 - 0.8**9) * ann + 0.8**4 * (1 - 0.8) * scattering,
+        rtol=1.0e-12,
+        atol=1.0e-18,
+    )
+    parts = np.array([capacity, inertia, ann, scattering])
+    return grid, T, number, density, parts
+
+
+def rates_history(p, n=1801, nodes=112):
+    grid, T, number, density, parts = plasma(p, n, nodes)
+    nu = 7 * pi**2 / 40
+
+    def solve(A, b, power, what, charge=0.877):
+        # First estimate of H(T)
+        H = A * np.sqrt(density + nu) * T**2
+        for _ in range(30):
+            tab = CubicSpline(grid, np.stack([*parts, np.log(H)], axis=-1))
+
+            def rhs(x, y):
+                U, V, J, K, logH = tab(x)
+                u = y[0]
+                nuHeat = (
+                    -J * np.expm1(9 * u) - K * np.exp(4 * u) * np.expm1(u)
+                ) * np.exp(-logH)
+                d = U / (V + nuHeat)
+                return (
+                    1 - d + d * nuHeat / (4 * nu * np.exp(4 * u)),
+                    d - 1,
+                    d * np.exp(-logH),
+                )
+
+            sol = solve_ivp(
+                rhs,
+                (0, grid[-1]),
+                [0.0, 0.0, 0.5 / H[0]],
+                t_eval=grid,
+                method="LSODA",
+                rtol=1.0e-9,
+                atol=1.0e-12,
+            )
+            if not sol.success:
+                raise ValueError(sol.message)
+            u, y, time = sol.y
+            ratio = np.exp(u)
+            z = np.exp(y - y[-1])
+            rho = (density + nu * ratio**4) * T**4
+            ng = 2 * zeta(3) / pi**2
+            if what == "fixed":
+                count = np.ones_like(z)
+            elif what == "negative":
+                thermal = number * z**3 / (charge * b * 1.0e-10 * ng)
+                count = (1 + np.hypot(1.0, thermal)) / 2
+            else:
+                total = {
+                    "light": np.ones_like(z),
+                    "em": 1 + number / ng,
+                    "all": 1 + number / ng + 2.25 * ratio**3,
+                    "nu": 2.25 * ratio**3,
+                    "entropy": parts[1] + 4 * nu * ratio**3,
+                }[what]
+                count = z**3 * total / total[-1]
+            weight = count ** (-power)
+            assert np.all(np.diff(rho) < 0)
+            area = (weight[:-1] + weight[1:]) * (-np.diff(rho)) / 2
+            s = np.r_[np.cumsum(area[::-1])[::-1] + rho[-1], rho[-1]]
+            new = A * np.sqrt(s)
+            err = np.max(abs(new / H - 1))
+            if err < 2e-7:
+                scale = p.T0CMB / p.MeV_to_Kelvin * z / T
+                assert np.all(np.diff(time) > 0)
+                if what == "fixed":
+                    np.testing.assert_allclose(s, rho, rtol=1.0e-12)
+
+                def at(x, values):
+                    return np.interp(np.log(10 / x), grid, values)
+
+                info = (
+                    count[0],
+                    at(0.75, weight),
+                    at(0.075, time) - at(0.75, time),
+                    ratio[-1],
+                )
+                return (time, T, ratio * T, scale), np.asarray(info)
+            H = new
+        raise ValueError("history did not settle", err)
+
+    return solve
+```
+
+### Compare reaction calculations
+
+Pass this history to LINX. Fix $10^{11}G_\ell=6.674$ in SI units, solve for $b$
+from deuterium and read off $Y$. The middle time column gives the duration of
+cooling from 0.75 to 0.075 MeV. The last two columns repeat the calculation
+without the laboratory input, fitting $A_\ell,b$ to the elements.
+
+| Case                     | $W$ at 0.75 MeV | Seconds | $b$ from D |     $Y$ | $b$ from both | 2014 phase in radians |
+| ------------------------ | --------------: | ------: | ---------: | ------: | ------------: | --------------------: |
+| Fixed                    |               1 |  226.75 |      5.996 | 0.24669 |         5.961 |                0.5254 |
+| Photons                  |           1.630 |  215.85 |      6.238 | 0.27512 |         5.207 |                0.3935 |
+| With charged pairs       |           1.057 |  222.21 |      6.042 | 0.25187 |         5.813 |                0.4974 |
+| With pairs and neutrinos |           1.030 |  224.32 |      6.021 | 0.24945 |         5.882 |                0.5103 |
+| Neutrinos alone          |          1.0006 |  226.75 |      5.997 | 0.24671 |         5.961 |                0.5253 |
+| Entropy                  |         1.00001 |  226.75 |      5.996 | 0.24669 |         5.961 |                0.5254 |
+
+For `negative` there is no fit on our grid. At $b=6$ the three numbers are
+$W(0.75)=0.000044$, $Y=0.0000053$ and $10^5\,\mathrm{D/H}=0.0061$. All eleven
+trials give $Y<0.000016$ and $10^5\,\mathrm{D/H}<0.044$. This grid doesn't test
+arbitrarily large matter densities.
+
+The `tight` run uses 3,601 temperatures, 192 quadrature nodes, 300 weak rate
+samples and network tolerance $2\times10^{-8}$. Reducing these to 1,801, 112,
+150 and $10^{-7}$ moves $Y$ by less than 0.00009 for the six rows. In `full`
+give the same histories to the larger PRyMordial network at nearby specified
+values of $b$. It returns $Y=0.24670,0.27513,
+0.25187,0.24945,0.24672,0.24670$ and $10^5\,\mathrm{D/H}$ near 2.531. For
+`negative` it gives 0.0000052 and 0.0063. The thermal corrections to the weak
+rates use the standard tables in both runs. Agreement checks the nuclear
+response to a shared history. The thermal history and the input physics can have
+errors in common.
+
+### Change the neutron supply
+
+For the first four rows refit $b$ after raising the deuterium estimate by one
+quoted error. Then return to the original deuterium and raise the neutron
+lifetime from 878.3 to 878.7 seconds. Combine the two changes in $Y$ in
+quadrature with the observational error. We get about 0.00132 in each case. The
+four differences in those units are 0.70, 22.2, 4.6 and 2.8. Using the
+alternative helium estimate $0.2402\pm0.0040$ gives differences of 1.6, 8.7, 2.9
+and 2.3 in units of that observational error alone. These omit uncertainty in
+the nuclear rates, assumptions about the initial populations and common errors
+in inferring the primordial composition.
+
+Now let the weak rates depend on an electron neutrino chemical potential
+$\xi=\mu_{\nu_e}/T_\nu$ as in
+[LINX](../verification.md#changing-particle-populations). At fixed late strength
+fit $\xi,b$ to the same two abundances. The four values of $\xi$ are about
+0.004, 0.116, 0.025 and 0.015. This varies only neutron and proton conversion.
+We leave the thermal corrections and the background distribution used for the
+expansion, heat transfer and counts at $\xi=0$. For thermal spectra the sum of
+neutrino and antineutrino energies is even in $\xi$. This is a sensitivity
+check, particularly limited for the largest shift. No independent asymmetry has
+been measured here.
+
+### Count the whole population
+
+For the two nearly steady choices, apply $G_\ell=\hbar c/(m_e^2\sqrt{N_\ell})$.
+Ignore any common energy increment per Entity. Count the relic population in the
+[same ball as before](#two-electron-tests). The thermal photon count is at least
+$6.37\times10^{88}$. For the temperature ratio $r_\ell\simeq0.71639$ the relic
+neutrino and antineutrino number per photon is $9r_\ell^3/4$. The radiation
+entropy per photon in units of $k_B$ is
+
+$$
+\frac{2\pi^4}{45\zeta(3)}\left(1+\frac{21}8 r_\ell^3\right).
+$$
+
+Use the distributions at the end of pair conversion, assuming that the counts or
+entropy in the same expanding volume have survived. This gives 0.827 and 7.08
+per photon, respectively. Inserting the two minimum totals bounds
+$10^{11}G_\ell$ above by 16.60 and 5.68. Equating the result to the strength
+inferred from the elements alone would require equivalent radii of 19,960 and
+9,758 Mpc. The second is below the assumed 10,800 Mpc. The entropy test depends
+on taking one unit of $k_B$ as one contribution. A different conversion would
+change the test.
+
+```python
+def linx_solver(p, get, tight):
+    import jax.numpy as jnp
+    from linx.abundances import AbundanceModel
+    from linx.nuclear import NuclearRates
+    from linx import const
+
+    network = AbundanceModel(
+        NuclearRates(nuclear_net="key_recommended"),
+        rtol=2e-8 if tight else 1e-7,
+        max_steps=32768,
+        sampling_nTOp=300 if tight else 150,
+    )
+
+    @cache
+    def solve(A, b, what, power=0.5, tau=878.3, xi=0.0, charge=0.877):
+        (t, T, v, a), _ = get(A, b if what == "negative" else 6.0, power, what, charge)
+        a = a * float(const.T0CMB) / (p.T0CMB / p.MeV_to_Kelvin)
+        x = jnp.zeros(T.shape)
+        y = network(
+            jnp.array((pi**2 / 15) * T**4),
+            jnp.array((7 * pi**2 / 120) * v**4),
+            x,
+            x,
+            t_vec=jnp.array(t),
+            a_vec=jnp.array(a),
+            eta_fac=jnp.asarray(float(b)),
+            tau_n_fac=jnp.asarray(tau / const.tau_n),
+            xi_nu=jnp.asarray(float(xi)),
+        )
+        out = np.array([4 * y[5], y[2] / y[1] * 1e5], float)
+        assert np.all(out > 0), y
+        assert abs(float(y @ jnp.array([1, 1, 2, 3, 3, 4, 7, 7])) - 1) < 1.0e-6
+        return out
+
+    return solve
+
+
+def late_count(name, A, ratio):
+    # A converted to a strength from the elements. Invert the phase rule.
+    c, hb, kb = 299792458, 6.62607015e-34 / (2 * pi), 1.380649e-23
+    mpc = 1.0e6 * 149597870700 * 648000 / pi
+    phase_scale = hb * c / 9.1093837139e-31**2
+    n = 2 * zeta(3) / pi**2 * (kb * 2.72548 / (hb * c)) ** 3
+    per_photon = {
+        "nu": 2.25 * ratio**3,
+        "entropy": 2 * pi**4 / (45 * zeta(3)) * (1 + 21 / 8 * ratio**3),
+    }[name]
+    total = n * per_photon * (4 * pi / 3) * (10800 * mpc) ** 3
+    limit = phase_scale / sqrt(total)
+    required = 10800 * (limit / (strength(A)[1] * 1.0e-11)) ** (2 / 3)
+    print("per photon, total, G limit, radius", per_photon, total, limit, required)
+
+
+def solve_counts(run, get):
+    lab = sqrt(6.674 / strength(1)[1])
+
+    def fitted(f, start):
+        def residual(z):
+            return (f(*z) - [Y, D]) / sigma
+
+        result = root(residual, start, options={"eps": 2.0e-5, "xtol": 1.0e-6})
+        assert abs(residual(result.x)).max() < 0.01, (result.x, result.message)
+        return result.x
+
+    for name in ["fixed", "light", "em", "all", "nu", "entropy"]:
+
+        def predict(b, tau=878.3):
+            return run(lab, b, name, tau=tau)
+
+        def match(d, tau=878.3):
+            b = brentq(lambda b: predict(b, tau)[1] - d, 4.0, 9.0, xtol=1.0e-5)
+            return b, predict(b, tau)[0]
+
+        b, y = match(D)
+        _, info = get(lab, 6.0, 0.5, name)
+        print("laboratory", name, info[:3], b, y, flush=True)
+        A, b2 = fitted(lambda A, b: run(A, b, name), (0.35, 6.0))
+        print("elements", name, A, b2, strength(A)[1], 4.09055 * A * A)
+        if name in ("nu", "entropy"):
+            _, answer = get(A, 6.0, 0.5, name)
+            late_count(name, A, answer[3])
+        if name in ("fixed", "light", "em", "all"):
+            dy = match(D + sD)[1] - y
+            dt = match(D, 878.7)[1] - y
+            sy = sqrt(sY**2 + dt**2 + dy**2)
+            print("differences", name, dy, dt, sy, (y - Y) / sy, (y - 0.2402) / 0.004)
+            print(
+                "weak rates",
+                name,
+                fitted(lambda xi, b: run(lab, b, name, xi=xi), (0.0, b)),
+            )
+    for b in (6.0, 1.0, 2.0, 3.0, 4.0, 5.0, 7.0, 8.0, 12.0, 0.5, 0.1):
+        _, info = get(lab, b, 0.5, "negative")
+        print("negative", b, info[:3], run(lab, b, "negative"))
+    for charge in (0.5, 1.0):
+        print("charge per nucleon", charge, run(lab, 6.0, "negative", charge=charge))
+
+
+def counts(mode, src, lsrc=None):
+    tight = mode != "quick"
+    n, nodes = (3601, 192) if tight else (1801, 112)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        prepare(src, work, "fit")
+        if mode == "full":
+            setup_count(work)
+        else:
+            prepare_lin(work, lsrc)
+        with chdir(work):
+            import PRyM.PRyM_init as p
+
+            p.numba_flag = False
+            get = cache(rates_history(p, n, nodes))
+            if mode != "full":
+                solve_counts(linx_solver(p, get, tight), get)
+                return
+            run = model("radau", 2967)
+            lab = sqrt(6.674 / strength(1)[1])
+            for name, b in [
+                ("fixed", 5.999),
+                ("light", 6.240),
+                ("em", 6.044),
+                ("all", 6.023),
+                ("nu", 5.999),
+                ("entropy", 5.999),
+                ("negative", 6.0),
+            ]:
+                p.history, info = get(lab, b, 0.5, name)
+                run.cache_clear()
+                print("full", name, b, info, run(lab, b)[:2], flush=True)
+
+
+if __name__ == "__main__" and sys.argv[1] == "counts":
+    counts(sys.argv[2], *(Path(f).resolve() for f in sys.argv[3:]))
 ```

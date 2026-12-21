@@ -176,9 +176,114 @@ their surfaces. If the stars kept their original lithium there, all three rows
 fail. [Stellar destruction](https://arxiv.org/abs/2601.22239) could change that
 comparison. Changing the photon weight here hardly affects it.
 
+## What if the count changes?
+
+Imagine a uniform gas of freely traveling photons in an expanding universe.
+Follow a box that expands with it. Each photon loses energy while the average
+number of photons in the box stays the same.
+[Hutchison's Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1199-L1205)
+makes this distinction for thermal light. Now go back to when much of the light
+could turn into electrons and positrons and back again. **Which number should
+the Observer use at the new present?**
+
+Try the
+[equal squares proposal](../strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe).
+Each of $N$ things contributes the same squared fraction of one. Suppose the
+fraction before squaring is proportional to the strength of gravity. Four times
+as many things would make gravity half as strong. Keep the masses and other
+material standards fixed. Writing $\ell$ for a late reading after the pairs are
+gone gives
+
+$$
+\frac{G}{G_\ell}=\sqrt{\frac{N_\ell}{N}}.
+$$
+
+In a uniform universe the **ratio** is the same in a representative expanding
+box and in the whole universe. We can test the change without knowing the size
+of the universe. Keep all the energy in the source, including light. Now we are
+changing the strength with which **everything** pulls.
+
+### Count the electrons
+
+Count every negative electron, including those in pairs. At a temperature of 10
+MeV and $b=6$ we get over **500 million** electrons for every one left
+afterwards. Gravity would be very weak. Cooling from 0.75 to 0.075 MeV takes
+about 7,700 seconds instead of 227. Almost all the neutrons that could have gone
+into helium disappear first.
+
+Set the late strength from the laboratory. The predicted helium fraction at
+$b=6$ is about $0.000005$ against the estimate $0.246$. We tried eleven values
+of $b$ between 0.1 and 12. None came close to either the helium or the deuterium
+estimate. **Drop this version** for the cases tested. This says nothing against
+counting Entities that survive the conversion of pairs to light.
+
+### Count what comes out too
+
+One electron and one positron can turn into two photons. That particular Change
+keeps the total number of particles fixed. There are
+[other outcomes](../strength/counting_ions.md#can-we-keep-the-count-through-a-collision).
+In a hot gas, keeping the energy balanced still lets the number change.
+
+For each choice, use the laboratory strength after the reactions and adjust $b$
+to get the measured deuterium. Then predict helium. For the last column start
+over. Use **both elements** to determine the late strength, with no laboratory
+gravity input. The early and late counts are taken at 10 MeV and 0.001 MeV.
+
+| What counts                                | Early number per 100 left | Predicted helium | $10^{11}G_\ell$ from the elements in SI units |
+| ------------------------------------------ | ------------------------: | ---------------: | --------------------------------------------: |
+| Any fixed population                       |                       100 |           24.67% |                                          6.61 |
+| Thermal photons                            |                      36.6 |           27.51% |                                          4.95 |
+| Photons, electrons and positrons           |                      91.5 |           25.19% |                                          6.26 |
+| All three plus neutrinos and antineutrinos |                      95.1 |           24.94% |                                          6.42 |
+| Neutrinos and antineutrinos alone          |                      99.6 |           24.67% |                                          6.61 |
+
+Compare **$24.58\pm0.13$%** and **$6.67$**. The two comparisons use the same
+evidence in opposite directions. Photons alone miss badly. Including the charged
+pairs helps. Including the neutrinos too puts the difference at about 2.8 times
+our limited estimate of the helium error.
+
+How decisive is that last difference? An
+[imbalance between neutrinos and antineutrinos](https://arxiv.org/pdf/2506.24050#page=16)
+can change how many neutrons we start with. Allowing an
+[asymmetry parameter of 0.015](../checks/abundances.md#change-the-neutron-supply)
+in the conversion rates lets the mixture of all five populations fit both
+elements. We have no derivation of that input. The data give us a preference
+under explicit assumptions, with little power to tell a fixed count from a count
+of neutrinos alone.
+
+### Does a nearly steady count give the right strength?
+
+Try the
+[phase of one electron pair](../strength/counting_ions.md#would-another-comparison-give-us-room)
+as our fraction. This is a further proposed Rule,
+
+$$
+N\left(\frac{G m_e^2}{\hbar c}\right)^2=1.
+$$
+
+Try two quantities that hardly change as the gas cools. Assume the relic
+populations survive and use the same
+[minimum volume](../checks/supernovae.md#from-a-count-to-a-radio-prediction) as
+for the radio test, a distinct flat ball of radius 10,800 Mpc at today's scale.
+
+- **Thermal entropy** in units of $k_B$ is a numerical measure of the gas, with
+  no established interpretation as a count of Entities. Even that much space
+  contains enough to give $10^{11}G_\ell\le5.68$. The elements require about
+  6.61. This choice fails the size test despite passing the change test.
+- **Relic neutrinos and antineutrinos** would need a total volume equivalent to
+  a ball of radius about 20,000 Mpc. That is above our lower bound. We got the
+  required volume by using a gravity experiment. We have no independent
+  measurement of the total to put into the equation.
+
+These calculations concern a uniform expanding gas. A strength that changes
+everywhere together also has to work
+[where the matter is uneven](../checks/distances.md#test-a-strength-that-follows-the-expansion).
+
+[Check the changing counts](../checks/abundances.md#follow-the-changing-populations)
+
 ## What did we learn about the tick?
 
-The
+Go back to the fixed strength and count photon energy once. The
 [strength equation](../strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one)
 measures the product
 

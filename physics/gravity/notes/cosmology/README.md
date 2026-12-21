@@ -8,6 +8,10 @@
 nuclei formed. Use it to predict the pull of tungsten on rubidium and of one
 gold sphere on another. The answer depends on how light contributes to gravity.
 
+[What if the count changes?](abundances.md#what-if-the-count-changes) Test a
+strength set by counting particles while electrons and positrons turn into
+light.
+
 [Can the expansion set the strength at each present?](expansion.md#could-the-expansion-set-the-strength-at-each-present)
 Four galaxy survey readings test the idea even if we let space curve.
 

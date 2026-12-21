@@ -684,9 +684,12 @@ laboratory gravity enters either side.
 
 Even reducing 5.97 to 5.7 and allowing only one electron per two nucleons gives
 a ceiling of $3.55\times10^{-11}$. These are sensitivity tests. We still need
-the volume assumption and the reaction and expansion models. Counting electron
-and positron pairs as they appear and disappear would also require recalculating
-the reactions with a changing strength.
+the volume assumption and the reaction and expansion models.
+
+Now
+[count the electrons in temporary pairs too](../cosmology/abundances.md#count-the-electrons).
+Recalculating the expansion and the reactions with that changing count gives
+almost no helium. That test works without the volume assumption.
 
 [Reproduce both counts](../checks/abundances.md#two-electron-tests)
 

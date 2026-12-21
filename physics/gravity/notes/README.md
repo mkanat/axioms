@@ -107,7 +107,9 @@ still needs a prediction of the beam's vibration.
    [fixed electron count](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
    runs into trouble with radio observations and with
    [the abundances](strength/source_strength.md#count-them-from-the-elements)
-   under different assumptions.
+   under different assumptions. If we
+   [count the electrons in temporary pairs too](cosmology/abundances.md#count-the-electrons),
+   we get almost no helium. Counting neutrinos leaves the total volume unknown.
 2. **Account for one body's own wave.** We can
    [balance both bodies in a weak encounter](propagation/moving_pull.md#what-if-both-bodies-are-falling).
    For
