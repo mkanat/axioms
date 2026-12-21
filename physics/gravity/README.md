@@ -38,6 +38,10 @@
 [Taking a ruler from the early universe to nearby stars](notes/two_distances.md)
 · [How much can changing the expansion history fix?](notes/distance_bound.md)
 
+[Are galaxies still being pulled?](notes/lasting_pull.md) ·
+[Do light and matter measure the same pull?](notes/light_and_motion.md) ·
+[The growth of structure](notes/growing_structure.md)
+
 ### Earlier proposals and experiments
 
 [What if the pair is compared with its own past?](notes/round_trip.md) ·

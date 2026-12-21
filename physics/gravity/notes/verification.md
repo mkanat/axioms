@@ -722,6 +722,50 @@ of the preprint metadata. We checked the titles and bylines, protected the
 proper names and restored the accent in Painlevé. The echo inversion and finite
 record arguments are our calculations.
 
+## Galaxy motions and light
+
+[Do the galaxies coast?](lasting_pull.md) ·
+[Light and motion](light_and_motion.md) · [Amplitude](growing_structure.md) ·
+[Coasting checks](checks/coasting.md) ·
+[Data and growth checks](checks/growth.md)
+
+| Paper                                                               | What we checked                                                                                                  | Location in the source                                                                                                                                                                                                     |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Amendola et al.](https://doi.org/10.1103/PhysRevD.89.063538)       | How the change in the growth rate and the ratio of lensing to velocities measure the relation between potentials | [Source](https://arxiv.org/src/1311.4765), `observing-eta68-final2.tex`, lines 183–211. We integrate the relation with our sign convention.                                                                                |
+| [Rauhut et al.](https://doi.org/10.33232/001c.145197)               | DESI and three lensing surveys, both estimators and the shared velocity inputs                                   | [Source](https://arxiv.org/src/2507.16098), `main.tex`, lines 634–639, 668–684 and 741. Used [Figure 7 data](https://doi.org/10.5281/zenodo.15726063).                                                                     |
+| [Wenzl et al.](https://doi.org/10.1103/PhysRevD.111.043535)         | ACT and Planck lensing with two BOSS samples                                                                     | [Source](https://arxiv.org/src/2405.12795), `E_G_ACT_SDSS.tex`, lines 1013–1016 and 1089–1092                                                                                                                              |
+| [Alam et al. on DR12](https://doi.org/10.1093/mnras/stx721)         | Fiducial sound horizon and consensus motions                                                                     | [Source](https://arxiv.org/src/1607.03155), `combining_measurements.tex`, lines 18–62                                                                                                                                      |
+| [Alam et al. on DR16](https://doi.org/10.1103/PhysRevD.103.083533)  | Combined growth values by sample                                                                                 | [Source](https://arxiv.org/src/2007.08991), `final_cosmology.tex`, lines 1550–1573. We used the [numerical covariances](https://github.com/CobayaSampler/bao_data/tree/b7b8a36e9bccb063081f811f323cada21ab5fbdd).          |
+| [Adame et al.](https://doi.org/10.1088/1475-7516/2025/09/008)       | DESI DR1 scaled growth, acoustic distances, joint errors and template                                            | [Source](https://arxiv.org/src/2411.12021), `methods.tex` lines 97–107, `results.tex` lines 35 and 50–52, `appendix.tex` lines 4–329 and 391–413                                                                           |
+| [Abbott et al.](https://arxiv.org/abs/2601.14559)                   | DES Y6 clustering and lensing amplitude, and comparisons to primary radiation in one, two and all parameters     | [Source](https://arxiv.org/src/2601.14559), `main.tex`, lines 822–862 and 1290–1292. Used the [public chains](https://des.ncsa.illinois.edu/releases/y6a2/Y6key-products).                                                 |
+| [Hou et al.](https://doi.org/10.1093/mnras/staa3234)                | Individual configuration-space and combined quasar distance, growth and covariance in both distance conventions  | [Source](https://arxiv.org/src/2007.08998), `eboss_paper.tex`, lines 750–756, 795–804, 918–935 and 1234–1250                                                                                                               |
+| [Neveux et al.](https://doi.org/10.1093/mnras/staa2780)             | Fourier and configuration-space results and systematic uncertainties                                             | [Source](https://arxiv.org/src/2007.08999), `dr16-ps.tex`, lines 924–925, 959–962 and 984–988. The preprint abstract drops the leading one in the combined radial distance. The table, conclusion and released file agree. |
+| [Chudaykin and Ivanov](https://doi.org/10.1103/PhysRevD.107.043518) | Alternative quasar spectrum fit and sensitivity to analysis choices                                              | [Source](https://arxiv.org/src/2210.17044), `main.tex`, lines 1030–1055 and 1120                                                                                                                                           |
+| [Mu et al.](https://arxiv.org/abs/2606.28790)                       | Broad redshift range and comparison of two weighting schemes                                                     | [Source](https://arxiv.org/src/2606.28790), `draft.tex`, lines 70 and 408–425                                                                                                                                              |
+| [Zhang et al.](https://doi.org/10.1093/mnras/staa3672)              | Quasar and microwave lensing ratio using simulated and jackknife errors                                          | [Source](https://arxiv.org/src/2007.12607), `eg_qsoxcmb.tex`, lines 216–217, 236–241, 524 and 566–576                                                                                                                      |
+| [Lewis, Challinor and Lasenby](https://doi.org/10.1086/309179)      | Line-of-sight code and numerical framework                                                                       | [Source](https://arxiv.org/src/astro-ph/9911177), `closed_paper_emapj.tex`, lines 387–397. Used the [CAMB variable definitions](https://camb.readthedocs.io/en/latest/transfer_variables.html).                            |
+
+For these thirteen papers the searches used INSPIRE-HEP, Scholar, Crossref,
+DataCite and arXiv in that order. Scholar returned no usable records. Crossref
+was silent for Abbott and Mu. The other indexes answered. Paperclip returned
+numbered text except that Adame was one line short. Complete arXiv sources were
+available for all. Oxford returned 403 for DR12, Hou and Neveux. Durham returned
+403 for Adame and Hou. The APS URL for DR16 yielded no PDF. In each case the
+arXiv copy worked. We skipped further full-text searches. A guessed SDSS archive
+path returned 404. We checked the public Cobaya vectors against the papers and
+verified the six files against the cited revision. The nonlinear DES chain timed
+out on full downloads. A resumed copy matched the server's size and multipart
+ETag and had a complete end record.
+
+We checked titles and bylines. The bibliography shortens the long lists to the
+first author and collaborators. We retained all the names on the Zhang paper,
+restoring initial punctuation. We corrected the collaboration names and
+initials, the leading articles for Wenzl and DR16, the math in $E_G$ and the
+redshift, and the capitalization of survey names. The journal title for Lewis
+spells out the two abbreviations used in the preprint. We use the existing
+Planck and DESI DR2 records from
+[the earlier distance comparison](#galaxy-profiles-expansion-and-stellar-distances).
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
