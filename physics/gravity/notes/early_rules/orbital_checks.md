@@ -5,10 +5,10 @@
 
 _Research notes, December 20, 2026_
 
-Run each block independently with Python 3. The first uses published timing
-parameters. The other two work in counts, ruler gaps and ticks, with
-illustrative starting orbits. Their checks concern the derivations. They do not
-reproduce any fit to pulsar observations.
+For [Venus and Mars](#which-pairs-get-through) use the last block with the
+linked images and data. Run the first three blocks independently with Python 3.
+They check the comparisons with pulsar timing and illustrative orbits. They do
+not reproduce any fit to pulse arrivals.
 
 ## Comparing the timing measurements
 
@@ -210,4 +210,455 @@ for e in (0.08778, 0.617):
         print("records", e, a, orbit("records", 2, a, e))
     for a in (10**6, 10**8):
         print("continue", e, a, orbit("continue", a**2 // 10, a, e))
+```
+
+## Which pairs get through?
+
+For the [planetary test](existing_experiments.md#can-one-planet-screen-another)
+use ten groups consisting of the Sun, the eight planetary systems and the Pluto
+system. Include the Moon with Earth. Take the arithmetic mean of the individual
+material positions in a group, just as in
+[the original paper](../../../gravity_from_similarity.md#7-how-much-inertia-does-a-pair-have).
+Use one fixed orientation and length scale from tick to tick.
+
+Take rightward to mean the direction of $(1,-24,-12)$ in the equatorial axes of
+the JPL file. Let $e$ be its unit vector. We searched dates and directions in
+the fitted orbits to find a case where there would be a large difference. In
+particular we looked for two planets whose allowed pulls have opposite signs
+along one direction. We chose the intervals after checking the coverage of the
+camera. These are exploratory measurements.
+
+Here are the **assumed regions** at each tick. Take the nearest three-hour node
+in the program below. Throughout that node's interval put each member of a group
+within a ball around the corresponding DE440s reference position at the node.
+
+| Group                                          | Radius of allowed ball in astronomical units |
+| ---------------------------------------------- | -------------------------------------------: |
+| Sun and Earth system, each                     |                                         0.02 |
+| Mercury                                        |                                        0.003 |
+| Venus                                          |                                        0.004 |
+| Mars system                                    |                                         0.05 |
+| Each of the four giant planets with its system |                                          0.2 |
+| Pluto system                                   |                                         0.03 |
+
+The balls allow for both physical extent and motion away from a reference
+position. Assigning them for **the whole interval** is a hypothesis. The photos
+alone give no such bound on every intermediate position. These are bounds to
+test a proposal. None enters the force Rule.
+
+For any two balls take the center distance plus and minus the sum of radii as
+upper and lower limits. If $e$ gives the desired sign even allowing for the
+radii, keep that sign. Otherwise find a third group such that both upper limits
+on the two shorter distances are strictly below the lower limit on the long one.
+Here is every case requiring the second test.
+
+| Target | Other group | Intervening group for the full interval |
+| ------ | ----------- | --------------------------------------- |
+| Venus  | Sun         | Mercury                                 |
+| Venus  | Earth       | Sun                                     |
+| Venus  | Saturn      | Mars                                    |
+| Mars   | Earth       | Mercury                                 |
+| Mars   | Jupiter     | Earth                                   |
+| Mars   | Uranus      | Jupiter                                 |
+| Mars   | Neptune     | Uranus                                  |
+| Mars   | Pluto       | Jupiter                                 |
+
+The smallest remaining distance margin for an intervening group is over 0.14
+astronomical units. The smallest remaining margin for a direct sign is over
+0.0013, for Mercury pulling Venus. These margins already allow for the balls.
+
+## How many halvings suffice?
+
+Fix one receiving Entity. For a screened group list its members in increasing
+order of distance from the receiver. Put ties together. Let $B$ bound the size
+of any tie, counting a lone member as one. Every member of a strictly earlier
+distance group counts against the later pair. We used here that the diameter of
+the source group is less than its distance from the receiver, checked for each
+of the eight rows.
+
+Let $K$ be the number of Entities in the intervening group. In distance group
+$j$, starting with zero, there must be at least $K+j$ halvings after the initial
+quarter. With $L=100$ astronomical units bounding every separation in the test,
+the sum of the magnitudes of the changes of step from this source is at most
+
+$$
+\sum_{j=0}^{m-1}\frac{BL}{2^{2+K+j}}
+\le \frac{BL}{2^{1+K}} .
+$$
+
+The receiver needn't perform this estimate. It is a bound on the finite
+contributions to the original Rule. The same upper limit holds on averaging over
+all members of the receiving group.
+
+Use $B\,2^{-K}\le 2^{-400}$ in each screened case. For example $400$ intervening
+Entities suffice with no ties. With up to $2^{100}$ tied at an exact distance,
+$500$ suffice. This leaves both the total counts and the counts inside
+individual atoms free. Neither the tie sizes nor a conversion of kilograms to
+Entities were measured in this test.
+
+For the Planck tick hypothesis take a lower bound $\tau\ge5\times10^{-44}$
+seconds. As in the [ruler test](../strength/ruler_limit.md), this uses the
+conventional value of a tick to test a Rule. There is no minimum spatial gap.
+Even charging all 18 external contributions to Venus and Mars at this upper
+bound gives an adverse relative acceleration of at most
+$18L/(2^{401}\tau^2)<2.1\times10^{-20}$ meters per second squared. The example
+count condition was chosen to make even that very short tick harmless. No
+experiment here measures a count of 400.
+
+Write $z$ for the projected position of Mars minus that of Venus. Internal
+contributions cancel in each average. Unscreened terms of the checked signs
+decrease the second difference. Thus $\Delta^2z\le b$ per tick, where
+$b=18L/2^{401}$. Summing the change of first difference over $n$ steps and then
+comparing the two $n$-step intervals gives
+
+$$
+z_{2n}-2z_n+z_0\le n^2 b.
+$$
+
+For $n\tau=9.5$ days the right side is under $1.5\times10^{-8}$ meters. Any
+common acceleration cancels from this comparison. An additional **differential**
+acceleration would matter. [Bend.lean](../checks/Bend.lean) checks the finite
+sum and the step inequality, and the measurement inequalities below, given their
+hypotheses.
+
+```sh
+cd space/lean/ReasonSpace
+lake env lean ../../../physics/gravity/notes/checks/Bend.lean
+```
+
+## Reading the planets
+
+We took the calibrated directions from the alternate celestial coordinates in
+the [HI-1A files](../verification.md#venus-and-mars). We identified the two
+planets with the help of the ephemeris and followed the bright images. An
+ordinary intensity maximum can land off center. In particular there are missing
+columns through the bright planets. For the main estimate take a 19 by 19 pixel
+square, omit missing pixels, subtract a floor, clip the weights and find their
+weighted center. The program gives the windows and checks the camera orientation
+against Hipparcos stars, including their proper motions.
+
+| Date and approximate UTC | Venus column, row | Mars column, row | Distance to Venus, million km | Distance to Mars, million km |
+| ------------------------ | ----------------: | ---------------: | ----------------------------: | ---------------------------: |
+| Aug 17 at 00:24          |   1013.23, 585.24 |   643.72, 542.01 |                        250.29 |                       381.55 |
+| Aug 26 at 12:24          |    896.42, 572.60 |   821.61, 540.32 |                        249.41 |                       382.69 |
+| Sep 5 at 00:24           |    782.12, 555.81 |   998.42, 538.06 |                        248.03 |                       382.89 |
+
+The fitted distances are to the estimated emission positions. We used the
+spacecraft location in the file and iterated the light travel time with DE440s.
+This gives us a way to test the directions **conditional on the ranges**. The
+spacecraft position cancels when we subtract the two vectors from it.
+
+For the three frames the star samples have 93, 98 and 84 matches respectively.
+Median errors range from 0.096 to 0.108 pixels. The largest individual miss is
+2.66 pixels rounded up. Within 180 pixels of either planet the largest miss in
+the 32 matches is under 0.39 pixel. The star map was already used for pointing
+in processing the images. This checks our reading of that map. Bright saturated
+planets need a separate allowance.
+
+## How much could the reading change?
+
+For a planet with estimated range $r$ and unit direction $n$ take $u=e\cdot n$.
+We use $ru$ in the subtraction. If the range error is at most $d$ and the
+angular error at most $a$ radians, the error in this contribution is at most
+
+$$
+(r+d)a+d|u|.
+$$
+
+The chord between the two unit directions is at most the angle in radians.
+Multiply by the largest range and add the effect of the change in the range at
+fixed estimated direction.
+
+Try the following bounds at each exposure.
+
+- Use $a=0.03^\circ$ converted to radians, about one and a half pixels, for each
+  direction. This includes identifying the center during the exposure, the sky
+  calibration and corrections to the incoming direction.
+- Use $d=100{,}000$ km per range. This is a trial tolerance on the inferred
+  distance from the camera. The much smaller radio residuals for a fit from
+  Earth would be the wrong errors to assign here.
+- Allow 110,000 km in total for movement between emission and reception. This
+  covers 50 km/s for each planet with the combined flight times below 2,200
+  seconds. We assume ordinary propagation of light here.
+- Allow another 35,000 km in total for the correspondence of the planet centers
+  to the two material means and for the correspondence between exposure times
+  and three equally spaced readings in the model. This assumes stable clocks and
+  bounded changes during any timing offsets. The three exposure midpoints
+  themselves agree with equal spacing to within a hundredth of a second.
+
+These give absolute limits of about 498,000, 530,000 and 560,000 km on $z$. For
+the second difference add them with weights $1,2,1$. No independence or Gaussian
+assumption enters. We also varied the window size, intensity floor and clipping
+level and tried interpolating across the missing columns. For each planet at
+each date take the largest change in the projection over the 72 choices. Charge
+that change at the upper range on top of all the previous allowances.
+
+| First, middle and last dates  | Second difference, km | Lower bound with trial errors | Also vary the image measurements |
+| ----------------------------- | --------------------: | ----------------------------: | -------------------------------: |
+| Aug 17, Aug 26, Sep 4         |             2,135,382 |                        24,779 |                         −223,981 |
+| Aug 18, Aug 27, Sep 5         |             2,272,526 |                       148,806 |                          −57,465 |
+| Aug 17, Aug 26 at noon, Sep 5 |             2,453,092 |                       336,142 |                          130,193 |
+
+The first two intervals are nine days on a side. Only the nine-and-a-half-day
+case keeps the sign under the combined allowances. The rows share a range model
+and some images. These are sensitivity checks on one event. The bounds on
+systematic errors have no assigned confidence level.
+
+In the last row, even a differential effect that always helped would need to
+reach at least $1.9\times10^{-4}$ meters per second squared somewhere under the
+combined allowances. To see this, divide 130,000 km by the squared interval in
+seconds. A competing Rule could also change the reduction from images to
+positions.
+
+**Did we put the answer into the ranges?** Keep the distances and turn just the
+middle direction to Mars a quarter degree toward $e$. That adds 1.60 million km
+to the middle projection, fits easily inside the Mars ball and flips the second
+difference to about $-750{,}000$ km. The actual image constrains that turn. This
+check of the geometry alone doesn't construct a trajectory under the Rule.
+
+### Reproduce the image comparison
+
+Use Python 3.13 with NumPy 2.5.5, SciPy 1.18.1, Astropy 8.0.3 and jplephem 2.24.
+Put the [listed files](../verification.md#venus-and-mars) in `data/`. The
+filenames and the seven exposure times are in the program. The Hipparcos table
+is saved as `hipast`. Astropy warns about the unused `CROTA` card and ignores an
+integer blanking card in the floating point image. Keep the NaNs.
+
+```python
+from hashlib import sha256
+from io import StringIO
+from pathlib import Path
+
+import numpy as np
+from astropy.io import fits
+from astropy.time import Time
+from astropy.wcs import WCS
+from jplephem.spk import SPK
+from scipy.spatial import cKDTree
+
+data = Path("data")
+au = 149597870.7
+axis = np.array([1.0, -24.0, -12.0])
+axis /= np.linalg.norm(axis)
+angles = np.radians(0.03)
+distance_error = 1e5  # km for each range
+delay_error = 110000.0  # km, both planets
+center_error = 35000.0  # km, both planets, including timing
+# Zero-based image windows followed by distances in 10000 km.
+frames = {
+    "0817": ((1013, 585), (644, 542), 25029, 38155),
+    "0826": ((903, 573), (813, 540), 24946, 38266),
+    "0904": ((794, 558), (980, 539), 24820, 38291),
+    "0818": ((1001, 584), (662, 542), 25022, 38171),
+    "0827": ((890, 572), (831, 540), 24935, 38273),
+    "0905": ((782, 556), (998, 538), 24803, 38289),
+    "0826_120901": ((896, 573), (822, 540), 24941, 38269),
+}
+
+
+def filename(tag):
+    stamp = tag if "_" in tag else tag + "_000901"
+    return data / ("2008" + stamp + "_24h1A_br11.fts")
+
+
+# Hipparcos query. The server adds a timestamp above the column names.
+rows = Path("data/hipast").read_text().splitlines()
+headers = next(i for i, row in enumerate(rows) if row.startswith("HIP\tVmag\t"))
+stars = np.genfromtxt(StringIO("\n".join(rows[headers + 3 :])), delimiter="\t")
+hip, mag, ra, dec, ma, md = stars[np.isfinite(stars).all(axis=1)].T
+
+
+def stars_in_frame(a, w, t, centers):
+    yrs = 2000 + (t - 2451545) / 365.25 - 1991.25
+    icrs = np.column_stack(
+        [ra + yrs * ma / (3.6e6 * np.cos(np.radians(dec))), dec + yrs * md / 3.6e6]
+    )
+    xy = w.all_world2pix(icrs[np.cos(np.radians(ra - w.wcs.crval[0])) > 0.7], 0)
+    pts = xy[
+        np.isfinite(xy).all(axis=1) & (xy > 6).all(axis=1) & (xy < 1017).all(axis=1)
+    ]
+    near = cKDTree(pts).query(pts, k=2)[0][:, 1]
+    out = []
+    for (x, y), other in zip(pts, near, strict=True):
+        j, k = round(x), round(y)
+        patch = a[k - 5 : k + 6, j - 5 : j + 6]
+        if other < 16 or not np.isfinite(patch).all() or patch.max() < 1:
+            continue
+        signal = np.maximum(patch - np.median(patch) - 0.3, 0)
+        index = np.arange(-5, 6)
+        dx = index @ signal.sum(axis=0) / signal.sum() + j - x
+        dy = index @ signal.sum(axis=1) / signal.sum() + k - y
+        nearby = np.min(np.linalg.norm(centers - [x, y], axis=1)) < 180
+        out.append([np.hypot(dx, dy), nearby])
+    errs, local = np.array(out).T
+    print(
+        "stars, median, worst, local count, local worst",
+        len(errs),
+        round(np.median(errs), 4),
+        round(errs.max(), 4),
+        int(local.sum()),
+        round(errs[local > 0].max(), 4),
+    )
+
+
+def center(a, seed, k=9, base=3, limit=80, fill=False):
+    x, y = seed
+    ix, iy = x + np.arange(-k, k + 1), y + np.arange(-k, k + 1)
+    cut = a[np.ix_(iy, ix)]
+    flux = np.nan_to_num(np.clip(cut - base, 0, limit), nan=0)
+    # An alternative treatment of masked columns.
+    if fill:
+        columns = np.isfinite(cut).any(axis=0)
+        for row in flux:
+            row[~columns] = np.interp(ix[~columns], ix[columns], row[columns])
+    return np.array([ix @ flux.sum(0), iy @ flux.sum(1)]) / flux.sum()
+
+
+def direction(w, centers):
+    lon, lat = np.radians(w.all_pix2world(centers, 0)).T
+    return np.column_stack(
+        [np.cos(lon) * np.cos(lat), np.sin(lon) * np.cos(lat), np.sin(lat)]
+    )
+
+
+def exposure(tag):
+    p = filename(tag)
+    h = fits.getheader(p)
+    a = fits.getdata(p)
+    t = Time(h["DATE-AVG"], scale="utc").tdb.jd
+    w = WCS(h, key="A", fix=False)
+    c1, c2, r1, r2 = frames[tag]
+    radii = np.array([r1, r2]) * 1e4
+    print(tag, sha256(p.read_bytes()).hexdigest(), h["DATE-AVG"])
+    centers = np.array([center(a, c) for c in (c1, c2)])
+    stars_in_frame(a, w, t, centers)
+    u = direction(w, centers) @ axis
+    z = (radii * u) @ [-1, 1]
+    err = (
+        angles * (radii.sum() + 2 * distance_error)
+        + distance_error * abs(u).sum()
+        + delay_error
+        + center_error
+    )
+    print(
+        "x,y, projections, z and bound",
+        centers.ravel().round(2),
+        u.round(6),
+        round(z),
+        round(err),
+    )
+    # Let every center use any of these choices separately.
+    deviations = []
+    for j, c in enumerate((c1, c2)):
+        trial = [
+            center(a, c, k, b, m, f)
+            for k in (7, 8, 9, 10)
+            for b in (1, 3, 10)
+            for m in (25, 80, 400)
+            for f in (False, True)
+        ]
+        us = direction(w, np.array(trial)) @ axis
+        deviations.append((radii[j] + distance_error) * np.max(abs(us - u[j])))
+    return z, err, sum(deviations), t, h, centers
+
+
+def test(images, tags):
+    x, y, d, t, _, _ = zip(*(images[key] for key in tags), strict=True)
+    assert abs(t[0] - 2 * t[1] + t[2]) < 0.01 / 86400
+    bend = np.dot([1, -2, 1], x)
+    worst = bend - np.dot([1, 2, 1], y)
+    print(
+        tags,
+        round(bend),
+        "after allowances",
+        round(worst),
+        "km",
+        "acceleration",
+        worst * 1000 / ((t[1] - t[0]) * 86400) ** 2,
+    )
+    change = np.dot([1, 2, 1], d)
+    print(
+        "choices of centers, remaining lower bound",
+        round(change),
+        round(worst - change),
+    )
+    assert worst > 0
+    if tags[1] == "0826_120901":
+        assert worst - change > 120000
+
+
+images = {tag: exposure(tag) for tag in frames}
+for tags in [
+    ("0817", "0826", "0904"),
+    ("0818", "0827", "0905"),
+    ("0817", "0826_120901", "0905"),
+]:
+    test(images, tags)
+
+kernel = data / "de440s.bsp"
+assert (
+    sha256(kernel.read_bytes()).hexdigest()
+    == "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+)
+de = SPK.open(str(kernel))
+names = "Sun Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Pluto".split()
+ids = [10, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+# Reference ranges. Positions from the kernel are in kilometers.
+tilt = np.radians(23.439291111)
+c, s = np.cos(tilt), np.sin(tilt)
+rotation = np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+for tag, (_, _, _, t, h, centers) in images.items():
+    spacecraft = (
+        de[0, 10].compute(t)
+        + rotation @ np.array([h["HAE" + letter + "_OBS"] for letter in "XYZ"]) / 1000
+    )
+    for j, body in enumerate((2, 4)):
+        delay = 0
+        for _ in range(4):
+            vec = de[0, body].compute(t - delay) - spacecraft
+            distance = np.linalg.norm(vec)
+            delay = distance / 299792.458 / 86400
+        assert round(distance, -4) == frames[tag][2 + j] * 10000
+
+# The boxes around the reference orbit positions are part of the hypothesis.
+t0 = images["0817"][3]
+times = t0 + np.arange(19 * 8 + 1) / 8
+p = np.array([de[0, i].compute(times) for i in ids]) / au
+r = np.array([0.02, 0.003, 0.004, 0.02, 0.05, 0.2, 0.2, 0.2, 0.2, 0.03])
+width = r[:, None, None] + r[None, :, None]
+dist = np.linalg.norm(p[:, None] - p[None, :], axis=2)
+upper, lower = dist + width, dist - width
+z = np.einsum("ist,s->it", p, axis)
+assert upper.max() < 100
+for i, sign in [(2, 1), (4, -1)]:
+    for k in range(len(p)):
+        if k == i:
+            continue
+        # Favorable force direction for Venus or Mars.
+        gap = np.min(sign * (z[k] - z[i])) - r[k] - r[i]
+        if gap > 0:
+            print(names[i], names[k], "along axis", gap)
+            continue
+        # An entire third group must count. Every closer distance
+        # group inside k must also count.
+        margins = np.min(lower[i, k] - np.maximum(upper[i], upper[k]), axis=1)
+        j = margins.argmax()
+        assert margins[j] > 0 and lower[i, k].min() > 2 * r[k]
+        print(names[i], names[k], "via", names[j], margins[j])
+tau = 5e-44
+amp = 18 * (100 * au * 1000) / (2**401 * tau**2)
+print("m/s^2 and meters over 9.5 days", amp, amp * (9.5 * 86400) ** 2)
+
+# Can the reference geometry and ranges alone decide the sign?
+k = "0826_120901"
+mid, _, _, _, h, centers = images[k]
+u = direction(WCS(h, key="A", fix=False), centers)[1] @ axis
+da = np.radians(0.25)
+delta = (u * (np.cos(da) - 1) + np.sqrt(1 - u * u) * np.sin(da)) * frames[k][3] * 10000
+print(
+    "increase at middle date",
+    delta,
+    "new bend",
+    images["0817"][0] - 2 * (mid + delta) + images["0905"][0],
+)
 ```

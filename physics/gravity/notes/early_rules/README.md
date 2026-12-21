@@ -3,10 +3,13 @@
 [Gravity](../../README.md) · [Where the research stands](../README.md)
 
 [Seven Rules miss a test of binary motion](existing_experiments.md) when used on
-their own with the usual interpretation of the timings. For
-[screening](existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull)
-we still need the net signal from the apparatus. [One release](one_release.md)
-separates all eight in a thought experiment.
+their own with the usual interpretation of the timings.
+[Screening](existing_experiments.md#can-one-planet-screen-another) gives the
+wrong sign for a change in the projected gap between Venus and Mars in the
+ten-group calculation. Its prediction for
+[a shield in the laboratory](existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull)
+is open. [One release](one_release.md) separates all eight in a thought
+experiment.
 
 ## How the proposals differed
 

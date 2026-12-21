@@ -11,11 +11,11 @@ many ticks. We can still ask some of the same questions.
 
 ## Which Rules are we still pursuing?
 
-**Seven miss an orbital measurement under the assumptions below. Screening is
-still open.** The
-[shield experiment](#does-putting-something-in-the-way-weaken-the-pull) would be
-a strong test of a fixed reduction by half. To test the actual screening Rule we
-would first have to predict the change in the vibration.
+**Seven miss a test of binary motion** under the assumptions below. The eighth,
+screening, needs a different comparison. We can't infer its prediction from the
+thickness of a [shield](#does-putting-something-in-the-way-weaken-the-pull). We
+can test it using
+[the directions of the pulls on two planets](#can-one-planet-screen-another).
 
 | Rule acting alone                                                                       | What the comparison tells us                                                                                                                                                 |
 | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -83,6 +83,87 @@ varying pull if a rotating bar screens it. To predict the total we would have to
 add the signed contributions to the bending of the beam and account for any
 change in the mechanical response. A thickness in centimeters doesn't give us
 those counts.
+
+## Can one planet screen another?
+
+Here we can do better than guessing the percentage of a signal that should
+disappear. Look at the picture below. We have chosen a direction to call
+**right**. Keep that direction fixed against the stars.
+
+![At the middle date Mercury is to the right of Venus, yet closer to Venus and the Sun than either is to the other. On the right, the first half of the trip closes 10.53 million kilometers of the projected gap and the second closes only 8.08 million.](../figures/screening.svg)
+
+Start with the three bodies at the top of the drawing. Mercury lies closer to
+both the Sun and Venus than they are to each other. Mercury can act as a shield
+even though it is **off the line**. Every material Entity in Mercury can count
+against every pair joining Venus to the Sun. The Sun's direct contribution to
+Venus's motion practically disappears if
+[enough Entities count](orbital_checks.md#how-many-halvings-suffice). Mercury
+itself pulls Venus to the right.
+
+Now add Mars. The Sun, Mercury and Venus are all to its left. Include the
+remaining planets too. Over the nineteen days from August 17 to September 5,
+2008, we found the following.
+
+- Each contribution to Venus either pulls it to the right or has a whole group
+  in the way.
+- Each contribution to Mars either pulls it to the left or has a whole group in
+  the way.
+
+The [geometry check](orbital_checks.md#which-pairs-get-through) allows for the
+sizes of the groups and some uncertainty in where they are. The arrows show two
+contributions. We need no estimate of how strongly either of those two pairs
+pulls.
+
+Let $z$ be how far Mars lies to the right of Venus. Internal pulls in each group
+cancel. Each tick therefore leaves the gap closing at least as fast as on the
+previous tick, up to a tiny allowance for the screened pairs. The same has to
+hold over **two equal intervals of any length** in that arrangement.
+
+### Which half of the trip closes more of the gap?
+
+We measured the directions of Venus and Mars in
+[three images from STEREO-A](orbital_checks.md#reading-the-planets). A camera
+gives directions. To put distances on the drawing we also used estimates of how
+far away each planet was.
+
+| Date in 2008                   | Projected gap in millions of km | Decrease since the previous image |
+| ------------------------------ | ------------------------------: | --------------------------------: |
+| August 17, near midnight UTC   |                           54.42 |                                   |
+| August 26, near noon UTC       |                           43.89 |                             10.53 |
+| September 5, near midnight UTC |                           35.81 |                              8.08 |
+
+**The second interval closed less of the gap.** The difference is about 2.45
+million kilometers. We tried allowing $0.03^\circ$ error in each planet's
+direction and 100,000 km in each distance. Even after allowing for the travel of
+the light, the positions of the centers and the timing, the difference is still
+at least 330,000 km under
+[those assumptions](orbital_checks.md#how-much-could-the-reading-change). Moving
+the centers independently among 72 ways of reading each image still leaves over
+120,000 km with the other allowances fixed.
+
+### How far does the result reach?
+
+We would set aside the original Rule **acting alone on these ten groups** with a
+Planck tick, enough screening Entities and the geometry above. Making the
+planets more massive in the usual way can't fix a wrong direction.
+
+Two qualifications matter for using this result.
+
+1. [JPL's fitted orbits](https://doi.org/10.3847/1538-3881/abd414) supplied the
+   broad arrangement and the distances from the camera. Those fits use a theory
+   of motion. We checked that with the same distances, changing one direction by
+   a quarter of a degree would reverse the answer. The photographs supply
+   information we need. Our error allowances are a sensitivity test. We have no
+   independent guarantee of all those limits.
+2. A Rule about **every** material Entity can make a small unmodeled body
+   important. Adding one can screen a contribution, which can only weaken it.
+   The added body can also pull directly in a direction we left out. The
+   calculation puts a lower bound on the second difference that such effects
+   would have to supply. We haven't bounded their actual size for this Rule.
+
+The [calculation](orbital_checks.md#reading-the-planets) includes two shorter
+intervals. They lose the sign under the full set of allowances. We have no
+prediction yet for the vibrating beam.
 
 ## Does the pull grow as the bodies come closer?
 

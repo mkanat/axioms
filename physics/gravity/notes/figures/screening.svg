@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Which half of the trip closes the gap faster?</title>
+  <desc id="description">Projected arrangement on August 26, 2008. Mercury sits closer to both the Sun and Venus than they are to each other. It is to the right of Venus. The estimated closures for two successive nine-and-a-half-day intervals are 10.53 and 8.08 million kilometers. Under the assumptions tested, screening would require the second bar to reach at least as far as the first.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="24" y="31" class="heading" text-anchor="start">View at the middle date</text>
+  <text x="340" y="31" class="heading" text-anchor="start">Closing the projected gap</text>
+  <text x="340" y="56" text-anchor="start">Millions of kilometers in 9½ days</text>
+  <path d="M313 17V378" stroke="#e0e9f0" stroke-width="1" fill="none"/>
+  <path d="M92.0 183.2L46.0 76.0" stroke="#a3afc2" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+  <path d="M46.0 76.0L104.8 121.0L92.0 183.2L139.5 319.8" stroke="#ccd7e1" stroke-width="1.4" fill="none"/>
+  <path d="M92.0 183.2L92.0 346.0L139.5 346.0L139.5 319.8" stroke="#8095aa" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+  <path d="M92.0 183.2L101.9 135.3" stroke="#215c9d" stroke-width="2.5" fill="none"/>
+  <path d="M104.0 145.0L101.9 135.3L96.1 143.4Z" stroke="#215c9d" stroke-width="1" fill="#215c9d"/>
+  <path d="M139.5 319.8L122.4 270.6" stroke="#006653" stroke-width="2.5" fill="none"/>
+  <path d="M129.1 277.8L122.4 270.6L121.6 280.5Z" stroke="#006653" stroke-width="1" fill="#006653"/>
+  <circle cx="46.0" cy="76.0" r="11" fill="#d88a24" stroke="white" stroke-width="1.4"/>
+  <circle cx="104.8" cy="121.0" r="5" fill="#46627e" stroke="white" stroke-width="1.4"/>
+  <circle cx="92.0" cy="183.2" r="7" fill="#215c9d" stroke="white" stroke-width="1.4"/>
+  <circle cx="139.5" cy="319.8" r="7" fill="#006653" stroke="white" stroke-width="1.4"/>
+  <text x="63" y="73" class="gold" text-anchor="start">Sun</text>
+  <text x="117" y="125" class="bold" text-anchor="start">Mercury</text>
+  <text x="108" y="183" class="blue" text-anchor="start">Venus</text>
+  <text x="154" y="325" class="green" text-anchor="start">Mars</text>
+  <text x="116" y="368" class="bold" text-anchor="middle">Gap along the chosen axis</text>
+  <path d="M92 341v10M140 341v10M92 346H140" stroke="#54708b" stroke-width="1.45" fill="none"/>
+  <path d="M350.0 100 V265" stroke="#e0e8ef" stroke-width="1" fill="none"/>
+  <text x="350" y="285" text-anchor="middle">0</text>
+  <path d="M429.5 100 V265" stroke="#e0e8ef" stroke-width="1" fill="none"/>
+  <text x="429.5" y="285" text-anchor="middle">3</text>
+  <path d="M509.0 100 V265" stroke="#e0e8ef" stroke-width="1" fill="none"/>
+  <text x="509" y="285" text-anchor="middle">6</text>
+  <path d="M588.5 100 V265" stroke="#e0e8ef" stroke-width="1" fill="none"/>
+  <text x="588.5" y="285" text-anchor="middle">9</text>
+  <path d="M668.0 100 V265" stroke="#e0e8ef" stroke-width="1" fill="none"/>
+  <text x="668" y="285" text-anchor="middle">12</text>
+  <text x="350" y="102" class="bold" text-anchor="start">Aug 17 to Aug 26</text>
+  <rect x="350" y="117" width="279.09" height="40" fill="#215c9d" rx="3"/>
+  <text x="581.1" y="143" text-anchor="end" style="fill:white;font-weight:bold;font-size:17px">10.53</text>
+  <path d="M601.9 137H656.3M601.9 130v14M656.3 130v14" stroke="white" stroke-width="5" fill="none"/>
+  <path d="M601.9 137H656.3M601.9 130v14M656.3 130v14" stroke="#132a43" stroke-width="2" fill="none"/>
+  <text x="350" y="199" class="bold" text-anchor="start">Aug 26 to Sep 5</text>
+  <rect x="350" y="214" width="214.09" height="40" fill="#006653" rx="3"/>
+  <text x="516.1" y="240" text-anchor="end" style="fill:white;font-weight:bold;font-size:17px">8.08</text>
+  <path d="M535.2 234H593.0M535.2 227v14M593.0 227v14" stroke="white" stroke-width="5" fill="none"/>
+  <path d="M535.2 234H593.0M535.2 227v14M593.0 227v14" stroke="#132a43" stroke-width="2" fill="none"/>
+  <text x="340" y="320" class="bold" text-anchor="start">The Rule requires the second interval</text>
+  <text x="340" y="341" class="bold" text-anchor="start">to close at least as much of the gap.</text>
+  <text x="340" y="372" text-anchor="start">Lines show the assumed error limits.</text>
+</svg>

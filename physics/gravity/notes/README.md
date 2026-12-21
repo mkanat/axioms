@@ -82,12 +82,13 @@ companion's motion is unresolved.
 | [Divide by the sum of distant masses over distances](strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength) | In the two expanding models tested, the pull changes much faster than the Moon and planets allow.                                                               |
 | [Multiply all visible matter by one strength](galaxies/galaxies.md)                                                               | With the assumed gas and stellar profiles in UGCA 442, even two fixed multipliers can't reproduce the increase in orbital speed.                                |
 
-One decision changes on closer inspection.
-[Inserting a shield](early_rules/existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull)
-hardly changed a vibrating beam's response. That goes against cutting the entire
-signal in half. The original Rule counts intervening Entities separately for
-each pair. We haven't calculated the resulting vibration. **That test remains
-open.**
+[Screening](early_rules/existing_experiments.md#can-one-planet-screen-another)
+needs its own verdict. In the ten-group Solar System calculation, the projected
+gap between Venus and Mars should close at least as fast in the second interval
+as in the first. Three images and estimated distances give the opposite result
+over 19 days. That test depends on the ranges and on what else pulls directly.
+[The laboratory shield](early_rules/existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull)
+still needs a prediction of the beam's vibration.
 
 ## What would move us forward?
 

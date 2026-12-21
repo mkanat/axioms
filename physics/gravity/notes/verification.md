@@ -1376,6 +1376,56 @@ The [two scale bounds](checks/supernovae.md#can-the-background-set-the-strength)
 are our calculations using the
 [same distance sources](#galaxy-profiles-expansion-and-stellar-distances).
 
+## Venus and Mars
+
+[The screening test](early_rules/existing_experiments.md#can-one-planet-screen-another)
+uses [seven exposures](early_rules/orbital_checks.md#reading-the-planets) from
+[NASA's SECCHI archive](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/).
+Save each under its linked name in `data/`. These are STEREO-A HI-1 Level 2
+files with the eleven-day background. See the
+[UKSSDC processing description](https://www.ukssdc.ac.uk/solar/stereo/documentation/HI_processing.html)
+for the background and star fit, and
+[NASA's spacecraft coordinate descriptions](https://sohowww.nascom.nasa.gov/solarsoft/stereo/gen/documentation/stereo_spice.pdf#page=5)
+for HAE. The reference range calculation interprets the onboard position fields
+using the J2000 ecliptic.
+
+| Image                                                                                                                                                    | SHA-256                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [20080817_000901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080817/20080817_000901_24h1A_br11.fts) | `d469a2ca8fe8cae68867dd4e6c66811a02b614994035354105f03d6d028e548c` |
+| [20080826_000901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080826/20080826_000901_24h1A_br11.fts) | `92c815f1583e69f9e956e83e2aab41df450a04dde9f6406b3ee1282f621aa519` |
+| [20080904_000901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080904/20080904_000901_24h1A_br11.fts) | `aee950f705549d97adaada5f3c162e0b4123daad6b570063fcad68b78f40d939` |
+| [20080818_000901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080818/20080818_000901_24h1A_br11.fts) | `bf2549003e73ddbc5f5616d6ef2660ef46aae888c2bd8263ea3edb39d0d39dc4` |
+| [20080827_000901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080827/20080827_000901_24h1A_br11.fts) | `0e9002f925420c501d4f3bd0cf1f71bc65f6b845747d453b80488ab561663d5f` |
+| [20080905_000901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080905/20080905_000901_24h1A_br11.fts) | `b20db4873a8b37b3d7c5654409fae72e904db72fe51f8cf6f4f38981de8c8800` |
+| [20080826_120901_24h1A_br11.fts](https://stereo-ssc.nascom.nasa.gov/pub/ins_data/secchi/secchi_hi/L2/a/img/hi_1/20080826/20080826_120901_24h1A_br11.fts) | `2d516151fe180cd7c9692ff3a0f68e11ea6120829827314777a2d8bfa96edb75` |
+
+Use the
+[DE440s file](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp)
+in `data/`. We used the same copy as for [Jupiter](#which-source-step-arrives).
+For stars save the
+[VizieR query](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP,Vmag,RAICRS,DEICRS,pmRA,pmDE&Vmag=%3C7&-out.max=unlimited&-sort=HIP)
+as `data/hipast`. It uses the
+[Hipparcos Main Catalogue](https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/I/239?format=html&tex=true)
+from ESA, magnitude below seven. We used the Harvard service after the
+Strasbourg requests returned 404. The query response includes a date and has
+15,397 rows with complete numerical data. The
+[data check](early_rules/orbital_checks.md#reproduce-the-image-comparison)
+advances the positions from epoch 1991.25 with the listed proper motions.
+
+[Park et al. (2021)](https://doi.org/10.3847/1538-3881/abd414), abstract and
+Table 3, describe the orbit fit. It included 2,158 Venus Express ranges over
+2006–2014 and 8,751 Mars Express ranges over 2005–2020. The periods
+include 2008. We have no count of ranges at the specific times of these
+exposures. We use the paper to identify what went into the ephemeris, with no
+claim of an independent reconstruction of the ranging data.
+
+Crossref returned the citation. INSPIRE, DataCite and Scholar supplied no usable
+alternative. We checked the publisher's
+[article](https://iopscience.iop.org/article/10.3847/1538-3881/abd414) and PDF.
+The four authors, title, DOI and article number agree with the first page. The
+[entry](references.bib) uses the February online publication date for the March
+issue.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
