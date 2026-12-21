@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="ttl descr">
+<title id="ttl">The same four readings shifted by 193 seconds</title>
+<desc id="descr">Two difference triangles show representative helium readings 65 seconds apart. Successive differences cancel any quadratic background. The final differences have opposite signs, 16.3 and minus 10.3 picotesla.</desc>
+<style>text{font-family:"Liberation Sans",sans-serif;fill:#152e49;font-size:16px}.n{text-anchor:middle;font-variant-numeric:tabular-nums;font-size:17px}.head{font-weight:bold;font-size:22px}.sub{text-anchor:middle;font-size:16px;font-weight:bold}.unit{fill:#44617d;font-size:15px}.tm{fill:#44617d;text-anchor:middle;font-size:14px}.final{font-weight:bold;font-size:20px;fill:white}</style>
+<rect width="800" height="400" rx="12" fill="white"/>
+<text x="22" y="32" class="head">Does the same pattern return after 193 seconds?</text>
+<text x="22" y="58" class="unit">At each step subtract the number on the left from the number on the right. Readings are in picotesla.</text>
+<path d="M400 85 V337" stroke="#d6dfe9" stroke-dasharray="4,5"/>
+<text class="sub" x="207" y="94">First four readings</text>
+<text class="tm" x="72.0" y="124">1332 s</text>
+<text class="tm" x="162.0" y="124">1397 s</text>
+<text class="tm" x="252.0" y="124">1462 s</text>
+<text class="tm" x="342.0" y="124">1527 s</text>
+<path d="M72 169 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="38" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="72" y="158">−0.3</text>
+<path d="M162 169 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<path d="M162 169 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="128" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="162" y="158">8.0</text>
+<path d="M252 169 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<path d="M252 169 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="218" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="252" y="158">0.2</text>
+<path d="M342 169 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="308" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="342" y="158">−7.4</text>
+<path d="M117 225 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="83" y="191" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="117" y="214">8.3</text>
+<path d="M207 225 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<path d="M207 225 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="173" y="191" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="207" y="214">−7.8</text>
+<path d="M297 225 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="263" y="191" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="297" y="214">−7.6</text>
+<path d="M162 281 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="128" y="247" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="162" y="270">−16.1</text>
+<path d="M252 281 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="218" y="247" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="252" y="270">0.2</text>
+<rect x="154" y="300" width="106" height="40" rx="9" fill="#047369"/>
+<text class="n final" x="207" y="326">+16.3</text>
+<text class="sub" x="593" y="94">193 seconds later</text>
+<text class="tm" x="458.0" y="124">1525 s</text>
+<text class="tm" x="548.0" y="124">1590 s</text>
+<text class="tm" x="638.0" y="124">1655 s</text>
+<text class="tm" x="728.0" y="124">1720 s</text>
+<path d="M458 169 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="424" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="458" y="158">−7.4</text>
+<path d="M548 169 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<path d="M548 169 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="514" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="548" y="158">−3.6</text>
+<path d="M638 169 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<path d="M638 169 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="604" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="638" y="158">2.4</text>
+<path d="M728 169 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="694" y="135" width="68" height="34" rx="7" fill="#e3eef8"/>
+<text class="n" x="728" y="158">0.3</text>
+<path d="M503 225 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="469" y="191" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="503" y="214">3.8</text>
+<path d="M593 225 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<path d="M593 225 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="559" y="191" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="593" y="214">6.0</text>
+<path d="M683 225 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="649" y="191" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="683" y="214">−2.1</text>
+<path d="M548 281 l 45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="514" y="247" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="548" y="270">2.2</text>
+<path d="M638 281 l -45 22" stroke="#9cb3ca" stroke-width="1.5"/>
+<rect x="604" y="247" width="68" height="34" rx="7" fill="#f2f6f9"/>
+<text class="n" x="638" y="270">−8.1</text>
+<rect x="540" y="300" width="106" height="40" rx="9" fill="#ae451f"/>
+<text class="n final" x="593" y="326">−10.3</text>
+<text class="unit" x="400" y="377" text-anchor="middle">Rounded centers of ranges from Wunderl et al., Fig. 8a. The test uses the full ranges.</text>
+</svg>

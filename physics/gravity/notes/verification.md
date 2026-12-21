@@ -335,6 +335,75 @@ Kromer we used the journal DOI in place of the preprint DOI and restored the
 periods in Christoph H. Keitel and Yuri N. Novikov. We verified Zoltán Harman
 against the paper.
 
+## Looking for a return
+
+[The count test](strength/counting_ions.md#could-a-count-tell-us-how-long-a-tick-lasts)
+· [Python](checks/helium.py) · [Lean](checks/Repeat.lean)
+
+[Wunderl et al.](https://arxiv.org/abs/2606.16722) report the frequency, setup,
+magnetic field of the sample, fit and access conditions in
+[the preprint source](https://arxiv.org/src/2606.16722v1), `main.tex` lines
+210–217, 251–253, 356–368, 411–418 and 465–469. Use
+[Figure 8a](https://arxiv.org/pdf/2606.16722v1#page=15), file
+`figures/spin_precession_three_panel_collage.pdf`. With Python 3.12 or newer,
+pass that file as the argument to `physics/gravity/notes/checks/helium.py`.
+
+Suppose the observed precession is a sum of harmonics of one frequency, with
+constant coefficients apart from one exponential envelope in each segment.
+Include only lines for which the apparatus reads the ordinary physical
+frequencies, without aliasing or frequency mixing. Any whole number of periods
+later, the signal $F$ obeys $F(t+D)=sF(t)+a+bt+ct^2$, where $s>0$. The
+polynomial absorbs both values of the drifting baseline. The third difference
+
+$$
+L(t)=F(t+3d)-3F(t+2d)+3F(t+d)-F(t)
+$$
+
+must then obey $L(t+D)=s L(t)$. We use a different $t,d$ for each interval of
+candidate delays. The signs below are bounds on the drawing in picotesla,
+rounded outward. Each comparison stays within one holding field.
+
+| Segment | $t$ in s | $d$ in s | $D$ in s | Lower bound on $L(t)$ | Upper bound on $L(t+D)$ |
+| ------: | -------: | -------: | -------: | --------------------: | ----------------------: |
+|       3 |     1335 |       80 |  130–180 |                 29.42 |                   −9.58 |
+|       3 |     1332 |       65 |  180–200 |                 14.19 |                   −7.27 |
+|       2 |      960 |       47 |  200–214 |                  8.58 |                   −9.13 |
+|       2 |      951 |       45 |  214–233 |                 42.64 |                  −12.24 |
+|       2 |      940 |       38 |  233–260 |                 31.56 |                   −8.72 |
+
+The program checks the PDF hash, reads 6,864 vertices and bounds every edge
+touching each time window by both endpoints. Split the delay into **closed
+intervals** one second wide and add 0.75 s on either side of every window. Use
+the graph ticks at 800 and 1,800 seconds and at $-20$ and $+20$ picotesla. The
+comparisons use integer arithmetic throughout. An additional vertical error of
+0.8 picotesla per reading changes a third difference by at most 6.4 picotesla.
+That preserves both signs in every row. [The illustration](figures/helium.svg)
+uses just the second row with delay 193 s. It rounds the centers of the
+corresponding reading ranges to tenths before taking differences.
+
+These allowances test sensitivity of the argument to the drawing. They do not
+bound unmodeled changes of the field or errors in the authors' preprocessing. In
+particular, the vertices in the PDF are unevenly spaced. Fitting the authors'
+exponentially decaying sine plus quadratic directly to the vertices in segment 3
+with equal weights gives about 3.67 mHz. The printed fit is 3.577 mHz. We can't
+reproduce its quoted precision this way. We used the sign comparison instead. A
+large self-field is possible for some cell geometries. A changing one can
+invalidate the recurrence model.
+
+A separate [experiment on two ions](https://doi.org/10.1038/nature13403) could
+appear to give a similar bound. In
+[the preprint](https://arxiv.org/src/1312.4881v1), `manuscript.tex` lines 108,
+114, 130, 136 and 448–450, the two levels differ by $4\hbar\xi$. The 15-second
+contrast estimate $\xi/(2\pi)=0.9(1)$ mHz therefore corresponds to **3.6(4)
+mHz** for the splitting in cycles per second. The time fit gives 4.4(8) mHz with
+shared data. These estimates use the spin Hamiltonian, the contrast calibration,
+repeated flips and a choice of branch of a sine. They don't by themselves
+demonstrate a long free repetition.
+
+We checked arXiv, INSPIRE and DataCite, and for Kotler et al. also Crossref and
+PubMed. Scholar returned no records. We restored the Wunderl byline from lines
+31–37 and used Kotler's journal title.
+
 ## Falling probes, light and source strength
 
 [Comparison Rule](field/ten_velocities.md) ·

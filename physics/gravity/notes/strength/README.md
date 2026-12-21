@@ -37,6 +37,8 @@ attraction. The result turns on how much gas is near the source.
 
 [Recoil](inertia.md) explains when inertia would count Entities.
 [Two states of lead](counting_ions.md) test the size of a single count.
+[Helium in a magnetic field](counting_ions.md#look-for-the-return) tests whether
+the count could also set a phase increment on every tick.
 [Two gold spheres and an orbit](ruler_limit.md) test the assumption that the
 first ruler and the time ruler have the same gap. None of these arguments
 requires atoms to have identical counts.

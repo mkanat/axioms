@@ -163,6 +163,12 @@ one such count and a rest phase scale would make an absolute prediction
 possible. We have neither an independent tick measurement nor a derivation of
 that count from a specified material arrangement.
 
+We can
+[try the count itself](counting_ions.md#could-a-count-tell-us-how-long-a-tick-lasts)
+as the number of ticks per radian for one reference Collection. If the same
+energy increment also governs magnetic interactions, the predicted repetition of
+a helium signal fails.
+
 We can try a
 [Rule with a measurable effect per mark](../present/cosmic_steps.md). A separate
 [grouping test](../present/grouping_a_step.md) tells us when a correction of

@@ -2,7 +2,7 @@
 
 [Gravity](../../README.md) · [Source strength and inertia](README.md)
 
-_Research notes, December 20, 2026_
+_Research notes, December 20–21, 2026_
 
 We once tried
 [1,000 Entities per atomic mass unit](entity_counts_and_the_2014_experiment.md).
@@ -141,3 +141,102 @@ the inequality into an equation. A smaller error bar alone cannot do that.
 
 [Reproduce the calculation](../checks/lead_ions.py) ·
 [Source checks](../verification.md#individual-ion-comparisons)
+
+## Could a count tell us how long a tick lasts?
+
+Take one reference Collection of measured inertia $m$ and unknown count $N$. Try
+a Rule. Give it **one radian of rest phase in as many ticks as it has
+Entities**. Suppose its source strength in signal gaps equals its phase
+increment per tick. In the notation of
+[the kilogram question](source_strength.md#an-attempt-to-set-the-coefficient-to-one),
+
+$$
+b=M=\frac1N,\qquad b=\frac{mc^2\tau}{\hbar},
+\qquad
+\boxed{G_{\mathrm{trial}}=\frac{\hbar c}{(N m)^2}.}
+$$
+
+This uses the count twice. It assigns a strength and it supplies the comparison
+between ticks and material seconds. Neither the choice of reference nor the rule
+for a radian follows from the axioms. We apply the reciprocal rule to **one
+reference only**. Other weakly bound Collections have strength proportional to
+inertia as before.
+
+Can we limit $N$ without measuring gravity? To do that we'll try a **stronger
+hypothesis** than we used with lead. Let $\mu=m/N$ and suppose that every
+stationary energy difference responsible for the observed signal, **including
+the interaction with its surroundings**, is an integer multiple of $\mu c^2$. If
+the signal comes from these phase differences, every frequency is an integer
+multiple of $\mu c^2/h$. Here $h=2\pi\hbar$ is Planck's constant.
+
+Whatever the counts, all the phases come back together after
+
+$$
+\boxed{P=\frac h{\mu c^2}=\frac{N h}{m c^2}.}
+$$
+
+One atom may take three turns while another takes five. After $P$ seconds both
+are back where they started. This test works even for a mixture of atoms with
+different counts.
+
+### Look for the return
+
+[Wunderl and colleagues](https://arxiv.org/pdf/2606.16722#page=15) placed
+polarized helium-3 in a very weak magnetic field. As the spins turned,
+magnetometers recorded a changing signal. The experimenters changed the holding
+field several times. We compare readings **within** each setting.
+
+Allow a signal that fades by the same factor on each repetition. Also allow the
+baseline to drift by a constant, a slope and a quadratic term, as in the paper.
+How could we tell whether the pattern repeats?
+
+Take four equally spaced readings. Subtract each from the next, then do that
+twice more. A constant disappears on the first pass, a slope on the second, a
+quadratic on the third. The final number can shrink when the pattern repeats.
+**It can't change sign.**
+
+![The third difference of four helium readings changes from positive to negative when we move all four dates forward by 193 seconds.](../figures/helium.svg)
+
+We tried **every** shift from 130 through 260 seconds. For each there is a set
+of four readings whose result changes sign. A shorter period would have a
+multiple in this interval. So under these conditions, $P>260$ seconds.
+
+This uses the
+[published drawing and explicit error allowances](../verification.md#looking-for-a-return).
+We chose the windows after seeing the trace and knowing the period required by
+laboratory gravity. We allow 0.75 seconds on either side of each date and 0.8
+picotesla on either side of the resulting range of readings. These are
+sensitivity checks. We don't have the raw data or a statistical confidence level
+for the bound.
+
+### How much gravity would that allow?
+
+The energy increment would be below $h/(260\ \mathrm{s})$, about
+$1.59\times10^{-17}$ electron volts. Use the
+[electron](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) for the
+reference, assuming it too is a Collection. That would require **more than
+$3.21\times10^{22}$ Entities**. Now substitute in the proposed equation,
+
+$$
+G_{\mathrm{trial}}<3.70\times10^{-11}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}.
+$$
+
+A heavier reference only makes the limit smaller. The lower bound on $N$ grows
+in proportion to $m$, so the upper bound on $G_{\mathrm{trial}}$ falls as
+$1/m^4$.
+
+Compare that bound with
+[laboratory gravity](source_strength.md#what-do-strength-measurements-tell-us).
+The experiments give about $6.67\times10^{-11}$. Run the proposed equation
+backwards for the electron, and the three central laboratory values require a
+return between 193.34 and 193.41 seconds. That's why we illustrated 193 seconds.
+
+**Drop this combination of Rules under the measurement assumptions.** The helium
+apparatus measures a collective magnetic signal. A changing self-field, unequal
+fading of different contributions or an external drive can spoil the repetition.
+Most importantly, if counting determines only the inertia of isolated pieces
+while the energy of their interaction depends continuously on their arrangement,
+there need be no common period. We haven't measured an electron's count.
+
+[Check the drawing](../checks/helium.py) ·
+[Check the difference and the interval argument](../checks/Repeat.lean)
