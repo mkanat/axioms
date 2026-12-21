@@ -195,5 +195,6 @@ working out the source's ordinary squared distance. There is a
 [second test of the weight and a possible continuation](small_squares.md) that
 uses little squares of rulers.
 
+[The equation from six readings](six_readings.md) ·
 [Energy carried away](wave_power.md) ·
 [Source checks](verification.md#the-whole-step)

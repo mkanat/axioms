@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Which of the old steps has reached the receiver?</title>
+  <desc id="description">At mark 2 the signal from A has reached 2. The signal from B has reached 1.6. The receiver at 1.8 is between them. Mark 0 and mark 1 bracket the relevant source step.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="26" y="29" class="heading" text-anchor="start">Which of the old steps is reaching the receiver?</text>
+  <text x="26" y="56" text-anchor="start">The source went from 0 to 0.6. The receiver stayed at 1.8.</text>
+  <text x="22" y="111" class="bold" text-anchor="start">Mark 0</text>
+  <path d="M110 106H640.0" stroke="#afbdcc" stroke-width="1.5" fill="none"/>
+  <path d="M110 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M160 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M210 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M260 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M310 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M360 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M410 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M460 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M510 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M560 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M610 101v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <text x="22" y="188" class="bold" text-anchor="start">Mark 1</text>
+  <path d="M110 183H640.0" stroke="#afbdcc" stroke-width="1.5" fill="none"/>
+  <path d="M110 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M160 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M210 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M260 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M310 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M360 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M410 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M460 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M510 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M560 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M610 178v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <text x="22" y="265" class="bold" text-anchor="start">Mark 2</text>
+  <path d="M110 260H640.0" stroke="#afbdcc" stroke-width="1.5" fill="none"/>
+  <path d="M110 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M160 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M210 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M260 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M310 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M360 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M410 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M460 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M510 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M560 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M610 255v10" stroke="#adbdce" stroke-width="1" fill="none"/>
+  <path d="M560.0 82V274" stroke="#acbacc" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+  <path d="M110.0 106.0L260.0 183.0" stroke="#215c9d" stroke-width="4" fill="none"/>
+  <path d="M110.0 106.0L360.0 183.0L610.0 260.0" stroke="#006653" stroke-width="3" fill="none"/>
+  <path d="M260.0 183.0L510.0 260.0" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="280" y="131" class="green" text-anchor="start">From A</text>
+  <text x="300" y="229" class="gold" text-anchor="start">From B</text>
+  <circle cx="110" cy="106" r="6" fill="#215c9d" stroke="white"/>
+  <circle cx="260.0" cy="183" r="6" fill="#215c9d" stroke="white"/>
+  <circle cx="610" cy="260" r="6" fill="#006653" stroke="white"/>
+  <circle cx="510.0" cy="260" r="6" fill="#a7470b" stroke="white"/>
+  <circle cx="560.0" cy="260" r="6" fill="#215c9d" stroke="white"/>
+  <text x="110" y="93" class="blue" text-anchor="middle">A</text>
+  <text x="253" y="168" class="blue" text-anchor="start">B</text>
+  <text x="554" y="90" class="bold" text-anchor="end">Receiver</text>
+  <text x="574" y="234" class="blue" text-anchor="middle">P</text>
+  <text x="110" y="286" class="bold" text-anchor="middle">0</text>
+  <text x="260" y="286" class="bold" text-anchor="middle">0.6</text>
+  <text x="360" y="286" class="bold" text-anchor="middle">1</text>
+  <text x="510" y="286" class="bold" text-anchor="middle">1.6</text>
+  <text x="560" y="286" class="bold" text-anchor="middle">1.8</text>
+  <text x="610" y="286" class="bold" text-anchor="middle">2</text>
+  <path d="M25 307H675" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="32" y="335" class="green" text-anchor="start">From A, two ticks were available for a trip of 1.8 gaps. It has arrived.</text>
+  <text x="32" y="366" class="gold" text-anchor="start">From B, one tick was available for a trip of 1.2 gaps. It is still on its way.</text>
+</svg>

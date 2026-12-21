@@ -14,6 +14,10 @@
 [What does a moving source contribute?](notes/the_whole_step.md) ·
 [Three small squares](notes/small_squares.md)
 
+[Which step of a moving source reaches us?](notes/six_readings.md) ·
+[Why aiming at the old position fails](notes/moving_pull.md) ·
+[Why does the quasar move sideways?](notes/jupiter_motion.md)
+
 [How much motion does a wave carry away?](notes/wave_power.md) ·
 [Was the wave strong enough?](notes/strength_of_a_wave.md)
 

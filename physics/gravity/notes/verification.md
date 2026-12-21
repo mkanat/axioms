@@ -1046,6 +1046,42 @@ distinguished Giulini's extended preprint from the
 D'Avanzo as one surname, checked the hyphenated names and protected GW170817,
 proper names and the symbol for the expansion rate in titles.
 
+## Which source step arrives?
+
+[The six readings](six_readings.md) · [Pulsar check](moving_pull.md) ·
+[Jupiter](jupiter_motion.md) · [Reproduction](checks/moving_pull.md)
+
+| Source                                                             | Why we checked it                                                                            | Location                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Carlip](https://arxiv.org/abs/gr-qc/9909087)                      | Why absence of an aberration torque alone doesn't give a model-independent propagation speed | [Source](https://arxiv.org/src/gr-qc/9909087), `9909087.tex`, lines 166–170 and the discussion beginning at 346                                                                                                                                                                                               |
+| [Kopeikin and Schäfer](https://doi.org/10.1103/PhysRevD.60.124002) | Moving-source denominator and reception condition                                            | [Source](https://arxiv.org/src/gr-qc/9902030), `covprd.tex`, lines 307–341                                                                                                                                                                                                                                    |
+| [Fomalont and Kopeikin](https://doi.org/10.1086/378785)            | Jupiter deflection, radial subtraction, reference sources, telescope and hourly positions    | [Source](https://arxiv.org/src/astro-ph/0302294), `Fomalont_deflection.tex`, lines 120–144, 166–175, 183–190, 400–405, 491–524 and 772–796. [Journal page 709](https://arxiv.org/pdf/astro-ph/0302294#page=6), Table 1 and Figure 5. Marker and bar commands in `Fomalont_fig5.ps`, lines 419–435 and 526–540 |
+| [Kopeikin](https://arxiv.org/abs/astro-ph/0302462)                 | The claim that the velocity effect measures a speed of gravity                               | `ms.tex`, abstract line 21. We record the claim and don't adopt that inference                                                                                                                                                                                                                                |
+| [Will](https://arxiv.org/abs/astro-ph/0301145)                     | Dependence on velocity and parameterized gravity effects at the order of the experiment      | `ms.tex`, lines 98–100, 937–946 and appendix beginning at 1003                                                                                                                                                                                                                                                |
+
+We used the earlier
+[Double Pulsar data](#falling-probes-light-and-source-strength) and
+[JPL mean satellite elements](https://ssd.jpl.nasa.gov/sats/elem/sep.html). The
+two data files for the observing geometry were
+[DE440s from NASA NAIF](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp)
+and the
+[ICRF3 S/X catalog from IERS](https://datacenter.iers.org/products/reference-systems/celestial/icrf3/icrf3sx.txt).
+In the latter the rows are 0839+187, 0836+182 and 0851+202. Our script checks
+their source file, the ephemeris kernel and the figure digest. The coasting
+calculation, delayed-direction period estimate and tests of the residual zero
+point are our own comparisons to those data.
+
+The metadata searches for the five papers used INSPIRE-HEP, Crossref, DataCite,
+Scholar and arXiv. Scholar gave no usable records. Crossref was also silent for
+the separate Kopeikin interpretation. The other lookups answered. The arXiv
+sources and PDFs worked. The numbered extraction for Kopeikin and Schäfer ended
+one line early so we used the full LaTeX. We checked the titles and bylines,
+including the journal hyphen in
+[arbitrary-moving](https://journals.aps.org/prd/issues/60/12) and the spelling
+of Schäfer. We protected Lorentz and Jupiter, checked the journal pages and
+retained the interpretation as a separate preprint in the
+[BibTeX](references.bib).
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

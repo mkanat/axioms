@@ -1,0 +1,566 @@
+# Repeating the moving-source checks
+
+[Six readings](../six_readings.md) · [The lag test](../moving_pull.md) ·
+[Jupiter](../jupiter_motion.md) ·
+[Sources](../verification.md#which-source-step-arrives)
+
+[Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/moving_pull.md).
+Use Python 3.13, NumPy 2.5.5, SciPy 1.18.1, jplephem 2.24 and pyerfa 2.0.1.5.
+Only Jupiter needs the external data. From the directory containing
+`moving_pull.md`, after the [downloads](#jupiter), run
+
+````sh
+awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' moving_pull.md | python3 -
+````
+
+## Six readings
+
+The [Lean file](SixReadings.lean) checks the two projections, positivity of the
+squared distance at a crossing, a change of endpoints, the two answers in the
+rest frame, the squared denominator at the front and the example. They are
+algebraic identities with the hypotheses shown. Run from
+`space/lean/ReasonSpace` in the repository.
+
+```sh
+lake env lean ../../../physics/gravity/notes/checks/SixReadings.lean
+```
+
+The exact rational trials below take 27 possible source velocities and 27
+receiver positions. Start at this mark and look backward until the change can
+have reached us. Use the bracketing records. Compare with the formula in
+laboratory positions, a change of labels by a rational boost and a description
+of the same line by a longer segment.
+
+```python
+from fractions import Fraction as Q
+from itertools import product
+
+
+def plus(a, b):
+    return tuple(x + y for x, y in zip(a, b, strict=True))
+
+
+def times(c, a):
+    return tuple(c * x for x in a)
+
+
+def sub(a, b):
+    return plus(a, times(-1, b))
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def square(a, b):
+    t, *w = sub(a, b)
+    return t * t - dot(w, w)
+
+
+def readings(A, B, P, Z):
+    a, b, c = square(P, A), square(P, B), square(B, A)
+    m, n, s = square(Z, A), square(Z, B), square(Z, P)
+    assert c > 0
+    p = (a - b + c) * Q(1, 2)
+    q = (m - n - a + b) * Q(1, 2)
+    return p * p / c - a, 2 * q * q / c - s
+
+
+def at(t, x, y=0, z=0):
+    return tuple(map(Q, (t, x, y, z)))
+
+
+def boost(X):
+    t, x, y, z = X
+    return ((5 * t - 3 * x) / 4, (5 * x - 3 * t) / 4, y, z)
+
+
+A, B = at(0, 0), at(1, Q(3, 5))
+P, Z = at(2, Q(9, 5)), at(3, Q(9, 5))
+assert readings(A, B, P, Z) == (Q(9, 16), Q(17, 8))
+print("by hand", readings(A, B, P, Z))
+trials = 0
+for v in product([Q(-1, 3), Q(0), Q(1, 3)], repeat=3):
+    V = (Q(1), *v)
+    c = 1 - dot(v, v)
+    for w in product([Q(-2), Q(1, 4), Q(5, 3)], repeat=3):
+        P = (Q(0), *w)
+        trip = at(1, Q(2, 3), Q(1, 3), Q(-1, 3))
+        Z = plus(P, trip)
+        lo = 0
+        while square(P, times(-lo, V)) < 0:
+            lo += 1
+        A, B = times(-lo, V), times(1 - lo, V)
+        assert square(P, A) >= 0 > square(P, B)
+        den2 = dot(w, v) ** 2 + c * dot(w, w)
+        proj = trip[0] - dot(v, trip[1:])
+        expected = (den2 / c, 2 * proj**2 / c - trip[0] ** 2 + dot(trip[1:], trip[1:]))
+        assert readings(A, B, P, Z) == expected
+        assert readings(*map(boost, (A, B, P, Z))) == expected
+        assert (
+            readings(times(-lo - Q(4, 5), V), times(1 - lo + Q(7, 6), V), P, Z)
+            == expected
+        )
+        trials += 1
+print("three-dimensional trials", trials)
+```
+
+## Delayed direction
+
+Use units of semimajor axis and inverse mean motion. Set the speed of the change
+to $1/\beta$ in these units. At each point on an unperturbed ellipse solve the
+two distinct travel equations by iteration. Subtract the ordinary instantaneous
+acceleration. Integrate the work of the difference over one cycle using
+uniformly spaced mean anomalies. The initial specific energy is $-1/2$ in these
+units, so three times the energy increment gives the fractional period change to
+first order in the perturbation. This calculation tests the delay expansion on
+the given orbit.
+
+```python
+import numpy as np
+
+period = 0.1022515592973 * 86400
+q = 1.0714
+axis = 1.415028603
+beta = 2 * np.pi * axis * (1 + q) / period
+ecc = 0.087777023
+eta = q / (1 + q) ** 2
+
+
+def prediction(s, e):
+    return 12 * np.pi * eta * s * (1 - e**2 / 2) / (1 - e**2) ** 1.5
+
+
+def norm(x):
+    return np.sqrt((x * x).sum(axis=0))
+
+
+def integral(s, e, N):
+    M = 2 * np.pi * np.arange(N) / N
+
+    def pos(mean):
+        E = mean.copy()
+        for j in range(9):
+            E -= (E - e * np.sin(E) - mean) / (1 - e * np.cos(E))
+        assert np.max(abs(E - e * np.sin(E) - mean)) < 4e-15
+        co, si = np.cos(E), np.sin(E)
+        g = np.sqrt(1 - e**2)
+        return np.array([co - e, g * si]), np.array([-si, g * co]) / (1 - e * co)
+
+    x, v = pos(M)
+    a = x / norm(x) ** 3
+    for f in [1 / (1 + q), q / (1 + q)]:
+        lag = s * norm(x)
+        for j in range(10):
+            old, _ = pos(M - lag)
+            link = f * x + (1 - f) * old
+            lag = s * norm(link)
+        assert np.max(abs(old - pos(M - lag)[0])) < 1e-14
+        a -= f * link / norm(link) ** 3
+    return 3 * 2 * np.pi * np.mean((a * v).sum(axis=0))
+
+
+p = prediction(beta, ecc)
+print(
+    "orbit speed, inertia fraction, period change, seconds/turn",
+    beta,
+    eta,
+    p,
+    p * period,
+)
+print("versus the fitted decrease", p / (1.247782e-12), period * 1.247782e-12)
+for e in [0, ecc, 0.6]:
+    for speed in [beta, beta / 2, beta / 4]:
+        ans = integral(speed, e, 4096)
+        assert abs(ans - integral(speed, e, 512)) < 5e-14
+        print("fractional error", e, speed, ans, ans / prediction(speed, e) - 1)
+```
+
+The leading estimate with the measured eccentricity at the projected speed is
+0.0197761867. Integration gives 0.0197761938. Compare the sign and size with the
+[pulsar measurements](../pulse_and_light.md#use-the-observations).
+
+## Jupiter
+
+Download the
+[JPL DE440s kernel](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp)
+as `data/de440s.bsp` and the
+[IERS radio catalog](https://datacenter.iers.org/products/reference-systems/celestial/icrf3/icrf3sx.txt)
+as `data/icrf3sx.txt`. From the
+[arXiv source archive](https://arxiv.org/src/astro-ph/0302294) of Fomalont and
+Kopeikin take `Fomalont_fig5.ps` into the working directory. We read its
+plotting coordinates as text. There is no need to execute the file. If a catalog
+or file changes, check the version before changing a digest.
+
+Use the four
+[Jovian satellite orbits](https://ssd.jpl.nasa.gov/sats/elem/sep.html) in the
+order Io, Europa, Ganymede and Callisto. Use the last for our reference strength
+scale. For the geometry, estimate Universal Time from the Greenwich sidereal
+hour and use the offset to Terrestrial Time as an approximation for the
+ephemeris date. We ignore subsecond corrections, seasonal changes in sidereal
+rate and motion of the radio sources. Use the same dates for the three radio
+directions. The expansion uses the sine of a small angle for its size.
+
+```python
+from pathlib import Path
+from hashlib import sha256
+import numpy as np
+from math import pi
+import erfa
+from jplephem.spk import SPK
+
+de = Path("data/de440s.bsp")
+icrf = Path("data/icrf3sx.txt")
+assert (
+    sha256(de.read_bytes()).hexdigest()
+    == "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+)
+assert (
+    sha256(icrf.read_bytes()).hexdigest()
+    == "83abfa7c8ece43066cff93cd256e8744ecd46cdb4c1f6cde6ed4c411b0bab3bb"
+)
+spk = SPK.open(de)
+
+
+def source(name):
+    text = next(l for l in icrf.read_text().splitlines() if name in l)
+    h, m, s, d, a, b = map(float, text[39:80].split())
+    ra, dec = np.deg2rad([15 * (h + m / 60 + s / 3600), d + a / 60 + b / 3600])
+    C, S = np.cos(ra), np.sin(ra)
+    c, q = np.cos(dec), np.sin(dec)
+    return np.array([c * C, c * S, q]), np.array([[-S, C, 0], [-q * C, -q * S, c]])
+
+
+targets = [source(t) for t in ["0839+187", "0836+182", "0851+202"]]
+K, project = targets[0]
+light = 299792.458
+day = 86400
+micro = 180 / pi * 3600 * 1e6
+GMs = []
+for a, P in [
+    (421800, 1.762732),
+    (671100, 3.525463),
+    (1070400, 7.155588),
+    (1882700, 16.690440),
+]:
+    GMs.append((2 * pi / (P * day)) ** 2 * a**3)
+print("Orbit scales", GMs)
+M = GMs[-1] / light**2
+print("source length in meters", 1000 * M)
+assert 1.4095 < 1000 * M < 1.4097
+ut = sum(erfa.cal2jd(2002, 9, 8))
+
+
+def states(gst):
+    start = erfa.gmst82(ut, 0) * 12 / pi
+    offset = ((gst - start) % 24) / 24 / 1.00273790935
+    td = offset + (erfa.dat(2002, 9, 8, 0) + 32.184) / day
+    j, v = spk[0, 5].compute_and_differentiate(ut, td)
+    e = spk[0, 3].compute(ut, td) + spk[3, 399].compute(ut, td)
+    return j - e, v / (day * light)
+
+
+def model(gst, i=0):
+    rel, v = states(gst)
+    k, pr = targets[i]
+    r = np.linalg.norm(rel)
+    d = -pr @ rel / r
+    vel = pr @ v
+    theta = np.linalg.norm(d)
+    n = d / theta
+    base = 4 * M * micro / (r * theta)
+    along = base * vel / theta
+    adjust = -2 * n * (along @ n)
+    return np.array([r / light, theta * micro / 60e6, base, *n, *along, *adjust])
+
+
+hours = 12.5 + np.arange(7)
+print(ut, erfa.gmst82(ut, 0) * 12 / pi, K, project)
+a = np.array([model(t) for t in hours])
+print(a.round(3))
+```
+
+## Integrating along the ray
+
+Here is a check of the small-angle calculation using the
+[coasting field](../moving_pull.md#what-arrives-from-a-moving-source). Use
+distances as light travel times and velocities in units of light speed. Let $k$
+point to the radio source, $w$ be the receiver position relative to the planet
+at reception and $v$ the planet's barycentric velocity. Define
+
+$$
+B=(1-|v|^2)I+vv^{\mathsf T},\qquad
+l=k+v,\qquad x(u)=w+lu .
+$$
+
+Follow the unperturbed ray backward a distance $u$. The denominator is
+$\sqrt{x^{\mathsf T}Bx}$. The time part and both spatial parts of the
+comparison, contracted with the light step $(1,-k)$, give the extra travel per
+unit length $2M(1+k\cdot v)^2/(\sqrt{1-|v|^2}\sqrt{x^{\mathsf T}Bx})$.
+
+Take the negative transverse gradient with respect to $w$ to get the change of
+apparent direction from differences of arrival times. Write
+$A=l^{\mathsf T}Bl=(1+k\cdot v)^2$, $u_0=-w^{\mathsf T}Bl/A$, $b=w+u_0l$,
+$d=b^{\mathsf T}Bb$ and $r_B=\sqrt{w^{\mathsf T}Bw}$. The integral before
+projection and the common prefactor is
+
+$$
+\int_0^\infty\frac{Bx(u)}{(x^{\mathsf T}Bx)^{3/2}}\,du
+=B\left[
+\frac b d\left(\frac{1}{\sqrt A}+\frac{u_0}{r_B}\right)
++\frac{l}{A r_B}
+\right].
+$$
+
+Substituting $u=u_0+\sqrt{d/A}\tan\phi$ gives a separate numerical check. The
+upper limit extrapolates constant motion. This idealizes a distant source with
+negligible deflection from Jupiter far from closest passage. We use the result
+to check a leading approximation. Other Solar System bodies, station motion,
+plasma, the exact array baselines and the reduction of the images are outside
+this calculation.
+
+```python
+def bending(gst, i=0, factor=1.0, return_integral=False):
+    rel, v = states(gst)
+    v = v * factor
+    k, pr = targets[i]
+    B = (1 - v @ v) * np.eye(3) + np.outer(v, v)
+    w = -rel
+    a = k + v
+    aa = a @ B @ a
+    assert abs(aa - (1 + k @ v) ** 2) < 1e-14
+    s = -w @ B @ a / aa
+    b = w + s * a
+    dd = b @ B @ b
+    r = np.sqrt(w @ B @ w)
+    mult = 2 * M * micro * aa / np.sqrt(1 - v @ v)
+    ang = mult * pr @ B @ (b / dd * (aa ** (-0.5) + s / r) + a / (aa * r))
+    if return_integral:
+        from scipy.integrate import quad_vec
+
+        def integrand(theta):
+            return (
+                mult
+                / np.sqrt(aa)
+                / dd
+                * (pr @ B @ (b * np.cos(theta) + a * np.sqrt(dd / aa) * np.sin(theta)))
+            )
+
+        val = quad_vec(
+            integrand, -np.arctan(s * np.sqrt(aa / dd)), np.pi / 2, epsabs=1e-11
+        )[0]
+        assert abs(val - ang).max() < 1e-7
+    return ang
+
+
+def terms(gst):
+    nodes = []
+    for i, (k, pr) in enumerate(targets):
+        static = bending(gst, i, 0)
+        exact = bending(gst, i, 1, True) - static
+        vals = model(gst, i)
+        direct = vals[5:7]
+        radial = vals[7:9]
+        static0 = vals[2] * vals[3:5]
+        nodes.append(
+            (
+                np.array(
+                    [
+                        direct,
+                        radial,
+                        exact,
+                        direct + radial,
+                        static0,
+                        static,
+                        exact - radial,
+                    ]
+                )
+            )
+            @ pr
+            @ project.T
+        )
+    comb = np.array(nodes[0]) - 0.8 * nodes[1] - 0.2 * nodes[2]
+    return np.stack((nodes[0], comb))
+
+
+read = np.stack([terms(gst) for gst in hours])
+for i, name in enumerate(
+    [
+        "along",
+        "radial",
+        "full difference",
+        "first-order",
+        "static0",
+        "exact static",
+        "minus radial",
+    ]
+):
+    print(name, read[:, 1, i].round(2).tolist())
+```
+
+## Fourteen positions and ten station estimates
+
+The central markers and vertical intervals are in the source drawing's units. In
+the east panel 4538 to 7019 corresponds to 0 to 100 microarcseconds. In the
+north panel 2535 to 3900 is the same increment. Use the intact end of the bar
+when the other end is clipped. The last block checks these transcriptions
+directly against the command stream.
+
+For predicted vector $y$ and data $z$ with diagonal weights $W$, the scale
+estimate is $y^{\mathsf T}Wz/(y^{\mathsf T}Wy)$. Its nominal error is
+$1/\sqrt{y^{\mathsf T}Wy}$. In `evaluate` the first three columns are squared
+errors for a zero, unit or fitted shift. The last three give the fitted scale,
+its nominal error and their ratio. `model 1 0` is the velocity term for all
+three sources together after the radial contribution was removed. `model 1 2`
+retains **both** velocity effects from the integration relative to the static
+case. `model 1 6` subtracts the leading radial velocity term from that result.
+
+```python
+z1, z2 = 4538, 2535
+e1, e2 = (7019 - z1) / 100, (3900 - z2) / 100
+east = [5080, 4955, 6300, 5380, 5539, 6173, 6177]
+north = [1983, 2569, 1630, 2892, 3218, 2568, 1473]
+ee = [5899 - 5080, 521, 496, 372, 471.5, 620.5, 744.5]
+en = [2884 - 1983, 573.5, 2176 - 1630, 409.5, 518.5, 682.5, 2292 - 1473]
+origin = np.array([z1, z2])
+units = np.array([e1, e2])
+obs = (np.array([east, north]).T - origin) / units
+err = np.array([ee, en]).T / units
+fig = (
+    np.array(
+        [
+            [5527, 5625, 5704, 5752, 5762, 5726, 5656],
+            [2392, 2378, 2367, 2360, 2359, 2364, 2374],
+        ]
+    ).T
+    - origin
+) / units
+print("fig5", np.c_[obs, err, fig].round(2))
+
+
+def evaluate(forecast):
+    w = 1 / err**2
+    z = (forecast * obs * w).sum()
+    n2 = (forecast**2 * w).sum()
+    k = z / n2
+    s = n2 ** (-0.5)
+    score = lambda x: np.sum((obs - x) ** 2 * w)
+    return np.round([score(0), score(forecast), score(k * forecast), k, s, k / s], 4)
+
+
+print("diag", evaluate(fig))
+for j in [0, 1]:
+    for i in [0, 2, 3, 6]:
+        print("model", j, i, evaluate(read[:, j, i]))
+out, errs = (
+    np.array([-0.02, -0.20, 0.52, -0.45, 0.30, -0.09, -0.37, 0.14, -0.82, 1.94]),
+    np.array([0.25, 0.34, 0.38, 0.42, 0.44, 0.52, 0.53, 0.62, 0.85, 1.60]),
+)
+print(
+    "stations",
+    np.average(out, weights=1 / errs**2),
+    np.sum(1 / errs**2) ** (-0.5),
+    np.sum((out / errs) ** 2),
+    np.sum(((1 + out) / errs) ** 2),
+)
+```
+
+With two arbitrary offsets subtract the weighted mean in each coordinate from
+both the data and predictions. `centered_fit` prints scale and error first, then
+the three squared discrepancies. We also move the times, vary the satellite and
+assess subtraction of a mean for the comparison days. The last operation is a
+sensitivity test because we do not know the full weights and reduction for those
+observations.
+
+```python
+def centered_fit(curve):
+    weights = err**-2
+    ctr = lambda v: v - np.average(v, axis=0, weights=weights)
+    u = ctr(curve)
+    y = ctr(obs)
+    size = np.sum(weights * u * u)
+    peak = np.sum(weights * y * u) / size
+    sc = lambda f: np.sum(weights * (y - u * f) ** 2)
+    return np.array([peak, size ** (-0.5), sc(0), sc(1), sc(peak)])
+
+
+at = read[:, 1, 0]
+for pred in [at, fig, read[:, 1, 2], read[:, 1, 6]]:
+    print("free offsets", centered_fit(pred).round(4))
+for direction in (0, 1):
+    m = np.zeros_like(at)
+    m[:, direction] = at[:, direction]
+    print("one coordinate", direction, evaluate(m))
+theta = np.linspace(12, 19, 141)
+sh = np.stack([model(t) for t in theta])
+print("closest", theta[sh[:, 1].argmin()], sh[sh[:, 1].argmin()])
+print("max discrepancy", abs(fig - at).max(), abs(read[:, 1, 2] - read[:, 1, 3]).max())
+print("weights of calibrators", abs(read[:, 0, 0] - read[:, 1, 0]).max())
+for dt in [-1, -0.5, 0.5, 1]:
+    shifted = np.array([terms(t + dt)[1, 0] for t in hours])
+    print("change in time", dt, evaluate(shifted))
+for m in GMs:
+    print("orbit", m, evaluate(m / GMs[-1] * at))
+print("max order", abs(read[:, 1, 6] - read[:, 1, 0]).max())
+
+
+def reference_days():
+    global ut
+    start = ut
+    test = []
+    for offset in [-4, -1, 1, 4]:
+        ut = start + offset
+        trial = np.array([terms(t)[1, 0] for t in hours])
+        test.append(trial)
+        print("reference", offset, np.max(abs(trial)))
+    ut = start
+    correction = np.mean(test, axis=0)
+    print("comparison days", correction.round(2), evaluate(at - correction))
+
+
+reference_days()
+
+
+def points(name="Fomalont_fig5.ps"):
+    from re import findall, search
+
+    path = Path(name)
+    assert (
+        sha256(path.read_bytes()).hexdigest()
+        == "1905cfb0a4d8c725e8eb06fbebba4a6cecec2b350ad2426d6480ad82b30f6bf3"
+    )
+    rows = path.read_text(encoding="latin1").splitlines()
+    out = []
+    delta = []
+    for j, row in enumerate(rows):
+        dot = search(r"(\d+) (\d+) M17$", row.strip())
+        if not dot:
+            continue
+        x, y = map(int, dot.groups())
+        span = search(rf"0 (\d+) {x} (\d+) L", rows[j + 1])
+        h, base = map(int, span.groups())
+        bounds = [y - base, base + h - y]
+        if base in (4289, 1170):
+            error = bounds[1]
+        else:
+            error = h / 2
+        out.append(y)
+        delta.append(error)
+    curve = []
+    for j in (435, 540):
+        xs = [int(n) for n in findall(r"-?\d+ (-?\d+) (?:C|\d+ \d+ L)", rows[j - 1])]
+        y0 = int(search(r"2625 (\d+) L", rows[j - 1]).group(1))
+        curve.append(y0 + np.cumsum([0, *xs]))
+    return (
+        np.array(out).reshape(2, 7).T,
+        np.array(delta).reshape(2, 7).T,
+        np.array(curve).T,
+    )
+
+
+samples, spread, stored = points()
+print("Verified 14 points, intervals and curve values")
+assert np.max(abs(((samples - origin) / units) - obs)) < 1e-12
+assert np.max(abs((spread / units) - err)) < 1e-12
+assert np.max(abs((stored - origin) / units - fig)) < 1e-12
+```
