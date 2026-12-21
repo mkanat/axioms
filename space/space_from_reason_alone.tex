@@ -1991,51 +1991,106 @@ The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#32-pro
 \subsection*{45. The Pythagorean Theorem}\label{the-pythagorean-theorem}
 \addcontentsline{toc}{subsection}{45. The Pythagorean Theorem}
 
-\emph{Note: From this point forward, Part V is written by GPT-6.3 Astra and has not yet been edited.}
-
-Let's go back to our four points in \hyperref[perpendicular-points]{\color{black}Section 14}. B is halfway between A and C. This time, let's make \(BD\) a little shorter than \(AB\).
-
-If I tell you how long \(AB\) and \(BD\) are, can you tell me how long \(AD\) is?
+Let's put B halfway between A and C. Now let's add a fourth point D that's equally similar to A and C.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_perpendicular.pdf}
-\captionof*{figure}{Figure 63: The blue and red lengths stayed the same. What happened to
-the two green lengths?}
+\captionof*{figure}{Figure 63: \(BD\) meets \(AC\) at a right angle.}
 \end{minipage}\end{center}
 
-Well, which picture did I draw? There's one decision from \hyperref[perpendicular-points]{\color{black}Section 14} I haven't told you about yet. Let's say D is equally similar to A and C. That gives us the picture on the right.
-
-Now you \emph{can} tell me how long \(AD\) is. Remember, \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} guarantees we can make a Euclidean drawing of those decisions. Once you've drawn it, all you need is a pair of scissors.
-
-Cut out four copies of the triangle ABD on the right. Arrange them inside a square, as in the picture on the left in Figure 64.
+Now let's consider the Collection \((A,D)\). Per Flatness (\hyperref[flatness]{\color{black}Section 42}), that gives us a smaller triangle with the same proportions.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_squares.pdf}
-\captionof*{figure}{Figure 64: How much of the big square did we leave uncovered?}
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_flatness.pdf}
+\captionof*{figure}{Figure 64: Flatness forces the two orange sides to be equal when we
+scale our triangle down.}
 \end{minipage}\end{center}
 
-Each side of the green square is \(AD\). How do we know it's a square? Look at any corner of the green part. The two angles of the white triangles there are the two smaller angles of our original triangle. Together they make a right angle. That leaves a right angle for the green part, too.
+Now look at just the right triangle \(ABD\).
 
-Now rearrange the four triangles as on the right. Did we cover up any more of the big square? No.~So the green square has exactly as much area as the blue and red squares put together.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_radii.pdf}
+\captionof*{figure}{Figure 65: Just the right triangle ABD.}
+\end{minipage}\end{center}
 
-How big is the blue square? It's \(AB\) wide and \(AB\) high. That's where the \emph{squaring} comes in. Its area is \(AB^2\). So we get the \textbf{Pythagorean Theorem}:
+You can see that the distance from \((A,D)\) to each corner of the triangle is the same. Surprisingly, this \emph{is} the core principle that becomes the Pythagorean Theorem:
+
+\textbf{The Pythagorean Theorem}: If B is halfway between A and C, and D is equally similar to A and C, then \((A,D)\) is equally similar to A and B.
+
+Making that into the full Pythagoream Theorem that we actually know requires a bit more work in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#25-proof-of-the-parallelogram-identity}{formal proof}, but the above rule is the conceptual core of it.
+
+\subsubsection*{45.1 Where Do the Squares Come From?}\label{where-do-the-squares-come-from}
+\addcontentsline{toc}{subsubsection}{45.1 Where Do the Squares Come From?}
+
+Okay, but when I went to school, the Pythagorean Theorem had a bunch of squares in it. Where are those?
+
+We just divided \(AD\) into two equal pieces. Let's see what happens if we divide that same line a different way.
+
+Let's say \(AB\) is 4 units long and \(BD\) is 3 units long. We don't know how long \(AD\) is, so let's call its length \(L\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_lengths.pdf}
+\captionof*{figure}{Figure 66: A right triangle with sides of different lengths.}
+\end{minipage}\end{center}
+
+Now, in the Euclidean drawing that \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} guarantees we can make, draw a dotted line from B that meets \(AD\) at a right angle. We're just measuring things in our drawing here, for the sake of this explanation.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_altitude.pdf}
+\captionof*{figure}{Figure 67: The dotted line from B divides \(ABD\) into two right
+triangles.}
+\end{minipage}\end{center}
+
+Okay, so you can see that we have a big right triangle and two smaller right triangles inside of it. What if we turn all three triangles to face the same way?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_similar.pdf}
+\captionof*{figure}{Figure 68: Three triangles of the same shape, with corresponding sides
+in matching colors.}
+\end{minipage}\end{center}
+
+How much did we shrink the original triangle to get the middle triangle? Well, its longest side used to be \(L\). Now it's 4. So we multiplied every length by \(4/L\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_blue_piece.pdf}
+\captionof*{figure}{Figure 69: The blue piece of \(AD\) next to A is \(4 \times 4/L\) units
+long.}
+\end{minipage}\end{center}
+
+And how about the last little triangle on the right of Figure 68? Its longest side is 3, so this time we multiplied every length by \(3/L\). Look at what happened to the red side that used to be 3 units long.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_red_piece.pdf}
+\captionof*{figure}{Figure 70: The red piece of \(AD\) next to D is \(3 \times 3/L\) units
+long.}
+\end{minipage}\end{center}
+
+Now put those two pieces back together.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/pythagoras_total.pdf}
+\captionof*{figure}{Figure 71: The blue and red pieces together span the full length \(L\)
+of \(AD\).}
+\end{minipage}\end{center}
+
+So:
 
 \[
-AD^2 = AB^2 + BD^2
+L = \frac{4^2}{L} + \frac{3^2}{L}
 \]
 
-What's interesting is that we get this result in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#25-proof-of-the-parallelogram-identity}{formal proof} even \emph{before} we've finished proving that we can draw the space.
-
-In fact, we find out something that holds in \emph{both} pictures in Figure 63. As long as B is halfway between A and C, here's what the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#37-proof-of-the-perpendicular-point-and-shared-center-t6}{\textbf{parallelogram identity}} tells us about the two green lengths.
+Multiply both sides by \(L\), and what do we get?
 
 \[
-AD^2 + CD^2 = 2AB^2 + 2BD^2
+L^2 = 4^2 + 3^2
 \]
 
-So when we decide that \(AD = CD\), what do we have on the left? Two copies of \(AD^2\). Divide both sides by two and there's the Pythagorean Theorem again.
+There's the traditional Pythagorean Theorem: \(AD^2 = AB^2 + BD^2\).
 
 \subsection*{46. The Triangle Inequality}\label{the-triangle-inequality}
 \addcontentsline{toc}{subsection}{46. The Triangle Inequality}
+
+\emph{Note: From this point forward, Part V is written by GPT-6.3 Astra and has not yet been edited.}
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2043,7 +2098,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/triangle_inequality.pdf}
-\captionof*{figure}{Figure 65: Going through B takes two units in both pictures.}
+\captionof*{figure}{Figure 72: Going through B takes two units in both pictures.}
 \end{minipage}\end{center}
 
 Could I have decided it was \emph{three} units from A to C?
@@ -2119,13 +2174,13 @@ Remember when we first extended our ruler in Figure 12? We already knew that \(A
 \subsubsection*{51.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
 \addcontentsline{toc}{subsubsection}{51.2 If We Add Equals to Equals, the Wholes Are Equal}
 
-Let's put B between A and C, and E between D and F, as in Figure 66. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
+Let's put B between A and C, and E between D and F, as in Figure 73. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
 
 No.~We know from \hyperref[the-triangle-inequality]{\color{black}Section 46} that going from A to C by way of B takes us exactly as far as going straight from A to C. The same goes for D, E, and F. We've gone just as far on each step, so \(AC = DF\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions.pdf}
-\captionof*{figure}{Figure 66: Equal parts give us equal wholes. What if we start with the
+\captionof*{figure}{Figure 73: Equal parts give us equal wholes. What if we start with the
 wholes?}
 \end{minipage}\end{center}
 
@@ -2134,7 +2189,7 @@ Notice that the two parts of the top line share B. Did we count anything twice? 
 \subsubsection*{51.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
 \addcontentsline{toc}{subsubsection}{51.3 If We Subtract Equals from Equals, the Remainders Are Equal}
 
-This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 66. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
+This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 73. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
 
 Did we ever have to give the Observer the ability to add or subtract? All we asked it to do was put one point between two others and say which lengths were equal.
 
@@ -2145,7 +2200,7 @@ Let's go back to our first straight line, with B halfway between A and C. Draw a
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coincident_segments.pdf}
-\captionof*{figure}{Figure 67: B and the mark for \((A,C)\) are in exactly the same place.}
+\captionof*{figure}{Figure 74: B and the mark for \((A,C)\) are in exactly the same place.}
 \end{minipage}\end{center}
 
 You just drew right over the first line, all the way from one end to the other. How could the two lengths differ?
@@ -2153,7 +2208,7 @@ You just drew right over the first line, all the way from one end to the other. 
 \subsubsection*{51.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
 \addcontentsline{toc}{subsubsection}{51.5 The Whole Is Greater Than the Part}
 
-Look at Figure 66 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 47}). So \(AB < AC\), and going the other way, \(BC < AC\).
+Look at Figure 73 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 47}). So \(AB < AC\), and going the other way, \(BC < AC\).
 
 What if we're talking about volume? Cut a corner off a cube. However small the piece you cut off, as long as it has some volume, what's left has less volume than the whole cube. If all you left out was the \emph{point} at the corner, how much volume would you have left out? None at all!
 
@@ -2184,7 +2239,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/golden_triangle.pdf}
-\captionof*{figure}{Figure 68: What shape is the little blue triangle?}
+\captionof*{figure}{Figure 75: What shape is the little blue triangle?}
 \end{minipage}\end{center}
 
 The little blue triangle is exactly the same shape as the big one. Both have two equal sides, and they share the angle at A.
@@ -2204,11 +2259,11 @@ Three? Well, how did we know that C was between A and B?
 
 Go back to our definition of Betweenness in \hyperref[betweenness]{\color{black}Section 44}. It says what happens \emph{every time} A and B agree. We can't count that as one Similarity question.
 
-What if we don't even know whether any three points are on a straight line? It turns out that \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#452-proof-from-four-ties-alone}{four ties} among Collections of five points can give us the whole picture in Figure 69. They even put C between A and B for us.
+What if we don't even know whether any three points are on a straight line? It turns out that \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#452-proof-from-four-ties-alone}{four ties} among Collections of five points can give us the whole picture in Figure 76. They even put C between A and B for us.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/golden_four_ties.pdf}
-\captionof*{figure}{Figure 69: A different triangle. Exactly the same division of the line.}
+\captionof*{figure}{Figure 76: A different triangle. Exactly the same division of the line.}
 \end{minipage}\end{center}
 
 Try dividing the sloping side of the triangle, \(AD\), by the upright side, \(BD\). You get the Golden Ratio again!

@@ -2237,67 +2237,111 @@ provides the full explanation of how our axioms force this rule.
 
 ### 45. The Pythagorean Theorem
 
-_Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
-yet been edited._
+Let's put B halfway between A and C. Now let's add a fourth point D that's
+equally similar to A and C.
 
-Let's go back to our four points in [Section 14]. B is halfway between A and C.
-This time, let's make $BD$ a little shorter than $AB$.
+![B is halfway between A and C. D is directly above B. The two blue sides from D to A and C have matching tick marks.](figures/pythagoras_perpendicular.svg)
 
-If I tell you how long $AB$ and $BD$ are, can you tell me how long $AD$ is?
+_Figure 63: $BD$ meets $AC$ at a right angle._
 
-![B is halfway between A and C. The two drawings agree on AB and BD. D is closer to A on the left and equally similar to A and C on the right.](figures/pythagoras_perpendicular.svg)
+Now let's consider the Collection $(A,D)$. Per Flatness ([Section 42]), that
+gives us a smaller triangle with the same proportions.
 
-_Figure 63: The blue and red lengths stayed the same. What happened to the two
-green lengths?_
+![The blue point B lies inside the green ring for (A,C). The two orange sides from (A,D) to A and (A,C) are equal.](figures/pythagoras_flatness.svg)
 
-Well, which picture did I draw? There's one decision from [Section 14] I haven't
-told you about yet. Let's say D is equally similar to A and C. That gives us the
-picture on the right.
+_Figure 64: Flatness forces the two orange sides to be equal when we scale our
+triangle down._
 
-Now you _can_ tell me how long $AD$ is. Remember, [Section 37.1] guarantees we
-can make a Euclidean drawing of those decisions. Once you've drawn it, all you
-need is a pair of scissors.
+Now look at just the right triangle $ABD$.
 
-Cut out four copies of the triangle ABD on the right. Arrange them inside a
-square, as in the picture on the left in Figure 64.
+![The mark for (A,D) is joined to A, B, and D by three orange lines with matching tick marks.](figures/pythagoras_radii.svg)
 
-![Four white copies of triangle ABD leave a green square of side AD. Rearranging the same triangles in the same space leaves a blue square of side AB and a red square of side BD.](figures/pythagoras_squares.svg)
+_Figure 65: Just the right triangle ABD._
 
-_Figure 64: How much of the big square did we leave uncovered?_
+You can see that the distance from $(A,D)$ to each corner of the triangle is the
+same. Surprisingly, this _is_ the core principle that becomes the Pythagorean
+Theorem:
 
-Each side of the green square is $AD$. How do we know it's a square? Look at any
-corner of the green part. The two angles of the white triangles there are the
-two smaller angles of our original triangle. Together they make a right angle.
-That leaves a right angle for the green part, too.
+**The Pythagorean Theorem**: If B is halfway between A and C, and D is equally
+similar to A and C, then $(A,D)$ is equally similar to A and B.
 
-Now rearrange the four triangles as on the right. Did we cover up any more of
-the big square? No. So the green square has exactly as much area as the blue and
-red squares put together.
+Making that into the full Pythagoream Theorem that we actually know requires a
+bit more work in the
+[formal proof](formalized.md#25-proof-of-the-parallelogram-identity), but the
+above rule is the conceptual core of it.
 
-How big is the blue square? It's $AB$ wide and $AB$ high. That's where the
-_squaring_ comes in. Its area is $AB^2$. So we get the **Pythagorean Theorem**:
+#### 45.1 Where Do the Squares Come From?
+
+Okay, but when I went to school, the Pythagorean Theorem had a bunch of squares
+in it. Where are those?
+
+We just divided $AD$ into two equal pieces. Let's see what happens if we divide
+that same line a different way.
+
+Let's say $AB$ is 4 units long and $BD$ is 3 units long. We don't know how long
+$AD$ is, so let's call its length $L$.
+
+![The blue side AB is 4 units long, the red side BD is 3 units long, and the green diagonal AD has length L.](figures/pythagoras_lengths.svg)
+
+_Figure 66: A right triangle with sides of different lengths._
+
+Now, in the Euclidean drawing that [Section 37.1] guarantees we can make, draw a
+dotted line from B that meets $AD$ at a right angle. We're just measuring things
+in our drawing here, for the sake of this explanation.
+
+![A dotted line from B meets AD at a right angle. It divides the triangle into a blue triangle next to A and a red triangle next to D.](figures/pythagoras_altitude.svg)
+
+_Figure 67: The dotted line from B divides $ABD$ into two right triangles._
+
+Okay, so you can see that we have a big right triangle and two smaller right
+triangles inside of it. What if we turn all three triangles to face the same
+way?
+
+![The original triangle and the two smaller triangles all have their right angle at the bottom right. The corresponding sides are colored alike. The long green sides have lengths L, 4, and 3.](figures/pythagoras_similar.svg)
+
+_Figure 68: Three triangles of the same shape, with corresponding sides in
+matching colors._
+
+How much did we shrink the original triangle to get the middle triangle? Well,
+its longest side used to be $L$. Now it's 4. So we multiplied every length by
+$4/L$.
+
+![The smaller triangle has a green hypotenuse AB of length 4. Its blue side runs from A to where the dotted line meets AD.](figures/pythagoras_blue_piece.svg)
+
+_Figure 69: The blue piece of $AD$ next to A is $4 \times 4/L$ units long._
+
+And how about the last little triangle on the right of Figure 68? Its longest
+side is 3, so this time we multiplied every length by $3/L$. Look at what
+happened to the red side that used to be 3 units long.
+
+![The smaller triangle has a green hypotenuse BD of length 3. Its red side runs from D to where the dotted line meets AD.](figures/pythagoras_red_piece.svg)
+
+_Figure 70: The red piece of $AD$ next to D is $3 \times 3/L$ units long._
+
+Now put those two pieces back together.
+
+![The blue piece of length 4 squared divided by L and the red piece of length 3 squared divided by L make up the entire diagonal AD.](figures/pythagoras_total.svg)
+
+_Figure 71: The blue and red pieces together span the full length $L$ of $AD$._
+
+So:
 
 $$
-AD^2 = AB^2 + BD^2
+L = \frac{4^2}{L} + \frac{3^2}{L}
 $$
 
-What's interesting is that we get this result in the
-[formal proof](formalized.md#25-proof-of-the-parallelogram-identity) even
-_before_ we've finished proving that we can draw the space.
-
-In fact, we find out something that holds in _both_ pictures in Figure 63. As
-long as B is halfway between A and C, here's what the
-[**parallelogram identity**](formalized.md#37-proof-of-the-perpendicular-point-and-shared-center-t6)
-tells us about the two green lengths.
+Multiply both sides by $L$, and what do we get?
 
 $$
-AD^2 + CD^2 = 2AB^2 + 2BD^2
+L^2 = 4^2 + 3^2
 $$
 
-So when we decide that $AD = CD$, what do we have on the left? Two copies of
-$AD^2$. Divide both sides by two and there's the Pythagorean Theorem again.
+There's the traditional Pythagorean Theorem: $AD^2 = AB^2 + BD^2$.
 
 ### 46. The Triangle Inequality
+
+_Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
+yet been edited._
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2305,7 +2349,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 ![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
 
-_Figure 65: Going through B takes two units in both pictures._
+_Figure 72: Going through B takes two units in both pictures._
 
 Could I have decided it was _three_ units from A to C?
 
@@ -2423,7 +2467,7 @@ lengths are tied in the same ordering.
 
 #### 51.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 66. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 73. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
 No. We know from [Section 46] that going from A to C by way of B takes us
@@ -2432,7 +2476,7 @@ We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 66: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 73: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
@@ -2441,7 +2485,7 @@ add their areas, because a line has no area.
 #### 51.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 66. We've covered up exactly the same amount of each line,
+blue parts of Figure 73. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
@@ -2455,14 +2499,14 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 67: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 74: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
 #### 51.5 The Whole Is Greater Than the Part
 
-Look at Figure 66 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 73 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
 be in the same place ([Section 47]). So $AB < AC$, and going the other way,
 $BC < AC$.
@@ -2492,7 +2536,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 ![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
 
-_Figure 68: What shape is the little blue triangle?_
+_Figure 75: What shape is the little blue triangle?_
 
 The little blue triangle is exactly the same shape as the big one. Both have two
 equal sides, and they share the angle at A.
@@ -2518,12 +2562,12 @@ _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
 turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 69. They even
+Collections of five points can give us the whole picture in Figure 76. They even
 put C between A and B for us.
 
 ![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
 
-_Figure 69: A different triangle. Exactly the same division of the line._
+_Figure 76: A different triangle. Exactly the same division of the line._
 
 Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
 You get the Golden Ratio again!
@@ -2632,7 +2676,6 @@ haven't decided in advance that T is on the line.
 [Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line
 [Section 13]: #13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line
-[Section 14]: #14-perpendicular-points
 [Section 15]: #15-four-directions-the-two-dimensional-reference-frame
 [Section 17]: #17-making-our-reference-frame-into-an-actual-2d-grid
 [Section 17.1]: #171-can-we-always-keep-going

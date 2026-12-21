@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="245" viewBox="0 0 660 270" role="img" aria-labelledby="title desc">
+  <title id="title">The two pieces make up AD</title>
+  <desc id="desc">The blue piece is 4 squared divided by L. The red piece is 3 squared divided by L. Together they span the whole diagonal of length L.</desc>
+  <style>
+    text { font: bold 19px "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    circle { fill: #142238; stroke: white; stroke-width: 1.6; }
+  </style>
+  <rect width="660" height="270" fill="white"/>
+  <polygon points="215 239 471 239 378.84 116.12" fill="#eff6ff"/>
+  <polygon points="471 47 471 239 378.84 116.12" fill="#fff1f0"/>
+  <path stroke="#64748b" stroke-width="2.5" d="M215 239L471 239L471 47"/>
+  <path stroke="#64748b" stroke-width="1.4" d="M458 239L458 226L471 226"/>
+  <path stroke="#64748b" stroke-width="2.2" stroke-dasharray="1.4 5" d="M471 239L378.84 116.12"/>
+  <path stroke="#64748b" stroke-width="1.4" d="M370.04 122.72L376.64 131.52L385.44 124.92"/>
+  <path stroke="#1d4ed8" stroke-width="4.5" d="M215 239L378.84 116.12"/>
+  <path stroke="#b93831" stroke-width="4.5" d="M378.84 116.12L471 47"/>
+  <path stroke="#142238" stroke-width="2" d="M382.64 121.22L375.04 111.02"/>
+  <text x="284.32" y="166.76" fill="#1d4ed8">4²/L</text>
+  <text x="412.32" y="70.76" fill="#b93831">3²/L</text>
+  <path stroke="#0f766e" stroke-width="2" d="M188 203L444 11"/>
+  <path stroke="#0f766e" stroke-width="2" d="M191.6 207.8L184.4 198.2"/>
+  <path stroke="#0f766e" stroke-width="2" d="M447.6 15.8L440.4 6.2"/>
+  <text x="305.2" y="98.6" fill="#0f766e">L</text>
+  <circle cx="215" cy="239" r="5.4"/>
+  <text x="210" y="262" fill="#142238">A</text>
+  <circle cx="471" cy="239" r="5.4"/>
+  <text x="471" y="262" fill="#142238">B</text>
+  <circle cx="471" cy="47" r="5.4"/>
+  <text x="471" y="35" fill="#142238">D</text>
+</svg>

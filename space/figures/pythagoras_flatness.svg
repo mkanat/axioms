@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="232" viewBox="0 0 660 255" role="img" aria-labelledby="title desc">
+  <title id="title">Flatness applied to our four points</title>
+  <desc id="desc">The blue point B lies inside the green ring for (A,C). The two orange sides from (A,D) to A and (A,C) are equal.</desc>
+  <style>
+    text { font: bold 19px "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .point { fill: #142238; stroke: white; stroke-width: 1.6; }
+  </style>
+  <rect width="660" height="255" fill="white"/>
+  <polygon points="126 184 330 31 534 184" fill="#f8fafc"/>
+  <polygon points="126 184 228 107.5 330 184" fill="#fff1d6"/>
+  <path stroke="#cbd5e1" stroke-width="2.1" d="M126 184L330 31L534 184"/>
+  <path stroke="#64748b" stroke-width="2.4" d="M126 184H534"/>
+  <path stroke="#b45309" stroke-width="3.7" d="M126 184L228 107.5L330 184"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M171 142.75l7.2 9.6 M175.8 139.15l7.2 9.6 M273 148.75l7.2 -9.6 M277.8 152.35l7.2 -9.6"/>
+  <circle cx="228" cy="107.5" r="7" fill="#0f766e" stroke="white" stroke-width="1.6"/>
+  <text x="204" y="96" fill="#0f766e">(A,D)</text>
+  <circle cx="330" cy="184" r="9" fill="white" stroke="#0f766e" stroke-width="2.8"/>
+  <circle cx="330" cy="184" r="5.4" fill="#1d4ed8"/>
+  <text x="330" y="166" fill="#1d4ed8">B</text>
+  <text x="330" y="210" fill="#0f766e">(A,C)</text>
+  <circle class="point" cx="126" cy="184" r="5.4"/>
+  <text x="121" y="207" fill="#142238">A</text>
+  <circle class="point" cx="330" cy="31" r="5.4"/>
+  <text x="330" y="19" fill="#142238">D</text>
+  <circle class="point" cx="534" cy="184" r="5.4"/>
+  <text x="539" y="207" fill="#142238">C</text>
+  <text x="330" y="243" fill="#b45309">A − (A,D) − (A,C)</text>
+</svg>

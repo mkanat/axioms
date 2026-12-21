@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="213" viewBox="0 0 660 234" role="img" aria-labelledby="title desc">
+  <title id="title">The piece next to D</title>
+  <desc id="desc">The smaller triangle has a green hypotenuse BD of length 3. Its red side runs from D to where the dotted line meets AD.</desc>
+  <style>
+    text { font: bold 19px "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    circle { fill: #142238; stroke: white; stroke-width: 1.6; }
+  </style>
+  <rect width="660" height="234" fill="white"/>
+  <g transform="translate(-165 0)">
+    <polygon points="607 199 526.36 91.48 607 31" fill="#fff1f0"/>
+    <path stroke="#64748b" stroke-width="2.2" stroke-dasharray="1.4 5" d="M607 199L526.36 91.48"/>
+    <path stroke="#64748b" stroke-width="1.4" d="M517.56 98.08L524.16 106.88L532.96 100.28"/>
+    <path stroke="#cbd5e1" stroke-width="2" d="M383 199L607 199L607 31L383 199"/>
+    <path stroke="#0f766e" stroke-width="3.8" d="M607 199L607 31"/>
+    <path stroke="#b93831" stroke-width="4.2" d="M526.36 91.48L607 31"/>
+    <text x="545.68" y="39.24" fill="#b93831">3 × 3/L</text>
+    <text x="625" y="121" fill="#0f766e">3</text>
+    <circle cx="383" cy="199" r="5.4"/>
+    <text x="378" y="222" fill="#142238">A</text>
+    <circle cx="607" cy="199" r="5.4"/>
+    <text x="607" y="222" fill="#142238">B</text>
+    <circle cx="607" cy="31" r="5.4"/>
+    <text x="607" y="19" fill="#142238">D</text>
+  </g>
+</svg>

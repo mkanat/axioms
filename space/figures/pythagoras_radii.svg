@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="213" viewBox="0 0 660 234" role="img" aria-labelledby="title desc">
+  <title id="title">Three equal distances</title>
+  <desc id="desc">The mark for (A,D) is equally far from A, B, and D.</desc>
+  <style>
+    text { font: bold 19px "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    circle { fill: #142238; stroke: white; stroke-width: 1.6; }
+  </style>
+  <rect width="660" height="234" fill="white"/>
+  <path stroke="#64748b" stroke-width="2.5" d="M218 199L442 199L442 31"/>
+  <path stroke="#64748b" stroke-width="1.4" d="M429 199L429 186L442 186"/>
+  <path stroke="#b45309" stroke-width="3.8" d="M330 115L218 199"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M272.8 150.4L280 160"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M268 154L275.2 163.6"/>
+  <path stroke="#b45309" stroke-width="3.8" d="M330 115L442 199"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M380 160L387.2 150.4"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M384.8 163.6L392 154"/>
+  <path stroke="#b45309" stroke-width="3.8" d="M330 115L442 31"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M387.2 79.6L380 70"/>
+  <path stroke="#b45309" stroke-width="2.3" d="M392 76L384.8 66.4"/>
+  <circle cx="330" cy="115" r="7" style="fill:#0f766e"/>
+  <text x="308" y="103" fill="#0f766e">(A,D)</text>
+  <circle cx="218" cy="199" r="5.4"/>
+  <text x="213" y="222" fill="#142238">A</text>
+  <circle cx="442" cy="199" r="5.4"/>
+  <text x="442" y="222" fill="#142238">B</text>
+  <circle cx="442" cy="31" r="5.4"/>
+  <text x="442" y="19" fill="#142238">D</text>
+</svg>

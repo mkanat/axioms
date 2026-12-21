@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="205" viewBox="0 0 660 225" role="img" aria-labelledby="title desc">
+  <title id="title">Three triangles of the same shape</title>
+  <desc id="desc">Each triangle has its right angle at the bottom right. The green hypotenuses have lengths L, 4 and 3. The blue sides correspond to AB and the red sides to BD.</desc>
+  <style>
+    text { font: bold 19px "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    circle { fill: #142238; stroke: white; stroke-width: 1.6; }
+  </style>
+  <rect width="660" height="225" fill="white"/>
+  <path stroke="#64748b" stroke-width="1.4" d="M223 181L223 171L233 171"/>
+  <path stroke="#1d4ed8" stroke-width="3.6" d="M29 181L233 181"/>
+  <path stroke="#b93831" stroke-width="3.6" d="M233 181L233 28"/>
+  <path stroke="#0f766e" stroke-width="3.6" d="M29 181L233 28"/>
+  <text x="120.2" y="96.1" fill="#0f766e">L</text>
+  <circle cx="29" cy="181" r="5.4"/>
+  <text x="25" y="204" fill="#142238">A</text>
+  <circle cx="233" cy="28" r="5.4"/>
+  <text x="233" y="16" fill="#142238">D</text>
+  <circle cx="233" cy="181" r="5.4"/>
+  <text x="233" y="204" fill="#142238">B</text>
+  <text x="131" y="204" fill="#1d4ed8">4</text>
+  <text x="250" y="110.5" fill="#b93831">3</text>
+  <polygon points="277.4 181 440.6 181 440.6 58.6" fill="#eff6ff"/>
+  <path stroke="#64748b" stroke-width="1.4" d="M430.6 181L430.6 171L440.6 171"/>
+  <path stroke="#1d4ed8" stroke-width="3.6" d="M277.4 181L440.6 181"/>
+  <path stroke="#b93831" stroke-width="3.6" d="M440.6 181L440.6 58.6"/>
+  <path stroke="#0f766e" stroke-width="3.6" d="M277.4 181L440.6 58.6"/>
+  <text x="348.2" y="111.4" fill="#0f766e">4</text>
+  <circle cx="277.4" cy="181" r="5.4"/>
+  <text x="273.4" y="204" fill="#142238">A</text>
+  <circle cx="440.6" cy="58.6" r="5.4"/>
+  <text x="440.6" y="46.6" fill="#142238">B</text>
+  <polygon points="493.8 181 616.2 181 616.2 89.2" fill="#fff1f0"/>
+  <path stroke="#64748b" stroke-width="1.4" d="M606.2 181L606.2 171L616.2 171"/>
+  <path stroke="#1d4ed8" stroke-width="3.6" d="M493.8 181L616.2 181"/>
+  <path stroke="#b93831" stroke-width="3.6" d="M616.2 181L616.2 89.2"/>
+  <path stroke="#0f766e" stroke-width="3.6" d="M493.8 181L616.2 89.2"/>
+  <text x="544.2" y="126.7" fill="#0f766e">3</text>
+  <circle cx="493.8" cy="181" r="5.4"/>
+  <text x="489.8" y="204" fill="#142238">B</text>
+  <circle cx="616.2" cy="89.2" r="5.4"/>
+  <text x="616.2" y="77.2" fill="#142238">D</text>
+</svg>
