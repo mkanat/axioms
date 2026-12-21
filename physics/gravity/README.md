@@ -42,6 +42,15 @@
 [Do light and matter measure the same pull?](notes/light_and_motion.md) ·
 [The growth of structure](notes/growing_structure.md)
 
+### What if the motions cross?
+
+[What if we compare launches at the same speed?](notes/same_speed.md) ·
+[What can we explain with unseen matter?](notes/streams.md) ·
+[What has to survive until the next present?](notes/keeping_motion.md)
+
+[How much light can a galaxy bend?](notes/bending_by_orbits.md) ·
+[Can an orbit predict a ring?](notes/spiral_lenses.md)
+
 ### Earlier proposals and experiments
 
 [What if the pair is compared with its own past?](notes/round_trip.md) ·

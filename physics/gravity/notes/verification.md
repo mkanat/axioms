@@ -766,6 +766,46 @@ spells out the two abbreviations used in the preprint. We use the existing
 Planck and DESI DR2 records from
 [the earlier distance comparison](#galaxy-profiles-expansion-and-stellar-distances).
 
+## Motion at a crossing
+
+[Same speed](same_speed.md) · [Local test](streams.md) ·
+[What to keep](keeping_motion.md) · [Bending](bending_by_orbits.md) ·
+[Spiral lenses](spiral_lenses.md) · [Arithmetic](checks/streams.md) ·
+[Image and path calculations](checks/spirals.md)
+
+| Work                                                                        | What we checked                                                                                                      | Location in the source                                                                                                                                                                                                                                     |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Mukohyama on the extra source](https://doi.org/10.1103/PhysRevD.80.064005) | Pressureless normal flow and global constraint                                                                       | [Source](https://arxiv.org/src/0905.3563), `0905.3563.tex`, lines 240–248 and 642–693                                                                                                                                                                      |
+| [Chamseddine and Mukhanov](https://doi.org/10.1007/JHEP11(2013)135)         | Velocity potential and density inversely proportional to transported volume                                          | [Source](https://arxiv.org/src/1308.5410), `1308.5410.tex`, lines 186–235                                                                                                                                                                                  |
+| [Mukohyama on caustics](https://doi.org/10.1088/1475-7516/2009/09/005)      | Why crossing creates a problem for a single normal direction and how the modified theory might avoid it              | [Source](https://arxiv.org/src/0906.5069), `0906.5069.tex`, lines 390–417                                                                                                                                                                                  |
+| [Nishijima and Lourenço](https://doi.org/10.1016/j.laa.2026.04.019)         | Matrix test for the closed second-order cone, including light-speed generators                                       | [Source](https://arxiv.org/src/2502.04006), `NL24_1_preprint.tex`, lines 552–558. Also checked [Zhang’s lecture, slide 10](https://www.polyu.edu.hk/ama/events/conference/NPA2008/Keynote_Speakers/Zhang.pdf#page=10) for the real rank count.             |
+| [Andréasson](https://doi.org/10.12942/lrr-2011-4)                           | Collisionless transport and the source tensor                                                                        | [Source](https://arxiv.org/src/1106.1367), `article.tex`, lines 770–915. We use the 2011 revision.                                                                                                                                                         |
+| [Böhmer and Harko](https://doi.org/10.1111/j.1365-2966.2007.11977.x)        | Orbit relations and two reported leading deflection coefficients. The later one fails our check for the same metric. | [Source](https://arxiv.org/src/0705.1756), `0705.1756.tex`, lines 139–180, 216–262, 674–759 and [journal discussion](https://academic.oup.com/mnras/article/379/1/393/1140594)                                                                             |
+| [Dutton et al.](https://doi.org/10.1111/j.1365-2966.2011.18706.x)           | Table 4 velocities, lens scale, optical disk and observing conditions                                                | [Source](https://arxiv.org/src/1101.1622), `swells2141_revised_astro-ph.tex`, lines 478–480, 724–728, 1167–1178, 1341–1347, 1398–1400, 1426–1451, 1497–1565, 1810–1815                                                                                     |
+| [Suyu et al.](https://doi.org/10.1088/0004-637X/750/1/10)                   | Identification and coordinates of the compact core                                                                   | [Source](https://arxiv.org/src/1110.2536), `ms.tex`, lines 307–337 and 350–383, global VLBI system VI                                                                                                                                                      |
+| [Reyes et al.](https://doi.org/10.1111/j.1365-2966.2012.21472.x)            | Optical-to-virial velocity ratios                                                                                    | [Source](https://arxiv.org/src/1110.4107), `ms_RR_revised_round2_arxiv.tex`, lines 89–90 and 775. The summary gives a middle error of 0.05. We used 0.06 from the abstract and [journal table](https://academic.oup.com/mnras/article/425/4/2610/1076383). |
+| [Mistele et al.](https://doi.org/10.1088/1475-7516/2024/04/020)             | Deprojection of excess surface density                                                                               | [Source](https://arxiv.org/src/2310.15248), `lensing-RAR.tex`, lines 154–174 and derivation starting around line 824                                                                                                                                       |
+
+For these ten papers we obtained Paperclip text and arXiv sources and checked
+the equations, numerical tables and bylines in the latter. Metadata lookups
+included INSPIRE, Scholar, Crossref, DataCite and arXiv. Scholar returned no
+record. INSPIRE also had none for the cone paper, Crossref for that paper and
+the cluster, and the arXiv metadata lookup for both Mukohyama papers and the
+cluster. Publisher PDF attempts failed for the mimetic, kinetic, cone and
+velocity ratio papers. The arXiv copies were available. We used the journal PDF
+for the radio lens as a backup. No scan transcription was required.
+
+For the
+[bibliography](https://github.com/mkanat/axioms/blob/main/physics/gravity/notes/references.bib)
+we corrected a duplicated report number, accents, journal spellings, the
+[kinetic review’s PubMed record](https://pubmed.ncbi.nlm.nih.gov/28179831/),
+page ranges and issue dates. We replaced a reversed ratio in a returned title
+with the published order, and updated the cone paper from its
+[preprint](https://arxiv.org/abs/2502.04006) to the
+[published article](https://www.sciencedirect.com/science/article/pii/S0024379526001783).
+The rational rank construction, indistinguishable finite histories and the
+numerical slit bounds are developed in these notes.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
