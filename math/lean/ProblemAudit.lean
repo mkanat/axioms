@@ -14,6 +14,8 @@ In every other file the only exceptions are notation declarations. -/
 private def ambientFiles : List Name :=
   ([`Bounded, `Classical.Collection, `Collapse, `Completions, `Consequence, `Counting,
    `CountingSpace, `Current, `Cuts, `Decision, `Effective, `Effects, `Evidence,
+   `Differences.Order, `Differences.Common, `Differences.Boundary, `Differences.Recovery,
+   `Differences.Ends, `Differences.Table, `Differences.Questions, `Differences.Addition,
    `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
    `Foundations.Endpoint, `Foundations.Open, `Foundations.Unwind, `GCD, `Generation,
    `Ground.Opaque, `Ground.Stage, `Interpret.Balance, `Interpret.Coverage, `Interpret.Names,
@@ -87,6 +89,32 @@ run_cmd do
     ambientFiles := ambientFiles
     historyModules := [`ReasonProblem.Counting, `ReasonProblem.CountingSpace, `ReasonProblem.Stages]
   }
+
+/- Inspect the proofs, even when the aggregate project imports the later
+space theorems for other papers. Allow only the early order results. -/
+open ReasonSpace ReasonSpace.Paper ReasonProblem.Differences in
+run_cmd do
+  let env ← getEnv
+  let mut deps : NameSet := {}
+  for name in [``endAnswers, ``comparison, ``equalIff, ``addition, ``cancellation, ``commutative,
+      ``partialAddition] do
+    deps := ((visitDependencies env name).run deps).2
+  for n in deps do
+    let some i := env.getModuleIdxFor? n | throwError "Unknown origin for {n}"
+    let m := env.header.moduleNames[i]!
+    if (`ReasonSpace).isPrefixOf m then
+      -- These individual definitions and lemmas live alongside numerical
+      -- results. Their own dependencies are checked by the same traversal.
+      unless [``Room.full, ``Room.mix, ``Base.stable_raw, ``Base.stable, ``OrderModel.ray,
+          ``Base.active, ``near_ask, ``near_reflect, ``Restricted, ``Laws.between, ``Laws.favors,
+          ``ask_disjoint].any (·.isPrefixOf n) ||
+          (`ReasonSpace.Language).isPrefixOf m ||
+          (`ReasonSpace.Foundations).isPrefixOf m ||
+          (`ReasonSpace.Representation.Comparison).isPrefixOf m ||
+          [`OrderModel, `Signs, `SignLaw, `Stability, `LocalOrder].any
+            (fun f => m == `ReasonSpace.Representation.Measurement ++ f) do
+        throwError "Unexpected space dependency in segment addition: {n} from {m}"
+  logInfo "Checked segment addition through the local order and Stability."
 
 /- An empty axiom list would still allow induction on Lean's trees. Inspect
 the entire dependency graph of the derivation, including private definitions.

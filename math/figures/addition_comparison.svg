@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="138" viewBox="0 0 640 138"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Giving Y a larger share</title>
+  <desc id="desc">In U, X and Y each have two of four shares. Pairing U with Y gives
+    the first share to X and the other three to Y.</desc>
+  <style>
+    text { font: 600 20px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; fill: #193954; }
+    .x { fill: #164698; }
+    .y { fill: #00695e; }
+    .outline { stroke: #455870; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="640" height="138" fill="white"/>
+  <g transform="translate(8 12)">
+    <text x="68" y="31">U = (X, Y)</text>
+    <rect x="152" width="228" height="46" fill="#e2eeff"/>
+    <rect x="380" width="228" height="46" fill="#d8f5ed"/>
+    <path class="outline" d="M152 0H608V46H152Z M380 0V46"/>
+    <text class="x" x="266" y="30">X</text>
+    <text class="y" x="494" y="30">Y</text>
+  </g>
+  <g transform="translate(8 80)">
+    <text x="68" y="31">V = (U, Y)</text>
+    <rect x="152" width="114" height="46" fill="#e2eeff"/>
+    <rect x="266" width="342" height="46" fill="#d8f5ed"/>
+    <path class="outline" d="M152 0H608V46H152Z M266 0V46"/>
+    <text class="x" x="209" y="30">X</text>
+    <text class="y" x="437" y="30">Y</text>
+  </g>
+</svg>

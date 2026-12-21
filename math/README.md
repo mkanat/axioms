@@ -46,6 +46,16 @@ For a numeral supplied without its description, see
 [Computing with Three Individuals](../computation/reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
 in the [computation papers](../computation/).
 
+## Adding Differences Before Measuring Them
+
+[Read the paper](addition_of_differences.md) ·
+[PDF](addition_of_differences.pdf) · [TeX](addition_of_differences.tex) ·
+[Lean proofs](lean/README.md#adding-differences-before-measuring-them)
+
+Two sticks have equal handles. Can we compare the sticks by comparing just the
+parts beyond their handles? We derive addition of equals and cancellation from
+Similarity without first assigning lengths or constructing a Euclidean drawing.
+
 ## Why Does Induction Work?
 
 [Read the paper](why_induction_works.md) · [PDF](why_induction_works.pdf) ·

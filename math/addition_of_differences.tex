@@ -1,0 +1,395 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Adding Differences Before Measuring Them}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Adding Differences Before Measuring Them},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Adding Differences Before Measuring Them\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 21, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose two sticks have equal handles. Which stick is longer? We can answer by comparing just the parts beyond the handles. We derive this rule from the laws of Similarity in \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. It gives both addition of equals and cancellation for differences between existing individuals. The proof compares Collections made from the ends of each stick. It uses no Euclidean representation, unit of length or numerical measure of difference.\par}
+\end{tcolorbox}
+
+\section{What would make a sum well defined?}\label{what-would-make-a-sum-well-defined}
+
+Say that \(B\) is between \(A\) and \(C\). We would like to write
+
+\[
+                         AB + BC = AC.
+\]
+
+Here \(AB\) names the degree of difference between \(A\) and \(B\). Suppose we find the same two differences elsewhere, with \(E\) between \(D\) and \(F\), \(DE=AB\) and \(EF=BC\). What prevents \(DF\) from being a different answer to the same addition problem?
+
+\href{https://sidoli.w.waseda.jp/Hilbert_1968_Fundations_Geometry_10thEd_Chap_1.pdf\#page=11}{Hilbert's axiom III, 3} requires the wholes to agree. In Tarski's geometry the result follows from the five-segment axiom, as in \href{https://geocoq.github.io/GeoCoq/html/GeoCoq.Tarski_dev.Ch02_cong.html\#l2_11}{GeoCoq, Lemma 2.11}. The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#332-proof-of-the-segment-form-of-the-common-notions-t3-and-t5}{space formalization, §33.2} proves it by adding lengths in a Euclidean drawing. Here we ask how far we can get before we have such a drawing.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Let \(B\) be between \(A\) and \(C\), and \(E\) between \(D\) and \(F\). If \(AB=DE\), then the comparison of \(AC\) with \(DF\) gives the same result as the comparison of \(BC\) with \(EF\), including a tie.
+
+\end{formalbox}
+
+Think of \(A\) and \(C\) as the two ends of a stick and \(B\) as the place where the handle ends. We will ask both ends to compare \(B\) with a Collection made of just \(A\) and \(C\). If one end favors \(B\), the other must favor the Collection. This is the step that will let us dispense with measuring the handle.
+
+\section{What can the ends tell us?}\label{what-can-the-ends-tell-us}
+
+Fix a finite set of at least three individuals and any complete system of answers obeying the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#8-formation-and-domain}{formation rules} and \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#9-laws-of-comparison}{laws of comparison}. A participant is an individual or a Collection. We write \((X,Y)\) for the Collection of two distinct participants. Each contributes half. A Similarity question asks a subject which of two alternatives it favors, allowing a tie. The three participants must be distinct and we must be able to select a different individual from each.
+
+We use \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#definitions-for-a-straight-line-paper-12-and-44}{Betweenness} in its original logical sense. For three distinct individuals \(A,B,C\), say \(B\) is \textbf{between} \(A\) and \(C\) if \(B\) agrees whenever \(A\) and \(C\) both strictly favor the same alternative. We test only pairs of Collections of these three individuals that all three can compare.
+
+Now form a Collection \(T\) entirely of \(A\) and \(C\), using both. By Agreement, if the ends favor the same alternative, so must \(T\), provided the question is permissible at every pairing in its description.
+
+We can ask each end about \(B\) and \(T\). At \(A\), for example, we select \(A\) from itself, \(B\) from itself and \(C\) from \(T\).
+
+\begin{formalbox}
+
+\textbf{Lemma 2.} If \(B\) is between \(A\) and \(C\), ask \(A\) and \(C\) which they favor, \(B\) or \(T\). They either favor opposite alternatives or both give a tie.
+
+\end{formalbox}
+
+There is a catch. If both ends favor \(T\), we cannot appeal to Betweenness to ask \(B\) whether it agrees. That would ask \(B\) to compare itself with \(T\).
+
+\textbf{Proof.} Suppose one end favors \(X\) over \(Y\) and the other favors \(X\) or ties, where \(X,Y\) are \(B,T\) in either order. Form
+
+\[
+                         U=(X,Y),\qquad V=(U,Y).
+\]
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/addition_comparison.pdf}
+\captionof*{figure}{Figure 1: The shares of the two alternatives in \(U\) and \(V\).}
+\end{minipage}\end{center}
+
+We have given \(Y\) a larger share in \(V\) than in \(U\). The calculation in Appendix A.4 shows what this does. Since one end strictly favors \(X\) over \(Y\), both ends now strictly favor \(U\) over \(V\), even if one originally tied. Meanwhile \(Y\) strictly favors \(V\) over \(U\).
+
+If \(Y=B\), Betweenness forces \(Y\) to favor \(U\). If \(Y=T\), Agreement forces the same answer at every pairing used to form \(T\). Either way we have a contradiction. Both \(U\) and \(V\) contain all three individuals and differ from \(B\) and every participant made solely of \(A,C\). Thus every question in this argument passes Participation.
+
+\section{Comparing the wholes}\label{comparing-the-wholes}
+
+We need a way to vary the share of \(C\) in \(T\). A \textbf{dyadic} is a fraction whose denominator is a power of two. Any dyadic \(t\) strictly between zero and one is possible. For example, \(T=(A,(A,C))\) gives \(C\) a quarter of the say. Write \(T_t\) for the Collection giving \(C\) share \(t\) and \(A\) the rest.
+
+The Appendix shows how the answers put differences in one order, allowing ties. A smaller rank means greater Similarity. Even \(AB=DE\) for four distinct individuals has a direct test. Ask \((A,D)\) whether it favors \((B,D)\) or \((A,E)\). A tie means the two differences are equal.
+
+Write \(t\,AC\) for the rank of the change from \(A\) to \(T_t\). For instance, \((A,(A,C))\) gives us \(\tfrac14 AC\) when we ask at \(A\) and \(\tfrac34 AC\) when we ask at \(C\). The fractions count shares. We have assigned no number to \(AC\). In general the two ranks are \(t\,AC\) and \((1-t)AC\). Scaling both sides of a comparison by the same positive dyadic preserves its answer. Larger shares of \(C\) give strictly larger differences from \(A\).
+
+Lemma 2 therefore gives a way to read the second part from the first.
+
+\[
+\begin{array}{c|c}
+\text{Answer at }A & \text{Answer at }C \\
+\hline
+ AB < t\,AC & BC > (1-t)AC \\
+ AB = t\,AC & BC = (1-t)AC \\
+ AB > t\,AC & BC < (1-t)AC
+\end{array}
+\]
+
+How finely can we vary a share? By \textbf{Stability}, if \(x<y\) we can reduce \(y\) to \(qy\) for some dyadic \(0<q<1\) and still have \(x<qy\). Appendix A.2 uses this to show that given any positive rank \(h\), some positive dyadic multiple of \(h\) falls strictly between any two different ranks.
+
+In particular \(AB<AC\). Otherwise choose a positive dyadic multiple of \(AC\) below both \(BC\) and \(AC\), and write it as \((1-t)AC\). Then \(AB>t\,AC\), contrary to the last row. The same argument works for every part.
+
+\textbf{Proof of Theorem 1.} Write \(h=AB=DE\). Suppose \(AC>DF\). We want the same share \(t\) to give a difference greater than the handle on the first stick and smaller than the handle on the second.
+
+By Stability choose \(q<1\) with \(DF<q\,AC\). Choose a dyadic multiple of \(DF\) strictly between \(qh\) and \(h\).
+
+\[
+                         qh<t\,DF<h.
+\]
+
+Since \(h<DF\), we have \(0<t<1\). Also \(qh<t\,DF<tq\,AC\), so \(h<t\,AC\). We have found a single share \(t\) that gives opposite answers at \(A\) and \(D\).
+
+\[
+\begin{array}{ccc}
+ AB<t\,AC &\Longrightarrow& BC>(1-t)AC,\\
+ DE>t\,DF &\Longrightarrow& EF<(1-t)DF.
+\end{array}
+\]
+
+But \((1-t)AC>(1-t)DF\). Hence \(BC>EF\). Exchanging the two triples handles \(AC<DF\).
+
+Finally suppose \(AC=DF\). If \(BC\) and \(EF\) differed, choose a dyadic multiple \(s\,AC=s\,DF\) strictly between them. Both parts rank below the whole, so \(0<s<1\). Use the table with \(t=1-s\). The opposite comparisons at \(C\) and \(F\) would force opposite comparisons at \(A\) and \(D\), impossible since \(AB=DE\).
+
+\section{What addition have we obtained?}\label{what-addition-have-we-obtained}
+
+Define \(x+y=z\) when some existing triple \(A,B,C\) has \(B\) between \(A\) and \(C\) and gives \(AB=x\), \(BC=y\), \(AC=z\). Compare the \href{https://geocoq.github.io/GeoCoq/html/GeoCoq.Tarski_dev.Definitions.html\#SumS}{definition of segment addition in GeoCoq}.
+
+Read Theorem 1 first from the parts to the wholes. If the second parts tie, so do the wholes. This makes the answer independent of the triple. Now read it backwards. If the wholes tie, so do the second parts. This lets us cancel a common first part. Reversing a triple shows that the order of the parts makes no difference.
+
+This is \textbf{partial addition}. For instance, take the greatest difference in a finite set of individuals. No triple there can exhibit its sum with itself, since each part must be smaller than the whole. This differs from the \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{addition of numerals}, where we can always write another finite expression.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#adding-differences-before-measuring-them}{Lean
+proofs and dependency audit}}
+
+\section*{Appendix. Why the comparisons work without measurement}\label{appendix.-why-the-comparisons-work-without-measurement}
+\addcontentsline{toc}{section}{Appendix. Why the comparisons work without measurement}
+
+Here we supply the rank argument. We use arithmetic on finite descriptions, including induction and comparisons of dyadic shares. The proof ranges over all finite Collections. It gives the Observer no instruction to enumerate them or to decide Betweenness by an infinite search.
+
+\subsection*{A.1 What we take from the space proof}\label{a.1-what-we-take-from-the-space-proof}
+\addcontentsline{toc}{subsection}{A.1 What we take from the space proof}
+
+By \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{§13}, a participant is described by its list of dyadic shares, nonnegative and summing to one. A \textbf{full} list gives every individual positive share. A \textbf{change} is a signed dyadic list of sum zero. At a full list \(P\) we can compare two distinct nonzero changes \(v,w\) by asking \(P\) about \(P+sv,P+sw\) for sufficiently small positive dyadic \(s\). All three lists are full.
+
+We use the following results of \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#14-proof-of-the-local-comparison-rules}{§§14--20}.
+
+\begin{itemize}
+\tightlist
+\item
+  At each full \(P\) the changes have a weak order. Write \([v]\) for rank, suppressing \(P\). The least rank is \([0]\). Changes of this rank are \textbf{null}. Adding a null change leaves every rank unchanged. Opposites tie. Write \(a[v]=[av]\) for positive dyadic \(a\). This preserves and reflects order, and \(a[v]\) strictly increases with \(a\) for non-null \(v\).
+\item
+  A weighted average of two changes ranks no higher than the higher of the two ranks (Lemma 20, part 1). The weights can be any nonnegative rationals summing to one if the resulting change has dyadic entries.
+\item
+  For \(x<y\), Stability gives \(x<qy\) with \(q=1-2^{-j}\) for some positive integer \(j\). For \(h>[0]\), some integer multiple of \(h\) exceeds any given rank (Lemma 20, parts 2--3).
+\item
+  Moving the full base by a dyadic combination of the two changes being compared preserves their comparison (Lemma 17 and the zero cases of §19).
+\end{itemize}
+
+\subsection*{A.2 A finite way to separate two ranks}\label{a.2-a-finite-way-to-separate-two-ranks}
+\addcontentsline{toc}{subsection}{A.2 A finite way to separate two ranks}
+
+Let \(x<y\) and \(h>[0]\). Choose \(q\) as above. Choose \(d=2^{-m}\) small enough that \(dh<(1-q)y\), using the integer bound for \((1-q)y\). Take the first positive integer \(k\) with \(kdh>x\), using the bound for \(dh\). If \(kdh\ge y\), then
+
+\[
+                    dh<(1-q)y\le (1-q)kdh.
+\]
+
+Thus \(qk<k-1\), giving \(x<qy\le qkdh<(k-1)dh\le x\), a contradiction. Here \(0h=[0]\). So \(x<kdh<y\).
+
+This also removes the need for the supremum in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#21-proof-that-the-ranking-is-independent-of-the-full-base}{common order argument of §21}. At full bases \(P,Q\) take \(h=[Q-P]\). Whether \(h\) is positive agrees at the two bases by comparing the change with its double. If positive, we can transfer any strict comparison \(x<y\) at \(P\) to \(Q\). Choose \(q\) as above and apply the preceding result to put \(t x\) strictly between \(qh\) and \(h\) if \(x\) is positive. Then \(tx<h<ty\), since \(qh<tx<tqy\). If \(x\) is null, take any positive integer \(t\) with \(ty>h\). Both comparisons with \(h\) transfer by Lemma 17, since one change is \(Q-P\) itself. Cancel \(t\) at \(Q\). The reverse argument transfers strict comparisons back, so ties agree as well.
+
+If \(Q-P\) is null at \(P\) and some change there is non-null, scale that change down to go from \(P\) to a full \(R\). The orders at \(P,R\) agree, and \(Q-R\) is non-null there, so the orders at \(R,Q\) agree. If only \(Q\) offers a non-null change, start there. If neither does, both orders are trivial.
+
+\subsection*{A.3 Recovering the actual answers}\label{a.3-recovering-the-actual-answers}
+\addcontentsline{toc}{subsection}{A.3 Recovering the actual answers}
+
+For any permissible question at \(P\) about \(X,Y\), the answer compares \([X-P]\) and \([Y-P]\). Here is the justification for using this rule even when some shares vanish.
+
+Use the sign \(F(z,u)\) of \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#16-proof-of-separate-scaling-at-a-full-subject}{§§16--19}. It is positive, zero or negative according as \([z-u]\) is smaller than, tied with or larger than \([z+u]\). Positive dyadic scaling in either argument leaves it unchanged. Put \(M=(X+Y)/2\), \(z=M-P\), \(u=(Y-X)/2\). The predicted answer is \(F(z,u)\). For \(z=0\), Balance gives the predicted tie.
+
+\textbf{One or both alternatives full.} Follow the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#23-proof-that-the-measure-recovers-every-answer}{reflections of §23, steps 1--2}. Suppose \(Y\) is full, so \(M\) is full. Move the subject to \(P'=M-sz\) for sufficiently small positive dyadic \(s\), avoiding \(X,Y\). Lemma 15 preserves the answer. If both alternatives are full, so are their reflections about \(P'\) for small \(s\). Thus Lemma 16 gives the answer \(F(sz,u)=F(z,u)\). Otherwise replace \(X\) by \(2P'-X=Y-2sz\), full and distinct from \(Y\). Balance and Transitivity preserve the answer at \(P'\). The replacement reverses one change, preserving its rank, so the case of two full alternatives applies. Interchange \(X,Y\) if necessary.
+
+\textbf{Neither alternative full.} We first check that a strict comparison survives a small change of shares. Suppose \([v]<[w]\). Choose \(n=2^j\) by Stability so \([v]<(1-1/n)[w]\). Then \((1+1/n)[v]<[w]\). For any change \(z\) choose a positive dyadic \(b\) so small that \((n+1)b[z]<[w]\). The list \(v+bz\) is a mixture of \((1+1/n)v\) and \((n+1)bz\) with respective weights \(n/(n+1)\) and \(1/(n+1)\). Thus \([v+bz]<[w]\) by Lemma 20, part 1. Also \([v]<[w+bz]\). Otherwise \((1+1/n)[w+bz]\le(1+1/n)[v]<[w]\). Mixing \((1+1/n)(w+bz)\) with \(-(n+1)bz\) in the same proportions gives \(w\), though both rank below it.
+
+If \([X-P]<[Y-P]\), choose \(a\) by Stability so that \([X-P]<a[Y-P]<[Y-P]\). Mix \(Z=(1-a)P+aY\) with a full list \(H\), giving \(H\) a sufficiently small positive dyadic share \(b\). By the preceding paragraph with \(z=H-Z\), the resulting full alternative still ranks strictly between the two at \(P\). Both comparisons through it are permissible. Transitivity gives the required answer.
+
+At equal positive ranks a strict preference would survive some step of Stability, which strictly lowers the losing rank, contradicting the strict case. If both changes are null, \(X-Y\) is null. At every full subject the alternatives therefore tie in rank. A strict preference there would survive a step of Stability with a full alternative of no higher rank, contradicting the full case. A nonfull subject giving a strict answer would pass it by Agreement to its pairing with a full subject, again impossible. Here both alternatives are nonfull, so the full subjects differ from both.
+
+Thus null differences between distinct individuals would give identical answers to every common question, contrary to Separation. We may write \(AB=[B-A]\). In the test at \((A,D)\) in §3 the changes are \((B-A)/2\) and \((E-D)/2\). Representatives \(A,B,E\) work. Cancel the common factor to compare \(AB\) and \(DE\). Likewise \(T_t-A=t(C-A)\) and \(T_t-C=(1-t)(A-C)\) justify both expressions in the table.
+
+\subsection*{A.4 Why the two new Collections work}\label{a.4-why-the-two-new-collections-work}
+\addcontentsline{toc}{subsection}{A.4 Why the two new Collections work}
+
+For the sign \(F\) in A.3, Lemma 18 says that two nonnegative signs with a common second argument remain nonnegative on adding the first arguments, strictly if one sign is positive.
+
+At a subject \(P\) use \(z,u\) as in A.3. Favoring \(X\) or tying means \(F(z,u)\ge0\). A strict answer somewhere implies \(u\) is non-null since a null change preserves every rank. Hence \(F(u,u)>0\). For \(U,V\) of Figure 1, the new mean relative to \(P\) is \(z+u/4\) and the new half-difference is \(u/4\). The sign is therefore
+
+\[
+         F(z+u/4,u/4)=F(z+u/4,u)>0.
+\]
+
+Finally \(V-Y=(U-Y)/2\) with \(U-Y=-u\) non-null. So \(Y\) strictly favors \(V\). Every use of this calculation in Lemma 2 is a question on the original three individuals and their Collections.
+
+\end{document}

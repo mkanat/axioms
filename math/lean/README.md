@@ -167,6 +167,41 @@ For §7.4 see the
 below. The proofs distinguish a condition in the surrounding logic, a supplied
 yes-or-no pattern and a record of decisions.
 
+## Adding Differences Before Measuring Them
+
+[Paper](../addition_of_differences.md) ·
+[Theorem 1 and addition](ReasonProblem/Differences/Addition.lean)
+
+Start with `comparison` in the namespace `ReasonProblem.Differences`. Given
+equal first parts, the first whole ranks at most as high as the second exactly
+when the same holds for the remaining parts. Exchange the triples to read the
+other half of the comparison. Theorems `addition`, `cancellation` and
+`commutative` apply this result to sums exhibited by existing triples. Theorem
+`partialAddition` proves that a greatest difference exists and cannot be a part
+of any such sum.
+
+- [Questions](ReasonProblem/Differences/Questions.lean) defines Betweenness and
+  the questions for comparing two differences. Theorem `endAnswers` states Lemma
+  2, including permission to ask both questions.
+- [Ends](ReasonProblem/Differences/Ends.lean) proves Lemma 2 using the two
+  Collections in Figure 1. [Table](ReasonProblem/Differences/Table.lean) uses it
+  to compare the two sticks.
+- [Order](ReasonProblem/Differences/Order.lean) and
+  [Common](ReasonProblem/Differences/Common.lean) separate ranks by finite
+  halvings and prove that the order is independent of the full subject.
+  [Boundary](ReasonProblem/Differences/Boundary.lean) and
+  [Recovery](ReasonProblem/Differences/Recovery.lean) recover the answers even
+  when some individuals have no share in a participant.
+
+These proofs use the ordinary mathematical audit. Lean uses arithmetic on finite
+counts and stores dyadic shares in `ℝ`. A rank is the set of changes below or
+tied with a given change. [ProblemAudit](ProblemAudit.lean) checks the
+dependencies of the results to exclude the space library's numerical measure and
+Euclidean representation. Some ReasonSpace files contain both order lemmas and
+results about lengths. The audit follows the individual declarations used by the
+proofs. In Questions, `betweenIff` verifies that on three distinct labels,
+`Between` agrees with ReasonSpace's `Laws.between`.
+
 ## Why Does Induction Work?
 
 [Paper](../why_induction_works.md)

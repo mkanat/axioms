@@ -36,6 +36,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "time" / "relational_foundations_of_observable_time.md",
     REPO_ROOT / "physics" / "gravity_from_similarity.md",
     REPO_ROOT / "math" / "mathematics_from_creation.md",
+    REPO_ROOT / "math" / "addition_of_differences.md",
     REPO_ROOT / "math" / "what_the_axioms_supply.md",
     REPO_ROOT / "math" / "why_induction_works.md",
     REPO_ROOT / "math" / "arithmetic_proofs.md",
