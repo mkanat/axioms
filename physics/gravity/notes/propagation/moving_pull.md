@@ -239,6 +239,63 @@ its arrival. The table gives the smooth targets. The
 absolute error. Even a zero in the table can be a little off. For that collision
 we still need dynamics for the bodies doing the turning.
 
+## What if the source sends out light?
+
+Let a star give off two equal flashes in opposite directions. Put a small body
+at rest seven gaps to the right of the star. Both flashes miss the body.
+
+Before the news arrives, the body falls toward the old source. Afterward the
+star pulls less. What happens **as the news arrives**?
+
+Give the light a combined strength $P$ in gaps. For a ray we use $\chi$ times
+its energy in phase units. Require the star to lose the same strength. Work to
+first order with $P$ and the remaining strength both small compared with the
+radius $r$. Compare the motion with the star at rest before and after the flash.
+
+| Direction of one flash (the other goes the opposite way) | Rightward change of step | Upward change of step |
+| -------------------------------------------------------- | -----------------------: | --------------------: |
+| Straight up                                              |                   $-P/7$ |                   $0$ |
+| Three parts right, four up                               |                   $-P/7$ |               $3P/14$ |
+
+The body gets a brief **inward** change of motion. Then it has less inward
+acceleration than it would have had without the flash. The first change occurs
+even if the body absorbs no light.
+
+### Why the radial answer stays the same
+
+Here $P$ can be divided among any finite number of rays. Require their momenta
+to balance so the star doesn't recoil. Let $N$ point from the star to the body.
+For a ray of strength $p_i$ in direction $n_i$, form $H_i=r(1-n_i\cdot N)$. We
+exclude a direct hit.
+[Compare the motion after the flash with the remnant](twice_the_track.md#compare-with-the-star-left-behind).
+The change of step at the crossing is
+
+$$
+\Delta v=\frac{P}{r}N+\sum_i\frac{2p_i(n_i-N)}{H_i}.
+$$
+
+Removing the old source's contribution gives the first, **outward** term.
+Project a ray's contribution onto $N$. The numerator contains exactly the factor
+that measures how close the ray came to pointing at us,
+
+$$
+\frac{2p_i(n_i\cdot N-1)}{r(1-n_i\cdot N)}=-\frac{2p_i}{r}.
+$$
+
+The rays supply twice as much inward. Since $\sum_i p_i=P$ we get
+$\boxed{N\cdot\Delta v=-P/r}$. There was no need to cover a sphere with
+infinitely many rays. The answer for a spherical shell agrees at this order with
+[Olum, Pierce and Siemens](https://arxiv.org/abs/1305.3881) and
+[Kodwani, Pen and Yang](https://arxiv.org/abs/1605.05399). These are
+[theoretical checks](../verification.md#an-outgoing-flash).
+
+At Earth's distance even a whole year's
+[solar light and neutrinos](../strength/source_strength.md#does-the-sun-pull-less-when-it-shines)
+sent out together would give a radial speed change of about
+$2.1\times10^{-13}\ \mathrm{m/s}$ for a body initially at rest, at laboratory
+strength. In ordinary units this is $G\Delta E/(r c^3)$ in magnitude. The fitted
+drift of the Sun's pull tests the continuing loss. It doesn't resolve that kick.
+
 ## What if both bodies are falling?
 
 There is a case we can solve. Put one body on the right at rest. Let a second

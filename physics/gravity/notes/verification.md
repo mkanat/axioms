@@ -1950,6 +1950,26 @@ The Genova lookup found INSPIRE-HEP, Crossref and PubMed records. DataCite and
 Scholar gave no record. Vissani had INSPIRE-HEP, Crossref, DataCite and arXiv
 records. Scholar gave no record. The other papers were checked above.
 
+## An outgoing flash
+
+[Light as a source](propagation/twice_the_track.md#light-as-a-source) takes the
+unit-speed limit of our moving response at fixed energy. Two independent
+calculations for a spherical shell provide a check on the leading radial term in
+[the remnant's drawing](propagation/moving_pull.md#why-the-radial-answer-stays-the-same).
+Both predict an effect. Neither reports a measurement of it.
+
+- [Olum, Pierce and Siemens](https://arxiv.org/abs/1305.3881), `paper.tex` lines
+  218–244. The stationary receiver has inward velocity $m/r$ immediately after
+  the shell passes in the calculation with a flat interior.
+- [Kodwani, Pen and Yang](https://arxiv.org/abs/1605.05399),
+  `Neutrino_memory_JHEP.tex` lines 161–173. Keep only the term linear in
+  $\delta M$ in the radial motion with respect to the remnant. Our finite sum
+  for a balanced set of rays and the subsequent checks are given
+  [separately](checks/track.md#light-as-a-source).
+
+Both searches found INSPIRE-HEP, DataCite and arXiv records. Crossref also
+returned the Olum paper. Scholar returned neither record.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

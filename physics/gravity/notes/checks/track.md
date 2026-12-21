@@ -7,19 +7,20 @@
 [Source details](../verification.md#one-moving-step)
 
 [Run the checks](#algebra) · [Move the receiver](#move-the-receiver) ·
-[Both bodies move](#both-bodies-move) ·
-[Four pairs of ends](#four-pairs-of-ends) · [Two collisions](#two-collisions)
+[Light as a source](#light-as-a-source) · [Both bodies move](#both-bodies-move)
+· [Four pairs of ends](#four-pairs-of-ends) · [Two collisions](#two-collisions)
 
 ## Algebra
 
 Run the [moving step](Track.lean), [arrival](Arrival.lean),
-[receiver](Receive.lean), [pair](Balance.lean) and [endpoints](Ends.lean) proofs
-from `space/lean/ReasonSpace`.
+[receiver](Receive.lean), [flash](Flash.lean), [pair](Balance.lean) and
+[endpoints](Ends.lean) proofs from `space/lean/ReasonSpace`.
 
 ```sh
 lake env lean ../../../physics/gravity/notes/checks/Track.lean
 lake env lean ../../../physics/gravity/notes/checks/Arrival.lean
 lake env lean ../../../physics/gravity/notes/checks/Receive.lean
+lake env lean ../../../physics/gravity/notes/checks/Flash.lean
 lake env lean ../../../physics/gravity/notes/checks/Balance.lean
 lake env lean ../../../physics/gravity/notes/checks/Ends.lean
 ```
@@ -553,7 +554,7 @@ from receiver import update
 def oracle(x, v, w):
     xx, vv, ww = dot3(x, x), dot3(v, v), dot3(w, w)
     xv, xw, vw = dot3(x, v), dot3(x, w), dot3(v, w)
-    assert vv < 1 and ww <= 1
+    assert vv <= 1 and ww <= 1
 
     def ask(j, y, r):
         a = (
@@ -955,6 +956,273 @@ for v in (zero, run, (Fr(-4, 5), 0, 0), (0, Fr(3, 5), 0)):
         # Move closest passage to the middle in the direction of u.
         X = shift((0, 0, h), shift(w, v, -1), -Fr(n, 2))
         print("flight", v, h, n, flight(X, v, w, n))
+```
+
+## Light as a source
+
+[Two ends](../propagation/twice_the_track.md#light-as-a-source) ·
+[The star left behind](../propagation/moving_pull.md#what-if-the-source-sends-out-light)
+· [Rule](receiver.py) · [Proof](Flash.lean)
+
+Continue from [the receiver tests](#move-the-receiver). Use four directions of a
+unit-speed source with the same positions, receivers and ages. Integrate the
+interior acceleration separately with Simpson's rule, adding the switch of the
+full field at each actual crossing. The numerical integral doesn't use the
+endpoint reduction.
+
+- 252 of 1,120 combinations reach the receiver during the step. Of these, 234
+  give a positive delay. There are 64 with a light receiver, including 15 with
+  matching velocities. Four first arrivals fall on the last mark. The categories
+  overlap.
+- At a minimum of 64 binary places the largest discrepancies in step,
+  displacement and delay are $4.1\times10^{-11}$, $3.0\times10^{-11}$ and
+  $1.7\times10^{-12}$, rounded up. The ordinary calculation differs from this
+  finer answer by less than 0.035 of its allowance. For light receivers both
+  projections along the trial have residuals below $5\times10^{-19}$.
+
+```python
+# Repeat the numerical integration using a unit-speed source directly.
+def integrate_ray(x, v, w, d):
+    def arrived(j, y):
+        return square(d - j + y, shift(shift(x, v, -j), w, y)) >= 0
+
+    def cut(j):
+        if arrived(j, 0):
+            return 0.0
+        if not arrived(j, 1):
+            return 1.0
+        lo, hi = 0.0, 1.0
+        for _ in range(57):
+            y = (lo + hi) / 2
+            if arrived(j, y):
+                hi = y
+            else:
+                lo = y
+        return hi
+
+    x, v, w = [tuple(map(float, l)) for l in (x, v, w)]
+    a, b = cut(0), cut(1)
+    q = 1 - dot3(v, w)
+    u = shift(w, v, -1)
+
+    def gap(y):
+        return d + y - dot3(v, shift(x, w, y))
+
+    def pair(F, y):
+        return [*F, *[(1 - y) * t for t in F]]
+
+    value = [0.0] * 7
+    for j, y, front in [(0, a, not arrived(0, 0)), (1, b, arrived(1, 1))]:
+        if front:
+            pos = shift(shift(x, v, -j), w, y)
+            N = [z / sqrt(dot3(pos, pos)) for z in pos]
+            k = 2 * q * q / (1 - dot3(N, w))
+            dv = [
+                (1 - 2 * j) * (k * (wi - ni) - 4 * q * ui) / gap(y)
+                for wi, ni, ui in zip(w, N, u, strict=True)
+            ]
+            value = shift(value, [*pair(dv, y), 0.0])
+    # Differentiate the interior field. Use Simpson's rule on successive
+    # intervals where the denominator grows by at most a factor of two.
+    n = 512
+    while a < b:
+        stop = min(b, a + gap(a) / q) if q else b
+        for i in range(n + 1):
+            y = a + (stop - a) * i / n
+            weight = (1 if i in (0, n) else 4 if i % 2 else 2) * (stop - a) / (3 * n)
+            h = gap(y)
+            change = [
+                (2 * q * q * (vi - wi) + 4 * q * q * ui) / h**2
+                for vi, wi, ui in zip(v, w, u, strict=True)
+            ]
+            value = shift(value, [*pair(change, y), 2 * q * q / h], weight)
+        a = stop
+    return value
+
+
+def ray_tests():
+    rays = [*receivers[-2:], (-Fr(3, 5), 0, Fr(4, 5)), (Fr(1, 3), Fr(2, 3), -Fr(2, 3))]
+    counts = [0] * 5
+    errors = [0.0] * 5
+    for x, v, w, d in product(positions, rays, receivers, range(1, 9)):
+        K, L, T, bits = advance(x, v, w, d)
+        if not bits:
+            continue
+        k, l, t, _ = advance(x, v, w, d, 64)
+        ref = integrate_ray(x, v, w, d)
+        counts[0] += 1
+        counts[1] += t > 0
+        counts[2] += v == w
+        counts[3] += dot3(w, w) == 1
+        counts[4] += square(d + 1, shift(x, w)) == 0
+
+        def size(z):
+            return sqrt(sum(float(i) ** 2 for i in z))
+
+        diffs = [
+            size(shift(vec, num, -1)) for vec, num in ((k, ref[:3]), (l, ref[3:6]))
+        ]
+        diffs.append(abs(t - ref[-1]))
+        diffs.append(
+            max(size(shift(K, k, -1)), size(shift(L, l, -1)), abs(T - t)) * (d + 1) ** 3
+        )
+
+        def field(y):
+            pos = shift(x, w, y)
+            if square(d + y, pos) < 0 or square(d + y - 1, shift(pos, v, -1)) >= 0:
+                return 0
+            return 2 * (1 - dot3(v, w)) ** 2 / (d + y - dot3(v, pos))
+
+        if v == w:
+            assert (k, l, t) == (zero, zero, 0)
+        if dot3(w, w) == 1:
+            diffs.append(
+                max(
+                    abs(dot3(w, k) - field(0) + field(1)),
+                    abs(dot3(w, l) - field(0) + t),
+                )
+            )
+        else:
+            diffs.append(0)
+        errors = [max(e, float(a)) for a, e in zip(diffs, errors, strict=True)]
+    print("light source", counts, errors)
+    assert counts == [252, 234, 15, 64, 4]
+    assert max(errors[:3]) < 1e-10 and errors[3] < 1 and errors[4] < 1e-15
+
+
+ray_tests()
+```
+
+### A flash passing seven gaps away
+
+Divide by the strength of the flash. Add two opposite rays of weight one half
+and subtract a stationary source of weight one. Switch to the remnant's labels
+at the crossing. With $u$ the tangent of half the angle to the first ray, try
+$u=2^{-k}$ for $k=0,1,8,32,80,128$. The radial answer stays within
+$6\times10^{-13}$ of $-1/7$. The transverse coefficient can be enormous. These
+are derivatives at zero strength. Holding the strength fixed as the angle goes
+to zero could take us outside the weak regime.
+
+Next follow three flashes for four more marks each. Sum the contributions of the
+individual source steps. In remnant labels we should coast with the initial
+change of step and add just the difference in pull, $N/r^2$ outward per unit
+lost. With $j$ marks elapsed that adds $jN/r^2$ to velocity and $j^2N/(2r^2)$ to
+displacement. The largest component discrepancy was below $10^{-15}$.
+
+Finally pass the end of one source step at lateral distance $h$. The two
+arrivals occur at $\sqrt{1+h^2}-1$ and $h$ along the trial, giving a direct test
+of the logarithm for ratios up to about $2^{129}$. The calculation needed up to
+1,024 binary places.
+
+[Flash.lean](Flash.lean) checks the fixed-energy substitution, the front
+direction, the weights from integrating by parts, cancellation at a split, the
+change of labels and the sum of the radial changes for any finite list with no
+ray aimed directly at the receiver. It assumes the interior field and crossing
+Rule. It doesn't verify the program or the numerical quadrature.
+
+```python
+def flash(r, v):
+    # Two opposite rays, equal energies adding to one in strength units.
+    x = (r, 0, 0)
+    rays = [v, tuple(-z for z in v)]
+
+    def H(t, a):
+        return Fr(t) - dot3(x, a)
+
+    def local(t):
+        return tuple(sum(a[i] / H(t, a) for a in rays) for i in range(3))
+
+    def trial(t):
+        h = [advance(x, a, zero, t, 64) for a in rays]
+        removed = advance(x, zero, zero, t, 64)
+        assert all(l == zero and not delay for _, l, delay, _ in h + [removed])
+        k = shift(shift(zero, removed[0], -1), shift(h[0][0], h[1][0]), Fr(1, 2))
+        return shift(k, local(r), -1), max(step[-1] for step in h)
+
+    jump, n = trial(r - 1)
+    # The two transverse components need not vanish.
+    expect = shift(
+        (Fr(1, r), 0, 0),
+        tuple(sum((a[i] - int(i == 0)) / H(r, a) for a in rays) for i in range(3)),
+    )
+    diff = max(abs(j - y) for j, y in zip(jump, expect, strict=True))
+    assert diff < Fr(1, 10**12) and expect[0] == -Fr(1, r)
+    return jump, n, diff
+
+
+def ray_repeated(r, v, count):
+    from math import log
+
+    x = (r, 0, 0)
+    rays = [v, tuple(-z for z in v)]
+    jump, _, _ = flash(r, v)
+    step = jump
+    loc = zero
+    biggest = 0.0
+
+    def H(t, a):
+        return Fr(t) - dot3(x, a)
+
+    def extra(t):
+        return tuple(sum(a[i] / H(t, a) for a in rays) for i in range(3))
+
+    step = shift(step, extra(r))
+    for t in range(r, r + count):
+        loc = shift(loc, step)
+        for a, weight in [(rays[0], Fr(1, 2)), (rays[1], Fr(1, 2)), (zero, -1)]:
+            # The source at time t is still too far to need an unfinished record.
+            assert dot3(shift(x, a, -t), shift(x, a, -t)) > 1
+            for j in range(t):
+                k, l, _, _ = advance(shift(x, a, -j), a, zero, t - j, 64)
+                step = shift(step, k, weight)
+                loc = shift(loc, l, weight)
+        q = t + 1 - r
+        displacement = tuple(
+            sum(a[i] * log(H(t + 1, a) / H(r, a)) for a in rays) for i in range(3)
+        )
+        for actual, pred in [
+            (shift(step, extra(t + 1), -1), shift(jump, x, Fr(q, r**3))),
+            (
+                shift(loc, displacement, -1),
+                shift(shift(zero, jump, q), x, Fr(q * q, 2 * r**3)),
+            ),
+        ]:
+            biggest = max(
+                biggest,
+                max(float(abs(i - j)) for i, j in zip(actual, pred, strict=True)),
+            )
+    return biggest
+
+
+for k in (0, 1, 8, 32, 80, 128):
+    u = Fr(1, 1 << k)
+    v = ((1 - u * u) / (1 + u * u), 2 * u / (1 + u * u), 0)
+    j, bits, e = flash(7, v)
+    print(
+        "half-angle tangent exponent",
+        k,
+        "bits",
+        bits,
+        "jump",
+        tuple(map(float, j)),
+        float(e),
+    )
+worst = max(
+    ray_repeated(7, v, 4)
+    for v in [(0, 1, 0), (Fr(3, 5), Fr(4, 5), 0), (Fr(12, 13), 0, -Fr(5, 13))]
+)
+print("over 4 marks", worst)
+assert worst < 1e-13
+
+# At age 1 put the receiver a lateral distance h from the end B.
+from math import log
+
+for k in [1, 8, 32, 80, 128]:
+    h = Fr(1, 1 << k)
+    _, _, delay, n = advance((1, h, 0), (1, 0, 0), zero, 1, 64)
+    err = abs(float(delay) - 2 * log((sqrt(1 + h * h) + 1) / h))
+    print("miss exponent", k, "places", n, "delay", float(delay), "error", err)
+    assert err < 1e-10
 ```
 
 ## Both bodies move

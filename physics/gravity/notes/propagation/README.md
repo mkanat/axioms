@@ -21,6 +21,10 @@ moving source we need both the date that qualifies and the motion at that date.
 - [What changes at the next mark?](moving_pull.md#what-changes-on-the-very-next-mark)
   If a turn reaches us just at the end of the step, it can change the motion
   ready to repeat while leaving the distance traveled alone.
+- [The source sends out light](moving_pull.md#what-if-the-source-sends-out-light).
+  The strength left at the center decreases. When the change reaches us, which
+  way does it move us?
+
 - [Both bodies fall](moving_pull.md#what-if-both-bodies-are-falling). In a weak
   encounter the two pushes can be unequal. The difference is accounted for by a
   quantity we can read from the pair at a single mark.

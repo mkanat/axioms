@@ -601,6 +601,121 @@ body.
 [What survives at a join?](../field/empty_at_every_mark.md) ·
 [Check the coefficients](../checks/track.md)
 
+## Light as a source
+
+We let light be the receiver. Now let it be the source. The moving body's rest
+strength $M$ vanishes as its speed reaches one. Hold its strength in this
+drawing $M/\sqrt c=\chi e$ fixed, where $e$ is its energy in phase units. Here
+$c=1-|\boldsymbol v|^2$ as above. We propose to continue the response to $c=0$.
+This is an assumption about light.
+
+Replace the source distance $R$ by
+
+$$
+H=\sqrt c\,R=\sqrt{(p+qy)^2-c\,a(y)} .
+$$
+
+Per unit of $\chi e$, the two field readings inside the layer are $(2q^2-cs)/H$
+and $4qu/H$. At unit speed $H=p+qy$ on the reached interval. Use the same six
+distances, crossing tests, $u=\boldsymbol w-\boldsymbol v$ and
+$q=1-\boldsymbol v\cdot\boldsymbol w$. Require $H>0$ on that closed interval. We
+leave a direct encounter with the source ray open.
+
+### Two ends suffice for the change of step
+
+Inside the layer, $(\nabla+\boldsymbol w\partial_t)H=u$. This gives a useful
+cancellation. With $B(y)=2qu/H(y)$,
+
+$$
+(\nabla+\boldsymbol w\partial_t)\frac{2q^2}{H}
+=\frac{-2q^2u}{H^2}=\frac{dB}{dy},\qquad C=2B .
+$$
+
+Evaluate the following vector at each end $j=0,1$ of the overlap. Use the first
+line when a front crosses and the second when the receiving step simply cuts the
+interval. Write $H_j=H(y_j)$.
+
+$$
+D_j=(-1)^j
+\begin{cases}
+\displaystyle\frac{2q^2}{H_j}
+\frac{(d-j)u-X}{T-jq+sy_j}-B(y_j) & \text{at a front},\\[6pt]
+B(y_j) & \text{at a cut}.
+\end{cases}
+$$
+
+The front term comes from changing the crossing position as
+[before](#from-the-phase-to-the-two-changes). The derivative of $B$ gives
+$B(y_1)-B(y_0)$. At a cut the endpoint contribution from $C$ reverses the sign.
+Weighting by the remaining travel gives a further
+$-\int B\,dy=-2u\log(H_1/H_0)$. Thus per unit of $\chi e$,
+
+$$
+\boxed{\begin{aligned}
+\boldsymbol K&=D_0+D_1,\\
+\boldsymbol L&=(1-y_0)D_0+(1-y_1)D_1-2u\log(H_1/H_0),\\
+\text{delay}&=2q\log(H_1/H_0).
+\end{aligned}}
+$$
+
+Add successive pieces of a straight ray. At any shared end the two front terms
+cancel, including their remaining-distance weights. The logarithms add. The
+ordinary cut terms carry the current reading from one receiver step to the next.
+If the receiver is also light and the two rays travel in the same direction,
+$q=0$ and all three changes vanish.
+
+The [finite calculation](../checks/receiver.py) uses $H_1/H_0=1+q(y_1-y_0)/H_0$.
+Take square roots until the upper bound for this ratio is at most two. For the
+reduced ratio $b$, put $z=(b-1)/(b+1)$ and use $2zF(z^2)$ from
+[the triangle](#use-the-same-triangle). Double the log once for each root. Since
+$0\le z\le1/3$, the series tails shrink even for an original ratio in the
+billions. At sufficiently fine precision all positive denominators are separated
+from zero. Use the [same error tests](#finish-in-finitely-many-decisions) per
+unit of $\chi e$. The exact formulas describe the target. Separate roundings of
+adjacent steps can still leave a small residual.
+
+### Compare with the star left behind
+
+Put the emission at the origin. Look at one outgoing ray of direction $n$ and
+strength $p_i$. At position $x$ and date $t$ behind the front its contribution
+to the squared reading in signature $(-,+,+,+)$ is
+
+$$
+\frac{4p_i}{H}(dt-n\cdot dx)^2,\qquad H=t-n\cdot x.
+$$
+
+This assumes the ray continues far enough for the comparison. At any finite date
+we only need the part whose effects have arrived. Inside the front we can remove
+all such terms from the drawing. Use the labels
+
+$$
+t'=t-2\sum_i p_i\log(H_i/H_*),\qquad
+x'=x-2\sum_i p_i n_i\log(H_i/H_*).
+$$
+
+Expand $-dt'^2+|dx'|^2$ to first order. The cross terms give exactly the
+displayed contributions since $dH_i=dt-n_i\cdot dx$. Only the remnant's ordinary
+field remains to add in these labels. For a balanced flash $\sum_i p_i n_i=0$
+the center stays at the origin. The common log reference $H_*$ drops out of the
+differences. The date label here is a way of comparing the readings. All the
+same marks exist. The substitution works **inside** the front. It cannot remove
+the crossing.
+
+Take a body at rest as the news reaches it at $x=rN$. The starting front
+contributes $-2p_i N/H_i$ and the switch of $C$ contributes $4p_i n_i/H_i$. Use
+$x'$ to compare the new step with the remnant. This subtracts $2p_i n_i/H_i$.
+The change of date label multiplies an already first-order speed and can be
+dropped at this order. The total for the ray becomes $2p_i(n_i-N)/H_i$. After
+the crossing the same subtraction cancels the interior change of velocity coming
+from that ray. For a stationary source of strength $P$ that disappears, reverse
+the starting front to get $PN/r$.
+
+This gives the
+[inward change](moving_pull.md#why-the-radial-answer-stays-the-same). Use it
+only where the total response is weak, including the terms with small $H_i$ for
+a near miss. The [checks](../checks/track.md#light-as-a-source) compare both the
+new step and the distance traveled over several marks.
+
 ## Both bodies move
 
 [The unequal pushes](moving_pull.md#what-if-both-bodies-are-falling) ·

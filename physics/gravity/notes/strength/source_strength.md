@@ -307,6 +307,9 @@ no precise measurement of $\lambda$ here. In particular these data don't
 separate the contribution of neutrinos from that of light, or tell us when
 during the escape the change reaches a planet.
 
+[Follow the outgoing light](../propagation/moving_pull.md#what-if-the-source-sends-out-light)
+to see what our Rule says about the moment of arrival.
+
 ## Could the rest of the universe set the strength?
 
 A Rule can use every distance in the present arrangement. We have a contribution

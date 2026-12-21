@@ -3,7 +3,8 @@
 The physical input is a length comparison, not a vector of real coordinates.
 For each source segment A -> B of age d at P, produce rational coefficients
 on X = P - A - d v and u = w - v, where v = B - A and w is the incoming
-receiver step. Add these corrections times the rest strength of each source.
+receiver step. For a massive source multiply by its rest strength. For
+a light source use its energy in the receiver drawing times chi.
 Run the checks in track.md for examples and an independent integration.
 """
 
@@ -118,6 +119,17 @@ def _series(z: _Band, n: int) -> tuple[_Band, _Band]:
     return a, b
 
 
+def _log_ratio(increase: _Band, n: int) -> _Band:
+    """Bound log(1 + increase) with a series argument at most 1/9."""
+    times = 1
+    while increase.hi > increase.scale:
+        increase = (1 + increase).sqrt() - 1
+        times *= 2
+    z = increase / (2 + increase)
+    series, _ = _series(z * z, n)
+    return 2 * times * z * series
+
+
 class _Tip(NamedTuple):
     y: _Band
     r: _Band
@@ -133,6 +145,38 @@ class _Track(NamedTuple):
     slope: _Band
     first: _Tip
     last: _Tip
+
+    def ray_end(self, j: int, end: _Tip) -> tuple[_Band, _Band]:
+        """Combine the boundary change and the endpoint of the interior term."""
+        y, h, front = end
+        if h.hi <= 0:
+            raise ValueError("Receiver on the source ray")
+        b = (1 - 2 * j) * 2 * self.q / h
+        if not front:
+            return h.integer(0), b
+        jump = b * self.q / (self.slope - j * self.q + self.s * y)
+        return -jump, jump * (self.d - j) - b
+
+    def ray(self, n: int) -> Change:
+        """Light has no rest frame. Use H = p + q*y at both tips."""
+        a, b = self.ray_end(0, self.first)
+        e, f = self.ray_end(1, self.last)
+        length = (self.last.y - self.first.y).nonnegative()
+        increase = self.q.nonnegative() * length / self.first.r
+        log_ratio = _log_ratio(increase, n)
+        x, y = 1 - self.first.y, 1 - self.last.y
+        start = (
+            self.q.integer(0)
+            if self.first.front
+            else 2 * self.q * self.q / self.first.r
+        )
+        return self.result(
+            (a + e, b + f),
+            (x * a + y * e, x * b + y * f - 2 * log_ratio),
+            2 * self.q * log_ratio,
+            start,
+            n,
+        )
 
     def averages(self, n: int) -> tuple[_Band, _Band, _Band]:
         length = (self.last.y - self.first.y).nonnegative()
@@ -159,6 +203,8 @@ class _Track(NamedTuple):
         return ax, au
 
     def change(self, n: int) -> Change:
+        if self.c.hi == 0:
+            return self.ray(n)
         energy = 2 * self.q * self.q / self.c - self.s
         integral, factor, moment = self.averages(n)
         a, b = self.endpoint(0, self.first, factor, energy)
@@ -175,6 +221,18 @@ class _Track(NamedTuple):
             + h * (first - integral)
             - energy * moment
         )
+        return self.result((kx, ku), (lx, lu), energy * integral, energy * first, n)
+
+    def result(
+        self,
+        velocity: tuple[_Band, _Band],
+        displacement: tuple[_Band, _Band],
+        delay: _Band,
+        start: _Band,
+        n: int,
+    ) -> Change:
+        kx, ku = velocity
+        lx, lu = displacement
         self.check(kx, ku)
         self.check(lx, lu)
         return Change(
@@ -182,8 +240,8 @@ class _Track(NamedTuple):
             ku.midpoint(),
             lx.midpoint(),
             lu.midpoint(),
-            self.scalar(energy * integral),
-            self.scalar(energy * first),
+            self.scalar(delay),
+            self.scalar(start),
             n,
         )
 
@@ -236,6 +294,8 @@ def _trial(d: int, ask: Compare, n: int, *, left: bool, right: bool) -> Change:
 
     def tip(y: _Band, *, front: bool) -> _Tip:
         h = p + q * y
+        if c.hi == 0:
+            return _Tip(y, h, front)
         r = (h * h / c - (a + 2 * slope * y + s * y * y)).sqrt()
         return _Tip(y, r, front)
 
@@ -251,15 +311,15 @@ def update(d: int, ask: Compare, *, minimum_bits: int = 1) -> Change:
     than r. For j = 0 or 1 compare P+y*w to A or B, respectively.
     For j = 2 compare the length of v, for j = 3 the length of w.
     d is the number of marks from A to P. Use completed source steps.
-    Multiply the delay by M and by the receiver phase rate to get phase.
+    Require isolated crossings away from the source and, for light,
+    away from the straight continuation of the source ray. Multiply the
+    delay by source strength and receiver phase rate to get phase.
     The start reading is alpha at P, for setting the initial light speed.
     For checking the precision only, minimum_bits can request extra work.
     """
     zero, one = Fraction(0), Fraction(1)
-    if d < 1 or ask(2, zero, one) >= 0 or ask(3, zero, one) > 0:
-        raise ValueError(
-            "Need a completed subluminal source step and receiver speed <= 1"
-        )
+    if d < 1 or ask(2, zero, one) > 0 or ask(3, zero, one) > 0:
+        raise ValueError("Need a completed source step and both speeds <= 1")
 
     def side(j: int, y: Fraction) -> int:
         return ask(j, y, d - j + y)
