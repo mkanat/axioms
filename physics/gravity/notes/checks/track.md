@@ -8,10 +8,12 @@
 
 ## Algebra
 
-Run the [Lean proofs](Track.lean) from `space/lean/ReasonSpace`.
+Run the [moving step](Track.lean) and [arrival](Arrival.lean) proofs from
+`space/lean/ReasonSpace`.
 
 ```sh
 lake env lean ../../../physics/gravity/notes/checks/Track.lean
+lake env lean ../../../physics/gravity/notes/checks/Arrival.lean
 ```
 
 They cover the four updates in the enlarged drawing, the split of the total,
@@ -19,7 +21,8 @@ uniqueness at each positive order, the first moment, the layer denominator,
 strict nesting along a line, the two refinement identities, propagation of the
 end terms, the weights of the spatial comparison and the calculation with one
 body at rest. They don't prove the assumptions about propagation, apparatus or
-scattering.
+scattering. The arrival proofs cover the share at each lag, the quadratic under
+the square root, joining the pieces of the receiver's trip and two examples.
 
 [Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/track.md)
 and run the Python blocks in order. They use Python 3.13 with the standard
@@ -305,4 +308,152 @@ worst = max(
 )
 print("impulse fractional error", worst)
 assert worst < 5e-9
+```
+
+## Test both ends of the receiving step
+
+For [two moving steps](../propagation/twice_the_track.md#two-moving-steps)
+compare two calculations of $\delta\phi/(\chi e_A e_P)$. One uses the six
+squares, a quadratic and the triangle. The other follows each signal directly in
+the original drawing, bisects to find when it catches the receiver and adds the
+responses with Simpson's rule. Test the example, the two stationary shares and
+1,575 pairs of steps in three dimensions. Of these, 324 have positive overlap,
+including 49 coasting together and 79 with a light receiver. The largest
+absolute discrepancy in phase factor was below $1.5\times10^{-11}$ in this run.
+These are numerical checks away from contact with the source.
+
+```python
+from fractions import Fraction as Fr
+from math import log1p, sqrt
+from itertools import product
+
+
+def dot3(x, y):
+    return sum(a * b for a, b in zip(x, y, strict=True))
+
+
+def shift(x, y, u=1):
+    return tuple(a + u * b for a, b in zip(x, y, strict=True))
+
+
+def square(t, x):
+    return t * t - dot3(x, x)
+
+
+def readings(x, v, h, d):
+    # A at the origin, B at v, P at x and Z at x + h.
+    z = shift(x, h)
+    a, b, c = square(d, x), square(d - 1, shift(x, v, -1)), square(1, v)
+    m, n, s = square(d + 1, z), square(d, shift(z, v, -1)), square(1, h)
+    assert c > 0 and s >= 0 and d >= 0
+    p, q = Fr(a - b + c, 2), Fr(m - n - a + b, 2)
+
+    def clip(start, f, finish):
+        if start < 0:
+            return 1.0
+        if f >= 0:
+            return 0.0
+        if finish <= 0:
+            return 1.0
+        slope = finish - f - s
+        return float(-2 * f) / (sqrt(slope**2 - 4 * s * f) + float(slope))
+
+    u, t = clip(d, a, m), clip(d - 1, b, n)
+    assert u <= t
+    if u == t:
+        return u, t, 0.0
+
+    def root(y):
+        return sqrt((p + q * y) ** 2 - c * (a + (m - a - s) * y + s * y * y))
+
+    w = sqrt(q * q - c * s)
+    if w == 0:
+        value = (t - u) / root(u)
+    else:
+        length = w * (t - u)
+        value = log1p(2 * length / (root(u) + root(t) - length)) / w
+    return u, t, float(2 * q * q - c * s) * value
+
+
+def direct(x, v, h, d):
+    x, v, h = (tuple(map(float, y)) for y in (x, v, h))
+
+    def arrival(j):
+        def reached(y):
+            return d + y - j >= sqrt(
+                sum((a + y * b - j * g) ** 2 for a, b, g in zip(x, h, v))
+            )
+
+        if reached(0.0):
+            return 0.0
+        if not reached(1.0):
+            return 1.0
+        lo, hi = 0.0, 1.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if reached(mid):
+                hi = mid
+            else:
+                lo = mid
+        return hi
+
+    u, t = arrival(0), arrival(1)
+    if t == u:
+        return u, t, 0.0
+    c = 1 - dot3(v, v)
+    # Transform the trial duration and spatial travel into the drawing
+    # in which the source stays at the origin.
+    dt = (1 - dot3(v, h)) / sqrt(c)
+    dx2 = dt * dt - 1 + dot3(h, h)
+
+    def integrand(y):
+        r = shift(shift(x, h, y), v, -(d + y))
+        radius = sqrt(dot3(r, r) + dot3(r, v) ** 2 / c)
+        return sqrt(c) * (dt * dt + dx2) / radius
+
+    N = 160
+    value = sum(
+        (1 if j in (0, N) else 4 if j % 2 else 2) * integrand(u + (t - u) * j / N)
+        for j in range(N + 1)
+    )
+    return u, t, value * (t - u) / (3 * N)
+
+
+zero = (0, 0, 0)
+run = (Fr(3, 5), 0, 0)
+example = readings((Fr(11, 5), 0, 0), zero, run, 2)
+print("away", example)
+assert (
+    max(abs(a - b) for a, b in zip(example, (0.5, 1.0, 34 / 15 * log1p(3 / 25))))
+    < 1e-14
+)
+for d in range(8):
+    share = readings((Fr(13, 4), 0, 0), zero, zero, d)[2] * 13 / 4
+    assert abs(share - max(0, 1 - abs(d - 3.25))) < 1e-14
+
+velocities = [
+    zero,
+    run,
+    (-Fr(4, 5), 0, 0),
+    (0, Fr(2, 5), Fr(2, 5)),
+    (Fr(1, 3), Fr(2, 3), -Fr(1, 3)),
+]
+receivers = velocities + [(1, 0, 0), (0, -Fr(3, 5), Fr(4, 5))]
+positions = [
+    (Fr(i, 5), Fr(j, 5), Fr(k, 5))
+    for i, j, k in [(11, 1, 6), (-7, 12, 3), (2, -4, 12), (0, 0, 17), (7, 7, 7)]
+]
+active = same = flash = 0
+errors = [0.0, 0.0, 0.0]
+for args in product(positions, velocities, receivers, range(9)):
+    x, v, h, d = args
+    trial = readings(*args)
+    if trial[2]:
+        active += 1
+        same += v == h
+        flash += dot3(h, h) == 1
+    errors = [max(err, abs(f - g)) for err, f, g in zip(errors, trial, direct(*args))]
+print("active, coasting together, light", active, same, flash)
+print("worst errors at start, end, in phase", errors)
+assert active > 0 and same > 0 and flash > 0 and max(errors) < 1e-9
 ```

@@ -1256,6 +1256,34 @@ for Freire and the shorter Nature byline initials for Demorest. No accent needed
 to be supplied from memory. The astronomical clock corrections are versioned
 separately from the data. The check records the file fingerprints.
 
+## Moving receivers and finite comparisons
+
+For
+[phases containing logarithms](paths/finite_phases.md#when-the-phase-contains-a-logarithm)
+we needed the statements of two results.
+
+- [Dasgupta](https://arxiv.org/abs/2303.02037),
+  [source](https://arxiv.org/src/2303.02037), `2303.02037.tex`, lines 260–271.
+  The theorem attributed to Baker on line 268 applies to complex logarithms. The
+  exposition says explicitly that the proof it will give is of a slightly weaker
+  theorem.
+- [Baker, part III](https://www.cambridge.org/core/journals/mathematika/article/abs/linear-forms-in-the-logarithms-of-algebraic-numbers-iii/C3A7D8C6F454E237D6A3FBAD8DBD006D).
+  The publisher's extract states the transcendence result in its first
+  paragraph. We checked the extract and the page metadata (lines 116–130,
+  including `citation_abstract`). We did not inspect the proof.
+
+Both lookups tried INSPIRE-HEP, Scholar, Crossref and DataCite in that order.
+The first two returned neither record. Crossref returned both. DataCite and
+arXiv supplied Dasgupta. Paperclip had the abstract and 704 of 704 numbered
+lines for that article. We checked the original TeX and PDF. For Baker there was
+no arXiv record or confirmed PDF. The journal listing and Cambridge's text
+settled the citation and the statement we needed, so we stopped there.
+
+We checked the titles and bylines in [both records](references.bib), joined a
+broken title line, protected the names Baker and Waldschmidt–Masser and the part
+numbers, and kept A. Baker's printed initial, DOI and pages 220–228. The phase
+comparison is our application of the two results.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

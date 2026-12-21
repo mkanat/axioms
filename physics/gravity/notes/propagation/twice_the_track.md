@@ -181,5 +181,146 @@ from the doubling test. No measurement of an intermediate position was used. The
 densities do not decide values exactly **on** the boundaries. The next argument
 uses weighted integrals that are independent of choices on those surfaces.
 
+## How a receiver adds the changes
+
+For the
+[stationary pair](one_moving_step.md#a-reading-at-a-mark-or-a-change-during-a-step)
+take the shares $w_j(r)$ to have finite support at each scale. Let $E_n$ average
+a function of the lag $J$ in the experiment enlarged by $N=2^n$. We ask for
+three properties.
+
+1. Nonnegative shares with sum one.
+2. Invariance under combining two source steps and two receiver steps.
+   Equivalently $E_n f=E_{n+1} g$ where $g(2j)=f(j)$ and
+   $g(2j+1)=(f(j)+f(j+1))/2$.
+3. $E_n|J/N-r|\to0$. On large scales there is a definite travel distance per
+   mark. We use it as our unit. This is where the travel Rule enters.
+
+Start with the function that reads one at lag $i$ and zero elsewhere. One
+doubling inserts the mean of each neighboring pair. Every doubling just
+resamples the same piecewise linear function on a finer grid. At scale $N$ the
+value at $J$ is therefore
+
+$$
+H_i(J/N),\qquad H_i(y)=\max(0,1-|y-i|).
+$$
+
+The original share is exactly $E_n H_i(J/N)$ for **every** $n$. As $H_i$ changes
+by at most the change of its argument,
+
+$$
+|w_i(r)-H_i(r)|\le E_n |J/N-r|\to0.
+$$
+
+The only possible answer is $w_i(r)=H_i(r)$. Conversely these shares sum to one.
+Directly distributing each fine lag to its two neighbors on the larger grid
+gives the required doubling identity. Only lags within one tick of the expected
+delay occur.
+
+[Arrival.lean](../checks/Arrival.lean) proves uniqueness. It uses a positive
+normalized linear average at each scale. The proof can consider arbitrarily many
+doublings. To carry out the Rule at a given mark we use the two adjacent lags
+and their shares. For rational squared distances these shares are algebraic. A
+[physical readout](../present/halfway.md) still needs its own finite comparison.
+
+## Two moving steps
+
+Let both the source and the receiver move. We want the weak phase that the
+source step $AB$ contributes **to the receiver** on $PZ$. Work with completed
+records or a trial with specified endpoints. We need records for every source
+step that can contribute. Some receiver steps meet changes from several source
+steps.
+
+Take the [six readings](six_readings.md#take-six-readings) $a,b,c,m,n,s$ with
+$c>0$, $s\ge0$. In particular $c=[AB]$ is a square here. Both steps last one
+mark in our original drawing. Let $d$ be the number of marks from $A$ to $P$.
+Ignore $d<0$. For a fraction $y$ of the receiver step, the squares relative to
+$A$ and $B$ are
+
+$$
+a(y)=a+(m-a-s)y+sy^2,\qquad
+b(y)=b+(n-b-s)y+sy^2.
+$$
+
+**Find the part that counts.** Take the first $y$ in $[0,1]$ with $d+y\ge0$ and
+$a(y)\ge0$. Call it $y_0$. Do the same for $d+y\ge1$ and $b(y)\ge0$ to get
+$y_1$. Use one for a missing arrival. A signal gains on the receiver or keeps up
+with it, so once reached it stays reached. Each endpoint takes at most a
+quadratic comparison. A zero width gives zero contribution.
+
+**Find the distances.** Put
+
+$$
+p=(a-b+c)/2,\quad q=(m-n-a+b)/2,\quad
+Q(y)=(p+qy)^2-c\,a(y),\quad w=\sqrt{q^2-cs}.
+$$
+
+In the source's drawing the date of the moving receiver relative to $A$ is
+$(p+qy)/\sqrt c$. Thus $\sqrt Q$ is its distance to the source multiplied by
+$\sqrt c$. And $w$ is the length of its whole spatial step multiplied by the
+same factor. Keep clear of the source. Put $r_i=\sqrt{Q(y_i)}$ and
+$L=w(y_1-y_0)$.
+
+**Add the phase.** Use energies $e_A,e_P$ in the original drawing, in radians
+per tick. For matter with
+[rest phase rates](../strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one)
+$b_A,b_P$ take $b_A=e_A\sqrt c$ and $b_P=e_P\sqrt s$. Our answer is
+
+$$
+\boxed{\delta\phi=\chi e_A e_P (2q^2-cs)
+\begin{cases}
+\displaystyle \frac{1}{w}\log\frac{r_0+r_1+L}{r_0+r_1-L}& w>0,\\
+\displaystyle \frac{y_1-y_0}{r_0}& w=0 .
+\end{cases}}
+$$
+
+When both stay put $w=0$, $q=c=s=1$. The overlap is the share $w_d(r)$ above.
+When they coast together the distance in the source's drawing also stays
+constant. A light receiver can use $s=0$ at fixed $e_P$. This is the limit for a
+**phase response** at fixed energy, equivalently the extra light travel times
+the light frequency in radian units. We haven't assigned a rest frame to the
+light.
+
+## What did we add to get it?
+
+At one location expand the proposed phase $-b_P\sqrt{D}$ to first order in
+$M_A=\chi b_A$ using the
+[allowance $D$](six_readings.md#what-would-the-source-say). For $s>0$ the
+increase per step is
+
+$$
+\frac{b_P M_A}{\sqrt s}\frac{2q^2/c-s}{\sqrt{Q(y)/c}}
+=\frac{\chi e_A e_P(2q^2-cs)}{\sqrt{Q(y)}}.
+$$
+
+Now require that the total first-order response stays the same on doubling both
+tracks, all distances and their dates together, keeping energies and velocities
+fixed. In a drawing enlarged by $N=2^n$ we add $N$ receiver steps. A step wholly
+in the arriving layer uses the last expression divided by $N$ up to an error
+uniformly $o(1/N)$. This local agreement is a further assumption. Take each step
+crossing a boundary to cost at most a constant times $1/N$. There are at most
+two such steps. We exclude impulses on a boundary and a light receiver that
+stays on a front for a whole interval.
+
+The sum then tends to the integral of that expression from $y_0$ to $y_1$. By
+the doubling Rule we had its value in the first drawing. The
+[triangle calculation](../stars/pulse_shape.md#one-triangle) evaluates the
+integral of $1/\sqrt Q$ with just the three sides. Indeed for
+$y=(1-f)y_0+f y_1$,
+
+$$
+Q(y)=(1-f)r_0^2+fr_1^2-f(1-f)L^2.
+$$
+
+[Arrival.lean](../checks/Arrival.lean) checks this identity. It lets us multiply
+the triangle factors when we join pieces. For $w=0$ use the constant distance
+directly. The limit is part of the argument for the formula. The Rule would only
+have to form its
+[finite expression](../paths/finite_phases.md#when-the-phase-contains-a-logarithm).
+
+This is a one-way response. Adding the reverse calculation as a second phase of
+the same pair would already count a static interaction twice. A real turn or
+switch requires the rest of the apparatus to balance the source.
+
 [What survives at a join?](../field/empty_at_every_mark.md) ·
 [Check the coefficients](../checks/track.md)

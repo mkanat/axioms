@@ -167,6 +167,68 @@ tick the same argument works if the resulting turns are rational. Arbitrary
 algebraic multiples of $\pi$ in the exponents aren't covered by the argument
 above.
 
+## When the phase contains a logarithm
+
+The [two moving steps](../propagation/twice_the_track.md#two-moving-steps) give
+a new problem. For algebraic input records, including the strengths, a
+difference of phases in radians now has the form
+
+$$
+\theta=\eta+\sum_j a_j\log b_j
+$$
+
+with real algebraic entries and $b_j>0$. We might have to decide whether
+
+$$
+\sqrt2\log6+(\sqrt2-1)\log(1/3)-\sqrt2\log2-\log3
+$$
+
+is exactly zero. More digits alone won't tell us that. In this example the terms
+with $\sqrt2$ give $\sqrt2\log(6/(3\cdot2))$. The rest give $-\log(1/3)-\log3$.
+Both vanish.
+
+This way of showing a tie always works here. We use two results of Baker.
+
+- A nonzero algebraic linear combination of logarithms of algebraic numbers
+  [is transcendental](https://www.cambridge.org/core/journals/mathematika/article/abs/linear-forms-in-the-logarithms-of-algebraic-numbers-iii/C3A7D8C6F454E237D6A3FBAD8DBD006D).
+  So $\eta$ must be zero for a tie.
+- If such logarithms are independent over the rationals, they
+  [stay independent over the algebraic numbers](https://arxiv.org/abs/2303.02037).
+  In particular **all** algebraic relations linear in these logarithms follow
+  from rational ones. To see this, choose a maximal rationally independent
+  subset and express the rest in it. Each coefficient of the subset must vanish
+  separately.
+
+Try two searches in parallel. Refine rational bounds on the sum. Also enumerate
+integer relations among the logarithms. A proposed row $n$ can be checked by
+$\prod_j b_j^{n_j}=1$. After each success test whether the vector of
+coefficients $a$ lies in the span of the rows by elimination over the algebraic
+numbers. This gives a finite witness to equality. When the sum is zero some
+finite list suffices by the second result, clearing denominators. Otherwise the
+bounds eventually settle the sign. The Rule never has to decide that a search
+for relations has failed.
+
+### Which output is more likely?
+
+There is a further consequence for a two-path experiment. For $\theta\ne0$,
+$e^{i\theta}$ is transcendental. If it were algebraic, $i\theta$ would be a
+logarithm of an algebraic number. Subtract the logarithmic part of the formula
+for $i\theta$. The first result forces $\eta=0$. But the purely imaginary
+nonzero $i\theta$ is rationally independent of a rational basis of the real
+logarithms. The displayed formula now contradicts the second result.
+
+So for two paths with algebraic amplitudes, after removing the common phase, an
+exact tie with an algebraic probability threshold is decidable. For $\theta=0$
+compare directly. Otherwise expand the squared amplitude, subtract the threshold
+and multiply by $e^{i\theta}$ to clear negative powers. A polynomial with
+algebraic coefficients can vanish at that argument only if every coefficient
+vanishes. Use rational bounds to settle all remaining comparisons.
+
+The same test works for rational multiples of **one** such phase after clearing
+denominators. Rational turns still go into the amplitudes. We do not have this
+result for general sums of waves with several independent logarithmic phases. It
+also assumes that all the input records really are available in the present.
+
 ## What this still leaves open
 
 We have a finite comparison of a probability. We haven't decided which output an

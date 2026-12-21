@@ -139,6 +139,35 @@ If the source changes direction **after** $B$ we must still use the old line
 until that news arrives. We never need to guess where the source really is at
 $P$ to get this answer.
 
+## How much gets through during a step?
+
+The two answers can be quite different. Keep the source at the origin from mark
+zero to mark one. At mark two the receiver is $2\frac15$ gaps away. Has the
+change arrived? **No.** Try a step that takes the receiver another three fifths
+of a gap away. The change catches up halfway through the step. The change from
+mark one will still be on the way at the end.
+
+How much phase does this source step contribute? In the part that counts, the
+distance goes from $2\frac12$ to $2\frac45$. We can use the
+[same triangle as for a light pulse](../stars/pulse_shape.md#one-triangle).
+
+$$
+\frac{5/2+14/5+3/10}{5/2+14/5-3/10}=\frac{28}{25}.
+$$
+
+The logarithm of that ratio adds when we put successive pieces of the trip
+together. Divide by the speed $3/5$ and multiply by the whole-step square
+$1+(3/5)^2$. We get $(34/15)\log(28/25)$ times $\chi$ and the two energies in
+phase units. This is the weak contribution to the receiver. The rest of the
+phase can involve other source steps.
+
+The [general calculation](twice_the_track.md#two-moving-steps) uses exactly the
+same six readings per pair of steps. We use the two **ends** of each step to
+work out the overlap. Halfway is a ratio of distances in the drawing. There is
+no new present there. We can even
+[decide ties in a two-path experiment](../paths/finite_phases.md#when-the-phase-contains-a-logarithm)
+for a class of finite input records.
+
 ## What a finite comparison can do
 
 Choosing the pair uses only whole marks. If we use a different pair on the same

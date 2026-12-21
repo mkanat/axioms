@@ -13,6 +13,10 @@ moving source we need both the date that qualifies and the motion at that date.
   steady source.
 - [Six readings](six_readings.md) gives the equation for a moving source. It
   uses the line of motion of the qualifying step.
+  [What accumulates during a step?](one_moving_step.md#a-reading-at-a-mark-or-a-change-during-a-step)
+  gives the two shares for bodies at rest. The
+  [moving receiver](six_readings.md#how-much-gets-through-during-a-step) uses
+  the same six readings.
 - [Aiming at the old position](moving_pull.md) would lengthen the Double
   Pulsar's period by about 175 seconds per orbit. Its period shrinks by about 11
   nanoseconds per orbit.

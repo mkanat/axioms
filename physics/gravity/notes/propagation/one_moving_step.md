@@ -107,6 +107,56 @@ The most useful part of doing the calculation this way appears when two tracks
 meet. If an encounter fails to balance, it leaves something on their common
 boundary that should never have reached empty space.
 
+## A reading at a mark or a change during a step?
+
+Hold the source and receiver at rest, $3\frac14$ gaps apart. Switch one
+contribution on at mark zero and off at mark one. At mark three the
+[question about arrival](../present/what_exists_now.md) still says no. At four
+it says yes and at five it says no again.
+
+Now ask how much a mechanism accumulates in each **complete step**. Here is a
+way to get an answer from marks alone.
+
+Write $w_j(r)$ for the share earned in the step from $j$ to $j+1$ at distance
+$r$. Take the shares to be nonnegative and to add to one. The whole effect of
+one source step is proportional to $1/r$. Try doubling the apparatus again. Two
+source steps now contribute to two receiving steps. The distance doubles,
+halving the effect of each source step. The lags of the four pairs are
+
+|                    | First receiving step | Second receiving step |
+| ------------------ | -------------------: | --------------------: |
+| First source step  |                 $2j$ |                $2j+1$ |
+| Second source step |               $2j-1$ |                  $2j$ |
+
+If the total accumulated over the enlarged trip is the same, then
+
+$$
+w_j(r)=w_{2j}(2r)+\frac{w_{2j-1}(2r)+w_{2j+1}(2r)}{2},
+$$
+
+where negative lags get zero. On the way back to the original drawing an even
+lag goes to a single step. An odd lag contributes half to each neighbor.
+
+Double the example twice. At distance 13 suppose all the share goes to lag 13.
+In the next smaller drawing it splits between 6 and 7. Lag 6 goes entirely to 3.
+Lag 7 splits between 3 and 4. We have **three quarters in the step ending at
+mark four, one quarter in the step ending at five**.
+
+We can even drop the assumption about what happens exactly at 13. Require only
+that on large drawings the distance rule for travel gets the lag right to a
+vanishing fraction of the scale, on average. In particular an error of a bounded
+number of ticks will do. The
+[calculation](twice_the_track.md#how-a-receiver-adds-the-changes) gives
+
+$$
+\boxed{w_j(r)=\max(0,1-|j-r|).}
+$$
+
+The Rule would compute two numbers at most. No part of the argument requires a
+new present between marks. A source closer than one gap contributes in the very
+step when the switch is on. We can use this answer for completed records. Using
+it to decide simultaneous unknown motions would require a further construction.
+
 [Why the pattern is forced](twice_the_track.md) ·
 [What happens at the join](../field/empty_at_every_mark.md) ·
 [Algebra in Lean](../checks/Track.lean)
