@@ -122,5 +122,6 @@ The experiments can be insensitive to a local failure of the Rule. Conversely, a
 disagreement about arbitrarily close ideal probes does not establish a
 disagreement with the three clouds. We need both checks.
 
+[What if every squared distance is rational?](doubling_the_diagonal.md) ·
 [How the measurements were made](experimental_benchmarks.md) ·
 [Verify the calculations](checks/cut.md)

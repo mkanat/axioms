@@ -53,6 +53,9 @@
 [Which questions can a finite Rule settle?](notes/rational_questions.md) ·
 [A good estimate of fall can give the wrong stretch](notes/finite_pull.md)
 
+[Double the side and double the diagonal](notes/doubling_the_diagonal.md) ·
+[Joining the potential, pull and stretch](notes/rational_profile.md)
+
 [How many turns did the hand make?](notes/grouping_a_step.md) ·
 [How far could a charged particle get?](notes/cosmic_steps.md)
 
