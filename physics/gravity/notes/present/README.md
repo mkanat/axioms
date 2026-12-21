@@ -27,8 +27,13 @@ Compare [a halfway decision](halfway.md) with
 [Forcing an exact position](finite_decisions.md) is harder.
 [The diagonal](doubling_the_diagonal.md) shows why.
 
-Even a good approximation can give the [wrong tidal effect](finite_pull.md). A
-[rational approximation](rational_profile.md) can match value, pull and stretch
-at selected distances. Also check [grouping](grouping_a_step.md) and
-[fast charged particles](cosmic_steps.md) before proposing a correction per
-tick.
+Even a good approximation can give the [wrong tidal effect](finite_pull.md) on
+very small scales.
+[Use the actual probes together](finite_pull.md#put-all-three-probes-in-one-drawing)
+to protect the differences between their pulls. A different
+[rational approximation](rational_profile.md) matches value, pull and stretch at
+selected distances. The
+[experimental question](../experimental_benchmarks.md#what-counts-as-explaining-an-experiment)
+is which departures are large enough to show up. Also check
+[grouping](grouping_a_step.md) and [fast charged particles](cosmic_steps.md)
+before proposing a correction per tick.

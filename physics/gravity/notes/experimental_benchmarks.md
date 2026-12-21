@@ -17,6 +17,43 @@ experiments where the two theories give different answers. For each experiment
 we should be able to say what the Observer compares, predict the result and
 check it against the measurement and its uncertainty.
 
+## What counts as explaining an experiment?
+
+**Require agreement only where the experiment can tell the difference.** Use
+this standard for every comparison in these notes, including observations of the
+sky.
+
+1. Start with the readings. What varied, what did the instrument actually
+   record, and what combination survived subtraction, averaging or fitting?
+   Calculate that same combination. If all we have is a result inferred with a
+   particular model, say which parts of the inference the new Rule must share
+   for the comparison to work.
+2. Say what set the scale. Account for calibration, geometry, other sources,
+   known backgrounds and their uncertainties. A number fitted to the result can
+   help test the **shape** of a prediction. The fitted number itself is still
+   unexplained.
+3. Ask how much the reading could change. Include the precision of the
+   apparatus, shared errors and uncertainty in the calculation. Check the
+   readings jointly when the same assumptions or parameters have to work for
+   several of them. A collection of small residuals can reveal a pattern that no
+   one reading could resolve.
+4. Give the narrowest verdict the comparison supports. A clear discrepancy after
+   allowing the relevant uncertainties rules out that proposal under those
+   conditions. Agreement leaves it possible. If the inputs or precision don't
+   separate two Rules, keep both in play for this test. If we cannot yet predict
+   the reading, leave the test open.
+
+A mathematical requirement can be stronger than any experiment. For instance,
+the exact inverse square fixes the result at every possible separation. A
+torsion balance observes particular twists with particular masses. If two Rules
+give indistinguishable twists, this experiment gives us no reason to prefer the
+one that obeys the inverse square exactly.
+
+Keep a separate question for the axioms. Even when the readings agree, can the
+Observer perform the proposed Change in finitely many decisions using what
+exists? A proof that an **exact construction** fails can motivate a different
+construction. It gives us no experimental exclusion on its own.
+
 ## 1. What can we establish in a laboratory?
 
 | Observation               | What we need to explain                                                                                                                             |
@@ -57,9 +94,9 @@ internal pulls in Section 7 leaves this question open.
 ### An experiment we can describe with our midpoint construction
 
 [Rosi and colleagues (2015)](https://arxiv.org/abs/1501.01500) launched three
-clouds of rubidium atoms. They measured vertical acceleration at three equally
-spaced positions simultaneously, with nearby source masses arranged to make the
-variation in the gravity gradient easy to detect.
+clouds of rubidium atoms. They compared interference signals from the three
+flights simultaneously, with nearby source masses arranged to make the variation
+in the gravity gradient easy to detect.
 
 ```text
         A
@@ -98,9 +135,10 @@ $$
 \approx 6.71\times10^{-7}\ \mathrm{m/s^2}.
 $$
 
-So in the idealized release the middle cloud would begin to depart from the
-midpoint. The researchers measured gradients by atom interferometry. The
-midpoint comparison is our way of interpreting their measurements.
+In the idealized release this would move the middle cloud away from the
+midpoint. The measured signals average over the flights. They can't give us the
+motion on any one tick. See
+[what the instruments subtract](laboratory/atom_experiments.md#what-the-two-measurements-subtract).
 
 This gives us a concrete target. Can we reproduce that difference, including its
 size, from the arrangement of the source masses and the surroundings? The three
@@ -162,10 +200,10 @@ to its exact starting point.
 |               9 |                                27 |                             1 |
 |             100 |                             1,000 |                             1 |
 
-The two columns compare how the period scales. To predict an actual planetary
-system we'll also have to explain how a collection of many Entities behaves as a
-massive source. So far the simple pair rule misses both distance tests. This is
-where I'd start the next theoretical work.
+The two columns compare how the period scales. The simple pair law cannot
+describe the observed scaling if we apply it directly to planets. To test a Rule
+for individual Entities we also have to work out the motion of Collections under
+that Rule.
 
 ## 3. What happens to clocks, light and rotation?
 
@@ -286,6 +324,7 @@ equation would leave that connection unexplained.
 
 ## Research record
 
-See the [source checks and calculations](verification.md) and the
-[BibTeX entries for the five papers](references.bib). The numerical checks use
-published central values. They do not reproduce the experimental fits.
+See the [source checks](verification.md) and [bibliography](references.bib). The
+arithmetic on this page uses published central values. The
+[detailed checks](checks/) distinguish recalculations from published fits,
+direct comparisons with data and tests using simulated arrangements.

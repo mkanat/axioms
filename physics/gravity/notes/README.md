@@ -8,6 +8,12 @@
 and say what changes. We want a finite Rule that gives the measured strength of
 gravity without using a gravitational measurement as an input.
 
+**For every experiment, match what it could actually distinguish.** Compare the
+predicted readings at the resolution of the apparatus, including the uncertainty
+of the inference. Keep
+[this test](experimental_benchmarks.md#what-counts-as-explaining-an-experiment)
+separate from asking what the axioms allow us to construct exactly.
+
 ## What we start with
 
 - [Space](../../../space/space_from_reason_alone.md) gives us Similarity
@@ -84,11 +90,11 @@ companion's motion is unresolved.
    [puts $G$ back into the answer](strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one).
    Find a nongravitational way to fix the missing combination, or an observable
    that resolves individual ticks.
-2. **Give an actual Change.**
-   [Even knowing the right distance](present/finite_decisions.md) can leave the
-   Observer unable to force it by finite decisions. Show how a proposed Rule
-   obtains its inputs from what exists, handles moving sources and writes the
-   next arrangement. Test stretching as well as fall.
+2. **Handle moving sources.** A
+   [finite update for simultaneous probes](present/finite_pull.md#put-all-three-probes-in-one-drawing)
+   gives a controlled approximation to fall and stretch for steady sources. Its
+   precision depends on the other bodies in the present. We need to account for
+   what happens before a distant change can reach us.
 3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
    of the fit and compare it with the answer. The
    [two cylinder experiments](laboratory/reading_the_cylinders.md) are a
