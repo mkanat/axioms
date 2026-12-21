@@ -150,7 +150,8 @@ account of the other forces and momentum at that event. An instantaneous change
 can put a discontinuity on the front. Taking arrival at equality selects the
 later segment there. It doesn't resolve the field of a singular impulse.
 
-An exact yes or no from a finite record leaves another problem. The
+If all we have are the points, [even an exact yes or no](halfway.md) can fail.
+An exact answer from a finite numerical record leaves another problem. The
 [finite construction restriction](finite_decisions.md) concerns moving an actual
 point to the exact new position. Knowing an equation for the position alone
 doesn't do that.

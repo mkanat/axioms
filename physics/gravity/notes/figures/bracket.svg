@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">A decision that switches at an irrational position</title>
+  <desc id="description">Two histories bracket one input. A strict comparison lets us narrow the bracket. A tie at an irrational input holds throughout the current bracket.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="25" y="32" class="heading" text-anchor="start">Keep two possible histories</text>
+  <text x="25" y="60" text-anchor="start">Measure the square of the separation. The bracket ends are rational.</text>
+  <path d="M386 98V333" stroke="#a7470b" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+  <path d="M67 124H641" stroke="#c1d1df" stroke-width="1.3" fill="none"/>
+  <path d="M103 124H603" stroke="#215c9d" stroke-width="4" fill="none"/>
+  <circle cx="103" cy="124" r="5" fill="white" stroke="#215c9d" stroke-width="2.4"/>
+  <circle cx="603" cy="124" r="5" fill="white" stroke="#215c9d" stroke-width="2.4"/>
+  <circle cx="386" cy="124" r="5" fill="#a7470b" stroke="white" stroke-width="1.2"/>
+  <path d="M264 115v18" stroke="#006653" stroke-width="2.6" fill="none"/>
+  <text x="264" y="155" class="green" text-anchor="middle">Cut 1</text>
+  <text x="96" y="110" class="blue" text-anchor="middle">Left end</text>
+  <text x="614" y="110" class="blue" text-anchor="middle">Right end</text>
+  <path d="M67 215H641" stroke="#c1d1df" stroke-width="1.3" fill="none"/>
+  <path d="M302 215H555" stroke="#215c9d" stroke-width="4" fill="none"/>
+  <circle cx="302" cy="215" r="5" fill="white" stroke="#215c9d" stroke-width="2.4"/>
+  <circle cx="555" cy="215" r="5" fill="white" stroke="#215c9d" stroke-width="2.4"/>
+  <circle cx="386" cy="215" r="5" fill="#a7470b" stroke="white" stroke-width="1.2"/>
+  <path d="M498 206v18" stroke="#006653" stroke-width="2.6" fill="none"/>
+  <text x="498" y="246" class="green" text-anchor="middle">Cut 2</text>
+  <text x="295" y="201" class="blue" text-anchor="middle">New end</text>
+  <text x="566" y="201" class="blue" text-anchor="middle">New end</text>
+  <path d="M67 307H641" stroke="#c1d1df" stroke-width="1.3" fill="none"/>
+  <path d="M331 307H456" stroke="#215c9d" stroke-width="4" fill="none"/>
+  <circle cx="331" cy="307" r="5" fill="white" stroke="#215c9d" stroke-width="2.4"/>
+  <circle cx="456" cy="307" r="5" fill="white" stroke="#215c9d" stroke-width="2.4"/>
+  <circle cx="386" cy="307" r="5" fill="#a7470b" stroke="white" stroke-width="1.2"/>
+  <text x="324" y="293" class="blue" text-anchor="middle">Left</text>
+  <text x="467" y="293" class="blue" text-anchor="middle">Right</text>
+  <text x="386" y="90" class="gold" text-anchor="middle">Irrational input</text>
+  <text x="80" y="189" class="bold" text-anchor="start">First answer</text>
+  <text x="80" y="211" text-anchor="start">Above the cut</text>
+  <text x="80" y="280" class="bold" text-anchor="start">Second answer</text>
+  <text x="80" y="302" text-anchor="start">Below the cut</text>
+  <text x="28" y="371" class="bold" text-anchor="start">After any finite run, a whole interval still gives the same answers.</text>
+</svg>

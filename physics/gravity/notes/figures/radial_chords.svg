@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Accurate acceleration, reversed stretching</title>
+  <desc id="description">The ideal inward pull falls continuously with radius. The finite approximation increases in each individual band and drops across each boundary.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="25" y="32" class="heading" text-anchor="start">Does the nearer probe fall faster?</text>
+  <text x="25" y="60" text-anchor="start">Inward pull, relative to the pull at ten gaps</text>
+  <path d="M68 281.4H642" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="286.4" text-anchor="end">0.6</text>
+  <path d="M68 210.2H642" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="215.2" text-anchor="end">0.8</text>
+  <path d="M68 139H642" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="144" text-anchor="end">1.0</text>
+  <path d="M68 103.4H642" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="108.4" text-anchor="end">1.1</text>
+  <path d="M68 78V317" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="68" y="340" text-anchor="middle">10</text>
+  <path d="M257 78V317" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="257" y="340" text-anchor="middle">11</text>
+  <path d="M446 78V317" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="446" y="340" text-anchor="middle">12</text>
+  <path d="M635 78V317" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="635" y="340" text-anchor="middle">13</text>
+  <path d="M68 77V317H642" stroke="#7489a5" stroke-width="1.15" fill="none"/>
+  <path d="M68.0 139.0L71.8 140.4L75.6 141.8L79.3 143.2L83.1 144.6L86.9 146.0L90.7 147.4L94.5 148.8L98.2 150.1L102.0 151.5L105.8 152.8L109.6 154.2L113.4 155.5L117.1 156.8L120.9 158.1L124.7 159.4L128.5 160.7L132.3 162.0L136.0 163.3L139.8 164.6L143.6 165.9L147.4 167.1L151.2 168.4L154.9 169.6L158.7 170.9L162.5 172.1L166.3 173.3L170.1 174.5L173.8 175.8L177.6 177.0L181.4 178.2L185.2 179.4L189.0 180.5L192.7 181.7L196.5 182.9L200.3 184.1L204.1 185.2L207.9 186.4L211.6 187.5L215.4 188.7L219.2 189.8L223.0 190.9L226.8 192.0L230.5 193.2L234.3 194.3L238.1 195.4L241.9 196.5L245.7 197.5L249.4 198.6L253.2 199.7L257.0 200.8L260.8 201.9L264.6 202.9L268.3 204.0L272.1 205.0L275.9 206.1L279.7 207.1L283.5 208.1L287.2 209.2L291.0 210.2L294.8 211.2L298.6 212.2L302.4 213.2L306.1 214.2L309.9 215.2L313.7 216.2L317.5 217.2L321.3 218.2L325.0 219.1L328.8 220.1L332.6 221.1L336.4 222.0L340.2 223.0L343.9 223.9L347.7 224.9L351.5 225.8L355.3 226.7L359.1 227.7L362.8 228.6L366.6 229.5L370.4 230.4L374.2 231.3L378.0 232.2L381.7 233.1L385.5 234.0L389.3 234.9L393.1 235.8L396.9 236.7L400.6 237.6L404.4 238.5L408.2 239.3L412.0 240.2L415.8 241.1L419.5 241.9L423.3 242.8L427.1 243.6L430.9 244.4L434.7 245.3L438.4 246.1L442.2 247.0L446.0 247.8L449.8 248.6L453.6 249.4L457.3 250.2L461.1 251.0L464.9 251.8L468.7 252.6L472.5 253.4L476.2 254.2L480.0 255.0L483.8 255.8L487.6 256.6L491.4 257.4L495.1 258.2L498.9 258.9L502.7 259.7L506.5 260.5L510.3 261.2L514.0 262.0L517.8 262.7L521.6 263.5L525.4 264.2L529.2 265.0L532.9 265.7L536.7 266.4L540.5 267.2L544.3 267.9L548.1 268.6L551.8 269.3L555.6 270.0L559.4 270.8L563.2 271.5L567.0 272.2L570.7 272.9L574.5 273.6L578.3 274.3L582.1 275.0L585.9 275.7L589.6 276.4L593.4 277.0L597.2 277.7L601.0 278.4L604.8 279.1L608.5 279.7L612.3 280.4L616.1 281.1L619.9 281.7L623.7 282.4L627.4 283.0L631.2 283.7L635.0 284.3" stroke="#215c9d" stroke-width="2.8" fill="none"/>
+  <path d="M68.0 186.8L257.0 156.0" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <circle cx="68" cy="186.8" r="4.2" fill="#a7470b" stroke="#a7470b" stroke-width="2"/>
+  <circle cx="257" cy="156.0" r="4.2" fill="white" stroke="#a7470b" stroke-width="2"/>
+  <path d="M257.0 237.0L446.0 213.6" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <circle cx="257" cy="237.0" r="4.2" fill="#a7470b" stroke="#a7470b" stroke-width="2"/>
+  <circle cx="446" cy="213.6" r="4.2" fill="white" stroke="#a7470b" stroke-width="2"/>
+  <path d="M446.0 275.9L635.0 257.7" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <circle cx="446" cy="275.9" r="4.2" fill="#a7470b" stroke="#a7470b" stroke-width="2"/>
+  <circle cx="635" cy="257.7" r="4.2" fill="white" stroke="#a7470b" stroke-width="2"/>
+  <text x="400" y="108" class="blue" text-anchor="start">Smooth pull decreases</text>
+  <text x="400" y="134" class="gold" text-anchor="start">Each orange part increases</text>
+  <text x="355" y="375" class="bold" text-anchor="middle">Separation in comparison gaps</text>
+</svg>
