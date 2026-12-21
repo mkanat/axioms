@@ -19,8 +19,9 @@ oscillate at that frequency.
 _Figure 1._ Our plot of the measurements in the November 2026 preprint. We read
 the points and error bars from the authors' vector figure and added the radii to
 their surface distances. The two lines are our calculations. Each gets one
-overall scale from the data. This compares **shapes**. We have no prediction
-here of the absolute strength.
+overall scale from the data. This compares **shapes**. We can also
+[set the strength using helium and deuterium](../cosmology/abundances.md#try-gold-instead)
+and test the height of the curve.
 
 ## What the sign alone tells us
 

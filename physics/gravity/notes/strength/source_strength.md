@@ -202,6 +202,15 @@ value as a unit. The cosmic estimate agrees with the NIST value to about 0.63
 combined standard uncertainties. It could serve as an independent, rough
 calibration for a laboratory prediction. It still measures gravity.
 
+We also tried
+[fitting helium and deuterium ourselves](../cosmology/abundances.md). Assume the
+same strength now and during the reactions. We get $6.61\pm0.09$ and
+$5.364\pm0.038$ in the two columns' units without entering a laboratory strength
+or a Planck time. The quoted errors cover a specific set of inputs. A different
+helium analysis alone moves the first number to 6.23. With this qualification we
+can make **absolute** predictions for the gold spheres and the two arrangements
+of tungsten cylinders.
+
 **The same balance gave two estimates differing by about 250 parts per
 million.** Can sharing the instrument explain the size of the difference? With
 correlation $\rho$ between the two reported errors, the standard uncertainty of
@@ -431,6 +440,13 @@ physical Planck length.
   of the stars. We can't choose a calibration by asking which one makes the
   formula work.
 
+There is a third way to try the equality. Use
+[the strength from helium and deuterium](../cosmology/abundances.md) in place of
+a laboratory measurement. Assume that strength has stayed fixed. The equality
+then calls for $H_0=68.07\pm0.96$ km/s/Mpc, using the limited uncertainty
+calculation there. This combines two hypotheses. The elements alone don't give
+us a present expansion rate.
+
 **What if the Rule reapplies the equality at every mark?** In the flat matter
 plus constant background model, with stable material standards, it would give
 $\dot G/G=\dot H/H=-3\Omega_m H/2$. For a matter fraction of 0.30 that is
@@ -628,5 +644,39 @@ without changing the frequency delays. The data don't settle a Rule that counts
 some other kind of Entity.
 
 [Inputs, proof and sensitivity tests](../checks/supernovae.md#how-many-electrons-fit-the-radio-data)
+
+### Count them from the elements
+
+Can we get rid of the uncertainty about the gas near the source of a radio
+pulse? We can count bound and free electrons together.
+
+The [microwave temperature](https://arxiv.org/abs/0911.1955) gives about 411
+million photons per cubic meter today for a blackbody spectrum. From
+[helium and deuterium](../cosmology/abundances.md) we infer 5.97 protons and
+neutrons per ten billion photons. Assume that ratio has survived, that the
+composition is representative and that matter is electrically neutral on
+average. Each hydrogen nucleus requires one electron. Four nucleons in helium
+require two. For a helium fraction $Y=0.246$ by nucleon count, we get
+
+$$
+n_e\simeq(1-Y/2)\times5.97\times10^{-10}n_\gamma
+\simeq0.215\ \mathrm{m}^{-3}.
+$$
+
+Use the same
+[minimum volume](../checks/supernovae.md#from-a-count-to-a-radio-prediction) as
+before, a distinct flat ball with radius 10,800 Mpc. This gives at least
+$3.33\times10^{79}$ electrons. By the proposed count Rule, **$G$ could be at
+most $2.62\times10^{-11}$** in SI units. The same element calculation requires
+about $6.61\times10^{-11}$ if the strength has remained constant. No measured
+laboratory gravity enters either side.
+
+Even reducing 5.97 to 5.7 and allowing only one electron per two nucleons gives
+a ceiling of $3.55\times10^{-11}$. These are sensitivity tests. We still need
+the volume assumption and the reaction and expansion models. Counting electron
+and positron pairs as they appear and disappear would also require recalculating
+the reactions with a changing strength.
+
+[Reproduce both counts](../checks/abundances.md#two-electron-tests)
 
 [Calculations](../checks/field_tests.py) · [Source checks](../verification.md)

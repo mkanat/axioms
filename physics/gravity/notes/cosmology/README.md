@@ -2,6 +2,12 @@
 
 [Gravity](../../README.md) · [Where the research stands](../README.md)
 
+## Test the strength
+
+[Helium and deuterium](abundances.md) let us estimate the rate of expansion when
+nuclei formed. Use it to predict the pull of tungsten on rubidium and of one
+gold sphere on another. The answer depends on how light contributes to gravity.
+
 ## Test the distances
 
 [The sign of the acceleration](expansion.md) can be tested without fixing the

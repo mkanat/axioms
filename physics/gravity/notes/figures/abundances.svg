@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 500" width="844" height="500" role="img" aria-labelledby="title desc">
+<title id="title">Can the light elements predict the pull between two gold spheres?</title>
+<desc id="desc">Fifteen plotted readings, with error bars, compared with three predictions whose strengths come from helium and deuterium. At a gap of 0.287 mm the observed force is 11.7 attonewtons. Omitting light gives 14.2, counting it once gives 9.5 and counting it twice gives 7.4. The shaded region illustrates a common ten percent change in the middle curve.</desc>
+<rect width="844" height="500" fill="white" rx="12"/>
+<style>text{font-family:"Liberation Sans",sans-serif;font-size:16px;fill:#162f48}.head{font-weight:bold;font-size:23px}.label{font-weight:bold}.small{font-size:15px;fill:#446078}</style>
+<text x="22" y="32" class="head">How strongly should the second gold sphere respond?</text>
+<text x="22" y="63" class="label">Light in the expansion</text>
+<path d="M66.00 425.20L810.00 425.20" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="430.20" text-anchor="end">-2</text>
+<path d="M66.00 390.00L810.00 390.00" stroke="#a8b9ca" stroke-width="1.45"/>
+<text x="53" y="395.00" text-anchor="end">0</text>
+<path d="M66.00 354.80L810.00 354.80" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="359.80" text-anchor="end">2</text>
+<path d="M66.00 319.60L810.00 319.60" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="324.60" text-anchor="end">4</text>
+<path d="M66.00 284.40L810.00 284.40" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="289.40" text-anchor="end">6</text>
+<path d="M66.00 249.20L810.00 249.20" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="254.20" text-anchor="end">8</text>
+<path d="M66.00 214.00L810.00 214.00" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="219.00" text-anchor="end">10</text>
+<path d="M66.00 178.80L810.00 178.80" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="183.80" text-anchor="end">12</text>
+<path d="M66.00 143.60L810.00 143.60" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="148.60" text-anchor="end">14</text>
+<path d="M66.00 108.40L810.00 108.40" stroke="#e1e8ef" stroke-width="1"/>
+<text x="53" y="113.40" text-anchor="end">16</text>
+<path d="M66.00 108.40L66.00 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="66.00" y="447" text-anchor="middle">0.25</text>
+<path d="M186.07 108.40L186.07 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="186.07" y="447" text-anchor="middle">0.4</text>
+<path d="M289.65 108.40L289.65 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="289.65" y="447" text-anchor="middle">0.6</text>
+<path d="M420.15 108.40L420.15 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="420.15" y="447" text-anchor="middle">1</text>
+<path d="M540.22 108.40L540.22 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="540.22" y="447" text-anchor="middle">1.6</text>
+<path d="M654.23 108.40L654.23 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="654.23" y="447" text-anchor="middle">2.5</text>
+<path d="M774.30 108.40L774.30 425.20" stroke="#d5e0ea" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="774.30" y="447" text-anchor="middle">4</text>
+<text x="65" y="94" class="label">Force at the drive frequency (aN)</text>
+<text x="438" y="476" class="label" text-anchor="middle">Surface gap in millimeters (log scale)</text>
+<path d="M66.00 191.25L74.36 194.48L82.72 197.74L91.08 201.03L99.44 204.36L107.80 207.71L116.16 211.09L124.52 214.50L132.88 217.93L141.24 221.38L149.60 224.85L157.96 228.33L166.31 231.83L174.67 235.34L183.03 238.86L191.39 242.38L199.75 245.91L208.11 249.44L216.47 252.96L224.83 256.48L233.19 259.99L241.55 263.49L249.91 266.98L258.27 270.45L266.63 273.90L274.99 277.32L283.35 280.72L291.71 284.09L300.07 287.43L308.43 290.73L316.79 294.00L325.15 297.22L333.51 300.40L341.87 303.54L350.22 306.63L358.58 309.67L366.94 312.66L375.30 315.59L383.66 318.47L392.02 321.29L400.38 324.05L408.74 326.75L417.10 329.38L425.46 331.96L433.82 334.46L442.18 336.90L450.54 339.28L458.90 341.58L467.26 343.82L475.62 345.99L483.98 348.10L492.34 350.13L500.70 352.10L509.06 353.99L517.42 355.82L525.78 357.59L534.13 359.28L542.49 360.91L550.85 362.48L559.21 363.98L567.57 365.42L575.93 366.80L584.29 368.12L592.65 369.37L601.01 370.58L609.37 371.72L617.73 372.81L626.09 373.85L634.45 374.84L642.81 375.77L651.17 376.66L659.53 377.50L667.89 378.30L676.25 379.05L684.61 379.77L692.97 380.44L701.33 381.07L709.69 381.67L718.04 382.23L726.40 382.76L734.76 383.26L743.12 383.73L751.48 384.17L759.84 384.58L768.20 384.97L776.56 385.33L784.92 385.66L793.28 385.98L801.64 386.27L810.00 386.55L810.00 387.18L801.64 386.95L793.28 386.71L784.92 386.45L776.56 386.18L768.20 385.88L759.84 385.57L751.48 385.23L743.12 384.87L734.76 384.49L726.40 384.08L718.04 383.65L709.69 383.19L701.33 382.70L692.97 382.18L684.61 381.63L676.25 381.04L667.89 380.43L659.53 379.77L651.17 379.09L642.81 378.36L634.45 377.59L626.09 376.79L617.73 375.94L609.37 375.04L601.01 374.11L592.65 373.12L584.29 372.09L575.93 371.02L567.57 369.89L559.21 368.71L550.85 367.48L542.49 366.20L534.13 364.87L525.78 363.48L517.42 362.04L509.06 360.54L500.70 358.99L492.34 357.38L483.98 355.71L475.62 353.99L467.26 352.22L458.90 350.39L450.54 348.50L442.18 346.56L433.82 344.56L425.46 342.51L417.10 340.41L408.74 338.25L400.38 336.04L392.02 333.78L383.66 331.48L375.30 329.12L366.94 326.72L358.58 324.28L350.22 321.79L341.87 319.26L333.51 316.69L325.15 314.09L316.79 311.45L308.43 308.78L300.07 306.08L291.71 303.35L283.35 300.59L274.99 297.81L266.63 295.01L258.27 292.18L249.91 289.35L241.55 286.49L233.19 283.63L224.83 280.76L216.47 277.88L208.11 274.99L199.75 272.11L191.39 269.22L183.03 266.34L174.67 263.46L166.31 260.59L157.96 257.73L149.60 254.87L141.24 252.04L132.88 249.21L124.52 246.41L116.16 243.62L107.80 240.85L99.44 238.11L91.08 235.39L82.72 232.69L74.36 230.03L66.00 227.38Z" fill="#c5eee8"/>
+<path d="M66.00 121.14L74.36 125.50L82.72 129.92L91.08 134.37L99.44 138.87L107.80 143.41L116.16 147.98L124.52 152.59L132.88 157.23L141.24 161.90L149.60 166.59L157.96 171.30L166.31 176.04L174.67 180.78L183.03 185.54L191.39 190.31L199.75 195.08L208.11 199.86L216.47 204.62L224.83 209.39L233.19 214.13L241.55 218.87L249.91 223.58L258.27 228.28L266.63 232.94L274.99 237.57L283.35 242.17L291.71 246.73L300.07 251.24L308.43 255.71L316.79 260.13L325.15 264.49L333.51 268.80L341.87 273.04L350.22 277.22L358.58 281.34L366.94 285.38L375.30 289.35L383.66 293.24L392.02 297.05L400.38 300.79L408.74 304.44L417.10 308.00L425.46 311.48L433.82 314.87L442.18 318.17L450.54 321.39L458.90 324.51L467.26 327.53L475.62 330.47L483.98 333.31L492.34 336.07L500.70 338.72L509.06 341.29L517.42 343.77L525.78 346.15L534.13 348.45L542.49 350.65L550.85 352.77L559.21 354.80L567.57 356.75L575.93 358.61L584.29 360.40L592.65 362.10L601.01 363.72L609.37 365.27L617.73 366.75L626.09 368.15L634.45 369.49L642.81 370.75L651.17 371.96L659.53 373.09L667.89 374.17L676.25 375.19L684.61 376.16L692.97 377.07L701.33 377.92L709.69 378.73L718.04 379.50L726.40 380.21L734.76 380.89L743.12 381.52L751.48 382.11L759.84 382.67L768.20 383.19L776.56 383.68L784.92 384.13L793.28 384.56L801.64 384.96L810.00 385.33" fill="none" stroke="#b04a17" stroke-width="3.3" stroke-linecap="round" stroke-dasharray="10 5"/>
+<path d="M219.00 58.00L255.00 58.00" stroke="#b04a17" stroke-width="3.3" stroke-dasharray="10 5"/>
+<text x="264" y="63">Omitted</text>
+<path d="M66.00 209.32L74.36 212.25L82.72 215.21L91.08 218.21L99.44 221.23L107.80 224.28L116.16 227.36L124.52 230.45L132.88 233.57L141.24 236.71L149.60 239.86L157.96 243.03L166.31 246.21L174.67 249.40L183.03 252.60L191.39 255.80L199.75 259.01L208.11 262.22L216.47 265.42L224.83 268.62L233.19 271.81L241.55 274.99L249.91 278.16L258.27 281.32L266.63 284.45L274.99 287.56L283.35 290.65L291.71 293.72L300.07 296.75L308.43 299.75L316.79 302.72L325.15 305.66L333.51 308.55L341.87 311.40L350.22 314.21L358.58 316.97L366.94 319.69L375.30 322.36L383.66 324.97L392.02 327.54L400.38 330.05L408.74 332.50L417.10 334.89L425.46 337.23L433.82 339.51L442.18 341.73L450.54 343.89L458.90 345.99L467.26 348.02L475.62 349.99L483.98 351.91L492.34 353.75L500.70 355.54L509.06 357.27L517.42 358.93L525.78 360.53L534.13 362.07L542.49 363.56L550.85 364.98L559.21 366.35L567.57 367.65L575.93 368.91L584.29 370.11L592.65 371.25L601.01 372.34L609.37 373.38L617.73 374.37L626.09 375.32L634.45 376.21L642.81 377.07L651.17 377.87L659.53 378.64L667.89 379.36L676.25 380.05L684.61 380.70L692.97 381.31L701.33 381.88L709.69 382.43L718.04 382.94L726.40 383.42L734.76 383.87L743.12 384.30L751.48 384.70L759.84 385.07L768.20 385.42L776.56 385.75L784.92 386.06L793.28 386.35L801.64 386.61L810.00 386.86" fill="none" stroke="#007567" stroke-width="3.3" stroke-linecap="round"/>
+<path d="M363.00 58.00L399.00 58.00" stroke="#007567" stroke-width="3.3"/>
+<text x="408" y="63">Counted once</text>
+<path d="M66.00 250.41L74.36 252.68L82.72 254.97L91.08 257.28L99.44 259.62L107.80 261.97L116.16 264.35L124.52 266.74L132.88 269.15L141.24 271.57L149.60 274.01L157.96 276.45L166.31 278.91L174.67 281.38L183.03 283.85L191.39 286.32L199.75 288.80L208.11 291.28L216.47 293.75L224.83 296.23L233.19 298.69L241.55 301.15L249.91 303.60L258.27 306.03L266.63 308.46L274.99 310.86L283.35 313.25L291.71 315.62L300.07 317.96L308.43 320.28L316.79 322.57L325.15 324.84L333.51 327.07L341.87 329.28L350.22 331.45L358.58 333.58L366.94 335.68L375.30 337.74L383.66 339.76L392.02 341.74L400.38 343.68L408.74 345.58L417.10 347.43L425.46 349.23L433.82 350.99L442.18 352.71L450.54 354.38L458.90 356.00L467.26 357.57L475.62 359.09L483.98 360.57L492.34 362.00L500.70 363.38L509.06 364.71L517.42 366.00L525.78 367.23L534.13 368.43L542.49 369.57L550.85 370.67L559.21 371.73L567.57 372.74L575.93 373.70L584.29 374.63L592.65 375.51L601.01 376.36L609.37 377.16L617.73 377.93L626.09 378.66L634.45 379.35L642.81 380.01L651.17 380.63L659.53 381.22L667.89 381.78L676.25 382.31L684.61 382.81L692.97 383.28L701.33 383.73L709.69 384.15L718.04 384.55L726.40 384.92L734.76 385.27L743.12 385.60L751.48 385.90L759.84 386.19L768.20 386.46L776.56 386.72L784.92 386.95L793.28 387.18L801.64 387.38L810.00 387.58" fill="none" stroke="#5047a2" stroke-width="3.3" stroke-linecap="round" stroke-dasharray="2 6"/>
+<path d="M544.00 58.00L580.00 58.00" stroke="#5047a2" stroke-width="3.3" stroke-dasharray="2 6"/>
+<text x="589" y="63">Twice</text>
+<path d="M688.00 48.00h8m-4 0v20.00m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="692.00" cy="58.00" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<text x="708" y="63">Measured</text>
+<rect x="462" y="131" width="330" height="72" fill="#f1f7f7" rx="8"/>
+<rect x="477" y="146" width="32" height="11" fill="#a2e2d9"/>
+<path d="M477 151.5h32" stroke="#007567" stroke-width="2.5"/>
+<text x="518" y="157" class="small">A 10% shift in all responses</text>
+<text x="478" y="184" class="small">No strength fitted to the gold data</text>
+<path d="M97.44 160.77h8m-4 0v46.77m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="101.44" cy="184.15" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M138.89 228.28h8m-4 0v41.55m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="142.89" cy="249.06" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M170.17 207.59h8m-4 0v43.03m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="174.17" cy="229.10" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M207.29 207.74h8m-4 0v70.21m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="211.29" cy="242.85" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M243.03 279.75h8m-4 0v35.50m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="247.03" cy="297.50" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M289.79 276.56h8m-4 0v28.68m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="293.79" cy="290.90" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M329.30 295.94h8m-4 0v59.77m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="333.30" cy="325.83" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M386.78 298.80h8m-4 0v52.02m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="390.78" cy="324.81" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M428.56 320.32h8m-4 0v42.30m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="432.56" cy="341.47" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M468.68 364.55h8m-4 0v45.53m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="472.68" cy="387.32" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M535.61 343.33h8m-4 0v71.48m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="539.61" cy="379.07" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M601.42 354.20h8m-4 0v44.95m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="605.42" cy="376.68" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M659.80 339.57h8m-4 0v60.45m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="663.80" cy="369.79" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M726.15 338.68h8m-4 0v46.14m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="730.15" cy="361.75" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+<path d="M784.02 352.14h8m-4 0v45.86m-4 0h8" stroke="#162f48" stroke-width="1.7"/><circle cx="788.02" cy="375.07" r="4.3" fill="#162f48" stroke="white" stroke-width="1.1"/>
+</svg>

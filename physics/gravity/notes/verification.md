@@ -1970,6 +1970,80 @@ Both predict an effect. Neither reports a measurement of it.
 Both searches found INSPIRE-HEP, DataCite and arXiv records. Crossref also
 returned the Olum paper. Scholar returned neither record.
 
+## Light elements and laboratory gravity
+
+[Calculation](checks/abundances.md) · [Interpretation](cosmology/abundances.md)
+
+The primary comparison uses two estimated abundances. We used the authors'
+number ratios, leaving out their conversions to cosmic matter density. All line
+numbers below refer to the arXiv source files.
+
+| Source                                                                                                        | Input or check                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Aver et al.](https://arxiv.org/abs/2601.22238)                                                               | `Tables/yTable.tex` lines 11–25 and `main.tex` lines 702–717, 745 and 1079–1098. The [unflagged systems](https://arxiv.org/pdf/2601.22238#page=22) give total helium by number. We reproduce the mean, repeat the cut with the 15th system left out and try the regression. |
+| [Cooke, Pettini and Steidel](https://arxiv.org/abs/1710.11129)                                                | `ms.tex` lines 1029–1035. Seven logarithmic deuterium abundances with errors.                                                                                                                                                                                               |
+| [Yeh et al.](https://arxiv.org/abs/2601.22239)                                                                | `main.tex` lines 155–157, 195–203 and 211–216. Adopted neutron lifetime, local power laws for comparison and caution about stellar lithium.                                                                                                                                 |
+| [Yanagisawa et al.](https://arxiv.org/abs/2506.24050) and [Guarneri et al.](https://arxiv.org/abs/2402.05586) | `main.tex` line 449 and `deuterium.tex` line 463. Alternative helium and deuterium estimates. The deuterium compilation overlaps the seven systems.                                                                                                                         |
+| [Yue et al.](https://arxiv.org/abs/1309.2623) and [Fuwa et al.](https://arxiv.org/abs/2412.19519)             | `tnshort.tex` line 139 and `main.tex` line 328. Use the two beam lifetimes separately to test sensitivity to the normalization of the neutron and proton conversion rates.                                                                                                  |
+| [Sbordone et al.](https://arxiv.org/abs/1003.4510)                                                            | `13282_final.tex` lines 169–180 and 1219–1225. For the plateau stars on their three-dimensional temperature scale, the mean logarithmic lithium abundance is $2.199$ and the dispersion $0.086$. Other reductions give different values. The dispersion is among stars.     |
+| [Fixsen](https://arxiv.org/abs/0911.1955)                                                                     | `CAL3.tex` lines 44, 57–61, 364–365 and 469. Use the combined microwave temperature $2.72548\pm0.00057$ K for the electron count. The distinct volume assumption is the same as in [the radio comparison](#counting-electrons).                                             |
+
+[Barrow and Scherrer](https://arxiv.org/abs/astro-ph/0406088), `barrow.tex`
+lines 128–148, give different weights to bosons and fermions in the expansion
+rate. See also [Alvey et al.](https://arxiv.org/abs/1910.10730) lines 205–209
+for a strength fit without a microwave background density prior. We use neither
+paper's numerical strength.
+
+[Burns, Tait and Valli](https://arxiv.org/abs/2307.07061), `main.tex` lines
+368–369, 391–401 and 451, describe the extended network, log errors in the rates
+and the thermal integration. In the
+[code used here](https://github.com/vallima/PRyMordial/tree/725d8a8db3ad5ea2630580d825c9d0d69ed76533/PRyM)
+we checked the following.
+
+- `PRyM_init.py` lines 132–167 contain the default gravitational and
+  cosmological inputs. The mass unit in line 157 is still used by the network.
+- `PRyM_main.py` lines 48–58 calculate the rate of expansion. Lines 99–114
+  evolve the extra species when present. In the call in line 102 we passed the
+  common active neutrino temperature to both arguments, as is already done in
+  each of the other two calls on that line. Lines 240–302 give the baryon
+  density, lines 611–621 the abundance conventions.
+- `PRyM_eval_nTOp.py` lines 423–463 and 612–639 show the dependence of thermal
+  corrections on the neutrino temperatures and the two stored tables. We
+  repeated the calculation with both tables removed and the integration enabled.
+
+In `PRyM_nuclear_net63.py`, lines 192 and 197 use quadratic splines for
+`anpLi6g` and `Li7dLi8p`. The latter forward and reverse calls in lines
+1139–1148 use the constants in `PRyM_init.py` lines 414–416. We evaluated the
+two splines directly against the respective `.txt` files in
+`PRyMrates/nuclear/other_nucl_rates`.
+[The sign check](checks/abundances.md#check-the-signs-before-integrating)
+explains the two interpolation changes in our temporary copy.
+
+[Giovanetti et al.](https://arxiv.org/abs/2408.14538), `main.tex` lines 284,
+495, 655–675, 827–829 and 1054–1058, describe the LINX conventions and overlap
+in input physics. In the
+[second implementation](https://github.com/cgiovanetti/LINX/tree/1e31cbb79e9709a52babeac911983692715e17a9/linx)
+we checked `const.py` lines 82–127, `background.py` lines 141–222 and 281–304,
+`abundances.py` lines 319–355 and 671, and the output conversion in
+`pytest/test_abundances.py` lines 45–66.
+
+For the
+[tungsten geometry](laboratory/atom_experiments.md#reproducing-the-estimate) use
+the same Rosi sources as above, $516$ kg in two equal platforms and
+[the rubidium wavelength](https://ohmori.ims.ac.jp/wp-content/uploads/2023/05/5.4-Rubidium-87-D-Line-Data.pdf#page=15).
+For [Herbst et al.](https://arxiv.org/abs/2611.08619), use the same plotted
+intervals as in [the shape test](laboratory/gold_spheres.md). The
+[source](https://arxiv.org/src/2611.08619v1) gives the alignment procedure and
+fit in lines 271–284, drive in line 807 and masses in lines 821–824. See
+`anc/si.pdf` pp. 7–8, Table I for systematic uncertainties. We compared the
+nominal prediction with the fifteen points before inspecting the relative
+normalization of the two reference curves.
+
+For the twelve additional articles we found INSPIRE-HEP and DataCite records.
+Crossref returned records for all except Fuwa. Scholar returned none. The arXiv
+metadata lookup returned Cooke, Fixsen and Giovanetti. We obtained the primary
+source texts from arXiv for all twelve.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

@@ -169,7 +169,7 @@ from numpy.polynomial.legendre import leggauss
 R, H, d = 49.95, 150.11, 309.8
 
 
-def responses(order, drop):
+def cylinder_responses(order, drop):
     x, w = leggauss(order)
     radius = R * (1 + x) / 2
     angle = np.pi * (1 + x) / 2
@@ -204,7 +204,11 @@ def responses(order, drop):
             plane(z-d, apex) - 2 * plane(z, apex) + plane(z+d, apex)
         ) / first
 
-    return relative
+    return first, relative
+
+
+def responses(order, drop):
+    return cylinder_responses(order, drop)[1]
 
 
 sketch = np.array([685-625, 685-385]) * 2*d / (1045-305)

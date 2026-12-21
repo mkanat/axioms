@@ -99,11 +99,15 @@ still needs a prediction of the beam's vibration.
    measures $\chi\tau^2$. Setting $\chi=1$ and using the conventional Planck
    time
    [puts $G$ back into the answer](strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one).
-   Find a nongravitational way to fix the missing combination, or an observable
-   that resolves individual ticks. A
+   [Helium and deuterium](cosmology/abundances.md) give us an absolute estimate
+   without laboratory gravity. They give about 0.525 radians for the tungsten
+   cylinders in 2014. We still use gravity in the early universe to set the
+   scale. Find a nongravitational way to fix it, or an observable that resolves
+   individual ticks. A
    [fixed electron count](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
-   runs into trouble with radio observations if the distant and nearby sources
-   live in comparable environments.
+   runs into trouble with radio observations and with
+   [the abundances](strength/source_strength.md#count-them-from-the-elements)
+   under different assumptions.
 2. **Account for one body's own wave.** We can
    [balance both bodies in a weak encounter](propagation/moving_pull.md#what-if-both-bodies-are-falling).
    For
