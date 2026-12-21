@@ -99,4 +99,70 @@ theorem apsidal (a k j c d : ℝ) (circle : c^2+d^2=1)
   · ring
   · linear_combination (a^2-1)*k*circle + angle
 
+/-- Eliminate the gain using the energy and the old radial product u.
+This identity holds on each conservative trial. -/
+theorem radial (r s M E u : ℝ) (hr : 0 < r) (hs : 0 < s)
+    (step : (1+2*M/(r*s*(r+s)))*s^2 = r^2 + 2*u + 2*E + 2*M/r) :
+    s^2 = r^2 + 2*u + 2*E + 2*M/(r+s) := by
+  have h := add_pos hr hs
+  have e : (1+2*M/(r*s*(r+s)))*s^2 = s^2 + 2*M/r - 2*M/(r+s) := by
+    field_simp
+    ring
+  linarith
+
+/-- Equal second differences at two neighbors give equal sums of
+radii on the two unshared links. -/
+theorem edges (a b c d M : ℝ) (ha : 0<a+b) (hd : 0<c+d) (hm : 0<M)
+    (h : 2*M/(a+b) = 2*M/(c+d)) : a+b=c+d := by
+  have same := (div_eq_div_iff ha.ne' hd.ne').mp h
+  exact (mul_left_cancel₀ (show 2*M≠0 by positivity) same).symm
+
+/-- Five radii, their squared values quadratic in the index and
+two pairs of equal link sums. -/
+theorem constantRadius (a b c d e : ℝ) (ha : 0<a) (hb : 0<b) (hc : 0<c)
+    (hd : 0<d) (he : 0<e)
+    (p : d^2-3*c^2+3*b^2-a^2=0) (q : e^2-3*d^2+3*c^2-b^2=0)
+    (u : a+b=c+d) (v : b+c=d+e) : a=b ∧ b=c ∧ c=d ∧ d=e := by
+  have hz : (b-d)*(a+2*c+e+2*b+2*d)=0 := by
+    linear_combination p + q + (a+c)*u + (e+c)*v
+  have bd := sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right (by linarith))
+  have ac : a=c := by linarith
+  have ce : c=e := by linarith
+  have ab : a=b := by
+    rw [← ac, ← bd] at p
+    have eq : (a-b)*(a+b)=0 := by nlinarith [p]
+    exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_right (by linarith))
+  exact ⟨ab, by linarith, by linarith, by linarith⟩
+
+/-- Squared projections on the second radius of a constant-radius
+trial. Here z is the squared cosine of one turn. -/
+theorem cannotBeQuiet (z : ℝ) (hz : z<1) :
+    0 < (2*z-1)^2 - 3*z + 3 - z := by
+  nlinarith [sq_pos_of_pos (sub_pos.mpr hz)]
+
+/-- Worst case over a closed cell, in units of half a share.
+A and B are signed coefficient errors. The product p is |x dot v|. -/
+theorem cell (A B X V p z : ℝ)
+    (hx : 0≤X) (hv : 0≤V) (ha : A^2 ≤ 1) (hb : B^2 ≤ 1)
+    (hp : -p≤z) (hq : z≤p) :
+    A^2*X + B^2*V + 2*A*B*z ≤ X+V+2*p := by
+  have h : A*B*z ≤ p := by
+    rcases le_total 0 z with hl|hl
+    · have ht : A*B ≤ 1 := by nlinarith [sq_nonneg (A-B)]
+      nlinarith [mul_le_mul_of_nonneg_right ht hl]
+    · have ht : -1 ≤ A*B := by nlinarith [sq_nonneg (A+B)]
+      nlinarith [mul_le_mul_of_nonpos_right ht hl]
+  nlinarith [mul_le_mul_of_nonneg_right ha hx, mul_le_mul_of_nonneg_right hb hv]
+
+/-- On the trial circle the wave term is [ -td, d; d, td ].
+The squared-radius test has the original radius as its solution. -/
+theorem sameRadius (t d : ℝ) :
+    (1+d^2*(1+t^2))+t^2 = (1+t*d)^2+(t-d)^2 := by ring
+
+/-- Clearing denominators in a²=(1+t²)(1+d²) at t=1/16 gives a
+nonsquare modulo seven unless both integers are divisible by seven. -/
+theorem obstruction :
+    ∀ p q : Fin 7, 114806261049036800*p^2 = 115254723006259601*q^2 →
+      p=0 ∧ q=0 := by decide
+
 end TwoEnds

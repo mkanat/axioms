@@ -118,7 +118,10 @@ still needs a prediction of the beam's vibration.
    [use the two ends of a step](waves/wave_power.md#where-did-the-angular-momentum-go)
    to match the energy and angular momentum in the
    [outgoing record](paths/before_a_reply.md#what-can-one-new-mark-add) to
-   leading order in the loss. The
+   leading order in the loss. For two positive strengths on rationally prepared
+   inputs we can
+   [write the motion in whole counts of shares](waves/wave_power.md#can-the-observer-move-the-pair)
+   to that order. The
    [one-mark trial](waves/wave_power.md#can-a-whole-turn-take-one-tick) gives
    too much radiation in the Sun.
    [One quantum per emission](waves/wave_power.md#let-the-pair-pay-for-each-emission)

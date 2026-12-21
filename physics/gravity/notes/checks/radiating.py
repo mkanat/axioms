@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
+from math import lcm
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING or __package__:
@@ -147,6 +148,7 @@ class _Wave(NamedTuple):
     turn: _Table
     left: _Table
     wave: _Table
+    right: _Table
     outward: Band
     nearby: Band
 
@@ -294,7 +296,7 @@ class _Orbit(NamedTuple):
         turn = left + right - wave.times(2)
         outward = self.g * wave.contract(wave).nonnegative()
         nearby = self.g * (u[1].contract(wave) - u[2].contract(left))
-        return _Wave(turn, left, wave, outward, nearby)
+        return _Wave(turn, left, wave, right, outward, nearby)
 
     def read(self, limit: int, bits: int, *, endpoints: bool) -> Advance:
         x = _Vector(self.xx.integer(1), self.xx.integer(0))
@@ -340,6 +342,89 @@ class _Orbit(NamedTuple):
             bits,
         )
         return Advance(move.a.midpoint(), move.b.midpoint(), balance)
+
+
+class Shares(NamedTuple):
+    """Integer counts for y, w with common denominator 2**depth."""
+
+    depth: int
+    yx: int
+    yv: int
+    wx: int
+    wv: int
+
+
+def _count(c: Band, depth: int) -> int:
+    def nearest(i: int) -> int:
+        # Exactly halfway, keep the count closer to zero.
+        n = ((abs(i) << (depth + 1)) + c.scale - 1) // (2 * c.scale)
+        return -n if i < 0 else n
+
+    k = nearest(c.lo)
+    if k != nearest(c.hi):
+        raise RefineError
+    return k
+
+
+def _shares(pair: _Orbit) -> Shares:
+    x = _Vector(pair.xx.integer(1), pair.xx.integer(0))
+    v = _Vector(x.b, x.a)
+    trial = pair.trials(x, v, endpoints=True)
+    wave = pair.power(trial)
+    load = wave.left.contract(wave.left) + wave.wave.contract(wave.wave)
+    load += wave.right.contract(wave.right)
+    total = pair.g * load.nonnegative()
+    # The largest diagonal of the two input steps sets the size
+    # of a whole cell of coefficients, including opposite signs.
+    a = pair.xx + pair.vv
+    b = pair.xv * 2
+    side = Band(a.scale, a.lo + max(0, b.lo, -b.hi), a.hi + max(-b.lo, b.hi)).sqrt()
+    if total.lo <= 0:
+        raise RefineError
+    n = 0
+    while total.lo**2 << n < side.hi * side.scale:
+        n += 1
+    if n and total.hi**2 << (n - 1) >= side.lo * side.scale:
+        raise RefineError
+    y, w = pair.endpoint_step(x, v, wave.turn.times(pair.g))
+    return Shares(n, _count(y.a, n), _count(y.b, n), _count(w.a, n), _count(w.b, n))
+
+
+def certify_shares(
+    squares: tuple[Fraction, Fraction, Fraction, Fraction, Fraction],
+    *,
+    bits: int,
+) -> Shares | None:
+    """Certify a physical step for the five squared inputs of two_ends.
+
+    Return None if this computing precision cannot certify the count.
+    An exact boundary may require algebraic comparisons as in the note.
+    """
+    a, b, c, u, z = squares
+    # Check the Gram matrix with a common denominator. The unreduced
+    # integer products are much cheaper after many material steps.
+    d = lcm(a.denominator, b.denominator, c.denominator)
+    xx, vv, total = (s.numerator * (d // s.denominator) for s in (a, b, c))
+    dot = total - xx - vv
+    if min(a, u, z) <= 0 or not 0 <= b < 1 or dot**2 > 4 * xx * vv:
+        raise ValueError("Invalid squared lengths")
+    if bits < 1:
+        raise ValueError("Need a positive bit count")
+    k = 1 << bits
+
+    def ratio(num: int, den: int) -> Band:
+        i = num * k
+        return Band(k, i // den, -(-i // den))
+
+    def bound(f: Fraction) -> Band:
+        return ratio(f.numerator, f.denominator)
+
+    try:
+        m, n = bound(u).sqrt(), bound(z).sqrt()
+        g = m * n / (5 * (m + n))
+        return _shares(_Orbit(bound(a), ratio(dot, 2 * d), bound(b), m + n, g))
+    except RefineError:
+        return None
 
 
 def _upper(ask: Compare, i: int) -> int:

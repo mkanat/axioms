@@ -714,5 +714,54 @@ take away about $5\times10^{-88}$ arcseconds. These numbers estimate what the
 timing could distinguish. We haven't refitted the pulse arrivals with the new
 step or accounted for all the other corrections to the orbit.
 
+## Can the Observer move the pair?
+
+Imagine a circular orbit. Give the pair a separation of one gap and a sideways
+step of $1/16$. The strengths are $1/512$ each. We can start with every squared
+distance rational. Even after we include the wave, the two-ends equation gives a
+separation of **exactly one** at the next mark.
+
+But ask how much of the original separation points along the new one. The
+[answer is irrational](../checks/reaction.md#one-turn-that-cannot-be-written).
+The Observer can decide which side of any rational comparison it falls on. No
+finite sequence of Changes from this setup can **force** that exact turn. This
+is the [diagonal problem](../present/doubling_the_diagonal.md) again.
+
+### Let the wave set the size of a share
+
+The six trial positions already give us **three** changes of the outgoing wave.
+Each uses four consecutive positions. Square the changes and add their energy
+contributions, in units of the reduced rest energy. Call the answer $P$.
+
+We keep the part of the motion proportional to the wave reaction. The next order
+involves its square. Try this physical Rule.
+
+> Halve the shares of the present separation and the present step together. Stop
+> as soon as a whole share of even the longer of their two diagonals is at most
+> $P^2$ signal gaps. Use the nearest whole counts of these shares for the new
+> separation and the new step.
+
+The diagonals are $x+v$ and $x-v$. Both matter because the two counts can err in
+the same direction or in opposite directions. We use the same unit for distance
+and for the step repeated in one tick. In a tie take the count closer to zero.
+This is one proposed way of keeping the error out of the order we are testing.
+The axioms supply the halvings. They don't require this stopping Rule.
+
+There is a risk here. What if the pair has turned around and just for this
+instant its wave isn't changing? It turns out
+[two consecutive changes cannot both vanish](../checks/reaction.md#why-the-halving-stops)
+on these attracting trials. So $P>0$ even for release from rest.
+
+For the circle we stop after **60 halvings**. For release from rest at the same
+separation, with the same two strengths, we need **83**. A weaker wave asks for
+a finer division. There is no smallest share.
+
+We tried [a whole orbit](../checks/reaction.md#follow-the-written-positions).
+This time we calculated the outgoing wave from the positions actually written.
+The total errors in energy and angular momentum were both below one part in a
+million of the amounts carried away. Some errors of opposite signs cancel. We
+still need the two strengths, and the balance still holds only to first order in
+the reaction.
+
 [Derivation and checks](../checks/reaction.md) ·
 [Source comparisons](../verification.md#loss-over-a-resolved-turn)

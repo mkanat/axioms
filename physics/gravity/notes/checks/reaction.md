@@ -493,6 +493,158 @@ added this much to it. No timing fit here includes both. The identification of
 the fitted period with a Kepler period also has corrections. Use the period,
 projected sizes and eccentricity at leading order only.
 
+## One turn that cannot be written
+
+The [bracket calculation](#find-the-new-radius) can make a numerical error
+small. Here is why we can't just ask for the exact position.
+
+At rest with $r=1$ and $M=1/256$, the **conservative** trial radius solves
+$128q^3+128q^2-127q-128=0$. It is about 0.99804688. A rational root in lowest
+terms has denominator dividing 128. Reduction modulo three would give a root
+there, and none of $0,1,2$ works. The trial itself is only a calculation.
+
+We can test an **actual step including the reaction** too. Keep the same
+strength shared equally and start with $x=(1,0)$ and $v=(0,t)$, $t=1/16$. The
+conservative trials turn through $\alpha$ with $\tan\alpha=t$ on the unit
+circle. Write $b=1+t^2$. The changing part of the planar shape has first row
+$(\cos(2j\alpha),\sin(2j\alpha))/2$ and zero trace. Each centered second
+difference multiplies this part by $-4t^2/b$. Its first increment has first row
+$(-t^2,t)/b$. Thus $W=gT_0$ has zero trace and
+
+$$
+W = l\begin{pmatrix}-t&1\\1&t\end{pmatrix},
+\qquad l=\frac{16g t^5}{b^3}=\frac1{339491860}.
+$$
+
+The square of $x+v-Wx$ is $(1+tl)^2+(t-l)^2=b(1+l^2)$. This agrees with the left
+side of the [radius test](#find-the-new-radius) at $q=1$. So $s=1$. But
+
+$$
+x\cdot y=\frac{1+tl}{a},\qquad
+a^2=b(1+l^2)=\frac{115254723006259601}{114806261049036800}.
+$$
+
+Modulo seven the fraction on the right is six. The squares are zero, one, two
+and four. Clearing the denominator in the equation for a rational $a$ would
+force both numerator and denominator of $a$ to be divisible by seven.
+
+Start with rational squared distances and keep $x$ available. The
+[one-Entity argument](../early_rules/equal_shares.md#why-one-change-always-has-a-rational-option)
+leaves a possible history with every squared distance rational, including those
+of Collections. But $2x\cdot y=|x|^2+|y|^2-|x-y|^2$ would then be rational. So
+no finite instruction can guarantee the exact $y$ on every such history. This
+doesn't rely on observing a tiny error in the circle.
+
+## Why the halving stops
+
+Assume the five conservative trial moves are defined with positive radii,
+$M_1,M_2>0$. Put
+
+$$
+P=g\left(|S_{-1}|^2+|S_0|^2+|S_1|^2\right).
+$$
+
+Here is a useful fact about the trials. **Even the first two terms cannot vanish
+together.** It covers a purely radial orbit too.
+
+Number the first five positions $0$ through $4$ just in this proof. If both
+third differences of their shapes vanish, every entry of $Q$ has constant second
+difference. Use an axis perpendicular to the orbit. Its diagonal entry is
+$-r_j^2/3$, so $r_j^2$ has constant second difference too.
+
+The conservative position equation at any one of the middle three positions
+gives, in the two directions,
+
+$$
+r_{j\pm1}^2=r_j^2\pm2x_j\cdot v_j+2E+\frac{2M}{r_j+r_{j\pm1}}.
+$$
+
+To see this, square $a y=x+v$, put $|v|^2=2E+2M/r$, and cancel. Add the two
+directions. Since $E$ is conserved, comparing neighboring second differences
+cancels the shared link and gives
+
+$$
+r_0+r_1=r_2+r_3,\qquad r_1+r_2=r_3+r_4.
+$$
+
+Thus $r_2-r_0$ and $r_4-r_2$ both equal $r_1-r_3$. On squaring the radii,
+$r_3^2-r_1^2$ is the average of $r_2^2-r_0^2$ and $r_4^2-r_2^2$ since the
+squares are quadratic in the index. It would have the opposite sign to both. All
+three differences vanish, so the quadratic is constant.
+
+On that circle $a^2=1+M/r^3>1$. The sum of the two neighboring vectors is
+$2x_j/a$. Dot the forward equation with $x_j$ and use the constancy of the radii
+in the two directions to get $x_j\cdot x_{j+1}=r^2/a$. Put $z=1/a^2$. Project on
+the direction of $x_1$, square and divide by $r^2$. At the first four positions
+this gives
+
+$$
+z,\quad 1,\quad z,\quad (2z-1)^2.
+$$
+
+Removing the common trace term doesn't affect the third difference. It is
+$4(1-z)^2>0$, a contradiction. This also rules out a constant-radius radial
+exception.
+
+### Which counts do we use?
+
+Use the five [squared readings](#use-only-five-length-readings) with the
+[rational preparation](../present/rational_questions.md#what-if-the-observer-made-the-whole-arrangement).
+Their rational values can be recovered by actual comparisons. Form the four
+coefficients of $y,w$ on $x,v$ from the two-ends equation. Use the given
+coefficient calculation even if $x,v$ are dependent. Set
+
+$$
+D_*^2=|x|^2+|v|^2+2|x\cdot v|,\qquad
+n=\min\{j\ge0:2^j P^2\ge D_*\},\qquad N=2^n .
+$$
+
+For each coefficient $f$ take the nearest integer to $Nf$, towards zero in a
+tie. The counts for $y$ give $i,j$ in $(i x+j v)/N$. Do the same for $w$. Both
+are exact rational sums of actual differences. The longest diagonal of the
+parallelogram with sides $x,v$ has length $D_*$. Either vector therefore has
+error at most
+
+$$
+\frac{D_*}{2N}\le\frac{P^2}{2}.
+$$
+
+This is a worst case over both signs of both coefficient errors. Opposite
+corners attain the full diameter. With the bookkeeping multiplier $\epsilon$ on
+$g$, $P$ scales as $\epsilon$. At a fixed regular state the writing errors are
+thus second order. So are the resulting changes in energy and angular momentum.
+The exact algebraic balances at fixed $W$ apply **before** writing. The argument
+about the order of the error applies over a fixed finite number of regular
+steps. It gives no uniform estimate over an inspiral.
+
+All the tests are on real algebraic numbers. In addition to the
+[arithmetic of isolated roots](../paths/finite_phases.md#can-several-paths-interfere),
+we need the positive root of the radius cubic. Clear denominators and multiply
+the polynomial over the conjugates of its coefficients, discarding leading zeros
+first. One can simply take all combinations of roots of the individual
+coefficient polynomials, using a monic cubic. This gives a rational polynomial
+by symmetry. Remove repeated factors. Isolate its real roots and use the
+increasing radius comparison to select the desired one. Rational cuts that are
+exact roots can be recognized by substitution with algebraic arithmetic. So the
+count comparisons end even at equality. The Observer only calculates with the
+counts obtained from the present. No trial position has to exist as a separate
+Entity.
+
+For example, take equal inertias and a center at rest. Use the center plus and
+minus half the new separation for the two readings. Keep the ready steps as
+displacements from those positions in a second pair of readings. Use
+[fresh records or the spare writing positions](../present/the_last_two.md#where-do-x-and-y-come-from)
+so the inputs remain available until the writing is finished. These are rational
+affine combinations, preserving the rational preparation. Rational inertia
+ratios work the same way by dividing the line in inverse proportion. We haven't
+derived those ratios or the source strengths. The zero-strength free pair can
+just coast. We haven't given an extension of this prescription to a massless
+probe falling in a massive field.
+
+[TwoEnds.lean](TwoEnds.lean) checks the modular test and several identities used
+for the five radii, the squared projections and the worst corner of a
+coefficient cell.
+
 ## Reproduce the calculations
 
 Use Python 3.13 and mpmath 1.3.0. Place [radiating.py](radiating.py) and
@@ -998,4 +1150,195 @@ print(
 for h in [1, 0.3, 0.1, 5.391247e-44]:
     print(h, 1296000 * leading(nu * h, e))
 print("direct at 1 second", 1296000 * backward(round(period), e))
+```
+
+### Follow the written positions
+
+We can verify the assigned counts directly. In [radiating.py](radiating.py)
+`certify_shares` takes rational squares in the order
+$|x|^2,|v|^2,|x+v|^2,M_1^2,M_2^2$. It returns the counts only if the brackets
+determine them uniquely at the requested computing precision. An inconclusive
+test returns `None`. The program doesn't implement the algebraic fallback for
+exact ties. All the decisions below succeeded with rational enclosures.
+
+In the circular example we have $P=6tl$. We obtain $n=60$ and
+
+$$
+\widehat y=\frac{1150676280673073065\,x+1150676226230713961\,v}{2^{60}}.
+$$
+
+Now use the [same eccentric pair](#follow-the-pair) for 1,006 steps. Keep
+**every** written position and velocity as rational numbers. The number of
+halvings ranges from 58 to 84. The total is 77,562. Finite can still be very
+expensive. The reporting code uses 55 decimal digits. None of those decimal
+readings go back into the motion.
+
+Reconstruct the outgoing and nearby amounts from the **actual** sequence. Step
+two is the first to have both preceding positions, and step 1,003 the last with
+three following positions. Sum all 1,002 balances including the nearby term at
+each boundary. Divide the residual by the total outgoing amount. Also add up the
+absolute values of the individual residuals before dividing.
+
+| Quantity         |               Outgoing |      Signed fraction | Absolute sum as a fraction |
+| ---------------- | ---------------------: | -------------------: | -------------------------: |
+| Energy           | $7.62083\times10^{-8}$ | $-3.76\times10^{-7}$ |        $4.35\times10^{-5}$ |
+| Angular momentum | $3.86333\times10^{-6}$ | $-2.72\times10^{-7}$ |        $3.14\times10^{-5}$ |
+
+These errors include replacing the actual motion by conservative trials in the
+reaction. The comparison with an observation comes separately below.
+
+```python
+from fractions import Fraction as F
+from mpmath import mp
+from radiating import certify_shares
+
+
+def positions(N, bits):
+    # Both pairs of components use a single integer denominator.
+    x, v, d = (32, 0), (0, 1), 10
+    c = F(1, 10000)
+    for j in range(N + 1):
+        X, V = ([mp.mpf(i) / d for i in z] for z in (x, v))
+        if j == N:
+            yield X, V, None
+            return
+
+        def length2(z):
+            return F(z[0] ** 2 + z[1] ** 2, d * d)
+
+        u = (x[0] + v[0], x[1] + v[1])
+        step = certify_shares((length2(x), length2(v), length2(u), c, c), bits=bits)
+        assert step is not None
+        yield X, V, step
+
+        def pair(a, b):
+            return tuple(a * i + b * k for i, k in zip(x, v))
+
+        x, v = pair(step.yx, step.yv), pair(step.wx, step.wv)
+        d <<= step.depth
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def skew(a, b):
+    return (a[0] - a[1]) * b[2] - a[2] * (b[0] - b[1])
+
+
+def product(a, b):
+    return dot(a, b) + a[2] * b[2]
+
+
+def examine(trajectory):
+    g = mp.mpf(1) / 1000
+    E, L, Q = [], [], []
+    for x, v, _ in trajectory:
+        r2 = dot(x, x)
+        E.append(dot(v, v) / 2 - 1 / (50 * mp.sqrt(r2)))
+        L.append(x[0] * v[1] - x[1] * v[0])
+        Q.append(
+            mp.matrix([x[0] ** 2 - r2 / 3, x[1] ** 2 - r2 / 3, x[0] * x[1], -r2 / 3])
+        )
+    n = len(Q) - 1
+    U = [Q[i + 1] - Q[i] for i in range(n)]
+    R = [(Q[i + 1] + Q[i]) / 2 for i in range(n)]
+    A = {i: U[i] - U[i - 1] for i in range(1, n)}
+    S = {i: A[i + 1] - A[i] for i in range(1, n - 1)}
+    J = range(2, n - 1)
+    C = {i: g * (product(U[i - 1], S[i]) - product(U[i], S[i - 1])) for i in J}
+    H = {i: 2 * g * (skew(R[i - 1], S[i]) - skew(R[i], S[i - 1])) for i in J}
+    for field, near, power in (
+        (E, C, lambda i: g * product(S[i], S[i])),
+        (L, H, lambda i: 2 * g * skew(A[i], A[i + 1])),
+    ):
+        a, b = 2, n - 2
+        residuals = [
+            field[i + 1] - field[i] + near[i + 1] - near[i] + power(i)
+            for i in range(a, b)
+        ]
+        out = mp.fsum(power(i) for i in range(a, b))
+        print(
+            "steps",
+            b - a,
+            *(
+                mp.nstr(z, 10)
+                for z in (
+                    field[b] - field[a],
+                    near[b] - near[a],
+                    out,
+                    mp.fsum(residuals) / out,
+                    mp.fsum(abs(y) for y in residuals) / out,
+                )
+            ),
+        )
+    return Q
+
+
+mp.dps = 55
+for v in (F(0), F(1, 16)):
+    sq = (F(1), v * v, 1 + v * v, F(1, 512) ** 2, F(1, 512) ** 2)
+    print(certify_shares(sq, bits=256))
+traj = list(positions(1006, 256))
+depths = [z.depth for x, v, z in traj if z]
+print("depth", min(depths), max(depths), sum(depths))
+Q = examine(traj)
+```
+
+### Compare the size with a measurement
+
+For the [Double Pulsar](../early_orbits/orbit_and_shape.md#two-more-checks) take
+one step from closest approach on the fitted ellipse, treated as a leading
+Kepler orbit. The period change inferred from timing, after the corrections
+including the estimated mass loss, has fractional uncertainty about
+$6.3\times10^{-5}$. Compare the energy cost of writing just this step with the
+**mean** orbital loss per tick inferred from that change.
+
+Use the period $P$ in seconds, tick duration $\tau$ in seconds, orbital size $a$
+in light-seconds and $\beta=2\pi a/P$. In this estimate $P$ replaces the three
+wave contributions above. At fixed total strength, $\beta^2$ varies as
+$P^{-2/3}$. Differentiating the energy $-\beta^2/2$ gives a mean loss
+$\beta^2 |\dot P|\tau/(3P)$.
+
+Each writing error is bounded by $f=(r+1)/(2N)$ for speed below one. Check that
+both resulting speeds are below one and both separations exceed $r/2$. Then the
+kinetic energy changes by at most $f$ between the ideal and written answers. The
+potential changes by at most $4Mf/r^2$. Use the central inputs below as exact
+fractions for the count test, including the truncated value of $\pi$.
+
+| Tick duration in seconds | Halvings | Bound on energy error divided by mean loss |
+| ------------------------ | -------: | -----------------------------------------: |
+| 1                        |      141 |                        $3.3\times10^{-21}$ |
+| $5.391247\times10^{-44}$ |      573 |                        $7.3\times10^{-65}$ |
+
+These are scales for the writing error at one orbital phase. They don't bound
+the error of the [motion equation](#how-far-does-the-ellipse-turn-in-one-step),
+compare a timing fit over many years or distinguish tick durations.
+
+```python
+from fractions import Fraction as F
+from radiating import certify_shares
+
+P = F("0.1022515592973") * 86400
+e = F("0.087777023")
+q = F("1.0714")
+a = F("1.415028603") * (1 + q) / F("0.999936")
+beta = 2 * F("3.14159265358979323846") * a / P
+loss = F("1.247782e-12")
+for tick in (F(1), F("5.391247e-44")):
+    M = beta**2 * a / tick
+    A = M / (1 + q)
+    r = a * (1 - e) / tick
+    v2 = beta**2 * (1 + e) / (1 - e)
+    sq = (r * r, v2, r * r + v2, (q * A) ** 2, A**2)
+    c = certify_shares(sq, bits=2048 if tick < 1 else 512)
+    assert c
+    D = 2**c.depth
+    f = (r + 1) / (2 * D)
+    Y = (c.yx**2 * r * r + c.yv**2 * v2) / D**2
+    W = (c.wx**2 * r * r + c.wv**2 * v2) / D**2
+    assert Y > (r / 2 + f) ** 2 and W < (1 - f) ** 2
+    bnd = f * (1 + 4 * M / r**2)
+    secular = beta**2 * tick * loss / (3 * P)
+    print(float(tick), c.depth, float(f), float(bnd / secular))
 ```

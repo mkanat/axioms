@@ -25,7 +25,10 @@ supplies a relative unit.
 Compare [a halfway decision](halfway.md) with
 [the same decision on rational data](rational_questions.md).
 [Forcing an exact position](finite_decisions.md) is harder.
-[The diagonal](doubling_the_diagonal.md) shows why.
+[The diagonal](doubling_the_diagonal.md) shows why. The same problem returns
+when we try to turn a pair in a circle.
+[Use the wave to decide how many times to halve a share](../waves/wave_power.md#can-the-observer-move-the-pair)
+for a finite step on an orbit.
 
 Even a good approximation can give the [wrong tidal effect](finite_pull.md) on
 very small scales.
