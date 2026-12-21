@@ -1600,6 +1600,57 @@ returned no result. For Rosselló-Sastre, Crossref was also silent. We checked
 the journal title, issue and date against the indexed APS record and corrected a
 parsing error in the harmonic label.
 
+## The cost of one turn
+
+[Wave proposal](waves/wave_power.md#can-a-whole-turn-take-one-tick) ·
+[Reproduce the sums](checks/solar_turns.md)
+
+- [OPAL Collaboration](https://arxiv.org/abs/hep-ex/0210016),
+  [source](https://arxiv.org/src/hep-ex/0210016v1) `pr363.tex`, lines 131–139,
+  202–208 and 558–570. Center-of-mass energies and single photon resolution in
+  the central calorimeter. A selection on visible energy and missing momentum
+  would require an event model for a quantitative limit.
+- [Steane](https://doi.org/10.1103/PhysRevD.109.063032), Eq. (8) and
+  [source](https://arxiv.org/src/2309.06972v2) `solargw_v6.tex`, lines 506–526.
+  The cutoff in that comparison must be low. The extension to a whole jump in
+  one tick is ours.
+- [García-Cely and Ringwald](https://doi.org/10.1103/gtwg-pr41),
+  [source](https://arxiv.org/src/2407.18297v2) `SM.tex`, lines 39–66 for
+  screening and `main.tex`, lines 102–116, 156–178 for the rates. The viscosity
+  cross section already includes the squared sine. Line 173 displays both the
+  angle factor and the weighted cross section. We use Steane's differential form
+  with that factor once. Our estimate concerns a different hypothesis about the
+  high frequencies.
+- [Gonzalez-Garcia et al.](https://doi.org/10.1007/JHEP02(2024)064), Eq. (3.8)
+  and [source](https://arxiv.org/src/2311.16226v2) `paper-20.tex`, lines
+  588–589, 752–760 and 833–866. The paper gives one standard deviation and wider
+  intervals in brackets (99% convention). Releasing the luminosity constraint
+  leaves assumptions on reaction chains and neutrino oscillations in the fit.
+  Present nuclear production and the observed light needn't track each other
+  during rapid changes in the Sun.
+- [Vinyoles et al.](https://arxiv.org/abs/1611.09867),
+  [source](https://arxiv.org/src/1611.09867v4) `vinyoles16.tex`, lines 271–283.
+  The file called `B16-AGSS09` uses the short name for the lower-metallicity
+  model. [Bahcall, Serenelli and Basu](https://arxiv.org/abs/astro-ph/0412440),
+  [source](https://arxiv.org/src/astro-ph/0412440v3) `ms.tex`, lines 195–211 for
+  the two BS05 profiles using OP opacities.
+- [Hoof, Jaeckel and Thormaehlen](https://arxiv.org/abs/2101.08789),
+  [source](https://arxiv.org/src/2101.08789v3) `solar_axion_systematics.tex`,
+  lines 61, 227–228 and 906–907 for electron occupation and the software. The
+  [profile archive](https://github.com/sebhoof/SolarAxionFlux/tree/bea5b9c199fc907fa016b0aedc04b2cbabf99978/data/solar_models)
+  supplies the numerical tables. Use columns 2, 3, 4 and 7, the
+  [NIST constants](https://physics.nist.gov/cuu/Constants/Table/allascii.txt)
+  and [IAU Resolution B3](https://arxiv.org/pdf/1510.07674#page=3). The
+  [script](checks/solar_turns.md#numerical-calculation) lists the hashes,
+  ionization assumptions and units.
+
+We checked the seven titles and bylines against the papers and corrected the
+OPAL corporate byline and the issue months of the solar models in the
+[bibliography](references.bib). Lookups used INSPIRE, arXiv, Crossref and
+DataCite, plus PubMed for García-Cely and Ringwald. Scholar returned no records.
+Crossref was also silent for the neutrino paper in the combined lookup. We
+checked the publisher's record separately.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

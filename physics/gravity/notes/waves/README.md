@@ -9,6 +9,12 @@
 light signal. [Three receivers](three_receivers.md) test the two proposed
 independent changes in recordings of GW170817.
 
+[Two turns](wave_power.md#when-two-turns-send-out-waves) can increase or
+decrease one another's outgoing energy.
+[One turn in a tick](wave_power.md#can-a-whole-turn-take-one-tick) would be hard
+to see at a particle accelerator. In the Sun we get a much sharper test of that
+proposal.
+
 ## How much the pair loses
 
 [Wave power](wave_power.md) relates a loss of motion to the size of a wave.

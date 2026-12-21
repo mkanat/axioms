@@ -302,3 +302,131 @@ memory. The two analyses use overlapping events. Neither isolates the product of
 two specified turns calculated here.
 
 [Calculations and data limits](../verification.md#balance-through-a-turn)
+
+## Can a whole turn take one tick?
+
+A theory in which the present advances one mark at a time still has to say **how
+much turns at each mark**. Imagine an electron going past a proton. Suppose the
+entire change from the incoming motion to the outgoing motion happens in one
+step. How much would that cost?
+
+### One extra Rule
+
+Try the simplest extension of the work calculation. On a distant sphere subtract
+the wave reading one mark ago from the reading now. Square this difference to
+get the power, with the same coefficient as before. We can do the subtraction
+using the two arrival tests on the recorded tracks. No one has to remember a
+past reading.
+
+For a single sharp change the difference is the full jump for exactly one tick.
+Count every direction once. With $B$ from
+[the two turns](#which-receivers-see-the-changes-together) the energy in phase
+units is
+
+$$
+E_1=\frac{\chi}{2\pi}\int |B^{\mathrm{TT}}(n)|^2\,d\Omega .
+$$
+
+There is a short way to do the entire sum. Take **all ordered pairs** of tracks
+at this one turn, including a track with itself. Give an incoming track sign
+$-1$ and an outgoing one $+1$. We get
+
+$$
+\boxed{E_1=\sum_{i,j}\sigma_i\sigma_j\,\Phi_{ij}(z=1).}
+$$
+
+This is the same
+[phase of two ends](../field/empty_at_every_mark.md#one-phase-gives-both-changes)
+that gave us the motion of two bodies. Here we use its value after arrival,
+where it has stopped changing. That value dropped out of the calculation of the
+push. It matters in the calculation of a single turn. The
+[derivation](../checks/solar_turns.md#one-sum-over-the-tracks) uses the balance
+of incoming and outgoing energy and momentum.
+
+For two different turns look at the outgoing wave on one mark, far from both
+sources. Each change occupies a strip one gap thick along a given direction.
+Integrating radially gives the length for which the two strips overlap. That
+[changes the previous two-turn prediction](../checks/solar_turns.md#two-different-turns)
+at short distances. We haven't established exact balance between waves and
+bodies under this extension. We can test how much energy it would require.
+
+### Can we see it?
+
+In joules the loss scales as the square of the incident energy divided by
+
+$$
+E_*=\frac{\hbar}{\chi\tau}=\frac{c^5\tau}{G}.
+$$
+
+The last equality
+[uses the measured strength](../strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one).
+Try the conventional Planck tick, which then sets $\chi=1$ and gives $E_*=1.96$
+billion joules. These are inputs to a test.
+
+At [OPAL](https://arxiv.org/abs/hep-ex/0210016), an electron and positron could
+meet with a combined energy of 200 GeV and produce two photons. Take the photons
+to leave at right angles to the beam. The prediction is a loss of
+[9 millionths of an electron volt](../checks/solar_turns.md#two-photons-at-right-angles).
+The detector's energy resolution for one such photon in the barrel was about 2
+**billion** electron volts. This comparison tells us very little.
+
+**The Sun has far more collisions.** Just count electrons and protons in the
+inner fifth of the Sun's radius. Count only deflections between 60 and 120
+degrees and relative kinetic energies between four and six times the local
+thermal energy $kT$. These are fast encounters with large changes in direction.
+Screening by the surrounding charges has relatively little effect on them.
+
+For a slow pair with relative kinetic energy $K$ in joules and deflection
+$\theta$, the leading loss is
+
+$$
+\boxed{E_{\mathrm{wave}}=\frac{32}{5}\frac{K^2}{E_*}\sin^2\theta.}
+$$
+
+Use ordinary scattering rates, let different encounters contribute independently
+on average and let these waves escape. In
+[four solar models](../checks/solar_turns.md#how-many-such-turns) this small
+selection alone costs **9,956 to 10,473 times the Sun's luminosity**. Even a
+[deliberate reduction of the rate](../checks/solar_turns.md#reduce-the-rate)
+leaves over 4,700.
+
+What could the Sun afford?
+[Gonzalez-Garcia and colleagues](https://arxiv.org/abs/2311.16226) used neutrino
+observations to estimate the power available from solar reactions without
+requiring it to match the light we see. Their central value is 1.038 times the
+photon luminosity. The top of their wider interval is 1.208. For a Sun in
+approximate energy balance this leaves about 0.21 for **all** extra losses at
+that upper end.
+
+That comparison depends on the nuclear reactions, the interpretation of the
+neutrino data and the Sun staying reasonably steady over the time it takes
+energy to get out. The profiles were computed for ordinary solar evolution. We
+have no direct measurement of waves from these collisions. Even allowing one
+whole extra solar luminosity would leave a discrepancy of thousands. **Drop the
+combination of a one-tick deflection, this wave Rule and independent escaping
+radiation under those conditions.**
+
+### What does that say about the present?
+
+Draw the same change in the wave reading over $N$ marks. If the changes at those
+marks are $D_j$, their sum is fixed. The elementary inequality
+
+$$
+\sum_j |D_j|^2 \ \ge\ \frac{1}{N}\left|\sum_j D_j\right|^2
+$$
+
+says that equal increments cost the least. Even that would need about 48,000
+marks for the selected collisions if all have the same duration and we give them
+the whole 0.208 allowance. That sounds long. It is about $2.6\times10^{-39}$
+seconds on the proposed ruler. The bound concerns the duration of the **received
+change** under these assumptions. It doesn't establish an elementary duration
+for any particle.
+
+The familiar low-frequency calculation of radiation from a collision
+[agrees on the coefficient](../checks/solar_turns.md#the-energy-of-one-slow-turn).
+It explicitly limits the frequencies to which it applies. Our one-mark trial put
+power far beyond them. A Rule that gives a small change on each of many
+successive marks could have the same final deflection and a much smaller loss.
+
+[Calculations](../checks/solar_turns.md) ·
+[Data and qualifications](../verification.md#the-cost-of-one-turn)

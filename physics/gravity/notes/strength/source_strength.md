@@ -162,6 +162,13 @@ We can try a
 [grouping test](../present/grouping_a_step.md) tells us when a correction of
 this kind would depend on how we name a Collection.
 
+A [wave from one turn](../waves/wave_power.md#can-a-whole-turn-take-one-tick)
+would give a second combination, $\chi\tau$, if we knew independently that the
+whole wave change took one tick. For a Planck tick that particular trial costs
+too much in solar collisions under the assumptions there. If it takes $N$ equal
+increments we get $\chi\tau/N$. Comparing with $\chi\tau^2$ then constrains the
+physical duration $N\tau$.
+
 ## What do strength measurements tell us?
 
 Run the equation backwards. Use the

@@ -80,6 +80,7 @@ companion's motion is unresolved.
 | [Extend the first orbital corrections to a merger](early_orbits/)                                                                 | Given circular motion and two signal cycles per turn, the two-term Rule gets from 50 to 100 Hz about 0.45 seconds early in GW170817.                            |
 | [Make a fresh independent record every tick](paths/a_fresh_copy.md)                                                               | At the proposed whole-atom strength and Planck tick, contrast falls by a factor of $e$ in half a nanosecond. We still see fringes after 15 seconds.             |
 | [Divide by the sum of distant masses over distances](strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength) | In the two expanding models tested, the pull changes much faster than the Moon and planets allow.                                                               |
+| [Finish an entire collision in one tick](waves/wave_power.md#can-a-whole-turn-take-one-tick)                                      | For a Planck tick with independent escaping waves under the proposed power Rule, a subset of solar collisions would cost about 10,000 times the Sun's power.    |
 | [Multiply all visible matter by one strength](galaxies/galaxies.md)                                                               | With the assumed gas and stellar profiles in UGCA 442, even two fixed multipliers can't reproduce the increase in orbital speed.                                |
 
 [Screening](early_rules/existing_experiments.md#can-one-planet-screen-another)
@@ -107,8 +108,9 @@ still needs a prediction of the beam's vibration.
    [two groups that turn](field/one_collision.md#what-happens-between-two-collisions)
    we can also follow the exchange through the arrivals and calculate the
    [interference in the outgoing waves](waves/wave_power.md#when-two-turns-send-out-waves).
-   A single instantaneous turn has no finite energy in the smooth wave formula.
-   We need a physical Rule for the turn itself.
+   The [one-mark trial](waves/wave_power.md#can-a-whole-turn-take-one-tick)
+   gives too much radiation in the Sun. What determines the changes of motion on
+   successive marks during an encounter?
 3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
    of the fit and compare it with the answer. The
    [two cylinder experiments](laboratory/reading_the_cylinders.md) are a
