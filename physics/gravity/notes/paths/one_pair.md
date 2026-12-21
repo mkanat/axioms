@@ -5,7 +5,8 @@
 _Research notes, December 21, 2026_
 
 [The lead balls](which_source.md) ·
-[What a falling atom remembers](joining_paths.md)
+[What a falling atom remembers](joining_paths.md) ·
+[What can separate messages do?](two_messages.md)
 
 Take two Collections, A and B. Give each a choice of two paths, 0 and 1. First
 hold B on one of its paths and let A take both of its paths. Bring A's paths

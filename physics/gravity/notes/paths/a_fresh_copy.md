@@ -55,6 +55,9 @@ turn gives 9.28 to 10.05 percent contrast. Weighting by the reported errors
 gives 10.31 percent. See the [calculation and assumptions](../checks/minute.md)
 for the comparison with the authors' fits.
 
+A [different test with longer paths](two_messages.md) lets the participants
+choose how strong to make each record and allows replies.
+
 ## What does one copy cost?
 
 Try an explicit Rule. Each time a mark is made, either path $i$ produces a

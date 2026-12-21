@@ -22,7 +22,9 @@ fixes how their strengths compare.
 While an answer can travel only one way, [two paths](before_a_reply.md) give an
 interference bound. [A third path](third_path.md) can make the pairwise answers
 inconsistent. [Held atoms](a_fresh_copy.md) exclude one specific strength of
-independent copying on every mark.
+independent copying on every mark. [Two-way messages](two_messages.md) let the
+participants ask each other questions. The measured gradient and the half-meter
+atom experiment limit how much they can do by exchanging separate records.
 
 ## What leaves with the wave?
 

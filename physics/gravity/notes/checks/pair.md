@@ -3,6 +3,7 @@
 [The experiment](../paths/which_source.md) ·
 [Phase comparison](../paths/one_pair.md) ·
 [Two paths](../paths/before_a_reply.md) · [Three paths](../paths/third_path.md)
+· [Two-way messages](two_messages.md)
 
 Run [Pair.lean](Pair.lean) in the Lean project from the space paper, with its
 submodule checked out. It verifies the four real differences, equality of

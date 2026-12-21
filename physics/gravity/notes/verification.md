@@ -2044,6 +2044,30 @@ Crossref returned records for all except Fuwa. Scholar returned none. The arXiv
 metadata lookup returned Cooke, Fixsen and Giovanetti. We obtained the primary
 source texts from arXiv for all twelve.
 
+## Readable messages
+
+[When both participants can reply](paths/two_messages.md) ·
+[Proof, assumptions and data extraction](checks/two_messages.md)
+
+| Source                                                                                                                                                             | What we used                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Hutchison, Paper III](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/03_dynamical_fields/dynamical_fields_full.tex#L1579-L1586) | Discussion of measurement, feedback and the exchange of classical records. We do not use the numerical bounds on diffusion quoted there.                                                                                                                                                                                                                                            |
+| [Altamirano et al.](https://arxiv.org/abs/1612.07735)                                                                                                              | [Source](https://arxiv.org/src/1612.07735), `Altamirano_LOCCgravity-v6.tex`, lines 258–280 and 334–355. Prior continuous pair model, minimum loss rate and half-meter comparison.                                                                                                                                                                                                   |
+| [Plávala](https://doi.org/10.1103/87dc-qt73)                                                                                                                       | [Source](https://arxiv.org/src/2508.03052v4), `paper_v5.tex`, lines 142–152, 181–210 and 468–491. Assumptions about swapping bodies and changing masses, four conditional coherences, example geometry and numerical threshold. The numbered text had an earlier title. We used the source and checked the title and publication date against the journal.                          |
+| [Kovachy et al.](https://doi.org/10.1038/nature16155)                                                                                                              | In addition to the abstract used [above](#two-sources), checked [Figure 4](https://www.nature.com/articles/nature16155/figures/4) for the contrast versus recoil number and [Extended Data Figure 2](https://www.nature.com/articles/nature16155/figures/7) for the timing control. Last panel, trials 1–20 and 22–41. Both image links and their checksums are in the calculation. |
+| [Stamper-Kurn, Marti and Müller](https://doi.org/10.1038/nature19108) and [Kovachy et al.](https://doi.org/10.1038/nature19109)                                    | [Comment](https://arxiv.org/pdf/1607.01454), p. 1 and numbered text lines 6–13, and [response](https://arxiv.org/pdf/1607.03485), pp. 1–2 and numbered text lines 5–8. The distinction between correlations within one cloud and phase stability over repeated shots.                                                                                                               |
+| [Asenbaum et al., 2017](https://doi.org/10.1103/PhysRevLett.118.183602)                                                                                            | [Source](https://arxiv.org/src/1610.03832), `curvature.tex`, lines 130, 140–160 and `fig2.pdf`, panel b. The plotted gradient scale, five measured averages, path spacing and timing. We used the plotted units directly.                                                                                                                                                           |
+| [Asenbaum et al., 2020](https://doi.org/10.1103/PhysRevLett.125.191101)                                                                                            | [Source](https://arxiv.org/src/2005.11624), `main.tex`, lines 66–84 and 93, `suppl.tex`, lines 53–73, `epfig1v14.pdf` panel b. Pulse timing, 12-recoil path separations, discussion of eight-recoil sensitivity and contrast, horizontal asymmetry and relative port gain.                                                                                                          |
+
+For the six additional papers INSPIRE-HEP, DataCite and arXiv supplied records.
+PubMed supplied both papers by Asenbaum and the comment and reply. Crossref
+matched all except the reply. We checked the latter's title, DOI and date
+against Nature. Scholar supplied no usable records. For the comment and reply we
+checked the PDFs. The other four have manuscript sources. For the earlier
+Kovachy paper we obtained the public figures directly from the publisher. The
+controls and the five gradients are separate measurements. We have no
+corresponding gradient scan from the launch with the 54 cm separation.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
