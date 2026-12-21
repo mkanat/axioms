@@ -76,6 +76,14 @@
 [Can we do two steps in one?](notes/composing_a_step.md) ·
 [Does a phase need a hand on a dial?](notes/finite_phases.md)
 
+### The source on two paths
+
+[Which lead balls pull on the balance?](notes/which_source.md) ·
+[Can two Collections share one phase?](notes/one_pair.md) ·
+[What can the source keep before a reply?](notes/before_a_reply.md) ·
+[What changes with a third path?](notes/third_path.md) ·
+[Could an atom send out a new record at every mark?](notes/a_fresh_copy.md)
+
 ### Waves
 
 [A wave that arrives at one mark](notes/wave_at_a_mark.md) ·

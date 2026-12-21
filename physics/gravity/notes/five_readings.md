@@ -113,7 +113,7 @@ circle contributes equally to $Y(1)$.
 Thus every Entity is at one endpoint or the other. If only one endpoint were
 occupied, the nearer probe would give a larger reading. The two readings agree.
 Both endpoints are occupied. By
-[Non-Coincidence](../../../space/space_from_reason_alone.md#48-non-coincidence)
+[Non-Coincidence](../../../space/space_from_reason_alone.md#47-non-coincidence)
 each can hold only one Entity.
 
 **That counts two.** We used no absolute strength of gravity in the argument.
