@@ -1,5 +1,8 @@
 # Physics
 
+_Note: The papers in this section should be taken as curiosities and
+speculation. Physics requires empirical verification._
+
 ## Gravity from Similarity
 
 [Read the paper](gravity_from_similarity.md) ·
