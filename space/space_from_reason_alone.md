@@ -1528,7 +1528,7 @@ same individual Entity more than once when looking over a whole collection, we
 
 _(Note: It may sound like we are inventing arithmetic here for "adding" things,
 which would be outside of our axioms. However, there is a way to do this
-entirely _without_ arithmetic, that is covered more completely and formally in
+entirely *without* arithmetic, that is covered more completely and formally in
 the [formal paper](formalized.md). I just thought it was unnecessarily complex
 to describe it here---this "total contribution" concept is easier to
 understand.)_
@@ -2343,41 +2343,60 @@ There's the traditional Pythagorean Theorem: $AD^2 = AB^2 + BD^2$.
 _Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
 yet been edited._
 
-Can I take a shortcut from A to C by going through B?
+Back in [Section 12], we decided that B was equally similar to A and C. Then we
+asked, "Is A more similar to B or to $(A,C)$?"
 
-Let's say it's one unit from A to B and one unit from B to C.
+We drew two answers to that question.
 
-![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
+![AB and BC are equal. On the left the green mark for (A,C) is directly below B and closer to A. On the right B is inside the green ring for (A,C).](figures/triangle_inequality.svg)
 
-_Figure 72: Going through B takes two units in both pictures._
+_Figure 72: A's two possible comparisons of B and $(A,C)$._
 
-Could I have decided it was _three_ units from A to C?
+What happened to the third answer? Could A be more similar to B than to $(A,C)$?
 
-Well, by the theorem in [Section 37.1], if those decisions were consistent, we'd
-have to be able to draw all three distances in _one_ Euclidean drawing. So let's
-put C three units to the right of A. Where could we put B?
+![Above, AB and BC are equal and lie on a straight line. Below, the green mark for (A,C) is farther from A than B is, putting C beyond its position in the first drawing.](figures/triangle_third_answer.svg)
 
-How far to the right can I get in a one-unit step? At most one unit. Look at the
-first step in the picture on the left. By the Pythagorean Theorem
-([Section 45]), the square of the length of that step is the square of how far I
-went to the right _plus_ the square of how far I went up. So if I went up at
-all, I went _less_ than one unit to the right.
+_Figure 73: Our first decision about B and the third possible answer about A._
 
-Coming back down on the second step doesn't help. I get less than one unit to
-the right on that step, too. Even if I take both steps straight to the right, as
-in the other picture, I can only get two units. There's nowhere to put B!
+Um, something is weird in that picture. It looks like $AC$ has two different
+lengths. That can't be true, according to our Euclidean Representation Theorem
+in [Section 37.1].
 
-Did it matter that the two steps were the same size? No. The first step can take
-me at most $AB$ to the right and the second at most $BC$. And I have to get $AC$
-to the right altogether.
+This shows us the simplest form of the Triangle Inequality as expressed in our
+system: If B is equally similar to A and C, then A cannot be more similar to B
+than to (A,C).
 
-That's the **Triangle Inequality**, $AC \leq AB + BC$. I get equality exactly
-when both steps go straight to the right. In other words, when B is between A
-and C ([Section 44]).
+That forces the traditional Triangle Inequality of [insert].
 
-<a id="48-non-coincidence"></a>
+#### 46.1 The Triangle Inequality as Logic
+
+Wildly, what we just described above in simple terms as a basic version of the
+Triangle Inequality actually extends to a broad general principle of our logic,
+forced by our axioms:
+
+**Two Entities cannot both be more similar to a third Entity than to a
+Collection composed entirely of themselves.**
+
+This would let us state the Triangle Inequality more precisely:
+
+**Triangle Inequality**: Let T be any Collection composed entirely of A and C.
+If A is more similar to B than to T, then C must be more similar to T than to B.
+If A and C are both equally similar to B and T, then B and T are
+indistinguishable.
+
+In our formal proof, we
+[prove the Triangle Inequality](formalized.md#22-proof-of-a-numerical-measure-for-the-ranking)
+before we even know we can draw our points in Euclidean space.
+
+You can actually generalize this rule beyond just three points, too:
+
+**Collection Member Similarity**: For any Collection, at least one of its
+individual members must be more similar to that Collection than to any given
+distinguishable alternative.
 
 ### 47. Non-Coincidence
+
+_Note: From here on, Part V is written by GPT-6.3 Astra and has not been edited._
 
 In Figure 45, B and the mark for $(A,C)$ were in exactly the same place. Could
 two different _points_ be in the same place?
@@ -2467,7 +2486,7 @@ lengths are tied in the same ordering.
 
 #### 51.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 73. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 74. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
 No. We know from [Section 46] that going from A to C by way of B takes us
@@ -2476,7 +2495,7 @@ We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 73: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 74: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
@@ -2485,7 +2504,7 @@ add their areas, because a line has no area.
 #### 51.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 73. We've covered up exactly the same amount of each line,
+blue parts of Figure 74. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
@@ -2499,14 +2518,14 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 74: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 75: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
 #### 51.5 The Whole Is Greater Than the Part
 
-Look at Figure 73 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 74 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
 be in the same place ([Section 47]). So $AB < AC$, and going the other way,
 $BC < AC$.
@@ -2536,7 +2555,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 ![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
 
-_Figure 75: What shape is the little blue triangle?_
+_Figure 76: What shape is the little blue triangle?_
 
 The little blue triangle is exactly the same shape as the big one. Both have two
 equal sides, and they share the angle at A.
@@ -2562,12 +2581,12 @@ _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
 turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 76. They even
+Collections of five points can give us the whole picture in Figure 77. They even
 put C between A and B for us.
 
 ![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
 
-_Figure 76: A different triangle. Exactly the same division of the line._
+_Figure 77: A different triangle. Exactly the same division of the line._
 
 Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
 You get the Golden Ratio again!
@@ -2697,7 +2716,6 @@ haven't decided in advance that T is on the line.
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness
 [Section 44]: #44-betweenness
-[Section 45]: #45-the-pythagorean-theorem
 [Section 46]: #46-the-triangle-inequality
 [Section 47]: #47-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension
