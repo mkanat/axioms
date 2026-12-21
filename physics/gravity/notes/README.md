@@ -1,140 +1,106 @@
 # Where the gravity research stands
 
-[Find a topic](../README.md#find-a-question) ·
-[Tests a full theory has to pass](experimental_benchmarks.md) ·
-[Reproduce a result](checks/) · [Source checks](verification.md)
+[Gravity](../README.md) · [Axiomatic derivations](axioms/) ·
+[Proposed Rules](rules/) · [Traditional physics and experiments](traditional/)
 
-**The open problem** is to take an arrangement of Entities, add the new present
-and say what changes. We want a finite Rule that gives the measured strength of
-gravity without using a gravitational measurement as an input.
-
-**For every experiment, match what it could actually distinguish.** Compare the
-predicted readings at the resolution of the apparatus, including the uncertainty
-of the inference. Keep
-[this test](experimental_benchmarks.md#what-counts-as-explaining-an-experiment)
-separate from asking what the axioms allow us to construct exactly.
+**We can derive an inverse-square ratio from a Similarity question.** We have
+yet to derive a Rule that turns that answer into attraction.
 
 ## What we start with
 
-- [Space](../../../space/space_from_reason_alone.md) gives us Similarity
-  questions and Collections. In a drawing the Collection of two participants
-  acts at their midpoint. Squaring comes from the geometry.
-- [Time](../../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation)
-  gives us Change and Rules. We propose that creating the latest mark triggers
-  the physical Rules. They can use anything that exists now and must finish in
-  finitely many decisions. [A record](present/) is something the current
-  arrangement tells us. The Observer has no separate memory.
-- The [first ruler](present/original_ruler.md) can represent one. We assume no
-  shortest length. We have tried one Planck time per tick. All clocks are
-  physical mechanisms running between the same marks.
-- Atoms are Collections. Their Entity counts may differ. We can
-  [account for the stress of binding](strength/bound_sources.md#what-holds-an-atom-together-between-marks)
-  given the energies. We have no independent conversion from
-  [counts to inertia or pull](strength/).
+Let $P,T$ be successive marks on a ruler, with $T$ the present. Let $h=PT$ and
+$R=AB$ for two bodies $A,B$. Prepare the ruler perpendicular to the line of the
+bodies. This is a choice of arrangement. Our first ruler can stand for one
+without making it a smallest length.
 
-## The equation we are testing
+The [space paper](../../../space/space_from_reason_alone.md#7-collection) gives
+us the midpoint operation in a drawing. Let $W$ be the reflection of $B$ through
+$T$. Use $H=(P,T)$ for a clock entry and $Z=(A,W)$ for a body entry. Seen from
+$T$ they lie half a gap and half a separation away, in perpendicular directions.
 
-For a weak stationary source, let $r$ be the distance to it and $M$ its strength
-in ruler gaps. Use the distance light travels in one tick in the undisturbed
-apparatus as one gap. Try a trip lasting $t$ ticks with spatial length $x$ in
-gaps. Its proposed squared allowance for internal motion is
+Choose positive integers $p,q$. Make two lists, one with $q+1$ copies of $H$ and
+$p-1$ of $Z$, the other with $q-1$ of $H$ and $p+1$ of $Z$. Pad both with copies
+of $T$ to the same power of two $K$. Pair down each list to a single Collection,
+$L$ or $Q$. Ask which one $T$ favors.
+[Pythagoras on the two lists](axioms/squaring.md#the-general-question) gives
 
 $$
-W=\frac{M}{r},\qquad
-\boxed{D=t^2-x^2-2W(t^2+x^2).}
+K^2(TL^2-TQ^2)=qh^2-pR^2.
 $$
 
-Light uses $D=0$. For a slow body the change of step is toward increasing $W$,
-giving $M/r^2$ inward. For a moving source
-[choose the step whose effect has reached us](propagation/six_readings.md) and
-use the distance to its **line of motion**. Each weak source contributes its own
-correction.
-[What arrives at a mark](propagation/one_moving_step.md#a-reading-at-a-mark-or-a-change-during-a-step)
-and
-[what accumulates over a step](propagation/six_readings.md#how-much-gets-through-during-a-step)
-are different questions.
+In particular,
 
-| Where did that come from?                              | What we had to add                                                                                                                                                                                              |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [The $1/r$ dependence](propagation/)                   | A midpoint Rule for repeated motion, superposition, positive spreading with no preferred direction in the first two moments, and scaling tests in three dimensions.                                             |
-| [The two squares](field/two_squares.md)                | Share a step between travel and a mechanism. Make the source act on the squared diagonal of the whole step.                                                                                                     |
-| [The strength $M=\chi b$](strength/source_strength.md) | Use rest energy in phase units $b$ for a weakly bound source. Balance and a shared pair phase constrain the same coefficient $\chi$ across bodies. Its value is open.                                           |
-| [Stronger fields](field/small_squares.md)              | Require the relation between three small squares and the source to hold exactly in every local falling frame. This gives Einstein's equation in the smooth model. We knew that equation when we chose the Rule. |
+$$
+\text{tie at }T\quad\Longleftrightarrow\quad qh^2=pR^2.
+$$
 
-These are physical proposals. The space and time axioms allow other Rules. A
-proof about a smooth limit doesn't supply a procedure for making each individual
-Change.
+At a tie, $p/q=h^2/R^2$ and $p/(p+q)=h^2/(h^2+R^2)$. Double the distance and the
+first ratio falls to a quarter of its value. These are proportions in a
+comparison. A single question returns a preference or a tie. If $R^2/h^2$ is
+irrational, no pair of positive integer counts ties.
 
-[A test of the distance law](stars/pulse_shape.md) used 1,560 pulse arrivals
-from three binaries. With strength and inclination fitted for each, the best
-common power in $1/r^k$ was $k=1.001$. The approximate 95% interval was 0.979 to
-1.024 under the published timing and noise models. The smaller effect of the
-companion's motion is unresolved.
+## Where the derivation stops
+
+At $R=2h$, the tie gives $p=1,q=4$ in lowest terms. Suppose both bodies start at
+rest. Even if we require them to move toward each other and keep the same
+center, the
+[same initial answers allow both outcomes](rules/three_bodies.md#two-ways-to-obey-the-same-trigger).
+
+| Additional instruction      | Each moves | New separation |
+| --------------------------- | ---------: | -------------: |
+| Move by $h$ times the ratio |      $h/4$ |         $3h/2$ |
+| Move by $h$ times the share |      $h/5$ |         $8h/5$ |
+
+Both placements can be forced by finite decisions in this example. We could also
+leave both bodies alone. The
+[time paper](../../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation)
+describes Change and permits Rules. It supplies no preference among these
+instructions. **What about the present arrangement would select a particular
+Change?**
+
+## How we got here
+
+- On December 20, 2026, the [rectangle](axioms/rectangle.md) gave a fraction of
+  a squared diagonal. The question about $4=2^2$ led to a
+  [direct Similarity test](https://github.com/mkanat/axioms/blob/a31cbc1161522fb5069b40337f66b8799fced925/physics/gravity/notes/squaring.md#the-general-question).
+  The [two releases](rules/three_bodies.md) exposed the missing choice. Making
+  [one gap the unit](rules/original_ruler.md) still leaves the response at one
+  gap to be specified.
+- On December 21, 2026, we used midpoints again to
+  [compare an interval with a distance](axioms/rectangle.md#a-single-question-at-the-present)
+  and [read a surviving record](axioms/finding_the_body.md#read-a-date). An
+  older mark paired with a body gives the body where it is now. The Observer
+  needs no private memory.
+- Later the
+  [proof about rational squared distances](axioms/constructions.md#what-this-rules-out)
+  tested
+  [one prescribed orbital turn](traditional/checks/reaction.md#one-turn-that-cannot-be-written).
+  The limitation on exact placement came from the construction. The orbit and
+  the radiation law came from physics.
+
+<a id="the-equation-we-are-testing"></a>
+
+## The earlier physical model
+
+[The earlier weak field model](traditional/overview.md#the-equation-we-are-testing)
+used assumptions about signal propagation, light and motion. It belongs with the
+physics comparisons. Its strength was never fixed by the axioms.
 
 ## What we stopped pursuing
 
-| Proposal                                                                                                                          | What disagrees with the readings, given the assumptions of the test                                                                                             |
-| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Seven of the first eight Rules acting alone](early_rules/existing_experiments.md)                                                | For an isolated compact pair and the usual interpretation of pulse arrivals, they miss the direction or size of orbital advance or the ratio of decay rates.    |
-| [Use the old direction for the pull](propagation/moving_pull.md)                                                                  | The Double Pulsar's period would grow by minutes per orbit. It shrinks by nanoseconds.                                                                          |
-| [Keep the weak formula exactly](field/small_squares.md#could-we-just-keep-the-first-formula)                                      | With the usual corrections for the other influences on Mercury, the residual is about 43 arcseconds per century. This gives 57.                                 |
-| [Count nucleons for response and use measured inertia](strength/source_strength.md#what-should-we-count)                          | The two MICROSCOPE alloys should differ by at least seven parts in ten thousand. Their measured difference is consistent with zero at a few parts in $10^{15}$. |
-| [Extend the first orbital corrections to a merger](early_orbits/)                                                                 | Given circular motion and two signal cycles per turn, the two-term Rule gets from 50 to 100 Hz about 0.45 seconds early in GW170817.                            |
-| [Make a fresh independent record every tick](paths/a_fresh_copy.md)                                                               | At the proposed whole-atom strength and Planck tick, contrast falls by a factor of $e$ in half a nanosecond. We still see fringes after 15 seconds.             |
-| [Divide by the sum of distant masses over distances](strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength) | In the two expanding models tested, the pull changes much faster than the Moon and planets allow.                                                               |
-| [Finish an entire collision in one tick](waves/wave_power.md#can-a-whole-turn-take-one-tick)                                      | For a Planck tick with independent escaping waves under the proposed power Rule, a subset of solar collisions would cost about 10,000 times the Sun's power.    |
-| [Multiply all visible matter by one strength](galaxies/galaxies.md)                                                               | With the assumed gas and stellar profiles in UGCA 442, even two fixed multipliers can't reproduce the increase in orbital speed.                                |
-
-[Screening](early_rules/existing_experiments.md#can-one-planet-screen-another)
-needs its own verdict. In the ten-group Solar System calculation, the projected
-gap between Venus and Mars should close at least as fast in the second interval
-as in the first. Three images and estimated distances give the opposite result
-over 19 days. That test depends on the ranges and on what else pulls directly.
-[The laboratory shield](early_rules/existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull)
-still needs a prediction of the beam's vibration.
+[Failed tests and the conditions behind each verdict](traditional/overview.md#what-we-stopped-pursuing)
+are kept with the model. For every experiment, compare with what the apparatus
+could actually distinguish, including uncertainty in the interpretation.
+[The three clouds](traditional/experimental_benchmarks.md#an-experiment-we-can-describe-with-our-midpoint-construction)
+illustrate why this matters.
 
 ## What would move us forward?
 
-1. **Predict a strength.** With tick length $\tau$ in seconds our smooth model
-   measures $\chi\tau^2$. Setting $\chi=1$ and using the conventional Planck
-   time
-   [puts $G$ back into the answer](strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one).
-   [Helium and deuterium](cosmology/abundances.md) give us an absolute estimate
-   without laboratory gravity. They give about 0.525 radians for the tungsten
-   cylinders in 2014. We still use gravity in the early universe to set the
-   scale. Find a nongravitational way to fix it, or an observable that resolves
-   individual ticks. A
-   [fixed electron count](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
-   runs into trouble with radio observations and with
-   [the abundances](strength/source_strength.md#count-them-from-the-elements)
-   under different assumptions. If we
-   [count the electrons in temporary pairs too](cosmology/abundances.md#count-the-electrons),
-   we get almost no helium. Counting neutrinos leaves the total volume unknown.
-2. **Account for one body's own wave.** We can
-   [balance both bodies in a weak encounter](propagation/moving_pull.md#what-if-both-bodies-are-falling).
-   For
-   [two groups that turn](field/one_collision.md#what-happens-between-two-collisions)
-   we can also follow the exchange through the arrivals and calculate the
-   [interference in the outgoing waves](waves/wave_power.md#when-two-turns-send-out-waves).
-   We can now
-   [use the two ends of a step](waves/wave_power.md#where-did-the-angular-momentum-go)
-   to match the energy and angular momentum in the
-   [outgoing record](paths/before_a_reply.md#what-can-one-new-mark-add) to
-   leading order in the loss. For two positive strengths on rationally prepared
-   inputs we can
-   [write the motion in whole counts of shares](waves/wave_power.md#can-the-observer-move-the-pair)
-   to that order. The
-   [one-mark trial](waves/wave_power.md#can-a-whole-turn-take-one-tick) gives
-   too much radiation in the Sun.
-   [One quantum per emission](waves/wave_power.md#let-the-pair-pay-for-each-emission)
-   gives a much smaller average loss. We still need a finite Rule for the motion
-   during a microscopic encounter.
-3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
-   of the fit and compare it with the answer. The
-   [two cylinder experiments](laboratory/reading_the_cylinders.md) are a
-   warning. Their total phases include more than the cylinders, and the unknown
-   platform heights matter more than the quoted phase errors.
+Start at the tie. State any proposed Rule that selects a motion, give the finite
+decisions that carry it out on existing Entities and Collections, and identify a
+reading on which the alternatives differ. Keep the
+[physical model’s outstanding problems](traditional/overview.md#what-would-move-us-forward)
+separate.
 
-[Laboratory tests](laboratory/) · [Path and source experiments](paths/) ·
-[Orbits and light](stars/) · [Waves](waves/) · [Galaxies](galaxies/) ·
-[Expansion](cosmology/)
+[Find a topic](../README.md#find-a-question) · [Reproduce a result](checks/) ·
+[Source checks](traditional/verification.md)

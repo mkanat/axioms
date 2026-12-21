@@ -51,10 +51,13 @@ def _page_path(md_path: Path) -> Path:
     relative = md_path.relative_to(ROOT)
     if relative.name == "README.md":
         return relative.with_name("index.html")
-    # Keep published article URLs stable as notes move between topic folders.
-    # The calculation pages have always lived under notes/checks/.
-    if relative.parent.parent == GRAVITY_NOTES and relative.parent.name != "checks":
-        relative = GRAVITY_NOTES / relative.name
+    # Gravity articles, calculation pages and topic guides keep their original
+    # public URLs when the sources are grouped by the premises they use.
+    if relative.is_relative_to(GRAVITY_NOTES):
+        if relative.parent == GRAVITY_NOTES / "topics":
+            return GRAVITY_NOTES / relative.stem / "index.html"
+        folder = "checks" if relative.parent.name == "checks" else ""
+        relative = GRAVITY_NOTES / folder / relative.name
     return relative.with_suffix(".html")
 
 

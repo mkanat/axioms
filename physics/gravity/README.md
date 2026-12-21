@@ -1,51 +1,48 @@
 # Gravity
 
-<a id="papers"></a>[Gravity from Similarity](../gravity_from_similarity.md) is
-the paper. It asks how we could tell that three points fell toward one another.
-The research goes further. Can a Rule for changing Similarity predict how far a
-real object falls, without first measuring gravity?
+<a id="papers"></a>[Gravity from Similarity](../gravity_from_similarity.md) asks
+how the Observer could tell that three points fell toward one another. The next
+question is harder. Given the same starting arrangement, what determines how far
+each point moves?
 
-**We can predict some ratios. We still can't predict the absolute pull.** The
-most useful next test is to start with a specified arrangement of matter and get
-its strength independently of the fall we're trying to explain.
-
-<a id="research-notes"></a>[Where the research stands](notes/README.md) ·
-[Why we set some proposals aside](notes/README.md#what-we-stopped-pursuing) ·
-[Experiments to explain](notes/experimental_benchmarks.md)
+<a id="research-notes"></a>**[Start with the Similarity question](notes/README.md).**
+Put two bodies two ruler gaps apart. A comparison balances four clock entries
+against one body entry. The ratio is $1/4$ and the body share is $1/5$. The
+geometry gives us both. The choice of either as a step belongs to a physical
+Rule.
 
 ## The idea in three steps
 
-1. [What exists now?](notes/present/what_exists_now.md) The Observer makes a new
-   present. A Rule may use any existing Entities, Collections and Similarity
-   relationships in a finite calculation. Even a delayed effect must be
-   determined by something present.
-2. [How much reaches us?](notes/propagation/three_marks.md) Try having a reading
-   repeat its last step, with the other readings determining its midpoint. With
-   additional assumptions about doubling the experiment, in three dimensions a
-   steady source gives a reading proportional to $1/r$.
-3. [What does that change?](notes/field/two_squares.md) Let that reading affect
-   a whole step of a body. Its slope gives the slow body's inward pull. The same
-   proposal tells us which trips light can make. This is our current weak
-   approximation.
+1. [Axiomatic derivations](notes/axioms/). See exactly what follows from the
+   prepared relationships and the permitted decisions.
+2. [Proposed Rules](notes/rules/). See what we added to choose a Change and
+   which alternatives remain possible.
+3. [Traditional physics and experiments](notes/traditional/). Check the extra
+   equations, measurements and tests separately. We still have no derivation of
+   an absolute gravitational pull.
+
+[Experiments to explain](notes/traditional/experimental_benchmarks.md) ·
+[Proposals we set aside](notes/traditional/overview.md#what-we-stopped-pursuing)
 
 ## Find a question
 
-| Question                                                        | Notes                                                                                                                               |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| What can the Observer use or change on a tick?                  | <a id="what-happens-on-one-tick"></a>[The present and finite Changes](notes/present/)                                               |
-| How can a moving source affect us later?                        | [Propagation](notes/propagation/)                                                                                                   |
-| What equation connects fall and light?                          | [The field equation](notes/field/)                                                                                                  |
-| Can we get the strength by counting Entities?                   | [Source strength and inertia](notes/strength/)                                                                                      |
-| What did the cylinders, spheres and mirrors measure?            | <a id="neutrons-above-a-mirror"></a>[Laboratory tests](notes/laboratory/)                                                           |
-| What if the probe or source takes two paths?                    | <a id="an-atom-on-two-paths"></a><a id="the-source-on-two-paths"></a>[Matter on different paths](notes/paths/)                      |
-| What can one orbit tell us about another measurement?           | [Light, stars and orbits](notes/stars/)                                                                                             |
-| Does a wave carry away the motion a pair loses?                 | <a id="waves"></a>[Gravitational waves](notes/waves/)                                                                               |
-| Is the matter we can see enough?                                | <a id="galaxies-and-the-expanding-universe"></a><a id="what-if-the-motions-cross"></a>[Galaxies and unseen matter](notes/galaxies/) |
-| Can we explain both distances and motion on the largest scales? | [Expansion and structure](notes/cosmology/)                                                                                         |
+| Question                                                        | Notes                                                                                                                                        |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| What can the Observer use or change on a tick?                  | <a id="what-happens-on-one-tick"></a>[The present and finite Changes](notes/topics/present.md)                                               |
+| How can a moving source affect us later?                        | [Propagation](notes/topics/propagation.md)                                                                                                   |
+| What equation connects fall and light?                          | [The field equation](notes/topics/field.md)                                                                                                  |
+| Can we get the strength by counting Entities?                   | [Source strength and inertia](notes/topics/strength.md)                                                                                      |
+| What did the cylinders, spheres and mirrors measure?            | <a id="neutrons-above-a-mirror"></a>[Laboratory tests](notes/topics/laboratory.md)                                                           |
+| What if the probe or source takes two paths?                    | <a id="an-atom-on-two-paths"></a><a id="the-source-on-two-paths"></a>[Matter on different paths](notes/topics/paths.md)                      |
+| What can one orbit tell us about another measurement?           | [Light, stars and orbits](notes/topics/stars.md)                                                                                             |
+| Does a wave carry away the motion a pair loses?                 | <a id="waves"></a>[Gravitational waves](notes/topics/waves.md)                                                                               |
+| Is the matter we can see enough?                                | <a id="galaxies-and-the-expanding-universe"></a><a id="what-if-the-motions-cross"></a>[Galaxies and unseen matter](notes/topics/galaxies.md) |
+| Can we explain both distances and motion on the largest scales? | [Expansion and structure](notes/topics/cosmology.md)                                                                                         |
 
 ## Earlier work and sources
 
-<a id="earlier-proposals-and-experiments"></a>[Early Rules of attraction](notes/early_rules/)
-· [Early models of orbital decay](notes/early_orbits/) ·
-[Reproduce a result](notes/checks/) · [Source checks](notes/verification.md) ·
+<a id="earlier-proposals-and-experiments"></a>[Early Rules of attraction](notes/topics/early_rules.md)
+· [Early models of orbital decay](notes/topics/early_orbits.md) ·
+[Reproduce a result](notes/checks/) ·
+[Source checks](notes/traditional/verification.md) ·
 [Bibliography](notes/references.bib)
