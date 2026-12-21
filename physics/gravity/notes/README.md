@@ -53,6 +53,12 @@ These are physical proposals. The space and time axioms allow other Rules. A
 proof about a smooth limit doesn't supply a procedure for making each individual
 Change.
 
+[A test of the distance law](stars/pulse_shape.md) used 1,560 pulse arrivals
+from three binaries. With strength and inclination fitted for each, the best
+common power in $1/r^k$ was $k=1.001$. The approximate 95% interval was 0.979 to
+1.024 under the published timing and noise models. The smaller effect of the
+companion's motion is unresolved.
+
 ## What we stopped pursuing
 
 | Proposal                                                                                                 | Decisive problem under the stated assumptions                                                                                                                   |

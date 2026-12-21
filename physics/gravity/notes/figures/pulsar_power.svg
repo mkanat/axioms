@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">How quickly the effect on light falls with distance</title>
+  <desc id="description">Fits of a response proportional to one over distance to the power k. All three pulsars admit k equal to one. The joint 95 percent interval runs from 0.979 to 1.024.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="27" y="29" class="heading" text-anchor="start">Power of distance in the response to one companion</text>
+  <text x="27" y="54" text-anchor="start">Each binary has its own strength and orientation. Bars show 95% intervals.</text>
+  <path d="M181 116H634" stroke="#e4eaf1" stroke-width="1" fill="none"/>
+  <path d="M181 165H634" stroke="#e4eaf1" stroke-width="1" fill="none"/>
+  <path d="M181 214H634" stroke="#e4eaf1" stroke-width="1" fill="none"/>
+  <path d="M181.0 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="181" y="343" text-anchor="middle">0.80</text>
+  <path d="M245.7 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="245.714" y="343" text-anchor="middle">0.85</text>
+  <path d="M310.4 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="310.429" y="343" text-anchor="middle">0.90</text>
+  <path d="M375.1 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="375.143" y="343" text-anchor="middle">0.95</text>
+  <path d="M439.9 96V322" stroke="#a7470b" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+  <text x="439.857" y="343" class="gold" text-anchor="middle">1.00</text>
+  <path d="M504.6 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="504.571" y="343" text-anchor="middle">1.05</text>
+  <path d="M569.3 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="569.286" y="343" text-anchor="middle">1.10</text>
+  <path d="M634.0 96V322" stroke="#d7dfe8" stroke-width="1.1" fill="none"/>
+  <text x="634" y="343" text-anchor="middle">1.15</text>
+  <text x="439.857" y="84" class="gold" text-anchor="middle">Predicted</text>
+  <path d="M27 238H671" stroke="#a4b5c8" stroke-width="1.25" fill="none"/>
+  <text x="27" y="121" class="bold" text-anchor="start">J1614−2230</text>
+  <path d="M404.61 116H469.48M404.61 110v12M469.48 110v12" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <path d="M436.4 116.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="436.4" cy="116.0" r="5.4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="27" y="170" class="bold" text-anchor="start">J0740+6620</text>
+  <path d="M205.53 165H605.62M205.53 159v12M605.62 159v12" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <path d="M386.2 165.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="386.2" cy="165.0" r="5.4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="27" y="219" class="bold" text-anchor="start">J1909−3744</text>
+  <path d="M401.53 214H540.58M401.53 208v12M540.58 208v12" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <path d="M469.0 214.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="469.0" cy="214.0" r="5.4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="27" y="274" class="green" text-anchor="start">Together</text>
+  <path d="M412.67 269H470.96M412.67 263v12M470.96 263v12" stroke="#006653" stroke-width="2.5" fill="none"/>
+  <path d="M441.3 269.0v0.0m-4 0h8m-8 0.0h8" stroke="#006653" stroke-width="1.6" fill="none"/>
+  <circle cx="441.3" cy="269.0" r="6.4" fill="#006653" stroke="white" stroke-width="1.1"/>
+  <text x="402.674" y="274" class="green" text-anchor="end">0.979</text>
+  <text x="480.961" y="274" class="green" text-anchor="start">1.024</text>
+  <text x="27" y="305" class="green" text-anchor="start">Best common power    1.001</text>
+  <text x="407" y="375" class="bold" text-anchor="middle">Exponent k in 1 / rᵏ</text>
+</svg>

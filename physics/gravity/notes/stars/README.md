@@ -8,6 +8,9 @@
   strength from motion and use it to predict what happens to light.
 - [Two pulsars](pulse_and_light.md). Use a binary orbit to check signal
   propagation, physical pulse rates and orbital shrinkage.
+- [The shape of the delay](pulse_shape.md). Three pulsars test how quickly the
+  effect on light falls with distance. A ratio of three lengths lets us compare
+  two delays with finite arithmetic.
 - [Three falling stars](three_falling_stars.md). Look for the timing signature
   of unequal fall toward a third star.
   [Which pulses arrive late?](triple_frequencies.md) works out the frequencies.

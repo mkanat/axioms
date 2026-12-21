@@ -16,7 +16,7 @@ assumptions in the notes.
 | [Strength](../strength/)                 | [Alloys and light](field_tests.py), [lead ions](lead_ions.py)                                                                                                    |
 | [Laboratory](../laboratory/)             | [Gold](gold_spheres.py), [silicon](five_gaps.md), [neutrons](neutron_scans.md), [cylinders](../laboratory/reading_the_cylinders.md#reproduce-the-reconstruction) |
 | [Paths](../paths/)                       | [Atom paths](atom_paths.md), [free fall](free_fall_phase.md), [two sources](pair.md), [cesium contrast](minute.md)                                               |
-| [Stars](../stars/)                       | [Three falling stars](triple.md), [Galactic center](stellar.md)                                                                                                  |
+| [Stars](../stars/)                       | [Pulse shape](pulse_shape.md), [three falling stars](triple.md), [Galactic center](stellar.md)                                                                   |
 | [Waves](../waves/)                       | [Flashes](pulses.md), [polarization](polarization.md), [amplitude](strength_of_a_wave.md), [tides](tides.md), [merger](merger.md)                                |
 | [Galaxies](../galaxies/)                 | [Rotation](galaxies.md), [streams](streams.md), [lenses](spirals.md)                                                                                             |
 | [Expansion](../cosmology/)               | [Distances](distances.md), [supernovae](supernovae.md), [free motion](free_expansion.md), [coasting](coasting.md), [growth](growth.md)                           |

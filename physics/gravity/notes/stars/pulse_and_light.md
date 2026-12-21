@@ -76,6 +76,10 @@ the motions of its constituents.
 
 ## How long does a flash take?
 
+For the
+[triangle calculation and a test with three other pulsars](pulse_shape.md) we
+let the strength float. Here the orbit gives us the strength.
+
 The leading excess travel time near B has the logarithmic form
 $-2r_{\mathrm{S}}\log\Lambda$, where $\Lambda$ describes which side of the orbit
 we see and how nearly B blocks our view. Its detailed form is given in the

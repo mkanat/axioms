@@ -1218,6 +1218,44 @@ which differ from the preprints. The verification concerns the statements
 identified above. The one-way bound, the three-path checks and the proposed
 emission Rule are calculated separately in these notes.
 
+## Pulse shape
+
+[Triangle and exponent](stars/pulse_shape.md) ·
+[Files, code and fit assumptions](checks/pulse_shape.md)
+
+| Source                                                                     | Location and use                                                                                                                                                                                                                                           |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Freire and Wex](https://academic.oup.com/mnras/article/409/1/199/1023583) | Equation 9 and the expansion below it. Checked the small-eccentricity logarithm against the PDF and the harmonic form on lines 45 and 54 of the numbered text.                                                                                             |
+| [Demorest et al.](https://www.nature.com/articles/nature09466)             | [Preprint source](https://arxiv.org/src/1010.5788), `1614-nature-letter.tex`, lines 57–61. The strong signal in J1614. We used later arrivals.                                                                                                             |
+| [Luo et al.](https://arxiv.org/abs/2012.00074)                             | `PINT_paper_draft_AAS_v1.tex`, lines 643–645. Simultaneous timing and dispersion fits. We checked `Phi`, `delayI`, `delayS` and `ELL1delay` in the installed [PINT 1.1.8](https://pypi.org/project/pint-pulsar/1.1.8/) file `ELL1_model.py`.               |
+| [Alam et al.](https://arxiv.org/abs/2005.06495)                            | `text/sec_wb_likelihood.tex`, line 96, and `text/figset_summary.tex`, lines 106–108. The older wideband observations of J1614 and the joint likelihood.                                                                                                    |
+| [Fonseca et al.](https://arxiv.org/abs/2104.00880)                         | `main.tex`, lines 63, 89 and 108. GBT and CHIME measurements of J0740. We used the PINT example with the 3-day dispersion model.                                                                                                                           |
+| [Agazie et al.](https://arxiv.org/abs/2306.16217)                          | `sec_abstract.tex`, line 3, and `sec_timing.tex`, lines 44–72. [15-year release](https://zenodo.org/records/8104459), timing archive 1.0.1. We checked the archive against the supplied MD5 and used the paired wideband files for J1614, J0740 and J1909. |
+| [Rafikov and Lai](https://arxiv.org/abs/astro-ph/0512417)                  | `ms.tex`, lines 747–763. Direction and size of the leading displacement of the delay peak in emission phase. We also included the conversion to the arrival angle used in the software.                                                                    |
+
+The seven exact lookups went through INSPIRE-HEP, Scholar, Crossref, DataCite
+and arXiv in that order. Scholar supplied no record. The others returned
+metadata, as did PubMed for Demorest. Paperclip supplied the abstracts. Its
+numbered text was complete for all but Luo (345 of 348 lines). We checked the
+original TeX in that case. All seven PDFs were available. The Freire submission
+contained only a PDF. All the others included TeX. Those texts settled the
+claims without further full-text searches. A direct web preview failed for
+Zenodo and for a versioned GitHub code URL. We checked the actual downloaded
+files and installed code, plus the
+[public module listing](https://nanograv-pint.readthedocs.io/en/latest/_modules/pint/models/stand_alone_psr_binaries/ELL1_model.html).
+The fitted powers and tests on later dates are our calculations.
+
+We proofread the [seven records](references.bib) against the bylines and titles.
+We compared the full lists of 16, 100, 70 and 45 authors for Luo, Agazie, Alam
+and Fonseca with the PDF title pages, ignoring typography, affiliations and
+punctuation in the comparison. We repaired the surname field for T. Joseph W.
+Lazio in both NANOGrav entries. We used issue dates for the two NANOGrav
+releases and Fonseca, protected the pulsar designation and Shapiro's name, and
+used the final journal titles for Freire and Demorest, the journal page range
+for Freire and the shorter Nature byline initials for Demorest. No accent needed
+to be supplied from memory. The astronomical clock corrections are versioned
+separately from the data. The check records the file fingerprints.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
