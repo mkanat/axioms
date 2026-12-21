@@ -1,0 +1,68 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  automerge: true,
+  // Main has no required status checks, so GitHub's auto-merge would not wait
+  // for CI.
+  platformAutomerge: false,
+  // Main changes frequently; rebasing on every commit can prevent otherwise
+  // passing PRs from ever reaching automerge.
+  rebaseWhen: "conflicted",
+  // Gives the ecosystem time to find and pull malicious releases before they
+  // are automerged.
+  minimumReleaseAge: "2 days",
+  lockFileMaintenance: {
+    enabled: true,
+  },
+  "pre-commit": {
+    enabled: true,
+  },
+  customManagers: [
+    {
+      // dprint's plugin registry names a plugin's GitHub repository
+      // inconsistently, so a comment names it instead.
+      customType: "regex",
+      managerFilePatterns: ["/^dprint\\.jsonc$/"],
+      matchStrings: [
+        '// renovate: depName=(?<depName>\\S+)\\s+"https://plugins\\.dprint\\.dev/[^"]*-(?<currentValue>v?\\d[^/"-]*)\\.wasm@(?<currentDigest>[0-9a-f]{64})"',
+      ],
+      datasourceTemplate: "github-release-attachments",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      matchStrings: [
+        "uses: pandoc/actions/setup@\\S+\\s+with:\\s+version: (?<currentValue>\\S+)",
+      ],
+      depNameTemplate: "jgm/pandoc",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "loose",
+    },
+  ],
+  packageRules: [
+    {
+      // Lockfile maintenance has no release timestamp, so requiring one leaves
+      // renovate/stability-days pending forever.
+      matchUpdateTypes: ["lockFileMaintenance"],
+      minimumReleaseAge: null,
+    },
+    {
+      matchManagers: ["github-actions"],
+      groupName: "github actions",
+    },
+    {
+      matchManagers: ["pre-commit"],
+      groupName: "pre-commit hooks",
+    },
+    {
+      matchManagers: ["npm"],
+      matchFileNames: ["space/visual/**"],
+      groupName: "space/visual npm dependencies",
+    },
+    {
+      matchUpdateTypes: ["lockFileMaintenance"],
+      matchManagers: ["npm"],
+      commitMessageTopic: "npm lock file (package-lock.json)",
+    },
+  ],
+}
