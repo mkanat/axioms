@@ -41,6 +41,10 @@ giving $M/r^2$ inward. For a moving source
 [choose the step whose effect has reached us](propagation/six_readings.md) and
 use the distance to its **line of motion**. Each weak source contributes its own
 correction.
+[What arrives at a mark](propagation/one_moving_step.md#a-reading-at-a-mark-or-a-change-during-a-step)
+and
+[what accumulates over a step](propagation/six_readings.md#how-much-gets-through-during-a-step)
+are different questions.
 
 | Where did that come from?                              | What we had to add                                                                                                                                                                                              |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,15 +65,16 @@ companion's motion is unresolved.
 
 ## What we stopped pursuing
 
-| Proposal                                                                                                 | Decisive problem under the stated assumptions                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [The original eight Rules used alone](early_rules/existing_experiments.md)                               | Screening has trouble with the shield result. The other proposals miss the direction or size of orbital advance or the relative rates of orbital decay.         |
-| [Use the old direction for the pull](propagation/moving_pull.md)                                         | The Double Pulsar's period would grow by minutes per orbit. It shrinks by nanoseconds.                                                                          |
-| [Keep the weak formula exactly](field/small_squares.md#could-we-just-keep-the-first-formula)             | It gives Mercury about 57 arcseconds per century of extra advance. We need about 43.                                                                            |
-| [Count nucleons for response and use measured inertia](strength/source_strength.md#what-should-we-count) | The two MICROSCOPE alloys should differ by at least seven parts in ten thousand. Their measured difference is consistent with zero at a few parts in $10^{15}$. |
-| [Extend the first orbital corrections to a merger](early_orbits/)                                        | The time taken to double in frequency in GW170817 defeats several proposals that worked for slower pairs.                                                       |
-| [Make a fresh independent record every tick](paths/a_fresh_copy.md)                                      | At the proposed copy strength and Planck tick, atom interference would disappear in a fraction of a microsecond. It persists for seconds.                       |
-| [Multiply all visible matter by one strength](galaxies/galaxies.md)                                      | Changing the height of the rotation curve can't fix its shape.                                                                                                  |
+| Proposal                                                                                                                          | Decisive problem under the stated assumptions                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [The original eight Rules used alone](early_rules/existing_experiments.md)                                                        | Screening has trouble with the shield result. The other proposals miss the direction or size of orbital advance or the relative rates of orbital decay.         |
+| [Use the old direction for the pull](propagation/moving_pull.md)                                                                  | The Double Pulsar's period would grow by minutes per orbit. It shrinks by nanoseconds.                                                                          |
+| [Keep the weak formula exactly](field/small_squares.md#could-we-just-keep-the-first-formula)                                      | It gives Mercury about 57 arcseconds per century of extra advance. We need about 43.                                                                            |
+| [Count nucleons for response and use measured inertia](strength/source_strength.md#what-should-we-count)                          | The two MICROSCOPE alloys should differ by at least seven parts in ten thousand. Their measured difference is consistent with zero at a few parts in $10^{15}$. |
+| [Extend the first orbital corrections to a merger](early_orbits/)                                                                 | The time taken to double in frequency in GW170817 defeats several proposals that worked for slower pairs.                                                       |
+| [Make a fresh independent record every tick](paths/a_fresh_copy.md)                                                               | At the proposed copy strength and Planck tick, atom interference would disappear in a fraction of a microsecond. It persists for seconds.                       |
+| [Divide by the sum of distant masses over distances](strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength) | In the two expanding models tested, the pull changes much faster than the Moon and planets allow.                                                               |
+| [Multiply all visible matter by one strength](galaxies/galaxies.md)                                                               | Changing the height of the rotation curve can't fix its shape.                                                                                                  |
 
 ## What would move us forward?
 

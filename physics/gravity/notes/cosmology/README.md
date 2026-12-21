@@ -9,6 +9,8 @@ length of the acoustic ruler. [Two distances](two_distances.md) restore a length
 inferred from the early universe and compare it with stellar measurements.
 [A bound on the distance curve](distance_bound.md) asks how much changing the
 expansion history could fix.
+[Could the rest of the universe set the strength?](../strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength)
+uses the distances to test two proposals for the amount of pull.
 
 [Hidden speeds](hidden_speeds.md) and [the nearby ruler](nearby_ruler.md) test
 how far a mixture of freely moving populations can go. The answer depends on

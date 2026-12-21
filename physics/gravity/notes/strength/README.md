@@ -6,6 +6,10 @@
 can give us the strength of a planet. To predict that strength independently, we
 need a Rule for matter.
 
+[Giving each source a share of the universe's total](source_strength.md#could-the-rest-of-the-universe-set-the-strength)
+predicts a change in the strength as distant matter moves apart. We can compare
+that change with measurements of the Moon and planets.
+
 ## What can cancel?
 
 [Predictions without calibration](gravity_without_calibration.md) use ratios.

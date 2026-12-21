@@ -425,4 +425,179 @@ for width in (0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.1):
     test_ruler(False, width)
 ```
 
+## Can the background set the strength?
+
+For the
+[reciprocal sum](../strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength)
+we need a lower bound on $H_0 R/c$ in a flat expanding model. Assume that the
+same signal speed applies to the reachable radius $R$ and to the microwave
+background. A distance to the material that released those photons, measured
+**today**, is a lower bound on $R$.
+
+### How far could the signal have come?
+
+In the [Planck files](distances.md) the column `thetastar` gives $100\theta_*$,
+the angular sound horizon, and `DAstar` gives the transverse comoving distance
+$D_*$ in gigaparsecs. Check the latter against the sound distances at last
+scattering and drag, $r_*,r_d$. Use all the samples with the original weights,
+before any update with the galaxy data. We find
+
+$$
+100\theta_*=1.04110\pm0.00031,\quad r_d/r_*=1.01841\pm0.00033,\quad
+X_*=\frac{D_*}{r_d}=\frac{1}{\theta_*(r_d/r_*)}=94.316\pm0.034.
+$$
+
+These estimates assume a model of the early universe and its later expansion.
+Using that model to establish the expansion of a theory with a varying strength
+could be circular. For two sensitivity checks, give up the Planck expansion
+curve. Keep the interpretation of the acoustic scale but allow $100\theta_*$ up
+to 1.10 and $r_d/r_*$ up to 1.10. This would still give $X_*>82$. These
+allowances are assumptions for the test. New physics changing the formation of
+the acoustic ruler might violate them.
+
+We need an **upper** bound on $B=c/(H_0 r_d)$. Then $H_0R/c\ge X_*/B$. Neither
+distance in meters is required.
+
+### Two checks of the nearby scale
+
+**Use one DESI volume.** Assume $H(z)\le H_0(1+z)^k$ up to $z_0=0.295$. Put
+$L_k(z)=\int_0^z(1+t)^{-k}\,dt$. Then $D_M(z)/r_d\ge B L_k(z)$. From the
+[definition of the volume distance](../cosmology/expansion.md#use-a-ruler-of-unknown-length),
+
+$$
+B\le\frac{D_V(z_0)/r_d}
+{\left[z_0 L_k(z_0)^2/(1+z_0)^k\right]^{1/3}} .
+$$
+
+For $k=2$ we allow the recent expansion rate to rise as fast to the past as in a
+flat radiation model. Use the measurement $7.9417\pm0.0761$ increased by three
+standard errors. This gives $B<39.1$. At $k=3$ the bound weakens to 46.19. That
+would still be enough for $X_*=94$ but fails to exclude cancellation for
+$X_*=82$.
+
+**Use supernovae and one transverse distance.** Allow $k=3$ out to $z=0.05$
+only. Beyond that just use increasing $D_M$. Assume standardized luminosities
+are comparable between the two groups, the usual conversion from flux to
+distance holds and the corrected redshifts trace the expansion. Put
+
+$$
+Y=\frac{\log 10}{5}m-\log(1+z_{\mathrm{hel}}).
+$$
+
+This is $\log D_M$ plus a common constant. Average over a nearby set $A$ with
+$0.023\le z\le0.05$ and a distant set $F$ with $0.9z_i\le z\le z_i$ for a survey
+redshift $z_i$. Each nearby distance is at least $B L_3(z)r_d$. Each distant one
+is at most $X_i r_d$ where $X_i=D_M(z_i)/r_d$. Thus
+
+$$
+\log B\le \log X_i+\Delta,\qquad
+\Delta=\overline{Y-\log L_3(z)}_A-\overline{Y}_F .
+$$
+
+At $z_i=0.510$ we have 315 and 36 light curves, respectively. Use equal weights
+in each group and propagate the full joint Pantheon+ covariance. This gives
+$\Delta=0.88724\pm0.01677$, $X_i=13.588\pm0.168$. The central upper bound is
+33.00. Increase both inputs by three errors separately to get 35.99. Repeating
+with $z_i=0.706$ gives 35.98. These comparisons share data. We use them to check
+sensitivity. They cannot serve as independent detections or a confidence
+interval for a new cosmology. No absolute brightness calibration enters. A
+change in the supernovae caused by changing gravity could spoil this test. The
+volume check uses no supernovae.
+
+### Change the contribution of a shell
+
+Suppose each shell's contribution to the background sum is multiplied by a fixed
+nonnegative function of its fractional radius $x=r/R$. Then
+$S=4\pi\rho R^2\int_0^1 x f(x)\,dx$. For a finite positive integral this gives
+the same fractional drift.
+
+There is also a class of redshift weights that can only increase the predicted
+drift. Write $\eta=\int dt/a(t)$ from the start so $R=ac\eta$. At fixed $x$ the
+ratio of emission to reception scale factors is $y=a((1-x)\eta)/a(\eta)$ in this
+variable. Define $u=d\log a/d\log\eta=HR/c$. Then
+
+$$
+\frac{d\log y}{d\log\eta}=u((1-x)\eta)-u(\eta).
+$$
+
+If the present $u$ is at least all its earlier values, $y$ cannot increase at
+fixed $x$. Any weight $f(x,y)$ that decreases or stays fixed as the redshift
+increases makes the integral decrease or stay fixed. This cannot offset an
+already positive drift of $1/S$.
+
+### Reproduce the comparisons
+
+Use the same files and code above. We also vary the upper redshift of the nearby
+group. The conversion to Julian years uses 365.25 days per year and $648000/\pi$
+astronomical units per parsec.
+
+```python
+def check_microwave():
+    columns = [keys.index(k) + 2 for k in ("thetastar", "rstar", "DAstar")]
+    with ZipFile("data/planck.zip") as arc:
+        parts = []
+        for j in range(1, 5):
+            with arc.open(root + f"_{j}.txt") as f:
+                parts.append(np.loadtxt(f, usecols=columns))
+    theta, rs, D = np.vstack(parts).T
+    acoustic = 100 / theta * rs / rd
+    assert np.max(abs(acoustic - 1000 * D / rd)) < 0.001
+    u = acoustic * rd * H0 / 299792.458
+    for name, d in [
+        ("100 theta", theta),
+        ("rdrag/rstar", rd / rs),
+        ("Dstar/rdrag", acoustic),
+        ("Dstar H0/c", u),
+        ("1-2/u", 1 - 2 / u),
+    ]:
+        print(name, d @ wt, np.sqrt((d - d @ wt) ** 2 @ wt), d.min(), d.max())
+
+
+def drift_bounds():
+    unit = 31557600 * 1000 / (149597870700 * 648000e6 / np.pi)
+    yr = unit * 67.36
+    print(
+        "H per year, allowed horizon",
+        yr,
+        2 / (1 + 2.9e-14 / yr),
+        2 / (1 - 4.6e-14 / yr),
+    )
+    for k in (2, 3):
+        d = (1 - (1 + z[0]) ** (1 - k)) / (k - 1)
+        factor = (z[0] * d**2 / (1 + z[0]) ** k) ** (1 / 3)
+        B = (obs[0] + 3 * sigma[0]) / factor
+        print("volume", k, d, factor, B, 1 - 2 * B / 82, 1 - 2 * B / 94)
+    print("max H0 for 82 and 39.1", 4.6e-14 / ((1 - 2 * 39.1 / 82) * unit))
+    red, hel, mag = allrows[:, :3].T
+    Y = mag * np.log(10) / 5 - np.log1p(hel)
+    for zmax in (0.04, 0.05, 0.07, 0.10):
+        low = (red >= 0.023) & (red <= zmax)
+        low = low / low.sum()
+        for i in m[:2]:
+            high = (red >= 0.90 * z[i]) & (red <= z[i])
+            high = high / high.sum()
+            L = (1 - 1 / (1 + red) ** 2) / 2
+            delta = (low - high) @ Y - low @ np.log(L)
+            sd = np.sqrt((low - high) @ sncov @ (low - high)) * np.log(10) / 5
+            central = obs[i] * np.exp(delta)
+            upper = (obs[i] + 3 * sigma[i]) * np.exp(delta + 3 * sd)
+            print(
+                zmax,
+                z[i],
+                np.count_nonzero(low),
+                np.count_nonzero(high),
+                delta,
+                sd,
+                central,
+                upper,
+                82 / upper,
+                1 - 2 * upper / 82,
+            )
+            assert upper < 36.3
+
+
+check_microwave()
+drift_bounds()
+```
+
 [Source and version checks](../verification.md)

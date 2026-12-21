@@ -1331,6 +1331,51 @@ DOI didn't open in the browser preview. We used the
 row test, bounded-record obstruction, two-window inequality and numerical
 comparisons with the scans are our calculations.
 
+## A changing strength
+
+For the
+[reciprocal sum](strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength)
+we used the following sources.
+
+- [Unzicker](https://arxiv.org/abs/0708.3518), `0708.3518.tex`, lines 285–301.
+  The equation on line 293 and the author's attribution to Sciama. We tested our
+  own two choices of which bodies to include.
+- [Biskupek, Müller and Torre](https://arxiv.org/abs/2012.12032),
+  `LLR_arXiv.tex`, lines 248–283. The reference epoch is the start of lunar
+  ranging. With separate fits they give $(-5.0\pm9.6)\times10^{-15}$ per year.
+  We used the joint fit on line 279. The two derivative estimates have a 70
+  percent correlation. Their discussion also reports holding lunar core rotation
+  inputs fixed because of strong correlations.
+- [Pitjeva et al.](https://arxiv.org/abs/2201.09804), `main.tex`, lines
+  618–636, 705. The planetary solution constrains the change of the Sun's
+  gravitational parameter. The separate estimate for $G$ includes assumptions
+  about radiation, solar wind and infalling material.
+
+All three lookups tried INSPIRE-HEP, Scholar, Crossref, DataCite and arXiv.
+Scholar gave no usable record. Crossref missed the identifier originally
+supplied for Unzicker. The other searches returned metadata. Paperclip supplied
+abstracts and complete numbered text (169, 98 and 116 lines respectively). We
+used the original TeX. For the lunar paper we also had the publisher PDF. Direct
+publisher PDF requests for the other two gave HTTP 403 and their arXiv PDFs were
+available. The planetary journal page also returned 403. We checked the
+citations against the three title pages and TeX.
+
+For [the bibliography](references.bib) we kept Müller's accents, escaped the
+planetary journal's ampersand and used C. C. Turygin as in the manuscript and
+[the publisher metadata](https://api.crossref.org/works/10.1051/0004-6361/202039893).
+Some other citations give S. S. We protected proper names and used the
+[Wiley citation](https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.20095210108)
+for Unzicker, checked against
+[Crossref for that DOI](https://api.crossref.org/works/10.1002/andp.20095210108).
+The
+[older contents list](https://myweb.rz.uni-augsburg.de/~eckern/adp/contents/contents-2009/1-09.html)
+uses volume 18 and DOI 10.1002/andp.200810335. The current record uses volume
+521 and DOI 10.1002/andp.20095210108 for the same article.
+
+The [two scale bounds](checks/supernovae.md#can-the-background-set-the-strength)
+are our calculations using the
+[same distance sources](#galaxy-profiles-expansion-and-stellar-distances).
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

@@ -197,4 +197,80 @@ one of those intervals. A meaningful test has to include what we know about the
 apparatus, the uncertainties and their correlations. There is no evidence here
 that the universe needs different Rules in the two laboratories.
 
+## Could the rest of the universe set the strength?
+
+A Rule can use every distance in the present arrangement. We have a contribution
+proportional to $m/r$ from a body of inertia $m$. Could each body get **its
+share of the total**?
+
+Take the large-scale distribution as the reference for the small additional
+effect of a laboratory body. Try
+
+$$
+S=\sum_i\frac{m_i}{r_i},\qquad
+W_{\mathrm{lab}}=\frac{m/r}{S},\qquad
+G_{\mathrm{trial}}=\frac{c^2}{S}.
+$$
+
+Here $r_i$ is a present distance in material ruler units. We would use the
+background value of $S$ across the apparatus. If we divided the total reading at
+each point by itself and then took its slope we would get zero everywhere. The
+reciprocal sum is an old idea. See
+[Unzicker on Sciama's proposal](https://arxiv.org/abs/0708.3518).
+
+This gives us a test without knowing the total amount of matter. Let the
+[expansion](../cosmology/expansion.md) increase all the large distances by one
+percent while the same masses contribute. Then the strength increases by one
+percent too. The fractional rate of increase is $H=\dot a/a$. Today that would
+be about $7\times10^{-11}$ per year.
+
+- [Laser ranging to the Moon](https://arxiv.org/abs/2012.12032) gives
+  $(0.2\pm1.3)\times10^{-14}$ per year when the first and second derivatives are
+  fitted together.
+- [Planetary motion](https://arxiv.org/abs/2201.09804), with an allowance for
+  changes to the Sun's mass, gives a three-standard-error range from $-2.9$ to
+  $+4.6$ in units of $10^{-14}$ per year.
+
+These tests assume ordinary local orbital dynamics apart from the drift and
+stable material standards. Drop the fixed list.
+
+### Add a body when its first signal can reach us
+
+The new bodies work in the right direction. As the old ones move farther away
+more come into reach. How closely can the two effects cancel?
+
+For a uniform distribution let $R$ be the present radius from which a signal
+could have arrived since the start. Use the flat expanding drawing. In a short
+interval the old radius stretches with everything else and we gain a further
+distance at speed $c$. The density $\rho$ of conserved mass falls as $1/a^3$.
+Adding the shells gives
+
+$$
+\dot R=HR+c,\qquad
+S=\int_0^R\frac{4\pi r^2\rho}{r}\,dr=2\pi\rho R^2,\qquad
+\boxed{\frac{\dot G_{\mathrm{trial}}}{G_{\mathrm{trial}}}
+=H-\frac{2c}{R}.}
+$$
+
+For exact cancellation the radius has to be $2c/H$. At the
+[Planck base model](../cosmology/two_distances.md) expansion rate the planetary
+interval would allow $HR/c$ from 1.9992 to 2.0013 approximately. **We can
+already see farther than that.** The distance to the matter that released the
+microwave background in those same samples is $(3.117\pm0.029)c/H$ today. The
+radius has to be at least that large.
+
+Could a different expansion history fix this? Try allowing the microwave
+distance to fall from 94 to just 82 copies of the
+[galaxy ruler](../cosmology/expansion.md#use-a-ruler-of-unknown-length). Two
+[checks](../checks/supernovae.md#can-the-background-set-the-strength) place
+$c/H$ below 39.1 or 36.0 such rulers under different assumptions. Even the
+looser comparison requires a drift above $0.046H$. To pass the planetary test
+the present expansion rate would then have to be below **one** kilometer per
+second per megaparsec.
+
+This rejects using the reachable matter in this way. The prediction of drift
+even survives a fixed change in the weights of the inner and outer shells. Other
+sources of inertia, a changing population per expanding volume, or physical
+changes to the measuring apparatus would require another calculation.
+
 [Calculations](../checks/field_tests.py) · [Source checks](../verification.md)
