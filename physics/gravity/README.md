@@ -18,6 +18,10 @@
 [Why aiming at the old position fails](notes/moving_pull.md) ·
 [Why does the quasar move sideways?](notes/jupiter_motion.md)
 
+[What can one collision tell us about gravity?](notes/one_collision.md) ·
+[What the tracks require](notes/what_the_tracks_require.md) ·
+[Does a floating cylinder still pull?](notes/floating_source.md)
+
 [How much motion does a wave carry away?](notes/wave_power.md) ·
 [Was the wave strong enough?](notes/strength_of_a_wave.md)
 

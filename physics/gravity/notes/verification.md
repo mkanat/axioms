@@ -1082,6 +1082,37 @@ of Schäfer. We protected Lorentz and Jupiter, checked the journal pages and
 retained the interpretation as a separate preprint in the
 [BibTeX](references.bib).
 
+## One collision
+
+[The argument](one_collision.md) uses our coasting response and empty-space
+Rule. The [algebra and arithmetic](checks/collision.md) use no empirical fit to
+choose a spatial coefficient.
+
+| Paper                                                 | What we checked                                                                                                                                                             | Location                                                                                                                                                      |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Favata](https://arxiv.org/abs/1003.3486)             | Change in the transverse traceless field of unbound massive particles. Used to check the surviving shear.                                                                   | [Source](https://arxiv.org/src/1003.3486), `favata_amaldi09_arxiv.tex` lines 83–88                                                                            |
+| [Singh et al.](https://arxiv.org/abs/2212.09407)      | Definition and order of subtraction, interior model, results $6.9\times10^{-16}$ and $7.7\times10^{-15}$, taking five times the worse result, published $3.9\times10^{-14}$ | [Source](https://arxiv.org/src/2212.09407), `apm2.tex` lines 122–146 and 168–191, [journal abstract](https://doi.org/10.1103/PhysRevLett.131.021401)          |
+| [Kreuzer](https://doi.org/10.1103/PhysRev.169.1007)   | Cylinder material, two liquids, extrapolation to neutral buoyancy and fractional result $(1.2\pm4.4)\times10^{-5}$                                                          | Publisher abstract, p. 1007                                                                                                                                   |
+| [Rainville et al.](https://doi.org/10.1038/4381096a)  | Silicon and sulphur, comparison of a mass difference and photon energy, sign and combined uncertainty                                                                       | Publisher abstract, p. 1096, also [PubMed](https://pubmed.ncbi.nlm.nih.gov/16371997/)                                                                         |
+| [Weinberg](https://doi.org/10.1103/PhysRev.135.B1049) | Historical attribution and the assumptions named in the abstract                                                                                                            | First page B1049, also [reproduced on slide 8](https://indico.global/event/13383/contributions/118242/attachments/54701/105054/StevenWeinbergIran.pdf#page=8) |
+
+Paperclip provided complete numbered text for Favata and Singh. Their LaTeX and
+PDF copies worked as well. For the other three the automatic search found no
+confirmed full PDF. We checked the two experimental abstracts in the publishers'
+HTML, the printed Kreuzer result and Rainville's neutron capture description.
+The Nature PDF request also gave HTML. The APS full-text API didn't return the
+Weinberg paper. We checked its opening page and the OpenAlex abstract, without
+claiming to have verified the full scattering proof.
+
+Crossref answered for all five. INSPIRE-HEP answered except for Rainville.
+Scholar gave no usable records. DataCite answered for the two arXiv papers only.
+We also used arXiv for both and PubMed for Singh and Rainville. In the
+[bibliography](references.bib) we checked the titles, bylines, article numbers
+and pages, including Kessler Jr., the two formulas in titles and Weinberg's B
+page numbers. The [atomic inputs](checks/collision.md#the-cylinder-and-the-moon)
+are independent NIST data. Neither the isotope extrema nor the seven-view
+calculation are results reported by the experimental papers.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

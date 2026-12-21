@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Two tracks turn at a collision</title>
+  <desc id="description">The incoming tracks are along the horizontal line, the outgoing tracks along the vertical. Seven views of the collision determine the ratio of source strengths. The units set the signal speed to one.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="27" y="35" class="heading" text-anchor="start">How hard does each body pull?</text>
+  <text x="27" y="61" text-anchor="start">Leave the strengths blank. Record just the speed and direction on each track.</text>
+  <path d="M346 84V332" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <path d="M41.0 206.0L156.0 206.0" stroke="#215c9d" stroke-width="3" fill="none"/>
+  <path d="M168.0 206.0L156.0 201.0L156.0 211.0Z" stroke="#215c9d" stroke-width="1" fill="#215c9d"/>
+  <path d="M311.0 206.0L205.0 206.0" stroke="#215c9d" stroke-width="3" fill="none"/>
+  <path d="M193.0 206.0L205.0 211.0L205.0 201.0Z" stroke="#215c9d" stroke-width="1" fill="#215c9d"/>
+  <path d="M181.0 194.0L181.0 111.0" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <path d="M181.0 99.0L176.0 111.0L186.0 111.0Z" stroke="#a7470b" stroke-width="1" fill="#a7470b"/>
+  <path d="M181.0 218.0L181.0 299.0" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <path d="M181.0 311.0L186.0 299.0L176.0 299.0Z" stroke="#a7470b" stroke-width="1" fill="#a7470b"/>
+  <text x="92" y="193" class="blue" text-anchor="middle">3/5</text>
+  <text x="264" y="193" class="blue" text-anchor="middle">5/13</text>
+  <text x="201" y="146" class="gold" text-anchor="middle">3/5</text>
+  <text x="151" y="272" class="gold" text-anchor="middle">5/13</text>
+  <circle cx="181" cy="206" r="6" fill="#162f50"/>
+  <text x="379" y="111" class="heading" text-anchor="start">Seven distant instruments</text>
+  <text x="379" y="140" text-anchor="start">Two look in along the blue line.</text>
+  <text x="379" y="162" text-anchor="start">A third looks down at a slant</text>
+  <text x="379" y="186" text-anchor="start">along it. A fourth looks straight down.</text>
+  <text x="379" y="224" text-anchor="start">Repeat along the orange line.</text>
+  <text x="379" y="246" text-anchor="start">The instrument directly overhead</text>
+  <text x="379" y="268" text-anchor="start">works both times.</text>
+  <text x="379" y="310" class="green" text-anchor="start">4 + 4 − 1 = 7 directions</text>
+  <path d="M26 339H674" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="28" y="372" class="bold" text-anchor="start">The rest strengths on the two incoming tracks must be in the ratio 5 to 9.</text>
+</svg>
