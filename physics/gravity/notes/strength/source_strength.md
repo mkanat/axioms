@@ -229,6 +229,84 @@ interval treats those intervals as hard limits on nature. Assigning each
 laboratory its own strength would remove the test. We still need to account for
 what the apparatus does in each case.
 
+## Does the Sun pull less when it shines?
+
+Imagine that every proton and neutron in a star stays there. Some of them
+combine into more tightly bound nuclei. Light and neutrinos escape. **Should the
+strength of that Collection change?** Counting nucleons says no. Counting the
+energy still inside says yes.
+
+The actual Sun also loses particles in the solar wind. We can put numbers on the
+two answers. Use the strength $\mu$ read from planetary motion, in
+$\mathrm{m^3/s^2}$. In the units of our
+[step Rule](#how-the-source-enters-the-new-rule) this is $c^3\tau M$. Define the
+annual fractional **decrease** $d$ to be positive when the pull weakens. The
+[planetary fit](https://arxiv.org/abs/2201.09804) gives $d=10.2\times10^{-14}$.
+
+First find how much leaves per second. Use
+[measurements of particles and light](../verification.md#what-leaves-the-sun)
+without looking up the mass of the Sun in kilograms.
+
+| What leaves | How we estimated it                                                                           | Billion kg/s |
+| ----------- | --------------------------------------------------------------------------------------------- | -----------: |
+| Wind        | Count protons and helium nuclei moving out through a sphere                                   |        1.455 |
+| Light       | Multiply the irradiance at Earth's orbit by the sphere's area and divide by $c^2$             |        4.259 |
+| Neutrinos   | For each of eight reactions multiply the flux by the mean energy, then do the same conversion |        0.107 |
+
+Suppose the strength per unit inertia is constant, the flow is steady on average
+and little comes back. Write $W$ for the wind and $R$ for the two radiation
+entries together. In a year of $Y$ seconds the change in $\mu$ has magnitude
+$G Y(W+R)$. Solve for the strength per kilogram,
+
+$$
+G_{\mathrm{loss}}=\frac{\mu d}{Y(W+R)}.
+$$
+
+This uses a **change** in gravitational pull. We avoided using a laboratory
+value of $G$ to say how much left the Sun. The orbit is still a gravitational
+measurement.
+
+| Orbit calculation                                                                    | $d$ in $10^{-14}$ per year | $G_{\mathrm{loss}}$ in $10^{-11}$ SI | What the interval includes          |
+| ------------------------------------------------------------------------------------ | -------------------------: | -----------------------------------: | ----------------------------------- |
+| [EPM2019](https://arxiv.org/abs/2201.09804)                                          |               $10.2\pm1.4$ |                        $7.37\pm1.01$ | Quoted $3\sigma$ on the drift alone |
+| [Mercury and MESSENGER](https://www.nature.com/articles/s41467-017-02558-1/tables/2) |              $6.13\pm1.47$ |                        $4.43\pm1.06$ | Formal $1\sigma$ on the drift alone |
+
+Changing the orbits used for the other planets moved the Mercury answer by as
+much as $3.14$ in the first numerical column, or $2.27$ in the second. Those are
+differences between solutions. The two rows also share observations. We
+shouldn't average them as independent measurements.
+
+### What can we rule out?
+
+Now use the NIST balance reading above. The wind by itself predicts $2.31$ in
+the drift column. Including radiation brings that to $9.24$.
+
+![The Sun's yearly loss of pull in parts per hundred trillion. Wind gives 2.31, wind and radiation give 9.24, and the two orbit estimates give 10.2 and 6.13.](../figures/wind.svg)
+
+**Drop the simple wind-only prediction for the EPM fit.** To get its central
+value from departing particles alone would take 6.43 billion kg/s. Even the much
+larger [wind estimate in that paper](../verification.md#what-leaves-the-sun)
+gives $4.8\pm1.8$ in the drift column. Its upper end is below the lower end of
+the quoted EPM interval. The Mercury fit alone makes a much weaker test.
+
+This verdict assumes the wind has the usual pull per kilogram and the orbital
+model captures the secular change. Allow the coupling to grow by a fraction $g$
+per year, let $A$ kg/s fall back, and give radiation a relative weight
+$\lambda$. The same comparison now measures just
+
+$$
+\mu(d+g)=G Y(W+\lambda R-A).
+$$
+
+Infall makes the wind-only shortfall larger. With the measured wind and no
+infall, saving it at the EPM central value takes $g=-7.89\times10^{-14}$ per
+year. Compare the
+[separate linear fit to lunar ranging](https://arxiv.org/abs/2012.12032),
+$(-0.50\pm0.96)\times10^{-14}$ per year. We haven't done a joint fit. There is
+no precise measurement of $\lambda$ here. In particular these data don't
+separate the contribution of neutrinos from that of light, or tell us when
+during the escape the change reaches a planet.
+
 ## Could the rest of the universe set the strength?
 
 A Rule can use every distance in the present arrangement. We have a contribution

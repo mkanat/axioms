@@ -1856,6 +1856,100 @@ test with the interaction part omitted and screening bound are calculations
 within the stated model. No direct measurement of this gravitational spectrum
 enters.
 
+## What leaves the Sun
+
+[Does the Sun pull less when it shines?](strength/source_strength.md#does-the-sun-pull-less-when-it-shines)
+uses two published fits and our own estimates of the outward flow.
+[Run the calculation](checks/wind.py) with Python 3.12 or later. To fetch the 39
+data files in a fresh directory and check their digests, run these commands from
+the notes directory.
+
+```sh
+set -e
+folder=$(mktemp -d)
+base=https://spdf.gsfc.nasa.gov/pub/data
+for year in $(seq 1990 2008)
+do
+    curl -fsSL "$base/ulysses/plasma/swoops/ion/hour/hourav_$year.asc" -o "$folder/hourav_$year.asc"
+    curl -fsSL "$base/omni/low_res_omni/omni2_$year.dat" -o "$folder/omni2_$year.dat"
+done
+curl -fsSL https://lasp.colorado.edu/lisird/latis/dap/sorce_tsi_24hr_l3.csv -o "$folder/sorce.csv"
+python3 checks/wind.py "$folder"
+```
+
+**Wind.** Thanks to the Ulysses SWOOPS team and NASA's Space Physics Data
+Facility for the
+[hourly files](https://spdf.gsfc.nasa.gov/pub/data/ulysses/plasma/swoops/ion/hour/).
+The
+[ion guide](https://spdf.gsfc.nasa.gov/pub/data/ulysses/plasma/swoops/ion/swoops_ion_users_guide_update_20030214.txt)
+sections 5A and 5B give the columns, velocity frame and quality selection.
+Multiply each hour's density by that hour's radial speed before averaging,
+
+$$
+W_i=4\pi(r_i\,\mathrm{au})^2 v_{r,i}(m_p n_{p,i}+m_\alpha n_{\alpha,i})\,10^9 .
+$$
+
+Here $r_i$ is in astronomical units, $1\ \mathrm{au}=149597870700$ m. The factor
+$10^9$ converts km/s and counts per cubic centimeter to SI. Use the
+[NIST proton and alpha masses](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
+The flow speed is already mass weighted. Omit electrons, heavier ions and small
+energy corrections to the wind. The 150,189 hours yield 1.455 billion kg/s.
+Giving every year equal weight including the two partial ones gives 1.423. No
+spacecraft observes a whole sphere in one hour.
+
+- To give equal areas equal weight, divide the sine of heliographic latitude
+  into 1, 2, 4, 8 and 16 equal intervals. Average within each band and give each
+  band one vote. For each choice use the eight 11.2-year windows starting each
+  January from 1990 through 1997, retaining available hours. The 40 answers run
+  from 1.416 to 1.525 billion kg/s. This is a sensitivity check. It does not
+  bound the error from missing latitudes at particular stages of a solar cycle.
+- Use NASA's
+  [OMNI2 files](https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/) near
+  Earth as a check.
+  [Fields 24–28](https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2.text)
+  give the proton density, speed, two flow angles and alpha fraction relative to
+  protons. Skip fill values. Take the radial component using both cosines and
+  approximate the radius by one au. The 116,865 complete hours give 1.484
+  billion kg/s. Equal years give 1.571. This samples mostly one latitude range.
+- [Pitjeva et al.](https://arxiv.org/abs/2201.09804), `main.tex` lines 421–471,
+  use Ulysses too. Their fractional wind estimate is $(4.8\pm1.8)\times10^{-14}$
+  per year at $3\sigma$. Converting **after** the test with the NIST balance
+  gives $3.02\pm1.13$ billion kg/s. We can't reproduce their central value with
+  the averaging choices above. We don't know the reason. Substituting that
+  central value changes the EPM estimate of $G$ to $5.80\times10^{-11}$ SI and
+  makes it depend on the laboratory calibration.
+
+**Radiation.** Use the
+[SORCE total irradiance monitor](https://lasp.colorado.edu/sorce/data/tsi-data/)
+daily series at one au, column 2. The 5,882 positive daily entries from
+2003–2020 average $1361.12\ \mathrm{W/m^2}$. For neutrinos use the fit by
+[Gonzalez-Garcia et al.](https://arxiv.org/abs/2311.16226), `paper-20.tex` lines
+749–821. This releases the solar luminosity constraint while keeping the pep/pp
+relation, oscillation model and CNO ratio assumptions. Multiply by the mean
+neutrino energies in [Vissani, Table 2](https://arxiv.org/abs/1808.01495),
+`ws-procs9x6.tex` lines 347–376, also checked against the PDF. We get
+$34.08\ \mathrm{W/m^2}$. This counts the energy in the escaping neutrinos. The
+[fusion energy inferred using neutrinos](#the-cost-of-one-turn) answers a
+different question. Assume the measured intensities represent all directions and
+the sampled dates represent the longer span of the orbital solution.
+
+**Orbits.**
+[Genova et al., Table 2](https://www.nature.com/articles/s41467-017-02558-1/tables/2)
+gives $\mu=132712440042.2565$ in $\mathrm{km^3/s^2}$. Use this scale in both
+rows. Check the heading and note on the three reference ephemerides as well as
+the first and last rows. The largest difference between solutions is separate
+from the covariance estimate. In the Pitjeva source see lines 213–227, 302–313
+and 604–610. The fit uses 1913–2017 observations and solves for asteroid masses
+separately. An infall at their upper estimate would add about 0.63 billion kg/s
+at laboratory strength. The two orbit solutions use relativistic equations of
+motion. We compare a fitted slow drift under those assumptions, using 31,557,600
+seconds per year. We have not refitted the range observations with our own
+propagation Rule.
+
+The Genova lookup found INSPIRE-HEP, Crossref and PubMed records. DataCite and
+Scholar gave no record. Vissani had INSPIRE-HEP, Crossref, DataCite and arXiv
+records. Scholar gave no record. The other papers were checked above.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

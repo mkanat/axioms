@@ -14,6 +14,11 @@ to see why a relation that works at one epoch can fail at successive marks.
 [Three volumes](source_strength.md#three-volumes) give a way to keep the
 strength fixed. The galaxy distances then pose a different problem.
 
+[Does the Sun pull less when it shines?](source_strength.md#does-the-sun-pull-less-when-it-shines)
+compares the change in planetary orbits with the particles and light leaving the
+Sun. We can estimate the strength per kilogram without using a laboratory
+balance. The estimate depends on the orbit calculation.
+
 ## What can cancel?
 
 [Predictions without calibration](gravity_without_calibration.md) use ratios.

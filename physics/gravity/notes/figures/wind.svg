@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="406" viewBox="0 0 840 406" role="img" aria-labelledby="title descr">
+<title id="title">How much pull does the Sun lose in a year?</title>
+<desc id="descr">At fixed laboratory strength, wind explains 2.31 parts in a hundred trillion. Including light and neutrinos gives 9.24. The central values from orbital fits are 10.20 and 6.13. Their error bars have different meanings.</desc>
+<style>text{font-family:"Liberation Sans",sans-serif;fill:#17304a;font-size:16px}.head{font-size:24px;font-weight:bold}.unit{font-size:15px;fill:#3a536e}.value{font-weight:bold;font-size:17px}.band{font-size:15px;fill:#fff;font-weight:bold;text-anchor:middle}.side{font-weight:bold;font-size:15px;fill:#425874;letter-spacing:.6px}</style>
+<rect width="840" height="406" rx="12" fill="white"/>
+<text class="head" x="20" y="34">How much pull does the Sun lose in a year?</text>
+<text class="unit" x="20" y="60">Annual decrease in the Sun’s gravitational parameter, in parts per 100 trillion</text>
+<text class="side" x="20" y="100">FROM THE SUN</text>
+<text class="side" x="20" y="242">FROM ORBITS</text>
+<text class="unit" x="20" y="385">Bars show the stated uncertainties. Changing reference orbits moved the Mercury result by up to 3.14.</text>
+<path d="M216 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="216" y="99" text-anchor="middle">0</text>
+<path d="M312 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="312" y="99" text-anchor="middle">2</text>
+<path d="M408 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="408" y="99" text-anchor="middle">4</text>
+<path d="M504 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="504" y="99" text-anchor="middle">6</text>
+<path d="M600 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="600" y="99" text-anchor="middle">8</text>
+<path d="M696 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="696" y="99" text-anchor="middle">10</text>
+<path d="M792 112V349" stroke="#d8e1eb" stroke-dasharray="4 4"/>
+<text x="792" y="99" text-anchor="middle">12</text>
+<text x="20" y="139">Wind alone</text>
+<rect x="216.00" y="119" width="110.82" height="30" fill="#04766e"/>
+<text class="band" x="271.41" y="139">Wind</text>
+<text class="value" x="337.82" y="140">2.31</text>
+<text x="20" y="190">Wind and radiation</text>
+<rect x="216.00" y="170" width="110.82" height="30" fill="#04766e"/>
+<text class="band" x="271.41" y="190">Wind</text>
+<rect x="326.82" y="170" width="324.43" height="30" fill="#355b9e"/>
+<text class="band" x="489.04" y="190">Light</text>
+<rect x="651.26" y="170" width="8.12" height="30" fill="#e99318"/>
+<text class="value" x="670.38" y="191">9.24</text>
+<path d="M655.32 200v12h14" stroke="#b86d00" stroke-width="1.7" fill="none"/>
+<text class="unit" x="675.32" y="218">Neutrinos</text>
+<text x="20" y="269">Planets (EPM)</text>
+<text class="unit" x="20" y="288">Reported 3σ</text>
+<path d="M638.40 264v16m0 -8H772.80m0 -8v16" stroke="#102c48" stroke-width="2.5"/>
+<circle cx="705.60" cy="272" r="6" fill="#102c48"/>
+<text class="value" x="705.60" y="259" text-anchor="middle">10.20</text>
+<text x="20" y="326">Mercury (MESSENGER)</text>
+<text class="unit" x="20" y="345">Formal 1σ</text>
+<path d="M439.68 321v16m0 -8H580.80m0 -8v16" stroke="#102c48" stroke-width="2.5"/>
+<circle cx="510.24" cy="329" r="6" fill="#102c48"/>
+<text class="value" x="510.24" y="316" text-anchor="middle">6.13</text>
+</svg>
