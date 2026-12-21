@@ -1,8 +1,9 @@
 # ReasonAlgorithm
 
 Lean results for [The Cost of an Algorithm](../the_cost_of_an_algorithm.md). The
-project uses [ReasonSpace](../../../space/lean/ReasonSpace/README.md) and
-[ReasonComputation](../../../computation/lean/README.md).
+project uses
+[ReasonSpace](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md)
+and [ReasonComputation](../../../computation/lean/README.md).
 
 ## Checking the proofs
 
@@ -50,7 +51,7 @@ done
   are arguments in the paper.
 - [Change](ReasonAlgorithm/Change.lean) proves `writable_answers` for any
   answers on finite descriptions satisfying the space paper’s
-  [Rules](../../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean).
+  [Rules](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Comparisons.lean).
   Either strict preference can be imposed while preserving every comparison
   whose three descriptions omit the selected individual. The proof uses
   `writable` and `FixedExcept` on the corresponding lists of shares. The
@@ -147,9 +148,9 @@ the unique tie, the stored choice and the strict preference at old subjects.
 
 Induction from the three starting individuals gives such a table for every
 finite history of these decisions. `compatible` applies the space paper's
-[point-order theorem](../../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Ranks.lean).
+[point-order theorem](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Ranks.lean).
 The resulting injective drawing admits a full completion by the
-[converse](../../../space/lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean).
+[converse](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Representation/Drawing.lean).
 This proves compatibility with the full axioms for these partial records. It
 doesn't assert that every assignment allowed by the weaker system is Euclidean,
 or that we can extend an arbitrary previously fixed complete geometry by the

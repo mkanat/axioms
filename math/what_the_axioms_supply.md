@@ -79,7 +79,7 @@ $$
 
 We may do this inside a larger description and use the equations in either
 direction. These are the
-[regrouping rules](../space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean).
+[regrouping rules](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Regrouping.lean).
 A description is **legal** if every leaf names an existing individual and every
 pair has legal, distinct members. In particular $[X,X]$ can occur in a proof of
 an equation. It is never an instruction to make a Collection of X with itself.

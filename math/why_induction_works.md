@@ -158,7 +158,7 @@ would still never reach it.
 ### 2.3 Do we have to know which individual differs from A?
 
 There is a proof of both theorems that works directly with the
-[regroupings of descriptions](../space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean).
+[regroupings of descriptions](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Regrouping.lean).
 It needs no test of equality on the individuals. We give it because the first
 proof of Theorem 2 picked out a contributor other than A.
 

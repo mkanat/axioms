@@ -268,7 +268,7 @@ Number the existing labels once. Use a finite list of instructions of two kinds.
 
 For instance, the list \(B,A,\text{group},A,\text{group}\) gives \((A,(A,B))\). Its contributions are three quarters from \(A\) and one quarter from \(B\).
 
-We can try a list using only rational arithmetic. Give each label its unit contribution and average on grouping. Equality of the two lists of contributions is decidable by finite arithmetic. It is exactly agreement by \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean}{Regrouping}. Averaging equal lists preserves their value. Thus the calculation agrees at every step with the instruction that reuses one participant in that case.
+We can try a list using only rational arithmetic. Give each label its unit contribution and average on grouping. Equality of the two lists of contributions is decidable by finite arithmetic. It is exactly agreement by \href{https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Regrouping.lean}{Regrouping}. Averaging equal lists preserves their value. Thus the calculation agrees at every step with the instruction that reuses one participant in that case.
 
 Every valid participant has a legal description by the space result \texttt{valid\_iff\_legal}. For an individual write its label. For a Collection write the description of the second participant, then the first, then a grouping instruction. Induction gives the original participant above any initial stack. Consequently the following search always terminates for the contributions of a participant in a permissible question.
 

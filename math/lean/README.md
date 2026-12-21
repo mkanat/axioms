@@ -4,7 +4,7 @@
 [Audit](ProblemAudit.lean)
 
 The main project uses Mathlib and the
-[space formalization](../../space/lean/ReasonSpace/README.md).
+[space formalization](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md).
 [Line](ReasonProblem/Line.lean) and
 [LineComparison](../../computation/lean/ReasonProblem/Storage/LineComparison.lean)
 directly import [ReasonComputation](../../computation/lean/README.md). The
@@ -65,8 +65,8 @@ transitive source against the list in the
 [shared audit code](ProblemAudit/Core.lean). This includes Lean's basic logic
 and data types, the logical rules for uniqueness and congruence, the space
 paper's
-[Term, Regroup and Legal](../../space/lean/ReasonSpace/ReasonSpace/Language/Descriptions.lean),
-[occurs, Permitted and Answers](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean),
+[Term, Regroup and Legal](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Descriptions.lean),
+[occurs, Permitted and Answers](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Comparisons.lean),
 and the audited mathematics declarations. It excludes `Nat`, `Int`, `Rat`,
 `Real`, `Set` and `Quot` even when they would introduce no axioms. These
 restrictions govern dependencies of the verified results. The test runner uses
@@ -628,7 +628,7 @@ the existing space formalization.
 All nine modules use the surrounding proof language. They work with the actual
 permissible questions and complete systems of the space paper. These proofs use
 `Ask` and `Laws` on lists of shares to count repeated pairings. The
-[encoding](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean)
+[encoding](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Encoding.lean)
 preserves all answers on descriptions in both directions.
 
 - [Completion](ReasonProblem/Possibility/Completion.lean) and

@@ -31,7 +31,7 @@ possibly added something to your memory. And you did all of that in order to
 draw _one point_.
 
 In fact, when we wrote down the
-[formal proof of how to do that](../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean),
+[formal proof of how to do that](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Constructions/FiniteSearch.lean),
 we ended up with instructions that could be carried out by a computer.
 
 Well, how much of the computer itself did we already have?

@@ -1827,7 +1827,7 @@ matter.
 
 [Reduction to finite books](lean/ReasonProof/FiniteLeaves.lean) ·
 `alternatives_iff`, `choices_iff` and `leaf_iff`. The last theorem applies the
-[space paper's matrix criterion](../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean),
+[space paper's matrix criterion](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Certificates.lean),
 `certificate`. This reduction characterizes the finite feasibility questions.
 The algebraic certificates for answering them are described in Section 6.
 

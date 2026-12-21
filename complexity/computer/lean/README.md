@@ -2,8 +2,9 @@
 
 Proofs for
 [The Cost of Running a Program on a Computer](../the_cost_of_running_a_program_on_a_computer.md).
-The project imports [ReasonSpace](../../../space/lean/ReasonSpace/README.md) and
-[ReasonComputation](../../../computation/lean/README.md). The separate
+The project imports
+[ReasonSpace](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md)
+and [ReasonComputation](../../../computation/lean/README.md). The separate
 [query project](../../query/lean/README.md) counts elementary questions under a
 supplied strategy.
 

@@ -36,7 +36,7 @@ Sometimes we have. A tie, for instance, settles the effect of substituting one
 of the tied alternatives for the other in comparisons by the same subject
 whenever both questions are permitted. There is no bound on the sizes of the
 expressions involved. See
-[substitution in the space proof](../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean).
+[substitution in the space proof](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Certificates.lean).
 
 Fix a finite stock of individuals. A **record** is a finite list of permitted
 questions with their answers. A **completion** supplies answers to all permitted
@@ -71,7 +71,7 @@ prove a procedure for going from a record to such a program.
 ### 2.1 A finite list of inequalities
 
 We reason in the proof over all lawful answers. By the space paper's
-[certificate theorem](../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean),
+[certificate theorem](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Certificates.lean),
 we may take a drawing that realizes the record. Let $G_{ij}$ be the inner
 product of the vectors of individuals $i$ and $j$ in this drawing. In this
 argument a candidate $G$ is any real positive semidefinite matrix on these

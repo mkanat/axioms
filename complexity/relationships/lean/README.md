@@ -13,7 +13,8 @@ lake env leanchecker -v ReasonRelationships
 ```
 
 The project imports the [algorithm proofs](../../algorithm/lean/README.md).
-Their drawing model uses the [space proofs](../../../space/lean/ReasonSpace/).
+Their drawing model uses the
+[space proofs](https://github.com/mkanat/reasonspace/tree/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f).
 Their `Run.three_stages` gives the action counts, depth and stock for sequential
 composition in §2.2.
 

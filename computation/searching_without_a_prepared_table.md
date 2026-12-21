@@ -127,7 +127,7 @@ contributions are three quarters from $A$ and one quarter from $B$.
 We can try a list using only rational arithmetic. Give each label its unit
 contribution and average on grouping. Equality of the two lists of contributions
 is decidable by finite arithmetic. It is exactly agreement by
-[Regrouping](../space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean).
+[Regrouping](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Regrouping.lean).
 Averaging equal lists preserves their value. Thus the calculation agrees at
 every step with the instruction that reuses one participant in that case.
 

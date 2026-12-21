@@ -107,7 +107,7 @@ $$
                       0<r_s<\min(1,r_t).
 $$
 
-[Independence of drawing](../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean),
+[Independence of drawing](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Model.lean),
 `Laws.shape` · [Lean proof](lean/ReasonProblem/Freedom/Ratio.lean), `fixed` and
 `three`
 
@@ -181,7 +181,7 @@ two. Such fractions can be found inside any open interval.
 For a fraction $u$ between zero and one there is a legal finite expression using
 only $A,B$ in which the contributions are $1-u,u$, provided $u$ is dyadic. This
 follows from the
-[finite description theorem](../space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean).
+[finite description theorem](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Regrouping.lean).
 No other individual can occur since every occurrence contributes positively.
 Take such expressions $L,R$ for our two fractions.
 

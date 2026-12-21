@@ -45,21 +45,21 @@ must move or that a cycle takes a specified amount of external time.
 
 All these declarations belong to `ReasonSpace.Paper`.
 
-- [Answers, Permitted and Rules](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean)
+- [Answers, Permitted and Rules](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Comparisons.lean)
   specify the answers, permissible questions and laws on finite descriptions.
   The Observer takes these answers directly.
-- [Rules.representation](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
+- [Rules.representation](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Representation/Theorem.lean)
   supplies a drawing for `ranking_spec`. The proof compares drawings using the
-  [encoding on lists of shares](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Encoding.lean).
-  [RepresentsAll.ratio](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Ratios.lean)
+  [encoding on lists of shares](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Encoding.lean).
+  [RepresentsAll.ratio](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Ratios.lean)
   makes the ordering of point differences independent of that drawing.
-- [rules_of_drawing](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
+- [rules_of_drawing](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Representation/Theorem.lean)
   proves that the answers at each clock stop obey the rules.
-  [converse](../../space/lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean)
+  [converse](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Representation/Drawing.lean)
   supplies the corresponding list comparisons.
-  [RepresentsAll.midpoint_test, third and disjoint](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean)
+  [RepresentsAll.midpoint_test, third and disjoint](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Decisions/Comparisons.lean)
   interpret the two stops, the ruler extension and the disjoint interval test.
-- [RepresentsAll.create and Extends](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean)
+- [RepresentsAll.create and Extends](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Constructions/Creation.lean)
   preserve the entire old language during creation. An old label becomes
   `some i`. Only `none` is fresh.
 

@@ -45,7 +45,7 @@ ties. To extend X through Y, search for Z instead. Both searches terminate after
 at most $2N$ Similarity questions on the old stock of $N$ individuals.
 Existence, uniqueness, and the preservation of old decisions follow from the
 same sections.
-[FiniteSearch](../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean)
+[FiniteSearch](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Constructions/FiniteSearch.lean)
 verifies the finite branching procedures. The list used there presents the
 finite stock to a proof procedure. Selection gives the individuals no inherent
 order. For a specified pair, success is a finite disjunction of tests on the

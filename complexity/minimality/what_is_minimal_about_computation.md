@@ -236,7 +236,7 @@ Only the read returns data. A write and a creation give a fixed acknowledgement.
 We allow no deletion. The states are systems satisfying the
 [space paper](../../space/space_from_reason_alone.md). The proof uses
 [writability](../algorithm/lean/ReasonAlgorithm/Change.lean) and
-[fresh extension](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean)
+[fresh extension](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Consequences/Constructions/Creation.lean)
 to show that all three instructions are enabled. It also constructs
 [two legal inputs with opposite answers](https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Irreducible.lean#L60-L73).
 

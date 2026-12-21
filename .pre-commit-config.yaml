@@ -32,7 +32,8 @@ repos:
         name: refresh Lean proof links in the space formalization
         entry: python3 -S tools/space_proof_index.py
         language: system
-        files: ^(space/(formalized\.md|lean/ReasonSpace/(README\.md|proof-index\.tsv|ReasonSpace/.*\.lean))|tools/space_proof_index\.py)$
+        files: ^(space/formalized\.md|space/lean/ReasonSpace|tools/space_proof_index\.py)$
+        types: []
         pass_filenames: false
 
       - id: section-links

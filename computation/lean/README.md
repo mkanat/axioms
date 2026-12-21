@@ -11,8 +11,8 @@
 
 Lean companion to [Computation on a Line](../computation_on_a_line.md) and its
 [mathematical formalization](../formalized.md). The dependency on
-[ReasonSpace](../../space/lean/ReasonSpace/README.md) uses the current space
-library in this repository.
+[ReasonSpace](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md)
+uses the current space library in this repository.
 
 ### Checking the proofs
 

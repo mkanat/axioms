@@ -200,7 +200,7 @@ $$
 To see this, first take a dyadic share of the way from $A$ to $Y$ strictly
 inside the interval, then mix in a sufficiently small positive share of a full
 participant. The strict inequalities persist. This uses the space lemma
-[`between_full`](../space/lean/ReasonSpace/ReasonSpace/Representation/Recovery.lean).
+[`between_full`](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Representation/Recovery.lean).
 Full support makes the original question permissible. Every trial through $n$
 has distance from $A$ at most the lower endpoint. None succeeds.
 

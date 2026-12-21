@@ -9,6 +9,7 @@
   },
   "excludes": [
     "tmp/",
+    "space/lean/ReasonSpace/",
     "**/node_modules/",
     "**/dist/",
     "**/*-lock.json",
@@ -17,10 +18,15 @@
     "**/*.svg",
   ],
   "plugins": [
+    // renovate: depName=dprint/dprint-plugin-markdown
     "https://plugins.dprint.dev/markdown-0.29.0.wasm@714aea7555dd9831861be466da8b26b2d92316d3cde550ef3e1f63b31f4ea302",
+    // renovate: depName=dprint/dprint-plugin-typescript
     "https://plugins.dprint.dev/typescript-0.104.0.wasm@e32b33e14acc12b51a3bd58bb59e7a4b81a672224a49b4a055fe65ceefb2bdfb",
+    // renovate: depName=dprint/dprint-plugin-json
     "https://plugins.dprint.dev/json-0.28.2.wasm@f794e524fa2f9fca7dfb09e27569ab56ce4e80942d2f2c0f5e557fec6a3b0849",
+    // renovate: depName=g-plane/malva
     "https://plugins.dprint.dev/g-plane/malva-v0.16.1.wasm@ea107342885e7a337b5da1ddf67101400e2621732556ec761f66d00208e74453",
+    // renovate: depName=g-plane/markup_fmt
     "https://plugins.dprint.dev/g-plane/markup_fmt-v0.28.0.wasm@7d6dd96f55414ebef9ba1cada52d3ab6889166f3de87610136e8c7955b162cf7",
   ],
 }

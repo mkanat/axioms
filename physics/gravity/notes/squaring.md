@@ -281,12 +281,12 @@ the closest proportion, the rectangle calculation and the
 [square experiment](square_test.md).
 [CollectionLoss.lean](checks/CollectionLoss.lean) checks uniqueness of the score
 and uses the
-[space paper's median identity](../../../space/lean/ReasonSpace/ReasonSpace/Representation/Euclidean.lean#L30)
+[space paper's median identity](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Representation/Euclidean.lean#L30)
 to verify the ratio. The physical interpretation of the motion remains a
 hypothesis.
 
 For a fresh checkout, the
-[space proof instructions](../../../space/lean/ReasonSpace/README.md#check-the-proofs)
+[space proof instructions](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md#check-the-proofs)
 explain how to fetch the precompiled dependencies. From the repository root, run
 
 ```sh

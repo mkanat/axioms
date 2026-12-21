@@ -36,6 +36,14 @@ a great writer, in my opinion. However, the logic and math of every paper is
 sound and demonstrates that you _can_ derive these things from the principles in
 [Space From Reason Alone](space/space_from_reason_alone.md).
 
+## Lean proofs
+
+[ReasonSpace](https://github.com/mkanat/reasonspace) is a Git submodule at
+`space/lean/ReasonSpace`. Clone with
+`git clone --recurse-submodules https://github.com/mkanat/axioms.git`. For an
+existing checkout, run `git submodule update --init` after pulling to use the
+proofs pinned here.
+
 ## Licenses
 
 All original papers and figures are licensed under

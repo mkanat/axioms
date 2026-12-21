@@ -13,7 +13,8 @@ lake test
 ```
 
 The cache step downloads compiled mathlib files and can be omitted if they are
-already available. Lake uses the [space](../../space/lean/ReasonSpace/README.md)
+already available. Lake uses the
+[space](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md)
 and [mathematics](../../math/lean/README.md) projects in this checkout. To
 repeat the audit even when Lake has cached its result, run
 `lake env lean ProofAudit.lean` from this directory.
@@ -31,7 +32,7 @@ array contains one arrow per strict decision and both directions of each tie.
 References start at zero. Examples cover strict and tied paths, a disconnected
 step and an out-of-range reference. `answer` proves the answer for every
 relation on finite descriptions that satisfies the array and the space paper's
-[Rules](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean).
+[Rules](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Comparisons.lean).
 Consistency is a separate obligation. `midpoint_answer` proves the conclusion of
 §5.2 for an arbitrary participant given by its list of shares.
 

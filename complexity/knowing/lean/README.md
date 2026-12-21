@@ -939,10 +939,10 @@ the same polynomial table as the fan-in changes. Its declarations are in
 ## Reproduction
 
 This project uses Lean and mathlib 4.37.0. It builds its own copies of
-[ReasonSpace](../../../space/lean/ReasonSpace/README.md) modules from the
-sources in this repository. Their objects stay here so other projects can use
-different compiler versions. [setup.sh](setup.sh) fetches the pinned sources of
-Formal Conjectures,
+[ReasonSpace](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md)
+modules from the sources in this repository. Their objects stay here so other
+projects can use different compiler versions. [setup.sh](setup.sh) fetches the
+pinned sources of Formal Conjectures,
 [PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib),
 [Cslib](https://github.com/leanprover/cslib/tree/25276c4f91decbefca686493af028a1319b293a0)
 and
@@ -1002,7 +1002,7 @@ bash check.sh replay Book
 - [Geometry](Knowing/Geometry.lean) proves `permitted`, `answer_spec` and
   `realize` for a `Completion`, a relation on finite descriptions satisfying the
   space paper's
-  [Rules](../../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean).
+  [Rules](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Comparisons.lean).
   The construction works for any finite set of subjects, including arbitrarily
   many ties. [Selectors](Knowing/Selectors.lean) proves `exact_answers`,
   `forced_iff` and `continuation_iff` with arbitrary partial pins. An unpinned

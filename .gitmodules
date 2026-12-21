@@ -1,0 +1,3 @@
+[submodule "space/lean/ReasonSpace"]
+	path = space/lean/ReasonSpace
+	url = https://github.com/mkanat/reasonspace.git

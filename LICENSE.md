@@ -19,8 +19,9 @@ supporting tools are licensed under the
 includes the code that generates figures and interactive visualizations.
 
 For example, the written mathematical formalization in `space/formalized.md` is
-covered by CC BY 4.0. The Lean development in `space/lean/ReasonSpace/` is
-covered by Apache 2.0.
+covered by CC BY 4.0. The
+[ReasonSpace submodule](https://github.com/mkanat/reasonspace) has its own
+[Apache 2.0 license](https://github.com/mkanat/reasonspace/blob/main/LICENSE).
 
 ## Third-party material
 
