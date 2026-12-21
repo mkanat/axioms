@@ -169,6 +169,11 @@ as the number of ticks per radian for one reference Collection. If the same
 energy increment also governs magnetic interactions, the predicted repetition of
 a helium signal fails.
 
+If the actual material frequencies per mark change together, the multiplier
+between phase increments has to
+[change too](../cosmology/expansion.md#what-would-the-local-pair-do) to keep the
+measured strength fixed. We can check that condition with planetary motion.
+
 We can try a
 [Rule with a measurable effect per mark](../present/cosmic_steps.md). A separate
 [grouping test](../present/grouping_a_step.md) tells us when a correction of

@@ -11,6 +11,10 @@ gold sphere on another. The answer depends on how light contributes to gravity.
 [Can the expansion set the strength at each present?](expansion.md#could-the-expansion-set-the-strength-at-each-present)
 Four galaxy survey readings test the idea even if we let space curve.
 
+[Could the atoms be changing?](expansion.md#could-the-atoms-be-changing) Keep
+the time marks evenly spaced and change the rates of the mechanisms. Test the
+effect on both a local orbit and the distances to galaxies.
+
 ## Test the distances
 
 [The sign of the acceleration](expansion.md) can be tested without fixing the

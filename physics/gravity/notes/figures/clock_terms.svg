@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="369" viewBox="0 0 846 369" role="img" aria-labelledby="title desc">
+<title id="title">The same number of marks, twice as many cycles</title>
+<desc id="desc">Across sixteen equal intervals, the earlier atom makes two cycles and the later atom makes four. The light received from the earlier atom still goes through two cycles. Its frequency is half the local reference.</desc>
+<rect width="846" height="369" rx="10" fill="white"/>
+<style>
+text{font-family:"Liberation Sans",sans-serif;font-size:16px;fill:#142f45}
+.heading{font-size:21px;font-weight:bold}
+.label{font-weight:bold;font-size:17px}
+.note{fill:#48647b}
+.a{fill:#146299;font-weight:bold}
+.b{fill:#00756b;font-weight:bold}
+.rule{stroke:#e1e8ef;stroke-width:1.5}
+</style>
+<text x="22" y="33" class="heading">What if the atoms repeat twice as fast?</text>
+<text x="22" y="60" class="note">Compare equal runs of marks at emission and reception. The change is exaggerated.</text>
+<path d="M205 90H669" stroke="#41566d" stroke-width="1.6"/>
+<text x="22" y="96" class="label">Time ruler</text>
+<text x="801" y="96" class="note" text-anchor="end">16 intervals</text>
+<path d="M205 96V307" class="rule"/><circle cx="205" cy="90" r="3.6" fill="#41566d"/>
+<path d="M234 96V307" class="rule"/><circle cx="234" cy="90" r="3.6" fill="#41566d"/>
+<path d="M263 96V307" class="rule"/><circle cx="263" cy="90" r="3.6" fill="#41566d"/>
+<path d="M292 96V307" class="rule"/><circle cx="292" cy="90" r="3.6" fill="#41566d"/>
+<path d="M321 96V307" class="rule"/><circle cx="321" cy="90" r="3.6" fill="#41566d"/>
+<path d="M350 96V307" class="rule"/><circle cx="350" cy="90" r="3.6" fill="#41566d"/>
+<path d="M379 96V307" class="rule"/><circle cx="379" cy="90" r="3.6" fill="#41566d"/>
+<path d="M408 96V307" class="rule"/><circle cx="408" cy="90" r="3.6" fill="#41566d"/>
+<path d="M437 96V307" class="rule"/><circle cx="437" cy="90" r="3.6" fill="#41566d"/>
+<path d="M466 96V307" class="rule"/><circle cx="466" cy="90" r="3.6" fill="#41566d"/>
+<path d="M495 96V307" class="rule"/><circle cx="495" cy="90" r="3.6" fill="#41566d"/>
+<path d="M524 96V307" class="rule"/><circle cx="524" cy="90" r="3.6" fill="#41566d"/>
+<path d="M553 96V307" class="rule"/><circle cx="553" cy="90" r="3.6" fill="#41566d"/>
+<path d="M582 96V307" class="rule"/><circle cx="582" cy="90" r="3.6" fill="#41566d"/>
+<path d="M611 96V307" class="rule"/><circle cx="611" cy="90" r="3.6" fill="#41566d"/>
+<path d="M640 96V307" class="rule"/><circle cx="640" cy="90" r="3.6" fill="#41566d"/>
+<path d="M669 96V307" class="rule"/><circle cx="669" cy="90" r="3.6" fill="#41566d"/>
+<path d="M205 144H669" stroke="#b8cad7" stroke-width="1.3"/><path d="M205 144 C241.25 115 284.75 115 321 144 C357.25 173 400.75 173 437 144 C473.25 115 516.75 115 553 144 C589.25 173 632.75 173 669 144" fill="none" stroke="#146299" stroke-width="3"/>
+<text x="22" y="150" class="label">Earlier atom</text><text x="801" y="150" text-anchor="end" class="a">2 cycles</text>
+<path d="M205 214H669" stroke="#b8cad7" stroke-width="1.3"/><path d="M205 214 C241.25 185 284.75 185 321 214 C357.25 243 400.75 243 437 214 C473.25 185 516.75 185 553 214 C589.25 243 632.75 243 669 214" fill="none" stroke="#146299" stroke-width="3"/>
+<text x="22" y="220" class="label">Light received</text><text x="801" y="220" text-anchor="end" class="a">2 cycles</text>
+<path d="M205 284H669" stroke="#b8cad7" stroke-width="1.3"/><path d="M205 284 C223.125 255 244.875 255 263 284 C281.125 313 302.875 313 321 284 C339.125 255 360.875 255 379 284 C397.125 313 418.875 313 437 284 C455.125 255 476.875 255 495 284 C513.125 313 534.875 313 553 284 C571.125 255 592.875 255 611 284 C629.125 313 650.875 313 669 284" fill="none" stroke="#00756b" stroke-width="3"/>
+<text x="22" y="290" class="label">Local atom now</text><text x="801" y="290" text-anchor="end" class="b">4 cycles</text>
+<rect x="21" y="322" width="802" height="33" rx="6" fill="#eff5f9"/>
+<text x="422" y="344" class="label" text-anchor="middle">The arriving signal has half the local frequency. We would report a redshift of one.</text>
+</svg>

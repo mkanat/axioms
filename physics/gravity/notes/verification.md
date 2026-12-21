@@ -1578,6 +1578,21 @@ at 0.510 for the curvature test instead.
 [ExpansionRate.lean](checks/ExpansionRate.lean) checks the finite argument under
 the proposed assumptions on splitting a change and scaling the rates.
 
+For
+[changing material clocks](cosmology/expansion.md#could-the-atoms-be-changing),
+[Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1047-L1082)
+gives the common scaling, free momentum and factor of two in the drift. See also
+the
+[compensating change](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1160-L1162)
+and
+[the Lean statement](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/lean/PlanckToHubble/CosmologyAndRadiative.lean#L958-L1004).
+Our [three-mark calculation](checks/distances.md#the-pull-over-three-marks) uses
+two means on the links. For the local test we used the
+[planetary and lunar analyses](#a-changing-strength) above.
+[The slower interval](checks/distances.md#test-for-a-slower-interval) uses the
+same DESI likelihood as the expansion test. The fit using angles alone takes the
+transverse submatrix of the published covariance.
+
 For the [three-volume test](strength/source_strength.md#three-volumes), Paper IV
 line 1034 also considers replacing the present rate by the asymptotic one at a
 specified matter fraction. Our

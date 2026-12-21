@@ -169,6 +169,148 @@ print(
 )
 ```
 
+## The pull over three marks
+
+Consider the
+[proposal about changing mechanisms](../cosmology/expansion.md#could-the-atoms-be-changing).
+An orbit spans many ticks. A Rule for changing the rate may also alter how
+momentum carries over between ticks. We can include that effect explicitly.
+
+Let the recorded rates on three marks be positive $f_-,f,f_+$. Let the relative
+position of two slow bodies on the drawing be $x$, in material units $X=f x$.
+Put $r=|x|$, $R=|X|$. For a step between rates $p,q$ take two means,
+
+$$
+d(p,q)=\frac{p+q}{2},\qquad m(p,q)=\frac{pq}{d(p,q)}.
+$$
+
+The first counts the cycles of the material clock in reference units. The second
+is the inertia multiplier for that step. Why the harmonic mean? At a fixed
+momentum the speeds at the ends are proportional to $1/p,1/q$. Take their
+average for the displacement. Its multiplier is $1/m$. Both uses of averaging
+are proposed Rules. They take a particularly simple form on rational rate
+records.
+
+Write $d_-=d(f_-,f)$ and $d_+=d(f,f_+)$ and likewise for $m$. Divide the momenta
+by the reduced inertia at unit rate. Use the impulse given by the slope of the
+pair phase at the middle mark, with $b=b_A+b_B$,
+
+$$
+L=m_-(x-x_-),\qquad U=m_+(x_+-x),\qquad
+U-L=-k b f^2\frac{x}{r^3}.
+$$
+
+Use the two differences of material positions divided by the respective clock
+advances as velocities $V_-,V_+$. For example,
+
+$$
+V_+=\frac{f_+x_+-f x}{d_+}
+=\frac{U+h_+X}{f},\qquad h_+=\frac{f_+-f}{d_+}.
+$$
+
+Expanding the previous edge about the same middle position gives
+$V_-=(L+h_-X)/f$, where $h_-=(f-f_-)/d_-$. Give the impulse at the middle mark
+one tick of weight $f$. Subtract and divide by that weight.
+
+$$
+\boxed{\frac{V_+-V_-}{f}=-k f^2 b\,\frac{X}{R^3}
++\frac{h_+-h_-}{f^2}X.}
+$$
+
+The velocity terms cancel. The first coefficient agrees with the held pair. The
+second term is present even without the pair interaction. Its sign is the sign
+of $f_- f_+-f^2$. We can ask whether the two ratios $f_+/f$ and $f/f_-$ are
+increasing by using three records. No change of the spacing of the time marks is
+involved.
+
+In the smooth limit the second coefficient is $\dot H+H^2$, where a dot is per
+unit clock reading and $H=\dot f/f$. At a scale of order $H^2$ with $H=70$
+km/s/Mpc it adds only about $8\times10^{-25}$ meters per second squared at one
+astronomical unit. A fast oscillation or other local forces would need a
+different orbital comparison.
+
+This is an identity in a proposed slow-motion model. To use the right side as an
+instruction one needs rate records including the new rate before the new
+positions are written. If we use a rational approximation to $1/r^3$, the same
+algebra applies to the approximated force, with its own error.
+[ExpansionRate.lean](ExpansionRate.lean) checks the conversion, the held phase
+and the comparison of ratios. From `space/lean/ReasonSpace` run
+
+```sh
+lake env lean ../../../physics/gravity/notes/checks/ExpansionRate.lean
+```
+
+## Test for a slower interval
+
+In the same flat drawing let the light advance one unit per mark and let $r_d$
+be in those units. With $n$ the mark number, $1+z=1/f$ and
+$D_M=n_{\mathrm{now}}-n_{\mathrm{emission}}$. Thus for the smooth curve
+
+$$
+B=\frac{1}{r_d}\frac{dD_M}{d\ln(1+z)}
+=\frac{1}{r_d\,d\ln f/dn}.
+$$
+
+The recent comparison $S$ lies between the smallest and largest $B$ on its
+interval. The earliest radial comparison $B_6$ is at $z=2.33$. For $t\ge1$, test
+the null hypothesis that **no** interior reading $B_i$ has true mean larger than
+both $t$ times the mean of $S$ and $t$ times the mean of $B_6$. For each of the
+five indices at least one of the contrasts $B_i-tS$, $B_i-t B_6$ then has
+nonpositive expectation.
+
+Divide each by its standard error from the supplied covariance. Take the smaller
+standardized value for each $i$, then the largest of those five values. Under
+the null, the probability of reaching $u$ or higher is at most five times the
+upper standard normal tail at $u$. For each index the event requires at least
+its nonpositive-mean contrast to reach that value. This union bound allows the
+choice of the middle epoch and the shared endpoints. It assumes the released
+Gaussian approximation for this particular test.
+
+At $t=1$, the two values for $z=0.934$ are 4.19 and 10.45 and its smaller one
+wins. The tail bound is $7.03\times10^{-5}$. The test statistic decreases as $t$
+increases for the observed positive entries and uncorrelated endpoints and
+interior radial measurements. Inverting the test at 0.05 gives 1.02839. We bound
+a feature of the **resolved** history, with no sensitivity to the individual
+steps of a clock.
+
+For comparison fit only the six transverse entries to $D_M/r_d=A\ln(1+z)$. Use
+their marginal covariance. The estimate of $A$ is 32.70. The last lines convert
+the present rate used for illustration to inverse years and divide the
+[planetary interval](../verification.md#a-changing-strength) by twice that rate.
+
+```python
+# Clock hypothesis. Here B is in units of one fixed acoustic ruler.
+def scores(t):
+    def one(row):
+        a, b = value(row)
+        return a / b
+
+    return np.array([[one(row - t * c) for c in [S, B[-1]]] for row in B[:-1]])
+
+
+def level(t):
+    return scores(t).min(axis=1).max()
+
+
+print("Against both ends", scores(1).round(5))
+print("bound", 5 * norm.sf(level(1)))
+print("central ratios", (B[:-1] @ obs) / (B[-1] @ obs), (B[:-1] @ obs) / (S @ obs))
+print("95% factor", brentq(lambda t: level(t) - norm.isf(0.05 / 5), 1, 1.1))
+print("3 error factor", brentq(lambda t: level(t) - norm.isf(norm.sf(3) / 5), 1, 1.1))
+
+# Transverse distances alone. Constant fractional increase per mark.
+table = M @ cov @ M.T
+slope = np.linalg.solve(table, l)
+A = slope @ (M @ obs) / (slope @ l)
+res = M @ obs - A * l
+err = res @ np.linalg.solve(table, res)
+print("Angles", A, err, chi2.sf(err, len(M) - 1))
+
+# Rate taken for the comparison, inverse years.
+H = 70 * 1000 / (3.08567758149e22) * (365.25 * 86400)
+print("Drift", 2 * H, np.array([-2.9, 4.6]) * 1e-14 / (2 * H))
+```
+
 ## Test specific expansion histories
 
 For matter alone, with $p=\Omega_m$ in the code, set $t=\sqrt{1+pz}$. The

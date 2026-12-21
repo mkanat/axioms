@@ -218,6 +218,116 @@ reported $0.2975\pm0.0086$. The fourth row is more interesting for prediction.
 It uses an estimate of the matter fraction obtained elsewhere.
 [What happens when we carry over the scale as well?](two_distances.md)
 
+## Could the atoms be changing?
+
+Imagine a distant atom that completed two cycles in sixteen ticks. Here the same
+kind of atom completes four. Suppose the light brings us the original rhythm
+unchanged. Comparing it with the local atom gives a redshift of one.
+
+![The earlier atom and the arriving light repeat twice in sixteen ticks. The local atom repeats four times.](../figures/clock_terms.svg)
+
+Try a different assignment of the [two squares](../field/ten_velocities.md) from
+the one at the start of this note. Use the same time ruler. Let the rate of
+every material mechanism at rest be multiplied by $f$ and let its ruler be
+shorter by the same factor. Set $f=1$ here today. Try
+
+$$
+D(v)=f^2(1-|v|^2).
+$$
+
+Light travels one gap each tick. Keep the galaxies at fixed places on a flat
+drawing apart from their local motions. Their distances in material units grow
+as $f$. We see $1+z=1/f_{\mathrm{emission}}$. A free slow body keeps its
+momentum, now proportional to $f v$. All these comparisons work as in the
+[earlier description](#use-a-ruler-of-unknown-length) with $a=f$. This leaves
+open **which physical Rules give us the change**.
+
+[Luke Hutchison, Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1047-L1082)
+points out a problem if we keep the gravitational coefficient fixed in that
+drawing. Here are two tests in our terms.
+
+### What would the local pair do?
+
+Use the
+[shared phase](../paths/one_pair.md#how-much-does-either-body-contribute) of a
+pair held at rest. Give the two bodies rest increments $fb_A,fb_B$ per tick.
+Write $k$ for the multiplier between these **per-tick** increments. At an epoch
+when $f$ is effectively constant during an experiment lasting $T$ material units
+at separation $R$ in material units, the drawing uses $T/f$ ticks and $R/f$
+gaps. The phase is
+
+$$
+k(fb_A)(fb_B)\frac{T/f}{R/f}
+=\boxed{k f^2}\, b_A b_B\frac{T}{R}.
+$$
+
+If all atomic frequencies double and $k$ stays fixed, **the same laboratory
+experiment gives four times the phase**. This comparison is about the phase
+difference when the distance changes. A clock shared by both paths doesn't make
+the effect disappear.
+
+Does an orbit give the same factor? A changing inertia also changes the velocity
+of an unforced body. We have to include that effect.
+[Comparing three consecutive marks](../checks/distances.md#the-pull-over-three-marks)
+gives exactly $k f^2$ on the inverse square for one proposed step. There is also
+a background acceleration proportional to distance. It is negligible in the
+Solar System for smooth changes on the scale of the age of the universe.
+
+Take $H=70$ km/s/Mpc to set the scale. In the clock proposal $H$ is the
+fractional growth of $f$ per unit **material clock reading**. Fixed $k$ requires
+the measured strength per unit of matter to grow at $2H$, about
+$1.43\times10^{-10}$ per year. The
+[planetary fit](https://arxiv.org/pdf/2201.09804#page=5) allows an increase up
+to $4.6\times10^{-14}$ per year after making allowances for the Sun.
+[Laser ranging to the Moon](https://arxiv.org/pdf/2012.12032#page=9) gives a
+separate check on the scale.
+
+Drop the combination of a common rate change this large and a fixed $k$. This
+uses a rate that persists locally during the observations and the
+[assumptions of the orbital fits](../verification.md#a-changing-strength). With
+fixed $k$ the allowed positive rate of change of $f$ would be at most about
+**0.032%** of the rate needed today. That constrains the local drift. It gives
+no such bound on the accumulated change billions of years ago.
+
+We can keep the strength measured by matter fixed by using $k=\chi/f^2$, as in
+[Hutchison's compensation](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1160-L1162).
+In fact, using the original $M=\chi b$ directly with **material** readings gives
+this prescription in the drawing. The comparison fixes the change of the
+multiplier. It leaves its [absolute value](../strength/source_strength.md) open.
+
+### How would the rate have to change?
+
+Try giving a clock the same fractional increase at every mark. Each step of the
+light then covers the same change in $\ln(1+z)$. The predicted transverse
+distance in units of the survey ruler is a constant times $\ln(1+z)$. **The six
+transverse distances alone fit this well.** Fitting the one constant gives a
+squared error of 2.32 for five degrees of freedom.
+
+Include the redshift intervals along the line of sight. In this drawing $B$
+measures how many steps of light correspond to a given logarithmic change in
+$f$, in units of the fixed acoustic ruler. The larger $B$, the smaller the
+fractional increase per mark. Use the same
+[distance comparisons](#check-every-available-comparison) as before.
+
+| Epoch, in order from earlier to later | Inverse rate |
+| ------------------------------------- | -----------: |
+| $z=2.330$                             |        28.74 |
+| $z=0.934$                             |        34.12 |
+| Recent interval out to $z=0.295$      |        32.04 |
+
+The last row is the combined reading $S$. A rate at least as large as the one
+indicated by that row has to occur somewhere in the recent interval.
+
+So the fractional increase per mark must first **fall**, then **rise**,
+somewhere in this history. In the
+[Gaussian test with all five interior redshifts](../checks/distances.md#test-for-a-slower-interval),
+the data favor a fractional increase at least 2.8% faster on **both** sides of a
+slower epoch, at a one-sided 95% confidence level. This uses the flat drawing
+with a common survey ruler and smooth changes over each survey bin. It doesn't
+locate an exact mark when the trend turned around. A fixed power of the number
+of marks since setup would only give a decreasing fractional increase. Changing
+the gravitational coefficient would leave this difficulty for that clock Rule.
+
 ## Could the expansion set the strength at each present?
 
 Try to calculate gravity from the size of an electron ruler and the expansion

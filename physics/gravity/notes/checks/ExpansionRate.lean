@@ -1,9 +1,10 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! Finite calculations for strength proportional to the expansion rate.
+/-! Finite calculations for source strength and material clocks.
 The equations of motion and the astronomical inferences are assumptions. -/
 
 set_option autoImplicit false
@@ -102,5 +103,38 @@ theorem noReturn (a b c L M x y : ℝ)
     0 < c := by
   have h : 0 < L := pos_of_mul_pos_right (by rw [← first]; linarith : 0 < x*L) hx.le
   linarith [mul_pos hy (h.trans_le order)]
+
+/-- Convert a step from the drawing to material readings. The same
+mean d used by the clock gives the multiplier p*q/d on the motion.
+Either endpoint can be used for the origin of the velocity term. -/
+theorem oneEdge (p q u v d : ℝ) (hp : 0<p) (hq : 0<q) (hd : 0<d) :
+    (q*v-p*u)/d = (p*q/d*(v-u)+(q-p)/d*(p*u))/p ∧
+    (q*v-p*u)/d = (p*q/d*(v-u)+(q-p)/d*(q*v))/q := by
+  constructor <;> field_simp <;> ring
+
+/-- From left and right link momenta and the change of scale to the
+acceleration read on the middle mark. R is the material radius.
+The coefficient k multiplies the two bare phase increments. -/
+theorem threeMarks (p R m k X L U a b : ℝ) (hp : 0<p) (hR : 0<R)
+    (force : U-L = -k*m*p^2*(X/p)/(R/p)^3) :
+    ((U+b*X)/p-(L+a*X)/p)/p =
+      -k*p^2*m*X/R^3+(b-a)/p^2*X := by
+  rw [show U = L + (-k*m*p^2*(X/p)/(R/p)^3) by linarith [force]]
+  field_simp
+  ring
+
+/-- Held paths of given material duration and separation. -/
+theorem pairPhase (f A B k T R : ℝ) (hf : 0<f) (hR : 0<R) :
+    k*(f*A)*(f*B)*(T/f)/(R/f) = (k*f^2)*A*B*T/R := by
+  field_simp
+
+/-- The sign of the change of the two adjacent fractional increments.
+The new and old ratios are compared by cross multiplication. -/
+theorem twoRatios (p q r : ℝ) (hp : 0<p) (hq : 0<q) (hr : 0<r) :
+    (2*(r-q)/(q+r)-2*(q-p)/(p+q))*(q+r)*(p+q) = 4*(p*r-q^2) := by
+  have h := add_pos hp hq
+  have g := add_pos hq hr
+  field_simp
+  ring
 
 end ExpansionRate
