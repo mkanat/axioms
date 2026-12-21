@@ -6,6 +6,10 @@
 
 ## Research Notes
 
+[How far does one Change go in three ticks?](notes/three_marks.md) ·
+[Why does it travel on a sphere?](notes/how_the_change_spreads.md) ·
+[Can the Observer carry it without drawing a sphere?](notes/carrying_a_change.md)
+
 [What if gravity determines which step is a repeat?](notes/falling_probes.md) ·
 [Can we predict how hard one kilogram pulls?](notes/source_strength.md) ·
 [Light, clocks and orbits](notes/solar_and_laboratory.md) ·

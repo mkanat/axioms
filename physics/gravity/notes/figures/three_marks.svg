@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Where the signal goes after three marks</title>
+  <desc id="description">A single change of step reaches the sphere. A steady source fills the inside. Four spherical layers with equal changes in squared radius receive a quarter each.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="176" y="33" class="heading" text-anchor="middle">Change the step once</text>
+  <text x="521" y="33" class="heading" text-anchor="middle">Keep adding the same change</text>
+  <path d="M349.0 51.0L349.0 298.0" stroke="#d1ddea" stroke-width="1" fill="none"/>
+  <circle cx="176" cy="178" r="115" fill="#fcfdff" stroke="#215c9d" stroke-width="4"/>
+  <circle cx="287.081" cy="207.764" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="275.593" cy="235.5" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="257.317" cy="259.317" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="233.5" cy="277.593" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="205.764" cy="289.081" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="176" cy="293" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="146.236" cy="289.081" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="118.5" cy="277.593" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="94.6827" cy="259.317" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="76.4071" cy="235.5" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="64.9185" cy="207.764" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="61" cy="178" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="64.9185" cy="148.236" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="76.4071" cy="120.5" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="94.6827" cy="96.6827" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="118.5" cy="78.4071" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="146.236" cy="66.9185" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="176" cy="63" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="205.764" cy="66.9185" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="233.5" cy="78.4071" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="257.317" cy="96.6827" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="275.593" cy="120.5" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="287.081" cy="148.236" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <circle cx="291" cy="178" r="3.6" fill="#225d9e" stroke="#fff" stroke-width="0.7"/>
+  <path d="M176.0 178.0L291.0 178.0" stroke="#215c9d" stroke-width="1.8" fill="none"/>
+  <circle cx="176" cy="178" r="4.5" fill="#172f4d" stroke="white" stroke-width="1"/>
+  <text x="232" y="169" class="blue" text-anchor="middle">3</text>
+  <text x="176" y="201" class="bold" text-anchor="middle">source</text>
+  <circle cx="521" cy="178" r="115" fill="#deeeeb" stroke="#197967" stroke-width="1.35"/>
+  <circle cx="521" cy="178" r="99.5929" fill="#aed7cd" stroke="#197967" stroke-width="1.35"/>
+  <circle cx="521" cy="178" r="81.3173" fill="#66b49f" stroke="#197967" stroke-width="1.35"/>
+  <circle cx="521" cy="178" r="57.5" fill="#1f7e6e" stroke="#197967" stroke-width="1.35"/>
+  <path d="M521.0 178.0L636.0 178.0" stroke="#172f4d" stroke-width="1.6" fill="none"/>
+  <path d="M578.5 174.0L578.5 182.0" stroke="#172f4d" stroke-width="1.6" fill="none"/>
+  <path d="M602.3 174.0L602.3 182.0" stroke="#172f4d" stroke-width="1.6" fill="none"/>
+  <path d="M620.6 174.0L620.6 182.0" stroke="#172f4d" stroke-width="1.6" fill="none"/>
+  <path d="M636.0 174.0L636.0 182.0" stroke="#172f4d" stroke-width="1.6" fill="none"/>
+  <circle cx="521" cy="178" r="4.5" fill="#172f4d" stroke="white" stroke-width="1"/>
+  <text x="521" y="207" style="fill:white;font-weight:bold" text-anchor="middle">¼</text>
+  <text x="452" y="182" class="bold" text-anchor="middle">¼</text>
+  <text x="521" y="274" class="bold" text-anchor="middle">¼</text>
+  <text x="521" y="76" class="bold" text-anchor="middle">¼</text>
+  <text x="176" y="330" class="blue" text-anchor="middle">All of the response is at radius 3.</text>
+  <text x="176" y="359" text-anchor="middle">There is none in the interior.</text>
+  <text x="521" y="330" class="green" text-anchor="middle">Each layer gets one quarter.</text>
+  <text x="521" y="359" text-anchor="middle">The outer layers have more volume.</text>
+</svg>

@@ -963,6 +963,33 @@ documents. We stopped there, checked the thirteen authors and article number
 trial force profiles and possible effect of taking amplitudes before averaging
 are our calculations.
 
+## Three marks
+
+[The starting experiment](three_marks.md) · [Proof](how_the_change_spreads.md) ·
+[Finite cases](carrying_a_change.md) · [Checks](checks/three_marks.md)
+
+[Beceanu and Soffer](https://doi.org/10.1093/imrn/rnad127) describe the
+positivity of the free wave response and give the three-dimensional spherical
+kernel. See the abstract and lines 717 and 1139 of `1605.07713.tex` in the
+[source](https://arxiv.org/src/1605.07713).
+[Ivrii's textbook, Section 9.1](https://www.math.toronto.edu/ivrii/PDE-textbook/Chapter9/S9.1.html)
+gives the initial-velocity and initial-displacement solutions in Equations 9.1.8
+and 9.1.9 and the response to a source in Remark 2. We compared these after
+obtaining the three-mark condition. Neither source supplies the proposed scaling
+hypotheses, the derivation from three readings or the gravitational
+interpretation.
+
+For the paper, arXiv and DataCite answered. The original search by arXiv number
+returned no Crossref, INSPIRE-HEP or Scholar record. The source archive supplied
+the text and byline. The
+[journal record](https://academic.oup.com/imrn/article-abstract/2023/20/17911/7204137)
+and
+[Rutgers listing](https://www.researchwithrutgers.org/en/publications/a-positivity-criterion-for-the-wave-equation-and-global-existence/)
+supplied the journal DOI, 2023 issue 20, October and pages 17911–17952. We
+retained the preprint identifier. The experimental comparisons reuse the checked
+inputs for the [gold measurement](ruler_limit.md),
+[rotating wheel](five_gaps.md) and [three receivers](three_receivers.md).
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
