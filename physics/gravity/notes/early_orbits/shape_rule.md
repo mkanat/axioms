@@ -169,6 +169,11 @@ $$
 The loss is an average. The reaction can give energy back during part of an
 orbit. Energy balance permits more than one local step.
 
+[The later calculation](../waves/wave_power.md#what-comes-back-to-the-orbit)
+uses the leading power from the wave equation and accounts for the endpoint
+terms on a single step. It retains the weak loss and leaves the higher
+corrections open.
+
 ## From the step to a period
 
 Direct differentiation gives $|D^3 Q|^2=8M^2(12|v|^2-11\dot r^2)/(3r^4)$. In the

@@ -430,3 +430,133 @@ successive marks could have the same final deflection and a much smaller loss.
 
 [Calculations](../checks/solar_turns.md) ·
 [Data and qualifications](../verification.md#the-cost-of-one-turn)
+
+## What comes back to the orbit?
+
+For two bodies passing one another slowly, we have a way to resolve a turn over
+many marks. Start with the inward pull already proposed. At each mark compute
+how the pair is changing shape. Use that to calculate both the **wave leaving**
+and the **change in motion**. Their energies can have the same sign.
+
+![After step 43 the orbit gains energy while the wave takes energy away. The nearby interaction supplies both.](../figures/returning.svg)
+
+This is an
+[example calculated one mark at a time](../checks/reaction.md#follow-the-pair).
+At step 50 the orbit gains 0.738 in the units of the drawing. The wave carries
+away 1.996. The remaining contribution decreases by 2.734. That third number can
+be computed from the same distances before doing the subtraction.
+
+Think of the third contribution as energy temporarily available in the
+interaction. How we divide the nearby energy between motion and interaction
+depends on which motion Rule we use. The individual curves are predictions
+inside this particular model. The loss over a complete cycle is less sensitive
+to that choice.
+
+### Start the calculation from the present
+
+Use the present separation $x$ and relative motion $v$ ready to repeat. Write
+$M_1,M_2$ for the two strengths in gaps. Put
+
+$$
+M=M_1+M_2,\qquad g=\frac{M_1M_2}{5M}.
+$$
+
+$g$ is $\chi$ times the reduced inertia divided by five, from
+[the wave power](#from-a-source-to-those-two-changes). Below we divide the
+energies and angular momenta by the reduced inertia too.
+
+First construct a trial orbit that conserves energy. For one step from $(x,v)$
+to $(y,w)$ with radii $r,s$ use
+
+$$
+y-x=\frac{v+w}{2},\qquad
+w-v=-\frac{M(x+y)}{rs(r+s)}.
+$$
+
+The average velocity gives the displacement. Why this particular inward change?
+Dot it with the displacement. The numerator then contains $s^2-r^2$ and the
+answer is $M/s-M/r$. The change of kinetic energy exactly cancels the change of
+potential energy. This is the
+[known conservative step](../verification.md#loss-over-a-resolved-turn). It is
+symmetric under reversal, so we can draw it in either direction.
+
+Use it twice backwards and three times forwards from the same present. Together
+with the starting position we have **six trial positions**. These are arithmetic
+on a present state. We don't ask what actually happened before or what will
+happen next.
+
+### A Rule for how much to turn
+
+For a trial position $x_j$ form the table of squared projections with the
+direction-independent part removed,
+
+$$
+Q_j=x_jx_j^{\mathsf T}-\tfrac13 |x_j|^2 I.
+$$
+
+Let $U_j=Q_{j+1}-Q_j$. Use $\delta A_j=A_{j+1}-2A_j+A_{j-1}$ to compare each
+entry to its two neighbors. Put $S=\delta U$ and $T=\delta S$. The proposed
+change on the **actual** step starting at zero is
+
+$$
+\boxed{y-x=\frac{v+w}{2},\qquad
+w-v=-\frac{M(x+y)}{rs(r+s)}-g\,T_0(x+y).}
+$$
+
+We have added a response to the change in the outgoing wave. The six positions
+supply just enough entries to calculate it. The
+[finite procedure](../checks/reaction.md#use-only-five-length-readings) solves
+for the new step in a weak encounter. It asks for the lengths of $x$, $v$ and
+$x+v$ and the two strengths. The answer is a rational combination of $x$ and
+$v$. As always, supplying the strengths is still a problem.
+
+Why take the difference twice? The wave calculation gives a loss $g|S_0|^2$. The
+extra term in the motion gives work $-g\,U_0:T_0$ to first order. Expand the two
+differences. With
+
+$$
+C_j=g(U_{j-1}:S_j-U_j:S_{j-1}),\qquad
+E=\tfrac12 |v|^2-M/r,
+$$
+
+we get the balance for a **single step**,
+
+$$
+\boxed{\Delta(E+C)=-g|S_0|^2}
+$$
+
+to first order in the added response. $C$ gives the third curve in the drawing.
+There is also a
+[balance of angular momentum](../checks/reaction.md#two-balances). A simple
+[test with two increments](../checks/reaction.md#why-use-these-five-coefficients)
+fixes the coefficients in $T$ if we require a symmetric linear calculation with
+the same work on every finite sequence.
+
+### What do the pulsars distinguish?
+
+The leading prediction for how fast the orbit shrinks
+[worked well for the Double Pulsar](../early_orbits/orbit_and_shape.md). Now use
+the measured shrinkage to predict how fast the orbit becomes more circular. This
+tests the relation between the two losses. The masses, $\chi$ and the tick
+duration cancel.
+
+| Binary                                                    | Predicted change in eccentricity per second | Fitted change per second |
+| --------------------------------------------------------- | ------------------------------------------: | -----------------------: |
+| [Double Pulsar](https://arxiv.org/pdf/2112.06795#page=20) |                       $-1.27\times10^{-17}$ |  $(3\pm6)\times10^{-16}$ |
+| [Hulse–Taylor](https://arxiv.org/abs/1606.02744)          |                       $-1.80\times10^{-17}$ |  $(6\pm7)\times10^{-16}$ |
+
+Neither timing fit resolves so small a change. The viewing geometry can also
+change the fitted eccentricity, especially for the second pair.
+[Even keeping the angular momentum fixed](../checks/reaction.md#what-happens-to-the-eccentricity)
+would give changes within two quoted uncertainties here, given the measured
+period changes.
+
+This construction applies to a slow, weak orbit whose shape changes little over
+the travel time of light across it. The smooth limit of the added motion is the
+familiar Burke–Thorne reaction. We knew that result. The argument here is about
+what can be calculated **at a mark**. It supplies neither the microscopic forces
+during an electron collision nor the corrections needed in a
+[rapid inspiral](../early_orbits/two_doublings.md).
+
+[Derivation and checks](../checks/reaction.md) ·
+[Source comparisons](../verification.md#loss-over-a-resolved-turn)

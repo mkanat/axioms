@@ -18,6 +18,8 @@ proposal.
 ## How much the pair loses
 
 [Wave power](wave_power.md) relates a loss of motion to the size of a wave.
+[One step at a time](wave_power.md#what-comes-back-to-the-orbit) explains why
+the motion can gain energy even while a wave leaves.
 [The measured amplitude](strength_of_a_wave.md) checks it using the pitch change
 in the recording.
 

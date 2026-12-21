@@ -1704,6 +1704,50 @@ We checked titles and bylines of the three indexed papers against the
 manuscripts. The [bibliography](references.bib) uses the published records.
 Lookups used INSPIRE, arXiv, DataCite and Crossref. Scholar returned no result.
 
+## Loss over a resolved turn
+
+[One step](waves/wave_power.md#what-comes-back-to-the-orbit) ·
+[Checks](checks/reaction.md)
+
+- [Wan, Bihlo and Nave](https://arxiv.org/abs/2106.06641),
+  [source](https://arxiv.org/src/2106.06641v1) `CM-ManyBody.tex`, lines 231–241,
+  248–258 and 407. The unperturbed midpoint step for the inverse square is the
+  relative motion in the two-body specialization of the Greenspan–Labudde
+  scheme. The radiation term is a separate proposal.
+- [Blanchet, Faye and Trestini](https://arxiv.org/abs/2407.18295v2),
+  [source](https://arxiv.org/src/2407.18295v2) `BFT_2024_v2.tex`, lines
+  1057–1080 and 1177–1191. We compare the leading energy and angular momentum
+  fluxes and the work in the illustrative example. For the smooth reaction
+  itself see also [the earlier comparison](#the-turn-and-shrinkage-of-an-orbit).
+- A sign needs care in
+  [v2, page 17](https://arxiv.org/pdf/2407.18295v2#page=17). Take Eq. (5.5) with
+  the displayed Newtonian mechanical energy and **add** a correction as in
+  (5.6). Up to the common positive factor, its derivative has to be
+  $Q':Q^{(5)}-|Q'''|^2$. The bracket printed in (5.7) differentiates to the
+  negative of that expression. We use the sign from
+  [direct multiplication](checks/reaction.md#two-balances). This check concerns
+  only the example at leading order. The paper's higher-order treatment uses a
+  more general split.
+- [Kramer et al.](https://arxiv.org/pdf/2112.06795v2#page=20), Table IV,
+  [source](https://arxiv.org/src/2112.06795v2) `strong_field_tests_0737.tex`
+  lines 990–1004 and 1117–1141. Use the period, timing eccentricity and its
+  fitted change. Take the period change attributed to waves after their external
+  and mass-loss corrections.
+- [Weisberg and Huang](https://arxiv.org/abs/1606.02744),
+  [source](https://arxiv.org/src/1606.02744v1) `ms-accept.tex` lines 376–377,
+  515–523, 563–573 and 810–832. We use their estimate of intrinsic period change
+  with its Galactic correction. The number $-2.9\times10^{-17}$ per second in
+  the discussion is **fractional**, $\dot e/e$. Multiplying by their
+  eccentricity gives the comparison with the absolute derivative in the timing
+  table. The authors expect a contribution from the changing geometry of the
+  beam.
+
+We checked the three new [bibliographic entries](references.bib) against the
+titles and bylines. Lookups used arXiv, Crossref, DataCite and INSPIRE. Scholar
+was silent for all three. INSPIRE was also silent for Wan et al. The finite
+differences, numerical trials and conditional prediction from period change are
+our calculations.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
