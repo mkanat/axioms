@@ -1346,7 +1346,7 @@ The five Common Notions of \hyperref[ref-euclid]{Euclid} hold for these magnitud
   If \(F\subseteq E\) and \(m(E\setminus F)>0\), then \(m(F)<m(E)\). In a \(d\)-dimensional space this holds for every compact proper subset of a convex figure with nonempty interior.
 \end{enumerate}
 
-\textbf{Segment form (T3 and T5).} Here are the five statements for the segments in paper §48. In statements 2, 3 and 5 assume \(B\) is between \(A\) and \(C\). In 2 and 3 also assume \(E\) is between \(D\) and \(F\).
+\textbf{Segment form (T3 and T5).} In statements 2, 3 and 5 assume \(A,B,C\) are distinct points with \(B\) between \(A\) and \(C\). In 2 and 3 also assume \(D,E,F\) are distinct points with \(E\) between \(D\) and \(F\).
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1366,11 +1366,13 @@ The five Common Notions of \hyperref[ref-euclid]{Euclid} hold for these magnitud
 \subsubsection*{33.2 Proof of the segment form of the Common Notions (T3 and T5)}\label{proof-of-the-segment-form-of-the-common-notions-t3-and-t5}
 \addcontentsline{toc}{subsubsection}{33.2 Proof of the segment form of the Common Notions (T3 and T5)}
 
-By §28, even comparisons of disjoint pairs agree with the ordering of distances in one representation. Transitivity of equality in that ordering gives 1.
+By §28, even comparisons of disjoint pairs agree with the ordering of distances in one representation. Transitivity of equality in that ordering gives 1. On the ruler in paper §48.1, the common length is \(BC\). Both \(AB\) and \(CD\) equal \(BC\), so \(AB=CD\).
 
 By §32, \(AC = AB + BC\) and \(DF = DE + EF\). Given \(AB = DE\), substitution gives \(AC = DF\) from \(BC = EF\) (2), and cancellation of the common first length gives \(BC = EF\) from \(AC = DF\) (3). The sums occur only in the proof. The hypotheses and conclusions concern betweenness and equalities of existing lengths.
 
-For 4, if an isometry \(g\) takes the endpoint marks \(x,y\) to \(u,v\), then \(d(x,y) = d(g(x),g(y)) = d(u,v)\). Take the identity when the marks already coincide. For 5, injectivity on individual Entities (§26) makes both \(AB\) and \(BC\) positive. Each is therefore strictly less than their sum \(AC\).
+For 4, if an isometry \(g\) takes the endpoint marks \(x,y\) to \(u,v\), then \(d(x,y) = d(g(x),g(y)) = d(u,v)\). In paper §48.4 the mark of \(B\) coincides with the mark of the Collection \((A,C)\) by the midpoint test in §33. The identity isometry suffices.
+
+For 5, betweenness gives \(AC=AB+BC\) by §32. Injectivity on individual Entities (§26) makes both \(AB\) and \(BC\) positive. Each is therefore strictly less than \(AC\).
 
 \subsubsection*{33.3 Proof that the vertices determine the magnitude (T1 and T3)}\label{proof-that-the-vertices-determine-the-magnitude-t1-and-t3}
 \addcontentsline{toc}{subsubsection}{33.3 Proof that the vertices determine the magnitude (T1 and T3)}
@@ -1384,7 +1386,7 @@ For \(d+1\) affinely independent marks, the hull is a closed \(d\)-simplex. \hyp
 
 Return to the first list in §33.1, with \(m=m_d\). Equality of real numbers gives 1. For 2, the overlap condition in §33.1 gives \(m(E\cup F)=m(E)+m(F)\), and likewise for \(G,H\). Substituting the two equalities gives equal totals. For 3, the disjoint union of \(F\) and \(E\setminus F\) is \(E\). Thus \(m(E\setminus F)=m(E)-m(F)\), and the same subtraction gives \(m(G\setminus H)\). Finiteness permits cancellation. The isometry invariance used in §33.3 gives 4, including the identity isometry. For 5, the same disjoint union gives a strict inequality when the remainder has positive measure.
 
-A set of finite \(k\)-dimensional measure has measure zero in every higher dimension (\hyperref[ref-mathlib-volume]{Wang}). A point has finite measure in dimension zero and a segment in dimension one. Thus the shared side in paper §48.2 contributes no area, and omitting one corner in paper §48.5 leaves the volume unchanged.
+A set of finite \(k\)-dimensional measure has measure zero in every higher dimension (\hyperref[ref-mathlib-volume]{Wang}). A point has finite measure in dimension zero and a segment in dimension one. In paper §48.2 the segments \(AB\) and \(BC\) share only \(B\), which contributes no length. Removing \(AB\) from \(AC\) in paper §48.3 removes \(B\) too, but the remainder still has length \(BC\). Likewise a shared side contributes no area, and removing a single corner from a cube leaves its volume unchanged.
 
 For the geometric assertion in 5, work in dimension \(d\). Every point of a convex figure \(E\) with nonempty interior lies in the closure of its interior. Indeed, join it to an interior point. A ball about the latter scales to a ball inside \(E\) at each intermediate point. If a compact proper subset \(F\) contained the entire interior, closedness would therefore give \(E\subseteq F\). So the interior of \(E\) outside \(F\) is a nonempty open set. It has positive \(d\)-dimensional measure, proving the strict inequality.
 

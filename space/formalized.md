@@ -1770,9 +1770,9 @@ $m=m_d$ and let $E,F,G,H$ be measurable figures of finite measure.
    $d$-dimensional space this holds for every compact proper subset of a convex
    figure with nonempty interior.
 
-**Segment form (T3 and T5).** Here are the five statements for the segments in
-paper §48. In statements 2, 3 and 5 assume $B$ is between $A$ and $C$. In 2 and
-3 also assume $E$ is between $D$ and $F$.
+**Segment form (T3 and T5).** In statements 2, 3 and 5 assume $A,B,C$ are
+distinct points with $B$ between $A$ and $C$. In 2 and 3 also assume $D,E,F$ are
+distinct points with $E$ between $D$ and $F$.
 
 1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
 2. If $AB = DE$ and $BC = EF$, then $AC = DF$.
@@ -1784,7 +1784,9 @@ paper §48. In statements 2, 3 and 5 assume $B$ is between $A$ and $C$. In 2 and
 #### 33.2 Proof of the segment form of the Common Notions (T3 and T5)
 
 By §28, even comparisons of disjoint pairs agree with the ordering of distances
-in one representation. Transitivity of equality in that ordering gives 1.
+in one representation. Transitivity of equality in that ordering gives 1. On the
+ruler in paper §48.1, the common length is $BC$. Both $AB$ and $CD$ equal $BC$,
+so $AB=CD$.
 
 By §32, $AC = AB + BC$ and $DF = DE + EF$. Given $AB = DE$, substitution gives
 $AC = DF$ from $BC = EF$ (2), and cancellation of the common first length gives
@@ -1792,9 +1794,13 @@ $BC = EF$ from $AC = DF$ (3). The sums occur only in the proof. The hypotheses
 and conclusions concern betweenness and equalities of existing lengths.
 
 For 4, if an isometry $g$ takes the endpoint marks $x,y$ to $u,v$, then
-$d(x,y) = d(g(x),g(y)) = d(u,v)$. Take the identity when the marks already
-coincide. For 5, injectivity on individual Entities (§26) makes both $AB$ and
-$BC$ positive. Each is therefore strictly less than their sum $AC$.
+$d(x,y) = d(g(x),g(y)) = d(u,v)$. In paper §48.4 the mark of $B$ coincides with
+the mark of the Collection $(A,C)$ by the midpoint test in §33. The identity
+isometry suffices.
+
+For 5, betweenness gives $AC=AB+BC$ by §32. Injectivity on individual Entities
+(§26) makes both $AB$ and $BC$ positive. Each is therefore strictly less than
+$AC$.
 
 #### 33.3 Proof that the vertices determine the magnitude (T1 and T3)
 
@@ -1824,9 +1830,11 @@ inequality when the remainder has positive measure.
 
 A set of finite $k$-dimensional measure has measure zero in every higher
 dimension ([Wang](#ref-mathlib-volume)). A point has finite measure in dimension
-zero and a segment in dimension one. Thus the shared side in paper §48.2
-contributes no area, and omitting one corner in paper §48.5 leaves the volume
-unchanged.
+zero and a segment in dimension one. In paper §48.2 the segments $AB$ and $BC$
+share only $B$, which contributes no length. Removing $AB$ from $AC$ in paper
+§48.3 removes $B$ too, but the remainder still has length $BC$. Likewise a
+shared side contributes no area, and removing a single corner from a cube leaves
+its volume unchanged.
 
 For the geometric assertion in 5, work in dimension $d$. Every point of a convex
 figure $E$ with nonempty interior lies in the closure of its interior. Indeed,

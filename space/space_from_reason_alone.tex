@@ -2176,42 +2176,52 @@ What causes the theorem to guarantee that? Well, if two points occupied the same
 \subsection*{48. Euclid's Common Notions}\label{euclids-common-notions}
 \addcontentsline{toc}{subsection}{48. Euclid's Common Notions}
 
-\emph{Note: From here on, Part V is written by GPT-6.3 Astra and has not been edited.}
+At the beginning of Book I of the \emph{Elements}, Euclid gives us five \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#ref-euclid}{Common Notions}. Surprisingly, we can derive \emph{all} of them as theorems from our axioms.
 
-At the beginning of Book I of the \emph{Elements}, Euclid gives us five \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#ref-euclid}{Common Notions}. How many of those do we have to take as axioms?
-
-Let's say I've drawn the square in Figure 20. Once I've decided what to use as my unit of length, do I get to make a separate decision about the \emph{area} of that square?
-
-No.~Remember \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1}. If two drawings give us the same complete set of answers, we can turn one around or flip it over, but once we've agreed on a unit, we can't change its size or shape. So we have to agree on the area of the square, too. The same goes for the volume of a cube, and we could keep going in as many dimensions as we like.
-
-So let's see how the five Common Notions work. I'll use lengths for the examples. We could just as well compare two areas, or two volumes.
+In the examples below we talk about the concept of ``lengths,'' but we could compare two areas or volumes instead, too and it would all still work.
 
 \subsubsection*{48.1 Two Things Equal to the Same Thing Are Equal to Each Other}\label{two-things-equal-to-the-same-thing-are-equal-to-each-other}
 \addcontentsline{toc}{subsubsection}{48.1 Two Things Equal to the Same Thing Are Equal to Each Other}
 
-Remember when we first extended our ruler in Figure 12? We already knew that \(AB = BC\). Then we made \(CP = BC\). So \(AB = CP\), even though those two parts of the ruler don't have a single point in common. By \hyperref[ordering]{\color{black}Section 41}, all three lengths are tied in the same ordering.
+Let's put four points A, B, C, and D on our ruler from \hyperref[the-one-dimensional-ruler-extending-and-subdividing-the-1d-line]{\color{black}Section 13}. Suppose the first and last parts are each as long as the middle one. That is, \(AB = BC\) and \(CD = BC\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions_ruler.pdf}
+\captionof*{figure}{Figure 77: Each blue segment is as long as the green one.}
+\end{minipage}\end{center}
+
+Per our Ordering rule (\hyperref[ordering]{\color{black}Section 41}) \(AB = CD\), even though those two parts of the ruler don't have a single point in common.
 
 \subsubsection*{48.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
 \addcontentsline{toc}{subsubsection}{48.2 If We Add Equals to Equals, the Wholes Are Equal}
 
-Let's put B between A and C, and E between D and F, as in Figure 78. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
+Let's draw two blue lines of equal length, one directly above the other. So \(AB = DE\).
 
-No.~We know from \hyperref[the-triangle-inequality]{\color{black}Section 46} that going from A to C by way of B takes us exactly as far as going straight from A to C. The same goes for D, E, and F. We've gone just as far on each step, so \(AC = DF\).
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions_blue.pdf}
+\captionof*{figure}{Figure 78: Two blue lines of equal length.}
+\end{minipage}\end{center}
+
+Now extend each line to the right by the same amount.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions.pdf}
-\captionof*{figure}{Figure 78: Equal parts give us equal wholes. What if we start with the
-wholes?}
+\captionof*{figure}{Figure 79: The dotted lines show where the ends of the blue and green
+parts line up.}
 \end{minipage}\end{center}
 
-Notice that the two parts of the top line share B. Did we count anything twice? No.~A point has no length. In the same way, two squares can share a side when we add their areas, because a line has no area.
+The green parts are the extensions, and you can see that \(BC = EF\).
+
+The Euclidean Representation Theorem (which does \emph{not} assume any of Euclid's Common Notions) means that C and F, B and E, and A and D all have to line up, as long as we line up A and D and then draw the two lines in parallel.
+
+So the two whole lines are the same length, \(AC = DF\).
 
 \subsubsection*{48.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
 \addcontentsline{toc}{subsubsection}{48.3 If We Subtract Equals from Equals, the Remainders Are Equal}
 
-This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 78. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
+Given the drawings above in Figure 79, this is pretty obvious. Delete the blue lines and the green lines are still equal to each other.
 
-Did we ever have to give the Observer the ability to add or subtract? All we asked it to do was put one point between two others and say which lengths were equal.
+What's interesting is that we never gave the Observer the ability to add or subtract. All we had to do to get ``addition'' and ``subtraction'' of lengths was create Similarity relationships that put one point between two others and said which lengths were equal.
 
 \subsubsection*{48.4 Things That Coincide Are Equal}\label{things-that-coincide-are-equal}
 \addcontentsline{toc}{subsubsection}{48.4 Things That Coincide Are Equal}
@@ -2220,19 +2230,17 @@ Let's go back to our first straight line, with B halfway between A and C. Draw a
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coincident_segments.pdf}
-\captionof*{figure}{Figure 79: B and the mark for \((A,C)\) are in exactly the same place.}
+\captionof*{figure}{Figure 80: B and the mark for \((A,C)\) are in exactly the same place.}
 \end{minipage}\end{center}
 
-You just drew right over the first line, all the way from one end to the other. How could the two lengths differ?
+As you can see, the two lengths can't differ. Once again, our Euclidean Representation Theorem guarantees this without us ever having to assume it.
 
 \subsubsection*{48.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
 \addcontentsline{toc}{subsubsection}{48.5 The Whole Is Greater Than the Part}
 
-Look at Figure 78 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 47}). So \(AB < AC\), and going the other way, \(BC < AC\).
+Look at Figure 79 again. \(AB\) can't be as long as \(AC\).
 
-What if we're talking about volume? Cut a corner off a cube. However small the piece you cut off, as long as it has some volume, what's left has less volume than the whole cube. If all you left out was the \emph{point} at the corner, how much volume would you have left out? None at all!
-
-So how many of the five did we have to take as axioms? None of them.
+We know the two lines form a ``whole'' (a single line, in this case) because of Betweenness (\hyperref[betweenness]{\color{black}Section 44}). Thus, \(AB = AC\) would put B in the same place as C, which we already know is forbidden by Non-Coincidence (\hyperref[non-coincidence]{\color{black}Section 47}). So \(AB < AC\), and going the other way, \(BC < AC\).
 
 \section*{Part VI. Acknowledgements}\label{part-vi.-acknowledgements}
 \addcontentsline{toc}{section}{Part VI. Acknowledgements}

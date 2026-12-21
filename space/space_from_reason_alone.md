@@ -2449,59 +2449,59 @@ Separation ([Section 32]).
 
 ### 48. Euclid's Common Notions
 
-_Note: From here on, Part V is written by GPT-6.3 Astra and has not been
-edited._
-
 At the beginning of Book I of the _Elements_, Euclid gives us five
-[Common Notions](formalized.md#ref-euclid). How many of those do we have to take
-as axioms?
+[Common Notions](formalized.md#ref-euclid). Surprisingly, we can derive _all_ of
+them as theorems from our axioms.
 
-Let's say I've drawn the square in Figure 20. Once I've decided what to use as
-my unit of length, do I get to make a separate decision about the _area_ of that
-square?
-
-No. Remember [Section 37.1]. If two drawings give us the same complete set of
-answers, we can turn one around or flip it over, but once we've agreed on a
-unit, we can't change its size or shape. So we have to agree on the area of the
-square, too. The same goes for the volume of a cube, and we could keep going in
-as many dimensions as we like.
-
-So let's see how the five Common Notions work. I'll use lengths for the
-examples. We could just as well compare two areas, or two volumes.
+In the examples below we talk about the concept of "lengths," but we could
+compare two areas or volumes instead, too and it would all still work.
 
 #### 48.1 Two Things Equal to the Same Thing Are Equal to Each Other
 
-Remember when we first extended our ruler in Figure 12? We already knew that
-$AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
-the ruler don't have a single point in common. By [Section 41], all three
-lengths are tied in the same ordering.
+Let's put four points A, B, C, and D on our ruler from [Section 13]. Suppose the
+first and last parts are each as long as the middle one. That is, $AB = BC$ and
+$CD = BC$.
+
+![A, B, C, and D lie in order on a straight line. The blue segments AB and CD and the green segment BC have matching tick marks.](figures/common_notions_ruler.svg)
+
+_Figure 77: Each blue segment is as long as the green one._
+
+Per our Ordering rule ([Section 41]) $AB = CD$, even though those two parts of
+the ruler don't have a single point in common.
 
 #### 48.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 78. Suppose I
-tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
+Let's draw two blue lines of equal length, one directly above the other. So
+$AB = DE$.
 
-No. We know from [Section 46] that going from A to C by way of B takes us
-exactly as far as going straight from A to C. The same goes for D, E, and F.
-We've gone just as far on each step, so $AC = DF$.
+![The blue segments AB and DE have matching tick marks. A is directly above D, and B is directly above E.](figures/common_notions_blue.svg)
+
+_Figure 78: Two blue lines of equal length._
+
+Now extend each line to the right by the same amount.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 78: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 79: The dotted lines show where the ends of the blue and green parts
+line up._
 
-Notice that the two parts of the top line share B. Did we count anything twice?
-No. A point has no length. In the same way, two squares can share a side when we
-add their areas, because a line has no area.
+The green parts are the extensions, and you can see that $BC = EF$.
+
+The Euclidean Representation Theorem (which does _not_ assume any of Euclid's
+Common Notions) means that C and F, B and E, and A and D all have to line up, as
+long as we line up A and D and then draw the two lines in parallel.
+
+So the two whole lines are the same length, $AC = DF$.
 
 #### 48.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
-This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 78. We've covered up exactly the same amount of each line,
-so what's left must be the same length. That is, $BC = EF$.
+Given the drawings above in Figure 79, this is pretty obvious. Delete the blue
+lines and the green lines are still equal to each other.
 
-Did we ever have to give the Observer the ability to add or subtract? All we
-asked it to do was put one point between two others and say which lengths were
-equal.
+What's interesting is that we never gave the Observer the ability to add or
+subtract. All we had to do to get "addition" and "subtraction" of lengths was
+create Similarity relationships that put one point between two others and said
+which lengths were equal.
 
 #### 48.4 Things That Coincide Are Equal
 
@@ -2510,24 +2510,19 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 79: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 80: B and the mark for $(A,C)$ are in exactly the same place._
 
-You just drew right over the first line, all the way from one end to the other.
-How could the two lengths differ?
+As you can see, the two lengths can't differ. Once again, our Euclidean
+Representation Theorem guarantees this without us ever having to assume it.
 
 #### 48.5 The Whole Is Greater Than the Part
 
-Look at Figure 78 again. Could $AB$ be as long as $AC$? Only if we had nothing
-left to go when we got to B. But B and C are two different points, so they can't
-be in the same place ([Section 47]). So $AB < AC$, and going the other way,
-$BC < AC$.
+Look at Figure 79 again. $AB$ can't be as long as $AC$.
 
-What if we're talking about volume? Cut a corner off a cube. However small the
-piece you cut off, as long as it has some volume, what's left has less volume
-than the whole cube. If all you left out was the _point_ at the corner, how much
-volume would you have left out? None at all!
-
-So how many of the five did we have to take as axioms? None of them.
+We know the two lines form a "whole" (a single line, in this case) because of
+Betweenness ([Section 44]). Thus, $AB = AC$ would put B in the same place as C,
+which we already know is forbidden by Non-Coincidence ([Section 47]). So
+$AB < AC$, and going the other way, $BC < AC$.
 
 ## Part VI. Acknowledgements
 
@@ -2648,6 +2643,5 @@ haven't decided in advance that T is on the line.
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness
 [Section 44]: #44-betweenness
-[Section 46]: #46-the-triangle-inequality
 [Section 47]: #47-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

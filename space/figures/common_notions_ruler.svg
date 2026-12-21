@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="64" viewBox="0 0 520 64"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Three equal lengths on a ruler</title>
+  <desc id="desc">The blue segments AB and CD each have the same length as
+    the green segment BC. A single tick marks each of the three segments.</desc>
+  <style>
+    text { font: 600 18px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; }
+    circle { stroke: white; stroke-width: 1.5; }
+  </style>
+  <rect width="520" height="64" fill="white"/>
+  <path d="M32 41H184M336 41H488" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M184 41H336" stroke="#0f766e" stroke-width="4"/>
+  <g fill="#111827">
+    <path d="M105 49l6 -16M257 49l6 -16M409 49l6 -16" stroke="#111827" stroke-width="2"/>
+    <circle cx="32" cy="41" r="5.5"/><circle cx="184" cy="41" r="5.5"/>
+    <circle cx="336" cy="41" r="5.5"/><circle cx="488" cy="41" r="5.5"/>
+    <text x="32" y="24">A</text><text x="184" y="24">B</text>
+    <text x="336" y="24">C</text><text x="488" y="24">D</text>
+  </g>
+</svg>
