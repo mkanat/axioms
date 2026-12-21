@@ -349,4 +349,89 @@ works independently of this guess.
 
 [Reproduce the two calibrations](../checks/supernovae.md#run-the-electron-relation-backward)
 
+## Count electrons instead of measuring the size of the universe
+
+When the same material moves apart, a count can stay the same. Let $N$ count all
+ordinary electrons, bound and free, in the present universe. Assume that this is
+a finite count we can make, that the population is stable and that in our weak
+regime source strength is proportional to inertia. Atoms can have different
+contents.
+
+At the same distance, compare the gravitational attraction of a proton and an
+electron with their electrical attraction. Call the ratio $g$. Try one new Rule,
+
+$$
+\boxed{Ng^2=1.}
+$$
+
+In a drawing, $N$ equal perpendicular contributions of length $g$ would give a
+unit diagonal. Nothing in the space paper says that electrons make such
+contributions. We are testing a choice of normalization inspired by
+[an old observation about large numbers](https://arxiv.org/abs/gr-qc/0405002).
+The equality and the choice of what to count are ours.
+
+This is a genuine prediction **given the count**. One can compare $g$ to a
+positive rational trial value by squaring and counting. In laboratory units it
+would mean
+
+$$
+G_{\mathrm{count}}=\frac{\alpha\hbar c}{m_p m_e\sqrt N}.
+$$
+
+The charges and inertias are still inputs from matter physics. We don't have a
+derivation of them from Entity counts.
+
+### Could there be that few electrons?
+
+Use laboratory gravity only to ask what count would be needed. The answer is
+$5.147\times10^{78}$. Give the proposal room and allow up to $5.5\times10^{78}$.
+At that upper limit it would still give $G=6.46\times10^{-11}$ in SI units. More
+electrons mean weaker gravity.
+
+A pulse of radio waves can give us a different way to count. When the pulse
+travels through ionized material, its lower frequencies arrive later. The
+difference measures a weighted column of free electrons. If distant pulses
+encounter more electrons on the way here, we can try to infer the mean density.
+Combine that with a minimum volume. We don't need a cosmic mass density computed
+from $G$.
+
+The hard part is knowing **where the electrons are**. Gas near the source can
+cause the very same delay. We compared a distant pulse with a nearby one, giving
+the nearby source credit for every electron along its path. At the distant end
+we allowed for a large contribution from our Galaxy. The test asks how often the
+remaining difference could be so large if the two sources themselves came from
+comparable environments.
+
+### What happened?
+
+We
+[fixed the test](https://github.com/mkanat/axioms/blob/278c0d9efa291e258f701b12b66034f7d7cd44a4/physics/gravity/notes/checks/burst_count.py)
+before reading the [December table](https://arxiv.org/abs/2612.16024). After
+checking which sources were new and which distances had spectroscopy, we used 76
+sightlines. The cutoff was 20. Under the stated assumptions the chance of
+crossing it at any point is at most one in twenty.
+
+| Comparison                                          | Highest score |
+| --------------------------------------------------- | ------------: |
+| All 38 pairs by distance                            |         174.6 |
+| Omit two disputed associations                      |         131.5 |
+| Let typical host columns grow as $1+z$              |          84.6 |
+| Let them grow as $(1+z)^2$                          |          16.9 |
+| Pair only within the same first reference, 28 pairs |           6.4 |
+
+**Drop this count with the original assumptions.** The pooled test first crossed
+at pair 10. Its score later fell to 0.89. The rule for stopping matters. We
+report the other rows to show the dependence on our choices. Matching within
+references loses both pairs and distance range. The lower score doesn't
+establish that the original comparison was biased.
+
+We have **no unconditional lower bound on the total** from this argument. The
+result depends on the volume, the selected directions representing the
+intervening gas, the host populations and the assignments of distances. In
+particular, a column at the source can be exchanged for a column elsewhere
+without changing the frequency delays. The data don't settle a Rule that counts
+some other kind of Entity.
+
+[Inputs, proof and sensitivity tests](../checks/supernovae.md#how-many-electrons-fit-the-radio-data)
+
 [Calculations](../checks/field_tests.py) · [Source checks](../verification.md)

@@ -1485,6 +1485,44 @@ INSPIRE and DataCite and read the authors' preprint.
 [Jang et al.](https://arxiv.org/abs/2612.05933) supply its red-giant distances.
 Count this result once.
 
+## Counting electrons
+
+For
+[the strength hypothesis](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
+see [Peng](https://arxiv.org/abs/gr-qc/0405002), `manuscript.tex` lines 59–66,
+for the historical orders of magnitude.
+[CODATA](https://arxiv.org/abs/2409.03787), `submission.tex` lines 6293, 6329,
+6348 and 6419, gives the conversion inputs. The
+[executable test and sensitivity checks](checks/supernovae.md#how-many-electrons-fit-the-radio-data)
+keep the original scoring procedure separate from subsequent sample decisions.
+
+| Source                                                                                                                                           | What we checked in the text                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Macquart](https://arxiv.org/abs/2005.13161), [Connor](https://arxiv.org/abs/2409.16952)                                                         | `CosmicDMarxiv.tex` line 319 and `main.tex` lines 252, 478–485, 1076 and 1123. Dispersion weights, Galactic subtraction choices and exploratory file.                                                                              |
+| [Caleb](https://doi.org/10.1126/science.adz2675), [Lei](https://arxiv.org/abs/2612.16024)                                                        | `science_template.tex` lines 68 and 107 for the withheld distant burst. Lei's `main.tex` lines 67, 140–153 and 465–619 for exclusions, Galactic model and every candidate row.                                                     |
+| [Wang et al.](https://arxiv.org/abs/2611.25312), [Ocker and Cordes](https://arxiv.org/abs/2602.11838), [Zhuge](https://arxiv.org/abs/2508.05161) | `SM_data.tex` lines 92–114 and 122–303, NE2025 and the alternate model columns in `main_final.tex` from line 597.                                                                                                                  |
+| [CHIME/FRB](https://arxiv.org/abs/2502.11217), [Jia](https://arxiv.org/abs/2510.09463)                                                           | `main.tex` lines 478 and 531, `sample_full.tex`, `sample_gold.tex`, `redshifts_table.tex` and `gdmhost3.tex` line 321 for the two repeated sightlines and seven insecure host assignments.                                         |
+| [Law](https://arxiv.org/abs/2007.02155), [Wang and Fang](https://arxiv.org/abs/2611.31805)                                                       | `main.tex` line 327 describes photometric redshifts. `sample701.tex` lines 761, 831, 841 and 845 repeat catalog values. Repetition alone cannot verify a spectrum.                                                                 |
+| [Keane](https://arxiv.org/abs/1602.07477), [Williams and Berger](https://arxiv.org/abs/1602.08434), [Hanmer](https://arxiv.org/abs/2502.10153)   | `paper.tex` lines 474–481 for the proposed galaxy, the Williams abstract on variability and `Text.tex` lines 153, 266 and 504 on the close pair.                                                                                   |
+| [Pastor-Marazuela](https://arxiv.org/abs/2507.05982), [Dong](https://arxiv.org/abs/2609.28629), [Dial](https://arxiv.org/abs/2607.00505)         | `main.tex` line 183, `main_reorg.tex` lines 115 and 155, `Sections/Section2.tex` line 170. MeerKAT spectra, dwarf selection and a repeating source.                                                                                |
+| [Hussaini](https://arxiv.org/abs/2506.04186), [Verdi](https://arxiv.org/abs/2609.30616)                                                          | `main.tex` line 122 and the two foreground statistics, `verdi2025.tex` line 333 for the host and scattering correlation. Evidence for intervening gas and varied environments, with no absolute limit on the gas near each source. |
+
+Seven uncertain redshifts are present in
+[release v2.3](https://raw.githubusercontent.com/FRBs/FRB/v2.3/frb/data/FRBs/FRBs_base.csv)
+but those associations are absent from the CHIME spectroscopy table. The
+[updated catalog](https://raw.githubusercontent.com/FRBs/FRB/95501a20e566fbeeb0638861e3ead16ddae9eeb9/frb/data/FRBs/FRBs_base.csv)
+leaves those redshifts blank. For the eighth, 20181119A, we couldn't verify the
+reported association from the cited release. The first version of the test left
+these eligibility decisions to inspection of the sources.
+
+We checked arXiv files and the available INSPIRE, Crossref and DataCite records.
+Scholar returned no records. We corrected the order of Peng's name, the CHIME
+collaboration byline, the preprint author lists and issue dates. For Caleb, the
+final title, year and byline in
+[Crossref](https://api.crossref.org/works/10.1126/science.adz2675) and
+[the indexed article](https://pubmed.ncbi.nlm.nih.gov/42848911/) differ from the
+entries for the preprint. We used the November 2026 issue.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

@@ -22,6 +22,10 @@ give identical results in one direction.
 
 ## What does counting buy us?
 
+[One count for the whole universe](source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
+uses a radio pulse to test a proposed ratio of gravitational and electrical
+attraction. The result turns on how much gas is near the source.
+
 [Recoil](inertia.md) explains when inertia would count Entities.
 [Two states of lead](counting_ions.md) test the size of a single count.
 [Two gold spheres and an orbit](ruler_limit.md) test the assumption that the

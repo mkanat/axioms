@@ -647,3 +647,267 @@ def compare_h1():
 
 compare_h1()
 ```
+
+## How many electrons fit the radio data?
+
+[When a count sets the strength](../strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
+· [Fixed test](burst_count.py) · [Reconstruction](burst_sample.py) ·
+[Lean check](BurstCount.lean) ·
+[Source checks](../verification.md#counting-electrons)
+
+### Get a lower estimate of the ruler length
+
+Use the same 77 Cepheid calibrators. Now take the 43 supernova light curves with
+$0.95z_j\le z\le z_j$ for one of the six transverse DESI redshifts. Let $X_j$ be
+the measured transverse distance in acoustic ruler units and $r_d$ the length of
+one such ruler. In a flat drawing with monotone distance and the usual
+conversion of brightness to distance,
+
+$$
+\frac{\exp[(m_{\mathrm{corr}}-M-25)/k]}
+{(1+z_{\mathrm{hel}}) X_j}\le r_d,
+\qquad k=5/\log_e 10.
+$$
+
+Here $M$ is the calibrated absolute magnitude and distances are numerical values
+in megaparsecs. The inequality concerns the underlying values. Weights
+minimizing the variance of the weighted log estimate are constrained to be
+nonnegative. Reuse the covariance and programs above.
+
+The central lower estimate is 133.02 Mpc with a propagated error of 2.70. Push
+each $X_j$ up three errors, then subtract three errors from the weighted log
+supernova distance. We get 121.47 Mpc, or 120.67 with equal weights on the 43.
+Use **120 Mpc as an assumption**. The stress test doesn't give a joint
+confidence level for the distance and radio data.
+
+```python
+def lower_ruler(equal=False):
+    knots, sizes = z[m], obs[m]
+    bao = cov[np.ix_(m, m)]
+    k = 5 / np.log(10)
+    red, hel, mag, cep, cal = allrows.T
+    stars = np.flatnonzero(cal == 1)
+    index = np.searchsorted(knots, red)
+    chosen = np.flatnonzero(
+        (cal == 0)
+        & (index < len(knots))
+        & (red >= 0.95 * knots[index.clip(max=len(knots) - 1)])
+    )
+    cols = index[chosen]
+    design = np.zeros((len(chosen), len(red)))
+    design[:, stars] = -nonnegative(sncov[np.ix_(stars, stars)])
+    design[np.arange(len(cols)), chosen] = 1
+    distances = design @ (mag - cal * cep) / k - 25 / k - np.log1p(hel[chosen])
+    v = design @ sncov @ design.T / k**2
+    total = v + (bao / np.outer(sizes, sizes))[np.ix_(cols, cols)]
+    w = np.full(len(cols), 1 / len(cols)) if equal else nonnegative(total)
+    estimate = np.exp(w @ (distances - np.log(sizes[cols])))
+    high = sizes + 3 * np.sqrt(np.diag(bao))
+    assert np.all(high < [14.1, 17.9, 22.1, 28.6, 32.9, 40.6])
+    lower = np.exp(w @ (distances - np.log(high[cols])) - 3 * np.sqrt(w @ v @ w))
+    print(
+        "sample, central, error, stressed (Mpc)",
+        len(cols),
+        estimate,
+        estimate * np.sqrt(w @ total @ w),
+        lower,
+    )
+
+
+lower_ruler()
+lower_ruler(equal=True)
+```
+
+### From a count to a radio prediction
+
+Suppose there is room for a sphere with comoving radius $R\ge90r_d$ without
+counting any region twice. This follows, for example, if the
+[background ruler](#how-far-could-the-signal-have-come) has
+$100\theta_*\le1.05$, $r_d/r_*\le1.055$ and the space out to the background is
+flat with no repeated images of the same regions. Neither condition follows from
+measurements of radio dispersion.
+
+An upper count $N=5.5\times10^{78}$ permits mean density $n_0\le3N/(4\pi R^3)$,
+at most 0.03548 electrons per cubic meter. Give all of them the chance to be
+ionized. Use conservation in comoving volume, so that the past mean free density
+is at most $n_0(1+z)^3$.
+
+In units of parsecs per cubic centimeter,
+[Macquart et al.](https://arxiv.org/abs/2005.13161) give the dispersion measure
+as the integral of $n_e\,ds/(1+z)$ along physical length $ds$. A comoving
+increment $dr$ contributes physical length $dr/(1+z)$. Consequently the mean
+intervening column out to $z$, **multiplied by** $1+z$ to put it on the same
+scale as a host column, is bounded by
+
+$$
+c_z=n_0(1+z)^2 r_d X^+_{j(z)}.
+$$
+
+Here $j(z)$ is the next DESI redshift at or above $z$. We use the upper numbers
+in [the fixed program](burst_count.py), rounded up after adding three errors. A
+path of one Mpc through one electron per cubic meter gives one unit of
+dispersion measure. The worst case scales as $1/r_d^2$, so use the smallest
+admitted ruler. This is a bound on a **mean**. Extending that bound to the
+selected far directions conditional on the redshifts, selection and earlier
+pairs is an additional hypothesis. Matter can be clumped. A survey might also
+select unusually dense paths.
+
+### One pair
+
+Write $D$ for observed dispersion, $G_d$ for the modeled Milky Way disk column,
+and $H$ for the host column before redshift. Compare the most distant object
+with the nearest, then the next two, proceeding inward. For a far and near pair
+$h,l$ calculate
+
+$$
+\Delta=(1+z_h)(D_h-1.25 G_{d,h}-50)-(1+z_l)D_l.
+$$
+
+Allow up to the stated foreground at the far end and anything nonnegative at the
+near end. Treat the tabulated values as adequate to this accuracy. If $C$ is the
+far intervening column in host units, then $\Delta\le H_h-H_l+C$. The near
+intervening column can only decrease the difference. For the first pair we
+obtain
+
+| Burst     |    $z$ |     $D$ | Modeled disk |
+| --------- | -----: | ------: | -----------: |
+| 20250316A | 0.0065 |  161.82 |         29.3 |
+| 20220222C |  0.853 | 1071.20 |         53.2 |
+
+$\Delta=1606.19$ and $c_{z_h}=323.05$. A single rich host or foreground cluster
+could do this. Even the first pair increases the score only from 1 to 1.29.
+
+### Why we can check the score after each pair
+
+Assume the two host columns are exchangeable within each pair conditional on the
+redshifts, selection and preceding pairs. The difference then has a symmetric
+distribution. Let $L(x)=\min(1,\max(-1,x))$. For each of $u=1/64,2/64,\ldots,1$
+start at one and multiply at each pair by
+
+$$
+\frac{1+L(u\Delta/c_{z_h})}{1+u}.
+$$
+
+The factor is nonnegative. The clipped host difference alone has mean zero
+because $L$ is odd. Increasing its argument by $uC/c_{z_h}$ raises it by at most
+that amount. The assumed conditional mean of $C$ is at most $c_{z_h}$, so the
+conditional mean of the factor is at most one. No independence between the host
+and the intervening column is needed.
+
+Average the 64 products. Freeze all products on first reaching 20. Their average
+still has expected value at most one, by repeating the preceding argument on the
+unfrozen outcomes. On histories that ever crossed it is at least 20. Thus the
+probability of a crossing is at most 0.05 under **all** these conditions. This
+is the guarantee for the prespecified test. Changes of assumptions and sample
+checks are descriptive.
+
+[The Lean file](BurstCount.lean) proves the clipping bound, cancellation under a
+sign change, the conditional inequality for a finite distribution and the
+induction on the probability of crossing given the resulting one-step budget.
+Run from `space/lean/ReasonSpace`.
+
+```sh
+lake env lean ../../../physics/gravity/notes/checks/BurstCount.lean
+```
+
+### Reproduce the held-out comparison
+
+Save
+[the fixed test](https://raw.githubusercontent.com/mkanat/axioms/278c0d9efa291e258f701b12b66034f7d7cd44a4/physics/gravity/notes/checks/burst_count.py)
+and
+[burst_sample.py](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/burst_sample.py)
+beside these four files. Use `python3 burst_sample.py`. The program checks file
+digests. The scores use exact fractions. No Planck data or supernova files are
+needed to reproduce the scores conditional on the distance bounds.
+
+| File                       | Source                                                                                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main.tex`                 | [Lei et al.](https://arxiv.org/src/2612.16024), Table 2                                                                                       |
+| `SM_data.tex`              | [Wang et al.](https://arxiv.org/src/2611.25312), disk column                                                                                  |
+| `frbsample_connor0924.csv` | [Connor et al.](https://raw.githubusercontent.com/liamconnor/frb_baryon_connor2024/main/data/frbsample_connor0924.csv), exploratory list only |
+| `main_final.tex`           | [Zhuge et al.](https://arxiv.org/src/2508.05161), alternative disk columns                                                                    |
+
+We chose the statistic using the 69-row Connor file. The
+[commit](https://github.com/mkanat/axioms/commit/278c0d9efa291e258f701b12b66034f7d7cd44a4)
+predates reading the December table. We made the following identification and
+eligibility decisions **after** opening the table.
+
+1. From 155 rows remove 66 exact name matches, 20180924B (the same sky position
+   and dispersion as Connor's 20180924A) and
+   [20240304B](https://arxiv.org/abs/2508.01648), seen earlier. Keep the
+   distinct 20240304A and 20231123A. There are 87 candidates.
+2. Use
+   [the two later pulses with spectroscopy](https://arxiv.org/abs/2502.11217),
+   20231204A and 20231128A, for the sources also named 20190303A and 20191106C.
+   Drop [20190614D](https://arxiv.org/abs/2007.02155), whose redshift is
+   photometric.
+3. Set aside the eight rows citing
+   [the software release](https://doi.org/10.5281/zenodo.16763432). We couldn't
+   verify the spectroscopic associations. Keep the other reported spectroscopic
+   identifications including two contested cases. This uses the catalogs'
+   classifications and source checks, without remeasuring spectra. The remaining
+   76 have $0.0065\le z\le0.853$.
+
+The primary score crosses at pair 10, peaks at 174.58 at pair 16 and ends at
+0.889 if allowed to continue. Even if we drop each first reference with multiple
+entries in turn and re-pair, the lowest peak is 46.47. Replacing the disk
+estimate on 43 directions by NE2001 or YMW16 gives 171.00 or 186.19. Allowing
+twice the disk and 100 for the halo gives 53.70. A background radius of 82
+rulers gives 84.52. Including the eight unverified redshifts gives 1558.26.
+Using the earlier repeat pulses gives 174.52. These changes don't establish the
+master assumptions.
+
+For host evolution as $(1+z)^p$ multiply the near term by $[(1+z_h)/(1+z_l)]^p$
+and assume symmetry after correcting the host columns for that growth. For the
+check within references, pair extremes within each first citation separately.
+Process those pairs in descending redshift difference, breaking ties by
+descending far identifier. Neither the $p=2$ check nor the within-reference
+check reaches 20.
+
+There is a useful measure of sensitivity to selection. Multiply only the allowed
+mean by $b$ and keep the original clipping scale. The proof works with $1+bu$ in
+the denominator. At $b=1.7659$ the peak is 20.002. At $1.7660$ it is 19.997. A
+mean intervening column 77% above our assumed bound would therefore erase this
+rejection. That could indicate more electrons, preferential selection of dense
+paths or a smaller volume.
+
+### Optional check of every Galactic disk estimate
+
+For 75 of the 87 candidates the numbers come from Wang's table. We calculated
+the other 12 and checked all 75 to the displayed decimal. Use `mwprop` 2.0.5
+([NE2025](https://arxiv.org/abs/2602.11838)) and Astropy 8.0.3. Add
+[FRBs_base.csv](https://raw.githubusercontent.com/FRBs/FRB/95501a20e566fbeeb0638861e3ead16ddae9eeb9/frb/data/FRBs/FRBs_base.csv)
+to the directory with `burst_sample.py`. Use the coordinates in the Wang table
+where present, then the catalog and the individual coordinates from
+[Keane](https://arxiv.org/abs/1602.07477),
+[Hanmer](https://arxiv.org/abs/2502.10153) and
+[Jia](https://arxiv.org/abs/2510.09463). Run this separate check in that
+directory. The model can report intersections with voids or clumps.
+
+```sh
+python3 - <<'PY'
+import csv
+from astropy.coordinates import SkyCoord
+from mwprop.nemod.NE2025 import ne2025
+from burst_sample import lines, sample
+
+raw, _ = sample()
+with open("FRBs_base.csv") as f:
+    pos = {r["Name"][3:]: (float(r["ra"]), float(r["dec"])) for r in csv.DictReader(f)}
+pos["20150418A"] = (15 * (7 + 16 / 60 + 35 / 3600), -(19 + 40 / 3600))
+pos["20230808F"] = (15 * (3 + 33 / 60 + 12.99 / 3600), -(51 + 56 / 60 + 7.02 / 3600))
+pos["20231128A"] = (199.5782, 42.9927)
+for line in lines("SM_data.tex"):
+    if line.startswith("FRB20"):
+        name, _, _, ra, dec, *_ = line.split("&")
+        pos[name[3:].split("\\")[0].strip()] = (float(ra), float(dec))
+for key, row in raw.items():
+    ra, dec = pos[key]
+    g = SkyCoord(ra=ra, dec=dec, unit="deg").galactic
+    result = ne2025(
+        ldeg=float(g.l.deg), bdeg=float(g.b.deg), dmd=50, ndir=-1, classic=False
+    )
+    assert round(float(result[1]["DM"]), 1) == float(row.disk), key
+print("checked", len(raw))
+PY
+```

@@ -97,7 +97,10 @@ still needs a prediction of the beam's vibration.
    time
    [puts $G$ back into the answer](strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one).
    Find a nongravitational way to fix the missing combination, or an observable
-   that resolves individual ticks.
+   that resolves individual ticks. A
+   [fixed electron count](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
+   runs into trouble with radio observations if the distant and nearby sources
+   live in comparable environments.
 2. **Let the bodies affect one another.** We have a
    [finite update for simultaneous probes](present/finite_pull.md#put-all-three-probes-in-one-drawing)
    and a
