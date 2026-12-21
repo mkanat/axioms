@@ -25,6 +25,7 @@ FILTER_PATH = TOOLS_DIR / "paper.lua"
 DEFAULT_REPO_BLOB_URL = "https://github.com/mkanat/axioms/blob/main"
 
 SVG_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+\.svg)\)")
+GRAPHICS_RE = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}")
 PDF_PAGES_RE = re.compile(r"^Pages:\s+(\d+)", re.MULTILINE)
 
 DEFAULT_PAPERS: tuple[Path, ...] = (
@@ -189,15 +190,15 @@ def convert_svgs(
     return converted
 
 
-def render_tex(md_path: Path, tex_path: Path, *, hexagon: bool = False) -> None:
-    """Convert the Markdown paper at md_path to LaTeX at tex_path."""
+def render_tex(md_path: Path, tex_path: Path, *, hexagon: bool = False) -> bool:
+    """Render Markdown to LaTeX and report whether the file changed."""
     md_path = md_path.resolve()
     try:
         paper_rel_dir = md_path.parent.relative_to(REPO_ROOT).as_posix()
     except ValueError:
         paper_rel_dir = ""
 
-    subprocess.run(
+    tex = subprocess.check_output(
         [
             "pandoc",
             str(md_path),
@@ -214,11 +215,26 @@ def render_tex(md_path: Path, tex_path: Path, *, hexagon: bool = False) -> None:
             f"paper-rel-dir={paper_rel_dir}",
             "-M",
             "fig-subdir=figures/pdf",
-            "-o",
-            str(tex_path),
         ],
-        check=True,
     )
+    if tex_path.is_file() and tex_path.read_bytes() == tex:
+        return False
+    tex_path.write_bytes(tex)
+    return True
+
+
+def _pdf_is_current(tex_path: Path, pdf_path: Path) -> bool:
+    """Check the actual LaTeX inputs, including figures built by --tex-only."""
+    if not pdf_path.is_file():
+        return False
+    built = pdf_path.stat().st_mtime_ns
+    if tex_path.stat().st_mtime_ns > built:
+        return False
+    for match in GRAPHICS_RE.finditer(tex_path.read_text(encoding="utf-8")):
+        figure = tex_path.parent / match.group(1)
+        if not figure.is_file() or figure.stat().st_mtime_ns > built:
+            return False
+    return True
 
 
 @contextmanager
@@ -233,12 +249,18 @@ def _latex_build_dir(paper_dir: Path, *, keep_aux: bool) -> Generator[Path]:
 
 
 def _compile_latex(
-    tex_path: Path, pdf_path: Path, *, keep_aux: bool, pdflatex: bool = False
+    tex_path: Path,
+    pdf_path: Path,
+    *,
+    keep_aux: bool,
+    pdflatex: bool = False,
+    force: bool = False,
 ) -> None:
     with _latex_build_dir(tex_path.parent, keep_aux=keep_aux) as outdir:
         cmd = [
             "latexmk",
             *(["-pdf", "-Werror"] if pdflatex else ["-xelatex"]),
+            *(["-g"] if force else []),
             "-interaction=nonstopmode",
             "-halt-on-error",
             f"-outdir={outdir}",
@@ -288,13 +310,20 @@ def build_paper(
     if n_svg:
         print(f"  Converted {n_svg} SVG figure(s) to vector PDF.")
 
-    render_tex(md_path, tex_path)
-    print(f"  Wrote {_display_path(tex_path)}")
+    if render_tex(md_path, tex_path):
+        print(f"  Wrote {_display_path(tex_path)}")
+    else:
+        print(f"  Up to date: {_display_path(tex_path)}")
 
     if tex_only:
         return
 
-    _compile_latex(tex_path, pdf_path, keep_aux=keep_aux)
+    # With --keep-aux, let latexmk maintain its own incremental build directory.
+    if not force and not keep_aux and _pdf_is_current(tex_path, pdf_path):
+        print(f"  Up to date: {_display_path(pdf_path)}")
+        return
+
+    _compile_latex(tex_path, pdf_path, keep_aux=keep_aux, force=force)
     pages = _pdf_page_count(pdf_path)
     page_note = f" ({pages} pages)" if pages else ""
     print(f"  Built {_display_path(pdf_path)}{page_note}")
@@ -406,7 +435,7 @@ def main() -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Re-convert all SVG figures even if up to date.",
+        help="Re-convert all SVG figures and recompile the PDF even if up to date.",
     )
     parser.add_argument(
         "--keep-aux",
