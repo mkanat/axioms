@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Distances to GW170817</title>
+  <desc id="description">The estimate from stars in the host galaxy is 40.7 megaparsecs. The pitch and amplitude of the wave give 45.6 before higher-order corrections and 44.5 with them. Instrument calibration uncertainty is separate.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="27" y="31" class="heading" text-anchor="start">Distance to the two neutron stars</text>
+  <text x="27" y="57" text-anchor="start">All three wave estimates use the same event and a jet angle of 19.3°.</text>
+  <path d="M292.8600000000001 80H429.74000000000007V299H292.8600000000001Z" stroke="none" stroke-width="0" fill="#def1ec"/>
+  <path d="M225.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="225" y="320" text-anchor="middle">36</text>
+  <path d="M283.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="283" y="320" text-anchor="middle">38</text>
+  <path d="M341.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="341" y="320" text-anchor="middle">40</text>
+  <path d="M399.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="399" y="320" text-anchor="middle">42</text>
+  <path d="M457.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="457" y="320" text-anchor="middle">44</text>
+  <path d="M515.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="515" y="320" text-anchor="middle">46</text>
+  <path d="M573.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="573" y="320" text-anchor="middle">48</text>
+  <path d="M631.0 80V299" stroke="#c4d3e3" stroke-width="1" fill="none"/>
+  <text x="631" y="320" text-anchor="middle">50</text>
+  <text x="25" y="116" class="green" text-anchor="start">Stars in NGC 4993</text>
+  <path d="M292.86 111H429.74M292.86 105v12M429.74 105v12" stroke="#006653" stroke-width="2" fill="none"/>
+  <circle cx="361.30" cy="111" r="6" fill="#006653" stroke="white"/>
+  <text x="362.3" y="99" class="bold" text-anchor="middle">40.7</text>
+  <text x="25" y="168" class="blue" text-anchor="start">Two pitch doublings</text>
+  <path d="M451.30 163H554.72M451.30 157v12M554.72 157v12" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <circle cx="503.01" cy="163" r="6" fill="#215c9d" stroke="white"/>
+  <text x="504.014" y="151" class="bold" text-anchor="middle">45.6</text>
+  <text x="25" y="220" class="blue" text-anchor="start">Wider frequency band</text>
+  <path d="M464.18 215H543.66M464.18 209v12M543.66 209v12" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <circle cx="503.92" cy="215" r="6" fill="#215c9d" stroke="white"/>
+  <text x="504.921" y="203" class="bold" text-anchor="middle">45.6</text>
+  <text x="25" y="272" class="gold" text-anchor="start">With amplitude correction</text>
+  <path d="M433.78 267H511.38M433.78 261v12M511.38 261v12" stroke="#a7470b" stroke-width="2" fill="none"/>
+  <circle cx="472.58" cy="267" r="6" fill="#a7470b" stroke="white"/>
+  <text x="473.58" y="255" class="bold" text-anchor="middle">44.5</text>
+  <text x="428" y="344" class="bold" text-anchor="middle">Megaparsecs</text>
+  <text x="25" y="376" text-anchor="start">Wave bars include detector noise only. Shading includes both quoted stellar errors.</text>
+</svg>

@@ -10,6 +10,13 @@
 [Why does it travel on a sphere?](notes/how_the_change_spreads.md) ·
 [Can the Observer carry it without drawing a sphere?](notes/carrying_a_change.md)
 
+[Which distance does a source change?](notes/two_squares.md) ·
+[What does a moving source contribute?](notes/the_whole_step.md) ·
+[Three small squares](notes/small_squares.md)
+
+[How much motion does a wave carry away?](notes/wave_power.md) ·
+[Was the wave strong enough?](notes/strength_of_a_wave.md)
+
 [What if gravity determines which step is a repeat?](notes/falling_probes.md) ·
 [Can we predict how hard one kilogram pulls?](notes/source_strength.md) ·
 [Light, clocks and orbits](notes/solar_and_laboratory.md) ·

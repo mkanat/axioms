@@ -178,7 +178,7 @@ Three questions still matter.
 - **What is changing?** If a passing wave simply expanded both transverse
   directions alike, it would fail our [three-receiver test](three_receivers.md).
   The propagation Rule could carry several different changes. It doesn't choose
-  them.
+  them. [Which distance does a source change?](two_squares.md) tries one answer.
 - **Can the Observer do it?** No fixed finite list of directions works exactly
   on every input. There are [finite constructions](carrying_a_change.md) for
   particular records, including an exact calculation at whole marks for

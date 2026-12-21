@@ -990,6 +990,62 @@ retained the preprint identifier. The experimental comparisons reuse the checked
 inputs for the [gold measurement](ruler_limit.md),
 [rotating wheel](five_gaps.md) and [three receivers](three_receivers.md).
 
+## The whole step
+
+[Two squares](two_squares.md) · [Moving sources](the_whole_step.md) ·
+[Local geometry](small_squares.md) · [Wave power](wave_power.md) ·
+[Observed strength](strength_of_a_wave.md) ·
+[Geometry checks](checks/whole_step.md) ·
+[Amplitude checks](checks/strength_of_a_wave.md)
+
+| Source                                                                       | What we used                                                                        | Where to check                                                                                                     |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [Bertotti, Iess and Tortora](https://doi.org/10.1038/nature01997)            | Frequency shift in the Cassini link, fitted radio parameter                         | [Journal copy](https://ilorentz.org/research/vanbaal/DECEASED/ART/gr-test.pdf), p. 374, last lines of the abstract |
+| [Lambert and Le Poncin-Lafitte](https://doi.org/10.1051/0004-6361/200911714) | Full-span interference measurement, limit from coordinate uncertainties             | [Source](https://arxiv.org/src/0903.1615), `gammaAA.tex`, lines 42–47, 219, 333–337                                |
+| [Brewin](https://arxiv.org/abs/gr-qc/9701057)                                | Squared length of a short leg between radial endpoints                              | `lcb.tex`, lines 132–140                                                                                           |
+| [Giulini](https://arxiv.org/abs/1505.01403)                                  | Sum of sectional curvatures and sign of the time component                          | `Giulini.tex`, lines 527–545, 2245–2263                                                                            |
+| [Padmanabhan](https://arxiv.org/abs/gr-qc/0409089)                           | Distinguishing a linear relabeling symmetry from assumptions about a nonlinear law  | `0409089.tex`, lines 110, 219 and surrounding discussion                                                           |
+| [Balbus](https://arxiv.org/abs/1604.05974)                                   | Source term, averaging, work and normalization of the transverse wave energy flux   | `1604.05974.tex`, lines 142–167, 220–225                                                                           |
+| [Cantiello et al.](https://arxiv.org/abs/1801.06080)                         | Stellar distance to the host and its two errors                                     | `ms_sbf_submit_v5.tex`, line 668, before using any information from the wave                                       |
+| [Gourdji et al.](https://arxiv.org/abs/2605.11437)                           | Four epochs and brightness information, fixed distance, no wave likelihood          | `main.tex`, lines 323, 357, 396, 401. We used the electromagnetic interval and excluded the joint cosmology result |
+| [Mooley, Anderson and Lu](https://arxiv.org/abs/2210.06568)                  | Earlier inclination interval for the same event                                     | `main.tex`, line 249, 90% interval                                                                                 |
+| [Damour, Nagar and Trias](https://arxiv.org/abs/1009.5998)                   | Dominant Fourier amplitude of a nonspinning pair through third post-Newtonian order | `BBHs_DNT_paper.tex`, lines 1121–1145, Equation 42, modulus of the complex expression                              |
+
+We reused the [solar inputs](#falling-probes-light-and-source-strength) and
+[detector data, geometry and calibration scales](#three-recordings-of-gw170817).
+The numerical tests, the integrated ratio of frequency to amplitude and its
+two-band estimator are calculations in these notes. They don't report the
+collaboration's inference of distance. Our comparison of measured strain to a
+predicted strain with fixed inclination is conditional on the fitting procedure.
+
+### Checking the ten records
+
+We searched INSPIRE-HEP, Crossref, Scholar and DataCite for all ten, arXiv for
+all except Bertotti and PubMed for Bertotti, Balbus and Mooley. Scholar returned
+no usable record. Crossref was silent for Giulini and DataCite for Cantiello and
+Bertotti. The other metadata queries answered. For all nine preprints the arXiv
+sources and PDFs worked. The numbered extraction for Giulini ended one line
+early. We used the LaTeX. Direct PDF requests to the Oxford archive for Balbus
+and A&A for Lambert returned 403. We used the arXiv copies and checked the A&A
+article details against the journal's indexed PDF. For Bertotti the initial
+retrieval returned only metadata and an abstract. We located the Lorentz
+Institute journal copy, confirmed title, byline and DOI, and checked the Greek
+symbols and exponent on the image of page 374 against the
+[Nature abstract](https://www.nature.com/articles/nature01997). The PDF text
+layer mangled them.
+
+We checked the titles, author lists and publication details and kept
+[the full entries](references.bib). In particular we used the published title
+and pages 331–335 for Lambert, the journal title for Mooley and the published
+spelling of nonspinning for Damour. We checked the pages of
+[Brewin](https://users.monash.edu.au/~leo/research/papers/files/lcb98-01.pdf)
+and [Padmanabhan](https://repository.ias.ac.in/73126/), corrected the
+[Balbus pages](https://pubmed.ncbi.nlm.nih.gov/27698143/) to 11662–11666 and
+distinguished Giulini's extended preprint from the
+[2014 chapter](https://doi.org/10.1007/978-3-642-41992-8_17). We retained
+D'Avanzo as one surname, checked the hyphenated names and protected GW170817,
+proper names and the symbol for the expansion rate in titles.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
