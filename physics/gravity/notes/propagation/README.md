@@ -24,6 +24,10 @@ moving source we need both the date that qualifies and the motion at that date.
 - [Both bodies fall](moving_pull.md#what-if-both-bodies-are-falling). In a weak
   encounter the two pushes can be unequal. The difference is accounted for by a
   quantity we can read from the pair at a single mark.
+- [When both groups turn](../field/one_collision.md#what-happens-between-two-collisions),
+  one can hear about the other turn several marks sooner. The
+  [same calculation](../field/empty_at_every_mark.md#one-phase-gives-both-changes)
+  gives the phase and the change in motion.
 - [Aiming at the old position](moving_pull.md) would lengthen the Double
   Pulsar's period by about 175 seconds per orbit. Its period shrinks by about 11
   nanoseconds per orbit.

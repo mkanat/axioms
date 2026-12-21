@@ -175,3 +175,130 @@ recording**.
 [Comparison with GW170817](strength_of_a_wave.md) ·
 [Algebra](../checks/whole_step.md) ·
 [Sources](../verification.md#the-whole-step)
+
+## When two turns send out waves
+
+Consider
+[two collisions](../field/one_collision.md#what-happens-between-two-collisions)
+separated by $X$ in space and $T$ ticks in date. Give each collision two
+possible outcomes. The bodies can turn or they can keep moving straight.
+
+What do we mean by the energy the waves carry **together**? Compare the outgoing
+energy when both groups turn with the sum when each turns alone. A square of a
+sum leaves twice the product. This part can have either sign.
+
+### Which receivers see the changes together?
+
+Far away in direction $n$, the difference between arrival dates is $T-n\cdot X$
+in the limit of a very large sphere. If $|T|>|X|$, there is no direction in
+which two sharp pulses overlap. If $|T|<|X|$, those directions make a circle. We
+exclude the boundary case.
+
+For a given direction use the
+[permanent change](../field/what_the_tracks_require.md#check-the-part-that-can-remain)
+from each turn. Define the array
+
+$$
+B^{\mu\nu}(n)=
+\Delta\sum_i\frac{e_i V_i^\mu V_i^\nu}{1-n\cdot v_i},
+\qquad V_i=(1,v_i).
+$$
+
+Here $\Delta$ subtracts the incoming tracks from the outgoing ones and
+$e_i=b_i/\sqrt{1-|v_i|^2}$. The change in the transverse wave at large distance
+$L$ is $4\chi B^{\mathrm{TT}}/L$. To isolate the product, first give the two
+changes short smooth profiles of unit integral. Integrate the product of their
+rates over the receiving date. As the widths shrink the result weights the
+circle by $\delta(T-n\cdot X)$. This limit exists for two distinct crossing
+fronts. The energy of a **single** sharp change would involve a squared impulse
+and has no such finite limit.
+
+Use the [outward power](#the-work-done-by-changing-the-comparison) integrated
+over the pulses and assign momentum in direction $n$ to each outgoing energy.
+With $B_1,B_2$ from the two collisions this gives the shared energy and momentum
+
+$$
+\frac{\chi}{\pi}\int(1,n)
+\left(B_1^{\mathrm{TT}}:B_2^{\mathrm{TT}}\right)
+\delta(T-n\cdot X)\,d\Omega .
+$$
+
+The colon here sums products of corresponding entries. We have applied the weak
+wave work relation to pulses with quiet ends.
+
+### Recover the four ends
+
+Take the third axis along $n$. The time row of each $B$ equals its third spatial
+row. Subtract them and the denominator cancels, leaving the energy and momentum
+change at the collision, zero at the order we need. Consequently the contraction
+of the two transverse arrays equals the four-dimensional contraction minus half
+the product of the traces.
+
+Expand the two signed sums. For a single pair of tracks, using the
+[notation at the two ends](../field/empty_at_every_mark.md#one-pair-of-ends),
+the numerator of the contraction supplies $q^2-sc/2$. So the corresponding term,
+before applying the two signs, is
+
+$$
+\frac C{2\pi}\int\frac{(1,n)\,\delta(T-n\cdot X)}
+{(1-n\cdot v)(1-n\cdot w)}\,d\Omega .
+$$
+
+It has the three projections used to obtain $R$. The product with $Z=(T,X)$
+vanishes on the circle. The product with $V$ cancels the first denominator. Put
+$k=T/|X|$ and split $w$ into its signed component $l$ along $X$ and its
+transverse magnitude $p$. The remaining integral is
+
+$$
+\frac{C}{2\pi |X|}\int_0^{2\pi}
+\frac{d\phi}{1-kl-p\sqrt{1-k^2}\cos\phi}
+=\frac C{|X|\sqrt{(1-kl)^2-p^2(1-k^2)}}=\frac C h .
+$$
+
+For the middle equality substitute $\tan(\phi/2)$ on the two halves of the
+circle. Exchanging the velocities gives $C/r$ for the third projection. The
+integral lies in the span of $V,W,Z$. To see this, combine the two denominators
+by $1/(ab)=\int_0^1 du/[ua+(1-u)b]^2$. Put $v_*=uv+(1-u)w$ and use the following
+identity for each $u$,
+
+$$
+\frac1{2\pi}\int \frac{(1,n)\,\delta(T-n\cdot X)}
+{(1-n\cdot v_*)^2}\,d\Omega
+=\frac{Y V_*+(V_*\cdot Z) Z}
+{[Y(V_*\cdot V_*)+(V_*\cdot Z)^2]^{3/2}},
+\qquad V_*=(1,v_*).
+$$
+
+It follows by differentiating the preceding single-denominator integral with
+respect to all four components of $V_*$, treating its time component as a
+variable before setting it back to one.
+
+The three projections now give exactly $R$. The signs from subtracting incoming
+from outgoing tracks at **both** collisions are the same as those from finishing
+and starting the pieces there. Thus the contribution from the two completed
+joins in the endpoint sum is the interference in the outgoing waves. No power
+has been assigned to an individual discontinuity.
+
+In [twelve numerical examples](../checks/track.md#two-collisions) we used a
+second calculation with transverse axes around the circle. For simultaneous
+copies turning from $x$ to $y$ it gives $+0.27320018$ in units $\chi b^2/|X|$
+with $b$ the smaller rest energy in each pair. Reverse one turn and the sign
+reverses. The comparison uses no measured gravitational constant. Both
+predictions still contain the same factor $\chi$.
+
+### Can the observations distinguish this?
+
+The two-collision example is a prediction for an ideal arrangement.
+[Mitman, Isi and Farr](https://arxiv.org/abs/2605.27500v2) studied a different
+permanent change, the one sourced by energy escaping from a merger. Their joint
+population analysis through GWTC-5.0 gives a predicted memory amplitude
+multiplier of $0.26^{+4.09}_{-4.08}$ at 68% credibility. This range contains
+both zero and one. It incorporates variation across the population.
+
+[Rosselló-Sastre and colleagues](https://arxiv.org/abs/2607.04909) obtained a
+cumulative base-ten log Bayes factor of $1.38\pm0.79$ for including the full
+$(2,0)$ mode in their O4a sample. That mode contains oscillations as well as
+memory. The two analyses use overlapping events. Neither isolates the product of
+two specified turns calculated here.
+
+[Calculations and data limits](../verification.md#balance-through-a-turn)

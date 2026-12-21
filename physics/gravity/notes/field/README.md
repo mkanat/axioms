@@ -20,6 +20,12 @@ space constrains what the tracks carry. Check the argument
 [how motion changes the weight](fast_source.md) and
 [which weight actually pulls](floating_source.md).
 
+For
+[two separate collisions](one_collision.md#what-happens-between-two-collisions)
+the changes arrive at different marks.
+[Four comparisons of ends](empty_at_every_mark.md#four-pairs-of-ends) give the
+exchange, including the part carried in two outgoing waves.
+
 ## Beyond the weak approximation
 
 [Three small squares](small_squares.md) separates the weak result from the extra

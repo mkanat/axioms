@@ -6,17 +6,22 @@
 [Measurements](../field/fast_source.md) ·
 [Source details](../verification.md#one-moving-step)
 
+[Run the checks](#algebra) · [Move the receiver](#move-the-receiver) ·
+[Both bodies move](#both-bodies-move) ·
+[Four pairs of ends](#four-pairs-of-ends) · [Two collisions](#two-collisions)
+
 ## Algebra
 
 Run the [moving step](Track.lean), [arrival](Arrival.lean),
-[receiver](Receive.lean) and [pair](Balance.lean) proofs from
-`space/lean/ReasonSpace`.
+[receiver](Receive.lean), [pair](Balance.lean) and [endpoints](Ends.lean) proofs
+from `space/lean/ReasonSpace`.
 
 ```sh
 lake env lean ../../../physics/gravity/notes/checks/Track.lean
 lake env lean ../../../physics/gravity/notes/checks/Arrival.lean
 lake env lean ../../../physics/gravity/notes/checks/Receive.lean
 lake env lean ../../../physics/gravity/notes/checks/Balance.lean
+lake env lean ../../../physics/gravity/notes/checks/Ends.lean
 ```
 
 They cover the four updates in the enlarged drawing, the split of the total,
@@ -28,9 +33,9 @@ scattering. The arrival proofs cover the share at each lag, the quadratic under
 the square root, joining the pieces of the receiver's trip and two examples.
 
 [Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/track.md),
-[receiver.py](receiver.py) and [balance.py](balance.py) into the same directory.
-From that directory run the Python blocks in order. They use Python 3.13 with
-the standard library.
+[receiver.py](receiver.py), [balance.py](balance.py) and
+[four_ends.py](four_ends.py) into the same directory. From that directory run
+the Python blocks in order. They use Python 3.13 with the standard library.
 
 ````sh
 awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' track.md | python3 -
@@ -1301,4 +1306,434 @@ def published():
 
 
 published()
+```
+
+## Four pairs of ends
+
+[Derivation](../field/empty_at_every_mark.md#four-pairs-of-ends) ·
+[Finite procedure](four_ends.py) · [Algebra](Ends.lean)
+
+Repeat the check of [the moving receiver](#move-the-receiver), now with no
+questions about intermediate positions. Use the notation of
+[one pair of ends](../field/empty_at_every_mark.md#one-pair-of-ends). Here $v$
+is the receiving step and $w$ the source step, so we swap them when calling the
+earlier program. Let $i,j$ be the receiver and source endpoint indices, $d$ the
+age of the first source end and $X_0=P-A$. Then
+
+$$
+T=d+i-j,\qquad X=X_0+i v-jw,\qquad
+p=X-vT=X_0+(j-d)v-jw,\qquad u=v-w .
+$$
+
+In particular $p$ and $r$ are constant if we change $i$ alone. Per unit pair
+weight, set $m=\sqrt s C=(2q^2-sc)/\sqrt c$. Use $f=1/(qY+ab+rh)$ and $g=1/h$
+for $Y>0$. Set $f=g=0$ on the other side, including the boundary.
+
+### Calculate the three outputs
+
+For each corner form
+
+$$
+k=m\left[uYgf-p(a/r+bg)f\right]-\frac{4q}{\sqrt c}u g .
+$$
+
+This is the projected negative momentum including the velocity derivative of the
+phase rate. In the receiver notation $\boldsymbol K=[k]$ per unit source
+strength. For a massive receiver also compute $[R]$ per unit pair weight,
+independently of rounding $\boldsymbol K$.
+
+Write $\Delta$ for finish minus start on the **receiving** step, at either
+source end. Use $F$ as in the
+[phase](../field/empty_at_every_mark.md#one-phase-gives-both-changes).
+Differentiate that expression with respect to $\lambda$ at fixed $z$, still
+using unit pair weight. Define
+
+$$
+H=\frac{u}{\sqrt c}\Phi_\lambda-p\,mY f/r .
+$$
+
+It is $\sqrt s(I_3-vv^{\mathsf T})\partial_v\Phi$ at fixed ends. The two
+remaining outputs are obtained by taking the value at $j=1$ minus that at $j=0$
+of
+
+$$
+\text{delay}=\sqrt s\,\Delta\Phi,\qquad
+\text{displacement}=-\Delta H-k_0.
+$$
+
+Here $k_0$ uses the first receiving end. The gradient of the phase at the second
+receiving end cancels from the displacement.
+
+### The light limit
+
+Use the difference along a receiving step **before** taking the limit $s\to0$. A
+finite change of trial velocity per unit source strength doesn't require a value
+for the rest energy of light.
+
+Now $a$ is constant on that side and $r=|a|$. In $\Delta k$, $a/r$ only
+multiplies a difference of $f$ values. Use the sign of $a$. If it is uncertain
+keep the whole interval $[-1,1]$. At exact zero $Y$ and $f$ are constant and the
+product converges to zero. We exclude a trial riding the front throughout.
+
+For delay, if $Y_0\le0$ use zero for both outputs. Otherwise let $l=1$ if
+$Y_1>0$, and $l=Y_0/(2a)$ if the front arrives during this step. On the latter
+branch $a>0$. Integrating $m/h$ over this much of the trial with the
+[triangle formula](../propagation/twice_the_track.md#use-the-same-triangle)
+gives the limit
+
+$$
+D=2m j_* F(q^2j_*^2),\qquad j_*=\frac{l}{h_0+h(l)} .
+$$
+
+For $Y>0$ put $B=(ah+rb)f$. For the reached side put $B=1$. Let $J=1/a$ if the
+front arrives during this step and zero otherwise. The limiting displacement for
+this source end is
+
+$$
+\begin{aligned}
+u\left[\frac{2(B_0-B_1)+4q g_0}{\sqrt c}-D/q-mY_0g_0f_0\right]\\
+{}-p\left[\frac m q
+(J+\Delta(hf)+b_1\mathrm{sgn}(a)\Delta f)-m b_0g_0f_0\right].
+\end{aligned}
+$$
+
+Subscripts on $b$ here denote its two endpoint projections. To check the first
+line use $L=2\,\mathrm{artanh}(z\sqrt{(\lambda-1)/(\lambda+1)})$. Then
+$\Phi=(2\lambda^2-1)L/\sqrt{\lambda^2-1}$ and at fixed $z$,
+$\partial_\lambda L=\sinh L/(\lambda^2-1)$. For $Y>0$ we have
+$\sinh L/\sqrt{\lambda^2-1}=B$. Thus $\Delta\Phi_\lambda/\sqrt c$ tends to
+$D/q+2\Delta B/\sqrt c$. For the second line use $qYf/r=1/r-(h+ab/r)f$ on the
+unreached side and $b_1=b_0+q$. The uncertain sign again multiplies $\Delta f$.
+
+### Precision and results
+
+Use the same [comparison input](#move-the-receiver) and allowance $1/(1+d)^3$ as
+before. In an active case $|X_0|\le d+3$. For each coefficient triple with
+widths $l_1,l_2,l_3$ test the midpoint error $[(d+3)l_1+l_2+l_3]/2$ against the
+allowance. For the scalar outputs use half the interval width. These are per
+contributing piece, in the units of that output. As before we need positive
+denominators on the selected branches and converging series. Exact front ties
+use integer gap comparisons.
+
+[Ends.lean](Ends.lean) checks the denominator, the projections, the uniqueness
+argument given the scalar product bounds, the smooth derivative projections,
+front limit coefficients, velocity conversion, phase identity, light
+cancellation, splitting and the transverse contraction. It doesn't prove
+convergence or verify Python.
+
+Of the same 1,400 combinations 329 were active. For a finer comparison divide
+the allowance by $2^{72}$ and use the earlier program with at least 128 binary
+places. The largest discrepancy in velocity, displacement or delay was below
+$10^{-29}$ in those units. The ordinary calculation needed at most 64 places.
+Its discrepancies from the finer one, including the pair entry, were below 0.038
+of the allowance. Also check the body contribution from $[R]$ in floating
+arithmetic, the stationary pair of fronts and two light trials with $a=0$ at one
+source end.
+
+```python
+from four_ends import change
+
+
+def compare_ends(x, w, v, d):
+    ask = oracle(x, w, v)
+    base = (x, v, w)
+    raw = change(d, ask)
+    if raw.bits == 0:
+        assert advance(x, w, v, d) == (zero, zero, 0, 0)
+        return None
+    trial = change(d, ask, extra_bits=72)
+    full = combination(trial.speed, base)
+    coarse = norm3(shift(combination(raw.speed, base), full, -1)) * (1 + d) ** 3
+    k, move, delay, _ = advance(x, w, v, d, 128)
+    err = norm3(shift(k, full, -1))
+    err = max(
+        err,
+        norm3(shift(move, combination(trial.path.move, base), -1)),
+        float(abs(trial.path.delay - delay)),
+    )
+    coarse = max(
+        coarse,
+        (1 + d) ** 3
+        * norm3(combination(shift(trial.path.move, raw.path.move, -1), base)),
+        float(abs(trial.path.delay - raw.path.delay)) * (1 + d) ** 3,
+    )
+    matter = trial.pair
+    s, c = 1 - dot3(v, v), 1 - dot3(w, w)
+    if matter is None:
+        assert s == 0
+        return raw.bits, err, coarse, 0
+    # Independently correct the canonical momentum at the two ends.
+    q = 1 - dot3(v, w)
+    weight = (2 * q * q - s * c) / sqrt(s * c)
+    p = combination(matter.momentum, base)
+    assert raw.pair is not None
+    coarse = max(
+        coarse,
+        (1 + d) ** 3 * norm3(shift(p, combination(raw.pair.momentum, base), -1)),
+        float(abs(raw.pair.energy - matter.energy)) * (1 + d) ** 3,
+    )
+
+    def inverse(i):
+        if ask(0, i, d + i) > 0 or ask(1, i, d + i - 1) <= 0:
+            return 0
+        z = shift(shift(x, v, i), w, -d - i)
+        return 1 / sqrt(c * dot3(z, z) + dot3(w, z) ** 2)
+
+    g = inverse(1) - inverse(0)
+    h = shift(shift(zero, v, weight / s + 2 * c / sqrt(s * c)), w, -4 * q / sqrt(s * c))
+    total = shift(p, h, g)
+    dv = shift(shift(zero, total, -sqrt(s)), v, sqrt(s) * dot3(v, total))
+    residual = abs(matter.energy - dot3(v, p) - weight * g)
+    return raw.bits, err, coarse, max(float(residual), norm3(shift(dv, full, -1)))
+
+
+corners = [
+    y
+    for args in product(positions, velocities, receivers, range(1, 9))
+    if (y := compare_ends(*args)) is not None
+]
+print("ends", len(corners), *map(max, zip(*corners)))
+assert len(corners) == 329
+assert all(
+    err < 1e-29 and coarse < 1 and check < 1e-13 for _, err, coarse, check in corners
+)
+for case in [
+    (r0, zero, zero, 2),
+    (r0, zero, zero, 3),
+    ((1, 1, 0), zero, (1, 0, 0), 2),
+    ((1, Fr(1, 2), 0), zero, (1, 0, 0), 2),
+]:
+    bits, err, coarse, check = compare_ends(*case)
+    assert max(err, check) < 1e-14 and coarse < 1
+```
+
+## Two collisions
+
+[Example and graph](../field/one_collision.md#what-happens-between-two-collisions)
+·
+[Energy and the other nine components](../field/empty_at_every_mark.md#what-about-turning)
+
+Calculate the part requiring **both** turns. At each collision include the two
+new tracks with positive signs and subtract the two continuations of the
+incoming tracks. Form all 16 products across the groups. In each product advance
+the two bodies using [receiver.py](receiver.py), one arriving step at a time.
+Separately use just the four ends of the two tracks so far for the interaction
+term. The cache avoids repeating earlier arithmetic in the check.
+
+The two groups are still receiving the old tracks when the turns occur. The
+mixed difference therefore has zero initial change. This check needs no
+assumption about the small corrections to a local collision due to a
+**previous** arrival. The position corrections enter the angular and first
+moments, as in the [coasting test](#both-bodies-move).
+
+The graph connects the computed energy components at integer marks 7 to 22. The
+test covers marks 3 through 28 inclusive. In floating arithmetic the maximum
+discrepancy from zero in any of the ten sums was below $3\times10^{-14}$ per
+unit $\chi b^2$ with times and distances measured in ticks and gaps.
+
+```python
+from math import pi, sin, cos, atanh
+from functools import cache
+
+
+def times(factor, a):
+    return tuple(factor * b for b in a)
+
+
+def turn_moment(t, x, v, d, dx, arm, E, p):
+    # Physical body: d=energy, dx=position change and arm=0.
+    # Endpoint contribution: d=0 and arm=partial_v Phi.
+    angular = shift(shift(cross3(x, p), cross3(dx, v), d), cross3(v, arm), -1)
+    boost = shift(
+        shift(times(E, x), p, -t), shift(times(d, dx), shift(arm, v, -dot3(v, arm)))
+    )
+    return (E,) + p + angular + boost
+
+
+def scalars(v, w):
+    s, c, q = 1 - dot3(v, v), 1 - dot3(w, w), 1 - dot3(v, w)
+    g = 1 / sqrt(s * c)
+    e = q * g
+    return s, c, q, g, e, (2 * e * e - 1) / g
+
+
+def one_end(t, x, v, l, y, w):
+    s, c, q, g, e, m = scalars(v, w)
+    T = t - l
+    X = shift(x, y, -1)
+    Y = dot3(X, X) - T * T
+    a, b = T - dot3(v, X), T - dot3(w, X)
+    if Y <= 0:
+        assert T
+        E, p = 0, zero
+        z = 1 if T > 0 else -1
+        angle = zero
+    else:
+        r, h = sqrt(s * Y + a * a), sqrt(c * Y + b * b)
+        D = q * Y + a * b + r * h
+        z = (a * sqrt(c) + b * sqrt(s)) / (r * sqrt(c) + h * sqrt(s))
+        E = m * (Y * (1 / r + 1 / h) + T * (a / r + b / h)) / D
+        p = times(
+            m / D, shift(times(a / r + b / h, X), shift(times(1 / r, v), w, 1 / h), Y)
+        )
+        angle = times(m * Y / (r * D), shift(neg(X), v, a / s))
+    k = (e - 1) / (e + 1) * z * z
+    F = atanh(sqrt(k)) / sqrt(k) if k > 1e-9 else 1 + k / 3
+    Fp = (1 / (1 - k) - F) / (2 * k) if k > 1e-9 else 1 / 3 + 2 * k / 5
+    factor = 2 * e * e - 1
+    dl = (
+        2
+        * z
+        / (e + 1)
+        * ((4 * e - factor / (e + 1)) * F + factor * 2 * z * z / (e + 1) ** 2 * Fp)
+    )
+    arm = shift(angle, shift(times(e / s, v), w, -g), dl)
+    return turn_moment(t, x, v, 0, zero, arm, E, p)
+
+
+def position(t, line):
+    start, x, v = line
+    return shift(x, v, t - start)
+
+
+def rectangle(t, first, second):
+    i, x, v = first
+    j, y, w = second
+    z, a = position(t, first), position(t, second)
+    return shift(
+        shift(one_end(t, z, v, t, a, w), one_end(t, z, v, j, y, w), -1),
+        shift(one_end(i, x, v, j, y, w), one_end(i, x, v, t, a, w), -1),
+    )
+
+
+@cache
+def response(t, first, second):
+    # Read only the other group's change, zero before the signal arrives.
+    i, x, v = first
+    j, y, w = second
+    if t == max(i, j):
+        return zero, zero
+    k, h = response(t - 1, first, second)
+    h = shift(h, k)
+    X = shift(position(t - 1, first), position(t - 1, second), -1)
+    Y = shift(position(t, first), position(t, second), -1)
+    low = first_age(Y, w) - 1
+    high = min(t - 1 - j, first_age(X, w))
+    for d in range(low, high + 1):
+        u, m, _, _ = advance(shift(X, w, d), w, v, d, 64)
+        k, h = shift(k, u), shift(h, m)
+    return k, h
+
+
+def kinetic(t, first, second):
+    i, x, v = first
+    j, y, w = second
+    pos = position(t, first)
+    s, c, q, g, e, m = scalars(v, w)
+    k, h = response(t, first, second)
+    X = shift(pos, position(t, second), -1)
+    dist = shift(pos, y, -1)
+    active = dot3(dist, dist) <= (t - j) ** 2
+    f = 1 / sqrt(c * dot3(X, X) + dot3(w, X) ** 2) if active else 0
+    free = 1 / sqrt(s)
+    p = times(free, shift(k, v, dot3(v, k) / s))
+    derivative = shift(times(m / s + 2 * c * g, v), w, -4 * q * g)
+    p = shift(p, derivative, f)
+    return turn_moment(t, pos, v, free, h, zero, dot3(v, p) - m * f, p)
+
+
+def vertex(i, x, incoming, outgoing):
+    return [
+        (sign * b, (i, x, times(speed, direction)))
+        for sign, direction in ((-1, incoming), (1, outgoing))
+        for b, speed in ((1, Fr(3, 5)), (Fr(9, 5), -Fr(5, 13)))
+    ]
+
+
+def combine(t, A, B):
+    first = second = field = (0,) * 10
+    for m, a in A:
+        for n, b in B:
+            first = shift(first, kinetic(t, a, b), m * n)
+            second = shift(second, kinetic(t, b, a), m * n)
+            field = shift(field, rectangle(t, a, b), m * n)
+    return first, second, field
+
+
+east, north, up = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+A = vertex(3, (0, 0, 10), east, north)
+B = vertex(0, zero, east, north)
+errors = []
+for mark in range(3, 29):
+    body, partner, field = combine(mark, A, B)
+    errors.append(max(map(abs, shift(shift(body, partner), field))))
+    assert (body == (0,) * 10) == (mark < 11)
+    assert (partner == (0,) * 10) == (mark < 15)
+    if mark in (3, 10, 11, 14, 15, 18, 20, 28):
+        print(
+            mark,
+            "%.9f %.9f %.9f" % (body[0], partner[0], field[0]),
+            "%.1e" % errors[-1],
+        )
+print("largest imbalance", max(errors))
+assert max(errors) < 1e-12
+```
+
+### The part sent out in two waves
+
+[Wave calculation](../waves/wave_power.md#when-two-turns-send-out-waves)
+
+Use three turn orientations and four delays. Compute the energy and momentum
+from the two starts in the rectangular sum, then independently project the two
+waves onto transverse axes. Average twice, at 64 and 256 directions on the
+circle. In each case the norm of the difference in the four entries was below
+$10^{-13}$ in units of $\chi b^2$. Multiply by the separation 10 for the printed
+values in units of $\chi b^2/|X|$. This checks only the product of different
+pulses. Even after the waves leave, two tracks with equal velocities can have a
+continuing interaction.
+
+```python
+def shear(turn, n):
+    # Project onto two transverse axes, then take the two components
+    # xx-yy and 2xy. A common change of transverse axes drops out.
+    p = times(1 / norm3(cross3(n, east)), cross3(n, east))
+    q = cross3(n, p)
+    result = (0, 0)
+    for weight, (_, _, v) in turn:
+        x, y = dot3(v, p), dot3(v, q)
+        e = weight / sqrt(1 - dot3(v, v))
+        result = shift(result, (x * x - y * y, 2 * x * y), e / (1 - dot3(v, n)))
+    return result
+
+
+def waves(first, second, count):
+    # The centers are separated by 10 along z. Where on a distant
+    # sphere do the two pulses arrive at the same instant?
+    z = (first[0][1][0] - second[0][1][0]) / 10
+    radius = sqrt(1 - z * z)
+    wave = (0,) * 4
+    for i in range(count):
+        t = 2 * pi * (i + 0.5) / count
+        n = (radius * cos(t), radius * sin(t), z)
+        overlap = dot3(shear(first, n), shear(second, n))
+        wave = shift(wave, (1,) + n, overlap / (10 * count))
+    return wave
+
+
+def left_over(first, second):
+    # Two starts in the rectangle. Use only the energy and momentum.
+    ans = (0,) * 4
+    for a, p in first:
+        for b, q in second:
+            ans = shift(ans, one_end(*p, *q)[:4], a * b)
+    return ans
+
+
+for time in (0, 3, 5, 9):
+    for i, j in ((east, north), (north, east), (north, up)):
+        first = vertex(time, (0, 0, 10), i, j)
+        value = left_over(first, B)
+        for count in (64, 256):
+            assert norm3(shift(value, waves(first, B, count), -1)) < 1e-13
+        print(time, i, j, tuple(round(10 * u, 9) for u in value))
 ```

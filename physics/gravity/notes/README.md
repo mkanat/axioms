@@ -101,13 +101,14 @@ still needs a prediction of the beam's vibration.
    [fixed electron count](strength/source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
    runs into trouble with radio observations if the distant and nearby sources
    live in comparable environments.
-2. **Follow a change through a turn.** We can now
-   [balance both bodies in a weak encounter](propagation/moving_pull.md#what-if-both-bodies-are-falling)
-   to first order. A pair can carry momentum even when the bodies are coasting
-   in the starting drawing. If either turns sharply,
-   [what arrives](propagation/moving_pull.md#now-let-the-source-turn) still
-   depends on its earlier motion. We need to follow the exchange through those
-   arrivals and include what escapes.
+2. **Account for one body's own wave.** We can
+   [balance both bodies in a weak encounter](propagation/moving_pull.md#what-if-both-bodies-are-falling).
+   For
+   [two groups that turn](field/one_collision.md#what-happens-between-two-collisions)
+   we can also follow the exchange through the arrivals and calculate the
+   [interference in the outgoing waves](waves/wave_power.md#when-two-turns-send-out-waves).
+   A single instantaneous turn has no finite energy in the smooth wave formula.
+   We need a physical Rule for the turn itself.
 3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
    of the fit and compare it with the answer. The
    [two cylinder experiments](laboratory/reading_the_cylinders.md) are a

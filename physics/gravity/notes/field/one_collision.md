@@ -144,6 +144,60 @@ to be counted whenever present. The empty-space Rule is a physical proposal. The
 space and time axioms by themselves don't require a set of working rulers to
 obey it.
 
+## What happens between two collisions?
+
+Use two copies of the picture above. Put one ten signal gaps above the other. In
+the lower copy make the bodies turn at mark zero. In the upper one make them
+turn at mark three. Keep their motion in the two parallel planes.
+
+For a comparison let the bodies continue straight through. We can do that in
+either picture, or in both. We want the part that **requires both turns**. Take
+the result for both turns, subtract the two results for just one turn and add
+back the result for neither. This removes each collision's own effect on itself.
+It's a calculation in the proposed model.
+
+When will each group notice the other turn? The gap between the planes takes ten
+ticks to cross. By then each receiving body has moved sideways. For example the
+slower upper body has gone $5(t-3)/13$ gaps by mark $t$. The first mark at which
+the news can reach it satisfies
+
+$$
+t^2\ge100+[5(t-3)/13]^2.
+$$
+
+That's mark **11**. In the other direction we need $(t-3)^2\ge100+(5t/13)^2$
+with $t\ge3$. That's mark **15**.
+
+![The upper group's energy changes at mark 11, the lower group's at mark 15. The interaction balances the sum.](../figures/turns.svg)
+
+The blue and green readings include the change of each body's energy due to the
+arriving comparison. The orange one comes from a different calculation. For each
+straight piece in one group take a straight piece in the other. This gives four
+comparisons of ends. Add the answers for two starts or two finishes. Subtract
+the answers for a start and a finish. Stop every unfinished piece **at the
+present**.
+
+Between marks 11 and 15 the orange reading pays for the entire change in the
+blue one. After mark 15 it balances the sum. In the
+[calculation](../checks/track.md#two-collisions) the three numbers at mark 15
+are $0.007235$, $0.062441$ and $-0.069676$ in units of $\chi b^2$, where $b$ is
+the rest phase rate of the lighter body in each copy. The lines connect readings
+at whole marks.
+
+What does it mean to say the change
+[spreads](../propagation/how_the_change_spreads.md)? Here we can do the
+calculation with positions, motions and marks that can be read from the present
+arrangement. We ask which earlier steps reach which later ones. We can even
+account for
+[what two waves carry together](../waves/wave_power.md#when-two-turns-send-out-waves).
+We haven't populated the space in between with new things.
+
+We assumed weak interaction between the groups and kept only its first
+correction. This example doesn't determine how the bodies turn, how much energy
+one collision radiates on its own or what happens in a strong field. The
+[four comparisons](empty_at_every_mark.md#four-pairs-of-ends) use a physical
+proposal for how arriving contributions affect a body.
+
 [A second derivation at whole marks](empty_at_every_mark.md) ·
 [Derivation](what_the_tracks_require.md) ·
 [Seven views with exact fractions](../checks/collision.md) ·

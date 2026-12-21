@@ -1565,6 +1565,41 @@ For the [four entries](references.bib) we checked titles and bylines in the
 manuscripts. The lookups consulted INSPIRE, Crossref, DataCite and arXiv, also
 PubMed for Ledvinka and colleagues. Scholar gave no result.
 
+## Balance through a turn
+
+[Four pairs of ends](field/empty_at_every_mark.md#four-pairs-of-ends) ·
+[Two collisions](checks/track.md#two-collisions) ·
+[Wave comparison](waves/wave_power.md#when-two-turns-send-out-waves)
+
+- [Friedman and Uryū](https://arxiv.org/abs/gr-qc/0510002),
+  [source](https://arxiv.org/src/gr-qc/0510002v2) `toy.tex`, lines 172–183 and
+  the momentum expression starting at 545. Their two actions use the half sum of
+  the advanced and retarded responses. Our calculation of the exchange at a mark
+  uses only the records available then. We didn't obtain the four-end formula
+  from those actions.
+- The wave calculation combines the
+  [ordinary memory of moving sources](field/what_the_tracks_require.md#check-the-part-that-can-remain)
+  with the
+  [work relation](waves/wave_power.md#the-work-done-by-changing-the-comparison).
+  The two-front comparison is ours. We have no experimental measurement of the
+  separate terms of that example.
+- [Mitman, Isi and Farr](https://arxiv.org/abs/2605.27500v2),
+  [source](https://arxiv.org/src/2605.27500v2) `paper.tex`, lines 115, 285–287,
+  315–328 and `results_macros.tex` line 33. We used the updated preprint
+  covering GWTC-5.0. The authors draw a multiplier conditional on each draw of
+  the population parameters. Its uncertainty is wider than the uncertainty on
+  the population mean.
+- [Rosselló-Sastre et al.](https://doi.org/10.1103/brrl-jsb2),
+  [source](https://arxiv.org/src/2607.04909v1) `paper_O4a.tex`, lines 892–900.
+  The log Bayes factor for O4a uses the full harmonic. The authors discuss the
+  memory contribution separately and flag waveform uncertainties.
+
+For the [three new entries](references.bib) we checked titles and bylines in the
+manuscripts. Lookups consulted INSPIRE, Crossref, DataCite and arXiv. Scholar
+returned no result. For Rosselló-Sastre, Crossref was also silent. We checked
+the journal title, issue and date against the indexed APS record and corrected a
+parsing error in the harmonic label.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
