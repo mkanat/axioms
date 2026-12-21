@@ -806,6 +806,28 @@ with the published order, and updated the cone paper from its
 The rational rank construction, indistinguishable finite histories and the
 numerical slit bounds are developed in these notes.
 
+## Expansion with arbitrary speeds
+
+[Upper limit on speeds](hidden_speeds.md) ·
+[Comparison with nearby stars](nearby_ruler.md) ·
+[Calculations](checks/free_expansion.md)
+
+| Work                                                                           | What we checked                                                                                | Location in the source                                                                                                                                                                    |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Astorga, Sarbach and Zannias](https://doi.org/10.1088/1742-6596/545/1/012001) | Conserved momentum distribution, energy integral, single-speed example and background equation | [Source](https://arxiv.org/src/1405.2173), `expansion.tex`, lines 448–505                                                                                                                 |
+| [Cattoën and Visser](https://doi.org/10.1088/0264-9381/25/16/165013)           | Earlier bounds using energy conditions, including angular distances compared with supernovae   | [Source](https://arxiv.org/src/0712.1619), `Bounds-on-Hubble.tex`, lines 251–263, 504 and 874. The speed, distance and uncertainty bounds here use different hypotheses and calculations. |
+
+Both had Paperclip text and arXiv source. Metadata lookups included INSPIRE,
+Scholar, Crossref, DataCite and arXiv. Scholar returned no record. The first PDF
+backup was from the publisher and the second from arXiv. A non-UTF-8 byte in the
+second source prevented a strict whole-file decode. We checked the relevant
+source lines and used the corresponding Paperclip lines 165 and 294 for the
+local excerpts. We checked authors, journal details, titles and capitalization
+in the
+[bibliography](https://github.com/mkanat/axioms/blob/main/physics/gravity/notes/references.bib).
+The observational inputs reuse the [DESI distance files](checks/distances.md)
+and [Pantheon+ calibration data](checks/supernovae.md).
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

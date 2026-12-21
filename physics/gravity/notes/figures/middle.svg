@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">A dip that fast matter cannot produce</title>
+  <desc id="description">Each value is a measurement divided by the prediction of a comparison model, with no absolute length used. At a trial mean squared speed of 0.15, the middle must be at least as high as the lower outer point.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="26" y="27" class="heading" text-anchor="start">Galaxy distances divided by the comparison curve</text>
+  <text x="26" y="54" text-anchor="start">The middle group must reach at least the lower of the two ends.</text>
+  <path d="M70 319.50H660" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="324.5" text-anchor="end">27.5</text>
+  <path d="M70 272.00H660" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="277" text-anchor="end">28.0</text>
+  <path d="M70 224.50H660" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="229.5" text-anchor="end">28.5</text>
+  <path d="M70 177.00H660" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="182" text-anchor="end">29.0</text>
+  <path d="M70 129.50H660" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="134.5" text-anchor="end">29.5</text>
+  <path d="M70 82.00H660" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="56" y="87" text-anchor="end">30.0</text>
+  <path d="M70 76V329H660" stroke="#9ab0c9" stroke-width="1.3" fill="none"/>
+  <path d="M165 148.13H555" stroke="#006653" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+  <text x="356" y="140.126" class="green" text-anchor="middle">Lower end</text>
+  <path d="M165.0 127.0v42.2m-4 0h8m-8 -42.2h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="165.0" cy="148.1" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="107" y="153.126" class="blue" text-anchor="start">29.30</text>
+  <text x="165" y="352" class="bold" text-anchor="middle">Nearby</text>
+  <text x="165" y="375" text-anchor="middle">0 to 0.510</text>
+  <path d="M360.0 250.8v37.0m-4 0h8m-8 -37.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="360.0" cy="269.3" r="5.5" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="376" y="274.279" class="gold" text-anchor="start">28.03</text>
+  <text x="360" y="352" class="bold" text-anchor="middle">Middle</text>
+  <text x="360" y="375" text-anchor="middle">0.510 to 1.321</text>
+  <path d="M555.0 110.6v53.9m-4 0h8m-8 -53.9h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="555.0" cy="137.5" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="571" y="142.547" class="blue" text-anchor="start">29.42</text>
+  <text x="555" y="352" class="bold" text-anchor="middle">Distant</text>
+  <text x="555" y="375" text-anchor="middle">1.321 to 2.330</text>
+</svg>

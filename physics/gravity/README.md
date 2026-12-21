@@ -51,6 +51,9 @@
 [How much light can a galaxy bend?](notes/bending_by_orbits.md) ·
 [Can an orbit predict a ring?](notes/spiral_lenses.md)
 
+[How fast can the unseen motions be?](notes/hidden_speeds.md) ·
+[Can we put the early ruler next to a nearby star?](notes/nearby_ruler.md)
+
 ### Earlier proposals and experiments
 
 [What if the pair is compared with its own past?](notes/round_trip.md) ·
