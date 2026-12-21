@@ -32,6 +32,59 @@ library.
 awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' track.md | python3 -
 ````
 
+## Compare four rows
+
+For
+[the same comparison at both ends](../propagation/one_moving_step.md#what-if-sending-and-receiving-use-the-same-comparison),
+write $v_x$ for a pattern at offset $x$, with $\langle v_x,v_y\rangle=g(x-y)$.
+Then $g$ is even, $g(0)=1$, and for $0\le a\le1$ the share passed to the next
+step is $p(a)=1-g(a)=g(1-a)$. Since the squared length of $v_a-v_0$ is $2p(a)$,
+the share is nonnegative. The same holds for its complement. We didn't have to
+require either sign.
+
+Lay down $N$ consecutive copies, starting at $x$. Add them to make a row
+$B_x=\sum_{i=0}^{N-1}v_{x+i}$. If $0\le k<N$ is a whole number and $0\le a\le1$,
+
+$$
+\langle B_x,B_{x+k+a}\rangle
+=(N-k)g(a)+(N-k-1)g(1-a)=N-k-p(a).
+$$
+
+Only the two nearest copies can contribute. The **change** of a row on shifting
+it is $D_x(a)=B_{x+a}-B_x$. It has squared length $2p(a)$, independent of $N$.
+
+Compare two changes, with $0\le a\le b\le1$. For $1\le k<N$, the four offsets in
+the product are $k+b-a$, $k-a$, $k+b$ and $k$. Substitution gives
+
+$$
+\langle D_0(a),D_k(b)\rangle
+=p(b)-p(a)-p(b-a)=d.
+$$
+
+With both shifts equal this is zero. So the $N-1$ later changes $D_k(b)$ are
+mutually perpendicular. Their sum has squared length $(N-1)2p(b)$. Its product
+with the first change is $(N-1)d$. Cauchy–Schwarz gives
+
+$$
+\boxed{(N-1)d^2\le4p(a)p(b).}
+$$
+
+In the drawing $N=4$, $a=1/4$, $b=1/2$. Squaring the lengths and normalizing
+would give $p(a)=1/10$, $p(b)=1/2$, $d=3/10$. The left side would be $27/100$
+and the right side $20/100$.
+
+Any nonzero $d$ fails at some finite $N$. Thus $p$ adds on this interval. It
+agrees with the identity on rationals since $p(1)=1$, and nonnegative increments
+keep it between the values on any two bounding rationals. This proves $p(a)=a$.
+[Gates.lean](Gates.lean) does the last part by doubling a proposed discrepancy
+until it is too large. The calculation checks the new comparison hypothesis
+independently of the
+[scaling argument](../propagation/twice_the_track.md#how-a-receiver-adds-the-changes).
+
+```sh
+lake env lean ../../../physics/gravity/notes/checks/Gates.lean
+```
+
 ## Carry a segment
 
 Use the coefficients of $\exp(t\boldsymbol b\cdot\boldsymbol x)$ through degree

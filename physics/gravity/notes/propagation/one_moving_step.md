@@ -157,6 +157,47 @@ new present between marks. A source closer than one gap contributes in the very
 step when the switch is on. We can use this answer for completed records. Using
 it to decide simultaneous unknown motions would require a further construction.
 
+## What if sending and receiving use the same comparison?
+
+There is a second way to get those shares. It doesn't ask us to double the
+experiment.
+
+Draw a strip one gap long. Draw an identical one a quarter of a gap to its
+right. How much do they have in common? Three quarters of a gap. The rest of the
+shifted strip overlaps the **next** strip.
+
+![A strip shifted by a quarter overlaps two neighbors. Four rows of strips show the shifts used to test a different division.](../figures/arrival_rows.svg)
+
+This is one possible Rule. For any finite list of strips, cut the drawing at all
+their ends. For each strip make a list. Enter the square root of a piece's
+length if it belongs to the strip, zero otherwise. Multiply corresponding
+entries in two lists and add. The answer is exactly their common length. All the
+cuts can be specified by distances in the present drawing.
+
+Now **forget the strips**. Allow any pattern of entries. Require only that
+
+1. the sender and receiver use copies of the same pattern, compared by
+   multiplying corresponding entries and adding,
+2. the result depends only on how far the copies are offset,
+3. copies a gap or more apart have nothing in common, and the two neighboring
+   shares add to one.
+
+This is an extra physical hypothesis about how to register a change. We use the
+travel distance as the offset, after taking out the $1/r$ factor. The comparison
+is an inner product. The entries can be separate contributions to a reading in
+three-dimensional space.
+
+Could we square the two lengths of overlap and divide by the sum of their
+squares? Then a quarter-gap shift would pass only a tenth to the next step. A
+half-gap shift would still pass half.
+
+Try it in the four rows of the drawing. The
+[check using those rows](../checks/track.md#compare-four-rows) would require
+$0.27\le0.20$. In fact any departure from the strip answer fails on some finite
+set of rows. **The share passed on is exactly the offset in gaps.** This result
+concerns the change accumulated in a step. The yes or no answer at a mark still
+works as before.
+
 [Why the pattern is forced](twice_the_track.md) ·
 [What happens at the join](../field/empty_at_every_mark.md) ·
 [Algebra in Lean](../checks/Track.lean)

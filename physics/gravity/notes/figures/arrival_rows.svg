@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">A quarter gap late</title>
+  <desc id="description">Draw the send and receive comparisons as strips. The shifted strip overlaps the first by three quarters and the second by one quarter. To test whether this split is forced, compare four copies in a row with three later rows.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="30" y="29" class="heading" text-anchor="start">One way to divide the change</text>
+  <rect x="146" y="47" width="248" height="30" rx="2" stroke="#215c9d" fill="#e2efff" stroke-width="1.35"/>
+  <rect x="394" y="47" width="248" height="30" rx="2" stroke="#006653" fill="#def5ee" stroke-width="1.35"/>
+  <text x="270" y="67" class="blue" text-anchor="middle">First step</text>
+  <text x="518" y="67" class="green" text-anchor="middle">Second step</text>
+  <text x="28" y="66" class="bold" text-anchor="start">Receiving</text>
+  <text x="28" y="109" class="bold" text-anchor="start">Arriving</text>
+  <rect x="208" y="89" width="186" height="30" rx="2" stroke="#215c9d" fill="#e2efff" stroke-width="1.35"/>
+  <rect x="394" y="89" width="62" height="30" rx="2" stroke="#006653" fill="#def5ee" stroke-width="1.35"/>
+  <text x="301" y="109" class="blue" text-anchor="middle">3 / 4</text>
+  <text x="425" y="109" class="green" text-anchor="middle">1 / 4</text>
+  <path d="M208 46V128M456 46V128M394 44V123" stroke="#6482a2" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+  <path d="M146 80V136H208V127" stroke="#a7470b" stroke-width="1.4" fill="none"/>
+  <text x="225" y="141" class="gold" text-anchor="start">The mismatch is a quarter of a gap.</text>
+  <path d="M28 161H672" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="30" y="188" class="heading" text-anchor="start">Test four comparisons at once</text>
+  <text x="30" y="209" text-anchor="start">Each row shows its original position above and its shifted position below.</text>
+  <path d="M144 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="144" y="379" text-anchor="middle">0</text>
+  <path d="M210 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="210" y="379" text-anchor="middle">1</text>
+  <path d="M276 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="276" y="379" text-anchor="middle">2</text>
+  <path d="M342 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="342" y="379" text-anchor="middle">3</text>
+  <path d="M408 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="408" y="379" text-anchor="middle">4</text>
+  <path d="M474 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="474" y="379" text-anchor="middle">5</text>
+  <path d="M540 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="540" y="379" text-anchor="middle">6</text>
+  <path d="M606 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="606" y="379" text-anchor="middle">7</text>
+  <path d="M672 232v133" stroke="#e4ebf5" stroke-width="1" fill="none"/>
+  <text x="672" y="379" text-anchor="middle">8</text>
+  <text x="32" y="247" class="blue" text-anchor="start">Shift by 1/4</text>
+  <rect x="144" y="230" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="160.5" y="242" width="66" height="10" rx="2" stroke="#215c9d" fill="#afcff9" stroke-width="1.35"/>
+  <rect x="210" y="230" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="226.5" y="242" width="66" height="10" rx="2" stroke="#215c9d" fill="#afcff9" stroke-width="1.35"/>
+  <rect x="276" y="230" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="292.5" y="242" width="66" height="10" rx="2" stroke="#215c9d" fill="#afcff9" stroke-width="1.35"/>
+  <rect x="342" y="230" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="358.5" y="242" width="66" height="10" rx="2" stroke="#215c9d" fill="#afcff9" stroke-width="1.35"/>
+  <text x="32" y="282" class="green" text-anchor="start">Shift by 1/2</text>
+  <rect x="210" y="265" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="243" y="277" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="276" y="265" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="309" y="277" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="342" y="265" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="375" y="277" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="408" y="265" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="441" y="277" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <text x="32" y="317" class="green" text-anchor="start">Shift by 1/2</text>
+  <rect x="276" y="300" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="309" y="312" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="342" y="300" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="375" y="312" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="408" y="300" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="441" y="312" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="474" y="300" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="507" y="312" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <text x="32" y="352" class="green" text-anchor="start">Shift by 1/2</text>
+  <rect x="342" y="335" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="375" y="347" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="408" y="335" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="441" y="347" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="474" y="335" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="507" y="347" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+  <rect x="540" y="335" width="66" height="9" rx="2" stroke="#9aabbd" fill="#eff4f9" stroke-width="1.35"/>
+  <rect x="573" y="347" width="66" height="10" rx="2" stroke="#006653" fill="#b2e6d7" stroke-width="1.35"/>
+</svg>
