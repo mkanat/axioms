@@ -18,13 +18,17 @@ moving source we need both the date that qualifies and the motion at that date.
   [comparing two copies of one pattern](one_moving_step.md#what-if-sending-and-receiving-use-the-same-comparison).
   The [moving receiver](six_readings.md#how-much-gets-through-during-a-step)
   uses the same six readings.
+- [What changes at the next mark?](moving_pull.md#what-changes-on-the-very-next-mark)
+  If a turn reaches us just at the end of the step, it can change the motion
+  ready to repeat while leaving the distance traveled alone.
 - [Aiming at the old position](moving_pull.md) would lengthen the Double
   Pulsar's period by about 175 seconds per orbit. Its period shrinks by about 11
   nanoseconds per orbit.
 - [Jupiter passing a quasar](jupiter_motion.md) tests a shift relative to
   reference observations. With the zero of position free, the seven hours of
-  data barely constrain the motion term. They give no separate speed for
-  gravity.
+  data barely constrain the motion term. We get the same result from
+  [the telescope phases](jupiter_motion.md#compare-the-radio-phases). They give
+  no separate speed for gravity.
 
 ## Check the derivation
 

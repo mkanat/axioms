@@ -98,11 +98,14 @@ still needs a prediction of the beam's vibration.
    [puts $G$ back into the answer](strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one).
    Find a nongravitational way to fix the missing combination, or an observable
    that resolves individual ticks.
-2. **Handle moving sources.** A
+2. **Let the bodies affect one another.** We have a
    [finite update for simultaneous probes](present/finite_pull.md#put-all-three-probes-in-one-drawing)
-   gives a controlled approximation to fall and stretch for steady sources. Its
-   precision depends on the other bodies in the present. We need to account for
-   what happens before a distant change can reach us.
+   and a
+   [finite response to a moving source](propagation/moving_pull.md#what-changes-on-the-very-next-mark).
+   The second uses only records whose changes have reached the trial path.
+   [Telescope phases](propagation/jupiter_motion.md#compare-the-radio-phases)
+   give one check. We still need both bodies and the traveling change to balance
+   when we repeat the Rule.
 3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
    of the fit and compare it with the answer. The
    [two cylinder experiments](laboratory/reading_the_cylinders.md) are a

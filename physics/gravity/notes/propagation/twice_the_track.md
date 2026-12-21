@@ -322,5 +322,280 @@ This is a one-way response. Adding the reverse calculation as a second phase of
 the same pair would already count a static interaction twice. A real turn or
 switch requires the rest of the apparatus to balance the source.
 
+## Move the receiver
+
+We now ask
+[where the receiver goes](moving_pull.md#what-changes-on-the-very-next-mark).
+The phase of a trip and the change in its motion can be calculated together.
+We'll first find the smooth answers, then give a finite Rule.
+
+Take $d\ge1$. Keep the six readings from above. Use spatial vectors in the
+original drawing, with the signal gap as unit,
+
+$$
+\boldsymbol v=B-A,\qquad \boldsymbol w=Z-P,\qquad
+X=P-A-d\boldsymbol v,\qquad u=\boldsymbol w-\boldsymbol v .
+$$
+
+Here $X$ starts on the extended source line. We can use the extension even if
+the source has since turned. The trial displacement $\boldsymbol w$ is the
+motion ready to repeat at $P$. It can differ from the displacement that brought
+us here. We use the original trial throughout the calculation and keep only
+terms of first order in the strengths.
+
+Set $T=(m-a-s)/2$. Then $c=1-|\boldsymbol v|^2$, $s=1-|\boldsymbol w|^2$ and
+$q=1-\boldsymbol v\cdot\boldsymbol w$. The distance in the source's drawing
+takes two useful forms,
+
+$$
+\begin{aligned}
+X_y&=X+yu,\qquad H=I+\boldsymbol v\boldsymbol v^{\mathsf T}/c,\\
+R(y)^2&=(p+qy)^2/c-a(y)=X_y^{\mathsf T}H X_y .
+\end{aligned}
+$$
+
+**When to count a change.** Take the reading just after an arrival. Skip the
+source step if $m<0$ or $b\ge0$. Otherwise use the overlap $[y_0,y_1]$ above.
+Count the starting front if $a<0$ and the ending front if $n\ge0$. Thus a front
+at zero has already been counted. A front at one is counted now, **even for zero
+overlap**. We assume isolated crossings, away from the source. We exclude a
+light trial riding a front for a whole interval.
+
+Use completed source records covering the trial. For instance if every source is
+now more than two gaps away and moves less than a gap per tick, no step
+beginning now can reach the trial. All records must be available from
+[the present](../present/). The calculation doesn't supply missing history.
+
+### From the phase to the two changes
+
+Write $l=(1,\boldsymbol w)$, $U=(1,\boldsymbol v)/\sqrt c$, with the time entry
+negative when lowering an index. The
+[whole-step response](../field/the_whole_step.md#carry-the-contributions-here)
+has $h_{ab}/M=2(2U_a U_b+\eta_{ab})/R$ inside the arriving layer and zero
+outside. Use two quantities there,
+
+$$
+\alpha=\frac{h(l,l)}{2M}=\frac E R,\quad
+E=\frac{2q^2}{c}-s,\qquad
+C_i=\frac{h_{ia}l^a+w_i h_{0a}l^a}{M}
+=\frac{4q}{cR}u_i .
+$$
+
+Both vanish outside. The extra phase above is $M e_P\int_0^1\alpha\,dy$.
+
+Use the
+[free repetition Rule](../field/the_whole_step.md#where-does-the-body-go). To
+keep the date increasing at unit rate subtract $\boldsymbol w$ times the time
+component of the four-acceleration from its spatial part. Substitution gives the
+acceleration per unit strength,
+
+$$
+\frac{\boldsymbol a}{M}=
+(\nabla+\boldsymbol w\partial_t)\alpha-\frac{dC}{dy}.
+$$
+
+Here $\nabla$ changes the receiver position and $\partial_t$ its date, keeping
+the trial velocity fixed. Integrate once with weight one for $\boldsymbol K$,
+once with weight $1-y$ for $\boldsymbol L$. The last derivative gives
+$C(0)-C(1)$ and $C(0)-\int_0^1 C\,dy$ respectively. The gradient has two parts.
+
+1. **Within the layer** its value is $-E G X_y/R^3$, where
+   $G=I-u\boldsymbol v^{\mathsf T}/c$. We have $G X_y=X+((p+qy)/c-d)u$ and
+   $Gu=qu/c$.
+2. **At a crossing** we also change the boundary of the layer. Call the front
+   $j=0$ for $A$, $j=1$ for $B$. Let $N$ be the unit vector from that endpoint
+   to the arrival position. Increase the response from zero to its value over a
+   narrow range of $t-\text{distance}$ and shrink that range. The gradient
+   operator gives $\boldsymbol w-N$, while the rate through the range is
+   $1-N\cdot\boldsymbol w$. Reversing the switch reverses the sign. The
+   resulting term for $\boldsymbol K$ is
+
+$$
+J_j=\frac{(1-2j)E}{R_j}
+\frac{\boldsymbol w-N}{1-N\cdot\boldsymbol w}
+=\frac{(1-2j)E}{R_j}
+\frac{(d-j)u-X}{T-jq+sy_j},\qquad R_j=R(y_j).
+$$
+
+The last denominator is $(d-j+y_j)(1-N\cdot\boldsymbol w)>0$. Use $J_j=0$ if
+that front doesn't cross. A sharp switch and its response are a further physical
+proposal. There is no impulse in the phase itself. At the common endpoint of two
+straight pieces with the same strength and motion, the two $J$ terms cancel. The
+terms from $C$ give the change of the combined reading too.
+
+### Use the same triangle
+
+Put $\ell=y_1-y_0$, $S=R_0+R_1$ and
+
+$$
+z=\frac{\ell^2(q^2/c-s)}{S^2},\qquad
+F(z)=\sum_{k=0}^\infty\frac{z^k}{2k+1},\qquad
+I_0=\int_{y_0}^{y_1}\frac{dy}{R(y)}=\frac{2\ell}{S}F(z).
+$$
+
+Here $z$ is the squared third side divided by the squared sum of the other two.
+It is less than one on trips that miss the source. Expanding the earlier
+logarithm gives $F$ and avoids dividing by the relative speed. At zero $F=1$ and
+$F'=1/3$.
+
+To get the weighted gradients let the endpoints $X_{y_0},X_{y_1}$ vary
+independently, keeping $H$ and the limits fixed. Differentiating with respect to
+the first endpoint weights the integrand's gradient by $(y_1-y)/\ell$, and the
+second by $(y-y_0)/\ell$. With $A_f=2\ell/[S^2(1-z)]$,
+
+$$
+-H^{-1}\nabla_{X_{y_0}}I_0=
+A_f\frac{X_{y_0}}{R_0}
++\frac{4\ell}{S^3}F'(z)(X_{y_1}-X_{y_0}).
+$$
+
+Use $F+2zF'=1/(1-z)$ for the first term. Exchange endpoints for the gradient at
+the other end. The two terms involving $F'$ cancel on adding the gradients. With
+weights $1-y_0$ and $1-y_1$ they leave an extra factor $\ell$. Apply $G$ and put
+
+$$
+V_j=-\frac{E A_f}{R_j}G X_{y_j}+J_j,\qquad
+B_f=4\left(\frac{\ell}{S}\right)^3\frac q c F'(z).
+$$
+
+The three answers per unit strength are
+
+$$
+\boxed{\begin{aligned}
+\boldsymbol K&=V_0+V_1+C(0)-C(1),\\
+\boldsymbol L&=(1-y_0)V_0+(1-y_1)V_1+C(0)
+-\left(\frac{4q}{c}I_0+E B_f\right)u,\\
+\int_0^1\alpha\,dy&=E I_0 .
+\end{aligned}}
+$$
+
+Use $C(0)=4qu/(cR_0)$ only if the layer was already present, $C(1)=4qu/(cR_1)$
+only if it is still present. At zero overlap take the displayed formulas
+directly. Only $\boldsymbol K$ can change.
+
+### Check with light
+
+For $|\boldsymbol w|=1$ we have $\boldsymbol w\cdot C=2\alpha$ and
+$\boldsymbol w\cdot(\nabla+\boldsymbol w\partial_t)\alpha=d\alpha/dy$. Thus
+
+$$
+\boldsymbol w\cdot\boldsymbol K=\alpha(0)-\alpha(1),\qquad
+\boldsymbol w\cdot\boldsymbol L=\alpha(0)-E I_0.
+$$
+
+Starting with the speed correction $-M\alpha(0)$ from $D=0$, the shortfall in
+distance is $M E I_0$. The arrival calculation agrees with the phase
+calculation.
+
+For the [turn at right angles](moving_pull.md#now-let-the-source-turn), view the
+turn from above. At arrival $N=\boldsymbol e_z$ and $R=r/\sqrt c$. The incoming
+sum of $e v_x^2$ is $(5/4)(3/5)^2+(39/20)(5/13)^2=48/65$ in units of the first
+body's strength. The outgoing sum is zero. For light along $x$ the change of the
+summed $\alpha$ in these units is $-96/(65r)$. The summed $C$ changes by twice
+this along $x$. Combine the front and $C$ terms to get the table. Light along
+$y$ exchanges the sums. For a probe at rest both changes vanish by the energy
+and momentum balances.
+
+### Finish in finitely many decisions
+
+We propose the following precision Rule for these three answers. As in the
+[stationary example](../present/finite_pull.md#what-decisions-did-the-observer-make),
+use one more signal gap as a comparison. Take the inverse-square pull at age
+$d+1$ and divide by $d+1$ once more. This gives an **absolute** tolerance
+$1/(d+1)^3$ per unit strength. There is no fitted error parameter. Choosing this
+accuracy and this rounding procedure is additional to the axioms.
+
+1. Use length comparisons to settle which fronts count, including ties. Try
+   $n=1,2,4,8,\ldots$ binary places. Bracket the six lengths and both crossings
+   by bisection, comparing with multiples of $2^{-n}$. The four distances
+   between the two tracks are at most $d+3$ since the first front has reached
+   $Z$. A comparison at a rational fraction of the trip is a
+   [comparison of lists](../present/the_last_two.md#ask-about-the-two-readings-we-have).
+2. Round each interval calculation outward on the same grid. Bracket square
+   roots by squaring integers. Keep through term $k=n$ in $F$ and its
+   derivative. The positive remainders are bounded above by
+   $z^{n+1}/[(2n+3)(1-z)]$ and $z^n/[2(1-z)]$. Try more places if any
+   denominator could be zero.
+3. Both vectors have the form $a_* X+b_* u$. For each accept when the widths of
+   the two coefficient intervals satisfy
+
+$$
+(d+1)\,\mathrm{width}(a_*)+\mathrm{width}(b_*)\le\frac1{(d+1)^3}.
+$$
+
+Require half the width for each of $E I_0$ and $\alpha(0)$ to be at most the
+same tolerance. Use the midpoints at the first stage that passes all the tests.
+Since $|X|\le2(d+1)$ and $|u|\le2$, the vector errors meet the bound. This is an
+absolute error even at a cancellation. There is no guarantee about the
+difference between readings on nearly identical trips.
+
+For a fixed allowed trip the denominators are positive. Eventually the upper
+bound on $z$ stays below some fixed number less than one. In forming the
+successive powers, multiplication by that number contracts the previous width.
+The other contributions to a power's width are bounded by a constant times the
+width of $z$ plus the mesh size. The finitely many operations leading to $z$
+give width $O(2^{-n})$ here. Even summing $n$ terms with factors up to $n$ gives
+vanishing rounding error. Both series tails vanish too. Every trial finishes,
+although there's no fixed upper limit on how many questions we may need.
+
+Given rational strengths in signal gaps, each resulting position is a rational
+sum of existing positions with coefficients adding to one. Keep the present pair
+$P,P+\boldsymbol w$ while
+[writing](../present/the_last_two.md#where-do-x-and-y-come-from)
+$P',P'+\boldsymbol w'$ into a second pair of slots. Swap their roles on the next
+mark. We can also keep the first-order corrections separately from the original
+motion, as in the
+[radio calculation](../checks/moving_pull.md#how-much-can-rounding-change-a-ray).
+
+This is a finite response to given records in a weak field. We haven't proved
+that feeding the corrected step back into the next trial will keep light on its
+limiting speed, or that a mutually gravitating system will conserve momentum. In
+particular the
+[instantaneous paired Rule](../present/finite_pull.md#write-the-next-positions)
+had a cancellation between two bodies that we can't assume here.
+
+### Repeat the calculation for a light ray
+
+There is one way to go a long way with the weak Rule. Keep the trial ray **and**
+the corrections to its position and step. For a unit direction $\boldsymbol w$
+the trial repeats $\boldsymbol w$. The corrections start at $\delta X_0=0$ and
+$\delta v_0=-\boldsymbol w\sum M\alpha(0)$, taking no initial transverse
+correction. On every mark use the trial ray to choose the records and work out
+the next contributions,
+
+$$
+\begin{aligned}
+\delta X_{j+1}&=\delta X_j+\delta v_j+\sum M\boldsymbol L_j,\\
+\delta v_{j+1}&=\delta v_j+\sum M\boldsymbol K_j .
+\end{aligned}
+$$
+
+The two physical readings in this proposal are the trial position plus
+$\delta X$ and the trial motion plus $\delta v$. The sums can still be kept as
+signed lists. A corrected step that looks longer than one gap in these labels is
+never put into the length test for an undisturbed ray.
+
+From the two longitudinal identities, at each mark the velocity correction along
+the ray is minus the sum of $M\alpha$ there. After any number of steps the total
+distance lost along the ray equals the accumulated phase delay divided by the
+phase rate, in the smooth first-order calculation.
+
+What about rounding? Let $e_*$ bound the initial velocity error, and $e_j$ bound
+each new error on step $j$. After $N$ steps velocity error is at most
+$e_*+\sum e_j$. Position error is at most $N$ times that, since each change of
+step is carried through every subsequent displacement. Directly adding the phase
+delays costs only $\sum e_j$ in distance units. See the
+[finite-flight proof](../checks/Receive.lean) and
+[twelve examples](../checks/track.md#carry-a-light-step-through-a-whole-flight).
+
+This gives a check on a long flight like
+[the path past Jupiter](../checks/moving_pull.md#could-the-finite-rule-make-a-visible-difference).
+It controls rounding on the given trial. The approximation to the physical path
+can still fail, for example if a small deflection makes the ray hit a second
+body.
+
+[Run the examples](../checks/track.md#move-the-receiver) ·
+[Algebra and error bounds](../checks/Receive.lean)
+
 [What survives at a join?](../field/empty_at_every_mark.md) ·
 [Check the coefficients](../checks/track.md)

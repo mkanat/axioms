@@ -168,5 +168,77 @@ needs the [energy in the traveling wave](../waves/wave_power.md) and the
 this argument derive the field of an accelerated particle in isolation. Momentum
 conservation requires the other sources and stresses.
 
+## What changes on the very next mark?
+
+Suppose we're watching a collision a long way off. The news is going to reach us
+**exactly at the next mark**. Could it have changed the distance we just
+traveled? No. Could it change the step we're ready to repeat? Yes.
+
+This gives us a reason to keep two different readings. One tells us where the
+receiver is. The other tells us where repeating its motion at that mark would
+take it. Both can be
+[Collections that exist now](../present/the_last_two.md#where-do-x-and-y-come-from).
+
+Let $P$ be the position and $\boldsymbol w$ the step to repeat. For every source
+step whose contribution reaches our trial trip, calculate two corrections per
+unit strength, $\boldsymbol K$ for the change of step and $\boldsymbol L$ for
+the distance traveled. The proposed Change is
+
+$$
+\boxed{\begin{aligned}
+P'&=P+\boldsymbol w+\sum M\boldsymbol L,\\
+\boldsymbol w'&=\boldsymbol w+\sum M\boldsymbol K .
+\end{aligned}}
+$$
+
+Suppose a small push reaches us halfway along the trial trip. It affects only
+the second half of the distance we travel. The whole push counts in deciding
+what to repeat. The calculation of $\boldsymbol L$ weights each push by the
+fraction of the trip **still to go**. Both answers use the same
+[six readings](six_readings.md). The fractions describe a drawing of one step.
+No extra time marks are created.
+
+### Try a source that stays put
+
+Release a probe three signal gaps to the right of it. We should get a change of
+step of $-M/9$ and a displacement of $-M/18$ on the first tick. But a source
+that stays put sends a contribution every tick. Why don't we get a new push
+every time the next one arrives?
+
+Look at just the source step from three ticks back. Its pull during our trip
+gives $-M/9$. At the last mark its contribution **ends**. Removing that
+contribution in isolation would give a sudden $+M/3$. The step from two ticks
+back **begins to matter at exactly the same mark** and gives $-M/3$. Both sudden
+changes have zero weight for distance. We recover the two expected answers. This
+cancellation works wherever we split a straight track.
+
+### Now let the source turn
+
+Take [the two bodies](../field/one_collision.md) going along the $x$ axis at
+$3/5$ and $-5/13$ and leaving along the $y$ axis at the same speeds. Give them
+strengths $M$ and $9M/5$. Put a receiver $r$ gaps above the collision on the $z$
+axis. Let the news arrive at the last mark. Compare with letting both bodies
+continue straight through.
+
+| Motion of receiver | Extra change of step due to the turn                 | Extra distance vector |
+| ------------------ | ---------------------------------------------------- | --------------------- |
+| At rest            | $0$                                                  | $0$                   |
+| Light along $x$    | $\frac{96 M}{65r}(\boldsymbol e_x+\boldsymbol e_z)$  | $0$                   |
+| Light along $y$    | $-\frac{96 M}{65r}(\boldsymbol e_y+\boldsymbol e_z)$ | $0$                   |
+
+These are changes of the trial motion in the original drawing to first order. To
+predict an observation we still need the motion of the apparatus and the
+response of its rulers. For example,
+[the radio telescopes](jupiter_motion.md#compare-the-radio-phases) compared
+phases.
+
+The [calculation and finite Rule](twice_the_track.md#move-the-receiver) use
+records of the contributing tracks. No later turn can affect the result before
+its arrival. The table gives the smooth targets. The
+[finite comparisons](../checks/track.md#move-the-receiver) have a bound on their
+absolute error. Even a zero in the table can be a little off. This is motion in
+a specified weak field. We still need a Rule for the two bodies that produced
+it.
+
 [What happens when light passes Jupiter?](jupiter_motion.md) ·
 [Verification](../verification.md#which-source-step-arrives)

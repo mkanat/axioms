@@ -183,13 +183,18 @@ This assumes velocities constant on the selected segments and the incoming
 history specified. A source that turns, splits or comes into being needs an
 account of the other forces and momentum at that event. An instantaneous change
 can put a discontinuity on the front. Taking arrival at equality selects the
-later segment there. It doesn't resolve the field of a singular impulse.
+later segment there. For a balanced turn we can work out
+[how the arrival changes the motion](moving_pull.md#now-let-the-source-turn) by
+specifying the response to a sharp switch.
 
 If all we have are the points, [even an exact yes or no](../present/halfway.md)
 can fail. An exact answer from a finite numerical record leaves another problem.
 The [finite construction restriction](../present/finite_decisions.md) concerns
 moving an actual point to the exact new position. Knowing an equation for the
-position alone doesn't do that.
+position alone doesn't do that. The
+[finite receiver Rule](twice_the_track.md#finish-in-finitely-many-decisions)
+gives up exactness. It uses rational multiples of the existing steps and bounds
+the error in velocity, displacement and accumulated phase.
 
 [Derive the moving layer at whole marks](one_moving_step.md) ·
 [When two tracks turn](../field/one_collision.md) ·

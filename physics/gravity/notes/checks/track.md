@@ -8,12 +8,13 @@
 
 ## Algebra
 
-Run the [moving step](Track.lean) and [arrival](Arrival.lean) proofs from
-`space/lean/ReasonSpace`.
+Run the [moving step](Track.lean), [arrival](Arrival.lean) and
+[receiver](Receive.lean) proofs from `space/lean/ReasonSpace`.
 
 ```sh
 lake env lean ../../../physics/gravity/notes/checks/Track.lean
 lake env lean ../../../physics/gravity/notes/checks/Arrival.lean
+lake env lean ../../../physics/gravity/notes/checks/Receive.lean
 ```
 
 They cover the four updates in the enlarged drawing, the split of the total,
@@ -25,8 +26,8 @@ scattering. The arrival proofs cover the share at each lag, the quadratic under
 the square root, joining the pieces of the receiver's trip and two examples.
 
 [Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/track.md)
-and run the Python blocks in order. They use Python 3.13 with the standard
-library.
+and [receiver.py](receiver.py) into the same directory. From that directory run
+the Python blocks in order. They use Python 3.13 with the standard library.
 
 ````sh
 awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' track.md | python3 -
@@ -509,4 +510,441 @@ for args in product(positions, velocities, receivers, range(9)):
 print("active, coasting together, light", active, same, flash)
 print("worst errors at start, end, in phase", errors)
 assert active > 0 and same > 0 and flash > 0 and max(errors) < 1e-9
+```
+
+## Move the receiver
+
+[Receiver calculation](../propagation/twice_the_track.md#move-the-receiver) ·
+[Finite Rule](receiver.py) ·
+[What the telescopes could resolve](moving_pull.md#compare-the-radio-phases)
+
+[Receive.lean](Receive.lean) checks the finite series identity, radial
+coefficient, combination of endpoint weights, front substitution, longitudinal
+cancellation, numbers for the turn and the error bound on a ray. It assumes the
+field and the interval bounds. It doesn't verify the Python.
+
+Here $x$ starts at $A$ and ends at $P$. The program receives a comparison
+function and the age of the source step. The test supplies an independent
+numerical integration with 256 subintervals of the smooth acceleration and a
+separate term at each crossing. It uses the radial unit vector directly. For the
+phase we use the logarithm in the preceding check. `minimum_bits=64` requests a
+finer result for testing only.
+
+For 1,400 combinations with $1\le d\le8$, 324 had positive overlap and five more
+had a first arrival at the last mark. The latter have zero change of position.
+The ordinary Rule finished 326 of these 329 trials at 16 places and three at 32.
+The largest Euclidean discrepancies between the **finer** calculation and
+integration were $8.7\times10^{-12}$ for the step and $2.6\times10^{-11}$ for
+the displacement, rounded up. The difference from the ordinary Rule was less
+than 0.112 times its error allowance in every case. These are numerical checks.
+
+```python
+from receiver import update
+
+
+def oracle(x, v, w):
+    xx, vv, ww = dot3(x, x), dot3(v, v), dot3(w, w)
+    xv, xw, vw = dot3(x, v), dot3(x, w), dot3(v, w)
+    assert vv < 1 and ww <= 1
+
+    def ask(j, y, r):
+        a = (
+            vv
+            if j == 2
+            else ww
+            if j == 3
+            else xx + 2 * y * xw + y * y * ww + j * (vv - 2 * xv - 2 * y * vw)
+        )
+        r = r * r
+        return int(a > r) - int(a < r)
+
+    return ask
+
+
+def advance(x, v, w, d, minimum=1):
+    *result, delay, _, n = update(d, oracle(x, v, w), minimum_bits=minimum)
+    X, u = shift(x, v, -d), shift(w, v, -1)
+
+    def vector(a, b):
+        return tuple(a * p + b * q for p, q in zip(X, u, strict=True))
+
+    return vector(*result[:2]), vector(*result[2:]), delay, n
+
+
+def smooth_test(x, v, w, d):
+    # Independent direct integration of the acceleration away from the two fronts.
+    # Test positions are kept away from a trajectory through a source.
+    def at(j, y):
+        return shift(shift(x, v, -j), w, y)
+
+    def arrived(j, y):
+        return (d - j + y) ** 2 >= dot3(at(j, y), at(j, y))
+
+    def when(j):
+        if arrived(j, 0):
+            return 0.0
+        if not arrived(j, 1):
+            return 1.0
+        lo, hi = 0.0, 1.0
+        for _ in range(55):
+            y = (lo + hi) / 2
+            if arrived(j, y):
+                hi = y
+            else:
+                lo = y
+        return hi
+
+    if not arrived(0, 1) or arrived(1, 0):
+        return (0.0,) * 6
+    a, b = when(0), when(1)
+    turns = [not arrived(0, 0), arrived(1, 1)]
+    x, v, w = [tuple(map(float, l)) for l in (x, v, w)]
+    c, q = 1 - dot3(v, v), 1 - dot3(w, v)
+    u = shift(w, v, -1)
+    S = 2 * q * q / c - (1 - dot3(w, w))
+    h = 4 * q / c
+
+    def length(z):
+        return sqrt(dot3(z, z))
+
+    def local(y):
+        r = shift(shift(x, w, y), v, -(d + y))
+        k = dot3(r, v) / c
+        H = shift(r, v, k)
+        R = sqrt(dot3(r, H))
+        return R, H, k
+
+    def bulk(y):
+        R, H, k = local(y)
+        h1 = dot3(H, u)
+        return [
+            (h * h1 * e - S * (g - k * f)) / R**3
+            for e, f, g in zip(u, w, H, strict=True)
+        ]
+
+    def pair(F, y):
+        return [*F, *((1 - y) * f for f in F)]
+
+    total = [0.0] * 6
+    for j, y in enumerate([a, b]):
+        if turns[j]:
+            r = at(j, y)
+            N = tuple(e / length(r) for e in r)
+            amp = S / (1 - dot3(N, w))
+            change = [
+                (1 - 2 * j) * (amp * (e - f) - h * g) / local(y)[0]
+                for e, f, g in zip(w, N, u, strict=True)
+            ]
+            total = shift(total, pair(change, y))
+    n = 256
+    for i in range(n + 1):
+        y = a + (b - a) * i / n
+        coef = 1 if i == 0 or i == n else 4 if i % 2 else 2
+        total = shift(total, pair(bulk(y), y), coef * (b - a) / (3 * n))
+    return total
+
+
+# Split a stationary line at arrival. The two front terms must cancel
+# within the combined error of the two finite operations.
+r0 = (3, 0, 0)
+a, b, t, _ = advance(r0, zero, zero, 3, 64)
+c, e, f, _ = advance(r0, zero, zero, 2, 64)
+assert abs(a[0] - Fr(2, 9)) < Fr(1, 10**15)
+assert abs(c[0] + Fr(1, 3)) < Fr(1, 10**15) and e == zero and f == 0
+assert abs(b[0] + Fr(1, 18)) < Fr(1, 10**15)
+# No response after departure or before arrival.
+for age in [1, 4, 5]:
+    assert advance(r0, zero, zero, age) == (zero, zero, 0, 0)
+
+tested = 0
+errors = [0.0] * 6
+bits = {}
+boundaries = 0
+for x, v, h, d in product(positions, velocities, receivers, range(1, 9)):
+    K, L, T, n = advance(x, v, h, d)
+    if n == 0:
+        continue
+    tested += 1
+    bits[n] = bits.get(n, 0) + 1
+    if dot3(shift(x, h), shift(x, h)) == (d + 1) ** 2:
+        boundaries += 1
+        assert L == (0, 0, 0)
+    k, fine_l, t, _ = advance(x, v, h, d, 64)
+    truth = smooth_test(x, v, h, d)
+
+    def norm(j):
+        return sqrt(sum(float(i) ** 2 for i in j))
+
+    e = [norm(shift(j, a, -1)) for j, a in [(truth[:3], k), (truth[3:], fine_l)]]
+    f = [norm(shift(j, a, -1)) * (d + 1) ** 3 for j, a in [(K, k), (L, fine_l)]]
+    e.append(abs(readings(x, v, h, d)[2] / sqrt(1 - dot3(v, v)) - float(t)))
+    f.append(float(abs(t - T) * (d + 1) ** 3))
+    errors = [max(g, b) for g, b in zip(errors, e + f, strict=True)]
+print("trials", tested, "at endpoint", boundaries, "precision", bits, "errors", errors)
+assert (
+    tested == 329 and boundaries == 5 and max(errors[:3]) < 1e-9 and max(errors[3:]) < 1
+)
+
+
+# Check both longitudinal identities for a light trial.
+def verify_light(x, v, w, d):
+    c = 1 - dot3(v, v)
+    q = 1 - dot3(v, w)
+
+    def field(y):
+        pos = shift(x, w, y)
+        if square(d + y, pos) < 0 or square(d + y - 1, shift(pos, v, -1)) >= 0:
+            return 0.0
+        r = shift(pos, v, -d - y)
+        return float(2 * q * q / c) / sqrt(dot3(r, r) + dot3(v, r) ** 2 / c)
+
+    K, L, average, _ = advance(x, v, w, d, 64)
+    return max(
+        abs(float(dot3(K, w)) - field(0) + field(1)),
+        abs(float(dot3(L, w)) - field(0) + average),
+    )
+
+
+light_err = max(
+    verify_light(x, v, h, d)
+    for x, v, h, d in product(positions, velocities, receivers, range(1, 9))
+    if dot3(h, h) == 1
+)
+print("light", light_err)
+assert light_err < 1e-12
+
+
+```
+
+### The first arrival after the turn
+
+Compare just the two outgoing tracks with straight continuation. Use the
+[example in the drawing](../propagation/moving_pull.md#now-let-the-source-turn).
+The prior history is identical. There are four terms of age $r-1$ with sum of
+absolute strengths $28/5$. The total absolute error is at most $28/(5r^3)$. At
+$r=6$ the computed change for the stationary probe is already slightly different
+from zero. At $r=10^9$ the $x$ and $z$ components for light along $x$ both give
+1.47692308 after multiplication by $r$.
+
+```python
+# Collision at the origin at time 0. Compare turning to continuing
+# straight. Only the outgoing tracks can differ at the first arrival.
+def crossed(r, w):
+    d = r - 1
+    P = shift((0, 0, r), w, -1)
+    value = zero
+    for f, mass in [(Fr(3, 5), 1), (-Fr(5, 13), Fr(9, 5))]:
+        for v, sign in [((0, f, 0), 1), ((f, 0, 0), -1)]:
+            K, L, delay, _ = advance(P, v, w, d)
+            assert L == zero and delay == 0
+            value = shift(value, K, sign * mass)
+    return value
+
+
+for r in [6, 100, 10**9]:
+    for w, sign in [(zero, 0), ((1, 0, 0), 1), ((0, 1, 0), -1)]:
+        k = crossed(r, w)
+        goal = shift(w, (0, 0, 1)) if sign else zero
+        diff = shift(k, goal, -sign * Fr(96, 65 * r))
+        assert dot3(diff, diff) <= (Fr(28, 5 * r**3)) ** 2
+        print("arrives", r, w, [float(r * a) for a in k])
+
+
+```
+
+### An input with an irrational squared distance
+
+Let the closest distance be $h=k\sqrt[4]{2}$ gaps. At the start of a light step
+the position relative to the stationary source is $(-1/2,h,0)$. It ends at
+$(1/2,h,0)$ before applying the correction. The length test below works by
+squaring twice with the signs checked first. Only comparison answers reach the
+Rule.
+
+The two coasting pieces should give transverse change $-2/[h\sqrt{h^2+1/4}]$ per
+unit strength and half that for displacement. The net longitudinal change of the
+step should vanish. The checks use rational bounds for these answers. The four
+trials finished at 16, 32, 128 and 1,024 binary places. The last decimal
+printout is just for reading.
+
+```python
+# A stationary source. X=(-1/2,h,0), w=(1,0,0).
+# h=k times the positive fourth root of 2. Its square is irrational.
+def crossing(k):
+    def ask(j, y, r):
+        if j in (2, 3):
+            speed = j - 2
+            return (speed > r) - (speed < r)
+        z = r * r - (y - Fr(1, 2)) ** 2
+        return 1 if z < 0 else (2 * k**4 > z * z) - (2 * k**4 < z * z)
+
+    # Find the active pieces by actual endpoint comparisons.
+    d = 1
+    while ask(0, 0, d) > 0:
+        d *= 2
+    lo = 0
+    while d > lo + 1:
+        mid = (d + lo) // 2
+        if ask(0, 0, mid) > 0:
+            lo = mid
+        else:
+            d = mid
+    parts = [update(i, ask) for i in (d - 1, d)]
+    kx, ku, lx, lu = (sum(p[j] for p in parts) for j in range(4))
+    tol = Fr(1, d**3) + Fr(1, (d + 1) ** 3)
+    # Verify zero longitudinal kick, and the symmetry of the displacement.
+    assert abs(ku - kx / 2) <= tol
+    # Compare the transverse kick and displacement with their analytic
+    # results using rational enclosures even at very large distances.
+    from math import isqrt
+
+    t = 2 ** (10 * k.bit_length() + 40)
+    a = isqrt(2 * t * t)
+
+    def product_bound(q):
+        rsq = Fr(q * k * k, t)
+        rad = isqrt(int((rsq + Fr(1, 4)) * t * t))
+        return rsq * Fr(rad, t), rsq * Fr(rad + 1, t)
+
+    target = [-2 / product_bound(a)[0], -2 / product_bound(a + 1)[1]]
+    for val in target:
+        assert abs(kx - val) * 2 * k <= tol
+        assert abs(lx - val / 2) * 2 * k <= tol
+    print(
+        "flyby",
+        k,
+        "bits",
+        [p.bits for p in parts],
+        "kick scaled by h squared",
+        float(kx * k**3) * 2**0.75,
+    )
+
+
+for k in [1, 11, 10**9, 10**44]:
+    crossing(k)
+```
+
+### Carry a light step through a whole flight
+
+Keep the
+[unperturbed trial](../propagation/twice_the_track.md#repeat-the-calculation-for-a-light-ray)
+and accumulate its two corrections. At each end of a receiving step find the
+youngest source record whose front has arrived. If these records have ages $a$
+and $b$ **at their respective ends**, use the segments of ages $b-1$ through $a$
+at the start. They include a new arrival at the last mark.
+
+Compare with applying the triangle formula once to the whole flight,
+initializing with the local speed correction in both cases. This check uses
+ordinary floating arithmetic for the whole flight. Separately, at each step
+compare the accumulated loss of longitudinal distance and the accumulated phase
+delay in exact rational arithmetic. Use `err` to include the initial speed error
+and the step allowances through this mark. After $N$ steps the disagreement
+should be at most $(N+1)$ times `err`.
+
+We used four source velocities, three distances of closest approach and 12, 60
+or 120 steps. In the 12 trials the greatest fraction of this allowance used at
+any mark was under 0.004. The duration here counts signal gaps. These are tests
+of the formulas, with the supplied source line covering the whole flight.
+
+```python
+from math import atanh
+
+
+def whole(X, v, w, n):
+    # No fronts on the complete coasting line. Here the receiver step
+    # has length n instead of one. Use this only for numerical checking.
+    X, v, w = [tuple(map(float, t)) for t in (X, v, w)]
+    c = 1 - dot3(v, v)
+    q = 1 - dot3(w, v)
+    u = shift(w, v, -1)
+    last = shift(X, u, n)
+
+    def radius(z):
+        return sqrt(dot3(z, z) + dot3(v, z) ** 2 / c)
+
+    r, s = radius(X), radius(last)
+    t = n / (r + s)
+    z = (t * q) ** 2 / c
+    f = atanh(sqrt(z)) / sqrt(z)
+    g = (1 / (1 - z) - f) / (2 * z)
+    a = 2 * t / ((r + s) * (1 - z))
+    b = 4 * t**3 * q * g / c
+    E = 2 * q * q / c
+    h = 4 * q / c
+
+    def edge(x):
+        return shift(zero, shift(x, u, -dot3(v, x) / c), -E * a / radius(x))
+
+    k = shift(shift(edge(X), edge(last)), u, h * (1 / r - 1 / s))
+    d = shift(shift(zero, edge(X), n), u, h * (n / r - 2 * t * f) - E * b)
+    return shift(k, w, -E / r), shift(d, w, -n * E / r), E * 2 * t * f
+
+
+def first_age(x, v):
+    # x is measured from the source at this date in the coasting drawing.
+    def arrived(d):
+        r = shift(x, v, d)
+        return dot3(r, r) <= d * d
+
+    a, b = 0, 1
+    while not arrived(b):
+        b *= 2
+    while b > a + 1:
+        mid = (a + b) // 2
+        if arrived(mid):
+            b = mid
+        else:
+            a = mid
+    return b
+
+
+def flight(X, v, w, n):
+    assert dot3(w, w) == 1
+    r = X
+    u = shift(w, v, -1)
+    velocity = movement = zero
+    total = err = Fr(0)
+    bits = 0
+    worst = Fr(0)
+    last = first_age(r, v)
+    for j in range(n):
+        dx = dv = zero
+        end = first_age(shift(r, u), v)
+        assert 1 <= end - 1 <= last
+        for d in range(end - 1, last + 1):
+            x = shift(r, v, d)
+            value = update(d, oracle(x, v, w))
+            assert value.bits > 0
+            bits = max(bits, value.bits)
+            step_error = Fr(1, (1 + d) ** 3)
+            if j == 0 and d == last:
+                velocity = shift(zero, w, -value.start)
+                err += step_error
+            err += step_error
+            dv = shift(shift(dv, r, value.speed_x), u, value.speed_u)
+            dx = shift(shift(dx, r, value.move_x), u, value.move_u)
+            total += value.delay
+        movement = shift(shift(movement, velocity), dx)
+        velocity = shift(velocity, dv)
+        disagreement = abs(dot3(movement, w) + total)
+        assert disagreement <= (j + 2) * err
+        worst = max(worst, disagreement / ((j + 2) * err))
+        r = shift(r, u)
+        last = end
+    k, l, t = whole(X, v, w, n)
+
+    def size(x, y):
+        return sqrt(sum((float(a) - b) ** 2 for a, b in zip(x, y)))
+
+    assert size(velocity, k) < float(err) + 1e-11
+    assert size(movement, l) < n * float(err) + 1e-10
+    assert abs(float(total) - t) < float(err) + 1e-11
+    return bits, float(worst), float(abs(dot3(movement, w) + total)), float(total)
+
+
+w = (1, 0, 0)
+for v in (zero, run, (Fr(-4, 5), 0, 0), (0, Fr(3, 5), 0)):
+    for h, n in ((3, 12), (17, 60), (1000, 120)):
+        # Move closest passage to the middle in the direction of u.
+        X = shift((0, 0, h), shift(w, v, -1), -Fr(n, 2))
+        print("flight", v, h, n, flight(X, v, w, n))
 ```

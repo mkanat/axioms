@@ -189,9 +189,10 @@ as `data/de440s.bsp` and the
 [IERS radio catalog](https://datacenter.iers.org/products/reference-systems/celestial/icrf3/icrf3sx.txt)
 as `data/icrf3sx.txt`. From the
 [arXiv source archive](https://arxiv.org/src/astro-ph/0302294) of Fomalont and
-Kopeikin take `Fomalont_fig5.ps` into the working directory. We read its
-plotting coordinates as text. There is no need to execute the file. If a catalog
-or file changes, check the version before changing a digest.
+Kopeikin take `Fomalont_fig4.ps` and `Fomalont_fig5.ps` into the working
+directory. We read the plotting coordinates as text. There is no need to execute
+either file. If a catalog or file changes, check the version before changing a
+digest.
 
 Use the four
 [Jovian satellite orbits](https://ssd.jpl.nasa.gov/sats/elem/sep.html) in the
@@ -564,4 +565,377 @@ print("Verified 14 points, intervals and curve values")
 assert np.max(abs(((samples - origin) / units) - obs)) < 1e-12
 assert np.max(abs((spread / units) - err)) < 1e-12
 assert np.max(abs((stored - origin) / units - fig)) < 1e-12
+```
+
+## How much can rounding change a ray?
+
+Use the
+[finite receiver Rule](../propagation/twice_the_track.md#finish-in-finitely-many-decisions)
+on an unperturbed light path with a coasting source. The bounds below apply to
+the part linear in source strength. They concern rounding of each contribution
+on this path. We don't bound errors in the input geometry, neglected field terms
+or feedback from a perturbed trajectory.
+
+First check the smooth formula. To take the arrival-time gradient at fixed
+reception date, project the negative of the receiver's $\boldsymbol K+C(1)-C(0)$
+transverse to the ray, then multiply by strength. The end readings restore the
+gradient from the change of velocity. The date derivative parallel to the ray
+drops out. Keep these end readings exact for this check. For a coasting source
+all intermediate front terms cancel.
+
+Set $x=-\text{rel}$ from the receiver geometry above, $a=k+v$ and
+$H=B/(1-|v|^2)$. The
+[two ends of the triangle](../propagation/twice_the_track.md#use-the-same-triangle)
+give, with $R^2=x^{\mathsf T}Hx$, $D^2=a^{\mathsf T}Ha$,
+
+$$
+\int_0^\infty\frac{H(x+ta)}{((x+ta)^{\mathsf T}H(x+ta))^{3/2}}\,dt
+=\frac{H(x/R+a/D)}{RD+x^{\mathsf T}Ha}.
+$$
+
+Indeed the common factor $A_f$ for a finite length $t$ is
+$t/[R R(t)+x^{\mathsf T}H(x+ta)]$. Divide through by $t$ and take the limit. In
+both integrals here the variable is the distance **back up** the incoming ray.
+The difference from `bending` was below $2\times10^{-10}$ microarcseconds in
+norm on 42 paths. This is a numerical comparison of formulas.
+
+### Bound all the pieces at once
+
+Measure distances in signal gaps. Let $b$ now mean the smallest **Euclidean**
+distance to the source line on the extended path. Use $b>2$ and $|v|\le1/3$. If
+mark $j$ starts a receiving step, the separation is
+
+$$
+r_j=\sqrt{b^2+V^2(j-j_*)^2},\qquad V=|k+v|\ge2/3 .
+$$
+
+At most one source step is active at the start. For any additional start that
+arrives during the trial, its distance to the initial receiver minus its age
+belongs to $(0,2]$. Each later source mark increases that difference by at least
+$2/3$. At most three additional starts qualify. For each qualifying step of age
+$d$ the separation obeys $r_j\le d+2+d|v|\le2(d+1)$. Thus all its rounding
+errors together on receiving step $j$ cost at most $32M/r_j^3$ in each of
+velocity, displacement and phase divided by the phase rate.
+
+Bound the sum on each side of closest approach by its first term plus the
+integral of the decreasing curve. The [Lean proof](Receive.lean) instead
+telescopes the differences of $x/\sqrt{b^2+x^2}$ for consecutive longitudinal
+distances $x$. For **any finite span** the total for one ray is at most
+
+$$
+32M\left(\frac{2}{b^3}+\frac{2}{Vb^2}\right)
+\le \frac{4M}{b}\left(\frac{16}{b^2}+\frac{24}{b}\right).
+$$
+
+A velocity bound on a fixed path bounds the sum of the changes of direction with
+the end readings restored as above. To check its size take a signal gap of one
+meter. This is a trial scale. For the difference between moving and static with
+both calibration sources, the bound is below 0.000059 microarcseconds. Taking
+differences between telescopes requires a separate check. A small error at a
+point alone doesn't bound its derivative.
+
+```python
+def triangle(gst, i, factor):
+    rel, v = states(gst)
+    v *= factor
+    k, pr = targets[i]
+    x = -rel
+    a = k + v
+    c0 = 1 - v @ v
+    H = np.eye(3) + np.outer(v, v) / c0
+    R = np.sqrt(x @ H @ x)
+    D = np.sqrt(a @ H @ a)
+    E = 2 * (1 + k @ v) ** 2 / c0
+    assert x @ H @ a < 0
+    closest = x - a * (x @ H @ a) / D**2
+    denom = D**2 * (closest @ H @ closest) / (R * D - x @ H @ a)
+    integral = H @ (x / R + a / D) / denom
+    slope = M * micro * E * pr @ integral
+    # Independent Euclidean minimum, in meters.
+    b = 1000 * np.linalg.norm(x - a * ((x @ a) / (a @ a)))
+    assert np.linalg.norm(v) <= 1 / 3
+    bound = 4 * (1000 * M) * micro / b * (16 / b**2 + 24 / b)
+    return np.linalg.norm(slope - bending(gst, i, factor)), b, bound
+
+
+trial = np.array(
+    [[[triangle(t, i, f) for f in (0, 1)] for i in range(3)] for t in hours]
+)
+difference = trial[:, :, :, 0].max()
+separation = trial[:, :, :, 1].min()
+ceiling = trial[:, :, :, 2].sum(axis=2) @ np.array([1.0, 0.8, 0.2])
+print("42 rays", difference, separation, ceiling)
+print("max", ceiling.max())
+assert difference < 2e-9 and separation > 9.75e8 and ceiling.max() < 5.89e-5
+```
+
+## Compare the radio phases
+
+Use the ten points in
+[Figure 4](https://arxiv.org/pdf/astro-ph/0302294#page=14). Read horizontal
+coordinates 2100 to 9449 as hours 13 to 19. The phase origin is 3900, one turn
+is about 29,240 plot units and the error is half the full height. Interpolate
+the published curve for omitting the motion term. Its height $p_0$ minus the
+plotted residual $r$ gives our target $p_0-r$. This expresses how much phase the
+removed effect must supply in that reduction. A positive entry means the
+predicted residual increases when the effect is removed.
+
+Use the approximate locations in
+[NRAO's 2002 manual, Table 1](https://library.nrao.edu/public/pubs/obsstat/VLBAOS_0204.pdf#page=5),
+with the WGS84 ellipsoid. The lengths come out to 7,503 and 4,970 km, close to
+the listed 7,500 and 4,970. Rotate by Greenwich sidereal hour. Ignore changes in
+orientation of the pole, site motion, Earth motion between receptions, plasma
+and the separate observation times of the three sources. These approximations
+won't reproduce the team's full delay model.
+
+**Calculate two trips.** Let $s$ be a station's vector from the center of Earth,
+in kilometers. Relative to reception at the center, the incoming plane wave
+arrives a distance $-s\cdot k$ later in light travel units. Thus the station's
+separation from the moving planet in the same approximation is
+$x=s-\text{rel}+v(s\cdot k)$. Set
+
+$$
+J(x)=D\sqrt{x^{\mathsf T}Hx}+x^{\mathsf T}Ha,\qquad
+Q(x)=\frac{J(x)}{J(x+La)} .
+$$
+
+The previous integral of the **phase** from a distance $L$ gives the path excess
+$-2MD\log Q(x)$. This follows by differentiating $\log J(x+ta)$ and using
+$E=2D^2$. To subtract the two station delays take the logarithm of
+$Q(x_\mathrm{MK})/Q(x_\mathrm{other})$. For an infinitely long ray the
+denominators in the ratio cancel in the limit. To evaluate $J$ near a
+cancellation, multiply by its conjugate and use the perpendicular part in $H$.
+
+Calculate the static difference minus the moving one. Subtract the projection of
+the [linear radial term](../propagation/jupiter_motion.md#use-the-motion) used
+in the earlier split. Apply the reference-source weights, divide by the
+wavelength at 8.45 GHz and compare with $p_0-r$. This is an estimate of the part
+left by the observers' subtraction. We can't recover their full subtraction from
+a figure.
+
+The calculation labeled `hour` uses the central hours and distant-source limit
+on September 8. Replacing both station paths by a single direction times the
+baseline changes the estimate by less than 0.00017 turns. The calculation
+labeled `averaged` takes 12 equally spaced midpoints within each hour and
+subtracts the average on September 4, 7, 9 and 12. Use a finite length of four
+billion km. Halving it, doubling it and taking the limit all change the modeled
+difference by less than $10^{-11}$ turns in this arithmetic. That's a check on
+the cutoff in this coasting model. It doesn't test the accuracy of coasting.
+
+### Could the finite Rule make a visible difference?
+
+Test a gap of one micrometer so the radio wave has many marks per cycle. For all
+the sampled station paths, including the reference days, $b$ exceeds
+$9\times10^{14}$ gaps. Use the [bound](#bound-all-the-pieces-at-once) on **phase
+divided by phase rate**. Multiply by 16 for two stations, the absolute weight
+sum of two across sources, static and moving, and subtraction of the mean of the
+comparison days. The rounding allowance for their combined gravitational phase
+is below $8\times10^{-26}$ turns. This bound on a specified finite Rule comes
+from summing errors. We didn't simulate trillions of ticks. Nor is it the
+accuracy of the floating-point calculation below.
+
+The
+[calculation that carries the velocity forward](../propagation/twice_the_track.md#repeat-the-calculation-for-a-light-ray)
+involves $N=4\times10^{18}$ steps on the finite flight. The same sum bounds the
+initial speed error since that error uses just the contribution already active
+at the first mark. Thus we can allow twice the sum for the velocity, and $2N$
+times the sum for the error in distance traveled. Even after allowing again for
+the direct phase error, the two ways of computing the effect agree to within
+$6.1\times10^{-7}$ turns on these trials. This uses the same starting direction
+and first-order propagation on the same straight ray.
+
+Sampling itself is a different issue. A whole gap corresponds to
+$2.82\times10^{-5}$ turns. Even allowing that much on each of the combined terms
+costs less than 0.00046 turns. This is a sensitivity check on recording an
+arrival within one tick. The smallest error bar is about 0.012 turns. These
+comparisons don't set the duration of the tick.
+
+`score_phase` reports two sums of squared discrepancies in error units, for no
+signal and for the predicted signal, then the fitted multiplier and its formal
+error. The last columns after centering allow an arbitrary offset for each
+baseline.
+
+```python
+def phase_points(path=Path("Fomalont_fig4.ps")):
+    from re import findall, fullmatch, search
+
+    assert (
+        sha256(path.read_bytes()).hexdigest()
+        == "b45de1d25f19d82e5312c0097f93328ce7847a85c7242a4a44081fc0ff00d8ac"
+    )
+    rows = path.read_text(encoding="latin1").splitlines()
+    curves = []
+    # Each magenta curve starts with a displacement and the origin,
+    # followed by the remaining horizontal and vertical increments.
+    for j in (757, 1105):
+        part = " ".join(rows[j - 1 : j + 4])
+        dx, dy, x, y = map(
+            int, search(r"setrgbcolor (\d+) (\d+) (\d+) (\d+) L", part).groups()
+        )
+        line = [(x, y), (x + dx, y + dy)]
+        for a, b in findall(r"(\d+) (-?\d+) C", part):
+            line.append((line[-1][0] + int(a), line[-1][1] + int(b)))
+        assert line[-1][0] == 9449
+        curves.append(np.array(line).T)
+    results = []
+    for j, row in enumerate(rows):
+        dot = fullmatch(r"(\d+) (\d+) M17", row.strip())
+        if not dot:
+            continue
+        x, y = map(int, dot.groups())
+        telescope = int(j >= 900)
+        h, top = map(int, search(rf"0 -(\d+) {x} (\d+) L", rows[j + 1]).groups())
+        assert abs(y - top + h / 2) <= 1
+        hour = 13 + round(12 * (x - 2100) / 7349) / 2
+        assert abs(2100 + 7349 * (hour - 13) / 6 - x) <= 1
+        results.append(
+            [
+                telescope,
+                hour,
+                (y - 3900) / 29240,
+                h / 58480,
+                (np.interp(x, *curves[telescope]) - 3900) / 29240,
+            ]
+        )
+    return np.array(results)
+
+
+def station(north, west, alt):
+    def radians(d, m, s):
+        return np.deg2rad(d + m / 60 + s / 3600)
+
+    return erfa.gd2gc(1, -radians(*west), radians(*north), alt) / 1000
+
+
+hawaii = station((19, 48, 15.85), (155, 27, 28.95), 3720)
+baselines = np.array(
+    [
+        station((42, 56, 0.96), (71, 59, 11.69), 309) - hawaii,
+        station((35, 46, 30.33), (106, 14, 42.01), 1967) - hawaii,
+    ]
+)
+print("lengths", np.linalg.norm(baselines, axis=1))
+freq = 8.45e9
+
+
+def sky_baseline(i, t):
+    return erfa.rz(-t * pi / 12, np.eye(3)) @ baselines[i]
+
+
+def delay(t, j, left, right, motion, length):
+    rel, v = states(t)
+    k = targets[j][0]
+    v = v * motion
+    f = 1 - v @ v
+    H = np.eye(3) + np.outer(v, v) / f
+    u = k + v
+    D = np.sqrt(u @ H @ u)
+    assert np.linalg.norm(v) < 1 / 3 and abs(D**2 - (1 + k @ v) ** 2 / f) < 1e-14
+
+    def ratio(site):
+        x = site - rel + v * (site @ k)
+        b = x - u * ((x @ u) / (u @ u))
+        assert np.linalg.norm(b) > 900000  # km, Euclidean minimum
+        p = x @ H @ u
+        near = x - u * (p / D**2)
+        assert p < 0
+        first = (near @ H @ near) * D**2 / (D * np.sqrt(x @ H @ x) - p)
+        if length is None:
+            return first
+        a = x + length * u
+        return first / (D * np.sqrt(a @ H @ a) + a @ H @ u)
+
+    return 2 * M * D * np.log(ratio(right) / ratio(left))
+
+
+def projected(i, t, version):
+    base = sky_baseline(i, t)
+    right = erfa.rz(-t * pi / 12, np.eye(3)) @ hawaii
+    left = right + base
+    r = []
+    for j, (_, pr) in enumerate(targets):
+        radial = base @ pr.T @ model(t, j)[7:9] / micro
+        if version == "gradient":
+            change = base @ pr.T @ (bending(t, j) - bending(t, j, 0)) / micro
+        else:
+            change = delay(t, j, left, right, 0, version) - delay(
+                t, j, left, right, 1, version
+            )
+        r.append(change - radial)
+    return np.array([1, -0.8, -0.2]) @ r * freq / light
+
+
+ph = phase_points()
+assert ph.shape == (10, 5)
+
+
+def project_phase(version, offset=0, samples=1):
+    global ut
+    start = ut
+    ut += offset
+    try:
+        return np.array(
+            [
+                np.mean(
+                    [
+                        projected(int(i), t + (k + 0.5) / samples - 0.5, version)
+                        for k in range(samples)
+                    ]
+                )
+                for i, t in ph[:, :2]
+            ]
+        )
+    finally:
+        ut = start
+
+
+def score_phase(p, adjust=False):
+    delta = ph[:, 4] - ph[:, 2]
+    sigma = ph[:, 3]
+    if adjust:
+
+        def centered(x):
+            r = x.reshape(2, 5)
+            return (
+                r - np.average(r, axis=1, weights=sigma.reshape(2, 5) ** -2)[:, None]
+            ).ravel()
+
+        delta, p = map(centered, (delta, p))
+    u = 1 / sigma**2
+    m = ((p * delta) @ u) / ((p * p) @ u)
+    s = 1 / np.sqrt((p * p) @ u)
+    return np.array([(delta**2) @ u, ((delta - p) ** 2) @ u, m, s])
+
+
+def average(version):
+    core = project_phase(version, samples=12)
+    dates = [project_phase(version, off, 12) for off in (-4, -1, 1, 4)]
+    return core - np.mean(dates, axis=0)
+
+
+p = project_phase(None)
+avg = average(4e9)
+print("angles v. two paths", abs(p - project_phase("gradient")).max())
+for row in np.column_stack([ph, p, avg, ph[:, 4] - ph[:, 2]]):
+    print(*row.round(5))
+for label, q in [("published", ph[:, 4]), ("hour", p), ("averaged", avg)]:
+    print(
+        label,
+        abs(ph[:, 4] - q).max().round(6),
+        score_phase(q).round(4),
+        score_phase(q, True).round(4),
+    )
+for length in (2e9, 8e9, None):
+    print("extent", length, np.max(abs(avg - average(length))))
+
+gaps = 9e8 / 1e-6
+phase_err = 16 * 32 * (1000 * M) * (2 / gaps**3 + 3 / gaps**2) * freq / (1000 * light)
+print("approximation, turns", phase_err, "one gap, turns", 1e-6 * freq / (1000 * light))
+assert np.allclose(score_phase(avg), [51.6916, 9.1828, 1.0639, 0.1629], atol=0.0001)
+assert np.allclose(
+    score_phase(avg, True), [7.8678, 8.8931, -1.0634, 1.7463], atol=0.0001
+)
+assert np.max(abs(p - project_phase("gradient"))) < 0.00017
+assert np.min(ph[:, 3]) > 0.012 and phase_err < 8e-26
+assert (2 * 4 * 10**18 + 1) * phase_err < 6.1e-7
 ```

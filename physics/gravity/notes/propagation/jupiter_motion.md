@@ -136,6 +136,54 @@ already been reduced using a physical model and the radial term removed. This is
 a comparison to those residuals. We don't have the original baseline covariances
 or an independent reduction of the raw phases.
 
+## Compare the radio phases
+
+What did the telescopes record? Imagine following the same crest of a radio wave
+to two stations. How much later does it reach the second? The observers give us
+[ten comparisons in Figure 4](https://arxiv.org/pdf/astro-ph/0302294#page=14) in
+turns of the radio wave. They used Hancock and Los Alamos, each compared with
+Mauna Kea.
+
+Those ten points are **residuals**. The observers had already subtracted a
+predicted delay including the effect of Jupiter's motion. They also drew the
+curve they expected if the motion term were missing. Measure the vertical
+distance from each dot up to that curve. That's how much of an effect the
+observation calls for, given their other corrections.
+
+At Hancock at sidereal hour 15.5 the curve reads $+0.0454$ turns and the dot
+reads $-0.0026\pm0.0184$. So the comparison calls for $0.0480\pm0.0184$ turns.
+
+We calculated the
+[two separate light paths](../checks/moving_pull.md#compare-the-radio-phases),
+using the
+[station locations](https://library.nrao.edu/public/pubs/obsstat/VLBAOS_0204.pdf#page=5),
+Callisto's orbit and the same removal of the radial part as above. With equal
+weights for the four comparison days our prediction for that point is **0.0403
+turns**.
+
+| Fit to all ten comparisons                  | Multiplier on our prediction | Sum of squared discrepancies with no motion term | With our predicted term |
+| ------------------------------------------- | ---------------------------: | -----------------------------------------------: | ----------------------: |
+| Keep the observers' phase reference         |                $1.06\pm0.16$ |                                            51.69 |                    9.18 |
+| Allow a free offset for each telescope pair |               $-1.06\pm1.75$ |                                             7.87 |                    8.89 |
+
+The last two columns use the individual error bars and no fitted multiplier. The
+errors on the multipliers treat the points as independent for this check. Both
+pairs share Mauna Kea. The positions, phase readings and telescope estimates all
+use the same observations. We can't add them up as separate evidence. Here
+again, most of the ability to distinguish the proposals comes from the reference
+level.
+
+Would the
+[finite calculations on each mark](twice_the_track.md#finish-in-finitely-many-decisions)
+change this comparison? Try a signal travel distance of one micrometer per tick.
+Even a whole tick is only 0.000028 of a turn at 8.45 GHz. For these paths the
+accumulated error in the gravitational contribution from rounding the Rule is
+[much smaller still](../checks/moving_pull.md#could-the-finite-rule-make-a-visible-difference).
+Even carrying each change of velocity into later steps, the bound on the
+discrepancy between the phase and travel calculations is below a millionth of a
+turn. The smallest plotted error is about 0.012 turns. This comparison has
+little power to tell such a finite Rule from its smooth approximation.
+
 ## Which speed have we measured?
 
 [Kopeikin](https://arxiv.org/abs/astro-ph/0302462) argued that the effect
