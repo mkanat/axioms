@@ -4,7 +4,9 @@
 
 ## How much is missing?
 
-[Rotation curves](galaxies.md) show why one multiplier on visible matter fails.
+[Rotation curves](galaxies.md) test the shape of the pull. In UGCA 442, fixed
+multipliers on the catalogued gas and starlight profiles miss how fast the outer
+gas moves, even allowing different multipliers.
 [Bending light with an orbit](bending_by_orbits.md) asks how much deflection is
 possible for a given pattern of motion. [Spiral lenses](spiral_lenses.md) show
 why getting one angular size right can miss the shape of a lens.

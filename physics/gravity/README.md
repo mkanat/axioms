@@ -10,7 +10,7 @@ most useful next test is to start with a specified arrangement of matter and get
 its strength independently of the fall we're trying to explain.
 
 <a id="research-notes"></a>[Where the research stands](notes/README.md) ·
-[What we've ruled out](notes/README.md#what-we-stopped-pursuing) ·
+[Why we set some proposals aside](notes/README.md#what-we-stopped-pursuing) ·
 [Experiments to explain](notes/experimental_benchmarks.md)
 
 ## The idea in three steps

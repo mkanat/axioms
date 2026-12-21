@@ -183,19 +183,32 @@ value as a unit. The cosmic estimate agrees with the NIST value to about 0.63
 combined standard uncertainties. It could serve as an independent, rough
 calibration for a laboratory prediction. It still measures gravity.
 
-The two balance results differ by about 250 parts per million. Treating their
-errors as independent gives a difference of 4.05 combined standard
-uncertainties. Even their individual three-standard-uncertainty intervals are
-disjoint. They share apparatus and the uncertainty budgets may be incomplete.
-The
+**The same balance gave two estimates differing by about 250 parts per
+million.** Can sharing the instrument explain the size of the difference? With
+correlation $\rho$ between the two reported errors, the standard uncertainty of
+the difference would be
+
+$$
+s_\Delta=\sqrt{s_1^2+s_2^2-2\rho s_1s_2}.
+$$
+
+In the units of the middle column the difference is $0.00167$. Independent
+errors give $4.05$ standard uncertainties. Even granting the largest possible
+$s_\Delta=s_1+s_2=0.00054$, the difference is still $3.09$ of those
+uncertainties. A common error of the same size and sign in both readings would
+cancel.
+
+This calculation takes both uncertainty budgets at face value. It tells us
+neither the probability of a mistake nor its cause. The
 [NIST investigators](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961075#page=29)
 discuss imperfections of the masses, residual gas forces, angular readout and
 unexplained variation. They found no single established cause.
 
-A theory that assigns one universal strength cannot pass a demand to hit every
-one of those intervals. A meaningful test has to include what we know about the
-apparatus, the uncertainties and their correlations. There is no evidence here
-that the universe needs different Rules in the two laboratories.
+Keep the discrepancy. A Rule with one universal strength must be compared with
+the outcomes of **both procedures**. Requiring it to land inside every reported
+interval treats those intervals as hard limits on nature. Assigning each
+laboratory its own strength would remove the test. We still need to account for
+what the apparatus does in each case.
 
 ## Could the rest of the universe set the strength?
 

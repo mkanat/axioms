@@ -34,6 +34,13 @@ def source_strength() -> None:
         difference = (value - reference) / hypot(error, sigma)
         print(name, "seconds", inferred, uncertainty, "difference", difference)
         require(LIGHT**5 * inferred**2 * tau / PLANCK_ACTION * 1e11, value, 1e-13)
+        if name == "BIPM":
+            # Even the largest possible variance of a difference
+            # uses the two reported marginal uncertainties.
+            minimum = abs(value - reference) / (error + sigma)
+            require(difference, 4.05, 0.005)
+            require(minimum, 3.09, 0.005)
+            print("Smallest standardized discrepancy over correlations", minimum)
 
 
 def alloy_test() -> None:

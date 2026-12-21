@@ -11,20 +11,23 @@ many ticks. We can still ask some of the same questions.
 
 ## Which Rules are we still pursuing?
 
-**None of these eight as a complete explanation of gravity.** We keep the
-calculations so we can see why we stopped.
+**Seven miss an orbital measurement under the assumptions below. Screening is
+still open.** The
+[shield experiment](#does-putting-something-in-the-way-weaken-the-pull) would be
+a strong test of a fixed reduction by half. To test the actual screening Rule we
+would first have to predict the change in the vibration.
 
-| Rule                                                                                    | Reason to stop                                                                                                                                                               |
+| Rule acting alone                                                                       | What the comparison tells us                                                                                                                                                 |
 | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Screening                                                                               | The shield experiment below goes against the simple halving prediction. We are setting this idea aside. The experiment did not determine the screening count for every pair. |
-| Inverse square and present projection                                                   | The [direction of orbital drift](turning_points.md#5-comparison-with-the-double-pulsar) is wrong.                                                                            |
-| Recorded projection and repeating motion before taking equal shares                     | The [relative rates of orbital decay](#what-can-we-learn-from-orbits) are wrong by factors of about 26 and 13 respectively.                                                  |
-| Counting gaps, taking equal shares of the present line and refining earlier comparisons | Even allowing the counts to change, [the largest possible orbital advance](counting_and_orbits.md) falls short of the Double Pulsar measurement.                             |
+| Inverse square and present projection                                                   | The [direction of orbital drift](turning_points.md#5-comparison-with-the-double-pulsar) is wrong for the resolved discrete orbits tested.                                    |
+| Recorded projection and repeating motion before taking equal shares                     | The [relative rates of orbital decay](#what-can-we-learn-from-orbits) are off by factors of about 26 and 13 respectively in the leading calculation.                         |
+| Counting gaps, taking equal shares of the present line and refining earlier comparisons | With at least a trillion ticks per orbit and the inferred shape, [the advance](counting_and_orbits.md) can be at most 9.42 arcseconds per orbit. The timing fit gives 17.03. |
 
-The orbital decisions apply to the Rules acting alone on an isolated pair of
-compact groups under the assumptions in the linked tests. A successful
-laboratory comparison cannot undo a failed orbital prediction. The inverse
-square remains useful as a measured approximation.
+For those seven comparisons we use the published interpretation of the pulse
+arrival times and model two compact groups in isolation. A proposal that changes
+how a pulse propagates, how the star emits it or how a Collection moves has to
+be checked against the timings again. For weak laboratory pulls we can still use
+the inverse square as an approximation.
 
 The [next proposal](../early_orbits/orbit_and_shape.md) gives a connection
 between the turn of an orbit and its shortening. The Double Pulsar passes that
@@ -72,13 +75,14 @@ should fall by 50%.** Two extra for every pair would give a 75% fall. The other
 seven Rules leave each source pair's contribution alone when its motion and
 history are held fixed. A stationary shield can add its own steady pull.
 
-The measurement goes strongly against that simple screening prediction. The
-actual Rule counts Entities separately for each pair. Moving the shield can
-change some counts more than others. Even a stationary part of the apparatus can
-have a varying pull if a rotating bar screens it. To predict the total we would
-have to add the signed contributions to the bending of the beam and account for
-any change in the mechanical response. A thickness in centimeters doesn't give
-us those counts.
+The reported change is far smaller than either of these predictions. It tests
+this common reduction of the signal under the stated assumptions. The actual
+Rule counts Entities separately for each pair. Moving the shield can change some
+counts more than others. Even a stationary part of the apparatus can have a
+varying pull if a rotating bar screens it. To predict the total we would have to
+add the signed contributions to the bending of the beam and account for any
+change in the mechanical response. A thickness in centimeters doesn't give us
+those counts.
 
 ## Does the pull grow as the bodies come closer?
 

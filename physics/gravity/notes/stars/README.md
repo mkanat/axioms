@@ -18,6 +18,7 @@
   an angular diameter at the Galactic center.
   [The ray calculation](stellar_rays.md) gives the assumptions about the source.
 
-These tests use the [smooth continuation](../field/small_squares.md). A
-successful comparison here also has to be reproduced by a finite Rule for
-successive presents.
+These tests use the [smooth continuation](../field/small_squares.md). A finite
+Rule can give different individual steps. For the observations here, ask whether
+that difference can be detected in the timing, direction or image after
+accounting for the fit and its uncertainties.

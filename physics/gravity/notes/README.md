@@ -71,16 +71,23 @@ companion's motion is unresolved.
 
 ## What we stopped pursuing
 
-| Proposal                                                                                                                          | Decisive problem under the stated assumptions                                                                                                                   |
+| Proposal                                                                                                                          | What disagrees with the readings, given the assumptions of the test                                                                                             |
 | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [The original eight Rules used alone](early_rules/existing_experiments.md)                                                        | Screening has trouble with the shield result. The other proposals miss the direction or size of orbital advance or the relative rates of orbital decay.         |
+| [Seven of the first eight Rules acting alone](early_rules/existing_experiments.md)                                                | For an isolated compact pair and the usual interpretation of pulse arrivals, they miss the direction or size of orbital advance or the ratio of decay rates.    |
 | [Use the old direction for the pull](propagation/moving_pull.md)                                                                  | The Double Pulsar's period would grow by minutes per orbit. It shrinks by nanoseconds.                                                                          |
-| [Keep the weak formula exactly](field/small_squares.md#could-we-just-keep-the-first-formula)                                      | It gives Mercury about 57 arcseconds per century of extra advance. We need about 43.                                                                            |
+| [Keep the weak formula exactly](field/small_squares.md#could-we-just-keep-the-first-formula)                                      | With the usual corrections for the other influences on Mercury, the residual is about 43 arcseconds per century. This gives 57.                                 |
 | [Count nucleons for response and use measured inertia](strength/source_strength.md#what-should-we-count)                          | The two MICROSCOPE alloys should differ by at least seven parts in ten thousand. Their measured difference is consistent with zero at a few parts in $10^{15}$. |
-| [Extend the first orbital corrections to a merger](early_orbits/)                                                                 | The time taken to double in frequency in GW170817 defeats several proposals that worked for slower pairs.                                                       |
-| [Make a fresh independent record every tick](paths/a_fresh_copy.md)                                                               | At the proposed copy strength and Planck tick, atom interference would disappear in a fraction of a microsecond. It persists for seconds.                       |
+| [Extend the first orbital corrections to a merger](early_orbits/)                                                                 | Given circular motion and two signal cycles per turn, the two-term Rule gets from 50 to 100 Hz about 0.45 seconds early in GW170817.                            |
+| [Make a fresh independent record every tick](paths/a_fresh_copy.md)                                                               | At the proposed whole-atom strength and Planck tick, contrast falls by a factor of $e$ in half a nanosecond. We still see fringes after 15 seconds.             |
 | [Divide by the sum of distant masses over distances](strength/source_strength.md#could-the-rest-of-the-universe-set-the-strength) | In the two expanding models tested, the pull changes much faster than the Moon and planets allow.                                                               |
-| [Multiply all visible matter by one strength](galaxies/galaxies.md)                                                               | Changing the height of the rotation curve can't fix its shape.                                                                                                  |
+| [Multiply all visible matter by one strength](galaxies/galaxies.md)                                                               | With the assumed gas and stellar profiles in UGCA 442, even two fixed multipliers can't reproduce the increase in orbital speed.                                |
+
+One decision changes on closer inspection.
+[Inserting a shield](early_rules/existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull)
+hardly changed a vibrating beam's response. That goes against cutting the entire
+signal in half. The original Rule counts intervening Entities separately for
+each pair. We haven't calculated the resulting vibration. **That test remains
+open.**
 
 ## What would move us forward?
 

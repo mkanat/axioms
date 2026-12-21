@@ -54,6 +54,32 @@ Observer perform the proposed Change in finitely many decisions using what
 exists? A proof that an **exact construction** fails can motivate a different
 construction. It gives us no experimental exclusion on its own.
 
+### How that changes the tests
+
+The same question comes up in every part of the investigation. **What could we
+change in our explanation and still obtain the same readings?**
+
+| Comparison                                                                                         | What survives the measurement                                           | What remains undecided                                                                                     |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [Masses beside the clouds](laboratory/reading_the_cylinders.md)                                    | Combinations of phases averaged over the flights                        | The contribution of the cylinders alone without the other sources and their positions                      |
+| [Shielding](early_rules/existing_experiments.md#does-putting-something-in-the-way-weaken-the-pull) | How much the vibration changed on inserting a shield                    | How many Entities screened each pair                                                                       |
+| [Five separations](laboratory/five_gaps.md)                                                        | The amplitude of a periodic torque from extended objects                | Small changes to the distance law that can be hidden by positioning and by how the amplitude was estimated |
+| [Neutrons](laboratory/neutron_scans.md)                                                            | Counts transmitted at each drive setting                                | Undriven energy differences without a model of the mirrors and the beam                                    |
+| [Test bodies in orbit](strength/source_strength.md#what-should-we-count)                           | A difference in their response to the Earth                             | The strength each body produces, or the number of Entities in an atom                                      |
+| [Held atoms](paths/a_fresh_copy.md)                                                                | The contrast still visible when the paths meet                          | Which physical process caused each part of the loss                                                        |
+| [Clocks and light](stars/solar_and_laboratory.md)                                                  | Ratios of physical frequencies, including changes to signals in transit | An independent count of marks on the Observer's time ruler                                                 |
+| [Pulsar timing](stars/pulse_shape.md)                                                              | A pattern of arrival times after fitting the other delays               | The exact distance law or a separately resolved effect of the companion's motion                           |
+| [Jupiter](propagation/jupiter_motion.md)                                                           | A position shift relative to calibration observations                   | A propagation speed for gravity independent of the speed of light                                          |
+| [Merger recordings](waves/merger_and_speed.md)                                                     | Strain in the detectors and a measured lag between two kinds of signal  | An exact waveform in the noise or a difference in travel speeds without a bound on emission times          |
+| [Galaxies](galaxies/galaxies.md)                                                                   | A change of speed with radius for the adopted geometry                  | A unique distribution or identity of the material producing the pull                                       |
+| [Expansion](cosmology/expansion.md)                                                                | Ratios of distances to an acoustic ruler under the survey analysis      | The length of that ruler from those ratios alone                                                           |
+
+For example, fitting a separate strength for each pulsar companion leaves a test
+of how the light delay varies over the orbit. In a
+[comparison of two runs of the same balance](strength/source_strength.md#what-do-strength-measurements-tell-us)
+fitting a separate strength for each would remove precisely the comparison we
+want.
+
 ## 1. What can we establish in a laboratory?
 
 | Observation               | What we need to explain                                                                                                                             |
@@ -162,7 +188,7 @@ See
 [NASA on tides](https://science.nasa.gov/moon/tides/) and
 [Will's review of experimental gravity](https://arxiv.org/abs/1403.7377).
 
-### Two places where the present rule gives the wrong dependence on distance
+### What if we apply the first Rule directly to whole planets?
 
 **Attraction.** In
 [Section 6](../../gravity_from_similarity.md#6-the-rule-at-any-reading) each
@@ -209,8 +235,8 @@ that Rule.
 
 ### Two clocks at different heights
 
-A clock lower down near Earth ticks more slowly than an otherwise identical
-clock higher up. In 2022,
+Compare the rates of two similar mechanisms supported at different heights near
+Earth. The lower one runs more slowly. In 2022,
 [JILA researchers](https://www.nist.gov/news-events/news/2022/02/jila-atomic-clocks-measure-einsteins-general-relativity-millimeter-scale)
 resolved a fractional frequency difference of order $10^{-19}$ across a vertical
 distance of about **one millimeter**.
@@ -259,17 +285,20 @@ gyroscopes.
 | Observation         | What we need to explain                                                                                                                    |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Gravitational waves | Changes in a distant system produce disturbances we can detect here. Predict their amplitudes and how their frequencies change over time.  |
-| Propagation speed   | Gravitational waves travel extremely close to the speed of light.                                                                          |
+| Propagation speed   | Predict the arrival difference of two signals, allowing for how far apart they were emitted.                                               |
 | Orbital decay       | Compact binaries gradually lose orbital energy. Predict how their periods change.                                                          |
 | Black holes         | Explain the orbital motion, light propagation and merger signals associated with extremely compact objects.                                |
 | Galaxies            | Stars far from galactic centers often orbit faster than the visible matter alone predicts under ordinary gravity.                          |
 | Cosmology           | Account jointly for galaxy distributions and their evolution, gravitational lensing, cosmic expansion and the cosmic microwave background. |
 
-**The Double Pulsar.** Sixteen years of timing observations let researchers
-measure gravitational-wave damping with a fractional precision of about
-$6\times10^{-5}$. This tests the amount of orbital decay, well beyond
-establishing that decay occurs.
-[Kramer and colleagues (2021)](https://arxiv.org/abs/2112.06795)
+**The Double Pulsar.**
+[Kramer and colleagues (2021)](https://arxiv.org/abs/2112.06795) compared the
+orbital decay inferred from sixteen years of pulse timing with the predicted
+loss to waves. The ratio was $0.999963\pm0.000063$ after corrections including
+relative motion and the star's own spin loss.
+[That precision](stars/pulse_and_light.md#where-precision-matters) applies to
+the comparison with those corrections. If a Rule changes how the pulses travel
+or how the source loses spin, we must work through that inference again.
 
 **GW170817.** Gravitational waves and gamma rays from a neutron-star merger
 arrived about 1.7 seconds apart after traveling more than 100 million
@@ -277,8 +306,10 @@ light-years. The constraint on their relative speeds depends on when each signal
 was emitted.
 [LIGO's account of the joint observation](https://ligo.org/science-summaries/gw170817grb/)
 
-**GW150914.** A theory must also reproduce the shape of the measured signal as
-two compact objects spiral together, merge and settle down.
+**GW150914.** Test the predicted shape against the detector strains through the
+approach, merger and settling, allowing for calibration, source parameters and
+noise. A feature of a fitted simulation may be too weak to resolve in the
+recording.
 [LIGO's account of the black-hole merger](https://ligo.org/science-summaries/gw150914/)
 includes the observations from both detectors.
 

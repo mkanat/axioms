@@ -21,8 +21,10 @@ moving source we need both the date that qualifies and the motion at that date.
 - [Aiming at the old position](moving_pull.md) would lengthen the Double
   Pulsar's period by about 175 seconds per orbit. Its period shrinks by about 11
   nanoseconds per orbit.
-- [Jupiter passing a quasar](jupiter_motion.md) tests the motion term. The light
-  still had to travel from Jupiter to Earth.
+- [Jupiter passing a quasar](jupiter_motion.md) tests a shift relative to
+  reference observations. With the zero of position free, the seven hours of
+  data barely constrain the motion term. They give no separate speed for
+  gravity.
 
 ## Check the derivation
 

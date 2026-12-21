@@ -4,7 +4,10 @@
 
 [The Double Pulsar](orbit_and_shape.md) suggested a connection between orbital
 advance and shrinkage. [The proposed step](shape_rule.md) passes that first
-test. The same two terms fail as the full Rule for GW170817.
+test. For GW170817, using those two terms alone and the assumed signal from a
+circular orbit, the second doubling ends about 0.45 seconds early. The size of
+the difference survives changing the detector and fitting signals added to the
+recordings.
 
 ## What the recordings say
 
