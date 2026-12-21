@@ -39,6 +39,10 @@
 [Adding up the changes](notes/path_calculation.md) ·
 [From falling rubidium to held cesium](notes/held_atoms.md)
 
+[How many turns does a falling atom make?](notes/free_fall_phase.md) ·
+[Can we do two steps in one?](notes/composing_a_step.md) ·
+[Does a phase need a hand on a dial?](notes/finite_phases.md)
+
 ### Waves
 
 [A wave that arrives at one mark](notes/wave_at_a_mark.md) ·

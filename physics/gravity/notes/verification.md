@@ -900,6 +900,45 @@ Physics page range, replaced the Science article code in the pages field with
 of the repeated measurements and proposed comparison of the two half paths are
 ours.
 
+## The phase of free fall
+
+[Population check](free_fall_phase.md) · [Composing steps](composing_a_step.md)
+· [Finite comparisons](finite_phases.md) ·
+[Inputs and code](checks/free_fall_phase.md)
+
+- [Dobkowski et al.](https://doi.org/10.1126/sciadv.aec8045).
+  [Journal article](https://pmc-oa-opendata.s3.amazonaws.com/PMC13537235.1/PMC13537235.1.pdf),
+  [Supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC13537235.1/sciadv.aec8045_sm.pdf)
+  and [source archive](https://arxiv.org/src/2502.14535). We checked the byline,
+  Figure 3, Equations S16–S18 and the following paragraph, Sections I and J and
+  Figure S5. In the manuscript source, see lines 196–216, 687–724, 870–884,
+  894–918, 957–959 and 970–992. The population drawing in the journal supplement
+  and in the source PDF is byte-identical after decompression. Only the source
+  copy of Figure 3 was used for extracting the phase curves. The delay inferred
+  from that figure differs from the one in the text.
+- [Eberl's proof session](https://isa-afp.org/entries/Hermite_Lindemann.html).
+  The
+  [Isabelle theory](https://isa-afp.org/browser_info/current/AFP/Hermite_Lindemann/Hermite_Lindemann.html)
+  gives `Hermite_Lindemann` under “The final theorem.” We checked the finite
+  index set, distinct algebraic exponents and algebraic coefficients. We used
+  the Archive of Formal Proofs citation for the software, with protected names,
+  TeX spelling of ß and the archive URL. The elementary calculation with
+  rational turns does not require this theorem.
+
+For the experiment, INSPIRE-HEP, Crossref, arXiv metadata and PubMed answered.
+Scholar and DataCite were silent. The arXiv source archive provided the
+manuscript and vector data. The first PMC page returned a browser check and the
+direct PDF lookup failed. Europe PMC XML returned server errors. The open PMC
+object store supplied both journal PDFs. We stopped with those and the source
+archive. We checked all twelve authors against both bylines, kept Fuentes Guridi
+together and normalized the month. For the proof we consulted the archive entry,
+the theory text and the DBLP volume listing. The archive itself supplies the
+theorem and the citation.
+
+The score on later fringes, the alternative treatments of noise, the pulse-shape
+comparison and the single-Change and sampling arguments are calculations here.
+The published work has its own error analysis.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
