@@ -16,6 +16,9 @@
 
 [From a star's orbit to a black hole's shadow](notes/orbit_to_shadow.md)
 
+[What counts inside a star?](notes/bound_sources.md) ·
+[Three falling stars](notes/three_falling_stars.md)
+
 ### What happens on one tick?
 
 [How many turns did the hand make?](notes/grouping_a_step.md) ·

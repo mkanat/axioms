@@ -651,6 +651,55 @@ names, including Čerenkov where spelled that way. We removed a stray initial
 Abdul Halim with their collaborations and didn't verify every collaboration
 member individually.
 
+## Binding and three falling stars
+
+[The interior calculation](bound_sources.md) ·
+[Timing measurements](three_falling_stars.md) · [Reproduction](checks/triple.md)
+· [Full entries](references.bib)
+
+- [Ehlers et al.](https://arxiv.org/abs/gr-qc/0505040), `amupkis.tex`, lines
+  402–411, 446 and 462–472. Two directions of tension correct the earlier
+  expression in their historical account.
+  [Barker et al.](https://arxiv.org/abs/1811.09844), `article.tex`, lines
+  358–370 and 963–987. Proper and gravitational mass and the static uniform
+  example.
+- [Gralla and Wald](https://arxiv.org/abs/0806.3293), `scaling.tex`, lines 262,
+  367 and 893–901. Geodesic motion is the leading result under assumptions on a
+  family of bodies.
+- [Kaplan et al.](https://arxiv.org/abs/1402.0407), `ms.tex`, lines 64–68,
+  279–300 and 415. Optical ratio, timing input and radius.
+  [Archibald et al.](https://arxiv.org/abs/1807.02059), `main.tex`, lines 45,
+  68–81 and 105, `tableb.tex`, lines 20–27 and `tablec.tex`, lines 31–33.
+  Binding scale, timing signal and limits, two orbits and masses.
+- [Voisin et al., 2020](https://arxiv.org/abs/2005.01388), `triple_system.tex`,
+  lines 291, 305, 361, 552–554 and 884–920. Earlier Nançay observations and
+  equations of motion.
+- [Voisin et al., 2025](https://arxiv.org/abs/2411.10066),
+  `J0337_planet_rednoise_SEP.tex`, lines 221, 249, 365–367, 390–412 and 495–496.
+  Data release, low frequency model, pair coupling, fit comparison and two upper
+  limits.
+
+We used [Zenodo record 13899771](https://doi.org/10.5281/zenodo.13899771) and
+checked the release digests. In Nutimo see `Parameters.cpp` lines 638–645,
+1810–1865 and 2185–2190 for conventions and initial conditions,
+`Fittriple-init.cpp` lines 297 and 439 for barycentric times, `Delay_brut.cpp`
+lines 545–700 and 742–800 for the physical mechanisms and signal terms, and
+`Fittriple-compute.cpp` lines 250–306, 340–383 and 424–457 for the arrival
+equation, slow residual and pulse count. The fourth amplitude at line 375 is set
+when there are eight parameters in the list. The phase defaults to zero. The
+distributed PL3GR fit file has eight. Our comparison is specific to that release
+and file. We haven't audited every sampler run.
+
+All seven new lookups consulted INSPIRE-HEP, Scholar, Crossref, DataCite and
+arXiv. PubMed was also consulted for Archibald. Scholar yielded no usable
+records and INSPIRE-HEP was silent for Kaplan. Other indexes answered. Paperclip
+provided numbered text and the arXiv sources were available throughout. Both A&A
+PDF requests returned 403. Their arXiv copies worked. We skipped further
+full-text searches. We checked names and titles, retained the published Nature
+title for Archibald, restored initial punctuation for Gralla and Wald, changed
+the all-caps Kaplan title to sentence case, protected the pulsar designation and
+repaired the escaped ampersands for A&A.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
