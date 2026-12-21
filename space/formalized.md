@@ -1197,6 +1197,38 @@ hypothesis $N(u)=N(v)$ gives the reflection hypothesis for $x,y$. The
 combinations $au+bv$ and $bu+av$ are $(a+b)x\pm(a-b)y$. For $a+b\ne0$ use
 reflection with $t=(a-b)/(a+b)$ and homogeneity. For $a+b=0$ use evenness.
 
+**Remark. Why a neutral answer matters.** Suppose $P$ favors $X$ over $Y$ and
+put $M=J(X,Y)$. When all three questions are permissible, Balance says that $M$
+ties the alternatives and Agreement says that $J(P,M)$ still favors $X$. How
+much of this conclusion do we need? Given the continuous seminorm above and the
+recovery of answers in §23, it suffices to rule out a reversal.
+
+Fix a full list $P$ on at least three labels. Choose nonzero dyadic changes
+$x,y$ with $x\ne\pm y$ and $x\ne\pm 2y$. For a sufficiently small positive
+dyadic $s$, put
+
+$$
+ X=P+s(x-y),\qquad Y=P+s(x+y).
+$$
+
+Then $M=P+sx$ and $J(P,M)=P+sx/2$. All five lists are full and distinct, so all
+three questions pass Participation (§13). From $P$ the changes to $X,Y$ are
+$s(x-y),s(x+y)$. From $J(P,M)$ they are $(s/2)(x-2y),(s/2)(x+2y)$. Thus the rule
+against reversing a preference gives
+
+$$
+ N(x-y)<N(x+y)\quad\Longrightarrow\quad N(x-2y)\le N(x+2y).
+$$
+
+The allowed dyadic pairs are dense. The strict premise and continuity therefore
+give the same implication for real changes. Approaching a tie from both sides as
+in the proof of reflection gives $N(x-2y)=N(x+2y)$ whenever $N(x-y)=N(x+y)$.
+
+Identifying changes whose difference is null gives a normed space. By
+[Lorch's criterion](#ref-lorch), preserving ties for this single factor $2$
+already forces its norm to come from an inner product. The proof below
+establishes the parallelogram identity directly.
+
 ### 25. Proof of the parallelogram identity
 
 **Lemma 25 (parallelogram law).** For all real changes $x,y$,
@@ -2948,6 +2980,45 @@ shared endpoint can already determine the order of disjoint distances in that
 setting. Here the original Entities can form a finite set with empty interior,
 and the proof must establish Euclidean realizability.
 
+#### Schoenberg's criterion in terms of Collections
+
+Suppose we are given positive distances $d_{ij}=d_{ji}$ between distinct labels
+in a finite set of at least two labels. For two lists of contributions $P,Q$,
+write
+
+$$
+ W(P,Q)=\sum_{i\ne j}P_iQ_jd_{ij}^2.
+$$
+
+This is the weighted mean squared distance between the two groups, counting
+ordered pairs. Equal labels contribute nothing. The sums belong to the proof.
+The Observer never compares an Entity to itself.
+
+The distances admit a Euclidean drawing exactly when every pair of finite
+Collections satisfies
+
+$$
+ W(P,Q)\ \ge\ \tfrac12 W(P,P)+\tfrac12 W(Q,Q).
+$$
+
+In a Euclidean drawing the difference between the two sides is precisely the
+squared distance between the marks for $P$ and $Q$. Thus equality means that the
+marks coincide, even if the contributions differ. See
+[Kelleher and coauthors](#ref-kelleher), Lemma 5.1 and Theorem 5.2.
+
+For the converse, let $S$ have entries $d_{ij}^2$ off the diagonal and zeros on
+it. The difference above is $-\tfrac12(P-Q)^{\mathsf T}S(P-Q)$. By §13 of this
+formalization, the lists of finite Collections are dense among nonnegative real
+lists of sum one, since we can approximate any shares by positive dyadic shares.
+Continuity extends the inequality to all such real lists. Every nonzero list $v$
+of sum zero is a positive multiple of a difference $P-Q$ of this kind, by
+normalizing its positive and negative parts separately. Hence
+$-\tfrac12 v^{\mathsf T}Sv\ge0$ on that subspace. Fix an origin label $o$. In
+the basis $e_i-e_o$ for $i\ne o$ this form has exactly the Gram matrix of
+[Schoenberg's Theorem 1](#ref-schoenberg). Here the distances are given. In §29
+of this formalization we seek a Gram matrix that fits the given Similarity
+answers.
+
 ### Three ways to discuss dimension (§§11.1–11.2 and 21)
 
 The three tests in §11.1 address different questions.
@@ -3136,11 +3207,17 @@ an operation for adding lengths.
 Even with a norm, we must still recover an inner product. The condition
 $\|x+y\|=\|x-y\|$ is called isosceles orthogonality. [James](#ref-james)
 characterizes inner product norms by the homogeneity of this relation. See also
-[Hao and Wu](#ref-hao-wu), §1. [Panda and Kapoor](#ref-panda-kapoor), Corollary
-1.3, and [Bankston and McCluskey](#ref-bankston-mccluskey), Corollary 5.2, give
-closely related characterizations by convexity of equidistance sets in normed
-spaces. In Figure F8 two points lie on one bisector, but their arithmetic
-midpoint lies off it.
+[Hao and Wu](#ref-hao-wu), §1. [Lorch](#ref-lorch), §II, implication $I_1$,
+shows that it suffices to preserve the equality when $y$ is multiplied by a
+single fixed real factor other than $0$ or $\pm1$. See [Tanaka](#ref-tanaka),
+Theorem 2, for a proof. The remark in §24 of this formalization derives the
+factor $2$ from pairing a subject with a Collection that ties the alternatives.
+
+[Panda and Kapoor](#ref-panda-kapoor), Corollary 1.3, and
+[Bankston and McCluskey](#ref-bankston-mccluskey), Corollary 5.2, give closely
+related characterizations by convexity of equidistance sets in normed spaces. In
+Figure F8 two points lie on one bisector, but their arithmetic midpoint lies off
+it.
 
 Those characterizations start with a normed vector space. Agreement constrains
 only permissible answers. We must derive a norm and extend the dyadic
@@ -3329,6 +3406,11 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-jordan-von-neumann"></a>Jordan, P., and J. von Neumann.
   [On Inner Products in Linear, Metric Spaces](https://doi.org/10.2307/1968653).
   _Annals of Mathematics_ 36 (1935), 719–723.
+- <a id="ref-kelleher"></a>Kelleher, Casey, Daniel Miller, Trenton Osborn, and
+  Anthony Weston.
+  [Polygonal Equalities and Virtual Degeneracy in $L_p$-Spaces](https://doi.org/10.1016/j.jmaa.2014.01.063).
+  _Journal of Mathematical Analysis and Applications_ 415 (2014), 247–268.
+  Numbering from [arXiv:1203.5837v6](https://arxiv.org/abs/1203.5837v6).
 - <a id="ref-keller-petrov"></a>Keller, Karsten, and Evgeniy Petrov.
   [Ordinal Spaces](https://arxiv.org/abs/2412.17391). _Acta Mathematica
   Hungarica_ 160 (2020), 119–152. Manuscript posted in 2024.
@@ -3350,6 +3432,9 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-liberti-lavor"></a>Liberti, Leo, and Carlile Lavor.
   [Six Mathematical Gems from the History of Distance Geometry](https://doi.org/10.1111/itor.12170).
   _International Transactions in Operational Research_ 23 (2016), 897–920.
+- <a id="ref-lorch"></a>Lorch, E. R.
+  [On Certain Implications Which Characterize Hilbert Space](https://doi.org/10.2307/1969042).
+  _Annals of Mathematics_ 49 (1948), 523–532.
 - <a id="ref-mathlib"></a>Macbeth, Heather.
   [Inner product space derived from a norm](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/OfNorm.lean).
   Lean mathlib, module `Mathlib.Analysis.InnerProductSpace.OfNorm`, construction
@@ -3400,6 +3485,9 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   Ivan Dokmanić.
   [Geometry of Similarity Comparisons](https://arxiv.org/abs/2006.09858v4).
   arXiv:2006.09858v4, 2021.
+- <a id="ref-tanaka"></a>Tanaka, Ryotaro.
+  [Certain Characterizations of Inner Product Spaces](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1841-13.pdf).
+  _RIMS Kôkyûroku_ 1841 (2013), 99–104.
 - <a id="ref-tarski-givant"></a>Tarski, Alfred, and Steven Givant.
   [Tarski's System of Geometry](https://doi.org/10.2307/421089). _Bulletin of
   Symbolic Logic_ 5 (1999), 175–214.
