@@ -1528,7 +1528,7 @@ same individual Entity more than once when looking over a whole collection, we
 
 _(Note: It may sound like we are inventing arithmetic here for "adding" things,
 which would be outside of our axioms. However, there is a way to do this
-entirely *without* arithmetic, that is covered more completely and formally in
+entirely _without_ arithmetic, that is covered more completely and formally in
 the [formal paper](formalized.md). I just thought it was unnecessarily complex
 to describe it here---this "total contribution" concept is easier to
 understand.)_
@@ -2366,7 +2366,7 @@ This shows us the simplest form of the Triangle Inequality as expressed in our
 system: If B is equally similar to A and C, then A cannot be more similar to B
 than to (A,C).
 
-That forces the traditional Triangle Inequality of [insert].
+That forces the traditional Triangle Inequality of $AC \leq AB + BC$.
 
 #### 46.1 The Triangle Inequality as Logic
 
@@ -2377,7 +2377,7 @@ forced by our axioms:
 **Two Entities cannot both be more similar to a third Entity than to a
 Collection composed entirely of themselves.**
 
-This would let us state the Triangle Inequality more precisely:
+This lets us state the Triangle Inequality more precisely:
 
 **Triangle Inequality**: Let T be any Collection composed entirely of A and C.
 If A is more similar to B than to T, then C must be more similar to T than to B.
@@ -2388,15 +2388,56 @@ In our formal proof, we
 [prove the Triangle Inequality](formalized.md#22-proof-of-a-numerical-measure-for-the-ranking)
 before we even know we can draw our points in Euclidean space.
 
-You can actually generalize this rule beyond just three points, too:
+#### 46.2 Collection Member Similarity
 
-**Collection Member Similarity**: For any Collection, at least one of its
-individual members must be more similar to that Collection than to any given
-distinguishable alternative.
+Believe it or not, we can generalize this even further, beyond just three points
+to a relationship that any Collection must have. Let's go back to Alice, Bob,
+and Carol again to demonstrate this.
+
+Bob wants the meeting to end at 9:00, Alice at 10:40, and Carol at 11:00. We put
+Alice and Carol on a committee $(A,C)$. They propose 10:50.
+
+![Bob proposes 9:00. The mark for Alice and Carol at 10:50 is halfway between Alice's 10:40 and Carol's 11:00.](figures/committee_pair_time.svg)
+
+_Figure 74: Alice and Carol's joint proposal._
+
+Now let's have the two of them, together, split the difference with Bob. That
+gives us our Full Committee, $((A,C),B)$. It proposes to end the meeting at
+9:55.
+
+![The purple dot at 9:55 is halfway between Bob's 9:00 and Alice and Carol's 10:50.](figures/committee_full_time.svg)
+
+_Figure 75: The Full Committee's proposal._
+
+Now a visitor walks in and says, "How about 10:25?" The point in between that
+and the Full Committee's proposal is 10:10.
+
+![A dotted line at 10:10 divides the timeline. Bob's 9:00 is on the committee's side. Alice's 10:40 and Carol's 11:00 are on the visitor's side.](figures/committee_visitor_time.svg)
+
+_Figure 76: The dotted line is halfway between the two proposals._
+
+But now, let's ask each person on the Full Committee, "Which of those two times
+is closer to the time you wanted?"
+
+Alice and Carol both prefer the visitor's proposal. Bob prefers the Full
+Committee's.
+
+Here is now the key question: **Could we have had a committee where _nobody_
+preferred 9:55 to 10:25?** The answer is _no_.
+
+**Collection Member Similarity**: Compare a Collection to something
+distinguishable from it. If every individual member can make that comparison, at
+least one must favor the Collection.
+
+Look at the dotted line in Figure 76. For the Full Committee to be on its side
+of that line, at least one of its individual members _must_ also be on that
+side. That's true no matter how you group the Collections and compare them to
+something else.
 
 ### 47. Non-Coincidence
 
-_Note: From here on, Part V is written by GPT-6.3 Astra and has not been edited._
+_Note: From here on, Part V is written by GPT-6.3 Astra and has not been
+edited._
 
 In Figure 45, B and the mark for $(A,C)$ were in exactly the same place. Could
 two different _points_ be in the same place?
@@ -2486,7 +2527,7 @@ lengths are tied in the same ordering.
 
 #### 51.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 74. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 78. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
 No. We know from [Section 46] that going from A to C by way of B takes us
@@ -2495,7 +2536,7 @@ We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 74: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 78: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
@@ -2504,7 +2545,7 @@ add their areas, because a line has no area.
 #### 51.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 74. We've covered up exactly the same amount of each line,
+blue parts of Figure 78. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
@@ -2518,14 +2559,14 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 75: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 79: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
 #### 51.5 The Whole Is Greater Than the Part
 
-Look at Figure 74 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 78 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
 be in the same place ([Section 47]). So $AB < AC$, and going the other way,
 $BC < AC$.
@@ -2555,7 +2596,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 ![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
 
-_Figure 76: What shape is the little blue triangle?_
+_Figure 80: What shape is the little blue triangle?_
 
 The little blue triangle is exactly the same shape as the big one. Both have two
 equal sides, and they share the angle at A.
@@ -2581,12 +2622,12 @@ _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
 turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 77. They even
+Collections of five points can give us the whole picture in Figure 81. They even
 put C between A and B for us.
 
 ![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
 
-_Figure 77: A different triangle. Exactly the same division of the line._
+_Figure 81: A different triangle. Exactly the same division of the line._
 
 Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
 You get the Golden Ratio again!
