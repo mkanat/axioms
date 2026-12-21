@@ -182,3 +182,98 @@ This is an example of how the timing can work. It doesn't supply a physical
 mechanism to return every gravitational signal. Two checks matter immediately.
 [What if the probe has a third path?](third_path.md)
 [Could an atom send out a fresh copy at every mark?](a_fresh_copy.md)
+
+## What could keep the record?
+
+Try letting the outgoing wave itself distinguish the paths. There is a
+consistency check we can do before calculating the shape of any wave. How much
+contrast must we give up for a specified response? The answer involves the
+**difference between the two directions** of the experiment.
+
+Use a list of changes, with entries that say how much of each change to make.
+Include the apparatus. We are considering alternatives described by present
+records. The Observer has no private copy of the earlier arrangement. Write
+$R_{ij}$ for the phase response of change $i$ to change $j$ at unit amounts. A
+delayed effect can make $R_{ij}$ different from $R_{ji}$.
+
+Let $x,y$ be the lists for two paths. Suppose we add the same source $z$ on both
+paths. Our
+[one-way calculation](../propagation/twice_the_track.md#two-moving-steps) says
+that the phase of $y$ relative to $x$ changes by $(y-x)^{\mathsf T}Rz$. Start
+with opposite lists $(x-y)/2$ and $(y-x)/2$. Give them zero relative
+gravitational phase. This assumes that reversing both signed disturbances leaves
+their interaction unchanged. We set aside the phases due to the undisturbed
+background. Add the same $(x+y)/2$ to each. We get
+
+$$
+\boxed{\phi(x,y)=(y-x)^{\mathsf T}R\frac{x+y}{2}.}
+$$
+
+When $R$ is symmetric we can give each path its own phase $x^{\mathsf T}Rx/2$.
+This counts [each pair once](one_pair.md). When only the later body can respond,
+the earlier experiment's local phase stays independent of the later choice.
+
+### How much contrast?
+
+Try a contrast factor $V(x,y)=\exp[-(y-x)^{\mathsf T}N(y-x)/2]$. The symmetric
+matrix $N$ describes the cost of distinguishing the paths. Its entries can link
+contributions at different marks. This is an extra proposal about records. It
+also follows if the loss depends smoothly on the difference near zero and the
+same record can be split into two independent parts, each with $1/\sqrt2$ of its
+amplitude. The [calculation](../checks/pair.md#can-we-give-all-paths-records)
+gives the condition
+
+$$
+\boxed{N-\frac i2(R-R^{\mathsf T})\ \text{is positive semidefinite}.}
+$$
+
+This means every combination of the records has nonnegative squared length. It
+is necessary and sufficient if the proposed formula is to work for every finite
+list of real disturbances.
+
+For example, let A affect B by two radians per unit pair, with no reply. Put
+$N_{AA}=a$, $N_{BB}=b$ and $N_{AB}=n$. Then
+
+$$
+a,b\ge0,\qquad ab\ge1+n^2.
+$$
+
+If we give both the same cost and set $n=0$, each cost must be at least one. Try
+half that. For the three choices do nothing, give A a tenth, or give B a tenth,
+every pair of readings separately looks possible. But the table of overlaps has
+a negative eigenvalue.
+[The numerical example](../checks/pair.md#try-three-choices) reproduces the
+failure.
+
+Why not always use the smallest total cost? If only A has been included so far,
+the minimum is zero. After adding B the minimum requires cost one at A. We
+cannot go back and change a fringe already read. We need one prescription whose
+answers for earlier experiments survive extending the list.
+
+### Let the waves supply the overlaps
+
+For weak, smooth, conserved sources there is such a prescription. Form the
+outgoing wave for the **difference** of the two histories. At each frequency add
+the squared sizes of its two independent changes of shape. The resulting table
+passes the positivity test. Its imaginary part has just the value required by
+the difference between the two directions of the response.
+
+With the usual vacuum choice for the incoming waves, the
+[calculation](../checks/pair.md#which-waves-can-keep-a-record) gives
+
+$$
+\boxed{-\log V=\frac12\int_0^\infty
+\frac{dE_{\mathrm{difference}}(\omega)}{\hbar\omega}.}
+$$
+
+Use the energy spectrum of **one wave obtained by subtracting the two waves
+first**. Two identical waves cost no contrast even if either one carries a great
+deal of energy.
+
+This part uses established quantum field theory. See
+[Danielson, Satishchandran and Wald](https://arxiv.org/abs/2112.10798) and
+[Matsui](https://arxiv.org/abs/2607.20867) on the outgoing record, and
+[the difference and average calculation](https://arxiv.org/abs/2610.25994). The
+axioms don't select the vacuum. A continuous spectrum also leaves us with the
+task of finding a finite Rule for actual records. We can already
+[test what it predicts for a quiet hold](a_fresh_copy.md#what-if-only-the-outgoing-wave-keeps-a-record).

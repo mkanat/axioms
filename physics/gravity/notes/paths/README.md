@@ -22,5 +22,11 @@ fixes how their strengths compare.
 While an answer can travel only one way, [two paths](before_a_reply.md) give an
 interference bound. [A third path](third_path.md) can make the pairwise answers
 inconsistent. [Held atoms](a_fresh_copy.md) exclude one specific strength of
-independent copying on every mark. A much weaker or correlated record would be a
-different proposal.
+independent copying on every mark.
+
+## What leaves with the wave?
+
+[One record for several paths](before_a_reply.md#what-could-keep-the-record)
+ties the response to the loss of contrast. We can
+[test the effect of delaying the return](a_fresh_copy.md#what-if-only-the-outgoing-wave-keeps-a-record)
+even if the strengths of individual atoms vary.

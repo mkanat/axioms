@@ -241,3 +241,148 @@ for b in (1, 0.5):
             rate = -log(lower / b) / q[:, 0].min()
             print("contrast,decay,max lost per mark", lower, rate, rate * tau)
 ```
+
+## How much can separating two waves change the contrast?
+
+Use the [outgoing record](pair.md#which-waves-can-keep-a-record) for a slow
+compact system. We take the incident modes to be in their vacuum state. Let $Q$
+be the difference between the two trace-free mass quadrupoles, including the
+apparatus. Use the frequency convention
+$\hat Q(\omega)=\int e^{i\omega t}Q(t)\,dt$ and sum the squares of all nine
+entries. With physical units, the loss exponent is
+
+$$
+L=-\log V_{\mathrm{wave}}
+=K\int_0^\infty \omega^5|\hat Q(\omega)|^2\,d\omega,\qquad
+K=\frac{G}{10\pi\hbar c^5}.
+$$
+
+Here $V_{\mathrm{wave}}$ multiplies the contrast from other causes. We use only
+$K\ge0$ for the test. The expression comes from the
+[quadrupole approximation](../waves/wave_power.md#from-a-source-to-those-two-changes)
+and the additional assumption about the wave modes. Compare
+[Matsui](https://arxiv.org/abs/2607.20867). It is a calculation at leading
+order. It assumes that the frequencies that contribute appreciably have
+wavelengths long compared with the apparatus.
+
+Stretching the entire motion to $Q(t/2)$ takes $\hat Q(\omega)$ to
+$2\hat Q(2\omega)$. The loss is multiplied by $4/2^6=1/16$.
+
+### A fixed opening and return
+
+Instead vary only the quiet hold $H$. Put $\dot Q=A+B$, the changes during the
+opening and closing. Let each be smooth, real, supported in a window of length
+at most $T$, and unchanged apart from a shift of the second window. Assume the
+windows are separated by at least $H$. The two histories agree before and after
+the experiment.
+
+Define
+
+$$
+J(A)=\int_0^\infty\omega^3|\hat A(\omega)|^2\,d\omega,\qquad
+L_* = K[J(A)+J(B)].
+$$
+
+The loss $L_H$ equals $KJ(A+B)$. The only dependence on $H$ is in the product of
+the two Fourier transforms. For times $t$ in the first window and $s$ in the
+second, the weighting of this product is
+
+$$
+\lim_{\epsilon\downarrow0}\int_0^\infty
+\omega^3e^{-\epsilon\omega}\cos(\omega(s-t))\,d\omega
+=\lim_{\epsilon\downarrow0}6\operatorname{Re}(\epsilon-i(s-t))^{-4}
+=\frac{6}{(s-t)^4}.
+$$
+
+This follows by three differentiations of the exponential integral. The absolute
+bound $6/H^4$ holds even before the limit. The frequency integral of the
+weighted product converges by Cauchy–Schwarz for finite $J$. Thus
+
+$$
+|L_H-L_*|\le\frac{12K}{H^4}
+\int |A(t)|\,dt\int |B(s)|\,ds.
+$$
+
+How large can those two integrals be relative to $L_*$? On $[0,T]$ we have
+$\int |A'|^2\ge(\pi/T)^2\int|A|^2$. Expand the integral of
+$|A'-(\pi/T)\cot(\pi t/T)A|^2$ and integrate the product by parts. $A$ vanishes
+at the ends. Translate each window to use this argument.
+
+By Parseval, $\int_0^\infty|\hat A|^2=\pi\int |A|^2$. Weight frequencies by
+$|\hat A|^2$ and divide by the total. The mean square frequency is at least
+$(\pi/T)^2$. The mean cube is at least the mean square raised to $3/2$ by
+convexity. So
+
+$$
+J(A)\ge\frac{\pi^4}{T^3}\int|A|^2,\qquad
+\int |A|\le\frac{T^2}{\pi^2}\sqrt{J(A)}.
+$$
+
+The zero function also satisfies the bounds. Use $2\sqrt{J(A)J(B)}\le J(A)+J(B)$
+to obtain
+
+$$
+\boxed{|L_H-L_*|\le a_H L_*,\qquad
+a_H=\frac{6}{\pi^4}\left(\frac{T}{H}\right)^4.}
+$$
+
+### Let the strengths vary
+
+For two gaps $h<t$ put $a=a_h<1$ and $b=a_t$. The difference
+$|e^{-L_h}-e^{-L_t}|$ is at most $(a+b)L_* e^{-(1-a)L_*}$. Maximize over all
+$L_*\ge0$. The largest possible change is bounded by
+
+$$
+\boxed{\frac{a+b}{e(1-a)}.}
+$$
+
+The observed contrast can be the length of a sum of complex amplitudes
+$w_i e^{-L_{i,H}}$ with $\sum_i |w_i|\le1$. The triangle inequality gives
+exactly the same bound if the weights are fixed. [Quiet.lean](Quiet.lean)
+verifies this part, starting from the two relative error inequalities.
+
+```sh
+cd space/lean/ReasonSpace
+lake env lean ../../../physics/gravity/notes/checks/Quiet.lean
+```
+
+Use the existing simultaneous error regions for eight fitted contrasts. Take a
+lower value at the earlier scan and an upper one at the later scan. We treat the
+contrast as constant over each short scan and use its shortest hold for the
+bound. The last number printed is the minimum $T$ needed for this necessary
+inequality to allow the drop. It is about 7.50 s for the 5 to 15 s comparison at
+the nominal frequency. That would require some part of at least one change to
+extend much longer than the pulse pair. The two neighboring trial frequencies
+are sensitivity checks. Varying populations, phase rates or motion during the
+hold are outside the test.
+
+```python
+# Use the same simultaneous confidence regions as in the rate test.
+def envelope(j, rate):
+    data = scans[j]
+    contrast, *_, cov = armfit(data, rate)
+    radius = sqrt(
+        2
+        * fdist.isf(0.05 / len(scans), 2, len(data) - 3)
+        * np.linalg.eigvalsh(cov[:2, :2])[-1]
+    )
+    return data[:, 0].min(), max(0.0, contrast - radius), min(1.0, contrast + radius)
+
+
+def compare_windows(j, k, rate, T):
+    h, v, _ = envelope(j, rate)
+    t, _, w = envelope(k, rate)
+    c = 6 / pi**4
+    first, last = c * (T / h) ** 4, c * (T / t) ** 4
+    assert first < 1
+    limit = (first + last) / (np.e * (1 - first))
+    gap = v - w
+    duration = (np.e * gap / (c * ((1 + np.e * gap) / h**4 + 1 / t**4))) ** 0.25
+    print(j, k, round(rate, 3), h, t, v, w, gap, limit, duration)
+    assert gap > limit
+
+
+for rate in [0.995 * omega, omega, 1.005 * omega]:
+    for a, b in [(2, 4), (3, 4), (3, 7)]:
+        compare_windows(a, b, rate, 1.0)
+```

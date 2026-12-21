@@ -196,7 +196,9 @@ Try it in the four rows of the drawing. The
 $0.27\le0.20$. In fact any departure from the strip answer fails on some finite
 set of rows. **The share passed on is exactly the offset in gaps.** This result
 concerns the change accumulated in a step. The yes or no answer at a mark still
-works as before.
+works as before. Charging the entire step to that answer can
+[fail a different test](../checks/pair.md#can-the-first-arrival-carry-the-whole-phase)
+when the source can take several paths.
 
 [Why the pattern is forced](twice_the_track.md) ·
 [What happens at the join](../field/empty_at_every_mark.md) ·

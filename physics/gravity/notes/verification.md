@@ -1284,6 +1284,53 @@ broken title line, protected the names Baker and Waldschmidt–Masser and the pa
 numbers, and kept A. Baker's printed initial, DOI and pages 220–228. The phase
 comparison is our application of the two results.
 
+## Outgoing records
+
+For
+[the phase before a reply](paths/before_a_reply.md#what-could-keep-the-record)
+and
+[the quiet hold](paths/a_fresh_copy.md#what-if-only-the-outgoing-wave-keeps-a-record)
+we checked these sources.
+
+- [Sorkin](https://arxiv.org/abs/1107.0698), `1107.0698.tex`, lines 991–1007 and
+  1054–1063. The positive part of the Hermitian matrix built from the skew
+  response.
+- [Danielson, Satishchandran and Wald](https://arxiv.org/abs/2112.10798),
+  `arXiv_reupload.tex`, lines 424–453 and sections II–III. The overlap of the
+  outgoing states after recombination. They explain this first for
+  electromagnetic radiation and also consider gravity.
+- [Matsui on matter waves](https://arxiv.org/abs/2607.20867), `manuscript.tex`,
+  lines 383–400 and 456–508. The vacuum exponent, the quadrupole coefficient and
+  the requirement to include the apparatus. Our bound on two separated windows
+  uses the leading approximation in that paper.
+- [Matsui on the response](https://arxiv.org/abs/2610.25994), `main.tex`, lines
+  59–80, 290 and 368–397. Pairing the difference with the response to the
+  average, the distinction between pairwise and joint consistency, and the
+  relation to radiated energy.
+
+The exact lookups tried INSPIRE-HEP, Scholar, Crossref, DataCite and arXiv.
+Scholar supplied no usable metadata and Crossref had no match for the
+matter-wave preprint. The other lookups returned records. Paperclip supplied the
+abstracts and complete numbered texts of 169, 137, 297 and 303 lines
+respectively. We checked the original TeX. PDFs were available for all four, and
+the TeX settled the equations without further searches.
+
+We checked the [four citations](references.bib) against the bylines and titles,
+including Sorkin's last initial and title capitalization, protected Newton's
+name and kept the July preprint as a preprint.
+[Crossref's record](https://api.crossref.org/works/10.1016/j.physletb.2026.141269)
+created on December 15, 2026 gives a January 2027 print issue for the October
+preprint. Our source for the equations is the preprint.
+
+For [Panda and colleagues](https://arxiv.org/pdf/2210.07289) see
+[the earlier verification](#two-sources). We also checked the text of the PDF in
+layout order, lines 62–92 and 138–144 for the opening and the scans, lines
+212–241 for temperature and tilt, and lines 534–540 for trap loading. The Zenodo
+DOI didn't open in the browser preview. We used the
+[downloaded tables with their recorded checksums](checks/minute.md). The finite
+row test, bounded-record obstruction, two-window inequality and numerical
+comparisons with the scans are our calculations.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

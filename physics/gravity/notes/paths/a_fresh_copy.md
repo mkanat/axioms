@@ -148,3 +148,60 @@ independent measurements of the amplitude.
 The difference is important for our original problem. Being able to work out a
 response from two positions in a history needn't mean that the Observer creates
 a new, independently readable copy of that history on every mark.
+
+## What if only the outgoing wave keeps a record?
+
+The two paths separate. They stay apart for five seconds. Then they come back
+together. Repeat the experiment, this time holding for fifteen seconds. If the
+paths leave different **waves**, how much more should the second experiment
+lose?
+
+We can ask this without deciding how many Entities there are in a cesium atom,
+or how strong its pull is.
+
+Try the [wave record](before_a_reply.md#what-could-keep-the-record). Compare
+what goes out on one path with what goes out on the other, including the
+apparatus. A steady difference in the pull can keep shifting a phase during the
+hold. A steady difference in shape emits no new
+[quadrupole wave](../waves/wave_power.md#from-a-source-to-those-two-changes).
+The evidence of the path in the outgoing wave comes from separating and
+rejoining.
+
+There is a catch. We have to combine those two waves before figuring out how
+much information they carry. Their relative delay matters. Could we make their
+effect large enough to account for the observed decline simply by increasing the
+strength?
+
+**No, for this class of motions.** Allow up to a second for each of the opening
+and closing motions. Give them any smooth shapes, the same on both runs. Suppose
+the difference between the two arrangements has a constant quadrupole during the
+hold. Make the starting contrast the same and charge the whole change in
+contrast to those waves.
+
+| From the hold at | To the hold at | Least observed drop in percentage points | Most the waves could give |
+| ---------------: | -------------: | ---------------------------------------: | ------------------------: |
+|           5.11 s |        15.05 s |                                    14.87 |                   0.00337 |
+|          10.01 s |        15.05 s |                                     4.40 |                  0.000270 |
+
+We rounded the observed bounds down and the wave limits up. The first column of
+results uses the simultaneous 95% regions from the
+[fringe calculation](../checks/minute.md#how-much-can-separating-two-waves-change-the-contrast).
+The last holds even for a mixture of atoms with **different strengths** and
+different fixed offsets of their fringes. It requires the mixture to stay the
+same, with a common frequency fixed in the fit.
+
+The one-second allowance is a test condition. The
+[paper](https://arxiv.org/pdf/2210.07289) reports 0.267 milliseconds between the
+pulses that separate the packets. We don't know the entire motion of each part
+of the apparatus.
+
+This rules out explaining the decay by these two waves alone. It leaves the wave
+Rule itself open. The experimenters saw changes with the temperature of the
+sample and the tilt of the light trap. Atoms can acquire different phases during
+a hold, and the population that stays trapped can change.
+
+There is a different timing test for the wave proposal. Keep the distances the
+same and take twice as long to perform **every** part of a slow experiment. The
+wave contribution to minus the logarithm of the contrast should fall to **one
+sixteenth** of its former value. An independent record at each tick would
+accumulate twice as many copies over the longer hold.
