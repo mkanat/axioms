@@ -189,6 +189,164 @@ angles near $\pi$ the match fails. Alternating pulses can cost little contrast
 for a great deal of energy in this model. We have no justification for extending
 the slow orbital calculation to such a physical source.
 
+## Can the energy fix the record?
+
+For a completed experiment we can replace the instruction to minimize the loss
+by a different physical assumption. Give the outgoing wave positive energy and a
+**midpoint Rule for free motion**. Use coherent wave amplitudes. That means
+additions to the source add their complex amplitudes, the squared length of the
+difference is twice the loss exponent, and a mode's energy is its squared length
+times a positive energy per excitation. This is an extra hypothesis about
+radiation.
+
+For a single component let $v_j$ be the vector emitted by a unit pulse on mark
+$j$, expressed at a common later date. Write $G_{ij}=\langle v_i,v_j\rangle$.
+Let $H_{ij}$ use the same sum over components, multiplying each product by its
+mode energy $\epsilon$ in radians per tick. For real pulse amounts $a_j$ we
+already have an energy from the [work on the orbit](reaction.md#two-balances).
+Include the changes from and to zero outside the list.
+
+$$
+a^{\mathsf T} H a=k\sum_j (a_j-a_{j-1})^2 .
+$$
+
+Thus at lags $0,1,2,\ldots$ the real entries of $H$ are $2k,-k,0,\ldots$.
+
+### One more mark of free motion
+
+An older pulse has rotated for one extra step. Denote the components of $v_j$
+and $v_{j+1}$ in one mode by $u$ and $w$. Try the rotation law
+
+$$
+w-u=i\epsilon\,\frac{w+u}{2},\qquad
+\frac{w}{u}=e^{i\theta}=\frac{2+i\epsilon}{2-i\epsilon},
+\qquad\epsilon=2\tan(\theta/2).
+$$
+
+Here $0<\theta<\pi$ and the ratio is for $u\ne0$. This is the same midpoint
+procedure as for a rotating pair of arrows. Applying the comparison in the other
+direction rotates the wave forward from its emission date. Write
+$E=\epsilon|u|^2$ for a mode's share of the energy of a single pulse. **Already
+two pulses fix the first imaginary entry**
+
+$$
+\operatorname{Im}G_{01}=\sum E\frac{\sin\theta}{\epsilon}
+=\frac12\sum E(1+\cos\theta)
+=\frac{2k-k}{2}=\frac k2.
+$$
+
+This agrees with the independently chosen response above.
+
+Using $\epsilon=\theta$ exactly on $0<\theta\le\pi$ would give **more** than
+$k/2$ when $k>0$. The inequality $\sin\theta/\theta>(1+\cos\theta)/2$ holds in
+the interior, and putting all energy at $\pi$ would give $-2k$ for the cross
+term. The two prescriptions agree to leading order at small angles. The strict
+inequality concerns the model. We have no measurement resolving the difference.
+
+It also matters whether we know how many whole turns a mode makes per tick. At
+any one angle set $b=2\tan(\theta/2)$. There are consecutive energies
+$\theta+2\pi n$ and $\theta+2\pi(n+1)$ bracketing $b$, with $n\ge0$. Splitting
+the squared amplitude between the two in proportions that average to $b$
+reproduces both tables with the usual energy to phase conversion. We see the
+same angle on every mark. This construction needs the higher energies to be
+available. The tables alone don't say that they are.
+
+### Why a completed experiment has a fixed loss
+
+Take any finite number of marks. Each mode supplies a point at $\theta$ with
+weight $E$. The real entries of $H$ give the sums of $E\cos(s\theta)$ for all
+lags $s$ on the list. These agree with the integrals of $\cos(s\theta)$ against
+
+$$
+\frac{2k}{\pi}(1-\cos\theta)\,d\theta,\qquad 0\le\theta\le\pi .
+$$
+
+The cosine recurrence supplies every polynomial in $\cos\theta$ of degree at
+most the largest lag. In particular $\sin(s\theta)/\epsilon$ for positive
+integer $s$ is such a polynomial of degree $s$. Multiply
+$\sin(s\theta)/\sin\theta$ by $(1+\cos\theta)/2$. Thus the imaginary entries of
+$G$ agree with the proposed ones at **every** available lag.
+
+Now hold one finite real pulse pattern fixed, with $\sum a_j=0$. This happens
+for a shape that starts and ends at rest since the second differences telescope.
+The contribution to twice the loss per unit of mode energy is
+
+$$
+f(\theta)=\frac{|\sum_j a_j e^{ij\theta}|^2}{2\tan(\theta/2)} .
+$$
+
+It extends continuously by zero at both ends. Even a zero-energy constant mode
+would cancel for this list. As a continuous function of $\cos\theta$ on a closed
+interval it can be approximated uniformly by polynomials. Require that appending
+blank marks never change the earlier answer. For every polynomial we can take a
+long enough finite extension to know its weighted sum exactly. A uniform error
+$\eta$ changes either sum or integral by at most $2k\eta$. Thus $f$ gives the
+same answer with the mode sums as with the displayed density. Dividing that
+density by $2\tan(\theta/2)$ leaves
+
+$$
+\frac{k}{\pi}\sin\theta\,d\theta.
+$$
+
+This gives exactly the earlier $G$ in the quadratic form on the completed
+pattern. Apply the argument to each independent component. We didn't need to
+choose the least loss. We also didn't fix the cost of a constant mode on
+unfinished lists by this argument.
+
+### A finite realization
+
+For each length $n$ take the $n$ by $n$ matrix $G$ above and use
+
+$$
+H_{ij}=\frac{2k}{\pi}\int_0^\pi(1-\cos\theta)e^{i(j-i)\theta}\,d\theta .
+$$
+
+We already know its real part. At lag $s$ the imaginary part is
+$2k[J_s-(J_{s-1}+J_{s+1})/2]/\pi$ where $J_s=[1-(-1)^s]/s$ and $J_0=0$. These
+are finite formulas. Both matrices are positive definite for $k>0$ by the
+polynomial argument. Use $G$ for the inner product and the coordinate vectors as
+the pulses. Then $B=G^{-1}H$ is a positive self-adjoint energy operator in this
+inner product. For adjacent columns direct multiplication gives
+
+$$
+B(v_{j+1}+v_j)=-2i(v_{j+1}-v_j).
+$$
+
+In an orthonormal eigenbasis this is precisely the midpoint law. Each extension
+keeps both earlier tables. The individual eigenvalues can depend on $n$. We
+haven't identified a fixed inventory of physical modes or shown that a small
+source can pay for each quantum of a coherent wave. In particular the energy
+assigned near $\pi$ can be arbitrarily large. See
+[the collision test](../waves/wave_power.md#let-the-pair-pay-for-each-emission).
+
+### What angular momentum leaves?
+
+We can calculate this from the phase. Add the assumption that the angular
+momentum along axis $n$ is minus the phase derivative for an active rotation of
+the whole outgoing pattern about that axis, in units of $\hbar$. Use
+$Jx=n\times x$. Then a small rotation of a pulse $A$ changes it at the rate
+$JA-AJ$. For symmetric tables use
+$B(X,Y)_i=\sum_{jkl}\varepsilon_{ijk}X_{jl}Y_{kl}$ as in
+[the orbital balance](reaction.md#two-balances). Direct contraction gives
+
+$$
+X:(JY-YJ)=-2n\cdot B(X,Y).
+$$
+
+Compare the list $A$ with its slightly rotated copy using $d^{\mathsf T}Rm$. At
+zero angle $d=0$, so only its derivative contributes. The contraction at the
+same mark vanishes. Only the preceding pulse remains. This gives
+
+$$
+\boxed{\boldsymbol L_{\mathrm{out}}=2k\sum_j B(A_j,A_{j+1}).}
+$$
+
+The same result follows by taking the expectation of $i$ times the rotation
+generator on the mode amplitudes. The real part of $G$ cancels by antisymmetry,
+and its imaginary part supplies the two adjacent lags. This result uses no
+assumption about how the two half-steps of the orbit share the torque. It gives
+a [check on that choice](reaction.md#use-the-shapes-at-both-ends).
+
 ## What must be present at the next mark?
 
 Add the new row and column to $d^{\mathsf T}Nd/2$. The diagonal and twice the
@@ -330,4 +488,68 @@ def check(n):
 
 for n in range(1, 7):
     check(n)
+```
+
+### Check the energy and rotation
+
+Use SciPy and NumPy to test finite bases of two through nine pulses. Rebuild
+both tables from the modes and test the midpoint relation. For the last
+comparison use the two unit planar tables proportional to $x^2-y^2$ and $2xy$.
+They rotate by twice the angle of the drawing. We get the same angular momentum
+from the mode amplitudes and from adjacent pulses. The two-mode energies are
+1.284 and 6.915 in these units. At nine marks the extreme energies are 0.140 and
+70.17. These are two realizations of the same earlier comparisons.
+
+```python
+from math import pi
+import numpy as np
+from scipy.linalg import eigh
+
+
+def moments(n):
+    # Unit k. Positive lag when the column is later.
+    s = np.subtract.outer(np.arange(n), np.arange(n)).T
+    even = s % 2 == 0
+    G = 0.5j * ((s == 1).astype(float) - (s == -1))
+    G[even] = 2 / pi / (1 - s[even] ** 2)
+
+    def J(s):
+        return np.divide(
+            1 - (-1.0) ** s, s, out=np.zeros_like(s, dtype=float), where=s != 0
+        )
+
+    H = 2 * (s == 0) - (abs(s) == 1) + 2j / pi * (J(s) - (J(s + 1) + J(s - 1)) / 2)
+    return G, H
+
+
+def modes(n):
+    G, H = moments(n)
+    assert np.allclose(G, G.T.conj()) and np.allclose(H, H.T.conj())
+    assert np.allclose(H[:, 1:] + H[:, :-1], -2j * (G[:, 1:] - G[:, :-1]))
+    # Coordinates of the pulse vectors in an energy basis.
+    eps, V = eigh(H, G)
+    assert min(eps) > 0
+    C = V.T.conj() @ G
+    assert np.max(abs(C.T.conj() @ C - G)) < 2.0e-10
+    assert np.max(abs(C.T.conj() @ (eps[:, None] * C) - H)) < 2.0e-10
+    phase = (2 + 1j * eps) / (2 - 1j * eps)
+    assert np.max(abs(C[:, 1:] - C[:, :-1] * phase[:, None])) < 2.0e-10
+    print("marks, least and greatest energy", n, eps[0], eps[-1])
+    # Check both real losses and the phase under rotation.
+    t = np.arange(n)
+    A = np.column_stack((np.cos(0.8 * t), np.sin(0.8 * t)))
+    p = C @ A
+    energy = np.sum(eps[:, None] * abs(p) ** 2)
+    direct = np.sum(
+        np.diff(A, axis=0, prepend=np.zeros((1, 2)), append=np.zeros((1, 2))) ** 2
+    )
+    assert abs(energy - direct) < 1.0e-9
+    # The two normalized planar traceless components rotate by twice the angle.
+    angular = 4 * np.imag(np.vdot(p[:, 0], p[:, 1]))
+    sides = 2 * np.sum(A[:-1, 0] * A[1:, 1] - A[:-1, 1] * A[1:, 0])
+    assert abs(angular - sides) < 1.0e-9
+
+
+for n in range(2, 10):
+    modes(n)
 ```

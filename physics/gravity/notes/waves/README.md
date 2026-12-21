@@ -22,6 +22,8 @@ predicted loss becomes too small to distinguish from zero.
 [Wave power](wave_power.md) relates a loss of motion to the size of a wave.
 [One step at a time](wave_power.md#what-comes-back-to-the-orbit) explains why
 the motion can gain energy even while a wave leaves.
+[Keep both squares](wave_power.md#where-did-the-angular-momentum-go) corrects
+the torque using the angular momentum in the outgoing wave.
 [The measured amplitude](strength_of_a_wave.md) checks it using the pitch change
 in the recording.
 

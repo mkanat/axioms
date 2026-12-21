@@ -1852,6 +1852,18 @@ was silent for all three. INSPIRE was also silent for Wan et al. The finite
 differences, numerical trials and conditional prediction from period change are
 our calculations.
 
+The
+[second step for the pair](waves/wave_power.md#where-did-the-angular-momentum-go)
+uses the [outgoing record](checks/wave_records.md#can-the-energy-fix-the-record)
+to check the order of squaring and averaging. The positive mode construction,
+the energy and torque comparison, the resulting revised update and the backward
+rotation of the ellipse are additional calculations. The
+[scale estimate for the Double Pulsar](checks/reaction.md#how-far-does-the-ellipse-turn-in-one-step)
+uses the same timing and size inputs as the
+[earlier prediction](early_orbits/orbit_and_shape.md#two-more-checks).
+[TwoEnds.lean](checks/TwoEnds.lean) checks the specified algebraic steps,
+including the rotation at a fixed pair of radii.
+
 ## A transition between two momenta
 
 [What changes in the Sun](waves/wave_power.md#let-the-pair-pay-for-each-emission)

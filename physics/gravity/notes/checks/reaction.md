@@ -130,8 +130,9 @@ $$
 The midpoint of the positions has to be taken **before** squaring for this
 torque calculation. The right side tends to the usual quadrupole angular
 momentum loss when the orbit is slow. Its interpretation at finite step size
-comes from the proposed reaction. We have no independent wave calculation fixing
-every finite-step correction to that flux.
+comes from the proposed reaction. The
+[independent wave calculation](#use-the-shapes-at-both-ends) below gives a
+different torque at finite step size.
 
 [Reaction.lean](Reaction.lean) checks the component identities for work and
 torque, the bilinear difference, the sign of the correction, the coefficient
@@ -257,6 +258,126 @@ solves and their widths tend to zero, so this takes finitely many comparisons.
 The physical source of the inputs and the precision choice are separate
 assumptions.
 
+## Use the shapes at both ends
+
+We can check the choice made in [the first torque calculation](#two-balances).
+Restore the same units as there, including the division by reduced inertia. Use
+$A_{j+1}=\delta Q_j$ and $A_{j+2}=\delta Q_{j+1}$. The
+[outgoing record](wave_records.md#what-angular-momentum-leaves) gives the
+angular momentum $2g B(A_{j+1},A_{j+2})$ to go with the energy $g|S_j|^2$ for
+$S_j=A_{j+2}-A_{j+1}$. Put
+
+$$
+R_j=\frac{Q_j+Q_{j+1}}{2},\qquad
+B(\delta R_j,S_j)
+=B\left(\frac{A_{j+1}+A_{j+2}}{2},A_{j+2}-A_{j+1}\right)
+=B(A_{j+1},A_{j+2}).
+$$
+
+The boundary identity under [two balances](#two-balances) still applies. The
+required torque for one step with $W=gT_j$ is now $-x\times(Wx)-y\times(Wy)$.
+The old step used $-(x+y)\times W(x+y)/2$.
+
+For a circle with angle $\alpha$ per step, use the two axes along and across the
+middle radius. At either end the squared lengths in these directions are
+proportional to $\cos^2(\alpha/2)$ and $\sin^2(\alpha/2)$. Their difference is
+proportional to $\cos\alpha$. The squared midpoint gives $\cos^2(\alpha/2)$ and
+zero instead. The common part of the planar table cancels in the skew product.
+Thus the ratio of the angular momentum in the wave to the old prediction is
+$1-\tan^2(\alpha/2)$.
+
+### Derive a two-body step
+
+Use the plane of $x,v$. For radial motion take any plane through that line. The
+trial motion below stays on the line in this case. In the plane put
+
+$$
+h=\operatorname{tr}_{\mathrm{plane}} W,\qquad D=W-\tfrac12 hI,
+\qquad D^2=d^2 I.
+$$
+
+Here $d^2$ is half the trace of $D^2$ in the plane. The last identity follows by
+squaring the symmetric two-by-two table with zero trace.
+
+Try a reciprocal linear relation for fixed radii and fixed $W$,
+
+$$
+v=a y-C x,\qquad w=C y-a x.
+$$
+
+This is a new choice. It gives the reverse step on interchanging the endpoints
+and reversing velocities at fixed $W$. The actual radiation Rule distinguishes
+the two directions. Require the identities to hold for all directions of the two
+endpoints and all small symmetric test tables in the plane.
+
+The angular momentum change is $y\times(Cy)+x\times(Cx)$. So $C+W$ must take
+every direction to itself up to a scalar. Indeed we can choose the endpoints
+parallel in any direction. Hence $C=cI-D$.
+
+Let $\kappa=2M/[rs(r+s)]$. The increase of $-M/r$ equals $\kappa(s^2-r^2)/2$. In
+the kinetic energy change the mixed terms cancel because $C$ is symmetric. Add
+the potential energy change to obtain
+
+$$
+\Delta E=\frac{c^2+d^2-a^2+\kappa}{2}(s^2-r^2)
+-c\,(y\cdot Dy-x\cdot Dx).
+$$
+
+We require $\Delta E=x\cdot Wx-y\cdot Wy$. Matching the part that depends on
+direction forces $c=1$ for $D\ne0$. For unequal radii the remaining term fixes
+$a^2$. Use continuity at zero anisotropy and equal radii, and take the positive
+branch connected to coasting. The result is
+
+$$
+\boxed{a^2=1+\kappa+h+d^2,\qquad
+a y=x+v-Dx,\qquad w=y-Dy-a x.}
+$$
+
+This gives the two required changes exactly **for the supplied table**. With no
+wave the step conserves energy and angular momentum. For a circle of radius $r$
+and $|v|^2=M/r$ we get $s=r$ and $\tan\alpha=|v|/r$. The old step had
+$2\tan(\alpha/2)=|v|/r$. Both become the same at leading order.
+
+Use this step with $W=0$ for all five auxiliary moves. Take their $T_j$ and use
+$W=gT_j$ on the real step. The predictions for the two outgoing quantities and
+the two nearby quantities still refer to a **trial** list. Replacing successive
+trials by the actual positions in terms already containing $g$ still costs
+second order in the reaction. This repairs the order of squaring in the leading
+torque. It doesn't solve the higher-order problem.
+
+### Find the new radius
+
+Use the same five lengths as
+[the original calculation](#use-only-five-length-readings). Set $q=s/r$.
+Squaring the position equation gives
+
+$$
+(1+h+d^2)q^2+\frac{2M}{r^3}\frac{q}{1+q}
+=\frac{|x+v-Dx|^2}{r^2}.
+$$
+
+For positive right side and $1+h+d^2>0$ this is strictly increasing on the left
+from zero without bound. There is just one positive root. For instance with
+$|v|/r<1/8$ and the full table norm $|W|<1/8$, the trace has magnitude less than
+$\sqrt{2}/8$ and $|Dx|\le |W|r$. Both conditions follow.
+
+The function `two_ends` in [radiating.py](radiating.py) brackets this root with
+integer bisection after clearing the positive denominator. Use upper estimates
+of the left coefficients and a lower estimate of the right side for the lower
+root, then reverse the choices for the upper. Refining the mesh makes both roots
+approach the same answer. The same [stopping test](#when-to-stop) applies, now
+also bounding a separate position correction to $x+v$. The smallness checks
+retain the earlier bounds, this time testing the norm of $W$ itself.
+
+[TwoEnds.lean](TwoEnds.lean) checks the work and angular identities for a fixed
+table, the increasing radius comparison and the following algebra for the turn.
+It also checks the first imaginary moment and the adjacent-pulse identity. Use
+the same directory as for `Reaction.lean`.
+
+```sh
+lake env lean ../../../physics/gravity/notes/checks/TwoEnds.lean
+```
+
 ## What happens to the eccentricity?
 
 In the smooth limit let the orbital size be $a$, eccentricity $e$ and
@@ -311,16 +432,84 @@ period corrections and approximate the fitted eccentricity by its leading
 orbital value. These are conditional comparisons at the precision of the
 eccentricity fits. The period changes are used as inputs.
 
+## How far does the ellipse turn in one step?
+
+Set $W=0$. Put the motion in a plane with $L>0$ the magnitude of $x\times v$,
+and let $J$ rotate a vector forward by a right angle. Use the eccentricity
+vector
+
+$$
+e=-LJv/M-x/r .
+$$
+
+Its squared length is $1+2EL^2/M^2$, so the new step preserves its length. Its
+direction can still change. Let $\alpha$ be the angle between the radii and use
+coordinates halfway between the two directions, $x=r(c,-d)$ and $y=s(c,d)$ with
+$c,d$ the cosine and sine of $\alpha/2$. The step gives $L=2arscd$.
+
+Write $e'$ for the next vector and $k=(r+s)L/M$, $j=(s-r)L/M$. From
+$w+v=(a+1)(y-x)$ and $w-v=-(a-1)(x+y)$,
+
+$$
+\begin{aligned}
+e'+e&=((a+1)kd-2c,-(a+1)jc),\\
+e'-e&=(-(a-1)jd,(a-1)kc-2d).
+\end{aligned}
+$$
+
+Since $k(a^2-1)=4acd$, the difference is $-(a-1)d/[(a+1)c]$ times the rotated
+sum. For nonzero eccentricity this fixes the extra turn $\Delta\varpi$ of the
+ellipse,
+
+$$
+\boxed{\tan(\Delta\varpi/2)=-\frac{a-1}{a+1}\tan(\alpha/2).}
+$$
+
+It is **backward** on every short step.
+
+To estimate the effect restore the tick duration $\tau$ in seconds. In this
+paragraph use distances in light-seconds and $M$ in the same units. Then $a^2-1$
+has leading term $M\tau^2/r^3$ and the angle stepped is $L\tau/r^2$ to first
+order. Thus the extra turn in radians per step starts at $-ML\tau^3/(4r^5)$. For
+one circuit use $dt=r^2\,df/L$ with true anomaly $f$, and
+$r=b(1-e^2)/(1+e\cos f)$ with semimajor axis $b$ and eccentricity magnitude $e$.
+Write $\nu=2\pi/P=\sqrt{M/b^3}$. Integration gives
+
+$$
+\text{extra turns per orbit}\ \simeq
+-\frac{\nu^2\tau^2}{4}\frac{1+3e^2/2}{(1-e^2)^3}.
+$$
+
+The code below checks the signed turn by following the vector and by adding the
+separate angles. Use the
+[Double Pulsar](../early_orbits/orbit_and_shape.md#two-more-checks) numbers to
+estimate its size. For 8,835 steps per unperturbed period, about one second per
+step, the direct sum gives $-0.16965$ arcseconds. For exactly one second the
+leading estimate is $-0.16967$ arcseconds.
+
+This is a comparison of scales. We are allowing the leading forward term from
+the earlier gravity calculation and asking what would happen if the finite step
+added this much to it. No timing fit here includes both. The identification of
+the fitted period with a Kepler period also has corrections. Use the period,
+projected sizes and eccentricity at leading order only.
+
 ## Reproduce the calculations
 
 Use Python 3.13 and mpmath 1.3.0. Place [radiating.py](radiating.py) and
-[receiver.py](receiver.py) in the working directory. Run the four blocks in
-order. From a checkout with the dependencies installed,
+[receiver.py](receiver.py) in the working directory. Run the blocks in order for
+each of the two choices. From a checkout with the dependencies installed,
 
 ````sh
 cd physics/gravity/notes/checks
-awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' reaction.md | python3 -
+for choice in 0 1; do
+  awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' reaction.md | BOTH_ENDS=$choice python3 -
+done
 ````
+
+With `BOTH_ENDS=0` use the earlier midpoint step, which gives the numbers in the
+original figure. With `BOTH_ENDS=1` use the revised step. Both keep the same
+inward and transverse velocity changes to the displayed precision in the large
+example. Their finite changes in position can differ.
 
 ### Compare two ways of moving
 
@@ -343,7 +532,11 @@ absolute physical calibration.
 from fractions import Fraction as F
 from random import Random
 from mpmath import mp
-from radiating import update
+from os import environ
+from radiating import update, two_ends
+
+both = environ.get("BOTH_ENDS", "0") == "1"
+print("Using mean squared shapes" if both else "Using the midpoint position")
 
 
 def compare(x, v, m, n):
@@ -394,6 +587,32 @@ def measured(x, v, M, g):
             y = z
         raise ArithmeticError
 
+    # Independent solution by iteration in three-dimensional space.
+    L = cross(x, v)
+    if mp.norm(L) < mp.eps**0.5:
+        i = min(range(3), key=lambda j: abs(x[j]))
+        L = cross(x, mp.eye(3)[:, i])
+    normal = L / mp.norm(L)
+    plane = mp.eye(3) - normal * normal.T
+
+    def new_move(x, v, t):
+        r = mp.norm(x)
+        trace = product(t, plane)
+        D = t - trace / 2 * plane
+        d2 = product(D * D, plane) / 2
+        y = x + v
+        for _ in range(360):
+            s = mp.norm(y)
+            a = mp.sqrt(1 + 2 * M / (r * s * (r + s)) + trace + d2)
+            z = (x + v - D * x) / a
+            if mp.norm(z - y) < mp.eps ** mp.mpf("0.94") * r:
+                return z, z - D * z - a * x
+            y = z
+        raise ArithmeticError
+
+    if both:
+        move = new_move
+
     def q(x):
         return x * x.T - mp.fdot(x, x) * mp.eye(3) / 3
 
@@ -405,6 +624,8 @@ def measured(x, v, M, g):
             positions[direction * j] = y
     shape = {j: q(y) for j, y in positions.items()}
     midpoint = {j: q((positions[j] + positions[j + 1]) / 2) for j in (-1, 0, 1)}
+    if both:
+        midpoint = {j: (shape[j] + shape[j + 1]) / 2 for j in (-1, 0, 1)}
     wave = {
         j: shape[j + 2] - 3 * shape[j + 1] + 3 * shape[j] - shape[j - 1]
         for j in (-1, 0, 1)
@@ -417,21 +638,30 @@ def measured(x, v, M, g):
         product(shape[0] - shape[-1], L) - product(shape[1] - shape[0], wave[-1])
     )
     angular = 2 * g * wedge(midpoint[1] - 2 * midpoint[0] + midpoint[-1], L)
+    if both:
+        pulses = [shape[j - 1] - 2 * shape[j] + shape[j + 1] for j in (0, 1)]
+        angular = 2 * g * wedge(*pulses)
     bound = 2 * g * (wedge(midpoint[-1], L) - wedge(midpoint[0], wave[-1]))
     return y, w, energy, store, angular, bound
 
 
 def compare_motion(x, v, a, b, bits):
-    read = update(compare(x, v, a, b), minimum_bits=bits)
+    ask = compare(x, v, a, b)
+    if both:
+        result = two_ends(ask, minimum_bits=bits)
+        read = result.balance
+    else:
+        read = update(ask, minimum_bits=bits)
     X = mp.matrix(list(map(number, x)))
     V = mp.matrix(list(map(number, v)))
     dv = number(read.change_x) * X + number(read.change_v) * V
+    move = number(result.move_x) * X + number(result.move_v) * V if both else dv / 2
     y, w, e, c, l, k = measured(X, V, number(a + b), number(a * b / (5 * (a + b))))
     area = cross(X, V)
     diff = max(
         mp.norm(Y)
         for Y in [
-            y - X - V - dv / 2,
+            y - X - V - move,
             w - V - dv,
             l - number(read.angular) * area,
             k - number(read.angular_nearby) * area,
@@ -489,20 +719,29 @@ loss. The last test is a radial encounter with zero angular momentum.
 mp.dps = 115
 
 
+def corrections(X, V, M, f, bits):
+    ask = compare(X, V, M * f, M * (1 - f))
+    if both:
+        step = two_ends(ask, minimum_bits=bits)
+        return step.balance, step.move_x, step.move_v
+    old = update(ask, minimum_bits=bits)
+    return old, old.change_x / 2, old.change_v / 2
+
+
 def local(x, v, M, f):
     def before(X, V):
-        a = update(compare(X, V, M * f, M * (1 - f)), minimum_bits=192)
+        a = corrections(X, V, M, f, 192)
         e = mp.fsum(number(c) ** 2 / 2 for c in V) - number(M) / mp.sqrt(
             sum(number(c) ** 2 for c in X)
         )
         l = number(X[0] * V[1] - X[1] * V[0])
         return e, l, a
 
-    energy, L, t = before(x, v)
+    energy, L, (t, r, s) = before(x, v)
     dv = [t.change_x * a + t.change_v * b for a, b in zip(x, v)]
-    y = [a + b + c / 2 for a, b, c in zip(x, v, dv)]
+    y = [a + b + r * a + s * b for a, b in zip(x, v)]
     w = [b + c for b, c in zip(v, dv)]
-    new, l, u = before(y, w)
+    new, l, (u, _, _) = before(y, w)
     lost = number(t.outward)
     close = number(u.nearby - t.nearby)
     ang = number(t.angular) * L
@@ -550,6 +789,12 @@ outgoing energy by $+8.1151\times10^{-8}$. The residual is about four parts in
 ten million of the outward energy. The sum over this interval retains both
 boundary terms. It is slightly longer than one unperturbed orbit.
 
+The revised step still gives 784 increases. The outgoing energy is
+$8.1073\times10^{-8}$, the outgoing angular momentum $4.0658\times10^{-6}$. The
+respective errors in the sums of the three contributions are about
+$3.85\times10^{-7}$ and $2.13\times10^{-7}$ of those amounts. Neither is an
+estimate of the accuracy of the physical model.
+
 ```python
 # Continue the reference calculation.
 from math import fsum
@@ -565,26 +810,26 @@ def round_state(q):
 
 
 def state(x, v):
-    t = update(compare(x, v, M / 2, M / 2), minimum_bits=192)
+    t = corrections(x, v, M, F(1, 2), 192)
     radius = mp.sqrt(sum(number(a) ** 2 for a in x))
     energy = sum(number(a) ** 2 for a in v) / 2 - number(M) / radius
     angular = number(x[0] * v[1] - x[1] * v[0])
     return t, radius, energy, angular
 
 
-def advance(x, v, t):
+def advance(x, v, t, r, s):
     dv = [t.change_x * a + t.change_v * b for a, b in zip(x, v)]
     return (
-        [round_state(a + b + c / 2) for a, b, c in zip(x, v, dv)],
+        [round_state(a + b + r * a + s * b) for a, b in zip(x, v)],
         [round_state(b + c) for b, c in zip(v, dv)],
     )
 
 
-t, r, e, l = state(x, v)
+(t, p, q), r, e, l = state(x, v)
 series = []
 for mark in range(1006):
-    x, v = advance(x, v, t)
-    u, s, f, k = state(x, v)
+    x, v = advance(x, v, t, p, q)
+    (u, p, q), s, f, k = state(x, v)
     series.append(
         tuple(
             map(
@@ -629,6 +874,10 @@ were about $-1.3$ times $10^{-3},10^{-5},10^{-7},10^{-9}$ respectively. The
 angular momentum differences were about seven tenths as large. This tests the
 slow limit separately from accumulating a trajectory.
 
+For the revised step the corresponding differences in power are about $-2.2$
+times the same powers of ten and in angular momentum about $-1.67$ times those
+powers.
+
 ```python
 # Continue using compare and update.
 from math import cos, sin, tau, sqrt, fsum
@@ -661,19 +910,92 @@ def average(a, e):
         r = p / (1 + e * cos(t))
         x = [F(r), F(0)]
         v = [F(sqrt(force) * e * sin(t)), F(L / r)]
-        ans = update(compare(x, v, mass / 2, mass / 2))
+        ans = corrections(x, v, mass, F(1, 2), 1)[0]
         dt = r * r / L / orbit * tau / count
         energy.append(dt * float(ans.outward))
         torque.append(dt * float(ans.angular))
     k = 32 * float(g) * float(mass) ** 2 / (a**4 * (1 - e * e) ** 3.5)
     power = k / 400 * (1 + 73 * e * e / 24 + 37 * e**4 / 96)
     loss = k * (1 - e * e) * (1 + 7 * e * e / 8)
-    assert abs(fsum(energy) / power - 1) < 0.09 / a**2
-    assert abs(fsum(torque) / loss - 1) < 0.09 / a**2
+    assert abs(fsum(energy) / power - 1) < (0.15 if both else 0.09) / a**2
+    assert abs(fsum(torque) / loss - 1) < (0.15 if both else 0.09) / a**2
     print(a, e, fsum(energy) / power - 1, fsum(torque) / loss - 1)
 
 
 for ecc in [0.087777023, 0.6171340]:
     for radius in [8, 80, 800, 8000]:
         average(radius, ecc)
+```
+
+### Check the backward turn
+
+Use ordinary Cartesian coordinates on the conservative orbit for this separate
+calculation. At 32,768 steps per nominal period the leading estimate agrees with
+the accumulated turn to better than one part in a million at both
+eccentricities. The estimate uses the
+[same tick convention](../strength/source_strength.md#an-attempt-to-set-the-coefficient-to-one)
+as the strength calculation.
+
+```python
+from math import atan2, hypot, sqrt, fsum, tau
+
+
+def backward(n, e):
+    # Unit semimajor axis. n steps per unperturbed period.
+    nu = tau / n
+    M = nu**2
+    x, y = 1 - e, 0
+    v, w = 0, nu * sqrt((1 + e) / (1 - e))
+    answer = []
+    for _ in range(n):
+        r = hypot(x, y)
+        d = hypot(x + v, y + w)
+        s = d
+        for _ in range(12):
+            b = 2 * M / (r * s * (r + s))
+            a = sqrt(1 + b)
+            s = d / a
+        X, Y = (x + v) / a, (y + w) / a
+        u = b / (a + 1)
+        # Use a-1 from the squared rate to avoid cancellation.
+        V, W = v - u * (x + X), w - u * (y + Y)
+        sine = x * Y - y * X
+        cosine = x * X + y * Y
+        answer.append(-2 * atan2(u * sine, (a + 1) * (r * s + cosine)))
+        x, y, v, w = X, Y, V, W
+    L = x * w - y * v
+    radius = hypot(x, y)
+    angle = atan2(-v * L / M - y / radius, w * L / M - x / radius)
+    assert abs(angle - fsum(answer)) < 3e-11
+    return fsum(answer) / tau
+
+
+def leading(nu, e):
+    return -((nu / 2) ** 2) * (1 + 1.5 * e**2) / (1 - e**2) ** 3
+
+
+for ecc in [0.087777023, 0.617134]:
+    for n in [128, 512, 2048, 8192, 32768]:
+        z = backward(n, ecc)
+        print(ecc, n, z, z / leading(tau / n, ecc) - 1)
+
+period = 0.1022515592973 * 86400
+nu = tau / period
+e = 0.087777023
+q = 1.0714
+
+
+def forward(q):
+    return 1296000 * 3 * (nu * 1.415028603 * (1 + q) / 0.999936) ** 2 / (1 - e**2)
+
+
+print(
+    "turn, ratio error, measured",
+    forward(q),
+    forward(q + 0.0011) - forward(q),
+    0.1022515592973 * 16.899323 * 3600 / 365.25,
+)
+for h in [1, 0.3, 0.1, 5.391247e-44]:
+    print(h, 1296000 * leading(nu * h, e))
+print("direct at 1 second", 1296000 * backward(round(period), e))
 ```

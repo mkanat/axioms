@@ -513,6 +513,10 @@ a tick.
 
 ## What comes back to the orbit?
 
+Here is our first step for the pair. We later
+[changed the step](#where-did-the-angular-momentum-go) after comparing what it
+removes with what the wave carries.
+
 For two bodies passing one another slowly, we have a way to resolve a turn over
 many marks. Start with the inward pull already proposed. At each mark compute
 how the pair is changing shape. Use that to calculate both the **wave leaving**
@@ -639,6 +643,76 @@ during an electron collision. The
 [spectrum above](#let-the-pair-pay-for-each-emission) predicts a distribution of
 outgoing energies. We also need the corrections in a
 [rapid inspiral](../early_orbits/two_doublings.md).
+
+## Where did the angular momentum go?
+
+The wave carries away energy. It can carry away some of the turn too. We can now
+calculate that second amount from the
+[record left in the wave](../paths/before_a_reply.md#what-can-one-new-mark-add).
+Rotate a copy by a very small angle and see how its phase differs from the
+original. Use the rate of change of phase under a rotation to get angular
+momentum, just as we use the rate under a displacement to get momentum. This
+adds a physical assumption.
+
+We found a problem in the earlier step. Look at the two ends of a turn.
+
+![Two ends of a chord each have a sideways displacement of one half. Their midpoint has none.](../figures/two_ends.svg)
+
+The earlier motion Rule put the push at the midpoint. The two sideways
+displacements cancel there. In the wave calculation both displacements were
+squared **before** averaging. They contribute equally. If the pair turns by
+$\alpha$ on a circle, a fraction $\tan^2(\alpha/2)$ of the angular momentum the
+old step removes from the orbit is missing from the wave. This fraction goes to
+zero for a short enough step.
+
+### Keep both squares
+
+Here is a replacement to try. Write the same $T$ as above for the calculated
+change of shape over six trial positions. Put $W=gT$. Split this table in the
+orbital plane into a common part $h/2$ on each axis and a remainder $D$ with
+trace zero. In that plane $D^2=d^2 I$. From the positions $x,y$ at the two ends
+of the step and their lengths $r,s$, require
+
+$$
+\boxed{
+a^2=1+\frac{2M}{rs(r+s)}+h+d^2,\quad
+a y=x+v-Dx,\quad w=y-Dy-a x .
+}
+$$
+
+Why this form? Try linking the two ends by the same linear calculation in either
+direction when the table and distances are supplied. Require the angular
+momentum taken from the pair to agree with the two squared shapes. That fixes
+the part that acts differently along different axes. Requiring the correct work
+fixes the rest.
+[The calculation](../checks/reaction.md#use-the-shapes-at-both-ends) shows
+exactly which choices this argument uses.
+
+First take $W=0$ for the five trial moves as before. Then use their $W$ for the
+actual step. Taking lengths in the middle equation gives a single increasing
+equation for $s$. Once we know $s$ we have both $y$ and $w$. If nothing pulls,
+$y=x+v$ and $w=v$.
+
+The two balances for a supplied $W$ are exact. The prediction of the outgoing
+wave from the trials is still a first-order approximation in the reaction. In
+the [1,006-step example](../checks/reaction.md#follow-the-pair) the revised
+calculation leaves less than four parts in ten million of either outgoing amount
+unaccounted for.
+
+### Could we see the difference?
+
+The conservative part of the new step slowly turns an ellipse **backward**. It
+can't explain the measured forward turn by itself. For the
+[Double Pulsar](../early_orbits/orbit_and_shape.md#two-more-checks) our leading
+forward estimate was 17.029 arcseconds per orbit against 17.031 measured. The
+uncertainty from the size ratio of the two orbits alone was 0.018 arcseconds.
+
+If we add the
+[extra backward turn](../checks/reaction.md#how-far-does-the-ellipse-turn-in-one-step),
+a one-second tick would take away another 0.170 arcseconds. A Planck tick would
+take away about $5\times10^{-88}$ arcseconds. These numbers estimate what the
+timing could distinguish. We haven't refitted the pulse arrivals with the new
+step or accounted for all the other corrections to the orbit.
 
 [Derivation and checks](../checks/reaction.md) ·
 [Source comparisons](../verification.md#loss-over-a-resolved-turn)

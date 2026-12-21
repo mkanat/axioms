@@ -115,8 +115,10 @@ still needs a prediction of the beam's vibration.
    we can also follow the exchange through the arrivals and calculate the
    [interference in the outgoing waves](waves/wave_power.md#when-two-turns-send-out-waves).
    We can now
-   [follow one slow orbit step by step](waves/wave_power.md#what-comes-back-to-the-orbit)
-   to leading order in the loss. The
+   [use the two ends of a step](waves/wave_power.md#where-did-the-angular-momentum-go)
+   to match the energy and angular momentum in the
+   [outgoing record](paths/before_a_reply.md#what-can-one-new-mark-add) to
+   leading order in the loss. The
    [one-mark trial](waves/wave_power.md#can-a-whole-turn-take-one-tick) gives
    too much radiation in the Sun.
    [One quantum per emission](waves/wave_power.md#let-the-pair-pay-for-each-emission)

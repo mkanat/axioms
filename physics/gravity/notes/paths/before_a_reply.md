@@ -343,5 +343,13 @@ comes from the particular finite differences we chose. With the same phase
 response a noisier record is possible. Changing how we calculate the wave at
 each mark could change the least loss too.
 
+There is a second way to get the same answer **when the shape starts and ends at
+rest**. Let each wave mode carry positive energy and rotate its amplitude using
+the midpoint of two consecutive values. Give it the
+[energy lost by the orbit](../checks/wave_records.md#can-the-energy-fix-the-record).
+This fixes the loss without any instruction to minimize it. In return we can use
+the phase to
+[check the orbit's angular momentum](../waves/wave_power.md#where-did-the-angular-momentum-go).
+
 [Derivation and finite update](../checks/wave_records.md) ·
 [Test without assuming a fringe frequency](a_fresh_copy.md#do-we-have-to-know-the-fringe-frequency)
