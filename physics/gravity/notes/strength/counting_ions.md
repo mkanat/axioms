@@ -240,3 +240,150 @@ there need be no common period. We haven't measured an electron's count.
 
 [Check the drawing](../checks/helium.py) ·
 [Check the difference and the interval argument](../checks/Repeat.lean)
+
+## How many Entities would the Sun need?
+
+Try using one count for two jobs. Give each counted Entity the same energy
+$\epsilon$ in a body at rest. Use multiples of this same increment for the
+helium signal, including its interaction with the apparatus. Now use the
+**total** $N$ of these Entities in the universe to set the strength of gravity.
+
+Keep the
+[proton and electron comparison](source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)
+but change what $N$ counts. Put
+
+$$
+G=\frac C{\sqrt N},\qquad C=\frac{\alpha\hbar c}{m_p m_e}.
+$$
+
+This used to count ordinary electrons. We're trying to count the contents of all
+the Collections instead. How big must $N$ be just to make the Sun?
+
+- The [helium test](#look-for-the-return) gives $\epsilon<h/(260\ \mathrm{s})$
+  under the signal assumptions above.
+- [Mercury's orbit](../verification.md#what-leaves-the-sun) gives the solar
+  strength $\mu_\odot\simeq1.3271\times10^{20}\ \mathrm{m^3/s^2}$. Take the Sun
+  to be weakly bound, with the usual pull per unit inertia. Its energy is about
+  $\mu_\odot c^2/G$.
+
+Even giving every one of the $N$ Entities to the Sun, we get
+
+$$
+\frac{\mu_\odot c^2}{G}\le N\epsilon
+<\frac{C^2 h}{G^2(260\ \mathrm{s})},
+\qquad
+\boxed{G<4.90\times10^{-15}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}.}
+$$
+
+The [laboratory pull](source_strength.md#what-do-strength-measurements-tell-us)
+is over **13,000 times** this ceiling. We didn't need the size of the universe,
+a count of atoms in the Sun, or a tick duration. Even a one second lower bound
+on the return period would be enough. Using the laboratory strength, the Sun
+alone requires $P<0.020$ seconds.
+
+### Would another comparison give us room?
+
+Try the
+[mutual phase](../paths/one_pair.md#how-much-does-either-body-contribute) of two
+electrons held apart for one light crossing of their separation. We mean the
+gravitational part of the phase per crossing after the field is established. In
+radians it is $\theta=\chi b_e^2=Gm_e^2/(\hbar c)$. Try $N\theta^2=1$. This
+changes $C$ to $\hbar c/m_e^2$. The choice of two electrons and one radian is a
+new proposal. Now the Sun fits easily.
+
+If the same energy increment also applies to light, try just the microwave
+background. Assume that the
+[measured temperature](https://arxiv.org/abs/0911.1955) represents a blackbody
+throughout a distinct, nearly flat ball of radius one megaparsec. Its photons
+carry about $5.14\times10^{54}$ joules. At the laboratory strength the new Rule
+would supply $3.26\times10^{89}$ Entities in all. The photons in this ball alone
+would need over $2.01\times10^{90}$. The largest radius we could fill is about
+**0.545 megaparsecs**. This comparison assumes we can add the local energies in
+the frame of the radiation on a single present. The temperature measured here
+doesn't establish that volume.
+
+**Set aside the common energy increment in both trials** under these
+assumptions. If energy depends on the arrangement of the members of a
+Collection, we can still have a fixed count. Two states of one atom could have
+different energies while using exactly the same Entities.
+
+[Check both estimates](../checks/helium.py) ·
+[Conditions on the magnetic signal](../verification.md#looking-for-a-return)
+
+## Can we keep the count through a collision?
+
+Let an electron and a positron meet. Suppose **all** the Entities they contained
+end up in the outgoing light. Give the incoming pair a fixed total count $K>0$.
+If each photon always contains the same count $c$, allowing both two and three
+photons requires $2c=K=3c$. That can't work.
+
+Could the count vary with the energy of the photon? In the frame where the pair
+has zero total momentum, let $f(x)$ be the whole number in one photon carrying
+fraction $x$ of the incoming energy. The count must depend only on that fraction
+at this fixed total energy. How many Entities would give us enough freedom?
+
+First allow three photons of equal energy or four of equal energy. They can
+balance in a triangle or in two opposing pairs. We learn
+
+$$
+f(1/3)-f(1/4)=K/3-K/4=K/12.
+$$
+
+Divide the interval from $1/4$ to $1/3$ into $n$ equal steps of size
+$d=1/(12n)$. At each left endpoint $x$, try two ways the energy could come out.
+
+| First photon | Second  | Third   |
+| ------------ | ------- | ------- |
+| $x$          | $1/3$   | $2/3-x$ |
+| $x+d$        | $1/3-d$ | $2/3-x$ |
+
+No photon carries less than a quarter or more than $5/12$. The three lengths can
+close a triangle, so the momenta can balance. **We assume the Rule allows these
+exact outcomes.** Equating total counts and canceling the last photon gives
+
+$$
+f(x+d)-f(x)=f(1/3)-f(1/3-d).
+$$
+
+Every step adds the same whole number. Taking all $n$ steps shows that **$12n$
+must divide $K$**. Allow the lists for $n=1,\ldots,179$ at the same incoming
+count. The smallest positive count that works for all these lists is
+
+$$
+12\,\mathrm{lcm}(1,2,\ldots,179)\simeq1.5474\times10^{79}
+$$
+
+Entities. The bound is attainable. For this $K$, use $f(x)=Kx$ on the listed
+fractions. They all give whole numbers. We picked 179 to cross the
+$5.15\times10^{78}$ available in the entire universe under the
+[first comparison](#how-many-entities-would-the-sun-need) at laboratory
+strength. This argument uses no universal energy increment. For any proposed
+finite $K$, even one subdivision with $12n>K$ would be too much if all its
+outcomes were required.
+
+### Did anyone measure those exact fractions?
+
+[OPAL](https://arxiv.org/pdf/hep-ex/0210016#page=18) selected 71 events in one
+three-photon class. It also reported three events with at least four observed
+photons. The detector can miss light. These observations establish neither that
+all of the incoming count went into those photons nor that any particular
+fraction was exact.
+
+Take just one grid of $K=12\times179^2=384{,}492$ counts as an illustration. For
+each proposed triple multiply the fractions by $K$, round down, then give the
+remaining one or two counts, if any, to the largest remainders. Give each photon
+its new fraction of the energy. Close the momentum triangle again. Over the
+whole list, the largest change is below two millionths of the incoming energy
+and the largest change of opening angle is below $0.001$ degree. Compare
+[OPAL's detector scales](../verification.md#the-cost-of-one-turn) of about 2% in
+energy and $0.2$ degree in polar angle for beam-energy photons in the central
+detector. The angles are different quantities. This is a resolution check,
+without a model of event rates or a detector fit.
+
+So even the much smaller count can give very similar readings. A Rule could also
+allow photons with the same measured energy to contain different numbers of
+Entities. We have eliminated one demand for exact subdivisions. We have no
+experimental lower bound of $10^{79}$.
+
+[Check the divisibility proof](../checks/PhotonCount.lean) ·
+[Check the rounding](../checks/photon_counts.py)

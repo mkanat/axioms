@@ -1728,7 +1728,15 @@ parsing error in the harmonic label.
   [source](https://arxiv.org/src/hep-ex/0210016v1) `pr363.tex`, lines 131–139,
   202–208 and 558–570. Center-of-mass energies and single photon resolution in
   the central calorimeter. A selection on visible energy and missing momentum
-  would require an event model for a quantitative limit.
+  would require an event model for a quantitative limit. The
+  [whole count test](strength/counting_ions.md#can-we-keep-the-count-through-a-collision)
+  uses lines 890–893 and 1080–1082 for the multiplicities. See lines 266–271 for
+  a case with a third photon inferred from the two observed. Run
+  [the rounding check](checks/photon_counts.py) with Python 3.12 or newer. From
+  `space/lean/ReasonSpace` run
+  `lake env lean ../../../physics/gravity/notes/checks/PhotonCount.lean` to
+  check the divisibility argument. The lists of allowed fractions are
+  hypotheses.
 - [Steane](https://doi.org/10.1103/PhysRevD.109.063032), Eq. (8) and
   [source](https://arxiv.org/src/2309.06972v2) `solargw_v6.tex`, lines 506–526.
   The cutoff in that comparison must be low. The extension to a whole jump in
@@ -2000,6 +2008,16 @@ propagation Rule.
 The Genova lookup found INSPIRE-HEP, Crossref and PubMed records. DataCite and
 Scholar gave no record. Vissani had INSPIRE-HEP, Crossref, DataCite and arXiv
 records. Scholar gave no record. The other papers were checked above.
+
+The
+[count for the Sun](strength/counting_ions.md#how-many-entities-would-the-sun-need)
+uses this same value of $\mu$. It needs no estimate of solar losses. For the
+second comparison use the
+[microwave temperature](#light-elements-and-laboratory-gravity) and
+$u=\pi^2(k_BT)^4/[15(\hbar c)^3]$. Both calculations in
+[the script](checks/helium.py) use the [return test](#looking-for-a-return). For
+comparisons after deriving the limits, take
+[the NIST strength](strength/source_strength.md#what-do-strength-measurements-tell-us).
 
 ## An outgoing flash
 

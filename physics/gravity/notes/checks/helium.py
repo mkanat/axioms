@@ -9,7 +9,7 @@ import sys
 import zlib
 from hashlib import sha256
 from itertools import pairwise
-from math import pi, sqrt
+from math import isclose, pi, sqrt
 from pathlib import Path
 
 DIGEST = "e36cfdc27ce29c9ae0c54cdf995cca973018fc04a09dd8bf25eb1b21a44ec1b4"
@@ -128,6 +128,38 @@ def sizes() -> None:
         )
 
 
+def inventories() -> None:
+    """Bounds from the Sun and the microwave background, in SI units."""
+    light, h = 299792458, 6.62607015e-34
+    electron, proton = 9.1093837139e-31, 1.67262192595e-27
+    alpha, kb = 1 / 137.035999177, 1.380649e-23
+    hc = h * light / (2 * pi)
+    mu = 132712440042.2565 * 1e9
+    lab = 6.67387e-11
+    mpc = 1e6 * 149597870700 * 648000 / pi
+    energy = (4 * pi / 3) * mpc**3 * (pi**2 / 15) * (kb * 2.72548) ** 4 / hc**3
+    print("Joules in photons, minimum count", energy, energy * END / h)
+    for coefficient in (alpha * hc / (electron * proton), hc / electron**2):
+        ceiling = coefficient**2 * h / (mu * light**2 * END)
+        count = (coefficient / lab) ** 2
+        sun = mu * light**2 / lab
+        if not isclose(ceiling / lab, count * h / (sun * END)):
+            raise ArithmeticError("Inconsistent solar limit")
+        print("Required count at lab G", count)
+        print(
+            "Solar ceiling, lab/ceiling, solar period ceiling",
+            ceiling,
+            lab / ceiling,
+            count * h / sun,
+        )
+        print(
+            "Microwave ceiling, radius in Mpc",
+            coefficient * sqrt(h / (END * energy)),
+            (count * h / (energy * END)) ** (1 / 3),
+        )
+
+
 if __name__ == "__main__":
     verify(trace(Path(sys.argv[1])))
     sizes()
+    inventories()

@@ -690,4 +690,11 @@ the reactions with a changing strength.
 
 [Reproduce both counts](../checks/abundances.md#two-electron-tests)
 
+**Could we count the Entities inside the electrons instead?** If the same count
+also sets an energy increment, even
+[the Sun alone](counting_ions.md#how-many-entities-would-the-sun-need) would
+take more Entities than the proposed total. We can also
+[test an exact transfer to light](counting_ions.md#can-we-keep-the-count-through-a-collision)
+when an electron meets a positron.
+
 [Calculations](../checks/field_tests.py) · [Source checks](../verification.md)

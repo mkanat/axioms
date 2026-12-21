@@ -48,6 +48,12 @@ the count could also set a phase increment on every tick.
 first ruler and the time ruler have the same gap. None of these arguments
 requires atoms to have identical counts.
 
+[The Sun and the helium signal](counting_ions.md#how-many-entities-would-the-sun-need)
+test whether the same count can set both gravity and an energy increment.
+[An electron and a positron](counting_ions.md#can-we-keep-the-count-through-a-collision)
+show how a very small change in the permitted photon energies can make an
+enormous difference to a whole count.
+
 For a source that can heat up, contract or radiate, see
 [what counts inside a star](bound_sources.md). For the proposed relation between
 phase and gravitational strength, see
