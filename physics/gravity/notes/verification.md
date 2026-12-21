@@ -492,6 +492,71 @@ Rubin, Popovic and Riess. We verified the first authors and identified the
 collaborations where applicable. We haven't independently confirmed each member
 of these lists.
 
+## Plane waves and flashes
+
+[The example](wave_at_a_mark.md) · [The calculation](pulse_calculation.md) ·
+[Exact checks](checks/pulses.md) · [BibTeX](references.bib)
+
+- [Harte](https://arxiv.org/abs/1502.03658), `NonlinearWavesFin2.tex`, lines
+  129, 152–173, 193 and 275–280. Transverse transport, fixed labels and the
+  light condition. We use $u=n-z$, $v=n+z$, giving $-du\,dv$ in place of
+  $-2du\,dv$.
+- [Lecke, Steinbauer and Švarc](https://arxiv.org/abs/1310.1322),
+  `1310.1322.tex`, lines 64–69 and 210–224. Geodesic matching in continuous
+  coordinates. The online date is December 2013, with the volume dated 2014.
+- [Steinbauer](https://arxiv.org/abs/1811.10940), `memory-revision-arxiv.tex`,
+  lines 860–873. The probes remain at fixed Rosen positions. We describe the
+  change of measured separations and avoid extending the example to an isolated
+  source at large distance.
+
+For each identifier the metadata searches were INSPIRE-HEP, Scholar, Crossref,
+DataCite and arXiv. Scholar returned no usable record. The others answered.
+Paperclip supplied the numbered texts. The submitted LaTeX sources, the IOP PDF
+for Steinbauer and arXiv PDFs for the other two sufficed. No further full-text
+searches were needed. We checked the titles and bylines against the sources,
+retained the caron in Švarc, excluded a title footnote mark and restored the
+period after Harte's middle initial.
+
+## Three recordings of GW170817
+
+[Detector comparison](three_receivers.md) ·
+[Calculations and data](checks/polarization.md) · [Full entries](references.bib)
+
+| Source                                                       | Location and use                                                                                                                                                       |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Coulter et al.](https://arxiv.org/abs/1710.05452)           | `scifile.tex`, line 182. Right ascension and declination. A search excerpt showed 55.343 arcseconds where both the source and its PDF give 53.343. We used the latter. |
+| [Abbott et al., discovery](https://arxiv.org/abs/1710.05832) | `content.lines`, lines 24 and 44. Subtraction and the calibration scales. The submission is PDF only.                                                                  |
+| [Abbott et al., tests](https://arxiv.org/abs/1811.00364)     | `main_PRL_Resub2.tex`, lines 348–380. Fixed position and comparisons of pure polarizations. The earlier phase-test entry covers this same paper.                       |
+| [Pang et al.](https://arxiv.org/abs/2003.07375)              | `main.tex`, lines 283–299. Projection and residual. We test a single matched chirp component of the residual.                                                          |
+| [Svidzinsky and Hilborn](https://arxiv.org/abs/1804.03520)   | `v15arx.tex`, lines 584–604, 637–664, 691–702 and 964–997. Band choice, claimed amplitude ratio and alternative interpretation.                                        |
+
+The [data release](https://gwosc.org/events/GW170817/) gives the file names,
+limits on the usable strain and glitch window. We checked the versions against
+the [event records](https://gwosc.org/eventapi/json/event/GW170817/v2/). An
+attempted catalog path under `LOSC_Event1` returned a 404. The event paths
+worked for versions 1, 2 and 3. We use 1 and 2. We checked the
+[noise-subtracted release](https://dcc.ligo.org/LIGO-P1700349/public) and
+[alternate frames](https://dcc.ligo.org/LIGO-T1700406/public). Detector data and
+a check of the response come from
+[LALSuite](https://lscsoft.docs.ligo.org/lalsuite/dev/lal/group___det_response__h.html).
+The figure uses the 95th percentile, maximum and event values printed by the
+script. The 1,292 earlier scores are overlapping comparisons.
+
+We reused the verification record for the earlier tests paper. For the four new
+papers the metadata searches were INSPIRE-HEP, Scholar, Crossref, DataCite and
+arXiv, then PubMed for Coulter and the discovery paper. Scholar returned no
+usable record. The arXiv metadata query was also silent for Coulter, Pang and
+Svidzinsky. The other lookups answered. Paperclip returned numbered text for all
+four. The arXiv submission files worked, including the discovery paper's PDF in
+place of LaTeX. The Springer PDF endpoint for Svidzinsky returned HTML. We used
+the arXiv PDF and verified the intervals against the LaTeX. No other full-text
+searches were needed.
+
+We proofread the titles and bylines. We protected the name Swope Supernova
+Survey 2017a and checked the surname Van Den Broeck. We used the first author
+and the two collaborations for the discovery paper as given on its first page.
+We didn't verify the entire collaboration roster.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

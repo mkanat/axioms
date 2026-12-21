@@ -14,6 +14,11 @@
 [What if the two stars change shape?](notes/deforming_stars.md) ·
 [Can the low notes of a merger predict the high notes?](notes/merger_and_speed.md)
 
+### Waves
+
+[A wave that arrives at one mark](notes/wave_at_a_mark.md) ·
+[Can three receivers hear just two changes?](notes/three_receivers.md)
+
 ### Galaxies and the expanding universe
 
 [Can we fix a galaxy by making gravity stronger?](notes/galaxies.md) ·

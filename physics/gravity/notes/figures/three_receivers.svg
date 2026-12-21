@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">GW170817. How much signal was left?</title>
+  <desc id="description">The tensor cancellation score 0.90 is typical of earlier data. The vector and scalar scores 9.05 and 10.30 exceed all 1,292 earlier measurements.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="26" y="31" class="heading" text-anchor="start">GW170817    •    How much of the chirp was left?</text>
+  <path d="M28 59H63" stroke="#b7d6ef" stroke-width="11" fill="none"/>
+  <text x="71" y="64" text-anchor="start">Earlier 95th percentile</text>
+  <path d="M270 53V65" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <text x="283" y="64" text-anchor="start">Earlier maximum</text>
+  <path d="M469.0 59.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="469.0" cy="59.0" r="6" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="485" y="64" class="gold" text-anchor="start">At the merger</text>
+  <path d="M125 87V322" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <text x="125" y="345" text-anchor="middle">0</text>
+  <path d="M217 87V322" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <text x="217" y="345" text-anchor="middle">2</text>
+  <path d="M309 87V322" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <text x="309" y="345" text-anchor="middle">4</text>
+  <path d="M401 87V322" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <text x="401" y="345" text-anchor="middle">6</text>
+  <path d="M493 87V322" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <text x="493" y="345" text-anchor="middle">8</text>
+  <path d="M585 87V322" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <text x="585" y="345" text-anchor="middle">10</text>
+  <text x="26" y="130" class="bold" text-anchor="start">Tensor</text>
+  <path d="M125 125H631" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <path d="M125 125H234.49" stroke="#b7d6ef" stroke-width="17" fill="none"/>
+  <path d="M234.49 125H285.31m0 -8v16" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <text x="294.315" y="130" class="blue" text-anchor="start">3.49</text>
+  <path d="M166.4 125.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="166.4" cy="125.0" r="7" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="166.422" y="109" class="gold" text-anchor="middle">0.90</text>
+  <text x="26" y="210" class="bold" text-anchor="start">Vector</text>
+  <path d="M125 205H631" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <path d="M125 205H239.72" stroke="#b7d6ef" stroke-width="17" fill="none"/>
+  <path d="M239.72 205H305.48m0 -8v16" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <text x="314.485" y="210" class="blue" text-anchor="start">3.92</text>
+  <path d="M541.3 205.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="541.3" cy="205.0" r="7" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="541.327" y="189" class="gold" text-anchor="middle">9.05</text>
+  <text x="26" y="290" class="bold" text-anchor="start">Scalar</text>
+  <path d="M125 285H631" stroke="#dce6ee" stroke-width="1" fill="none"/>
+  <path d="M125 285H238.29" stroke="#b7d6ef" stroke-width="17" fill="none"/>
+  <path d="M238.29 285H292.30m0 -8v16" stroke="#215c9d" stroke-width="2" fill="none"/>
+  <text x="301.302" y="290" class="blue" text-anchor="start">3.64</text>
+  <path d="M598.8 285.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="598.8" cy="285.0" r="7" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="598.83" y="269" class="gold" text-anchor="middle">10.30</text>
+  <text x="373" y="377" class="bold" text-anchor="middle">Signal score after cancellation</text>
+</svg>
