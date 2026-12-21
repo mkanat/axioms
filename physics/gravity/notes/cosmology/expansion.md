@@ -218,6 +218,128 @@ reported $0.2975\pm0.0086$. The fourth row is more interesting for prediction.
 It uses an estimate of the matter fraction obtained elsewhere.
 [What happens when we carry over the scale as well?](two_distances.md)
 
+## Could the expansion set the strength at each present?
+
+Try to calculate gravity from the size of an electron ruler and the expansion
+rate.
+[Hutchison's proposal for today](../strength/source_strength.md#could-an-electron-and-the-expansion-rate-give-us-the-strength)
+would give $G=B H_0$ with $B=\pi c^2 r_e^3/(2\hbar)$. Now make **our own**
+proposal. At every new mark use the expansion rate at that mark.
+
+$$
+G=B H.
+$$
+
+The same strength that pulls on a planet should affect the expansion. We have to
+let the expansion change in response. We can test the result without knowing
+$B$, the mass of any galaxy or the length of the survey ruler.
+
+### Squeeze a box
+
+Follow a box that expands with the galaxies. Look back to when the same box was
+smaller. Let $x=(1+z)^3$ count how many such smaller boxes would fill its
+present volume. Write $u$ for energy per volume. For cold matter the box has
+kept the same energy. Doubling $x$ doubles $u$. Light does more. Each photon
+also had more energy in the smaller box.
+
+Use the
+[difference between two launches](#what-if-the-observer-compares-two-launches)
+in flat space. Allow the part common to both launches to adjust as required by
+conservation. With $p$ the pressure and $H>0$,
+
+$$
+\dot H=-\frac{4\pi G}{c^2}(u+p),\qquad
+\dot u=-3H(u+p),\qquad
+\frac{dH}{dx}=\frac{4\pi}{3c^2}\frac{G}{H}\frac{du}{dx}.
+$$
+
+For $G=BH$ this gives
+
+$$
+\boxed{H=H_*+\frac{4\pi B}{3c^2}u.}
+$$
+
+The integration constant $H_*$ can have either sign. With constant strength it
+was **the square** of the rate that grew linearly with density. With this Rule
+it is the rate itself. We get the same change by
+[comparing two finite boxes](../checks/distances.md#compare-two-finite-boxes).
+
+Assume $u+p\ge0$ and that pressure never goes down as we squeeze the box. This
+includes [any mixture of freely moving populations](hidden_speeds.md) from cold
+matter to light. Then $u$ increases or stays constant and its slope cannot
+decrease. Indeed $x u'=u+p$ gives $x u''=p'$ with primes taken in $x$. **The
+graph of $H$ against $x$ must bend upward or stay straight.**
+
+### Three readings
+
+Measure distances in copies of $r_d$. Put $d=D_H/r_d$, $V=D_V/r_d$ and
+$F=1/d=H r_d/c$. Use three entries in the
+[survey](../checks/distances.md#test-a-strength-that-follows-the-expansion).
+
+| Redshift |    Reading | Quoted error |
+| -------: | ---------: | -----------: |
+|    0.295 |  $V=7.942$ |        0.076 |
+|    0.934 | $d=17.641$ |        0.201 |
+|    2.330 |  $d=8.632$ |        0.101 |
+
+The nearest measurement gives a lower bound on $d_0$, the value today. Both
+$d(0.295)$ and the average of $d$ from here to that group are at most $d_0$. The
+formula for $V$ gives $d_0\ge 7.942/0.295=26.92$.
+
+Now join the two farther measurements of $F$ by a straight line. Extend it back
+to $x=1$ today. To bend upward, the graph has to start **on or above** that
+extension. Use subscripts 0, 1 and 2 for today, redshift 0.934 and redshift
+2.330. Put $r=(x_1-1)/(x_2-x_1)$. Then
+
+$$
+F_0\ge F_1-r(F_2-F_1)=0.04426,
+\qquad d_0\le22.59.
+$$
+
+That permits at most **6.66** copies of the ruler for the nearest volume
+distance. DESI reports **7.94**.
+
+![The nearest volume distance is at least 7.64 even after shifting all readings by four errors. The other two allow at most 7.36.](../figures/rate_limit.svg)
+
+_Each row moves all three readings in whichever direction helps the Rule. The
+bars show the upper and lower bounds. This check needs no independence between
+the errors._
+
+The same problem arises if $G/H$ increases into the past. We can say how much it
+needs to fall **on average**. Average $G/H$ over each interval, weighting by the
+increase in $u$. Since the second interval gains at least as much $u$ per unit
+$x$ as the first,
+
+$$
+\frac{\langle G/H\rangle_{\mathrm{far}}}
+{\langle G/H\rangle_{\mathrm{near}}}
+\le r\,\frac{F_2-F_1}{F_1-F_0}
+\le 0.636.
+$$
+
+The intervals meet at redshift 0.934. The last number uses the central readings.
+It becomes 0.907 at four errors. This constrains how a proposed strength can
+change. Multiplying every strength by the same number leaves the ratio alone.
+
+### Can curvature save the Rule?
+
+Curvature can change both the expansion and the angle subtended by the survey
+ruler. We
+[allowed both effects](../checks/distances.md#allow-either-sign-of-curvature).
+Keep the transverse distance at 0.510 and the radial distance at 2.330. In
+closed or flat space, and even with some open curvature, the radial distance at
+0.934 comes out too large. Bend space farther in the open direction and the
+transverse distance at 2.330 becomes too large instead. At the most extreme open
+curvatures the radial distance at 0.934 is too short. There is **no curvature**
+for which all four lie within four quoted errors each.
+
+This uses the survey's compressed measurements at their effective redshifts, one
+comoving ruler, stable local standards and the light propagation assumed here.
+We haven't repeated the survey analysis for changes inside a redshift bin. Four
+errors per reading is a tolerance check. It doesn't give the significance of a
+discovery. We drop this extension of the Rule. A relation restricted to one
+epoch makes no such prediction.
+
 ## Could positive curvature hide the effect?
 
 Here we use the field equations, unlike the flat distance comparison. Assume

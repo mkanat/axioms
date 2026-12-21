@@ -253,6 +253,288 @@ for p in (0, 0.2, 1.0, 1.8, 10):
     assert np.allclose(x, direct, rtol=1e-11, atol=1e-12)
 ```
 
+## Compare two finite boxes
+
+We want to test
+[strength proportional to expansion rate](../cosmology/expansion.md#could-the-expansion-set-the-strength-at-each-present).
+For the flat case we can get the change in rate without a derivative.
+
+Take two records of a box, with expansion rates $a<b$. Use $G=BH$. If the rate
+changed, which strength should go in the difference of squared rates? Try
+$B W(a,b)$ with $a\le W\le b$. Write $\mu=8\pi B/(3c^2)$ and propose
+
+$$
+D(a,b)=\frac{b^2-a^2}{W(a,b)}=\mu(u_b-u_a).
+$$
+
+Assume the same calculation works on any subdivision and a change of units just
+rescales $W$. These are additions to the axioms. They imply
+
+$$
+D(a,c)=D(a,b)+D(b,c),\qquad D(ka,kb)=kD(a,b).
+$$
+
+Split the comparison from $a$ to $2b$ first at $b$ and then at $2a$. For
+$J=D(1,2)$ the two answers give
+
+$$
+D(a,b)+bJ=aJ+2D(a,b),\qquad D(a,b)=(b-a)J.
+$$
+
+The bounds on $W$ require $aJ\le a+b\le bJ$ for every positive pair $a<b$. If
+$J>2$ use the pair $(1,J/2)$. If $0<J<2$ use $(J/2,1)$. Each violates one of the
+bounds. We must use $J=2$, or $W=(a+b)/2$. This fixes the factor of two with
+finitely many comparisons. It works in either direction by reversing the two
+records. Now $b-a=\mu(u_b-u_a)/2$.
+
+Measure volumes in units of the box today. Take two volumes $1/x_i>1/x_j$. If
+the smaller box contains extra energy equal to the work of compression, the mean
+pressure $P$ between them obeys
+
+$$
+\frac{u_j}{x_j}-\frac{u_i}{x_i}
+=P\left(\frac{1}{x_i}-\frac{1}{x_j}\right),\qquad
+\frac{u_j-u_i}{x_j-x_i}
+=\frac{u_i+P}{x_i}=\frac{u_j+P}{x_j}.
+$$
+
+For adjacent intervals use their common endpoint. An increase in mean pressure
+can only increase the slope of density and hence of the rate. The same slope
+argument works for increases by successively larger nonnegative factors per unit
+density if density is nondecreasing.
+
+[ExpansionRate.lean](ExpansionRate.lean) checks the finite identities, including
+the two comparisons for $J$. It also checks the algebra for the curvature
+comparison below. It assumes the equations and leaves the calculus, observations
+and numerical bounds to the separate arguments here.
+
+```sh
+cd space/lean/ReasonSpace
+lake env lean ../../../physics/gravity/notes/checks/ExpansionRate.lean
+```
+
+## Test a strength that follows the expansion
+
+In the smooth model, using a varying strength in a field equation with a
+**fixed** constant term and conserved matter would
+[force the strength to be constant](../cosmology/distance_bound.md#why-not-just-turn-up-the-strength-early).
+Use only
+[launch differences](../cosmology/expansion.md#what-if-the-observer-compares-two-launches).
+For a homogeneous fluid the remaining multiple of the metric can adjust. For
+example, writing $\mathcal G_{\mu\nu}+\lambda g_{\mu\nu}=(8\pi G/c^4)T_{\mu\nu}$
+with $\mathcal G$ the Einstein tensor gives $\dot\lambda=-(8\pi/c^4)u\dot G$ by
+conservation. The integration constant is free.
+
+That freedom is limited. For example, take pressureless matter at rest in
+synchronous coordinates on a connected region. In these coordinates conservation
+also requires $\partial_i\lambda=(8\pi/c^4)T^\mu{}_i\partial_\mu G=0$. If $G$ is
+the same function of the present everywhere, the equation for $\dot\lambda$ must
+now give the same answer at two locations with different densities. This forces
+$\dot G=0$ whenever the densities differ. A changing common strength needs more
+physics to cover even this clumped example.
+
+The [three readings](../cosmology/expansion.md#three-readings) need only the
+previously loaded DESI files. The lower bound on the volume distance is weakest
+with that measurement shifted down. For the upper bound shift the middle radial
+reading up and the last down. These choices also maximize the upper bound on the
+ratio of the two means of $G/H$. The last lines prepare a separate four-reading
+check. We round those intervals outward.
+
+```python
+i, j, k = 0, h[2], h[-1]
+assert (z[i], z[j], z[k]) == (0.295, 0.934, 2.33)
+X = (1 + z) ** 3
+r = (X[j] - 1) / (X[k] - X[j])
+for nerr in [0, 1, 2, 3, 4]:
+    a, b, c = obs[[i, j, k]] + sigma[[i, j, k]] * [-nerr, nerr, -nerr]
+    today = (1 + r) / b - r / c
+    ratio = r * (1 / c - 1 / b) / (1 / b - z[i] / a)
+    assert today > z[i] / a and 1 / b > z[i] / a
+    print(
+        nerr,
+        "volume, limit, scale required, allowed, slope ratio",
+        np.round([a, z[i] / today, a / z[i], 1 / today, ratio], 6),
+    )
+
+# The separate test allowing spatial curvature needs four measurements.
+test = np.array([m[0], j, k, m[-1]])
+assert np.all(z[test] == [0.51, 0.934, 2.33, 2.33])
+low = (obs - 4 * sigma)[test]
+high = (obs + 4 * sigma)[test]
+print("four bounds", low, high)
+assert low[0] > 12.914 and low[1] > 16.837 and high[1] < 18.446
+assert low[2] > 8.227 and high[3] < 41.116
+```
+
+## Allow either sign of curvature
+
+Write $t=1+z$, $x=t^3$, $C=-K r_d^2$, $F=H r_d/c$ and $d=1/F$. Positive $C$
+means open space. With spatial curvature $K$, the difference of launches gives
+$\dot H-Kc^2/a^2=-4\pi G(u+p)/c^2$. Using $\dot x=-3Hx$ gives
+
+$$
+F'=L(x)+\frac{C}{3t F},\qquad
+L(x)=\frac{4\pi r_d}{3c^3}\frac{G}{H}u'(x).
+$$
+
+Primes differentiate in $x$. We need only $F>0$ and $L$ nonnegative and
+nondecreasing. This covers $G=BH$ with the assumptions about pressure. Let
+$y(z)=\int_0^z d(s)\,ds$. The transverse measurement $M=D_M/r_d$ is $S_C(y)$,
+where
+
+$$
+S_C(y)=
+\begin{cases}
+\sinh(\sqrt C\,y)/\sqrt C & C>0,\\
+y & C=0,\\
+|\sin(\sqrt{-C}\,y)|/\sqrt{-C} & C<0.
+\end{cases}
+$$
+
+### Compare a whole interval of curvatures at once
+
+Choose $C_+\ge\max(C,0)$ and a positive comparison curve $R$ satisfying
+$R'=\ell+C_+/(3tR)$ with constant $\ell\ge0$. We use the following fact.
+
+**If $d$ is above $1/R$ at two redshifts it stays above it in between.**
+
+To see this, put $\delta=F-R$. Subtract the two equations.
+
+$$
+\delta'+\frac{C}{3tFR}\delta
+=L-\ell+\frac{C-C_+}{3tR}.
+$$
+
+The right side is nondecreasing because $tR$ increases. Multiply by the positive
+integrating factor for the left side. The weighted difference can only go down
+and then up, including the cases of going in just one direction. If it is
+negative at both ends it must be negative throughout. This proves the claim.
+
+Use the following intervals from the four-error calculation above.
+
+| Redshift | Required radial $d$ | Required transverse $M$ |
+| -------: | ------------------: | ----------------------: |
+|    0.510 |                     |         at least 12.914 |
+|    0.934 |    16.837 to 18.446 |                         |
+|    2.330 |      at least 8.227 |          at most 41.116 |
+
+For each comparison write $Y(z)=\int_0^z 1/R(s)\,ds$ using redshift as the
+integration variable. We choose $R$ to give $S_{C_+}(Y(0.510))<12.914$ and
+$1/R(2.330)<8.227$. Because $S_C(y)\le S_{C_+}(y)$ and $S_{C_+}$ is increasing,
+the first condition requires $y(0.510)>Y(0.510)$. Somewhere below 0.510 the true
+$d$ must exceed $1/R$. It does so again at 2.330. Thus from 0.510 to 2.330 both
+$d>1/R$ and $y>Y$.
+
+There are three ways to finish.
+
+1. For **all $C\le0.000172$** the first comparison has $1/R(0.934)>18.449$, too
+   high.
+2. For each remaining range $0<C_-\le C\le C_+$ up to $0.0013$ we choose the
+   curve so that $S_{C_-}(Y(2.330))>41.120$. The transverse distance must be
+   even larger, since $S_C$ increases in both arguments here.
+3. For **$C\ge0.0013$** the equation itself gives $F^2\ge C(t^2-1)$ by
+   integrating $2FF'$ from today. At 0.934 this requires $d<16.837$.
+
+We found the comparison curves by looking for gaps in these particular data. The
+result concerns membership in a box of measurement errors. No sampling
+probability is assigned to the search.
+
+### Check the numerical inequalities
+
+Each row in `cases` specifies $C_+$, $R(0)$ and $\ell$. The first range has no
+lower limit. Later ranges start at the previous upper limit. These numbers
+choose test curves and are absent from the proposed Rule.
+
+Across a step in redshift let $A=\ell\Delta x$ and $B=C_+\Delta(t^2)/2$. The
+increase in $R$ is bounded by $A+B/R_{\mathrm{end}}$ from below and
+$A+B/R_{\mathrm{start}}$ from above. We can use the upper bound on the next
+value immediately in the lower bound. Similarly use the two ends for $1/R$ to
+bound $Y$. Round outward with integers after every operation. For $C\ge0$ write
+$S_C(y)=y\sum_{i\ge0}(Cy^2)^i/(2i+1)!$. After nine terms the remainder is less
+than twice the first omitted term for $Cy^2<4$. Floats are used only to display
+the bounds in this block.
+
+```python
+from fractions import Fraction as Q
+from math import factorial
+
+# A row lists the upper curvature in units of 10^-7, R(0)
+# in 10^-8, and the constant part of its slope in 10^-9.
+cases = [
+    (1720, 3635839, 2007581),
+    (1737, 3634684, 2003997),
+    (1763, 3633629, 1998981),
+    (1804, 3631926, 1991054),
+    (1867, 3629358, 1978927),
+    (1965, 3625322, 1960088),
+    (2117, 3619066, 1930995),
+    (2352, 3609395, 1886309),
+    (2717, 3594274, 1817516),
+    (3282, 3570819, 1712563),
+    (4158, 3534189, 1553185),
+    (5516, 3476985, 1313522),
+    (7621, 3387627, 957644),
+    (10884, 3248300, 437240),
+    (13000, 3233576, 182089),
+]
+
+
+def transverse(y, C, upper):
+    # For C>=0 the power series is positive.
+    u = C * y * y
+    assert 0 <= u < 4
+    total = sum(u**i / factorial(2 * i + 1) for i in range(9))
+    return y * (total + (2 * u**9 / factorial(19) if upper else 0))
+
+
+def bound(N):
+    assert N % 1000 == 0
+    scale = 10**16
+    k = N // 1000
+
+    def up(a, b):
+        return (a + b - 1) // b
+
+    prev = None
+    results = []
+    for cap, start, slope in cases:
+        C = Q(cap, 10**7)
+        # Lower and upper bounds for R and for the integral of 1/R.
+        lo = hi = start * 10**8
+        p = q = 0
+        for i in range(N, N + 2330 * k):
+            A = scale * slope * (3 * i * i + 3 * i + 1)
+            a = 10**9 * N**3
+            B = scale**2 * cap * (2 * i + 1)
+            b = 2 * 10**7 * N * N
+            new_hi = hi + up(A, a) + up(B, b * lo)
+            new_lo = lo + A // a + B // (b * new_hi)
+            p += scale**2 // (N * new_hi)
+            q += up(scale**2, N * lo)
+            lo, hi = new_lo, new_hi
+            if i + 1 == N + 510 * k:
+                near = transverse(Q(q, scale), C, True)
+            if i + 1 == N + 934 * k:
+                mid = Q(scale, hi)
+        far = Q(scale, lo)
+        assert near < Q("12.914") and far < Q("8.227")
+        if prev is None:
+            assert mid > Q("18.446")
+        else:
+            mid = transverse(Q(p, scale), prev, False)
+            assert mid > Q("41.116")
+        results.append([float(v) for v in [near, mid, far]])
+        prev = C
+    assert prev * (Q("1.934") ** 2 - 1) * Q("16.837") ** 2 > 1
+    print("steps per unit, first range", N, np.round(results[0], 6))
+    a, b, c = np.array(results[1:]).T
+    print("positive ranges", np.round([max(a), min(b), max(c)], 6))
+
+
+for N in (10000, 20000):
+    bound(N)
+```
+
 ## Planck samples
 
 Use the four base [Planck](https://arxiv.org/abs/1807.06209) chains containing

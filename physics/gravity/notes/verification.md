@@ -1554,6 +1554,17 @@ INSPIRE and DataCite and read the authors' preprint.
 [Jang et al.](https://arxiv.org/abs/2612.05933) supply its red-giant distances.
 Count this result once.
 
+The
+[test at successive marks](cosmology/expansion.md#could-the-expansion-set-the-strength-at-each-present)
+extends H1a beyond the epoch specified in Paper IV. We use the
+[same DESI DR2 files](checks/distances.md#read-the-desi-measurements) with their
+published covariance. The
+[calculation](checks/distances.md#allow-either-sign-of-curvature) uses the
+volume distance at 0.295 for the flat test only. It uses the transverse distance
+at 0.510 for the curvature test instead.
+[ExpansionRate.lean](checks/ExpansionRate.lean) checks the finite argument under
+the proposed assumptions on splitting a change and scaling the rates.
+
 For the [three-volume test](strength/source_strength.md#three-volumes), Paper IV
 line 1034 also considers replacing the present rate by the asymptotic one at a
 specified matter fraction. Our

@@ -8,6 +8,9 @@
 nuclei formed. Use it to predict the pull of tungsten on rubidium and of one
 gold sphere on another. The answer depends on how light contributes to gravity.
 
+[Can the expansion set the strength at each present?](expansion.md#could-the-expansion-set-the-strength-at-each-present)
+Four galaxy survey readings test the idea even if we let space curve.
+
 ## Test the distances
 
 [The sign of the acceleration](expansion.md) can be tested without fixing the

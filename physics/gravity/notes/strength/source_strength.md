@@ -447,13 +447,19 @@ then calls for $H_0=68.07\pm0.96$ km/s/Mpc, using the limited uncertainty
 calculation there. This combines two hypotheses. The elements alone don't give
 us a present expansion rate.
 
-**What if the Rule reapplies the equality at every mark?** In the flat matter
-plus constant background model, with stable material standards, it would give
-$\dot G/G=\dot H/H=-3\Omega_m H/2$. For a matter fraction of 0.30 that is
+**What if the Rule reapplies the equality at every mark?** Let the expansion
+respond to the changing strength. Then
+[four readings of the galaxy survey](../cosmology/expansion.md#could-the-expansion-set-the-strength-at-each-present)
+disagree with this proposal for either sign of curvature. The test allows any
+mixture of freely moving matter and light under the assumptions there. It needs
+no laboratory value of $G$.
+
+We can also check the change the Rule would require **if we imposed** the usual
+flat matter plus constant expansion history. With stable material standards it
+gives $\dot G/G=\dot H/H=-3\Omega_m H/2$. For a matter fraction of 0.30 that is
 $-3.16\times10^{-11}$ per year. The
 [planetary comparison](#could-the-rest-of-the-universe-set-the-strength) allows
-a decrease of about $2.9\times10^{-14}$ per year. Drop this extension of the
-Rule under those assumptions.
+a decrease of about $2.9\times10^{-14}$ per year.
 
 Hutchison restricts H1a to the present epoch and
 [discusses the difficulty of extending it](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1034).

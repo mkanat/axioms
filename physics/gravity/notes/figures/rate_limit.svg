@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="410" viewBox="0 0 864 410" role="img" aria-labelledby="title desc">
+<title id="title">How far away can the nearest group of galaxies be?</title>
+<desc id="desc">At the central readings, the maximum allowed volume distance is 6.66 survey rulers and the measured distance is 7.94. Moving all three readings four errors in the most favorable directions gives 7.36 and 7.64. The allowed and required regions remain separate.</desc>
+<rect width="864" height="410" rx="10" fill="#fff"/>
+<style>text{font-family:"Liberation Sans",sans-serif;fill:#142f45;font-size:16px}.title{font-size:22px;font-weight:bold}.sub{font-size:17px}.label{font-weight:bold;font-size:17px}.tick{fill:#405b73;font-size:15px}.num{font-weight:bold;font-size:16px}</style>
+<text class="title" x="24" y="33">How far away can the nearest group of galaxies be?</text>
+<text class="sub" x="24" y="63">Flat space with strength proportional to the expansion rate</text>
+<text class="label" x="26" y="112">Shift in each reading</text>
+<text class="label" x="245" y="112" style="fill:#13659b">← Allowed by the two farther readings</text>
+<text class="label" x="832" y="112" text-anchor="end" style="fill:#007464">Required by the nearest →</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M240.0 129v206"/><text class="tick" x="240.0" y="358" text-anchor="middle">6.2</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M296.2 129v206"/><text class="tick" x="296.2" y="358" text-anchor="middle">6.4</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M352.4 129v206"/><text class="tick" x="352.4" y="358" text-anchor="middle">6.6</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M408.6 129v206"/><text class="tick" x="408.6" y="358" text-anchor="middle">6.8</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M464.8 129v206"/><text class="tick" x="464.8" y="358" text-anchor="middle">7.0</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M521.0 129v206"/><text class="tick" x="521.0" y="358" text-anchor="middle">7.2</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M577.1 129v206"/><text class="tick" x="577.1" y="358" text-anchor="middle">7.4</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M633.3 129v206"/><text class="tick" x="633.3" y="358" text-anchor="middle">7.6</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M689.5 129v206"/><text class="tick" x="689.5" y="358" text-anchor="middle">7.8</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M745.7 129v206"/><text class="tick" x="745.7" y="358" text-anchor="middle">8.0</text>
+<path stroke="#d0dbe4" stroke-width="1" d="M801.9 129v206"/><text class="tick" x="801.9" y="358" text-anchor="middle">8.2</text>
+<text x="26" y="153">Central values</text>
+<rect x="240" y="134" width="130.6" height="26" fill="#d6eaf8"/><path d="M370.6 134v26" stroke="#13659b" stroke-width="3"/>
+<rect x="729.3" y="134" width="100.7" height="26" fill="#cef1e6"/><path d="M729.3 134v26" stroke="#007464" stroke-width="3"/>
+<text x="360.6" y="153" class="num" style="fill:#084f7c" text-anchor="end">6.66</text><text x="739.3" y="153" class="num" style="fill:#006759">7.94</text>
+<text x="26" y="196">One quoted error</text>
+<rect x="240" y="177" width="176.6" height="26" fill="#d6eaf8"/><path d="M416.6 177v26" stroke="#13659b" stroke-width="3"/>
+<rect x="707.9" y="177" width="122.1" height="26" fill="#cef1e6"/><path d="M707.9 177v26" stroke="#007464" stroke-width="3"/>
+<text x="406.6" y="196" class="num" style="fill:#084f7c" text-anchor="end">6.83</text><text x="717.9" y="196" class="num" style="fill:#006759">7.87</text>
+<text x="26" y="239">Two errors</text>
+<rect x="240" y="220" width="224.4" height="26" fill="#d6eaf8"/><path d="M464.4 220v26" stroke="#13659b" stroke-width="3"/>
+<rect x="686.6" y="220" width="143.4" height="26" fill="#cef1e6"/><path d="M686.6 220v26" stroke="#007464" stroke-width="3"/>
+<text x="454.4" y="239" class="num" style="fill:#084f7c" text-anchor="end">7.00</text><text x="696.6" y="239" class="num" style="fill:#006759">7.79</text>
+<text x="26" y="282">Three errors</text>
+<rect x="240" y="263" width="274.2" height="26" fill="#d6eaf8"/><path d="M514.2 263v26" stroke="#13659b" stroke-width="3"/>
+<rect x="665.2" y="263" width="164.8" height="26" fill="#cef1e6"/><path d="M665.2 263v26" stroke="#007464" stroke-width="3"/>
+<text x="504.2" y="282" class="num" style="fill:#084f7c" text-anchor="end">7.18</text><text x="675.2" y="282" class="num" style="fill:#006759">7.71</text>
+<text x="26" y="325">Four errors</text>
+<rect x="240" y="306" width="326.2" height="26" fill="#d6eaf8"/><path d="M566.2 306v26" stroke="#13659b" stroke-width="3"/>
+<rect x="643.8" y="306" width="186.2" height="26" fill="#cef1e6"/><path d="M643.8 306v26" stroke="#007464" stroke-width="3"/>
+<text x="556.2" y="325" class="num" style="fill:#084f7c" text-anchor="end">7.36</text><text x="653.8" y="325" class="num" style="fill:#006759">7.64</text>
+<text x="535" y="390" text-anchor="middle" class="sub">Volume distance at redshift 0.295 in copies of the survey ruler</text></svg>
