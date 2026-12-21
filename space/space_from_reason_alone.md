@@ -434,8 +434,7 @@ airplane._
 This problem continues as you have more points. Ordering of differences alone
 can never put an _upper limit_ on how many dimensions points are in: even five
 points that _could_ sit on a 1D line _could_ be represented in 2, 3, or 4
-dimensions, six points could live in up to 5 dimensions, etc. (The proof of this
-is called Schoenberg's Theorem, if you want to look it up.)
+dimensions, six points could live in up to 5 dimensions, etc.
 
 There have been a shockingly large number of ways to try to solve this problem
 throughout the history of mathematics. However, nearly _all_ of them fail if you
@@ -2118,9 +2117,6 @@ $(A,D)$ is equally similar to $(B,D)$ and $(C,D)$.
 
 ### 43. Roundness
 
-_Note: From this point forward, Part V was written by GPT-6.3 Astra and has not
-yet been edited._
-
 How do we know that a circle has to be round?
 
 First off, what is a circle? Well, just to simplify this for our explanation, to
@@ -2265,7 +2261,7 @@ Theorem:
 **The Pythagorean Theorem**: If B is halfway between A and C, and D is equally
 similar to A and C, then $(A,D)$ is equally similar to A and B.
 
-Making that into the full Pythagoream Theorem that we actually know requires a
+Making that into the full Pythagorean Theorem that we actually know requires a
 bit more work in the
 [formal proof](formalized.md#25-proof-of-the-parallelogram-identity), but the
 above rule is the conceptual core of it.
@@ -2340,9 +2336,6 @@ There's the traditional Pythagorean Theorem: $AD^2 = AB^2 + BD^2$.
 
 ### 46. The Triangle Inequality
 
-_Note: From this point forward, Part V is written by GPT-6.3 Astra and has not
-yet been edited._
-
 Back in [Section 12], we decided that B was equally similar to A and C. Then we
 asked, "Is A more similar to B or to $(A,C)$?"
 
@@ -2366,9 +2359,7 @@ This shows us the simplest form of the Triangle Inequality as expressed in our
 system: If B is equally similar to A and C, then A cannot be more similar to B
 than to (A,C).
 
-That forces the traditional Triangle Inequality of $AC \leq AB + BC$.
-
-#### 46.1 The Triangle Inequality as Logic
+#### 46.1 The Full Triangle Inequality as Logic
 
 Wildly, what we just described above in simple terms as a basic version of the
 Triangle Inequality actually extends to a broad general principle of our logic,
@@ -2384,7 +2375,9 @@ If A is more similar to B than to T, then C must be more similar to T than to B.
 If A and C are both equally similar to B and T, then B and T are
 indistinguishable.
 
-In our formal proof, we
+That gives us the full Triangle Inequality: $AC \leq AB + BC$.
+
+In our formal proof, we actually
 [prove the Triangle Inequality](formalized.md#22-proof-of-a-numerical-measure-for-the-ranking)
 before we even know we can draw our points in Euclidean space.
 
