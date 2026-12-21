@@ -8,3 +8,6 @@ The paper a full derivation of space as we experience it starting from just the
 concepts of differentiation and similarity, assuming nothing else exists (no
 "background space" or anything like that). It shows how space is constructed the
 way it is because it is _logical_ to do so.
+
+For an application of the representation theorem, see
+[How Many Similarity Questions Force the Golden Ratio?](../math/golden_ratio.md)

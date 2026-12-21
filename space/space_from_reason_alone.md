@@ -2529,64 +2529,6 @@ volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
 
-### 49. The Golden Ratio
-
-Just for fun, how few Similarity questions would we have to answer to get the
-**Golden Ratio**?
-
-#### 49.1 A Triangle Inside a Triangle
-
-Suppose we already know that C is between A and B. Let's call the mark for
-$(A,C)$ M. How far is B from M?
-
-Well, if we have a fourth point D, these three answers will tell us.
-
-1. $A \mathrel{-} D \mathrel{-} (A,C)$, so $AD = DM$.
-2. $D \mathrel{-} (A,C) \mathrel{-} B$, so $DM = MB$.
-3. $A \mathrel{-} B \mathrel{-} D$, so $AB = BD$.
-
-![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
-
-_Figure 80: What shape is the little blue triangle?_
-
-The little blue triangle is exactly the same shape as the big one. Both have two
-equal sides, and they share the angle at A.
-
-How much did we enlarge the little triangle? Since all three blue lengths are
-equal, we can do the whole comparison along the bottom of the picture. Divide
-the whole line by the blue piece. Now divide the blue piece by the short piece.
-You get exactly the same number both times!
-
-$$
-\frac{AB}{MB} = \frac{MB}{AM} = \varphi
-$$
-
-That's the Golden Ratio. So if $AM$ is one unit long, B is exactly $\varphi$
-units away from the mark for $(A,C)$, or about 1.618 units.
-
-#### 49.2 How Many Questions Was That?
-
-Three? Well, how did we know that C was between A and B?
-
-Go back to our definition of Betweenness in [Section 44]. It says what happens
-_every time_ A and B agree. We can't count that as one Similarity question.
-
-What if we don't even know whether any three points are on a straight line? It
-turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 81. They even
-put C between A and B for us.
-
-![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
-
-_Figure 81: A different triangle. Exactly the same division of the line._
-
-Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
-You get the Golden Ratio again!
-
-And if all we have to go on is a finite list of Similarity answers, that's
-[the minimum](formalized.md#454-proof-that-three-ties-cannot-suffice) for
-getting the Golden Ratio between two distances. Four ties and five points.
-
 ## Part VI. Acknowledgements
 
 I am deeply indebted to thousands of years of mathematicians and philosophers. I

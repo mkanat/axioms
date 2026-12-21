@@ -56,6 +56,16 @@ Two sticks have equal handles. Can we compare the sticks by comparing just the
 parts beyond their handles? We derive addition of equals and cancellation from
 Similarity without first assigning lengths or constructing a Euclidean drawing.
 
+## How Many Similarity Questions Force the Golden Ratio?
+
+[Read the paper](golden_ratio.md) · [PDF](golden_ratio.pdf) ·
+[TeX](golden_ratio.tex) ·
+[Lean proofs](lean/README.md#how-many-similarity-questions-force-the-golden-ratio)
+
+Three ties suffice if we already know that one point is between two others.
+Starting with no geometric information, we need four ties and five points. The
+paper gives both constructions and proves both lower bounds.
+
 ## Why Does Induction Work?
 
 [Read the paper](why_induction_works.md) · [PDF](why_induction_works.pdf) ·

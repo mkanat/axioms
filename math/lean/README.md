@@ -4,7 +4,7 @@
 [Audit](ProblemAudit.lean)
 
 The main project uses Mathlib and the
-[space formalization](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/README.md).
+[space formalization](https://github.com/mkanat/reasonspace/blob/ce9b1afad0846a66785f21e2345ffa5ab3984a03/README.md).
 [Line](ReasonProblem/Line.lean) and
 [LineComparison](../../computation/lean/ReasonProblem/Storage/LineComparison.lean)
 directly import [ReasonComputation](../../computation/lean/README.md). The
@@ -65,8 +65,8 @@ transitive source against the list in the
 [shared audit code](ProblemAudit/Core.lean). This includes Lean's basic logic
 and data types, the logical rules for uniqueness and congruence, the space
 paper's
-[Term, Regroup and Legal](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Descriptions.lean),
-[occurs, Permitted and Answers](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Language/Comparisons.lean),
+[Term, Regroup and Legal](https://github.com/mkanat/reasonspace/blob/ce9b1afad0846a66785f21e2345ffa5ab3984a03/ReasonSpace/Language/Descriptions.lean),
+[occurs, Permitted and Answers](https://github.com/mkanat/reasonspace/blob/ce9b1afad0846a66785f21e2345ffa5ab3984a03/ReasonSpace/Language/Comparisons.lean),
 and the audited mathematics declarations. It excludes `Nat`, `Int`, `Rat`,
 `Real`, `Set` and `Quot` even when they would introduce no axioms. These
 restrictions govern dependencies of the verified results. The test runner uses
@@ -201,6 +201,20 @@ Euclidean representation. Some ReasonSpace files contain both order lemmas and
 results about lengths. The audit follows the individual declarations used by the
 proofs. In Questions, `betweenIff` verifies that on three distinct labels,
 `Between` agrees with ReasonSpace's `Laws.between`.
+
+## How Many Similarity Questions Force the Golden Ratio?
+
+[Paper](../golden_ratio.md) · [Lean proof](ReasonProblem/GoldenRatio.lean)
+
+In `ReasonProblem.GoldenRatio`, `Four` states the four ties in §2. `exists_four`
+uses ReasonSpace to check Participation and to produce a complete system of
+answers from the coordinates in §4.2. In every drawing representing those
+answers, `Four.vectors` gives the two vector identities, `Four.distance` gives
+the ratio MB to AM, and `Four.triangle` gives AD to BD. The conclusions apply to
+every system satisfying the ties.
+
+The three-tie construction with Betweenness given (§4.1) and both lower bounds
+(§5) have written proofs only.
 
 ## Why Does Induction Work?
 
@@ -663,7 +677,7 @@ the existing space formalization.
 All nine modules use the surrounding proof language. They work with the actual
 permissible questions and complete systems of the space paper. These proofs use
 `Ask` and `Laws` on lists of shares to count repeated pairings. The
-[encoding](https://github.com/mkanat/reasonspace/blob/75b01592ef5a8bf2734f8ee4c1c2d96d608a293f/ReasonSpace/Foundations/Encoding.lean)
+[encoding](https://github.com/mkanat/reasonspace/blob/ce9b1afad0846a66785f21e2345ffa5ab3984a03/ReasonSpace/Foundations/Encoding.lean)
 preserves all answers on descriptions in both directions.
 
 - [Completion](ReasonProblem/Possibility/Completion.lean) and

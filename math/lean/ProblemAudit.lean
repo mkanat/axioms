@@ -17,7 +17,7 @@ private def ambientFiles : List Name :=
    `Differences.Order, `Differences.Common, `Differences.Boundary, `Differences.Recovery,
    `Differences.Ends, `Differences.Table, `Differences.Questions, `Differences.Addition,
    `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
-   `Foundations.Endpoint, `Foundations.Open, `Foundations.Unwind, `GCD, `Generation,
+   `Foundations.Endpoint, `Foundations.Open, `Foundations.Unwind, `GCD, `Generation, `GoldenRatio,
    `Ground.Opaque, `Ground.Stage, `Interpret.Balance, `Interpret.Coverage, `Interpret.Names,
    `Interpret.Omission, `Interpret.Ratio, `Line, `LineTests, `Logic.Contribution,
    `Logic.InputOutput, `Logic.Realize, `Logic.Recognize, `Logic.Roles,
@@ -105,9 +105,11 @@ run_cmd do
     if (`ReasonSpace).isPrefixOf m then
       -- These individual definitions and lemmas live alongside numerical
       -- results. Their own dependencies are checked by the same traversal.
+      -- Lean modules give generated subproofs a private name prefix.
+      let decl := privateToUserName n
       unless [``Room.full, ``Room.mix, ``Base.stable_raw, ``Base.stable, ``OrderModel.ray,
           ``Base.active, ``near_ask, ``near_reflect, ``Restricted, ``Laws.between, ``Laws.favors,
-          ``ask_disjoint].any (·.isPrefixOf n) ||
+          ``ask_disjoint].any (·.isPrefixOf decl) ||
           (`ReasonSpace.Language).isPrefixOf m ||
           (`ReasonSpace.Foundations).isPrefixOf m ||
           (`ReasonSpace.Representation.Comparison).isPrefixOf m ||

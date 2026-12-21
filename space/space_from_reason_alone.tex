@@ -2234,62 +2234,6 @@ What if we're talking about volume? Cut a corner off a cube. However small the p
 
 So how many of the five did we have to take as axioms? None of them.
 
-\subsection*{49. The Golden Ratio}\label{the-golden-ratio}
-\addcontentsline{toc}{subsection}{49. The Golden Ratio}
-
-Just for fun, how few Similarity questions would we have to answer to get the \textbf{Golden Ratio}?
-
-\subsubsection*{49.1 A Triangle Inside a Triangle}\label{a-triangle-inside-a-triangle}
-\addcontentsline{toc}{subsubsection}{49.1 A Triangle Inside a Triangle}
-
-Suppose we already know that C is between A and B. Let's call the mark for \((A,C)\) M. How far is B from M?
-
-Well, if we have a fourth point D, these three answers will tell us.
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \(A \mathrel{-} D \mathrel{-} (A,C)\), so \(AD = DM\).
-\item
-  \(D \mathrel{-} (A,C) \mathrel{-} B\), so \(DM = MB\).
-\item
-  \(A \mathrel{-} B \mathrel{-} D\), so \(AB = BD\).
-\end{enumerate}
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/golden_triangle.pdf}
-\captionof*{figure}{Figure 80: What shape is the little blue triangle?}
-\end{minipage}\end{center}
-
-The little blue triangle is exactly the same shape as the big one. Both have two equal sides, and they share the angle at A.
-
-How much did we enlarge the little triangle? Since all three blue lengths are equal, we can do the whole comparison along the bottom of the picture. Divide the whole line by the blue piece. Now divide the blue piece by the short piece. You get exactly the same number both times!
-
-\[
-\frac{AB}{MB} = \frac{MB}{AM} = \varphi
-\]
-
-That's the Golden Ratio. So if \(AM\) is one unit long, B is exactly \(\varphi\) units away from the mark for \((A,C)\), or about 1.618 units.
-
-\subsubsection*{49.2 How Many Questions Was That?}\label{how-many-questions-was-that}
-\addcontentsline{toc}{subsubsection}{49.2 How Many Questions Was That?}
-
-Three? Well, how did we know that C was between A and B?
-
-Go back to our definition of Betweenness in \hyperref[betweenness]{\color{black}Section 44}. It says what happens \emph{every time} A and B agree. We can't count that as one Similarity question.
-
-What if we don't even know whether any three points are on a straight line? It turns out that \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#452-proof-from-four-ties-alone}{four ties} among Collections of five points can give us the whole picture in Figure 81. They even put C between A and B for us.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/golden_four_ties.pdf}
-\captionof*{figure}{Figure 81: A different triangle. Exactly the same division of the line.}
-\end{minipage}\end{center}
-
-Try dividing the sloping side of the triangle, \(AD\), by the upright side, \(BD\). You get the Golden Ratio again!
-
-And if all we have to go on is a finite list of Similarity answers, that's \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#454-proof-that-three-ties-cannot-suffice}{the minimum} for getting the Golden Ratio between two distances. Four ties and five points.
-
 \section*{Part VI. Acknowledgements}\label{part-vi.-acknowledgements}
 \addcontentsline{toc}{section}{Part VI. Acknowledgements}
 

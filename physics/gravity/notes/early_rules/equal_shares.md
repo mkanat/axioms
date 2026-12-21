@@ -402,7 +402,7 @@ too. Comparing with an unchanged ruler fixes the unit throughout.
 
 This restriction concerns a sequential construction. A simultaneous finite
 record can impose relationships on several undetermined points at once. The
-[golden ratio in Part VIII](../../../../space/formalized.md#part-viii-the-minimum-for-the-golden-ratio)
-illustrates the difference. An extra dimension bound, a jointly selected
+[four ties that force the golden ratio](../../../../math/golden_ratio.md#2-how-many-questions-was-that)
+illustrate the difference. An extra dimension bound, a jointly selected
 configuration, an irrational reference already present, or a stronger primitive
 would require a separate analysis.
