@@ -1485,6 +1485,17 @@ INSPIRE and DataCite and read the authors' preprint.
 [Jang et al.](https://arxiv.org/abs/2612.05933) supply its red-giant distances.
 Count this result once.
 
+For the [three-volume test](strength/source_strength.md#three-volumes), Paper IV
+line 1034 also considers replacing the present rate by the asymptotic one at a
+specified matter fraction. Our
+[refit](checks/supernovae.md#can-the-fixed-part-of-the-expansion-set-the-strength)
+lets the fraction vary and uses the calibrated Pantheon+ selection and DESI DR2
+files documented above. Dhawan et al. lines 834–857 and 1129–1130 give the
+low-redshift expansion and its sensitivity test. We use their result for scale
+only in this comparison. [Volume.lean](checks/Volume.lean) checks the
+recurrence, contraction and uniqueness under continuity for a fixed coefficient.
+It assumes the recurrence and the constancy of the answer.
+
 ## Counting electrons
 
 For

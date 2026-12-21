@@ -203,7 +203,24 @@ comparison with the fitted $\widehat u$. Include the covariance of those two
 predictions by taking the variance of their difference over the samples. These
 weights contain no supernova measurements.
 
+To allow a test with spatial curvature later, include an optional curvature
+fraction. The flat case uses the same distance as above.
+
 ```python
+def distance_shape(x, mass, curve, w, nodes):
+    """Transverse distance in units c/H0, and radial distance in the same units."""
+
+    def radial(t):
+        return 1 / np.sqrt(1 + mass * ((1 + t) ** 3 - 1) + curve * ((1 + t) ** 2 - 1))
+
+    d = x / 2 * (w @ radial(nodes))
+    if curve > 0:
+        d = np.sinh(np.sqrt(curve) * d) / np.sqrt(curve)
+    if curve < 0:
+        d = np.sin(np.sqrt(-curve) * d) / np.sqrt(-curve)
+    return d, radial(x)
+
+
 def anchors():
     p0 = checked(
         "Pantheon+SH0ES.dat",
@@ -227,13 +244,12 @@ def anchors():
     su = np.sqrt(cov2[1, 1])
     grid, w = np.polynomial.legendre.leggauss(24)
     nodes = (grid[:, None] + 1) * red[~star] / 2
-    pre = (1 + hel[~star]) * red[~star] / 2 * 299792.458 / 70
+    pre = (1 + hel[~star]) * 299792.458 / 70
 
-    def evaluate(mass):
-        x = 1 + nodes
-        rate = np.sqrt(mass * x**3 + 1 - mass)
+    def evaluate(mass, curve=0.0):
+        d, _ = distance_shape(red[~star], mass, curve, w, nodes)
         subtract = cep.copy()
-        subtract[~star] = 25 + 5 * np.log10(pre * (w @ (1 / rate)))
+        subtract[~star] = 25 + 5 * np.log10(pre * d)
         y = U @ (mag - subtract)
         b = beta @ y
         delta = y - X @ b
@@ -643,9 +659,142 @@ def compare_h1():
     rate = required * 1000 * yr / mpc
     print("yearly drift for matter fraction 0.30", -1.5 * 0.30 * rate)
     print("largest allowed matter fraction for negative drift", 2.9e-14 / (1.5 * rate))
+    return required, per_h
 
 
-compare_h1()
+bridge = compare_h1()
+```
+
+## Can the fixed part of the expansion set the strength?
+
+See [the three volumes](../strength/source_strength.md#three-volumes). With
+$x=1+z$, write
+
+$$
+\frac{H(z)^2}{H_0^2}=p x^3+k x^2+L,\qquad
+p+k+L=1,\qquad H_* = H_0\sqrt L.
+$$
+
+Use $p$ for the matter fraction, $k$ for curvature and $L$ for the constant
+fraction at the reference epoch. The transverse distance uses the sine for $k<0$
+and the hyperbolic sine for $k>0$. The flat derivation in the note uses $k=0$.
+The curved calculation tests the substitution $H_0\to H_*$ directly.
+
+For given fractions the best supernova fit is at $\widehat H_0$. Fixing the
+constant rate to $T$ adds exactly
+$[5\log_{10}(\widehat H_0\sqrt L/T)/\sigma_u]^2$ to its squared error after
+refitting the magnitude. If adding the [13 survey entries](distances.md), treat
+the two released covariance matrices as independent. Refit the acoustic ruler
+for **every** shape. No microwave sample or prior on that ruler enters this
+calculation. Minimize the total again for each $T$. Endpoints have squared error
+one above the free minimum.
+
+We searched $0.05\le p\le0.90$ and, for the curved check, $0.05\le L\le1.10$.
+The optima are interior. The flat case gets a grid check and the curved case
+gets a second starting point. Doubling both integration orders from 24 to 48
+leaves the displayed intervals unchanged. These tests use the published
+corrections to the data, including assumptions about peculiar motions,
+standardization, bias and survey geometry. The results are conditional on those
+corrections.
+
+```python
+from scipy.optimize import minimize
+
+
+def compare_floor(required, per_h, order=24):
+    g, w = np.polynomial.legendre.leggauss(order)
+    nodes = (g[:, None] + 1) * z / 2
+
+    def survey(p, k):
+        d, r = distance_shape(z, p, k, w, nodes)
+        shape = np.where(kind == "DM_over_rs", d, r)
+        shape[0] = (d[0] ** 2 * r[0] * z[0]) ** (1 / 3)
+        v = shape @ inv
+        scale = (v @ obs) / (v @ shape)
+        residual = scale * shape - obs
+        return residual @ inv @ residual
+
+    def survey_rate(p):
+        return required / np.sqrt(1 - p)
+
+    for p in [0.0, 0.3, 1.0]:
+        assert abs(survey(p, 0.0) - fit("flat", p)[0]) < 1e-8
+    result = minimize_scalar(lambda p: survey(p, 0.0), bounds=(0, 1), method="bounded")
+    ends = [
+        brentq(lambda p: survey(p, 0.0) - result.fun - 1, b, result.x) for b in [0, 1]
+    ]
+    print(
+        "Needed H0 from galaxy shape alone",
+        survey_rate(result.x),
+        [survey_rate(t) for t in ends],
+    )
+
+    for free in [False, True]:
+        for galaxies in [False, True]:
+
+            def loss(x, target=None, report=False):
+                p = x[0]
+                L = x[1] if free else 1 - p
+                k = 1 - p - L
+                cost, _, u = calibrate(p, k)
+                inferred = localH(u) * np.sqrt(L)
+                if galaxies:
+                    cost += survey(p, k)
+                if target is not None:
+                    cost += (5 * np.log10(inferred / target) / su) ** 2
+                rate = localH(u) if target is None else target / np.sqrt(L)
+                return (cost, p, k, rate, rate * np.sqrt(L)) if report else cost
+
+            def solve(target=None, seed=(0.3, 0.7)):
+                if free:
+                    b = minimize(
+                        loss,
+                        seed,
+                        args=(target,),
+                        method="Nelder-Mead",
+                        bounds=[(0.05, 0.9), (0.05, 1.1)],
+                        options={"xatol": 5e-8},
+                    )
+                    x = b.x
+                else:
+                    b = minimize_scalar(
+                        lambda p: loss([p], target),
+                        bounds=(0.05, 0.90),
+                        method="bounded",
+                        options={"xatol": 5e-8},
+                    )
+                    x = [b.x]
+                assert b.success
+                return np.array(loss(x, target, True))
+
+            best = solve()
+            fixed = solve(required)
+            for target, item in [(None, best), (required, fixed)]:
+                if free:
+                    assert np.max(abs(item - solve(target, (0.6, 0.95)))) < 1.0e-4
+                else:
+                    assert (
+                        min(loss([p], target) for p in np.linspace(0.05, 0.90, 101))
+                        >= item[0] - 1.0e-5
+                    )
+            low, high = [
+                brentq(lambda t: solve(t)[0] - best[0] - 1, b, best[-1])
+                for b in [best[-1] - 7, best[-1] + 7]
+            ]
+            print("curvature free", free, "add DESI", galaxies)
+            print("cost, matter, curvature, H0, floor", best, fixed)
+            print(
+                "interval",
+                low,
+                high,
+                "G",
+                per_h * best[-1],
+                "increase",
+                fixed[0] - best[0],
+            )
+
+
+compare_floor(*bridge)
 ```
 
 ## How many electrons fit the radio data?

@@ -362,6 +362,101 @@ works independently of this guess.
 
 [Reproduce the two calibrations](../checks/supernovae.md#run-the-electron-relation-backward)
 
+### Three volumes
+
+A fixed group of galaxies spreads out. Can we take the part of the expansion
+that stays the same, so we don't have to pick out one special present?
+
+In the flat model take the volume of a region that expands with the matter. Let
+$a$ be its relative side length and $b$ the square root of its relative volume,
+$a^{3/2}$. Suppose the current arrangement contains three records of $b$,
+equally spaced by $h$ seconds on the reference ruler. Use
+
+$$
+\boxed{C=\frac{b_0+b_2}{2b_1}.}
+$$
+
+Why the square root? Try the
+[expansion law](../cosmology/expansion.md#try-the-whole-distance-curve)
+$H^2=A/a^3+H_*^2$, with $H=\dot a/a$. The first term decreases as the matter
+spreads out. The second stays fixed. Multiplying by the volume gives
+
+$$
+\dot b^2=\frac94(A+H_*^2 b^2),\qquad
+\ddot b=\frac94 H_*^2 b.
+$$
+
+The matter term has disappeared from the second equation. The two solutions grow
+or shrink by factors $\lambda=\exp(3H_*h/2)$ and $1/\lambda$ per step. Either
+gives $2C=\lambda+1/\lambda$. So does any sum of them. Three finite readings
+isolate the fixed rate exactly in this model. In a single very short tick we can
+use $8(C-1)/(9h^2)$ for $H_*^2$, with fractional error of order $(H_*h)^2$. The
+subtraction would be far beyond the precision of our instruments for a Planck
+tick. The observation below uses distances across many epochs.
+
+**Could another combination of the three readings do better?** Suppose a Rule
+uses only their ratios for its expansion input. Keep the material inputs and the
+spacing fixed. Require the answer to stay the same at every mark on every such
+expanding history and to be continuous as the matter term dwindles.
+
+At fixed $C$, one ratio $r=b_1/b_0$ tells us the other, $s=b_2/b_1$. For $H_*>0$
+and nonnegative matter, $\dot b/b\ge3H_*/2$, so $r\ge\lambda>1$. At the next
+mark the first ratio becomes $s$. The distance to $\lambda$ shrinks,
+
+$$
+s=2C-\frac1r,\qquad
+s-\lambda=\frac{r-\lambda}{\lambda r}
+\le\frac{r-\lambda}{\lambda^2}.
+$$
+
+After enough steps the ratios are as close as we please to those of pure
+exponential expansion. The answer stays fixed the whole way. By continuity it
+equals the answer for that pure expansion. This proof compares possible
+histories. The Rule can read $C$ at the newest mark without accessing the
+future. [Lean checks the argument](../checks/Volume.lean). Including a fixed
+number of extra readings at the same spacing cannot help. The recurrence
+$b_{j+1}=2C b_j-b_{j-1}$ already determines all their ratios.
+
+Now **keep Hutchison's electron relation for pure expansion**. The only answer
+left under those hypotheses is to replace $H_0$ by $H_*$. This normalization is
+an extra assumption. The argument would equally preserve a different relation in
+pure expansion.
+
+### What size of pull does that give?
+
+[Hutchison already points out](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1034)
+the problem with this substitution at a given matter fraction. Let the data
+choose that fraction afresh. We need $H_*=68.75$ km/s/Mpc to get the laboratory
+strength. Fit all 1,657 selected
+[Pantheon+ light curves](https://arxiv.org/abs/2202.04077) including the Cepheid
+calibrators. Then add the [galaxy survey](https://arxiv.org/abs/2503.14738) with
+its ruler length free.
+
+| Distances          | Geometry       | Fitted $H_*$ in km/s/Mpc | Predicted $G$ in units of $10^{-11}$ SI | Increase in $\chi^2$ if we require laboratory strength |
+| ------------------ | -------------- | -----------------------: | --------------------------------------: | -----------------------------------------------------: |
+| Stars              | Flat           |      60.11 (58.87–61.35) |                                    5.84 |                                                  47.54 |
+| Stars and galaxies | Flat           |      61.51 (60.58–62.45) |                                    5.97 |                                                  54.70 |
+| Stars              | Curvature free |      58.08 (53.99–61.86) |                                    5.64 |                                                   8.99 |
+| Stars and galaxies | Curvature free |      59.80 (58.15–61.41) |                                    5.81 |                                                  32.14 |
+
+The intervals show where the refitted $\chi^2$ rises by one. Curvature gives the
+stars alone appreciably more room. The last two rows test the same constant term
+in a more general expansion law. The proof about three volumes applies only to
+the flat rows.
+
+Another way to see the size of the problem is to use just the **shape** of the
+galaxy distances. In the flat model they give matter fraction 0.2975. With
+laboratory gravity the relation then requires
+$H_0=68.75/\sqrt{1-0.2975}\simeq82.0$ km/s/Mpc. The two stellar estimates above
+give about 74 and 69. The red-giant value is a comparison of scales here. It
+uses a particular low-redshift expansion and overlaps the other sample.
+
+Drop the fixed-rate replacement for this counting prescription under these
+assumptions. This test gives us no general reason to drop Rules that can also
+read a count, an absolute scale or some other feature of the present.
+
+[Refit the expansion and the strength](../checks/supernovae.md#can-the-fixed-part-of-the-expansion-set-the-strength)
+
 ## Count electrons instead of measuring the size of the universe
 
 When the same material moves apart, a count can stay the same. Let $N$ count all

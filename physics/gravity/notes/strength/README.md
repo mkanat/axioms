@@ -11,6 +11,8 @@ predicts a change in the strength as distant matter moves apart. We can compare
 that change with measurements of the Moon and planets.
 [Use an electron and the expansion rate](source_strength.md#could-an-electron-and-the-expansion-rate-give-us-the-strength)
 to see why a relation that works at one epoch can fail at successive marks.
+[Three volumes](source_strength.md#three-volumes) give a way to keep the
+strength fixed. The galaxy distances then pose a different problem.
 
 ## What can cancel?
 
