@@ -1,4 +1,4 @@
-# Repeating the collision and cylinder checks
+# Repeating the collision, cylinder and binding checks
 
 [The example](../field/one_collision.md) ·
 [Derivation](../field/what_the_tracks_require.md) ·
@@ -23,7 +23,7 @@ the notes.
 ## Seven views
 
 [Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/collision.md)
-and run its two blocks with Python 3.13. No external modules or downloads are
+and run its Python blocks with Python 3.13. No external modules or downloads are
 needed.
 
 ````sh
@@ -220,4 +220,189 @@ print(
     float((lower - Q("1.2e-5")) / Q("4.4e-5")),
 )
 print("Fe - Al", float(fe - al), "Fe/Al - 1", float(fe / al - 1))
+```
+
+## Keeping a Collection together
+
+[Argument and example](../strength/bound_sources.md#what-holds-an-atom-together-between-marks)
+· [Source checks](../verification.md#binding-in-a-collection)
+
+[Bound.lean](Bound.lean) works in an arbitrary projection. Run from
+`space/lean/ReasonSpace`.
+
+```sh
+lake env lean ../../../physics/gravity/notes/checks/Bound.lean
+```
+
+Take the energy center at rest at the origin. A track of one tick carrying
+energy $e$ across displacement $v$ carries momentum $e v$. Local energy balance,
+and opposite impulses between points, then preserve the motion of the center.
+The change in the first moment is the sum of the track momenta. Its change at
+the next step is the sum of all impulses, zero.
+
+Project the positions onto any fixed axis. The moment along that axis is
+$I=\sum_i e_i x_i^2$. Expand every pair square and use $\sum_i e_i x_i=0$ to get
+$2EI=\sum_{i,k} e_i e_k (x_i-x_k)^2$. The proof `size` uses ordered pairs. Add
+the three axes to get the expression in the note.
+
+- `branch` and `vertex` handle the previous and next lists for one point.
+  Displacements in the code point **away** from the middle mark on both lists.
+  Thus the first sum of displacements with weights is minus the incoming
+  momentum. The second is the outgoing momentum.
+- `pairs` and `layer` collect the impulses,
+  $2\sum_i x_i\sum_k f_{ik}=\sum_{i,k}(x_i-x_k)f_{ik}$. The graph needn't
+  connect every pair. Absent edges have zero weight. Changing how we split an
+  impulse among the edges leaves the sum unchanged if the net impulse at every
+  position stays the same. For central impulses the resulting stress array is
+  symmetric. Projections determine the symmetric entries by expanding the square
+  along a sum of axes.
+- `window` and `source` give the residual when we retain only a finite part of
+  the history. With $d_j=I_{j+1}-I_j$, $\sum_{j=1}^N S_j=(d_N-d_0)/2$. For a
+  closed cycle this is zero. If $0\le I_j\le ER^2$, the absolute mean residual
+  is at most $ER^2/N$. `return_zero` and `no_return_with_motion` show the
+  conflict for any positive term when every stress sum is nonnegative.
+- `across` and `duration` give a finite bound without a closed orbit. Write
+  $D_j=I_j+I_{j+2}-2I_{j+1}$. Sum $D_{i+j}$ over $0\le i,j<N$. The result is
+  $I_0+I_{2N}-2I_N$. If every $D$ in the sum is at least $2Es^2$, the left side
+  is at least $2EN^2s^2$. If both endpoints are within radius $R$, the right
+  side is at most $2ER^2$. Use the **sum of the three projected moments** for
+  this test.
+
+The code proves identities and inequalities for the indicated free inputs. It
+does not construct the graph of past tracks. To compute the source sum at a
+completed middle mark, it suffices to read the three sets of within-mark
+distances with energies. A different number of internal Entities on the three
+drawings is allowed in this calculation. We assume conserved total energy. Use
+rational data for exact finite evaluation, or
+[bracket the readings](../present/finite_pull.md) together. A small second
+difference may be unresolved at a chosen precision.
+
+### What if we call several pieces one thing?
+
+Write $X_a,E_a$ for the energy center and weight of subgroup $a$. Expanding
+$|x_i|^2=|X_a+(x_i-X_a)|^2$ gives the exact split
+
+$$
+I_j=\sum_a E_a |X_a|^2+
+\sum_a\sum_{i\in a}e_i |x_i-X_a|^2.
+$$
+
+The cross term vanishes for each subgroup. Second differences add in the same
+way. Replacing each subgroup by a single point leaves out precisely the second
+difference of the **internal** moments, divided by two, in the stress reading.
+Those internal terms also cancel over a cycle if their first differences return.
+A changing internal shape can still affect a wave.
+
+## Weigh the electronic stress
+
+Keep only an imbalance in the electronic part of the coupling. For the
+sensitivity calculation use the nonrelativistic Coulomb approximation for an
+isolated atom. A potential energy $U$ proportional to inverse distance satisfies
+$\sum x_i\cdot F_i=U$ by differentiating under common dilation. The
+time-averaged kinetic term is twice the kinetic energy $K$. Consequently
+$2K+U=0$ in a stationary atom and the positive binding energy is $B=-(K+U)=K$.
+Use the usual quantum virial relation for the atomic states. This part adds a
+model of atomic matter.
+
+Relative to the measured mass let the response change by a fraction
+$f=2B/(mc^2)$ when we keep only the kinetic part of the extra stress. More
+generally if the kinetic and binding stresses enter with respective multipliers
+$p$ and $q$, the fractional change is $(p-q)f$. We have kept the entire energy
+contribution in $m$ in both cases. For $p-q=1$ the difference over the mean is
+$2(f_1-f_2)/(2+f_1+f_2)$.
+
+Sum the successive ionization energies tabulated for
+[Be](https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=1&biblio=1&e_out=0&el_name_out=1&ion_charge_out=1&spectra=beryllium&unc_out=1&units=1),
+[Al](https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=1&biblio=1&e_out=0&el_name_out=1&ion_charge_out=1&spectra=aluminum&unc_out=1&units=1)
+and
+[Ti](https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=1&biblio=1&e_out=0&el_name_out=1&ion_charge_out=1&spectra=titanium&unc_out=1&units=1).
+Some entries come from calculations or estimates. See the
+[database conventions](https://physics.nist.gov/PhysRefData/ASD/Html/iehelp.html).
+For atomic weights and the data on the balance see
+[the verification record](../verification.md#binding-in-a-collection).
+
+| Material | Removal energy in eV |          $B/(mc^2)$ |
+| -------- | -------------------: | ------------------: |
+| Be       |               399.15 | $4.75\times10^{-8}$ |
+| Al       |                6,605 | $2.63\times10^{-7}$ |
+| Ti       |               23,221 | $5.21\times10^{-7}$ |
+
+Multiply the difference over the mean by the horizontal attraction
+$0.0168\,\mathrm{m/s^2}$ used by the experimenters. Divide the magnitude of the
+reported central value plus twice its quoted uncertainty by the magnitude of
+this prediction. This gives sensitivity to $|p-q|$ of order $8\times10^{-7}$ for
+Be–Al and $4\times10^{-7}$ for Be–Ti. These numbers are indicative for the model
+with a single imbalance. We did not combine the two results. The last line of
+the loop reduces the larger estimate by a quarter and increases the smaller one
+by a quarter to test sensitivity at first order.
+
+We used elemental compositions and omitted chemical and condensed-matter
+corrections, the thin coating, finite nuclear mass and relativistic corrections
+to the virial estimate. The experiment hasn't separated the kinetic and binding
+components or tested this particular microscopic decomposition. Other
+independent changes in the gravitational coupling could cancel the one tested
+here.
+
+```python
+# Successive ionizations in eV, from the neutral atom to the bare nucleus.
+from math import fsum
+
+be = [9.322699, 18.21115, 153.896205, 217.71858459]
+al = [
+    5.985769,
+    18.82855,
+    28.447642,
+    119.9924,
+    153.8252,
+    190.49,
+    241.76,
+    284.64,
+    330.21,
+    398.65,
+    442.005,
+    2085.97693,
+    2304.140359,
+]
+ti = [
+    6.82812,
+    13.5755,
+    27.49171,
+    43.26717,
+    99.299,
+    119.533,
+    140.68,
+    170.5,
+    192.1,
+    215.92,
+    265.07,
+    291.5,
+    787.67,
+    864,
+    944.5,
+    1042.5,
+    1130.2,
+    1220.3,
+    1346.3,
+    1425.257,
+    6249.0226,
+    6625.81023,
+]
+unit = 931494103.72  # eV per atomic mass unit
+
+
+def fraction(values, mass):
+    print(len(values), fsum(values), fsum(values) / (mass * unit))
+    return 2 * fsum(values) / (mass * unit)
+
+
+fbe = fraction(be, 9.0121831)
+fal = fraction(al, 26.9815385)
+fti = fraction(ti, 47.867)
+for other, observed, sigma in [(fal, -1.2, 2.2), (fti, 0.6, 3.1)]:
+    # Predicted normalized difference if only kinetic stress is included.
+    ratio = 2 * (fbe - other) / (2 + fbe + other)
+    predicted = ratio * 0.0168
+    print(ratio, predicted, (abs(observed) + 2 * sigma) * 1e-15 / abs(predicted))
+    # Move the two estimates 25 percent toward each other.
+    print("reduced magnitude", 0.0168 * (0.75 * other - 1.25 * fbe))
 ```

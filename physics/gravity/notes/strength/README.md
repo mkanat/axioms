@@ -20,6 +20,13 @@ chose a count and matched the overall scale to measured gravity.
 [Five readings](five_readings.md) show how even quite different arrangements can
 give identical results in one direction.
 
+The motion inside
+[a bound Collection](bound_sources.md#what-holds-an-atom-together-between-marks)
+raises another question. What keeps its members together? We can read the total
+stress from the distances between them at three marks, then
+[test unequal contributions](bound_sources.md#do-electrons-make-aluminum-fall-faster-than-beryllium)
+of motion and binding with a torsion balance.
+
 ## What does counting buy us?
 
 [One count for the whole universe](source_strength.md#count-electrons-instead-of-measuring-the-size-of-the-universe)

@@ -1651,6 +1651,59 @@ DataCite, plus PubMed for García-Cely and Ringwald. Scholar returned no records
 Crossref was also silent for the neutrino paper in the combined lookup. We
 checked the publisher's record separately.
 
+## Binding in a Collection
+
+[Three size readings](strength/bound_sources.md#what-holds-an-atom-together-between-marks)
+· [Lean and Python](checks/collision.md#keeping-a-collection-together)
+
+- In the same
+  [Hutchison repository](https://github.com/lukehutch/gr-qc/tree/8e9958439c13f6d27b6e35a90c4f3454bb8612cd),
+  Paper V gives the
+  [stress argument for a proton](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/05_particle_theory/particle_theory_full.tex#L903-L918)
+  and
+  [the Coulomb term for an atom](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/05_particle_theory/particle_theory_full.tex#L978-L991).
+  The Lean statements for
+  [stationary stress](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/05_particle_theory/lean/ParticleTheory/FourForcesAndSM.lean#L240-L258)
+  and
+  [the virial relation](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/05_particle_theory/lean/ParticleTheory/ChiralRotor.lean#L698-L716)
+  explicitly take the relevant cancellations as hypotheses. We read the
+  statements. We did not run that project's proof suite.
+- [Giulini](https://arxiv.org/abs/1808.09320),
+  [source](https://arxiv.org/src/1808.09320v1) `LauesTheorem_arXiv.tex`, lines
+  953–983 and 1092–1098. Conservation and the boundary assumptions matter to the
+  stationary result. Our three-mark argument uses a finite model of energy
+  transfer and opposite impulses. It doesn't derive the stresses of nuclear
+  matter.
+- [Carlip](https://arxiv.org/abs/gr-qc/9909014),
+  [source](https://arxiv.org/src/gr-qc/9909014v1) `9909014.tex`, lines 285–303,
+  380–405 and 413–430 for the electronic energies, 541–566 and 610–619 for
+  cancellation and the ambiguity. His kinetic fractions for beryllium and
+  aluminum are $4.6\times10^{-8}$ and $2.6\times10^{-7}$. We used a different
+  pair of comparisons and summed the NIST tables.
+- [Wagner et al.](https://arxiv.org/abs/1207.2442), Table 3 and
+  [source](https://arxiv.org/src/1207.2442v1) `WEP10.tex`, lines 122–123,
+  164–174 and 281–295. We use the northward signals and the authors' horizontal
+  calibration. The quoted uncertainties combine statistical and systematic
+  contributions in quadrature. Their Earth Eötvös parameters use those same
+  readings. Neither compares the attractions produced by the test bodies.
+- [NIST ASD](https://physics.nist.gov/PhysRefData/ASD/Html/iehelp.html), version
+  5.12, accessed December 21, 2026. The
+  [calculation](checks/collision.md#weigh-the-electronic-stress) links each
+  query and includes all 39 stages, including the semi-empirical values in
+  square brackets and theoretical values in parentheses. The two highest
+  ionizations alone contribute most of the total for each element. Use the NIST
+  standard atomic weights for
+  [Be](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=Be),
+  [Al](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=html&ele=Al)
+  and
+  [Ti](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=Ti)
+  with the
+  [atomic mass constant in MeV](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
+
+We checked titles and bylines of the three indexed papers against the
+manuscripts. The [bibliography](references.bib) uses the published records.
+Lookups used INSPIRE, arXiv, DataCite and Crossref. Scholar returned no result.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

@@ -44,6 +44,130 @@ surrounding the **whole** system. If the flux at its boundary vanishes, so does
 the integral of each stress component. Stop at the inside surface of the sphere
 and the boundary term is precisely what we have left out.
 
+## What holds an atom together between marks?
+
+[Hutchison's fifth paper](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/05_particle_theory/particle_theory_full.tex#L978-L991)
+uses a related cancellation inside an atom. Moving electrons contribute a
+positive stress. What binds them contributes a negative one. Can we see why
+anything has to cancel, starting from our
+[collision Rule](../field/one_collision.md)?
+
+Imagine building an atom out of pieces that travel straight for one tick at a
+time. When they meet, let them bounce, split or join. Require positive energy on
+each track and balance energy and momentum where tracks meet. We can choose the
+outcome of each collision however we like.
+
+**We can't keep such an atom together with sustained internal motion.** To see
+why, look at the distances within the Collection. At mark $j$ give each occupied
+position $i$ its share $e_i$ of the total rest-frame energy $E$. Use phase units
+for energy and signal gaps for distance. Calculate
+
+$$
+I_j=\frac{1}{E}\sum_{i<k} e_i e_k\,d_{ik}^2.
+$$
+
+This is the sum of each energy times squared distance from the energy center. We
+can compute it separately at each mark even if a different number of pieces
+comes out of every collision.
+
+Draw a track arriving at $x$ from $x-u$ and one leaving for $x+v$. Expand the
+two squared distances from the center. Energy balance cancels the terms in
+$|x|^2$ when we subtract twice the middle reading. Momentum balance cancels the
+terms linear in the steps. We are left with the positive squares of the steps,
+weighted by their energies. So
+
+$$
+I_{j+1}-2I_j+I_{j-1}
+=\sum_{\text{arriving}}e|u|^2+\sum_{\text{leaving}}e|v|^2.
+$$
+
+Each moving track increases the amount by which the size reading grows per mark.
+It can begin by shrinking. It can't keep coming back. For example if the
+energy-weighted mean square speed on each step is at least $s^2$, confinement
+within radius $R$ over $2N$ steps requires $Ns\le R$. The
+[finite proof](../checks/collision.md#keeping-a-collection-together) works even
+if the pieces never retrace their paths.
+
+### Allow one part to pull on another
+
+Give two separated positions equal and opposite impulses. Write $f_{ik}$ for the
+impulse on $i$ from $k$. This is an extra way to exchange momentum. For now keep
+the local energy balance on the tracks. The extra contribution to the right hand
+side is
+
+$$
+2\sum_{i<k}(x_i-x_k)\cdot f_{ik}.
+$$
+
+An inward impulse gives a **negative** term. For example, take two pieces of
+unit energy half a gap to either side of the center. On each mark rotate their
+positions a quarter turn about the center. They move along straight chords. At
+the rightmost position the arriving step is $(1/2,1/2)$ and the departing step
+is $(-1/2,1/2)$. The required impulse is $(-1,0)$. The opposite piece gets
+$(1,0)$. The four weighted step squares add to two. The new term is minus two.
+Their size stays fixed.
+
+This example specifies the impulses. It doesn't explain their transmission or
+provide an atomic force law. When the binding mechanism stores or transports
+energy, we have to include those contributions in the accounting too.
+
+### An answer using three size readings
+
+Take half the two sums together as the integrated stress trace $S_j$ at a mark.
+This choice gives the ordinary moving-particle stress for constant motion and
+includes the impulse times separation for a binding interaction. In the weak
+[focusing Rule](../field/ten_velocities.md) the integrated source is then
+proportional to
+
+$$
+\boxed{E+S_j=E+\tfrac12(I_{j+1}-2I_j+I_{j-1}).}
+$$
+
+At the new present $j+1$ we can do this calculation **for the middle mark**
+using three existing records. Each is a sum of squared Similarity distances. We
+get the individual stress components too, by repeating the calculation on
+projections. These are source sums. The field reaching a distant apparatus still
+depends on what arrives there and when.
+
+Add the equation over many marks. All the intermediate changes of size cancel.
+Over a cycle the answer per mark is exactly $E$. An important ambiguity remains.
+Any common multiplier of the whole stress would drop out too. We can test what
+happens when we give the two parts **different** multipliers.
+
+### Do electrons make aluminum fall faster than beryllium?
+
+Keep the measured inertia and all its ordinary contribution to the pull. Include
+the extra stress of moving electrons in the response to Earth. Leave out just
+the stress that binds them. For slow electrons of total kinetic energy $K$, the
+extra contribution is then $2K$. For an atom bound by electrical attraction and
+repulsion, $K$ is approximately the energy needed to remove all its electrons.
+[Carlip](https://arxiv.org/abs/gr-qc/9909014) explains both the test and the
+ambiguity.
+
+Use the
+[tabulated ionization energies](../checks/collision.md#weigh-the-electronic-stress)
+to compare materials on a rotating torsion balance. The northward component of
+Earth's pull would produce these differences, in meters per second squared.
+
+| First material minus second | Leave out the binding stress | [Eöt-Wash result](https://arxiv.org/pdf/1207.2442#page=11) |
+| --------------------------- | ---------------------------: | ---------------------------------------------------------: |
+| Beryllium minus aluminum    |          $-7.2\times10^{-9}$ |                               $(-1.2\pm2.2)\times10^{-15}$ |
+| Beryllium minus titanium    |          $-1.6\times10^{-8}$ |                                $(0.6\pm3.1)\times10^{-15}$ |
+
+**Drop this unequal treatment.** We took ordinary compositions and allowed no
+compensating change in the nuclear or other contributions. The estimates are
+coarse compared with the precision of the instrument. Errors of even a quarter
+in each electronic contribution leave an enormous discrepancy.
+
+This experiment compares how materials **respond**. It constrains the pull they
+produce only if the two enter a
+[shared interaction](../paths/one_pair.md#how-much-does-either-body-contribute).
+It doesn't count the Entities inside either atom or fix the conversion $\chi$
+between energy and gravitational strength.
+
+[Proof and calculation](../checks/collision.md#keeping-a-collection-together) ·
+[Sources and limitations](../verification.md#binding-in-a-collection)
+
 ## When gravity holds the sphere together
 
 Now use the smooth [field equation](../field/ten_velocities.md) for a static

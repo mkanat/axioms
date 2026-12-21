@@ -56,6 +56,12 @@ independently measure the fields they produce. Nor does it decide how many
 Entities each atom contains. A different proposal in which the same quantity
 governs both inertia and response gives zero here.
 
+A second test uses
+[electronic motion and binding](bound_sources.md#do-electrons-make-aluminum-fall-faster-than-beryllium).
+Counting the extra stress of motion alone fails. With both parts included,
+[three measurements of the size](bound_sources.md#an-answer-using-three-size-readings)
+show why the stress contribution can cancel even when the members are moving.
+
 ## How the source enters the new Rule
 
 Consider a weak, slowly changing field and slow test bodies. Call their

@@ -27,8 +27,10 @@ separate from asking what the axioms allow us to construct exactly.
 - The [first ruler](present/original_ruler.md) can represent one. We assume no
   shortest length. We have tried one Planck time per tick. All clocks are
   physical mechanisms running between the same marks.
-- Atoms are Collections. Their Entity counts may differ. We have no independent
-  conversion from [counts to inertia or pull](strength/).
+- Atoms are Collections. Their Entity counts may differ. We can
+  [account for the stress of binding](strength/bound_sources.md#what-holds-an-atom-together-between-marks)
+  given the energies. We have no independent conversion from
+  [counts to inertia or pull](strength/).
 
 ## The equation we are testing
 
