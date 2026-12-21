@@ -313,6 +313,9 @@ conservation assumptions. The result allows a
 [test with the cesium data](minute.md#how-much-can-separating-two-waves-change-the-contrast)
 under further assumptions about the motion.
 
+[A finite wave record](wave_records.md) gives a least loss for every duration
+with the chosen orbital response and shift symmetry.
+
 ## Can the first arrival carry the whole phase?
 
 Test another proposal. A change qualifies at the

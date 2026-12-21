@@ -32,3 +32,7 @@ atom experiment limit how much they can do by exchanging separate records.
 ties the response to the loss of contrast. We can
 [test the effect of delaying the return](a_fresh_copy.md#what-if-only-the-outgoing-wave-keeps-a-record)
 even if the strengths of individual atoms vary.
+[A finite list of pulses](before_a_reply.md#what-can-one-new-mark-add) gives an
+update at each mark. We can check the
+[two halves of each cesium scan](a_fresh_copy.md#do-we-have-to-know-the-fringe-frequency)
+even with the frequency unknown.

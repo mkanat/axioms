@@ -386,3 +386,209 @@ for rate in [0.995 * omega, omega, 1.005 * omega]:
     for a, b in [(2, 4), (3, 4), (3, 7)]:
         compare_windows(a, b, rate, 1.0)
 ```
+
+## Bound the effect of a delay in whole marks
+
+Use the [finite pulse record](wave_records.md). Let $A$ denote the difference of
+the opening pulses between the two alternatives and $B$ the difference for
+closing. Keep their shapes fixed, separated by at least $h$ seconds of silence.
+Assume the entire span of each set of pulses is at most $T$ seconds, including
+any extra marks used in making the second differences. Use $\tau$ seconds per
+tick and $h>\tau$.
+
+In units of $k/\pi$ the loss of a list is the quadratic form with diagonal one.
+At odd lags the coefficient is zero. At positive even lag $2j$ it is
+$-1/(4j^2-1)$. Split each window into two groups according to parity. There are
+at most $n=\lfloor T/(2\tau)\rfloor+1$ entries per group, filling in zeros.
+
+### How little can one window cost?
+
+In a row with $p$ places to the left and $q$ to the right in its group, subtract
+the absolute values of the off-diagonal entries from one. Using
+$1/(4j^2-1)=[1/(2j-1)-1/(2j+1)]/2$, what remains is
+
+$$
+\frac12\left(\frac{1}{2p+1}+\frac{1}{2q+1}\right)
+\ge\frac{1}{p+q+1}\ge\frac1n.
+$$
+
+Use $2|ab|\le a^2+b^2$ on each pair. The loss of a window is at least $1/n$
+times the sum of squares, in the same units. Apply this separately to $A$ and
+$B$. Call the sum of their individual losses $L_*$.
+
+### How much can the windows do together?
+
+Across the gap each weight is at most $\tau^2/(h^2-\tau^2)$ in magnitude. Each
+entry has at most $n$ partners of the same parity in the other window. The same
+inequality for a pair gives
+
+$$
+|L_h-L_*|\le a_h L_*,\qquad a_h=\frac{(n\tau)^2}{h^2-\tau^2}.
+$$
+
+The phase response between windows vanishes because the lag exceeds one. For
+$a_h<1$, the pointwise change of contrast from $e^{-L_*}$ is at most
+
+$$
+a_h L_*e^{-(1-a_h)L_*}\le\frac{a_h}{e(1-a_h)}.
+$$
+
+This also bounds the change in **each expected asymmetry**. Allow a fixed
+mixture with the sum of absolute weights at most one, as in
+[the earlier calculation](#let-the-strengths-vary). The phase offsets of the
+mixture must stay fixed relative to each other. We allow a common starting phase
+to change from scan to scan.
+
+For $\tau\le T$ we can use $n\tau\le\min(T,T/2+\tau)$. For the first inequality,
+if $\tau>T/2$ there is at most one entry per group. Otherwise use the second
+inequality. With $T=1$ second and any $\tau\le1$ second, the change in asymmetry
+is at most 0.0153 at 5.11 seconds and 0.00164 at 15.05 seconds. The tick limits
+here deliberately allow more than the apparatus timing could support.
+
+## Compare the scans at any common frequency
+
+The times in each scan, sorted and rounded to microseconds, start at a different
+time but have the same spacing. Put $u=j-9.5$ for $j=0,\ldots,19$. Let the mean
+reading at that index be
+
+$$
+c+a\sin(fu)+b\cos(fu)+e_j.
+$$
+
+Here $f$ is the unknown phase per sample and $e_j$ is the pointwise change
+bounded above. If only the wave delay changes the contrast, $a^2+b^2$ must be
+the same in both scans. We can let $a,b,c$ themselves change.
+
+Use fixed odd and even weights to measure two numbers. Regress each scan on
+sine, cosine and an intercept at a **template** phase of $\pi/4$ per sample,
+about one cycle per eight readings. This choice uses the approximate period
+visible in the scans. We are not fitting $f$. On the symmetric grid the sine row
+of the regression is odd and the cosine row is even with sum zero. Without
+$e_j$, the two expected coefficients are therefore
+
+$$
+s(f)a,\qquad t(f)b.
+$$
+
+The scale factors are unknown but common. This includes aliases. If both
+absolute coefficients are larger in one scan than in the other, neither scale
+factor is zero. Squaring and adding after canceling each factor shows that the
+underlying contrast was larger too.
+
+### How much do we allow for error?
+
+Apply the [same simultaneous intervals](#let-the-strengths-vary) to the two
+coefficients, now with individual coordinate radii from the ellipse. Even with a
+wrong template these cover the **projection of the true means** under the stated
+noise assumptions. Projected normal noise and residual noise are independent.
+Any mismatch left in the residual gives a noncentral chi-square denominator in
+place of a central one. It is stochastically larger because the probability for
+spherical normal noise to land inside a ball decreases as we move the ball away
+from zero. Slice parallel to the shift and use symmetry and monotonicity of the
+normal density on each slice. Thus the usual ellipse is conservative for this
+projection.
+
+Allow for eight scans as before. Then widen each interval again by the pointwise
+wave allowance times the sum of absolute weights for that coefficient. This lets
+the wave effect vary within a scan. For sensitivity, separately treat the third
+column as known independent Gaussian standard errors before offset removal. Use
+a single ellipsoid for **all twenty readings** within each scan. Its radius in
+units of those errors is the square root of the upper $0.05/8$ critical value of
+$\chi^2_{20}$. Cauchy–Schwarz bounds the error of a projection by that radius
+times the length of its weights multiplied entry by entry by the reported
+errors. This covers all choices of zero-sum weights simultaneously. Subtracting
+any common offset cancels.
+
+The ratio of the later upper bound to the earlier lower bound in each component
+constrains that component's change. The larger of the two ratios bounds the
+change in contrast. At $T=1$ second and $\tau\le1$ second it is below 0.634 with
+the regression errors and below 0.931 in the sensitivity check. For
+$\tau\le0.001$ second the first calculation would need $T$ of at least 3.91
+seconds for this comparison to allow equal contrasts. The calculation gives a
+necessary duration under these assumptions. It leaves the actual pulse duration
+open.
+
+As before we have the published points, without the individual exposures. The
+first coverage calculation treats the template as fixed. We explored the data in
+developing the comparison. We haven't assigned a significance to that
+exploration. Timing jitter that invalidates the common grid, a changing
+frequency, different mixtures or a changing visibility for any other reason
+would require a different test.
+
+```python
+from scipy.optimize import brentq
+
+
+def templates(n):
+    u = np.arange(n) - (n - 1) / 2
+    phase = np.pi * u / 4
+    T = np.column_stack((np.sin(phase), np.cos(phase), np.ones(n)))
+    weights = np.linalg.solve(T.T @ T, T.T)
+    a, b = weights[:2]
+    assert np.allclose(a, -a[::-1]) and np.allclose(b, b[::-1])
+    assert np.allclose(weights[:2].sum(axis=1), 0)
+    return T, weights
+
+
+def readings(scan):
+    t, y, err = scan[np.argsort(scan[:, 0])].T
+    n = len(t)
+    us = np.rint(t * 1e6).astype(int)
+    assert n == 20 and np.all(np.diff(us) == 20)
+    assert np.max(abs(t - us * 1e-6)) < 4e-14
+    T, W = templates(n)
+    fit = W @ y
+    R = W[:2]
+    rms2 = sum((y - T @ fit) ** 2) / (n - 3)
+    radius = np.sqrt(
+        2 * fdist.isf(0.05 / len(scans), 2, n - 3) * rms2 * (R * R).sum(axis=1)
+    )
+    # Separate sensitivity check using the third column.
+    alt = sqrt(chi2.isf(0.05 / len(scans), n)) * np.linalg.norm(R * err, axis=1)
+    return t[0], fit[:2], radius, alt, np.sum(abs(R), axis=1)
+
+
+templates_result = [readings(s) for s in scans]
+
+
+def window(t, T, tick):
+    # t is a lower bound on the gap. T and tick are upper bounds.
+    width = min(T, 0.5 * T + tick) if tick <= T else tick
+    a = width**2 / (t * t - tick**2)
+    assert 0 <= a < 1 and t > tick
+    return a / (np.e * (1 - a))
+
+
+def corrected(i, T, tick, tabular=False):
+    h, raw, rad, alt, k = templates_result[i]
+    p = window(h, T, tick)
+    r = (alt if tabular else rad) + p * k
+    return np.abs(raw) - r, np.abs(raw) + r
+
+
+for i in [2, 4]:
+    h, raw, rad, alt, k = templates_result[i]
+    print("hold, weights, comparison", h, k, raw)
+    print("errors, alternative", rad, alt, window(h, 1, 1))
+for tabular in (False, True):
+    for tick in [1, 0.001]:
+        lo = corrected(2, 1, tick, tabular)[0]
+        hi = corrected(4, 1, tick, tabular)[1]
+        print(
+            "tabular errors, tick limit, lower, upper, ratio",
+            tabular,
+            tick,
+            lo,
+            hi,
+            max(hi / lo),
+        )
+        assert np.all(lo > hi)
+
+        # Full duration where this comparison first loses power.
+        def margin(T):
+            early = corrected(2, T, tick, tabular)[0]
+            late = corrected(4, T, tick, tabular)[1]
+            return min(early - late)
+
+        print("required duration at least", brentq(margin, 1, 5))
+```

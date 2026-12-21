@@ -274,6 +274,74 @@ This part uses established quantum field theory. See
 [Danielson, Satishchandran and Wald](https://arxiv.org/abs/2112.10798) and
 [Matsui](https://arxiv.org/abs/2607.20867) on the outgoing record, and
 [the difference and average calculation](https://arxiv.org/abs/2610.25994). The
-axioms don't select the vacuum. A continuous spectrum also leaves us with the
-task of finding a finite Rule for actual records. We can already
+axioms don't select the vacuum. We can
 [test what it predicts for a quiet hold](a_fresh_copy.md#what-if-only-the-outgoing-wave-keeps-a-record).
+
+## What can one new mark add?
+
+We can now do a version of the wave calculation with a **finite list of
+pulses**. The Rule uses the present shape of the outgoing wave. A pulse sent
+three ticks ago can still be there, three gaps farther out. We assume that
+enough of the wave survives to read these relationships. No private record of
+the past is needed by the Observer.
+
+Take the example of a slow, compact apparatus. Write $Q_j$ for its
+[table of squared projections](../waves/wave_power.md#a-rule-for-how-much-to-turn)
+at mark $j$, weighted by inertia in phase units and with the common part
+removed. Include the apparatus on **both** alternatives. A steady shape produces
+no outgoing pulse. Two successive changes that differ give
+
+$$
+A_j=(Q_j-Q_{j-1})-(Q_{j-1}-Q_{j-2}).
+$$
+
+For the two alternatives use $d_j$ for the difference between their pulses and
+$m_j$ for the average. A colon multiplies corresponding entries and adds. Write
+$L=-\log V$ for the loss of contrast and $k=\chi/5$ in radian units. Here is the
+proposed addition at mark $j$.
+
+$$
+\begin{aligned}
+\Delta\phi_j &= k\,d_j:(m_{j-1}-m_j),\\
+\Delta L_j &= \frac{k}{\pi}\left[
+|d_j|^2-2\sum_{n=1}^{\lfloor j/2\rfloor}
+\frac{d_j:d_{j-2n}}{(2n-1)(2n+1)}
+\right].
+\end{aligned}
+$$
+
+Put $j=0$ at the first pulse and supply the preceding average if the apparatus
+was already moving. The phase here is the part due to the proposed response to
+radiation. The ordinary phase due to a [steady pull](one_pair.md) still has to
+be added.
+
+For example, let the first pulse difference be $D$. Wait one tick with identical
+pulses. Then give the third pulse a difference $D/3$ in the same direction. In
+units of the first loss, the result is
+
+$$
+1+\frac19-\frac29=\frac89.
+$$
+
+Some contrast comes back. This can happen while the experiment stays open. Once
+the paths have joined and all new pulses are the same, $d_j=0$. Every subsequent
+addition vanishes. An exit count already read stays put.
+
+### Why those fractions?
+
+Use the
+[response of an orbit](../waves/wave_power.md#what-comes-back-to-the-orbit) to
+fix the part of the phase that changes sign when we exchange source and
+receiver. Require the same calculation no matter when the experiment starts. Of
+all the quadratic losses compatible with this response on arbitrarily long pulse
+lists, **this is the least loss for every list at once**. Minimizing the loss
+afresh at each mark would give a different answer and could change earlier
+readings.
+
+These are physical proposals. Even the distinction between odd and even delays
+comes from the particular finite differences we chose. With the same phase
+response a noisier record is possible. Changing how we calculate the wave at
+each mark could change the least loss too.
+
+[Derivation and finite update](../checks/wave_records.md) ·
+[Test without assuming a fringe frequency](a_fresh_copy.md#do-we-have-to-know-the-fringe-frequency)

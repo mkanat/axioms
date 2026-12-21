@@ -208,3 +208,48 @@ same and take twice as long to perform **every** part of a slow experiment. The
 wave contribution to minus the logarithm of the contrast should fall to **one
 sixteenth** of its former value. An independent record at each tick would
 accumulate twice as many copies over the longer hold.
+
+## Do we have to know the fringe frequency?
+
+We can drop the assumed **value** of the frequency. The
+[finite wave Rule](before_a_reply.md#what-can-one-new-mark-add) gives a new way
+to check the same cesium experiment, even if its effect varies from one reading
+to the next during a scan.
+
+Each scan has 20 readings spaced by 20 microseconds. Pair the first with the
+last, the second with the next to last and so on. A sinusoidal fringe sampled
+about its middle has two parts.
+
+- In the differences of paired readings, we see only the sine part.
+- In the sums, after removing the constant offset, we see only the cosine part.
+
+Take a fixed weighted average of each part. Whatever the actual frequency, we
+have multiplied the sine coefficient by one factor and the cosine coefficient by
+another. If the frequency stays the same across scans, so do those two factors.
+The starting angle can change. It can trade some of one part for the other. **It
+cannot shrink both at once** if the contrast stays the same.
+
+![Twenty exit readings for each of two hold times and the permitted ranges of their two projections. Both projections at 5 seconds exceed those at 15 seconds.](../figures/wave_readings.svg)
+
+_At right, the boxes include simultaneous measurement uncertainties and a
+separate allowance for the largest effect of changing the delay between the two
+waves. Each point gives the projection of the plotted data._
+
+|    Hold | Absolute odd part | Absolute even part |
+| ------: | ----------------: | -----------------: |
+|  5.11 s |    At least 0.188 |     At least 0.117 |
+| 15.05 s |     At most 0.120 |      At most 0.031 |
+
+Both parts shrank. Even allowing up to one second each for the opening and
+closing pulses, the underlying contrast at the later scan could be at most
+**64%** of the earlier one under this analysis. We allowed any tick up to one
+second in the wave bound. For a tick of at most one millisecond the limit
+becomes 58%. A more conservative check on the choice of weights, treating the
+tabulated errors as known, gives limits of 94% and 85% respectively.
+
+This is a limit on how much the two separated waves could explain. It doesn't
+require that contrast be lost to gravity at all. It assumes the same population,
+a common frequency, a quiet hold, fixed pulse shapes, and the
+[noise and timing model](../checks/minute.md#compare-the-scans-at-any-common-frequency).
+A spread of frequencies that lets different atoms drift out of step can also
+shrink both parts.

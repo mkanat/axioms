@@ -1410,6 +1410,19 @@ DOI didn't open in the browser preview. We used the
 row test, bounded-record obstruction, two-window inequality and numerical
 comparisons with the scans are our calculations.
 
+The [finite pulse update](checks/wave_records.md) uses the finite differences
+from [the orbit](checks/reaction.md) and the overlap test above. Hutchison's
+[Paper IV](https://github.com/lukehutch/gr-qc/blob/8e9958439c13f6d27b6e35a90c4f3454bb8612cd/04_planck_to_hubble/planck_to_hubble_full.tex#L1340-L1374)
+discusses the information in a traveling shell for a radial wave and the
+separate assumption of a joint phase. Our quadrupole application, minimum over
+all starting dates, and
+[comparison at an unknown frequency](checks/minute.md#compare-the-scans-at-any-common-frequency)
+are additional proposals. The latter uses all twenty entries of the scans at
+5.11 and 15.05 seconds from the same Panda data, with a second error model using
+the third column. [WaveRecords.lean](checks/WaveRecords.lean) checks the
+indicated finite identities. The exact comparison with rational turns uses the
+[same result on exponentials](#the-phase-of-free-fall).
+
 ## A changing strength
 
 For the
