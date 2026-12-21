@@ -870,6 +870,36 @@ The algebraic level bounds and the dynamical fits are calculations in these
 notes. The authors did not report our independent two-line fits or the fitted
 differential slopes.
 
+## Matter paths and tungsten
+
+[What the paths test](joining_paths.md) · [Calculation](path_calculation.md) ·
+[Transfer between species](held_atoms.md) ·
+[Inputs and hashes](checks/atom_paths.md)
+
+| Source                                                                | What we checked                                                                                                                                                                                                                                                                                                                                                                                              |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Overstreet, Asenbaum and Kasevich](https://arxiv.org/abs/2008.05609) | `AmJPhys_rev.tex`, lines 243–309. Laser, propagation and separation phases and the condition for the midpoint expression to be exact.                                                                                                                                                                                                                                                                        |
+| [Overstreet et al.](https://doi.org/10.1126/science.abl7152)          | [NSF copy](https://par.nsf.gov/servlets/purl/10340035N), Figures 1 and 2, text pages 226–227, raw text lines 98–124, 168–191, 303–327 and 338–366. The [Harvard file](https://doi.org/10.7910/DVN/O9IS7Y) has nine rows of measurements. The printed prediction bands are separate inputs.                                                                                                                   |
+| [Panda et al.](https://doi.org/10.1038/s41586-024-07561-3)            | [NSF manuscript](https://par.nsf.gov/servlets/purl/10525888), PDF layout text lines 171–213, 307–333 and 533–585. Switches, errors, slot, geometry and surveying. Checked against the [earlier title](https://arxiv.org/abs/2310.01344) and the [Zenodo files](https://doi.org/10.5281/zenodo.10995225). The block count, histogram and interpretation of the map are discussed [separately](held_atoms.md). |
+| [CODATA](https://arxiv.org/abs/2409.03787)                            | `submission.tex`, lines 5356–5358, LKB-20 rubidium recoil input. The [PubChem tungsten record](https://pubchem.ncbi.nlm.nih.gov/element/W) supplies the representative density for checking the map.                                                                                                                                                                                                         |
+
+For the three new articles we queried INSPIRE-HEP, Scholar, Crossref and
+DataCite, then arXiv for the first and third and PubMed for the last two.
+INSPIRE-HEP, Crossref and both PubMed queries answered. DataCite answered for
+the first article only. Scholar and the arXiv metadata queries were silent. The
+first source archive gave TeX and a PDF. The third was PDF only, with Paperclip
+numbered text. The second lookup didn't retrieve the paper. We found the Science
+PDF at NSF and read the NSF manuscript of the Nature article to check the
+journal title and numbers. The Science supplement returned 403. Further searches
+located the article and related work but didn't recover the full pulse sequence.
+We stopped with the published curves and explicit approximate paths.
+
+We checked all three bylines and titles, expanded the American Journal of
+Physics page range, replaced the Science article code in the pages field with
+226–229 and used the July issue date for Nature. The transfer calculation, tests
+of the repeated measurements and proposed comparison of the two half paths are
+ours.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

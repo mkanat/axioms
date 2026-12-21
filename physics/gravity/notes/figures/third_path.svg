@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Splitting the atom paths in two</title>
+  <desc id="description">Compare the top and bottom paths once. Repeat the comparison between the top and middle, then between the middle and bottom. A shared middle phase cancels in the sum.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="32" y="32" class="heading" text-anchor="start">Can we insert a path and leave the sum unchanged?</text>
+  <text x="32" y="59" text-anchor="start">Each run uses two of the same three paths in a falling frame.</text>
+  <path d="M52 182L200 101L348 182" stroke="#215c9d" stroke-width="3" fill="none"/>
+  <text x="200" y="91" class="blue" text-anchor="middle">A</text>
+  <path d="M200.0 101.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="200.0" cy="101.0" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M52 182L200 182L348 182" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="200" y="172" class="gold" text-anchor="middle">B</text>
+  <path d="M200.0 182.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="200.0" cy="182.0" r="4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M52 182L200 263L348 182" stroke="#006653" stroke-width="3" fill="none"/>
+  <text x="200" y="285" class="green" text-anchor="middle">C</text>
+  <path d="M200.0 263.0v0.0m-4 0h8m-8 0.0h8" stroke="#006653" stroke-width="1.6" fill="none"/>
+  <circle cx="200.0" cy="263.0" r="4" fill="#006653" stroke="white" stroke-width="1.1"/>
+  <path d="M52.0 182.0v0.0m-4 0h8m-8 0.0h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="52.0" cy="182.0" r="5" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <path d="M348.0 182.0v0.0m-4 0h8m-8 0.0h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="348.0" cy="182.0" r="5" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <text x="52" y="211" class="bold" text-anchor="middle">Start</text>
+  <text x="348" y="211" class="bold" text-anchor="middle">Meet</text>
+  <text x="409" y="96" class="bold" text-anchor="start">Calculation at +4.3 cm</text>
+  <text x="409" y="134" text-anchor="start">A minus B</text>
+  <text x="659" y="134" text-anchor="end">−139 mrad</text>
+  <text x="409" y="168" text-anchor="start">B minus C</text>
+  <text x="659" y="168" text-anchor="end">−125 mrad</text>
+  <text x="409" y="220" class="bold" text-anchor="start">Sum</text>
+  <text x="659" y="220" class="blue" text-anchor="end">−264 mrad</text>
+  <text x="409" y="254" class="bold" text-anchor="start">A minus C</text>
+  <text x="659" y="254" class="blue" text-anchor="end">−264 mrad</text>
+  <path d="M409 188H659" stroke="#8fa4b9" stroke-width="1.5" fill="none"/>
+  <path d="M32 304H667" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="32" y="333" class="bold" text-anchor="start">A separate phase on each path predicts exact cancellation.</text>
+  <text x="32" y="362" class="gold" text-anchor="start">Using just the two end forces leaves a gap of about 175 mrad.</text>
+</svg>

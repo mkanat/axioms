@@ -33,6 +33,12 @@
 [Can a new attraction raise one line and lower another?](notes/ordered_levels.md)
 · [Can a sloping mirror imitate an extra pull?](notes/mirror_slopes.md)
 
+### An atom on two paths
+
+[What does a falling atom have to remember?](notes/joining_paths.md) ·
+[Adding up the changes](notes/path_calculation.md) ·
+[From falling rubidium to held cesium](notes/held_atoms.md)
+
 ### Waves
 
 [A wave that arrives at one mark](notes/wave_at_a_mark.md) ·
