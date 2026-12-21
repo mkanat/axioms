@@ -216,7 +216,7 @@ def render_tex(md_path: Path, tex_path: Path, *, hexagon: bool = False) -> bool:
             "-M",
             f"paper-rel-dir={paper_rel_dir}",
             "-M",
-            "fig-subdir=figures/pdf",
+            "fig-subdir=." if hexagon else "fig-subdir=figures/pdf",
         ],
     )
     if tex_path.is_file() and tex_path.read_bytes() == tex:
@@ -364,6 +364,31 @@ def _combined_links(parts: dict[str, str]) -> None:
         parts[stem] = link.sub(internal, body)
 
 
+def _hexagon_bibliography(parts: dict[str, str]) -> None:
+    """Turn the Markdown bibliography and resolved cross-paper links into citations."""
+    entry = re.compile(r"\\item \\phantomsection\\label\{formalized:(ref-[^}]+)\}")
+    link = re.compile(r"\\hyperref\[formalized:(ref-[^\]]+)\]")
+    before, start, rest = parts["formalized"].partition(r"\begin{reflist}")
+    refs, end, after = rest.partition(r"\end{reflist}")
+    keys = entry.findall(refs)
+    if not start or not end or not keys or len(keys) != refs.count(r"\item "):
+        raise ValueError("Expected one reference key per bibliography entry")
+    if len(keys) != len(set(keys)):
+        raise ValueError("Duplicate bibliography key")
+    cited = {key for body in parts.values() for key in link.findall(body)}
+    if missing := cited.difference(keys):
+        raise ValueError(f"Unknown bibliography keys: {sorted(missing)}")
+    parts["formalized"] = (
+        before
+        + rf"\begin{{thebibliography}}{{{len(keys)}}}"
+        + entry.sub(r"\\bibitem{\1} ", refs)
+        + r"\end{thebibliography}"
+        + after
+    )
+    for stem, body in parts.items():
+        parts[stem] = link.sub(r"\\workcite{\1}", body)
+
+
 def _hexagon_sources(directory: Path) -> None:
     """Render the two papers from Markdown without touching the XeLaTeX builds."""
     space = REPO_ROOT / "space"
@@ -372,7 +397,7 @@ def _hexagon_sources(directory: Path) -> None:
     for stem in SPACE_PAPERS:
         tex = directory / f"{stem}.tex"
         md = space / f"{stem}.md"
-        convert_svgs(md, output_dir=directory / "figures" / "pdf")
+        convert_svgs(md, output_dir=directory)
         render_tex(md, tex, hexagon=True)
         preamble, body = tex.read_text(encoding="utf-8").split(r"\begin{document}")
         if not root:
@@ -380,6 +405,7 @@ def _hexagon_sources(directory: Path) -> None:
         root.append(rf"\input{{{stem}.tex}}")
         parts[stem] = body.split(r"\end{document}")[0]
     _combined_links(parts)
+    _hexagon_bibliography(parts)
     root.append(r"\end{document}")
     (directory / "main.tex").write_text("\n".join(root) + "\n", encoding="utf-8")
     for stem, body in parts.items():
@@ -408,6 +434,9 @@ def build_hexagon() -> None:
             bundle.extractall(work / "check")
         pdf = work / "space.pdf"
         _compile_latex(work / "check" / "main.tex", pdf, keep_aux=False, pdflatex=True)
+        upload = output / "upload"
+        shutil.copytree(sources, upload, dirs_exist_ok=True)
+        print(f"Wrote individual upload files to {_display_path(upload)}")
         for artifact in (archive, pdf):
             shutil.copy2(artifact, output)
             print(f"Wrote {_display_path(output / artifact.name)}")
@@ -447,7 +476,7 @@ def main() -> int:
     parser.add_argument(
         "--hexagon",
         action="store_true",
-        help="Build the combined space submission ZIP and preview PDF in tmp/hexagon.",
+        help="Build the combined space upload files, ZIP and preview PDF in tmp/hexagon.",
     )
     args = parser.parse_args()
     if args.hexagon:

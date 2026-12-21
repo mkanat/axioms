@@ -191,6 +191,15 @@ $endif$
   pdftitle={$title-meta$},
   pdfauthor={$author-meta$}
 ]{hyperref}
+$if(hexagon)$
+% The paper supplies its own heading and introduction. Keep the hanging
+% indent and let hyperref create a cite.<key> destination for each bibitem.
+\renewenvironment{thebibliography}[1]{%
+  \begin{reflist}\usecounter{enumiv}%
+}{\end{reflist}}
+% A single work may be cited by author, title or a phrase in the text.
+\newcommand{\workcite}[2]{\nocite{#1}\hyperlink{cite.#1}{#2}}
+$endif$
 
 % Widow/orphan prevention & clean line breaking
 \clubpenalty=10000
