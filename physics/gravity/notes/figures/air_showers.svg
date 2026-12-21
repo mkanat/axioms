@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">How heavy would the incoming particles have to be?</title>
+  <desc id="description">At 98 EeV the whole-nucleus rule requires a geometric mean mass number above 400, far beyond the two estimates near 19 and 25. The rule for separate nucleons requires about 20.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="28" y="29" class="heading" text-anchor="start">Geometric mean mass number required for a long flight</text>
+  <text x="43" y="339" text-anchor="end">1</text>
+  <path d="M53 334.0H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="311.594" text-anchor="end">2</text>
+  <path d="M53 306.6H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="284.188" text-anchor="end">4</text>
+  <path d="M53 279.2H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="247.959" text-anchor="end">10</text>
+  <path d="M53 243.0H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="220.553" text-anchor="end">20</text>
+  <path d="M53 215.6H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="179.844" text-anchor="end">56</text>
+  <path d="M53 174.8H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="156.919" text-anchor="end">100</text>
+  <path d="M53 151.9H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="129.513" text-anchor="end">200</text>
+  <path d="M53 124.5H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="102.107" text-anchor="end">400</text>
+  <path d="M53 97.1H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <path d="M53 77V334H655" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="85.5001" y="355" text-anchor="middle">4</text>
+  <path d="M85.5 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="123.882" y="355" text-anchor="middle">5</text>
+  <path d="M123.9 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="181.756" y="355" text-anchor="middle">7</text>
+  <path d="M181.8 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="243.105" y="355" text-anchor="middle">10</text>
+  <path d="M243.1 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="312.847" y="355" text-anchor="middle">15</text>
+  <path d="M312.8 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="362.329" y="355" text-anchor="middle">20</text>
+  <path d="M362.3 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="432.07" y="355" text-anchor="middle">30</text>
+  <path d="M432.1 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="481.553" y="355" text-anchor="middle">40</text>
+  <path d="M481.6 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="551.294" y="355" text-anchor="middle">60</text>
+  <path d="M551.3 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="600.776" y="355" text-anchor="middle">80</text>
+  <path d="M600.8 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="639.158" y="355" text-anchor="middle">100</text>
+  <path d="M639.2 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="354" y="380" class="bold" text-anchor="middle">Geometric mean energy in EeV</text>
+  <path d="M116.4 334.0L652.4 87.6" stroke="#a7470b" stroke-width="2.4" fill="none"/>
+  <path d="M116.4 334.0L652.4 210.8" stroke="#006653" stroke-width="2.4" fill="none" stroke-dasharray="7 4"/>
+  <path d="M64.9 294.9v1.6m-4 0h8m-8 -1.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="64.9" cy="295.6" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M104.5 288.9v1.6m-4 0h8m-8 -1.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="104.5" cy="289.7" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M144.1 280.6v1.6m-4 0h8m-8 -1.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="144.1" cy="281.4" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M183.7 275.1v1.6m-4 0h8m-8 -1.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="183.7" cy="275.9" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M223.3 271.9v1.6m-4 0h8m-8 -1.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="223.3" cy="272.7" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M262.9 269.6v1.6m-4 0h8m-8 -1.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="262.9" cy="270.3" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M302.5 259.3v2.4m-4 0h8m-8 -2.4h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="302.5" cy="260.5" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M342.1 256.5v2.4m-4 0h8m-8 -2.4h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="342.1" cy="257.7" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M381.7 247.8v3.2m-4 0h8m-8 -3.2h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="381.7" cy="249.4" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M421.3 238.7v3.2m-4 0h8m-8 -3.2h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="421.3" cy="240.3" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M460.9 234.0v4.7m-4 0h8m-8 -4.7h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="460.9" cy="236.3" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M496.6 232.4v4.7m-4 0h8m-8 -4.7h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="496.6" cy="234.8" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M536.2 227.6v7.1m-4 0h8m-8 -7.1h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="536.2" cy="231.2" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M579.8 227.2v11.9m-4 0h8m-8 -11.9h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="579.8" cy="233.2" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M635.2 210.2v15.8m-4 0h8m-8 -15.8h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="635.2" cy="218.2" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M64.9 282.6v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="64.9" cy="283.4" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M104.5 276.7v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="104.5" cy="277.5" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M144.1 268.8v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="144.1" cy="269.6" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M183.7 263.2v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="183.7" cy="264.0" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M223.3 260.1v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="223.3" cy="260.9" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M262.9 257.3v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="262.9" cy="258.1" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M302.5 248.2v1.6m-4 0h8m-8 -1.6h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="302.5" cy="249.0" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M342.1 245.0v2.4m-4 0h8m-8 -2.4h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="342.1" cy="246.2" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M381.7 236.3v3.2m-4 0h8m-8 -3.2h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="381.7" cy="237.9" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M421.3 227.6v3.2m-4 0h8m-8 -3.2h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="421.3" cy="229.2" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M460.9 223.3v4.0m-4 0h8m-8 -4.0h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="460.9" cy="225.3" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M496.6 221.3v4.0m-4 0h8m-8 -4.0h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="496.6" cy="223.3" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M536.2 217.0v6.3m-4 0h8m-8 -6.3h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="536.2" cy="220.1" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M579.8 216.2v11.1m-4 0h8m-8 -11.1h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="579.8" cy="221.7" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M635.2 199.6v15.0m-4 0h8m-8 -15.0h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="635.2" cy="207.1" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <path d="M25 55h24" stroke="#a7470b" stroke-width="2.5" fill="none"/>
+  <text x="57" y="60" class="gold" text-anchor="start">Whole nucleus</text>
+  <path d="M184 55h26" stroke="#006653" stroke-width="2.5" fill="none" stroke-dasharray="7 4"/>
+  <text x="217" y="60" class="green" text-anchor="start">Per nucleon</text>
+  <path d="M341.0 49.0v12.0m-4 0h8m-8 -12.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="341.0" cy="55.0" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="353" y="60" class="bold" text-anchor="start">Auger SD / EPOS</text>
+  <path d="M519.0 49.0v12.0m-4 0h8m-8 -12.0h8" stroke="#664092" stroke-width="1.6" fill="none"/>
+  <circle cx="519.0" cy="55.0" r="4" fill="#664092" stroke="white" stroke-width="1.1"/>
+  <text x="531" y="60" class="bold" text-anchor="start">SD / Sibyll</text>
+  <text x="90" y="116" class="bold" text-anchor="start">Mean must lie above the line</text>
+  <text x="90" y="138" text-anchor="start">for the indicated Rule.</text>
+  <text x="90" y="161" text-anchor="start">Bars show statistical errors.</text>
+</svg>

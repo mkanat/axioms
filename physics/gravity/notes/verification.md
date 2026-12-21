@@ -603,6 +603,54 @@ escaped ampersand in both A&A entries. We removed a spurious initial `and` from
 each GRAVITY byline. We used first authors Abuter, Abd El Dayem and Akiyama with
 the collaborations and didn't verify all their members individually.
 
+## Charged particles and the tick
+
+[The test](cosmic_steps.md) ·
+[Reproduction and data licenses](checks/showers.md) ·
+[Proof about grouping](checks/GroupedSteps.lean) ·
+[Full entries](references.bib)
+
+- [Maccione et al.](https://arxiv.org/abs/0902.1756), `UHECR-LV-v12.tex`, lines
+  668–696. Soft photon threshold.
+  [Saveliev et al.](https://arxiv.org/abs/1101.2903), `Paper_JHEP_G.tex`, lines
+  115–122 and 330–339. Equal momentum sharing and the mass dependence of the
+  threshold.
+- [Telescope Array](https://arxiv.org/abs/2311.14231), `scifile.tex`, lines 53
+  and 167–171. Reconstructed energy, uncertainties and the classifier.
+- [Altschul](https://arxiv.org/abs/0709.4478), `vcfinite.tex`, lines 298–311.
+  Approximate soft power. [Anselmi and Taiuti](https://arxiv.org/abs/1101.2019),
+  `lvqedphenZc.tex`, lines 257–269 and 1260–1296. Losses and compositeness.
+  [Kostelecký and Tasson](https://arxiv.org/abs/1508.07007), `1508.07007.tex`,
+  lines 1143–1158. The different parton assumption for gravitational emission.
+- [CODATA](https://arxiv.org/abs/2409.03787), `submission.tex`, lines 6244,
+  6299, 6301 and 6422. Fine structure constant, action conversion, Planck and
+  proton rest energies.
+- [Pierre Auger, PRL](https://arxiv.org/abs/2406.06315), `main.tex` lines 143
+  and 317, and [PRD](https://arxiv.org/abs/2406.06319), `main.tex` lines 113,
+  1079–1080. Surface measurements and the negative estimates of mass variance.
+  We used the
+  [corrected v2 mass table](https://www.auger.org/science/public-data/data-and-tables).
+- [Pierre Auger fluorescence paper](https://arxiv.org/abs/2605.12598),
+  `main.tex`, lines 933 and 1072–1155. Energy scale, four representatives, prior
+  on fractions, statistical and systematic errors. We checked the
+  [release](https://doi.org/10.5281/zenodo.18024023) against its headers, paper
+  and bin counts.
+
+For the nine new studies we checked INSPIRE-HEP, Scholar, Crossref, DataCite and
+arXiv. PubMed was also consulted for Telescope Array and the Auger PRL. Scholar
+yielded no usable records. The other indexes answered. We used the authors'
+LaTeX in all nine cases. Paperclip supplied numbered text except for a one-line
+shortfall on the Auger detector paper. The ScienceDirect PDF request for
+Altschul returned 403. The arXiv copy worked. No further full-text search was
+necessary.
+
+We checked the titles and bylines, restored initial punctuation for Taylor and
+Mattingly, repaired the exponents on the three Auger titles and protected proper
+names, including Čerenkov where spelled that way. We removed a stray initial
+`and` from the Telescope Array author list. We used first authors Abbasi and
+Abdul Halim with their collaborations and didn't verify every collaboration
+member individually.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

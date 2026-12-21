@@ -154,6 +154,10 @@ one such count and a rest phase scale would make an absolute prediction
 possible. We have neither an independent tick measurement nor a derivation of
 that count from a specified material arrangement.
 
+We can try a [Rule with a measurable effect per mark](cosmic_steps.md). A
+separate [grouping test](grouping_a_step.md) tells us when a correction of this
+kind would depend on how we name a Collection.
+
 ## What do strength measurements tell us?
 
 Run the equation backwards. Use the

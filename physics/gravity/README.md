@@ -16,6 +16,11 @@
 
 [From a star's orbit to a black hole's shadow](notes/orbit_to_shadow.md)
 
+### What happens on one tick?
+
+[How many turns did the hand make?](notes/grouping_a_step.md) ·
+[How far could a charged particle get?](notes/cosmic_steps.md)
+
 ### Waves
 
 [A wave that arrives at one mark](notes/wave_at_a_mark.md) ·
