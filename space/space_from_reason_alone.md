@@ -2436,26 +2436,21 @@ something else.
 
 ### 47. Non-Coincidence
 
-_Note: From here on, Part V is written by GPT-6.3 Astra and has not been
-edited._
-
 In Figure 45, B and the mark for $(A,C)$ were in exactly the same place. Could
 two different _points_ be in the same place?
 
-No. The theorem in [Section 37.1] gives each individual Entity its own position
-in the drawing. Why did we need that?
+No. The Euclidean Representation Theorem ([Section 37.1]) gives each individual
+Entity its own position in the drawing.
 
-If two points occupied the same position, they'd give the same answer to every
-Similarity question we could ask them both. Once we have at least three
-individual Entities, that would violate Separation ([Section 32]). With just two
-points there are no Similarity questions at all, and we can always draw the
-points separately.
-
-So if we go to put a point somewhere and there's already a point there, we've
-found out something about that point. That's what happened with T in
-[Section 17.1].
+What causes the theorem to guarantee that? Well, if two points occupied the same
+position, they'd give the same answer to every Similarity question we could ask
+them both. Once we have at least three individual Entities, that would violate
+Separation ([Section 32]).
 
 ### 48. Linear Consistency
+
+_Note: From here on, Part V is written by GPT-6.3 Astra and has not been
+edited._
 
 Let's say A, B, and C are on a straight line, and A, C, and D are also on a
 straight line. How do I know it's the _same_ line?
@@ -2738,7 +2733,6 @@ haven't decided in advance that T is on the line.
 [Section 13]: #13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line
 [Section 15]: #15-four-directions-the-two-dimensional-reference-frame
 [Section 17]: #17-making-our-reference-frame-into-an-actual-2d-grid
-[Section 17.1]: #171-can-we-always-keep-going
 [Section 18]: #18-which-side-of-the-line
 [Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
