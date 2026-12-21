@@ -2173,21 +2173,10 @@ No.~The Euclidean Representation Theorem (\hyperref[the-euclidean-representation
 
 What causes the theorem to guarantee that? Well, if two points occupied the same position, they'd give the same answer to every Similarity question we could ask them both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}).
 
-\subsection*{48. Most Similar}\label{most-similar}
-\addcontentsline{toc}{subsection}{48. Most Similar}
+\subsection*{48. Euclid's Common Notions}\label{euclids-common-notions}
+\addcontentsline{toc}{subsection}{48. Euclid's Common Notions}
 
 \emph{Note: From here on, Part V is written by GPT-6.3 Astra and has not been edited.}
-
-Suppose I give you a group of Entities and ask you which one A is most similar to. Is there always an answer?
-
-Yes, as long as the group is finite, there's at least one alternative, and A can compare any two of them.
-
-Pick one. Compare it to each of the others in turn, always keeping the one A is more similar to. If there's a tie, keep either one. By Transitivity, the one we've kept beats or ties everything we've considered so far. There could even be a tie for first place among \emph{all} of them.
-
-Here we're asking what \emph{one} Entity is most similar to. With Ordering (\hyperref[ordering]{\color{black}Section 41}), the answers from \emph{every} Entity have to fit together.
-
-\subsection*{49. Euclid's Common Notions}\label{euclids-common-notions}
-\addcontentsline{toc}{subsection}{49. Euclid's Common Notions}
 
 At the beginning of Book I of the \emph{Elements}, Euclid gives us five \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#ref-euclid}{Common Notions}. How many of those do we have to take as axioms?
 
@@ -2197,13 +2186,13 @@ No.~Remember \hyperref[the-euclidean-representation-theorem]{\color{black}Sectio
 
 So let's see how the five Common Notions work. I'll use lengths for the examples. We could just as well compare two areas, or two volumes.
 
-\subsubsection*{49.1 Two Things Equal to the Same Thing Are Equal to Each Other}\label{two-things-equal-to-the-same-thing-are-equal-to-each-other}
-\addcontentsline{toc}{subsubsection}{49.1 Two Things Equal to the Same Thing Are Equal to Each Other}
+\subsubsection*{48.1 Two Things Equal to the Same Thing Are Equal to Each Other}\label{two-things-equal-to-the-same-thing-are-equal-to-each-other}
+\addcontentsline{toc}{subsubsection}{48.1 Two Things Equal to the Same Thing Are Equal to Each Other}
 
 Remember when we first extended our ruler in Figure 12? We already knew that \(AB = BC\). Then we made \(CP = BC\). So \(AB = CP\), even though those two parts of the ruler don't have a single point in common. By \hyperref[ordering]{\color{black}Section 41}, all three lengths are tied in the same ordering.
 
-\subsubsection*{49.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
-\addcontentsline{toc}{subsubsection}{49.2 If We Add Equals to Equals, the Wholes Are Equal}
+\subsubsection*{48.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
+\addcontentsline{toc}{subsubsection}{48.2 If We Add Equals to Equals, the Wholes Are Equal}
 
 Let's put B between A and C, and E between D and F, as in Figure 78. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
 
@@ -2217,15 +2206,15 @@ wholes?}
 
 Notice that the two parts of the top line share B. Did we count anything twice? No.~A point has no length. In the same way, two squares can share a side when we add their areas, because a line has no area.
 
-\subsubsection*{49.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
-\addcontentsline{toc}{subsubsection}{49.3 If We Subtract Equals from Equals, the Remainders Are Equal}
+\subsubsection*{48.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
+\addcontentsline{toc}{subsubsection}{48.3 If We Subtract Equals from Equals, the Remainders Are Equal}
 
 This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 78. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
 
 Did we ever have to give the Observer the ability to add or subtract? All we asked it to do was put one point between two others and say which lengths were equal.
 
-\subsubsection*{49.4 Things That Coincide Are Equal}\label{things-that-coincide-are-equal}
-\addcontentsline{toc}{subsubsection}{49.4 Things That Coincide Are Equal}
+\subsubsection*{48.4 Things That Coincide Are Equal}\label{things-that-coincide-are-equal}
+\addcontentsline{toc}{subsubsection}{48.4 Things That Coincide Are Equal}
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a line from A to B. Now draw a line from A to the mark for \((A,C)\).
 
@@ -2236,8 +2225,8 @@ Let's go back to our first straight line, with B halfway between A and C. Draw a
 
 You just drew right over the first line, all the way from one end to the other. How could the two lengths differ?
 
-\subsubsection*{49.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
-\addcontentsline{toc}{subsubsection}{49.5 The Whole Is Greater Than the Part}
+\subsubsection*{48.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
+\addcontentsline{toc}{subsubsection}{48.5 The Whole Is Greater Than the Part}
 
 Look at Figure 78 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 47}). So \(AB < AC\), and going the other way, \(BC < AC\).
 
@@ -2245,13 +2234,13 @@ What if we're talking about volume? Cut a corner off a cube. However small the p
 
 So how many of the five did we have to take as axioms? None of them.
 
-\subsection*{50. The Golden Ratio}\label{the-golden-ratio}
-\addcontentsline{toc}{subsection}{50. The Golden Ratio}
+\subsection*{49. The Golden Ratio}\label{the-golden-ratio}
+\addcontentsline{toc}{subsection}{49. The Golden Ratio}
 
 Just for fun, how few Similarity questions would we have to answer to get the \textbf{Golden Ratio}?
 
-\subsubsection*{50.1 A Triangle Inside a Triangle}\label{a-triangle-inside-a-triangle}
-\addcontentsline{toc}{subsubsection}{50.1 A Triangle Inside a Triangle}
+\subsubsection*{49.1 A Triangle Inside a Triangle}\label{a-triangle-inside-a-triangle}
+\addcontentsline{toc}{subsubsection}{49.1 A Triangle Inside a Triangle}
 
 Suppose we already know that C is between A and B. Let's call the mark for \((A,C)\) M. How far is B from M?
 
@@ -2283,8 +2272,8 @@ How much did we enlarge the little triangle? Since all three blue lengths are eq
 
 That's the Golden Ratio. So if \(AM\) is one unit long, B is exactly \(\varphi\) units away from the mark for \((A,C)\), or about 1.618 units.
 
-\subsubsection*{50.2 How Many Questions Was That?}\label{how-many-questions-was-that}
-\addcontentsline{toc}{subsubsection}{50.2 How Many Questions Was That?}
+\subsubsection*{49.2 How Many Questions Was That?}\label{how-many-questions-was-that}
+\addcontentsline{toc}{subsubsection}{49.2 How Many Questions Was That?}
 
 Three? Well, how did we know that C was between A and B?
 
