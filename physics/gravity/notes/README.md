@@ -114,8 +114,10 @@ still needs a prediction of the beam's vibration.
    [follow one slow orbit step by step](waves/wave_power.md#what-comes-back-to-the-orbit)
    to leading order in the loss. The
    [one-mark trial](waves/wave_power.md#can-a-whole-turn-take-one-tick) gives
-   too much radiation in the Sun. We still need the motion during a microscopic
-   encounter.
+   too much radiation in the Sun.
+   [One quantum per emission](waves/wave_power.md#let-the-pair-pay-for-each-emission)
+   gives a much smaller average loss. We still need a finite Rule for the motion
+   during a microscopic encounter.
 3. **Make a prediction we can lose.** Specify the inputs, keep a measurement out
    of the fit and compare it with the answer. The
    [two cylinder experiments](laboratory/reading_the_cylinders.md) are a

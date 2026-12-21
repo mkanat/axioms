@@ -431,6 +431,86 @@ successive marks could have the same final deflection and a much smaller loss.
 [Calculations](../checks/solar_turns.md) ·
 [Data and qualifications](../verification.md#the-cost-of-one-turn)
 
+## Let the pair pay for each emission
+
+The one-tick calculation doesn't lose much energy **per encounter**. Why does it
+go so wrong? Consider a wave of angular frequency $\omega$. Try a familiar extra
+Rule from quantum physics. The smallest emission at that frequency carries
+energy $\hbar\omega$. A tiny average loss can mean that very few encounters emit
+anything. Each encounter that does emit must still have the energy to pay for
+the whole emission.
+
+Suppose the electron and proton arrive separately and leave separately. In their
+center frame they have kinetic energy $K$ to spend. If they leave with fraction
+$x$ of their original relative momentum in magnitude, then to leading order at
+low speed,
+
+$$
+\hbar\omega=K(1-x^2),\qquad 0\le x\le1.
+$$
+
+No choice of the number of ticks in a collision enters that comparison. A pair
+with $K=5$ keV can supply at most about $7.6\times10^{18}$ radians per second.
+At a Planck tick even the fastest allowed phase advances only
+$4.1\times10^{-25}$ radians per mark. Extending the low-frequency result out to
+the scale of a tick made an enormous difference.
+
+### What changes during the encounter?
+
+Use the [same work relation](#the-work-done-by-changing-the-comparison) as for
+the stars. A passing wave changes the lengths that enter the kinetic energies.
+It also changes the length that enters the **electrical interaction** between
+the two charges. Both changes matter for the reverse process of making a wave.
+
+Here is the shape of the predicted emission, after averaging over the direction
+in which the wave leaves. For incoming and outgoing unit directions $a,b$,
+measure the squared change of momentum in units of the incoming momentum
+squared,
+
+$$
+u=a\cdot b,\qquad t=|a-xb|^2=1+x^2-2xu.
+$$
+
+Write $y$ for the squared screening momentum of the surrounding plasma in the
+same units. For one screened electrical interaction, the energy spectrum at that
+angle is proportional to
+
+$$
+\boxed{\frac{x}{(t+y)^2}\left[
+2x^2(1-u^2)+\frac{2}{3}(1-x^2)^2
+\left(1+\frac{t}{t+y}\right)^2\right].}
+$$
+
+At fixed nonzero angle the second term goes away as the wave energy approaches
+zero. We recover the earlier squared sine. At higher energies the $t/(t+y)$ from
+the interaction becomes important. Omitting it in the unscreened calculation
+leaves **only 13/25 of the energy** summed over all angles and allowed
+frequencies. This is another appearance of the
+[stress that binds matter](../strength/bound_sources.md#an-answer-using-three-size-readings).
+
+### What could the Sun tell us?
+
+Count the same incoming energies, scattering angles and solar region as before.
+With the quantum Rule, a weak scattering approximation and laboratory gravity,
+we get between **$1.31\times10^{-21}$ and $1.37\times10^{-21}$ of the Sun's
+luminosity**. Even counting every speed and angle in that approximation, without
+screening and over the whole Sun, gives less than $9\times10^{-20}$ for these
+electron–proton encounters.
+
+The
+[calculation](../checks/solar_turns.md#allow-only-emissions-the-pair-can-pay-for)
+recovers the screened spectrum of
+[García-Cely and Ringwald](https://arxiv.org/abs/2407.18297). Both calculations
+use quantum transition amplitudes. Agreement checks our treatment of the
+interaction. Solar energy measurements have nowhere near the precision to verify
+that spectrum. A sufficiently smooth classical deflection could also pass the
+energy test.
+
+We borrowed quantum mechanics here. We haven't specified a finite Rule that
+chooses one outgoing state of the Collection at the newest mark. And the result
+now depends on the usual strength $\chi\tau^2$, with no separate measurement of
+a tick.
+
 ## What comes back to the orbit?
 
 For two bodies passing one another slowly, we have a way to resolve a turn over
@@ -554,8 +634,10 @@ period changes.
 This construction applies to a slow, weak orbit whose shape changes little over
 the travel time of light across it. The smooth limit of the added motion is the
 familiar Burke–Thorne reaction. We knew that result. The argument here is about
-what can be calculated **at a mark**. It supplies neither the microscopic forces
-during an electron collision nor the corrections needed in a
+what can be calculated **at a mark**. We still need the microscopic forces
+during an electron collision. The
+[spectrum above](#let-the-pair-pay-for-each-emission) predicts a distribution of
+outgoing energies. We also need the corrections in a
 [rapid inspiral](../early_orbits/two_doublings.md).
 
 [Derivation and checks](../checks/reaction.md) ·

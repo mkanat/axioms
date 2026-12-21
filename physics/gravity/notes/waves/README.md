@@ -13,7 +13,9 @@ independent changes in recordings of GW170817.
 decrease one another's outgoing energy.
 [One turn in a tick](wave_power.md#can-a-whole-turn-take-one-tick) would be hard
 to see at a particle accelerator. In the Sun we get a much sharper test of that
-proposal.
+proposal. If the pair must
+[pay for each emission](wave_power.md#let-the-pair-pay-for-each-emission), the
+predicted loss becomes too small to distinguish from zero.
 
 ## How much the pair loses
 

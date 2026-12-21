@@ -1759,6 +1759,34 @@ was silent for all three. INSPIRE was also silent for Wan et al. The finite
 differences, numerical trials and conditional prediction from period change are
 our calculations.
 
+## A transition between two momenta
+
+[What changes in the Sun](waves/wave_power.md#let-the-pair-pay-for-each-emission)
+·
+[Derivation and numerical checks](checks/solar_turns.md#allow-only-emissions-the-pair-can-pay-for)
+
+- [Boughn and Rothman](https://doi.org/10.1088/0264-9381/23/20/006),
+  [source](https://arxiv.org/src/gr-qc/0605052), `0605052.tex` lines 144–167,
+  523–567, 604–618, 637–644 and 908–924. We checked the hydrogen wave functions,
+  mode count, final rate and the inclusion of the electric field. INSPIRE,
+  Crossref and DataCite were consulted. Scholar returned no records.
+- [García-Cely and Ringwald](https://doi.org/10.1103/gtwg-pr41),
+  [source](https://arxiv.org/src/2407.18297v2), `SM.tex` lines 106–132, 416–428.
+  Compare the full distinguishable-particle rate, with $\xi=x$ and $\xi_s^2=y$,
+  including terms omitted in their summary table.
+  [Transfer.lean](checks/Transfer.lean) checks the algebra from the mixing step
+  and the two squares through the endpoint identities. The wave quantization and
+  the transition probabilities are physical inputs.
+- [Steane](https://doi.org/10.1103/PhysRevD.109.063032),
+  [source](https://arxiv.org/src/2309.06972v2), `solargw_v6.tex` lines 766–811,
+  for the unscreened spectrum, integrated coefficient and warning about small
+  outgoing momenta.
+
+Use the same [solar files and constants](#the-cost-of-one-turn). Our selection,
+test with the interaction part omitted and screening bound are calculations
+within the stated model. No direct measurement of this gravitational spectrum
+enters.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

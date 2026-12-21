@@ -3,9 +3,12 @@
 [Wave Rule and verdict](../waves/wave_power.md#can-a-whole-turn-take-one-tick) ·
 [Source locations](../verification.md#the-cost-of-one-turn)
 
-We test a particular extension of the weak wave equation. Take the entire change
-of motion in one tick. Use a difference across one mark for the wave power even
-for that abrupt a change. The verdict depends on both assumptions.
+First take the entire change of motion in one tick. Use a difference across one
+mark for the wave power even for that abrupt a change. The verdict depends on
+both assumptions. Then
+[let the pair pay for each emission](#allow-only-emissions-the-pair-can-pay-for).
+To run all the checks, save the [four solar files](#numerical-calculation) in
+one directory. Run the Python blocks in order there with NumPy.
 
 ## One sum over the tracks
 
@@ -534,4 +537,371 @@ for name in digests:
             / luminosity
         )
         print(name, s, total)
+```
+
+## Allow only emissions the pair can pay for
+
+[Physical proposal](../waves/wave_power.md#let-the-pair-pay-for-each-emission) ·
+[Checks in Lean](Transfer.lean) ·
+[Sources](../verification.md#a-transition-between-two-momenta)
+
+We now change the emission Rule. Use quantum mechanics for the matter and for
+the two transverse wave modes. Use the same coupling to a change of squared
+lengths that gave the
+[work in the wave](../waves/wave_power.md#the-work-done-by-changing-the-comparison).
+The approximations below require slow relative motion and weak scattering. Keep
+the leading contribution in the electrical interaction and in gravity. Let $G$
+denote the measured combination $\chi c^5\tau^2/\hbar$.
+
+### How much does one mode carry?
+
+Use SI units. Call the spatially integrated stress $S$. For a plane wave nearly
+constant across the encounter, the interaction energy is $-h:S/2$. Use a box of
+volume $V$ and polarization matrices $e$ with $e:e=1$. The wave energy density
+is $c^2\langle\dot h:\dot h\rangle/(32\pi G)$. Write a real traveling wave as
+$e A\exp(i\phi)$ plus its conjugate. Equating the energy in the box to
+$\hbar\omega$ gives the squared one-quantum amplitude
+
+$$
+|A|^2=\frac{16\pi G\hbar}{Vc^2\omega}.
+$$
+
+For a matter transition from state $i$ to state $f$, apply the usual golden
+rule. Before summing the matter states, multiply
+
+- $2\pi/\hbar$ and the energy constraint $\delta(K-K'-\hbar\omega)$,
+- the squared interaction $|A|^2 |e:S_{fi}|^2/4$,
+- the energy $\hbar\omega$ and
+- $V\omega^2 d\omega\,d\Omega/[(2\pi)^3 c^3]$ for the wave modes per
+  polarization.
+
+Summing polarizations and integrating over the direction of the wave replaces
+$|e:S_{fi}|^2$ by $8\pi |S_{fi}^{\mathrm{TF}}|^2/5$. Here TF removes the
+three-dimensional trace and the norm uses complex conjugates. This is the
+[two-fifths average](../waves/wave_power.md#from-a-source-to-those-two-changes).
+The box cancels. The emitted power per angular frequency for this transition is
+
+$$
+\frac{8G\hbar\omega^2}{5c^5}|S_{fi}^{\mathrm{TF}}|^2
+\delta(K-K'-\hbar\omega).
+$$
+
+This use of a density of states and a long observation interval is a continuum
+approximation. The existence of ticks does not supply a probability law.
+
+### Check on a bound pair
+
+For an isolated pair let $Q$ be the trace-free mass quadrupole. The relation
+$S^{\mathrm{TF}}=\ddot Q/2$ gives $S_{fi}^{\mathrm{TF}}=-\omega^2 Q_{fi}/2$,
+since the transition phase changes by $\omega$ per second. Integrate over
+positive frequency and divide by the energy of one emission. The rate is
+
+$$
+\Gamma=\frac{2G\omega^5}{5\hbar c^5}|Q_{fi}|^2.
+$$
+
+Take hydrogen with a fixed nucleus and the $3d$ state with magnetic number two.
+For Bohr radius $a$, electron position $r=(r_1,r_2,r_3)$ of length $R$, the
+spatial wave functions are proportional to $(r_1+i r_2)^2 e^{-R/(3a)}$ and
+$e^{-R/a}$. Use the normalizations of
+[Boughn and Rothman](https://arxiv.org/abs/gr-qc/0605052). The nonzero
+quadrupole entries are $Q_{11}=-Q_{22}=-i Q_{12}=-i Q_{21}=81m_e a^2/256$. For
+example, the angular integral for entry 11 is $8\pi/15$, and the radial one is
+$6!(3a/4)^7$. Hence $|Q_{fi}|^2=3^8 m_e^2 a^4/2^{14}$. With
+$\omega=4\hbar/(9m_e a^2)$ this gives their rate $\alpha^6Gm_e^3c/(360\hbar^2)$,
+about $5.70\times10^{-40}$ per second.
+
+We can see the interaction contribution directly. Keep the trace-free part of
+$p_i p_j/m_e-r_i \partial_j(-\alpha\hbar c/R)$. Apply the two momentum
+derivatives to the final $1s$ state. In units of $-(\hbar/m_e a^2)^2 Q_{fi}$ the
+kinetic part gives
+
+$$
+\frac{(4/3)^2}{6\cdot5}+\frac{(4/3)^3}{6\cdot5\cdot4}=\frac{32}{405}.
+$$
+
+The electrical part gives another $(4/3)^3/(6\cdot5\cdot4)=8/405$. These are the
+same radial integral with two or three fewer powers of $R$. The sum gives
+$\omega^2/2$ in the required units. Holding the source potential fixed while
+varying the kinetic energy would miss a fifth of this amplitude.
+
+### Let both particles escape
+
+Use relative momentum $p a$ before and $p x b$ after the encounter, with unit
+vectors $a,b$, reduced mass $m$, $K=p^2/(2m)$ and $K'=K x^2$. Here $a$ is now a
+direction. Neglect the radiated momentum in the relative kinematics to leading
+order in speed divided by $c$. Define
+
+$$
+q=a-xb,\quad t=q\cdot q,\quad u=a\cdot b,\quad W=1-x^2,\quad
+D=t+y,\quad y=\kappa^2/p^2.
+$$
+
+The screening momentum $\kappa$ is in momentum units. For one screened Coulomb
+interaction the momentum-space matrix element $U$ is proportional to $1/(p^2D)$.
+In the first Born approximation the incoming state gains a component of the
+outgoing momentum state with coefficient $U/(K-K')$. The outgoing bra gets the
+opposite denominator. Since the kinetic stress is diagonal in momentum, together
+these give
+
+$$
+\frac{U}{K-K'}\,\frac{p^2}{m}
+\left(x^2bb^{\mathsf T}-aa^{\mathsf T}\right).
+$$
+
+Vary the squared-distance matrix by $h$. At fixed canonical momentum the inverse
+matrix changes by $-h$ to first order. The squared transfer changes by
+$-p^2 q^{\mathsf T} h q$. Hold the screening scale fixed. The change of $U$ is
+therefore $U q^{\mathsf T} h q/D$. This is another contribution to
+$-h:S_{fi}/2$. A change in the volume normalization contributes only to the
+trace. Add the two stresses **before** squaring. For $K-K'=\hbar\omega$,
+
+$$
+\frac{\hbar\omega}{U} S_{fi}^{\mathrm{TF}}=2K B^{\mathrm{TF}},\qquad
+B=x^2bb^{\mathsf T}-aa^{\mathsf T}-\frac{W}{D}qq^{\mathsf T}.
+$$
+
+This calculation is for positive energy transfer. Take the soft limit after
+forming the product.
+
+The final momentum shell contributes $m p x$ per unit solid angle after using
+the energy constraint. The elastic one contributes $m p$. Divide by the elastic
+golden-rule factor $(2\pi/\hbar)|U|^2$ at the **same transfer**, then restore
+the associated Born area $(\alpha\hbar c/(K D))^2$. This is just a way to fix
+the incident flux normalization. Let $d\Sigma$ be the emitted energy times
+differential cross section. Integrate over the azimuth of the outgoing relative
+momentum.
+
+$$
+\begin{aligned}
+\frac{d^2\Sigma}{d\omega\,du}
+&=\frac{32G(\alpha\hbar c)^2}{5c^5}\ x\,N(x,u,y),\\
+N&=\frac{|B^{\mathrm{TF}}|^2}{D^2}
+=\frac{2x^2(1-u^2)}{D^2}
++\frac{2 W^2}{3}\left(\frac{1}{D}+\frac{t}{D^2}\right)^2 .
+\end{aligned}
+$$
+
+At $x=1$ this is the [soft result](#the-energy-of-one-slow-turn) with the
+screened cross section. At $x=0$ the final momentum shell vanishes. There is no
+extra free normalization at the high-frequency end.
+
+### Check all angles against the screened calculation
+
+For $x>0$ put $P=(1+x)^2$, $M=(1-x)^2$, $R=1+x^2+y$, $D_+=P+y$ and $D_-=M+y$.
+Change variables from $u$ to $D$. The quantity $3x\int_{-1}^1 N\,du$ is the
+following primitive evaluated at $D_+$ minus its value at $D_-$,
+
+$$
+-\frac{3D}{4}+\frac{3R}{2}\log D-
+\frac{3x^2-3R^2/4+4W^2}{D}+\frac{2W^2 y}{D^2}
+-\frac{W^2 y^2}{3D^3}.
+$$
+
+Use $W^2=PM$ and $3x^2-3R^2/4=-3D_+D_-/4$. We get
+
+$$
+\begin{aligned}
+3x\int_{-1}^1 N\,du
+&=\frac{3R}{2}\log\frac{D_+}{D_-}+10x+J(P,M)-J(M,P),\\
+J(P,M)&=\frac{yM(18P^2+29Py+12y^2)}{3(P+y)^3}.
+\end{aligned}
+$$
+
+This is exactly the bracket in the
+[García-Cely and Ringwald supplement](https://arxiv.org/pdf/2407.18297) for
+distinguishable particles with unit charge magnitudes. To compare their
+differential cross section times speed, divide the emitted energy by
+$\hbar\omega$ and multiply by $p/m$. We kept the full screening dependence.
+[Lean](Transfer.lean) checks the two squares, the powers of $D$ in the integrand
+and the algebra of the endpoints.
+
+### How much can screening matter?
+
+Take any nonnegative weighted average of these potentials with weights adding to
+one. The stress amplitude is linear in the potential at this order. Replace
+$1/D$ and $1/D^2$ in the last expression for $N$ by their respective averages
+$f,g$ **inside** the squares. For $t>0$ we have $0\le tf\le1$ and
+$0\le t^2g\le1$. Thus neither square can exceed the unscreened one. This also
+covers a single static screening scale. We haven't included a dynamical response
+of the surroundings to the wave.
+
+For no screening, integrate $x\int N\,du$ over the fractional energy carried
+away, $1-x^2$. The result is
+
+$$
+\int_0^1 2x\left[(1+x^2)\log\frac{1+x}{1-x}+\frac{10x}{3}\right] dx
+=\frac{50}{9}.
+$$
+
+The two log moments with weights $x$ and $x^3$ are $1$ and $2/3$, respectively.
+Integrate by parts using primitives vanishing at $x=1$. The unscreened spectrum
+has an integrable singularity at the soft end. The total is
+$\Sigma=(320/9)G(\alpha\hbar c)^2 K/(\hbar c^5)$, as in
+[Steane's Born calculation](https://arxiv.org/abs/2309.06972) for an external
+potential with the appropriate reduced mass.
+
+Omit just the interaction part of the stress. The decrease in $N$ is $2W^2/t^2$
+for $y=0$. Since $\int_{-1}^1 du/t^2=2/W^2$ for $x<1$, this removes
+$\int_0^1 8x^2\,dx=8/3$ from $50/9$, leaving $26/9$.
+
+### Solar powers with the energy constraint
+
+Use the profiles, thermal velocities, angular selection and temperature cuts
+from [the one-tick test](#how-many-such-turns). In the integrals $K/(kT)$ now
+has weight proportional to its square times its negative exponential, because
+$\Sigma$ is proportional to $K$ at fixed $y$. The code integrates the energy
+fraction with $2x\,dx$ and the scattering cosine over $[-1/2,1/2]$. All entries
+below are in units of $10^{-21}$ times the nominal solar luminosity. Each column
+changes only the stated choice relative to the first.
+
+| Profile      | Screened | Omit interaction stress | Require $x\ge 1/2$ | No screening |
+| ------------ | -------: | ----------------------: | -----------------: | -----------: |
+| B16 AGSS09   |    1.334 |                   0.876 |              0.997 |        1.360 |
+| B16 GS98     |    1.311 |                   0.861 |              0.980 |        1.337 |
+| BS05 AGS, OP |    1.368 |                   0.898 |              1.023 |        1.395 |
+| BS05 OP      |    1.340 |                   0.879 |              1.001 |        1.365 |
+
+The Born approximation can fail for small final speeds. In the third column of
+numbers we retain only final speeds at least half the incoming one, so the
+Coulomb parameter $\alpha c/v$ stays below 0.132 at both ends. About three
+quarters of the estimate survives this cut. This tests sensitivity to one
+assumption, without assigning an error bar.
+
+The last number printed for each model uses all angles, the whole Sun and all
+thermal energies in the unscreened model. It uses
+$\langle vK\rangle=2kT\langle v\rangle$ and ranges from $8.36$ to $8.71$ times
+$10^{-20}$ solar luminosities. The bound on screening applies **within this
+approximation**. The slowest collisions, very soft waves with multiple
+scatterings, ionization in the outer layers, electron occupation effects,
+transitions into bound states and other emission channels would require separate
+treatment. None of these calculations measures an individual tick.
+
+Continue the [numerical calculation](#numerical-calculation) with NumPy. The
+code compares the full matrix, its two squares and the integrated spectrum at 19
+momentum and screening pairs. The solar result is checked at two orders of
+quadrature.
+
+```python
+import numpy as np
+from numpy.polynomial.legendre import leggauss
+
+# Reuse the constants and shell integration in the first solar calculation.
+gravity = 6.67430e-11
+prefactor = (32 / 5) * gravity * coupling**2 / (hbar * c**5)
+
+
+def angular(x, z, y, weight=1):
+    t = (1 - x) ** 2 + 2 * x * (1 - z)
+    d = t + y
+    n = 2 * x * x * (1 - z * z) + (2 / 3) * (1 - x * x) ** 2 * (1 + weight * t / d) ** 2
+    return n / d**2
+
+
+def check_spectrum():
+    v, wt = leggauss(48)
+    for x in [0.1, 0.5, 0.8, 0.95, 1.0]:
+        for y in [0, 0.01, 0.1, 2.0]:
+            if x == 1 and y == 0:
+                continue
+            p, m = (1 + x) ** 2, (1 - x) ** 2
+
+            def correction(a, b):
+                return (
+                    y * b * (18 * a * a + 29 * a * y + 12 * y * y) / (3 * (a + y) ** 3)
+                )
+
+            L = log((p + y) / (m + y)) / 2
+            predicted = (
+                3 * (1 + x * x + y) * L + 10 * x + correction(p, m) - correction(m, p)
+            )
+            # Use log(D) for a sharp peak near forward scattering.
+            delta = (m + y) * np.expm1((1 + v) * L)
+            z = 1 - delta / (2 * x)
+            w = wt * (m + y + delta) * L / (2 * x)
+            answer = 3 * x * (angular(x, z, y) @ w)
+            assert abs(answer - predicted) < 1e-10
+            # Compute the whole matrix independently at all 48 angles.
+            b = x * np.column_stack((np.sqrt(1 - z * z), 0 * z, z))
+            a = np.array([0, 0, 1])
+            q = a - b
+            D = np.sum(q**2, axis=1) + y
+
+            def outer(v):
+                return v[:, :, None] * v[:, None, :]
+
+            A = outer(b) - np.outer(a, a) - (1 - x * x) * outer(q) / D[:, None, None]
+            trace = np.trace(A, axis1=1, axis2=2)
+            B = A - trace[:, None, None] * np.eye(3) / 3
+            assert np.allclose(
+                np.sum(B**2, axis=(1, 2)) / D**2,
+                angular(x, z, y),
+                rtol=1e-11,
+                atol=1e-13,
+            )
+    # Absolute rate from the separate bound-state calculation.
+    print("3d to 1s per second", alpha**6 * gravity * me**3 * c / (360 * hbar**2))
+
+
+check_spectrum()
+
+
+def average(order, y, weight=1, low=0):
+    nodes, weights = leggauss(order)
+    z = nodes / 2
+    total = np.zeros_like(y)
+    for x, w in zip(low + (1 - low) * (nodes + 1) / 2, weights):
+        total += (
+            x
+            * x
+            * (1 - low)
+            * w
+            * (angular(x, z, y[..., None], weight) @ (weights / 2))
+        )
+    return total
+
+
+def power(name, order=16):
+    r, T, rho, X = np.loadtxt(f"SolarModel_{name}.dat", usecols=(1, 2, 3, 6)).T
+    keep = np.searchsorted(r, 0.2) + 1
+    ne = (1 + X) * 500 * rho / u
+    nh = X * 1000 * rho / u
+    rate = (
+        4
+        * pi
+        * radius**3
+        * r**2
+        * ne
+        * nh
+        * np.sqrt(8 * k * T / (pi * mass))
+        * prefactor
+        * k
+        * T
+        / luminosity
+    )
+    # All kinetic energies and angles, no screening
+    all_angles = integrate(zip(r, rate * 100 / 9), 1.0)
+
+    def add(w):
+        return integrate(zip(r[:keep], rate[:keep] * w), 0.2)
+
+    nodes, weights = leggauss(order)
+    screen = 8 * pi * alpha * (hbar * c) ** 3 * ne[:keep] / (k * T[:keep])
+    y = screen / (2 * mass * c * c * k * T[:keep])
+    predicted = []
+    for weight, low in [(1, 0), (0, 0), (1, 0.5)]:
+        window = sum(
+            w * energy**2 * np.exp(-energy) * average(order, y / energy, weight, low)
+            for energy, w in zip(nodes + 5, weights)
+        )
+        predicted.append(add(window))
+    noscreen = add((26 * exp(-4) - 50 * exp(-6)) * average(order, np.array(0.0)))
+    return np.array([*predicted, noscreen, all_angles])
+
+
+for name in digests:
+    values = power(name, 16)
+    check = power(name, 10)
+    assert np.max(abs(check / values - 1)) < 1e-8
+    print(name, values)
 ```
