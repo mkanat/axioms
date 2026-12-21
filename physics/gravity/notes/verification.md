@@ -557,6 +557,52 @@ Survey 2017a and checked the surname Van Den Broeck. We used the first author
 and the two collaborations for the discovery paper as given on its first page.
 We didn't verify the entire collaboration roster.
 
+## The star and the shadow
+
+[Forecasts](orbit_to_shadow.md) · [Equations](stellar_rays.md) ·
+[Reproduction](checks/stellar.md) · [Full entries](references.bib)
+
+- [Do et al.](https://arxiv.org/abs/1907.10731), `ms.tex` lines 116, 131–139,
+  245, 526, 581, 591–696, 771–776, 911–916 and 1190–1193. Counts, fit,
+  exclusion, velocities, covariance and maser jackknife. We use the files by
+  their fields. The lists of supplemental materials in the text differ on the
+  order of S1 and S2.
+- [GRAVITY, 2020](https://arxiv.org/abs/2004.07187),
+  `s2_precession_afterproof.tex`, lines 447–449 and 583. The quoted advance in
+  arcminutes is for their fitted orbit.
+- [GRAVITY, 2024](https://arxiv.org/abs/2409.12261), `aa_submission.tex`, lines
+  259–260 and 285–290. Correction factors for three choices of measurements. We
+  give the central fits and errors, without substituting the alternative
+  sampling estimates.
+- [Event Horizon Telescope, VI](https://arxiv.org/abs/2311.09484), `main.tex`,
+  lines 195–199 and 325–350. Table 2, calibrations and flat prior on diameter.
+  The following section uses a prior on the angular gravitational radius for a
+  different comparison.
+
+The [Caltech archive](https://authors.library.caltech.edu/records/sgk8r-c8d85)
+provided the metadata and three text files. The journal supplement endpoint
+returned a 403 and the candidate VizieR catalog path returned a 404. The script
+checks file digests. For the plot we subtract the full velocity forecast with
+all sky positions used from both the data and the separately fitted
+velocity-only forecast. The curve and uncertainty use the two fits at 400 times
+over MJD 58188–58385. The band uses the diagonal of $JVJ^{\mathsf T}$. The dots
+carry the quoted measurement errors.
+
+For the four papers we checked INSPIRE-HEP, Scholar, Crossref, DataCite, arXiv
+and, for Do, PubMed. Scholar gave no usable record and Crossref was silent for
+the EHT lookup. The other indexes answered. Paperclip numbered texts worked
+except for a one-line shortfall on the EHT paper. We used the submitted LaTeX
+for all four. Both A&A PDF links returned a 403. The arXiv PDFs worked. IOP
+supplied the EHT PDF. The primary sources were sufficient and we skipped further
+full-text searches.
+
+We proofread the titles and names, including Schödel in Do. We restored the
+capitalization of Galactic Center in the later GRAVITY paper, protected S0-2,
+S2, Schwarzschild, Sagittarius A* and the telescope name, and corrected the
+escaped ampersand in both A&A entries. We removed a spurious initial `and` from
+each GRAVITY byline. We used first authors Abuter, Abd El Dayem and Akiyama with
+the collaborations and didn't verify all their members individually.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

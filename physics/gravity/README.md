@@ -14,6 +14,8 @@
 [What if the two stars change shape?](notes/deforming_stars.md) ·
 [Can the low notes of a merger predict the high notes?](notes/merger_and_speed.md)
 
+[From a star's orbit to a black hole's shadow](notes/orbit_to_shadow.md)
+
 ### Waves
 
 [A wave that arrives at one mark](notes/wave_at_a_mark.md) ·
