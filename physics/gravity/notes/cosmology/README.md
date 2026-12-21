@@ -1,0 +1,22 @@
+# Expansion and structure
+
+[Gravity](../../README.md) · [Where the research stands](../README.md)
+
+## Test the distances
+
+[The sign of the acceleration](expansion.md) can be tested without fixing the
+length of the acoustic ruler. [Two distances](two_distances.md) restore a length
+inferred from the early universe and compare it with stellar measurements.
+[A bound on the distance curve](distance_bound.md) asks how much changing the
+expansion history could fix.
+
+[Hidden speeds](hidden_speeds.md) and [the nearby ruler](nearby_ruler.md) test
+how far a mixture of freely moving populations can go. The answer depends on
+what we assume about geometry and the initial ruler.
+
+## Test the motion too
+
+[Coasting](lasting_pull.md) leaves out continuing attraction.
+[Light and motion](light_and_motion.md) compare two estimates of the pull with
+an overall amplitude removed. [Growth of structure](growing_structure.md)
+restores that amplitude and checks the dependence on the assumed early model.

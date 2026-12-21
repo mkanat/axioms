@@ -1,7 +1,7 @@
 # Recomputing the pulse arrivals
 
-[The experiment](../three_falling_stars.md) ·
-[Two frequencies](../triple_frequencies.md) ·
+[The experiment](../stars/three_falling_stars.md) ·
+[Two frequencies](../stars/triple_frequencies.md) ·
 [Data and references](../verification.md#binding-and-three-falling-stars)
 
 The measurements, published residuals, parameters and chains come from

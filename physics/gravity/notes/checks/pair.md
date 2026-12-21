@@ -1,7 +1,8 @@
 # Check the two sources and the three paths
 
-[The experiment](../which_source.md) · [Phase comparison](../one_pair.md) ·
-[Two paths](../before_a_reply.md) · [Three paths](../third_path.md)
+[The experiment](../paths/which_source.md) ·
+[Phase comparison](../paths/one_pair.md) ·
+[Two paths](../paths/before_a_reply.md) · [Three paths](../paths/third_path.md)
 
 Run [Pair.lean](Pair.lean) in the Lean project from the space paper, with its
 submodule checked out. It verifies the four real differences, equality of

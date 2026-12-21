@@ -1,7 +1,8 @@
 # Reproducing the growth and light comparisons
 
-[Coasting](../lasting_pull.md) · [Light and motion](../light_and_motion.md) ·
-[Growth](../growing_structure.md) ·
+[Coasting](../cosmology/lasting_pull.md) ·
+[Light and motion](../cosmology/light_and_motion.md) ·
+[Growth](../cosmology/growing_structure.md) ·
 [Sources](../verification.md#galaxy-motions-and-light)
 
 Use the Markdown sources of
@@ -181,7 +182,7 @@ $$
 E^2=\Omega_m/a^3+1-\Omega_m.
 $$
 
-This follows from the [flow equation](../light_and_motion.md) with
+This follows from the [flow equation](../cosmology/light_and_motion.md) with
 $\theta=d\delta/d\ln a$ and the linear gravitational constraint
 $\nabla^2\Psi=3H_0^2\Omega_m\delta/(2a)$ on the stated scales. The decaying
 solution is proportional to $E$. Reduction of order gives the growing one,

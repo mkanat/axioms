@@ -25,6 +25,7 @@ TEMPLATE = SITE_DIR / "template.html"
 SIMILARITY_FIGURE = SITE_DIR / "similarity.html"
 REPO_URL = "https://github.com/mkanat/axioms"
 HOME = ROOT / "README.md"
+GRAVITY_NOTES = Path("physics/gravity/notes")
 SECTIONS = (
     "space",
     "proof",
@@ -50,6 +51,10 @@ def _page_path(md_path: Path) -> Path:
     relative = md_path.relative_to(ROOT)
     if relative.name == "README.md":
         return relative.with_name("index.html")
+    # Keep published article URLs stable as notes move between topic folders.
+    # The calculation pages have always lived under notes/checks/.
+    if relative.parent.parent == GRAVITY_NOTES and relative.parent.name != "checks":
+        relative = GRAVITY_NOTES / relative.name
     return relative.with_suffix(".html")
 
 
@@ -112,7 +117,8 @@ class SiteBuilder:
                 content = content.replace("</h1>", f"</h1>\n{figure}", 1)
             page = self.output / _page_path(md_path)
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(before + main_tag + content, encoding="utf-8")
+            with page.open("x", encoding="utf-8") as output:
+                output.write(before + main_tag + content)
         return len(self.seen)
 
     def _rewrite(self, md_path: Path, match: re.Match[str]) -> str:

@@ -1,7 +1,7 @@
 # Checking expansion with arbitrary speeds
 
-[Which speeds are possible?](../hidden_speeds.md) ·
-[Nearby supernovae](../nearby_ruler.md)
+[Which speeds are possible?](../cosmology/hidden_speeds.md) ·
+[Nearby supernovae](../cosmology/nearby_ruler.md)
 
 Use the two DESI files from [the distance calculation](distances.md) and the two
 Pantheon+ files from [the supernova calculation](supernovae.md). No
@@ -90,7 +90,7 @@ for every comparison.
 
 Call either outer measurement $A$ and the middle $M$. For a given comparison
 curve write $r=A_*/M_*>0$. The
-[shape inequality](../hidden_speeds.md#convert-the-first-result-to-observed-distances)
+[shape inequality](../cosmology/hidden_speeds.md#convert-the-first-result-to-observed-distances)
 requires at least one outer true ratio $r_0=A/M$ to be at most its corresponding
 $r$. Use the observed statistic
 

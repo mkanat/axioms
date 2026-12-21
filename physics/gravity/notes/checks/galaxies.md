@@ -1,6 +1,6 @@
 # Repeating the disk tests
 
-[Results](../galaxies.md) · [Source record](../verification.md)
+[Results](../galaxies/galaxies.md) · [Source record](../verification.md)
 
 Use the machine-readable tables from the
 [SPARC site](https://astroweb.cwru.edu/SPARC/) by

@@ -1,7 +1,7 @@
 # Checking the cloud and the two flashes
 
-[The predictions](../falling_cloud.md) ·
-[The calculation](../cloud_calculation.md) ·
+[The predictions](../field/falling_cloud.md) ·
+[The calculation](../field/cloud_calculation.md) ·
 [Sources](../verification.md#the-falling-cloud)
 
 These checks use constructed examples. There are no measured cloud data here.

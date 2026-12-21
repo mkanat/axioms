@@ -1,7 +1,7 @@
 # Motion records in exact arithmetic
 
-[Same speed](../same_speed.md) · [Local test](../streams.md) ·
-[Keeping motions](../keeping_motion.md)
+[Same speed](../galaxies/same_speed.md) · [Local test](../galaxies/streams.md) ·
+[Keeping motions](../galaxies/keeping_motion.md)
 
 Use Python 3.13 with its standard library. Run both blocks together. From a
 checkout of the repository, in the directory of this note, run

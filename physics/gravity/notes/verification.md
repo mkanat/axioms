@@ -28,8 +28,8 @@ lookups.
 
 ## Predictions without a calibration
 
-The [later calculations](gravity_without_calibration.md) use a sixth paper and
-additional measurements in three of the original papers.
+The [later calculations](strength/gravity_without_calibration.md) use a sixth
+paper and additional measurements in three of the original papers.
 
 | Paper                                                            | Measurements                                                                                                                  | Location                                                                                                                                                      |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,24 +45,25 @@ and numbered text. The paper's title and five names agree with the
 reports provided the measurements used in the comparisons. A search for exact
 2015 platform heights did not establish them independently.
 
-Run the [atom calculation](atom_experiments.md#reproducing-the-estimate) with
+Run the
+[atom calculation](laboratory/atom_experiments.md#reproducing-the-estimate) with
 Python 3 and NumPy. The
-[four-distance test](four_distances.md#checking-the-algebra),
-[orbit calculations](orbital_checks.md),
-[equal-share checks](equal_shares.md#checking-the-fractions) and
-[two preparation histories](refining_a_step.md#checking-the-two-preparations)
+[four-distance test](early_rules/four_distances.md#checking-the-algebra),
+[orbit calculations](early_rules/orbital_checks.md),
+[equal-share checks](early_rules/equal_shares.md#checking-the-fractions) and
+[two preparation histories](early_rules/refining_a_step.md#checking-the-two-preparations)
 use Python 3 alone for their numerical examples. The four-distance test also has
 a Lean proof for every starting separation. The
-[finite-decision argument](finite_decisions.md#what-lean-checks) includes a Lean
-proof of the mathematical implication and describes which premises are justified
-in prose.
+[finite-decision argument](present/finite_decisions.md#what-lean-checks)
+includes a Lean proof of the mathematical implication and describes which
+premises are justified in prose.
 
 ## Experiments that distinguish the Rules
 
-The [comparison of the eight proposals](existing_experiments.md) uses five more
-reports. The [bibliography](references.bib) includes their full entries. The
-conference abstract and the preprint have different evidential status from the
-journal articles.
+The [comparison of the eight proposals](early_rules/existing_experiments.md)
+uses five more reports. The [bibliography](references.bib) includes their full
+entries. The conference abstract and the preprint have different evidential
+status from the journal articles.
 
 | Source                                                                      | What to check                                                                                                                                                                                              |
 | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,9 +76,9 @@ journal articles.
 For [Lee et al., Figure 5](https://arxiv.org/pdf/2002.11761#page=4), see
 `FB_ISL_pdf.tex` lines 124 and 144 for the three torque harmonics and the
 magnetic correction. The atom and orbit inputs are listed above. The
-[gold-sphere calculation](gold_spheres.md#reproducing-the-comparison) checks the
-plotted coordinates against the supplied vector drawing. The scatter, signed
-trend and conditional gap limits are our calculations.
+[gold-sphere calculation](laboratory/gold_spheres.md#reproducing-the-comparison)
+checks the plotted coordinates against the supplied vector drawing. The scatter,
+signed trend and conditional gap limits are our calculations.
 
 ### Source checks for this comparison
 
@@ -105,8 +106,8 @@ Jürg Dual and Mika A. Sillanpää.
 
 ## The turn and shrinkage of an orbit
 
-The [orbital test](orbit_and_shape.md) uses two additional sources. The
-[bibliography](references.bib) contains the full entries.
+The [orbital test](early_orbits/orbit_and_shape.md) uses two additional sources.
+The [bibliography](references.bib) contains the full entries.
 
 - [Kramer et al. (2006)](https://arxiv.org/pdf/astro-ph/0609417#page=21) report
   the ratio of the projected axes. See
@@ -123,7 +124,7 @@ period change, see the [2021 Kramer source](https://arxiv.org/src/2112.06795v2)
 above at lines 685, 990–1008 and 1117–1143. For the emitted power, eccentricity
 dependence and Hulse–Taylor check, see the
 [Will source](https://arxiv.org/src/1403.7377v1) at lines 4604–4633, 4980–5003
-and 5160–5168. The [ruler test](ruler_limit.md) uses the
+and 5160–5168. The [ruler test](strength/ruler_limit.md) uses the
 [Herbst preprint](https://arxiv.org/src/2611.08619v1), lines 142, 172, 823–824
 and the fifteen plotted points checked above.
 
@@ -165,23 +166,25 @@ lake env lean ../../../physics/gravity/notes/checks/SidewaysStep.lean
 
 ## Timing the two doublings
 
-The [test](two_doublings.md), [calculation](chirp_calculation.md) and
-[amplitude comparison](signal_strength.md) use the
+The [test](early_orbits/two_doublings.md),
+[calculation](early_orbits/chirp_calculation.md) and
+[amplitude comparison](early_orbits/signal_strength.md) use the
 [GWOSC data release for GW170817](https://gwosc.org/events/GW170817/). We used
 the two cleaned 4096 Hz files in
 [LIGO P1700349](https://dcc.ligo.org/LIGO-P1700349/public) and checked their
 published MD5 checksums. The [analysis code](checks/GW170817.md) pins the same
 files by SHA-256. It includes the fitted phase, numerical orbit, noise tests,
 separate frequency windows and a search using the proposed phase directly. The
-[calculation](chirp_calculation.md#reproducing-the-calculation) links both
-files. The graph in the first note shows the integrated time from 25 Hz to each
-frequency minus the corresponding time for constant $K$ with the same first
-interval.
+[calculation](early_orbits/chirp_calculation.md#reproducing-the-calculation)
+links both files. The graph in the first note shows the integrated time from 25
+Hz to each frequency minus the corresponding time for constant $K$ with the same
+first interval.
 
-The [follow-up](four_doublings.md) uses the same files. The
+The [follow-up](early_orbits/four_doublings.md) uses the same files. The
 [later fit](checks/GW170817.md#two-more-doublings) uses a separate 16-second
 record with two-second tapers. For each earlier 128-second noise block it uses
-the first 16 seconds. The [projection comparison](projection_test.md) also has a
+the first 16 seconds. The
+[projection comparison](early_orbits/projection_test.md) also has a
 [standalone interval calculation](checks/projection_bounds.py) using only the
 Python standard library. From the repository root, run
 
@@ -210,8 +213,9 @@ lake env lean ../../../physics/gravity/notes/checks/FrequencySweep.lean
 
 ## The second recording
 
-For the [second event](second_recording.md) we used Livingston's 4096-second,
-4096 Hz file from the [GW190425 release](https://doi.org/10.7935/qf3a-3z67). The
+For the [second event](early_orbits/second_recording.md) we used Livingston's
+4096-second, 4096 Hz file from the
+[GW190425 release](https://doi.org/10.7935/qf3a-3z67). The
 [code and results](checks/GW190425.md) give the direct download link, check the
 file by SHA-256 and run the same searches with data and noise estimates from
 that file alone. We kept the two bands from GW170817. We chose the
@@ -245,15 +249,16 @@ in the August issue.
 
 ## Comparing earlier turns
 
-The [proposal](round_trip.md) uses a known coefficient as a clue. We checked
+The [proposal](early_orbits/round_trip.md) uses a known coefficient as a clue.
+We checked
 [Blanchet, Damour and Iyer (1995)](https://arxiv.org/pdf/gr-qc/9501029#page=29)
 in their [LaTeX](https://arxiv.org/src/gr-qc/9501029), file `9501029.tex`, lines
 1843–1860 and 2027–2048. Equations (4.14) and (4.15) give the history integral
 and the $4\pi$ contribution to the radiated power.
 [Equation (4.26)](https://arxiv.org/pdf/gr-qc/9501029#page=31) gives the
 opposite sign in the time per unit of their frequency variable. The
-[squared differences and round trips](return_calculation.md) are our proposed
-construction.
+[squared differences and round trips](early_orbits/return_calculation.md) are
+our proposed construction.
 
 For this paper INSPIRE-HEP, Scholar, Crossref, DataCite, arXiv and PubMed were
 queried in that order. Only Scholar gave no usable entry. Paperclip provided the
@@ -281,7 +286,7 @@ notes are our own.
 
 ## Individual ion comparisons
 
-The [count estimate](counting_ions.md) uses the following measurements.
+The [count estimate](strength/counting_ions.md) uses the following measurements.
 
 | Paper                                                              | What we checked                                                                                          | Source                                                                                                              |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -305,7 +310,8 @@ The conversions use the
 [NIST lead table](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Pb),
 the
 [SI definition of the mole](https://www.bipm.org/en/measurement-units/si-defining-constants)
-and the [earlier gold measurement](ruler_limit.md#how-much-did-the-sphere-pull).
+and the
+[earlier gold measurement](strength/ruler_limit.md#how-much-did-the-sphere-pull).
 
 ### How we checked the three new references
 
@@ -331,9 +337,10 @@ against the paper.
 
 ## Falling probes, light and source strength
 
-[Comparison Rule](ten_velocities.md) · [Absolute strength](source_strength.md) ·
-[Laboratory and Solar System](solar_and_laboratory.md) ·
-[Double Pulsar](pulse_and_light.md) · [BibTeX](references.bib)
+[Comparison Rule](field/ten_velocities.md) ·
+[Absolute strength](strength/source_strength.md) ·
+[Laboratory and Solar System](stars/solar_and_laboratory.md) ·
+[Double Pulsar](stars/pulse_and_light.md) · [BibTeX](references.bib)
 
 | Source                                                                               | Where to check                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -386,15 +393,17 @@ and protected capitalization including Einstein and Gravity Probe B.
 
 ## Cylinder positions and three mergers
 
-[Heights from the figures](reading_the_cylinders.md) ·
-[Deforming stars](deforming_stars.md) ·
-[Black holes and signal speeds](merger_and_speed.md) · [BibTeX](references.bib)
+[Heights from the figures](laboratory/reading_the_cylinders.md) ·
+[Deforming stars](waves/deforming_stars.md) ·
+[Black holes and signal speeds](waves/merger_and_speed.md) ·
+[BibTeX](references.bib)
 
 The cylinder calculation uses the plotted profiles in the original Rosi
-submissions above. The [method and coordinates](reading_the_cylinders.md)
-specify which parts were read, which were excluded and how the numerical
-positions in 2014 provide a control. These are model curves. There are no
-independently measured platform positions for the 2015 run in this calculation.
+submissions above. The
+[method and coordinates](laboratory/reading_the_cylinders.md) specify which
+parts were read, which were excluded and how the numerical positions in 2014
+provide a control. These are model curves. There are no independently measured
+platform positions for the 2015 run in this calculation.
 
 | Source                                                                           | Where to check                                                                                                                |
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -432,9 +441,9 @@ the collaborations individually.
 
 ## Galaxy profiles, expansion and stellar distances
 
-[Disks and clusters](galaxies.md) · [Expansion](expansion.md) ·
-[Distance comparison](two_distances.md) · [Ruler bound](distance_bound.md) ·
-[Full entries](references.bib)
+[Disks and clusters](galaxies/galaxies.md) · [Expansion](cosmology/expansion.md)
+· [Distance comparison](cosmology/two_distances.md) ·
+[Ruler bound](cosmology/distance_bound.md) · [Full entries](references.bib)
 
 | Source                                                                                                    | Location and use                                                                                                                                                                                         |
 | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -494,8 +503,9 @@ of these lists.
 
 ## Plane waves and flashes
 
-[The example](wave_at_a_mark.md) · [The calculation](pulse_calculation.md) ·
-[Exact checks](checks/pulses.md) · [BibTeX](references.bib)
+[The example](waves/wave_at_a_mark.md) ·
+[The calculation](waves/pulse_calculation.md) · [Exact checks](checks/pulses.md)
+· [BibTeX](references.bib)
 
 - [Harte](https://arxiv.org/abs/1502.03658), `NonlinearWavesFin2.tex`, lines
   129, 152–173, 193 and 275–280. Transverse transport, fixed labels and the
@@ -519,7 +529,7 @@ period after Harte's middle initial.
 
 ## Three recordings of GW170817
 
-[Detector comparison](three_receivers.md) ·
+[Detector comparison](waves/three_receivers.md) ·
 [Calculations and data](checks/polarization.md) · [Full entries](references.bib)
 
 | Source                                                       | Location and use                                                                                                                                                       |
@@ -559,7 +569,7 @@ We didn't verify the entire collaboration roster.
 
 ## The star and the shadow
 
-[Forecasts](orbit_to_shadow.md) · [Equations](stellar_rays.md) ·
+[Forecasts](stars/orbit_to_shadow.md) · [Equations](stars/stellar_rays.md) ·
 [Reproduction](checks/stellar.md) · [Full entries](references.bib)
 
 - [Do et al.](https://arxiv.org/abs/1907.10731), `ms.tex` lines 116, 131–139,
@@ -605,7 +615,7 @@ the collaborations and didn't verify all their members individually.
 
 ## Charged particles and the tick
 
-[The test](cosmic_steps.md) ·
+[The test](present/cosmic_steps.md) ·
 [Reproduction and data licenses](checks/showers.md) ·
 [Proof about grouping](checks/GroupedSteps.lean) ·
 [Full entries](references.bib)
@@ -653,9 +663,9 @@ member individually.
 
 ## Binding and three falling stars
 
-[The interior calculation](bound_sources.md) ·
-[Timing measurements](three_falling_stars.md) · [Reproduction](checks/triple.md)
-· [Full entries](references.bib)
+[The interior calculation](strength/bound_sources.md) ·
+[Timing measurements](stars/three_falling_stars.md) ·
+[Reproduction](checks/triple.md) · [Full entries](references.bib)
 
 - [Ehlers et al.](https://arxiv.org/abs/gr-qc/0505040), `amupkis.tex`, lines
   402–411, 446 and 462–472. Two directions of tension correct the earlier
@@ -702,8 +712,8 @@ repaired the escaped ampersands for A&A.
 
 ## The falling cloud
 
-[Two echoes](falling_cloud.md) · [Derivation](cloud_calculation.md) ·
-[Checks](checks/cloud.md)
+[Two echoes](field/falling_cloud.md) · [Derivation](field/cloud_calculation.md)
+· [Checks](checks/cloud.md)
 
 | Paper                                                               | What we used                                                               | Where to check                                                                            |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -724,8 +734,9 @@ record arguments are our calculations.
 
 ## Galaxy motions and light
 
-[Do the galaxies coast?](lasting_pull.md) ·
-[Light and motion](light_and_motion.md) · [Amplitude](growing_structure.md) ·
+[Do the galaxies coast?](cosmology/lasting_pull.md) ·
+[Light and motion](cosmology/light_and_motion.md) ·
+[Amplitude](cosmology/growing_structure.md) ·
 [Coasting checks](checks/coasting.md) ·
 [Data and growth checks](checks/growth.md)
 
@@ -768,9 +779,10 @@ Planck and DESI DR2 records from
 
 ## Motion at a crossing
 
-[Same speed](same_speed.md) · [Local test](streams.md) ·
-[What to keep](keeping_motion.md) · [Bending](bending_by_orbits.md) ·
-[Spiral lenses](spiral_lenses.md) · [Arithmetic](checks/streams.md) ·
+[Same speed](galaxies/same_speed.md) · [Local test](galaxies/streams.md) ·
+[What to keep](galaxies/keeping_motion.md) ·
+[Bending](galaxies/bending_by_orbits.md) ·
+[Spiral lenses](galaxies/spiral_lenses.md) · [Arithmetic](checks/streams.md) ·
 [Image and path calculations](checks/spirals.md)
 
 | Work                                                                        | What we checked                                                                                                      | Location in the source                                                                                                                                                                                                                                     |
@@ -808,8 +820,8 @@ numerical slit bounds are developed in these notes.
 
 ## Expansion with arbitrary speeds
 
-[Upper limit on speeds](hidden_speeds.md) ·
-[Comparison with nearby stars](nearby_ruler.md) ·
+[Upper limit on speeds](cosmology/hidden_speeds.md) ·
+[Comparison with nearby stars](cosmology/nearby_ruler.md) ·
 [Calculations](checks/free_expansion.md)
 
 | Work                                                                           | What we checked                                                                                | Location in the source                                                                                                                                                                    |
@@ -830,8 +842,10 @@ and [Pantheon+ calibration data](checks/supernovae.md).
 
 ## Neutrons above a mirror
 
-[Phase test](two_neutron_mirrors.md) · [Rate fits](neutron_scans.md) ·
-[Height ordering](ordered_levels.md) · [Mirror geometry](mirror_slopes.md) ·
+[Phase test](laboratory/two_neutron_mirrors.md) ·
+[Rate fits](laboratory/neutron_scans.md) ·
+[Height ordering](laboratory/ordered_levels.md) ·
+[Mirror geometry](laboratory/mirror_slopes.md) ·
 [Reproduction files and hashes](checks/neutron_scans.md)
 
 | Source                                                                         | What we checked                                                                                                                                                                                                                           |
@@ -872,16 +886,17 @@ differential slopes.
 
 ## Matter paths and tungsten
 
-[What the paths test](joining_paths.md) · [Calculation](path_calculation.md) ·
-[Transfer between species](held_atoms.md) ·
+[What the paths test](paths/joining_paths.md) ·
+[Calculation](paths/path_calculation.md) ·
+[Transfer between species](paths/held_atoms.md) ·
 [Inputs and hashes](checks/atom_paths.md)
 
-| Source                                                                | What we checked                                                                                                                                                                                                                                                                                                                                                                                              |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Overstreet, Asenbaum and Kasevich](https://arxiv.org/abs/2008.05609) | `AmJPhys_rev.tex`, lines 243–309. Laser, propagation and separation phases and the condition for the midpoint expression to be exact.                                                                                                                                                                                                                                                                        |
-| [Overstreet et al.](https://doi.org/10.1126/science.abl7152)          | [NSF copy](https://par.nsf.gov/servlets/purl/10340035N), Figures 1 and 2, text pages 226–227, raw text lines 98–124, 168–191, 303–327 and 338–366. The [Harvard file](https://doi.org/10.7910/DVN/O9IS7Y) has nine rows of measurements. The printed prediction bands are separate inputs.                                                                                                                   |
-| [Panda et al.](https://doi.org/10.1038/s41586-024-07561-3)            | [NSF manuscript](https://par.nsf.gov/servlets/purl/10525888), PDF layout text lines 171–213, 307–333 and 533–585. Switches, errors, slot, geometry and surveying. Checked against the [earlier title](https://arxiv.org/abs/2310.01344) and the [Zenodo files](https://doi.org/10.5281/zenodo.10995225). The block count, histogram and interpretation of the map are discussed [separately](held_atoms.md). |
-| [CODATA](https://arxiv.org/abs/2409.03787)                            | `submission.tex`, lines 5356–5358, LKB-20 rubidium recoil input. The [PubChem tungsten record](https://pubchem.ncbi.nlm.nih.gov/element/W) supplies the representative density for checking the map.                                                                                                                                                                                                         |
+| Source                                                                | What we checked                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Overstreet, Asenbaum and Kasevich](https://arxiv.org/abs/2008.05609) | `AmJPhys_rev.tex`, lines 243–309. Laser, propagation and separation phases and the condition for the midpoint expression to be exact.                                                                                                                                                                                                                                                                              |
+| [Overstreet et al.](https://doi.org/10.1126/science.abl7152)          | [NSF copy](https://par.nsf.gov/servlets/purl/10340035N), Figures 1 and 2, text pages 226–227, raw text lines 98–124, 168–191, 303–327 and 338–366. The [Harvard file](https://doi.org/10.7910/DVN/O9IS7Y) has nine rows of measurements. The printed prediction bands are separate inputs.                                                                                                                         |
+| [Panda et al.](https://doi.org/10.1038/s41586-024-07561-3)            | [NSF manuscript](https://par.nsf.gov/servlets/purl/10525888), PDF layout text lines 171–213, 307–333 and 533–585. Switches, errors, slot, geometry and surveying. Checked against the [earlier title](https://arxiv.org/abs/2310.01344) and the [Zenodo files](https://doi.org/10.5281/zenodo.10995225). The block count, histogram and interpretation of the map are discussed [separately](paths/held_atoms.md). |
+| [CODATA](https://arxiv.org/abs/2409.03787)                            | `submission.tex`, lines 5356–5358, LKB-20 rubidium recoil input. The [PubChem tungsten record](https://pubchem.ncbi.nlm.nih.gov/element/W) supplies the representative density for checking the map.                                                                                                                                                                                                               |
 
 For the three new articles we queried INSPIRE-HEP, Scholar, Crossref and
 DataCite, then arXiv for the first and third and PubMed for the last two.
@@ -902,8 +917,9 @@ ours.
 
 ## The phase of free fall
 
-[Population check](free_fall_phase.md) · [Composing steps](composing_a_step.md)
-· [Finite comparisons](finite_phases.md) ·
+[Population check](paths/free_fall_phase.md) ·
+[Composing steps](paths/composing_a_step.md) ·
+[Finite comparisons](paths/finite_phases.md) ·
 [Inputs and code](checks/free_fall_phase.md)
 
 - [Dobkowski et al.](https://doi.org/10.1126/sciadv.aec8045).
@@ -941,7 +957,8 @@ The published work has its own error analysis.
 
 ## Five gaps
 
-[Distance comparison](five_gaps.md) · [Reproduction](checks/five_gaps.md)
+[Distance comparison](laboratory/five_gaps.md) ·
+[Reproduction](checks/five_gaps.md)
 
 We used [An et al.](https://doi.org/10.1038/s41467-026-78187-4) for a second
 question about the apparatus. See Table 1, Figures 2 and 3, the methods, and the
@@ -965,8 +982,10 @@ are our calculations.
 
 ## Three marks
 
-[The starting experiment](three_marks.md) · [Proof](how_the_change_spreads.md) ·
-[Finite cases](carrying_a_change.md) · [Checks](checks/three_marks.md)
+[The starting experiment](propagation/three_marks.md) ·
+[Proof](propagation/how_the_change_spreads.md) ·
+[Finite cases](propagation/carrying_a_change.md) ·
+[Checks](checks/three_marks.md)
 
 [Beceanu and Soffer](https://doi.org/10.1093/imrn/rnad127) describe the
 positivity of the free wave response and give the three-dimensional spherical
@@ -987,14 +1006,15 @@ and
 [Rutgers listing](https://www.researchwithrutgers.org/en/publications/a-positivity-criterion-for-the-wave-equation-and-global-existence/)
 supplied the journal DOI, 2023 issue 20, October and pages 17911–17952. We
 retained the preprint identifier. The experimental comparisons reuse the checked
-inputs for the [gold measurement](ruler_limit.md),
-[rotating wheel](five_gaps.md) and [three receivers](three_receivers.md).
+inputs for the [gold measurement](strength/ruler_limit.md),
+[rotating wheel](laboratory/five_gaps.md) and
+[three receivers](waves/three_receivers.md).
 
 ## The whole step
 
-[Two squares](two_squares.md) · [Moving sources](the_whole_step.md) ·
-[Local geometry](small_squares.md) · [Wave power](wave_power.md) ·
-[Observed strength](strength_of_a_wave.md) ·
+[Two squares](field/two_squares.md) · [Moving sources](field/the_whole_step.md)
+· [Local geometry](field/small_squares.md) · [Wave power](waves/wave_power.md) ·
+[Observed strength](waves/strength_of_a_wave.md) ·
 [Geometry checks](checks/whole_step.md) ·
 [Amplitude checks](checks/strength_of_a_wave.md)
 
@@ -1048,8 +1068,9 @@ proper names and the symbol for the expansion rate in titles.
 
 ## Which source step arrives?
 
-[The six readings](six_readings.md) · [Pulsar check](moving_pull.md) ·
-[Jupiter](jupiter_motion.md) · [Reproduction](checks/moving_pull.md)
+[The six readings](propagation/six_readings.md) ·
+[Pulsar check](propagation/moving_pull.md) ·
+[Jupiter](propagation/jupiter_motion.md) · [Reproduction](checks/moving_pull.md)
 
 | Source                                                             | Why we checked it                                                                            | Location                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1084,9 +1105,9 @@ retained the interpretation as a separate preprint in the
 
 ## One collision
 
-[The argument](one_collision.md) uses our coasting response and empty-space
-Rule. The [algebra and arithmetic](checks/collision.md) use no empirical fit to
-choose a spatial coefficient.
+[The argument](field/one_collision.md) uses our coasting response and
+empty-space Rule. The [algebra and arithmetic](checks/collision.md) use no
+empirical fit to choose a spatial coefficient.
 
 | Paper                                                 | What we checked                                                                                                                                                             | Location                                                                                                                                                      |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1115,11 +1136,11 @@ calculation are results reported by the experimental papers.
 
 ## One moving step
 
-The [doubling calculation](twice_the_track.md) and
-[the contributions of the ends](empty_at_every_mark.md) follow from the
+The [doubling calculation](propagation/twice_the_track.md) and
+[the contributions of the ends](field/empty_at_every_mark.md) follow from the
 hypotheses in those notes. The first two references are for context on
 preserving constraints in discrete updates. See the
-[experimental comparisons](fast_source.md) and
+[experimental comparisons](field/fast_source.md) and
 [the measured numbers and code](checks/track.md).
 
 | Paper                                                                 | What we checked                                                                                                         | Location                                                                                                                                    |
@@ -1152,9 +1173,9 @@ gravity.
 
 ## Two sources
 
-[Which source](which_source.md) · [The four readings](one_pair.md) ·
-[The delay](before_a_reply.md) · [Three paths](third_path.md) ·
-[The atom as a source](a_fresh_copy.md)
+[Which source](paths/which_source.md) · [The four readings](paths/one_pair.md) ·
+[The delay](paths/before_a_reply.md) · [Three paths](paths/third_path.md) ·
+[The atom as a source](paths/a_fresh_copy.md)
 
 | Source                                                                               | What we read                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

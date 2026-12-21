@@ -1,7 +1,7 @@
 # Checking the finite wave Rule
 
-[The physical proposal](../wave_at_a_mark.md) ·
-[Light and curvature](../pulse_calculation.md)
+[The physical proposal](../waves/wave_at_a_mark.md) ·
+[Light and curvature](../waves/pulse_calculation.md)
 
 [WaveAtAMark.lean](WaveAtAMark.lean) proves the perpendicular-arm identity, the
 square of the impulse, the residual step after the reverse impulse, the sign of

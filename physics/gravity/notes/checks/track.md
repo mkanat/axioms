@@ -1,8 +1,9 @@
 # Check the moving step
 
-[Two drawings](../one_moving_step.md) ·
-[Spatial calculation](../twice_the_track.md) ·
-[Empty space](../empty_at_every_mark.md) · [Measurements](../fast_source.md) ·
+[Two drawings](../propagation/one_moving_step.md) ·
+[Spatial calculation](../propagation/twice_the_track.md) ·
+[Empty space](../field/empty_at_every_mark.md) ·
+[Measurements](../field/fast_source.md) ·
 [Source details](../verification.md#one-moving-step)
 
 ## Algebra
@@ -36,7 +37,7 @@ then compare the answers with the sum of powers. Advance each launched segment
 by the original three-mark rule. Compare the resulting three-square sum with the
 two end terms.
 
-Reproduce [the collision](../one_collision.md) at ages 1, 2, 3, 7 and 11.
+Reproduce [the collision](../field/one_collision.md) at ages 1, 2, 3, 7 and 11.
 Compare the outgoing tracks with the straight continuations of the incoming
 ones. In each case subtract the contributions of the actual bodies at the
 observation mark. This removes everything except the signal from the join.

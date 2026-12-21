@@ -1,7 +1,8 @@
 # Checking the atom paths
 
-[The comparison](../joining_paths.md) · [Single steps](../path_calculation.md) ·
-[Held atoms](../held_atoms.md)
+[The comparison](../paths/joining_paths.md) ·
+[Single steps](../paths/path_calculation.md) ·
+[Held atoms](../paths/held_atoms.md)
 
 Use NumPy 2.5.5 and SciPy 1.18.1 on Python 3.13. Save the six inputs in `data/`
 using the filenames in the first column.

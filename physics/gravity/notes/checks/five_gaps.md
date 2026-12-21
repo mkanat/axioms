@@ -1,6 +1,6 @@
 # Checking the turning wheel
 
-[What the five gaps tell us](../five_gaps.md) ·
+[What the five gaps tell us](../laboratory/five_gaps.md) ·
 [Sources and dimensions](../verification.md#five-gaps)
 
 Run the Python blocks in order. The first four use just the numbers below. For

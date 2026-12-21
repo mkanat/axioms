@@ -1,7 +1,8 @@
 # Repeating the collision and cylinder checks
 
-[The example](../one_collision.md) · [Derivation](../what_the_tracks_require.md)
-· [Cylinder](../floating_source.md) ·
+[The example](../field/one_collision.md) ·
+[Derivation](../field/what_the_tracks_require.md) ·
+[Cylinder](../field/floating_source.md) ·
 [Sources](../verification.md#one-collision)
 
 ## Algebra
@@ -29,10 +30,10 @@ needed.
 awk '/^```python$/ {p=1; next} /^```$/ {p=0} p' collision.md | python3 -
 ````
 
-Use the [six readings](../six_readings.md) on a straight line through the
-collision. Extrapolate the incoming lines to evaluate their one-sided limits.
-Put the collision at $A$ and take $P$ on its front. The distance to the line is
-$p/\sqrt c$. For a spatial trial the rival square is
+Use the [six readings](../propagation/six_readings.md) on a straight line
+through the collision. Extrapolate the incoming lines to evaluate their
+one-sided limits. Put the collision at $A$ and take $P$ on its front. The
+distance to the line is $p/\sqrt c$. For a spatial trial the rival square is
 $(1+\lambda)q^2/c-\lambda s$. Multiply the reduction per $2M$ by $\sqrt c$ to
 get it per $2e$. Add the three spatial readings and subtract the one along the
 line of sight. That gives the transverse sum.

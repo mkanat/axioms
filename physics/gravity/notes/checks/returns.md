@@ -1,7 +1,7 @@
 # Fitting a comparison with past turns
 
-[Derivation](../return_calculation.md) ·
-[What we found](../predicting_the_signal.md) ·
+[Derivation](../early_orbits/return_calculation.md) ·
+[What we found](../early_orbits/predicting_the_signal.md) ·
 [Data and sources](../verification.md#comparing-earlier-turns)
 
 This calculation uses the
@@ -12,7 +12,7 @@ first analysis. Put the following in one directory.
   and
   [returns.md](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/returns.md)
 - The
-  [two cleaned GW170817 files](../chirp_calculation.md#reproducing-the-calculation)
+  [two cleaned GW170817 files](../early_orbits/chirp_calculation.md#reproducing-the-calculation)
 - For the last section only, the
   [Livingston file for GW190425](https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190425/v3/L-L1_GWOSC_4KHZ_R1-1240213455-4096.hdf5)
 
@@ -309,7 +309,7 @@ integration to set both phase and slope to zero at 50 Hz. The fitted times
 therefore have a different origin. First reproduce a local optimum without the
 count bound. Then solve for the nearby point on the fitted curve where the
 counts are equal. Neither search proves global optimality. The
-[bound on the three ratios](../return_calculation.md#what-if-the-counts-are-different)
+[bound on the three ratios](../early_orbits/return_calculation.md#what-if-the-counts-are-different)
 uses a separate argument.
 
 ```python
@@ -420,12 +420,13 @@ Free coefficients [1849.73701275  122.75146933  -74.84079714]
 
 ## How many legs fit
 
-Use the three free coefficients to [estimate the lag](../how_far_back.md) in
-units of the outward journey. The calculation for GW190425 below uses the data
-with the disturbance removed. The free coefficients for the uncut recording are
-printed in the preceding section. Also try adding a fourth power to the
-curvature, then repeat the three-power fits with the 96 shifted signals. They
-all use the same six noise records as above.
+Use the three free coefficients to
+[estimate the lag](../early_orbits/how_far_back.md) in units of the outward
+journey. The calculation for GW190425 below uses the data with the disturbance
+removed. The free coefficients for the uncut recording are printed in the
+preceding section. Also try adding a fourth power to the curvature, then repeat
+the three-power fits with the 96 shifted signals. They all use the same six
+noise records as above.
 
 ```python
 def infer_lag(coeff):
@@ -491,14 +492,14 @@ When the true lag is 2 1.9090167934876003 2.006098625236402 2.1141528582627895
 
 ## Allow the earlier turns to be slower
 
-The [bound on the effect of earlier turns](../earlier_turns.md) does not need
-the fitted frequency law. Here is a numerical example using the first two-power
-fit anyway. Each row gives the present frequency, the dimensionless rate of
-increase, the frequency 1,000 signal cycles earlier, the fraction of the
-constant-frequency integral from those cycles, and an upper bound on the
-remaining fraction from all older records. The last three lines check the
-arithmetic in the bound. This section can also run by itself with NumPy as `np`,
-`pi` from `math` and `brentq` from `scipy.optimize`.
+The [bound on the effect of earlier turns](../early_orbits/earlier_turns.md)
+does not need the fitted frequency law. Here is a numerical example using the
+first two-power fit anyway. Each row gives the present frequency, the
+dimensionless rate of increase, the frequency 1,000 signal cycles earlier, the
+fraction of the constant-frequency integral from those cycles, and an upper
+bound on the remaining fraction from all older records. The last three lines
+check the arithmetic in the bound. This section can also run by itself with
+NumPy as `np`, `pi` from `math` and `brentq` from `scipy.optimize`.
 
 ```python
 def check_history(current, order, cycles=1000):

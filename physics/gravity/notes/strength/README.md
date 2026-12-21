@@ -1,0 +1,28 @@
+# Source strength and inertia
+
+[Gravity](../../README.md) · [Where the research stands](../README.md)
+
+**Start with [the kilogram question](source_strength.md).** The orbit of a moon
+can give us the strength of a planet. To predict that strength independently, we
+need a Rule for matter.
+
+## What can cancel?
+
+[Predictions without calibration](gravity_without_calibration.md) use ratios.
+The earlier [rubidium calculation](entity_counts_and_the_2014_experiment.md)
+chose a count and matched the overall scale to measured gravity.
+[Five readings](five_readings.md) show how even quite different arrangements can
+give identical results in one direction.
+
+## What does counting buy us?
+
+[Recoil](inertia.md) explains when inertia would count Entities.
+[Two states of lead](counting_ions.md) test the size of a single count.
+[Two gold spheres and an orbit](ruler_limit.md) test the assumption that the
+first ruler and the time ruler have the same gap. None of these arguments
+requires atoms to have identical counts.
+
+For a source that can heat up, contract or radiate, see
+[what counts inside a star](bound_sources.md). For the proposed relation between
+phase and gravitational strength, see
+[one pair of Collections](../paths/one_pair.md).

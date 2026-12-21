@@ -1,7 +1,7 @@
 # Checking motions and light in spherical models
 
-[The bending limit](../bending_by_orbits.md) ·
-[Two spiral lenses](../spiral_lenses.md)
+[The bending limit](../galaxies/bending_by_orbits.md) ·
+[Two spiral lenses](../galaxies/spiral_lenses.md)
 
 Run the three blocks together in Python 3.13 with NumPy 2.5.5, SciPy 1.18.1 and
 mpmath 1.3.0. In the directory of this source file use

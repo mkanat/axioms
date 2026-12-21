@@ -1,6 +1,6 @@
 # Refit the cesium fringes
 
-[The source as a probe](../a_fresh_copy.md) ·
+[The source as a probe](../paths/a_fresh_copy.md) ·
 [Where the readings come from](../verification.md#two-sources)
 
 Get the two versions of Figure 2 from

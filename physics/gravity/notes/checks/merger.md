@@ -1,6 +1,6 @@
 # Comparing an equal pair with GW150914
 
-[Results](../merger_and_speed.md) · [Source record](../verification.md)
+[Results](../waves/merger_and_speed.md) · [Source record](../verification.md)
 
 This is a frequency-domain comparison of a numerical solution with two measured
 strains. The public files below total about 405 MB. Put these in a subdirectory

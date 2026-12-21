@@ -1,7 +1,8 @@
 # Reading from what exists now
 
-[One hand](../what_exists_now.md) · [Dated records](../finding_the_body.md) ·
-[The last two readings](../the_last_two.md)
+[One hand](../present/what_exists_now.md) ·
+[Dated records](../present/finding_the_body.md) ·
+[The last two readings](../present/the_last_two.md)
 
 [Current.lean](Current.lean) checks the interval questions and exact recovery of
 every finite list of switch settings. It checks the date and body test, the last

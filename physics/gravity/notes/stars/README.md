@@ -1,0 +1,20 @@
+# Light, stars and orbits
+
+[Gravity](../../README.md) · [Where the research stands](../README.md)
+
+## Predict one observation from another
+
+- [From Mercury to light past the Sun](solar_and_laboratory.md). Measure the
+  strength from motion and use it to predict what happens to light.
+- [Two pulsars](pulse_and_light.md). Use a binary orbit to check signal
+  propagation, physical pulse rates and orbital shrinkage.
+- [Three falling stars](three_falling_stars.md). Look for the timing signature
+  of unequal fall toward a third star.
+  [Which pulses arrive late?](triple_frequencies.md) works out the frequencies.
+- [From a star to a shadow](orbit_to_shadow.md). Use the orbit of S2 to predict
+  an angular diameter at the Galactic center.
+  [The ray calculation](stellar_rays.md) gives the assumptions about the source.
+
+These tests use the [smooth continuation](../field/small_squares.md). A
+successful comparison here also has to be reproduced by a finite Rule for
+successive presents.

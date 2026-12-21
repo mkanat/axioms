@@ -1,12 +1,12 @@
 # Check the halfway test and the cylinder averages
 
-[Halfway](../halfway.md) · [The proof](../rational_questions.md) ·
-[The finite approximation](../finite_pull.md)
+[Halfway](../present/halfway.md) · [The proof](../present/rational_questions.md)
+· [The finite approximation](../present/finite_pull.md)
 
 Run [Cut.lean](Cut.lean) from `space/lean/ReasonSpace`. The result on programs
 uses terminating runs, with arbitrary state and no uniform upper bound on the
 number of questions. The reduction from a geometric construction is in
-[the bracket argument](../rational_questions.md#keep-two-histories).
+[the bracket argument](../present/rational_questions.md#keep-two-histories).
 
 ```sh
 lake env lean ../../../physics/gravity/notes/checks/Cut.lean
@@ -46,13 +46,14 @@ new comparison can turn a yes into a no, never the reverse. For any fixed
 nonzero margin a fine enough subdivision resolves it. Finer subdivisions needn't
 settle an exact tie.
 
-For $n=2$ in the [cutoff family](../halfway.md#where-does-halfway-stop-fitting)
-the test strength parameter is $d=15/34$. That index is independent of the chord
-interval index. Try the 10,000 squared separations $1+3i/10001$ for
-$1\le i\le10000$. At spacings $1,1/2,1/4,1/16,1/256$ we find 1,073, 124, 39, 4
-and 0 differences. These are tests on rational data. Every arithmetic comparison
-used to select the chord and evaluate the new threshold reduces to a comparison
-of $x$ with a rational number.
+For $n=2$ in the
+[cutoff family](../present/halfway.md#where-does-halfway-stop-fitting) the test
+strength parameter is $d=15/34$. That index is independent of the chord interval
+index. Try the 10,000 squared separations $1+3i/10001$ for $1\le i\le10000$. At
+spacings $1,1/2,1/4,1/16,1/256$ we find 1,073, 124, 39, 4 and 0 differences.
+These are tests on rational data. Every arithmetic comparison used to select the
+chord and evaluate the new threshold reduces to a comparison of $x$ with a
+rational number.
 
 ```python
 from fractions import Fraction as Q
@@ -96,10 +97,11 @@ for j in [0, 1, 2, 4, 8]:
 ## What the cylinders average
 
 For $d=0$ above, choose a physical gap $h$ in millimeters. Every element in the
-two [rings of cylinders](../atom_experiments.md#reproducing-the-estimate) is at
-least $R=49.95$ millimeters from the axis. For actual radius $s\ge R$ and $h<R$,
-$\lfloor s/h\rfloor\ge(R-h)/h$. The absolute error in the approximation to $1/s$
-is therefore bounded by
+two
+[rings of cylinders](../laboratory/atom_experiments.md#reproducing-the-estimate)
+is at least $R=49.95$ millimeters from the axis. For actual radius $s\ge R$ and
+$h<R$, $\lfloor s/h\rfloor\ge(R-h)/h$. The absolute error in the approximation
+to $1/s$ is therefore bounded by
 
 $$
 E=\frac3{8R}\left(\frac{h}{R-h}\right)^2.
@@ -122,8 +124,8 @@ $$
 The bound on each cylinder contribution is analytic. We use numerical estimates
 $S\simeq7.47426\times10^{-5}$ per square millimeter in the stated normalization
 and $q\simeq1.018456$ in this last expression. We use the
-[inferred heights](../reading_the_cylinders.md) rounded to whole millimeters and
-the flight model of the earlier calculation. The
+[inferred heights](../laboratory/reading_the_cylinders.md) rounded to whole
+millimeters and the flight model of the earlier calculation. The
 [experimental sources](../verification.md#where-to-find-the-measurements) are
 unchanged. The quadrature orders 28, 48 and 64 test convergence of the coarser
 spacing examples. The 30 mm result varies by about $0.00002$ across these

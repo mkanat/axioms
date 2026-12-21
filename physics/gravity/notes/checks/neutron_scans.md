@@ -1,7 +1,8 @@
 # Checking the neutron comparisons
 
-[The two mirrors](../two_neutron_mirrors.md) · [The fit](../neutron_scans.md) ·
-[The level bounds](../ordered_levels.md)
+[The two mirrors](../laboratory/two_neutron_mirrors.md) ·
+[The fit](../laboratory/neutron_scans.md) ·
+[The level bounds](../laboratory/ordered_levels.md)
 
 Use Python 3.13 on Linux with NumPy 2.5.5 and SciPy 1.18.1. Place these four
 files under `data/` in a clean working directory.
@@ -327,7 +328,7 @@ held(1.0)
 ## Check the bounds for the undriven system
 
 The grid is a numerical illustration of the ordering. The argument for every
-height and level is in the [proof](../ordered_levels.md).
+height and level is in the [proof](../laboratory/ordered_levels.md).
 
 ```python
 def remainder(i, lower, upper):

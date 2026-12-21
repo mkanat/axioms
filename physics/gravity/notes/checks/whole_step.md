@@ -1,8 +1,8 @@
 # Checking the two squares
 
-[The source and the step](../two_squares.md) ·
-[Moving material](../the_whole_step.md) ·
-[The continuation](../small_squares.md) · [Power](../wave_power.md)
+[The source and the step](../field/two_squares.md) ·
+[Moving material](../field/the_whole_step.md) ·
+[The continuation](../field/small_squares.md) · [Power](../waves/wave_power.md)
 
 The [Lean file](WholeStep.lean) checks the algebra of echo labels, source
 motion, trace cancellation, relabeling of spatial derivatives and the conversion
@@ -29,7 +29,7 @@ awk '/^```python$/ {run=1; next} /^```$/ {run=0} run' whole_step.md | python3 -
 ````
 
 Use the
-[orbital elements](../solar_and_laboratory.md#get-the-strength-from-mercurys-orbit)
+[orbital elements](../stars/solar_and_laboratory.md#get-the-strength-from-mercurys-orbit)
 as approximate isotropic turning radii. Work in semimajor axes. The energy and
 angular momentum are determined separately for each proposal by requiring both
 turning points. Instead of expanding the orbit equation, integrate the azimuth

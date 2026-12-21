@@ -1,7 +1,8 @@
 # Repeating the moving-source checks
 
-[Six readings](../six_readings.md) · [The lag test](../moving_pull.md) ·
-[Jupiter](../jupiter_motion.md) ·
+[Six readings](../propagation/six_readings.md) ·
+[The lag test](../propagation/moving_pull.md) ·
+[Jupiter](../propagation/jupiter_motion.md) ·
 [Sources](../verification.md#which-source-step-arrives)
 
 [Download this Markdown](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/moving_pull.md).
@@ -178,7 +179,7 @@ for e in [0, ecc, 0.6]:
 
 The leading estimate with the measured eccentricity at the projected speed is
 0.0197761867. Integration gives 0.0197761938. Compare the sign and size with the
-[pulsar measurements](../pulse_and_light.md#use-the-observations).
+[pulsar measurements](../stars/pulse_and_light.md#use-the-observations).
 
 ## Jupiter
 
@@ -283,10 +284,10 @@ print(a.round(3))
 ## Integrating along the ray
 
 Here is a check of the small-angle calculation using the
-[coasting field](../moving_pull.md#what-arrives-from-a-moving-source). Use
-distances as light travel times and velocities in units of light speed. Let $k$
-point to the radio source, $w$ be the receiver position relative to the planet
-at reception and $v$ the planet's barycentric velocity. Define
+[coasting field](../propagation/moving_pull.md#what-arrives-from-a-moving-source).
+Use distances as light travel times and velocities in units of light speed. Let
+$k$ point to the radio source, $w$ be the receiver position relative to the
+planet at reception and $v$ the planet's barycentric velocity. Define
 
 $$
 B=(1-|v|^2)I+vv^{\mathsf T},\qquad

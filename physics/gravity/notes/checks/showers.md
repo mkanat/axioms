@@ -1,6 +1,6 @@
 # Charged particles over a long flight
 
-[Results](../cosmic_steps.md) ·
+[Results](../present/cosmic_steps.md) ·
 [Primary sources](../verification.md#charged-particles-and-the-tick)
 
 ## Loss of energy
@@ -65,7 +65,7 @@ $$
 For example, at 139 EeV the right side is about 0.282 for $A=238$, $N=1$.
 Keeping the strength fixed then requires $\chi\gtrsim12.6$. Changing $\chi$ to
 that value would be a new choice of strength per source. The bound disappears
-for the [additive step](../grouping_a_step.md).
+for the [additive step](../present/grouping_a_step.md).
 
 ## Run the check
 

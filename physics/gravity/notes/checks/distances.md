@@ -1,6 +1,7 @@
 # Checking the expansion against measured distances
 
-[Expansion](../expansion.md) · [Absolute distances](../two_distances.md) ·
+[Expansion](../cosmology/expansion.md) ·
+[Absolute distances](../cosmology/two_distances.md) ·
 [Supernova calculation](supernovae.md)
 
 Use Python 3 with NumPy and SciPy. We ran Python 3.13, NumPy 2.5.5 and SciPy
@@ -180,7 +181,7 @@ $$
 This expression also works for $p=0$. We check it by integrating the radial
 distance and applying the sine or hyperbolic sine for curvature. The fit
 searches the flat and open matter-only cases. The
-[pressure test](../expansion.md) covers the closed case.
+[pressure test](../cosmology/expansion.md) covers the closed case.
 
 For every shape, solve for the best common length scale analytically. Then
 search the one-dimensional parameter interval where indicated. Endpoints of the

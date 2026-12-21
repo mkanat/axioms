@@ -1,7 +1,8 @@
 # Testing supernova distances and the length of the acoustic ruler
 
-[Relative and absolute fits](../two_distances.md) ·
-[An upper bound](../distance_bound.md) · [Planck and DESI](distances.md)
+[Relative and absolute fits](../cosmology/two_distances.md) ·
+[An upper bound](../cosmology/distance_bound.md) ·
+[Planck and DESI](distances.md)
 
 Start with the files and versions in [the distance calculation](distances.md).
 Save this
@@ -297,8 +298,8 @@ print([brentq(findh, H, localH(b[2])) for H in [65, 80]])
 
 ## Bound the ruler without fitting an expansion curve
 
-Follow [the derivation](../distance_bound.md). The first function minimizes
-$w^{\mathsf T}Vw$ over nonnegative weights summing to one. For
+Follow [the derivation](../cosmology/distance_bound.md). The first function
+minimizes $w^{\mathsf T}Vw$ over nonnegative weights summing to one. For
 $V=LL^{\mathsf T}$, the nonnegative least-squares problem
 $\min_{b\ge 0}\lVert L^{\mathsf T}b-L^{-1}\mathbf 1\rVert^2$ minimizes
 $b^{\mathsf T}Vb-2\sum b_i$ up to a constant. At a fixed normalized direction

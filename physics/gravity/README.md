@@ -1,134 +1,51 @@
 # Gravity
 
-## Papers
+<a id="papers"></a>[Gravity from Similarity](../gravity_from_similarity.md) is
+the paper. It asks how we could tell that three points fell toward one another.
+The research goes further. Can a Rule for changing Similarity predict how far a
+real object falls, without first measuring gravity?
 
-[Gravity from Similarity](../gravity_from_similarity.md)
+**We can predict some ratios. We still can't predict the absolute pull.** The
+most useful next test is to start with a specified arrangement of matter and get
+its strength independently of the fall we're trying to explain.
 
-## Research Notes
+<a id="research-notes"></a>[Where the research stands](notes/README.md) ·
+[What we've ruled out](notes/README.md#what-we-stopped-pursuing) ·
+[Experiments to explain](notes/experimental_benchmarks.md)
 
-[How can a Change reach something later?](notes/what_exists_now.md) ·
-[Which record belongs to which body?](notes/finding_the_body.md) ·
-[Can we get the earlier positions from the last two?](notes/the_last_two.md)
+## The idea in three steps
 
-[How far does one Change go in three ticks?](notes/three_marks.md) ·
-[Why does it travel on a sphere?](notes/how_the_change_spreads.md) ·
-[Can the Observer carry it without drawing a sphere?](notes/carrying_a_change.md)
+1. [What exists now?](notes/present/what_exists_now.md) The Observer makes a new
+   present. A Rule may use any existing Entities, Collections and Similarity
+   relationships in a finite calculation. Even a delayed effect must be
+   determined by something present.
+2. [How much reaches us?](notes/propagation/three_marks.md) Try having a reading
+   repeat its last step, with the other readings determining its midpoint. With
+   additional assumptions about doubling the experiment, in three dimensions a
+   steady source gives a reading proportional to $1/r$.
+3. [What does that change?](notes/field/two_squares.md) Let that reading affect
+   a whole step of a body. Its slope gives the slow body's inward pull. The same
+   proposal tells us which trips light can make. This is our current weak
+   approximation.
 
-[Which distance does a source change?](notes/two_squares.md) ·
-[What does a moving source contribute?](notes/the_whole_step.md) ·
-[Three small squares](notes/small_squares.md)
+## Find a question
 
-[Which step of a moving source reaches us?](notes/six_readings.md) ·
-[Why aiming at the old position fails](notes/moving_pull.md) ·
-[Why does the quasar move sideways?](notes/jupiter_motion.md)
+| Question                                                        | Notes                                                                                                                               |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| What can the Observer use or change on a tick?                  | <a id="what-happens-on-one-tick"></a>[The present and finite Changes](notes/present/)                                               |
+| How can a moving source affect us later?                        | [Propagation](notes/propagation/)                                                                                                   |
+| What equation connects fall and light?                          | [The field equation](notes/field/)                                                                                                  |
+| Can we get the strength by counting Entities?                   | [Source strength and inertia](notes/strength/)                                                                                      |
+| What did the cylinders, spheres and mirrors measure?            | <a id="neutrons-above-a-mirror"></a>[Laboratory tests](notes/laboratory/)                                                           |
+| What if the probe or source takes two paths?                    | <a id="an-atom-on-two-paths"></a><a id="the-source-on-two-paths"></a>[Matter on different paths](notes/paths/)                      |
+| What can one orbit tell us about another measurement?           | [Light, stars and orbits](notes/stars/)                                                                                             |
+| Does a wave carry away the motion a pair loses?                 | <a id="waves"></a>[Gravitational waves](notes/waves/)                                                                               |
+| Is the matter we can see enough?                                | <a id="galaxies-and-the-expanding-universe"></a><a id="what-if-the-motions-cross"></a>[Galaxies and unseen matter](notes/galaxies/) |
+| Can we explain both distances and motion on the largest scales? | [Expansion and structure](notes/cosmology/)                                                                                         |
 
-[What can one collision tell us about gravity?](notes/one_collision.md) ·
-[What the tracks require](notes/what_the_tracks_require.md) ·
-[Does a floating cylinder still pull?](notes/floating_source.md)
+## Earlier work and sources
 
-[Can a moving source work one mark at a time?](notes/one_moving_step.md) ·
-[Double the track](notes/twice_the_track.md) ·
-[Empty space at every mark](notes/empty_at_every_mark.md) ·
-[How much does a moving body contribute?](notes/fast_source.md)
-
-[How much motion does a wave carry away?](notes/wave_power.md) ·
-[Was the wave strong enough?](notes/strength_of_a_wave.md)
-
-[What if gravity determines which step is a repeat?](notes/falling_probes.md) ·
-[Can we predict how hard one kilogram pulls?](notes/source_strength.md) ·
-[Light, clocks and orbits](notes/solar_and_laboratory.md) ·
-[Two predictions from the Double Pulsar](notes/pulse_and_light.md) ·
-[Three falling clouds and two platforms](notes/reading_the_cylinders.md) ·
-[What if the two stars change shape?](notes/deforming_stars.md) ·
-[Can the low notes of a merger predict the high notes?](notes/merger_and_speed.md)
-
-[From a star's orbit to a black hole's shadow](notes/orbit_to_shadow.md)
-
-[What counts inside a star?](notes/bound_sources.md) ·
-[Three falling stars](notes/three_falling_stars.md)
-
-[Can two echoes tell us how hard the cloud pulls?](notes/falling_cloud.md)
-
-[How much weaker is the pull a millimeter farther away?](notes/five_gaps.md)
-
-### What happens on one tick?
-
-[Can we even decide whether halfway fits?](notes/halfway.md) ·
-[Which questions can a finite Rule settle?](notes/rational_questions.md) ·
-[A good estimate of fall can give the wrong stretch](notes/finite_pull.md)
-
-[Double the side and double the diagonal](notes/doubling_the_diagonal.md) ·
-[Joining the potential, pull and stretch](notes/rational_profile.md)
-
-[How many turns did the hand make?](notes/grouping_a_step.md) ·
-[How far could a charged particle get?](notes/cosmic_steps.md)
-
-### Neutrons above a mirror
-
-[What does the neutron bring to the second mirror?](notes/two_neutron_mirrors.md)
-· [Calculating the counts](notes/neutron_scans.md) ·
-[Can a new attraction raise one line and lower another?](notes/ordered_levels.md)
-· [Can a sloping mirror imitate an extra pull?](notes/mirror_slopes.md)
-
-### An atom on two paths
-
-[What does a falling atom have to remember?](notes/joining_paths.md) ·
-[Adding up the changes](notes/path_calculation.md) ·
-[From falling rubidium to held cesium](notes/held_atoms.md)
-
-[How many turns does a falling atom make?](notes/free_fall_phase.md) ·
-[Can we do two steps in one?](notes/composing_a_step.md) ·
-[Does a phase need a hand on a dial?](notes/finite_phases.md)
-
-### The source on two paths
-
-[Which lead balls pull on the balance?](notes/which_source.md) ·
-[Can two Collections share one phase?](notes/one_pair.md) ·
-[What can the source keep before a reply?](notes/before_a_reply.md) ·
-[What changes with a third path?](notes/third_path.md) ·
-[Could an atom send out a new record at every mark?](notes/a_fresh_copy.md)
-
-### Waves
-
-[A wave that arrives at one mark](notes/wave_at_a_mark.md) ·
-[Can three receivers hear just two changes?](notes/three_receivers.md)
-
-### Galaxies and the expanding universe
-
-[Can we fix a galaxy by making gravity stronger?](notes/galaxies.md) ·
-[Has the expansion sped up?](notes/expansion.md) ·
-[Taking a ruler from the early universe to nearby stars](notes/two_distances.md)
-· [How much can changing the expansion history fix?](notes/distance_bound.md)
-
-[Are galaxies still being pulled?](notes/lasting_pull.md) ·
-[Do light and matter measure the same pull?](notes/light_and_motion.md) ·
-[The growth of structure](notes/growing_structure.md)
-
-### What if the motions cross?
-
-[What if we compare launches at the same speed?](notes/same_speed.md) ·
-[What can we explain with unseen matter?](notes/streams.md) ·
-[What has to survive until the next present?](notes/keeping_motion.md)
-
-[How much light can a galaxy bend?](notes/bending_by_orbits.md) ·
-[Can an orbit predict a ring?](notes/spiral_lenses.md)
-
-[How fast can the unseen motions be?](notes/hidden_speeds.md) ·
-[Can we put the early ruler next to a nearby star?](notes/nearby_ruler.md)
-
-### Earlier proposals and experiments
-
-[What if the pair is compared with its own past?](notes/round_trip.md) ·
-[How long does it take the signal to double in frequency?](notes/two_doublings.md)
-· [What happens over four doublings?](notes/four_doublings.md) ·
-[How few Entities could be in one ion?](notes/counting_ions.md) ·
-[Can the turn of an orbit tell us how fast it shrinks?](notes/orbit_and_shape.md)
-·
-[Which gravity Rules have we ruled out or set aside?](notes/existing_experiments.md#which-rules-are-we-still-pursuing)
-· [Research notes on experimental tests](notes/experimental_benchmarks.md) ·
-[Could gravity come from the creation of the present?](notes/gravity_and_the_present.md)
-·
-[How many Entities are in a falling atom?](notes/entity_counts_and_the_2014_experiment.md)
-·
-[What can we predict without calibrating gravity?](notes/gravity_without_calibration.md)
-· [How far does one Entity pull another?](notes/counting_gaps.md)
+<a id="earlier-proposals-and-experiments"></a>[Early Rules of attraction](notes/early_rules/)
+· [Early models of orbital decay](notes/early_orbits/) ·
+[Reproduce a result](notes/checks/) · [Source checks](notes/verification.md) ·
+[Bibliography](notes/references.bib)

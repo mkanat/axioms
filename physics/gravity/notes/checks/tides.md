@@ -1,6 +1,6 @@
 # Can a deformation inferred at one detector improve the forecast at the other?
 
-[Results and assumptions](../deforming_stars.md) ·
+[Results and assumptions](../waves/deforming_stars.md) ·
 [Earlier comparison on these recordings](returns.md) ·
 [Source checks](../verification.md)
 
@@ -10,7 +10,7 @@ Put the following in the same directory.
   and
   [this note](https://raw.githubusercontent.com/mkanat/axioms/main/physics/gravity/notes/checks/tides.md)
 - The
-  [two cleaned GW170817 files](../chirp_calculation.md#reproducing-the-calculation)
+  [two cleaned GW170817 files](../early_orbits/chirp_calculation.md#reproducing-the-calculation)
 - For the second event, the
   [GW190425 strain file](https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190425/v3/L-L1_GWOSC_4KHZ_R1-1240213455-4096.hdf5)
 

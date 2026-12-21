@@ -1,0 +1,28 @@
+# Which Change reaches us?
+
+[Gravity](../../README.md) · [Where the research stands](../README.md)
+
+A change in the source can affect the answer to a question immediately.
+[Waiting to act on it](../present/what_exists_now.md) is a physical Rule. For a
+moving source we need both the date that qualifies and the motion at that date.
+
+## Start here
+
+- [Three marks](three_marks.md) explains how the proposed midpoint and scaling
+  Rules lead to equal travel distances in three dimensions and to $1/r$ for a
+  steady source.
+- [Six readings](six_readings.md) gives the equation for a moving source. It
+  uses the line of motion of the qualifying step.
+- [Aiming at the old position](moving_pull.md) would lengthen the Double
+  Pulsar's period by about 175 seconds per orbit. Its period shrinks by about 11
+  nanoseconds per orbit.
+- [Jupiter passing a quasar](jupiter_motion.md) tests the motion term. The light
+  still had to travel from Jupiter to Earth.
+
+## Check the derivation
+
+[The sphere calculation](how_the_change_spreads.md) concerns shares of the
+response. [Finite comparisons](carrying_a_change.md) explain how far we can
+implement it. For a moving source, [one step](one_moving_step.md) and
+[doubling the track](twice_the_track.md) work directly with marks. The next
+question is [what the arriving contribution changes](../field/).

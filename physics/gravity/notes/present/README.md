@@ -1,0 +1,34 @@
+# The present and finite Changes
+
+[Gravity](../../README.md) · [Where the research stands](../README.md)
+
+**A mark on the time ruler tells us when. What tells us what happened?** A
+Change can leave a difference in the current arrangement. A later Rule can use
+that difference. If the whole arrangement agrees in two runs, a deterministic
+Rule has to give the same answer.
+
+## Obtaining a past reading
+
+- [One switch and two receivers](what_exists_now.md) gives the simplest example.
+- [Two bodies exchanging places](finding_the_body.md) shows how to identify a
+  body and date without private labels.
+- [The last two readings](the_last_two.md) suffice under a reversible Rule. It
+  uses three existing Entities per body, one for writing.
+
+## Carrying out the next Change
+
+The [original proposal](gravity_and_the_present.md) tied each action to the new
+present. Keep the trigger. Treat its two projections as an
+[earlier proposal](../early_rules/). The [first ruler](original_ruler.md)
+supplies a relative unit.
+
+Compare [a halfway decision](halfway.md) with
+[the same decision on rational data](rational_questions.md).
+[Forcing an exact position](finite_decisions.md) is harder.
+[The diagonal](doubling_the_diagonal.md) shows why.
+
+Even a good approximation can give the [wrong tidal effect](finite_pull.md). A
+[rational approximation](rational_profile.md) can match value, pull and stretch
+at selected distances. Also check [grouping](grouping_a_step.md) and
+[fast charged particles](cosmic_steps.md) before proposing a correction per
+tick.

@@ -1,7 +1,8 @@
 # Checking the falling atom
 
-[Experiment](../free_fall_phase.md) · [Step composition](../composing_a_step.md)
-· [Finite phases](../finite_phases.md)
+[Experiment](../paths/free_fall_phase.md) ·
+[Step composition](../paths/composing_a_step.md) ·
+[Finite phases](../paths/finite_phases.md)
 
 Place these files in `data/ff/`. The two individual figures are in the
 [arXiv source archive](https://arxiv.org/src/2502.14535). Keep their original
@@ -589,8 +590,8 @@ print("without magnetic correction", coefficient * (9.81 / force) ** 2)
 
 Take rational initial records and a rational number of turns. Test exact
 equality in the five cases proved in
-[the note](../finite_phases.md#will-the-comparison-always-end). For the other
-cases reflect into the first quarter and bound $\pi$ by the alternating
+[the note](../paths/finite_phases.md#will-the-comparison-always-end). For the
+other cases reflect into the first quarter and bound $\pi$ by the alternating
 arctangent series using
 
 $$

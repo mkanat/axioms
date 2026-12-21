@@ -1,6 +1,6 @@
 # Repeating the three-detector comparison
 
-[Results](../three_receivers.md) · [Earlier phase fit](tides.md) ·
+[Results](../waves/three_receivers.md) · [Earlier phase fit](tides.md) ·
 [Source checks](../verification.md#three-recordings-of-gw170817)
 
 Get both sets of [data for GW170817](https://gwosc.org/events/GW170817/). Use
@@ -419,11 +419,11 @@ the phase derivative divided by $2\pi$. Recalculate the orientation and
 propagation delay at this time using uniform sidereal rotation. This uses a
 slowly changing response approximation.
 
-We can also integrate the linearized [light Rule](../pulse_calculation.md) along
-an outward and a return ray. Use the undisturbed path at this order since its
-travel time is already stationary. Take a unit arm, $\mu$ its projection along
-the propagation direction, $T$ its one-way light duration, $t$ the return time
-and $s$ the duration along each leg. The wave is sampled at $t-2T+(1-\mu)s$
+We can also integrate the linearized [light Rule](../waves/pulse_calculation.md)
+along an outward and a return ray. Use the undisturbed path at this order since
+its travel time is already stationary. Take a unit arm, $\mu$ its projection
+along the propagation direction, $T$ its one-way light duration, $t$ the return
+time and $s$ the duration along each leg. The wave is sampled at $t-2T+(1-\mu)s$
 going out and $t-(1+\mu)T+(1+\mu)s$ coming back. For a harmonic, averaging over
 $0\le s\le T$ gives the two sinc factors below. Divide by the response at normal
 incidence to remove the common round-trip delay and averaging. The

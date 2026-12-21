@@ -1,7 +1,7 @@
 # Check the square and the wheel
 
-[Two starting separations](../doubling_the_diagonal.md) ·
-[The rational profile](../rational_profile.md) ·
+[Two starting separations](../present/doubling_the_diagonal.md) ·
+[The rational profile](../present/rational_profile.md) ·
 [Wheel inputs](../verification.md#five-gaps)
 
 Run [Stretch.lean](Stretch.lean) from `space/lean/ReasonSpace`. It checks the
@@ -90,8 +90,8 @@ print("diagonal:", profile(F(2)))
 ## Bound every radius
 
 From
-[the pull calculation](../rational_profile.md#could-the-turning-wheel-tell), let
-$D_0(u)=(1+u)^2/9-4u$. It decreases up to $1/16$, and is already negative at
+[the pull calculation](../present/rational_profile.md#could-the-turning-wheel-tell),
+let $D_0(u)=(1+u)^2/9-4u$. It decreases up to $1/16$, and is already negative at
 $3/100$. On an interval $l\le u\le h$ use
 
 $$

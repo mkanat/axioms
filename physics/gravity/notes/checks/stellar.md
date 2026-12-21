@@ -1,7 +1,7 @@
 # Measuring the source with S0-2
 
-[Results](../orbit_to_shadow.md) · [Derivation](../stellar_rays.md) ·
-[Sources](../verification.md#the-star-and-the-shadow)
+[Results](../stars/orbit_to_shadow.md) · [Derivation](../stars/stellar_rays.md)
+· [Sources](../verification.md#the-star-and-the-shadow)
 
 Download these files from
 [Caltech](https://authors.library.caltech.edu/records/sgk8r-c8d85) into a
@@ -173,7 +173,7 @@ def track(par, obs, *, geodesic=True, optical=True, leading=False):
 
 `strength` is the diagnostic multiplier of the correction in the spectrum. It is
 distinct from the strength of the central source. Use the fit parameters in the
-[order given here](../stellar_rays.md#what-was-estimated) with the orbital
+[order given here](../stars/stellar_rays.md#what-was-estimated) with the orbital
 parameters in the first eight slots as named in `track`. Array `scale` is a
 change of numerical variables for the fit. The sky zero point is at modified
 Julian date 51544.5. Use years of 365.25 days for drift and period, degrees for

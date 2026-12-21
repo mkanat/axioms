@@ -1,7 +1,7 @@
 # Repeating the amplitude comparison
 
-[Results](../strength_of_a_wave.md) · [Derivation](../wave_power.md) ·
-[Paper and data checks](../verification.md#the-whole-step)
+[Results](../waves/strength_of_a_wave.md) · [Derivation](../waves/wave_power.md)
+· [Paper and data checks](../verification.md#the-whole-step)
 
 Use the six public GW170817 recordings, dependencies, placement of files and
 source Markdown of [the three-detector test](polarization.md). The commands
@@ -464,7 +464,7 @@ u(q)=\frac13\int_1^q y^3\frac{t'(f_0 y)}{t'(f_0)}\,dy .
 $$
 
 Integrate the
-[angular momentum relation](../wave_power.md#what-can-we-test-without-choosing-a-radial-pull).
+[angular momentum relation](../waves/wave_power.md#what-can-we-test-without-choosing-a-radial-pull).
 It gives $h(q)=h_*q/(C+d\,u)$ where $d=D/D_0$. $C$ is free. We used the
 inverse-square value only to choose **units** for the vertical axis. Predictions
 are unchanged if we rescale $h_*$ and adjust $C$ and the normalization of $u$

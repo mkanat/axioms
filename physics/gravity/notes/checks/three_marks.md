@@ -1,7 +1,8 @@
 # Checking three marks
 
-[The starting experiment](../three_marks.md) ·
-[Proof](../how_the_change_spreads.md) · [Finite cases](../carrying_a_change.md)
+[The starting experiment](../propagation/three_marks.md) ·
+[Proof](../propagation/how_the_change_spreads.md) ·
+[Finite cases](../propagation/carrying_a_change.md)
 
 From the root of the repository, check
 [ThreeMarks.lean](https://github.com/mkanat/axioms/blob/main/physics/gravity/notes/checks/ThreeMarks.lean)
@@ -97,7 +98,7 @@ through order 32.
 ## An exact calculation on finitely many coefficients
 
 The functions below implement $K_n,C_n,H_n$ from
-[the polynomial construction](../carrying_a_change.md#a-finite-list-of-readings-that-describes-the-whole-pattern).
+[the polynomial construction](../propagation/carrying_a_change.md#a-finite-list-of-readings-that-describes-the-whole-pattern).
 Coefficients are exact fractions. The argument $1/2$ in `half` just scales the
 displacements. No intermediate mark is added.
 
@@ -169,8 +170,8 @@ durations. The power series argument gives the general case.
 The comparisons below use a strength history of alternating increments at one
 fixed source. The slope calculation separately puts a fixed strength at each of
 two radii. The last block repeats the
-[gold-sphere estimate](../ruler_limit.md#how-much-did-the-sphere-pull) with the
-proposed unit input and the conditional Planck tick.
+[gold-sphere estimate](../strength/ruler_limit.md#how-much-did-the-sphere-pull)
+with the proposed unit input and the conditional Planck tick.
 
 ```python
 def delay(r):

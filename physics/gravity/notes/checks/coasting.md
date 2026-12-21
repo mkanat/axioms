@@ -1,7 +1,7 @@
 # Testing a constant momentum
 
-[The question](../lasting_pull.md) ·
-[The light comparison](../light_and_motion.md) ·
+[The question](../cosmology/lasting_pull.md) ·
+[The light comparison](../cosmology/light_and_motion.md) ·
 [Sources](../verification.md#galaxy-motions-and-light)
 
 ## Assumptions
