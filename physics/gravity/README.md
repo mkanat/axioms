@@ -22,6 +22,11 @@
 [What the tracks require](notes/what_the_tracks_require.md) ·
 [Does a floating cylinder still pull?](notes/floating_source.md)
 
+[Can a moving source work one mark at a time?](notes/one_moving_step.md) ·
+[Double the track](notes/twice_the_track.md) ·
+[Empty space at every mark](notes/empty_at_every_mark.md) ·
+[How much does a moving body contribute?](notes/fast_source.md)
+
 [How much motion does a wave carry away?](notes/wave_power.md) ·
 [Was the wave strong enough?](notes/strength_of_a_wave.md)
 

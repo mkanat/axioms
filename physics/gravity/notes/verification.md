@@ -1113,6 +1113,43 @@ page numbers. The [atomic inputs](checks/collision.md#the-cylinder-and-the-moon)
 are independent NIST data. Neither the isotope extrema nor the seven-view
 calculation are results reported by the experimental papers.
 
+## One moving step
+
+The [doubling calculation](twice_the_track.md) and
+[the contributions of the ends](empty_at_every_mark.md) follow from the
+hypotheses in those notes. The first two references are for context on
+preserving constraints in discrete updates. See the
+[experimental comparisons](fast_source.md) and
+[the measured numbers and code](checks/track.md).
+
+| Paper                                                                 | What we checked                                                                                                         | Location                                                                                                                                    |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Di Bartolo, Gambini and Pullin](https://arxiv.org/abs/gr-qc/0404052) | Discrete preservation of constraints in gravity linearized about flat space                                             | [Source](https://arxiv.org/src/gr-qc/0404052), `0404052.tex` lines 27–46                                                                    |
+| [Meier](https://arxiv.org/abs/astro-ph/0312052)                       | Commuting derivatives, caveat on truncation in general coordinates                                                      | [Source](https://arxiv.org/src/astro-ph/0312052), `Meier5.tex` lines 86–104                                                                 |
+| [Champion](https://doi.org/10.1098/rspa.1932.0108)                    | Inferred incident speeds, one scattering angle and the opening with its uncertainty for each event                      | pp. 632–636, especially Table I, p. 634 and the exception on p. 636. The plates interrupt the pagination.                                   |
+| [Bertozzi](https://doi.org/10.1119/1.1970770)                         | Two timed speeds, flight length, absolute error, first meter of acceleration, two calorimeter readings for equal charge | [University scan](https://portal.tpu.ru/SHARED/s/SHUROLE/Education/ETO/FAQ/Bertozzi_experiment.pdf), Fig. 3 and text on p. 553, pp. 554–555 |
+| [Dally](https://doi.org/10.1103/PhysRev.123.1840)                     | Different observable. The measured differential cross section doesn't supply the pairs of track angles used here.       | Publisher abstract only. Excluded from the angle calculation.                                                                               |
+| [Braun et al.](https://arxiv.org/abs/2504.10942)                      | Proposed experiment, straight-beam approximation, circulating power and predicted signal                                | [Source](https://arxiv.org/src/2504.10942), `arxiveVersion.tex` lines 83–89, 96–103, 118–123                                                |
+
+For the three arXiv papers INSPIRE-HEP, DataCite and arXiv answered. Crossref
+answered for both published papers. We checked the complete LaTeX and PDF
+sources. Paperclip had all the numbered text except for the end of Meier (252 of
+257 lines). For the three older experiments Crossref answered, INSPIRE-HEP and
+DataCite did not. Scholar supplied no usable records on any of the six. The
+Royal Society PDF request gave a 403. We used the original
+[scan via OpenAlex](https://content.openalex.org/works/W2114411880.pdf) and
+checked every row visually because the character recognition misread several
+decimal points and uncertainties. The first search for Bertozzi and Dally
+returned no confirmed PDFs. We found Bertozzi's paper at Tomsk Polytechnic
+University and read the page images directly. We used Dally's published abstract
+solely to check scope.
+
+In the [bibliography](references.bib) we checked names and titles, the Roman
+numeral in Meier, the beta in Champion and the original spelling of the energy
+unit in Dally. We kept the accelerator proposal as a preprint. No electron track
+measurement or heat measurement has been entered as a measurement of a beam's
+gravity.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

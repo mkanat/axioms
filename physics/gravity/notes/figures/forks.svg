@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">The opening angles of fifteen photographed forks</title>
+  <desc id="description">Dots give observed angles, short bars give the predicted angle using one arm and the incoming speed, and a dashed line is a right angle. The fifteenth fork departs from coplanarity.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="25" y="31" class="heading" text-anchor="start">How far apart did the electrons go?</text>
+  <text x="25" y="57" text-anchor="start">Opening angle in degrees</text>
+  <path d="M338.0 47.0v10.0m-4 0h8m-8 -10.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="338.0" cy="52.0" r="4" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="354" y="57" class="blue" text-anchor="start">Photograph</text>
+  <path d="M490 52h20" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="520" y="57" class="gold" text-anchor="start">From the Rule</text>
+  <path d="M54 315H664" stroke="#dce3eb" stroke-width="1" fill="none"/>
+  <text x="42" y="320" text-anchor="end">70°</text>
+  <path d="M54 260H664" stroke="#dce3eb" stroke-width="1" fill="none"/>
+  <text x="42" y="265" text-anchor="end">75°</text>
+  <path d="M54 205H664" stroke="#dce3eb" stroke-width="1" fill="none"/>
+  <text x="42" y="210" text-anchor="end">80°</text>
+  <path d="M54 150H664" stroke="#dce3eb" stroke-width="1" fill="none"/>
+  <text x="42" y="155" text-anchor="end">85°</text>
+  <path d="M54 95H664" stroke="#7188a4" stroke-width="1" fill="none" stroke-dasharray="6 4"/>
+  <text x="42" y="100" text-anchor="end">90°</text>
+  <text x="648" y="86" class="bold" text-anchor="end">Right angle</text>
+  <path d="M54 93V315H664" stroke="#8da0b6" stroke-width="1" fill="none"/>
+  <path d="M616 110V315" stroke="#8da0b6" stroke-width="1" fill="none" stroke-dasharray="5 5"/>
+  <path d="M70.0 154.4v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="70.0" cy="165.4" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M75 180.9h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="75" y="338" text-anchor="middle">1</text>
+  <path d="M110.0 180.8v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="110.0" cy="191.8" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M115 187.0h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="115" y="338" text-anchor="middle">2</text>
+  <path d="M150.0 183.0v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="150.0" cy="194.0" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M155 194.5h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="155" y="338" text-anchor="middle">3</text>
+  <path d="M190.0 148.9v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="190.0" cy="159.9" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M195 172.3h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="195" y="338" text-anchor="middle">4</text>
+  <path d="M230.0 169.8v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="230.0" cy="180.8" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M235 187.4h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="235" y="338" text-anchor="middle">5</text>
+  <path d="M270.0 170.9v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="270.0" cy="181.9" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M275 177.8h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="275" y="338" text-anchor="middle">6</text>
+  <path d="M310.0 164.3v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="310.0" cy="175.3" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M315 185.2h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="315" y="338" text-anchor="middle">7</text>
+  <path d="M350.0 198.4v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="350.0" cy="209.4" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M355 231.3h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="355" y="338" text-anchor="middle">8</text>
+  <path d="M390.0 234.7v11.0m-4 0h8m-8 -11.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="390.0" cy="240.2" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M395 231.6h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="395" y="338" text-anchor="middle">9</text>
+  <path d="M430.0 164.3v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="430.0" cy="175.3" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M435 184.2h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="435" y="338" text-anchor="middle">10</text>
+  <path d="M470.0 252.3v11.0m-4 0h8m-8 -11.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="470.0" cy="257.8" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M475 261.3h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="475" y="338" class="bold" text-anchor="middle">11</text>
+  <path d="M510.0 282.0v11.0m-4 0h8m-8 -11.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="510.0" cy="287.5" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M515 281.8h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="515" y="338" text-anchor="middle">12</text>
+  <path d="M550.0 167.6v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="550.0" cy="178.6" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M555 186.3h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="555" y="338" text-anchor="middle">13</text>
+  <path d="M590.0 192.9v11.0m-4 0h8m-8 -11.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="590.0" cy="198.4" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M595 193.8h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="595" y="338" text-anchor="middle">14</text>
+  <path d="M630.0 154.4v22.0m-4 0h8m-8 -22.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="630.0" cy="165.4" r="4.2" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M635 206.7h13" stroke="#a7470b" stroke-width="3" fill="none"/>
+  <text x="635" y="338" class="bold" text-anchor="middle">15</text>
+  <text x="26" y="373" text-anchor="start">Track number in Champion’s Table I. Track 15 departs from the plane.</text>
+</svg>

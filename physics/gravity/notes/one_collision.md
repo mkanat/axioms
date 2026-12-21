@@ -141,6 +141,7 @@ to be counted whenever present. The empty-space Rule is a physical proposal. The
 space and time axioms by themselves don't require a set of working rulers to
 obey it.
 
+[A second derivation at whole marks](empty_at_every_mark.md) ·
 [Derivation](what_the_tracks_require.md) ·
 [Seven views with exact fractions](checks/collision.md) ·
 [Algebra in Lean](checks/Collision.lean)

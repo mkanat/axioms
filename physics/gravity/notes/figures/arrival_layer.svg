@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Where can a single step contribute?</title>
+  <desc id="description">Two marks after A and one after B, the larger sphere surrounds the smaller one. A point on the right has received the first change only. The region between the spheres is narrower on the right.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="28" y="34" class="heading" text-anchor="start">The same step viewed from two sides</text>
+  <text x="28" y="61" text-anchor="start">The source travels 3/5 of a signal gap to the right, from A to B.</text>
+  <circle cx="183" cy="226" r="142" fill="#e1effc" stroke="#215c9d" stroke-width="1.7"/>
+  <circle cx="225.6" cy="226" r="71" fill="white" stroke="#a7470b" stroke-width="1.7"/>
+  <path d="M34 226H332" stroke="#7489a5" stroke-width="1.2" fill="none"/>
+  <path d="M183 226h40m-9 -4l9 4l-9 4" stroke="#006653" stroke-width="2.5" fill="none"/>
+  <circle cx="183" cy="226" r="3.5" fill="#006653" stroke="#006653" stroke-width="1.7"/>
+  <text x="183" y="215" class="bold" text-anchor="middle">A</text>
+  <circle cx="225.6" cy="226" r="3.5" fill="#006653" stroke="#006653" stroke-width="1.7"/>
+  <text x="225.6" y="215" class="bold" text-anchor="middle">B</text>
+  <circle cx="55.2" cy="226" r="3.5" fill="#215c9d" stroke="#215c9d" stroke-width="1.7"/>
+  <text x="55.2" y="215" class="bold" text-anchor="middle">L</text>
+  <circle cx="310.8" cy="226" r="3.5" fill="#215c9d" stroke="#215c9d" stroke-width="1.7"/>
+  <text x="310.8" y="215" class="bold" text-anchor="middle">R</text>
+  <text x="183" y="121" class="blue" text-anchor="middle">Two marks from A</text>
+  <text x="225.6" y="253" class="gold" text-anchor="middle">One mark</text>
+  <text x="225.6" y="271" class="gold" text-anchor="middle">from B</text>
+  <path d="M347 88V368" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="373" y="113" class="heading" text-anchor="start">Where does this step count?</text>
+  <text x="373" y="141" text-anchor="start">In the blue region. News from A</text>
+  <text x="373" y="163" text-anchor="start">has arrived. News from B has yet</text>
+  <text x="373" y="185" text-anchor="start">to get here.</text>
+  <text x="373" y="226" class="bold" text-anchor="start">L and R are equally far from A.</text>
+  <text x="373" y="254" text-anchor="start">On the left, the layer spans 1.6 gaps.</text>
+  <text x="373" y="276" text-anchor="start">On the right, it spans 0.4 gaps.</text>
+  <text x="373" y="319" class="green" text-anchor="start">The reading at R is five times</text>
+  <text x="373" y="340" class="green" text-anchor="start">the reading at L.</text>
+</svg>

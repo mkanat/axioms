@@ -155,6 +155,7 @@ An exact yes or no from a finite record leaves another problem. The
 point to the exact new position. Knowing an equation for the position alone
 doesn't do that.
 
+[Derive the moving layer at whole marks](one_moving_step.md) ·
 [When two tracks turn](one_collision.md) · [The two stars](moving_pull.md) ·
 [Jupiter in front of a quasar](jupiter_motion.md) ·
 [Reproduce the checks](checks/moving_pull.md)
