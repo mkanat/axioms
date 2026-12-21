@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">The distance test at one strength per curve</title>
+  <desc id="description">All three powers match the nearest torque by construction. At the farthest gap the inverse square gives 4.40 and the inverse cube 2.89. The measurement is 4.94 with a two standard error interval of plus or minus 1.17.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="30" y="29" class="heading" text-anchor="start">Torque at sixteen cycles per turn     •     attonewton metres</text>
+  <text x="43" y="317.583" text-anchor="end">2</text>
+  <path d="M53 312.6H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="274.75" text-anchor="end">4</text>
+  <path d="M53 269.8H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="231.917" text-anchor="end">6</text>
+  <path d="M53 226.9H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="189.083" text-anchor="end">8</text>
+  <path d="M53 184.1H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="146.25" text-anchor="end">10</text>
+  <path d="M53 141.2H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="103.417" text-anchor="end">12</text>
+  <path d="M53 98.4H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <path d="M53 77V334H655" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="80.3636" y="355" text-anchor="middle">0.6</text>
+  <path d="M80.4 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="189.818" y="355" text-anchor="middle">0.8</text>
+  <path d="M189.8 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="299.273" y="355" text-anchor="middle">1.0</text>
+  <path d="M299.3 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="408.727" y="355" text-anchor="middle">1.2</text>
+  <path d="M408.7 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="518.182" y="355" text-anchor="middle">1.4</text>
+  <path d="M518.2 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="627.636" y="355" text-anchor="middle">1.6</text>
+  <path d="M627.6 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="354" y="380" class="bold" text-anchor="middle">Gap between faces in millimetres</text>
+  <path d="M109.9 116.4L120.0 118.7L130.0 121.0L140.1 123.3L150.1 125.6L160.2 127.9L170.2 130.2L180.3 132.5L190.3 134.9L200.4 137.2L210.4 139.5L220.5 141.9L230.5 144.2L240.6 146.5L250.6 148.9L260.7 151.2L270.7 153.5L280.8 155.8L290.9 158.1L300.9 160.3L311.0 162.6L321.0 164.9L331.1 167.1L341.1 169.4L351.2 171.6L361.2 173.8L371.3 176.0L381.3 178.2L391.4 180.3L401.4 182.5L411.5 184.6L421.5 186.7L431.6 188.8L441.6 190.9L451.7 193.0L461.7 195.1L471.8 197.1L481.8 199.1L491.9 201.1L501.9 203.1L512.0 205.1L522.0 207.0L532.1 208.9L542.2 210.8L552.2 212.7L562.3 214.6L572.3 216.5L582.4 218.3L592.4 220.1L602.5 221.9" stroke="#006653" stroke-width="2.6" fill="none" stroke-dasharray="7 4"/>
+  <path d="M78 54h28" stroke="#006653" stroke-width="2.6" fill="none" stroke-dasharray="7 4"/>
+  <text x="115" y="59" class="green" text-anchor="start">1 / r</text>
+  <path d="M109.9 116.4L120.0 121.0L130.0 125.5L140.1 129.9L150.1 134.2L160.2 138.5L170.2 142.6L180.3 146.7L190.3 150.7L200.4 154.6L210.4 158.4L220.5 162.1L230.5 165.8L240.6 169.4L250.6 173.0L260.7 176.4L270.7 179.8L280.8 183.1L290.9 186.4L300.9 189.6L311.0 192.7L321.0 195.8L331.1 198.8L341.1 201.7L351.2 204.6L361.2 207.4L371.3 210.2L381.3 212.9L391.4 215.6L401.4 218.2L411.5 220.8L421.5 223.3L431.6 225.8L441.6 228.2L451.7 230.6L461.7 232.9L471.8 235.2L481.8 237.4L491.9 239.6L501.9 241.8L512.0 243.9L522.0 246.0L532.1 248.0L542.2 250.0L552.2 251.9L562.3 253.9L572.3 255.7L582.4 257.6L592.4 259.4L602.5 261.2" stroke="#215c9d" stroke-width="2.6" fill="none"/>
+  <path d="M191 54h28" stroke="#215c9d" stroke-width="2.6" fill="none"/>
+  <text x="228" y="59" class="blue" text-anchor="start">1 / r²</text>
+  <path d="M109.9 116.4L120.0 123.9L130.0 131.1L140.1 138.0L150.1 144.7L160.2 151.1L170.2 157.2L180.3 163.1L190.3 168.8L200.4 174.3L210.4 179.6L220.5 184.7L230.5 189.7L240.6 194.4L250.6 199.0L260.7 203.4L270.7 207.7L280.8 211.8L290.9 215.8L300.9 219.7L311.0 223.4L321.0 227.0L331.1 230.5L341.1 233.9L351.2 237.2L361.2 240.4L371.3 243.4L381.3 246.4L391.4 249.3L401.4 252.1L411.5 254.8L421.5 257.4L431.6 260.0L441.6 262.5L451.7 264.8L461.7 267.2L471.8 269.4L481.8 271.6L491.9 273.8L501.9 275.8L512.0 277.8L522.0 279.8L532.1 281.7L542.2 283.5L552.2 285.3L562.3 287.0L572.3 288.7L582.4 290.4L592.4 292.0L602.5 293.5" stroke="#a7470b" stroke-width="2.6" fill="none" stroke-dasharray="7 4"/>
+  <path d="M307 54h28" stroke="#a7470b" stroke-width="2.6" fill="none" stroke-dasharray="7 4"/>
+  <text x="344" y="59" class="gold" text-anchor="start">1 / r³</text>
+  <path d="M109.9 93.5v45.8m-4 0h8m-8 -45.8h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="109.9" cy="116.4" r="4.9" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <path d="M219.4 122.8v45.4m-4 0h8m-8 -45.4h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="219.4" cy="145.5" r="4.9" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <path d="M328.8 169.9v51.0m-4 0h8m-8 -51.0h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="328.8" cy="195.4" r="4.9" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <path d="M493.0 199.7v47.5m-4 0h8m-8 -47.5h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="493.0" cy="223.5" r="4.9" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <path d="M602.5 224.6v50.1m-4 0h8m-8 -50.1h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="602.5" cy="249.6" r="4.9" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <path d="M455.0 46.0v16.0m-4 0h8m-8 -16.0h8" stroke="#162f50" stroke-width="1.6" fill="none"/>
+  <circle cx="455.0" cy="54.0" r="4.6" fill="#162f50" stroke="white" stroke-width="1.1"/>
+  <text x="473" y="59" class="bold" text-anchor="start">Measured with ±2σ</text>
+</svg>

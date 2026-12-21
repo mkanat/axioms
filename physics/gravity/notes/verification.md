@@ -939,6 +939,30 @@ The score on later fringes, the alternative treatments of noise, the pulse-shape
 comparison and the single-Change and sampling arguments are calculations here.
 The published work has its own error analysis.
 
+## Five gaps
+
+[Distance comparison](five_gaps.md) · [Reproduction](checks/five_gaps.md)
+
+We used [An et al.](https://doi.org/10.1038/s41467-026-78187-4) for a second
+question about the apparatus. See Table 1, Figures 2 and 3, the methods, and the
+data and code availability statements in the
+[article](https://pmc-oa-opendata.s3.amazonaws.com/PMC13737168.1/PMC13737168.1.pdf).
+The
+[supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC13737168.1/41467_2026_78187_MOESM1_ESM.pdf)
+gives the geometry in Figures 1 and 2 and Note 2, the second frequency in Figure
+4 and the averaging procedure in Note 4 and Figure 16. The
+[peer review file](https://pmc-oa-opendata.s3.amazonaws.com/PMC13737168.1/41467_2026_78187_MOESM2_ESM.pdf)
+discusses the spoke contribution on pages 30–31 and why the authors varied the
+drive speed on pages 44–46.
+
+Crossref and PubMed answered. INSPIRE-HEP, Scholar and DataCite were silent.
+Paperclip supplied the text. The publisher PDF and PMC article PDF matched byte
+for byte. The public PMC object store also supplied both supplementary
+documents. We stopped there, checked the thirteen authors and article number
+11425, and reused the existing bibliography entry. The five-gap integrations,
+trial force profiles and possible effect of taking amplitudes before averaging
+are our calculations.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

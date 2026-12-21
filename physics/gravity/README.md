@@ -21,6 +21,8 @@
 
 [Can two echoes tell us how hard the cloud pulls?](notes/falling_cloud.md)
 
+[How much weaker is the pull a millimeter farther away?](notes/five_gaps.md)
+
 ### What happens on one tick?
 
 [How many turns did the hand make?](notes/grouping_a_step.md) ·
