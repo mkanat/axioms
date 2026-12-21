@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">One pulse, two receivers</title>
+  <desc id="description">At the sixth mark compare the five gaps since mark one with the distance to each receiver. One pulse first affected the nearer receiver on mark three. It reaches the farther receiver now.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="27" y="28" class="heading" text-anchor="start">The same pulse reaches two receivers at different marks</text>
+  <text x="20" y="94" class="bold" text-anchor="start">Clock</text>
+  <path d="M112 89H628" stroke="#94acc7" stroke-width="1.6" fill="none"/>
+  <text x="20" y="186" class="bold" text-anchor="start">Space</text>
+  <path d="M112 181H628" stroke="#94acc7" stroke-width="1.6" fill="none"/>
+  <path d="M112.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="112.0" cy="89.0" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="112" y="70" class="blue" text-anchor="middle">0</text>
+  <path d="M198.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="198.0" cy="89.0" r="5.5" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="198" y="70" class="gold" text-anchor="middle">1</text>
+  <path d="M284.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="284.0" cy="89.0" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="284" y="70" class="blue" text-anchor="middle">2</text>
+  <path d="M370.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="370.0" cy="89.0" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="370" y="70" class="blue" text-anchor="middle">3</text>
+  <path d="M456.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="456.0" cy="89.0" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="456" y="70" class="blue" text-anchor="middle">4</text>
+  <path d="M542.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="542.0" cy="89.0" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="542" y="70" class="blue" text-anchor="middle">5</text>
+  <path d="M628.0 89.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="628.0" cy="89.0" r="5.5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="628" y="70" class="blue" text-anchor="middle">6</text>
+  <path d="M112.0 181.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="112.0" cy="181.0" r="6" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="112" y="205" class="gold" text-anchor="middle">Source</text>
+  <path d="M284.0 181.0v0.0m-4 0h8m-8 0.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="284.0" cy="181.0" r="6" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="284" y="205" class="blue" text-anchor="middle">Near</text>
+  <path d="M542.0 181.0v0.0m-4 0h8m-8 0.0h8" stroke="#006653" stroke-width="1.6" fill="none"/>
+  <circle cx="542.0" cy="181.0" r="6" fill="#006653" stroke="white" stroke-width="1.1"/>
+  <text x="542" y="205" class="green" text-anchor="middle">Far</text>
+  <path d="M198 115v5h172v-5" stroke="#215c9d" stroke-width="2.25" fill="none"/>
+  <text x="379" y="124" class="blue" text-anchor="start">2 gaps</text>
+  <path d="M198 143v5h430v-5" stroke="#006653" stroke-width="2.25" fill="none"/>
+  <text x="637" y="152" class="green" text-anchor="start">5 gaps</text>
+  <text x="22" y="258" class="gold" text-anchor="start">Pulse</text>
+  <text x="22" y="303" class="blue" text-anchor="start">Near</text>
+  <text x="22" y="348" class="green" text-anchor="start">Far</text>
+  <path d="M161 235h74v36h-74Z" stroke="none" stroke-width="0" fill="#a7470b"/>
+  <text x="198" y="258" text-anchor="middle" style="fill:white;font-weight:bold">On</text>
+  <path d="M247 235h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="284" y="258" text-anchor="middle">Off</text>
+  <path d="M333 235h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="370" y="258" text-anchor="middle">Off</text>
+  <path d="M419 235h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="456" y="258" text-anchor="middle">Off</text>
+  <path d="M505 235h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="542" y="258" text-anchor="middle">Off</text>
+  <path d="M591 235h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="628" y="258" text-anchor="middle">Off</text>
+  <path d="M161 280h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="198" y="303" text-anchor="middle">Off</text>
+  <path d="M247 280h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="284" y="303" text-anchor="middle">Off</text>
+  <path d="M333 280h74v36h-74Z" stroke="none" stroke-width="0" fill="#215c9d"/>
+  <text x="370" y="303" text-anchor="middle" style="fill:white;font-weight:bold">On</text>
+  <path d="M419 280h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="456" y="303" text-anchor="middle">Off</text>
+  <path d="M505 280h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="542" y="303" text-anchor="middle">Off</text>
+  <path d="M591 280h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="628" y="303" text-anchor="middle">Off</text>
+  <path d="M161 325h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="198" y="348" text-anchor="middle">Off</text>
+  <path d="M247 325h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="284" y="348" text-anchor="middle">Off</text>
+  <path d="M333 325h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="370" y="348" text-anchor="middle">Off</text>
+  <path d="M419 325h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="456" y="348" text-anchor="middle">Off</text>
+  <path d="M505 325h74v36h-74Z" stroke="none" stroke-width="0" fill="#edf2f8"/>
+  <text x="542" y="348" text-anchor="middle">Off</text>
+  <path d="M591 325h74v36h-74Z" stroke="none" stroke-width="0" fill="#006653"/>
+  <text x="628" y="348" text-anchor="middle" style="fill:white;font-weight:bold">On</text>
+  <text x="198" y="383" class="bold" text-anchor="middle">Mark 1</text>
+  <text x="284" y="383" class="bold" text-anchor="middle">Mark 2</text>
+  <text x="370" y="383" class="bold" text-anchor="middle">Mark 3</text>
+  <text x="456" y="383" class="bold" text-anchor="middle">Mark 4</text>
+  <text x="542" y="383" class="bold" text-anchor="middle">Mark 5</text>
+  <text x="628" y="383" class="bold" text-anchor="middle">Mark 6</text>
+</svg>

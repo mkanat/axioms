@@ -6,6 +6,10 @@
 
 ## Research Notes
 
+[How can a Change reach something later?](notes/what_exists_now.md) ·
+[Which record belongs to which body?](notes/finding_the_body.md) ·
+[Can we get the earlier positions from the last two?](notes/the_last_two.md)
+
 [How far does one Change go in three ticks?](notes/three_marks.md) ·
 [Why does it travel on a sphere?](notes/how_the_change_spreads.md) ·
 [Can the Observer carry it without drawing a sphere?](notes/carrying_a_change.md)

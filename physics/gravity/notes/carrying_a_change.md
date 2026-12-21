@@ -4,6 +4,10 @@
 [Mathematical argument](how_the_change_spreads.md) ·
 [Exact calculations](checks/three_marks.md)
 
+What does it mean to say that a Change reaches another body? Try
+[one switch and two receivers](what_exists_now.md). Any record we use has to be
+readable from what exists at the time of the question.
+
 Suppose that in order to change one hand we had to ask another hand at every
 point on a sphere what it said. That would be a serious problem. The
 [space paper](../../../space/space_from_reason_alone.md#8-reasoning-may-only-use-points-that-exist)

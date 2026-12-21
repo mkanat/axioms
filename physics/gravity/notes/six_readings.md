@@ -41,7 +41,10 @@ crossing.
 
 ## Take six readings
 
-A record associates a position with a mark. For records $X,Y$ write
+A record associates a position with a mark. We can
+[read that association from current Entities](finding_the_body.md) or in some
+cases [recover the comparison from just two readings](the_last_two.md). For
+records $X,Y$ write
 
 $$
 [XY]=(\text{gap between their marks})^2-

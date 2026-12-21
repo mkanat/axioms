@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Reading the hand at mark six</title>
+  <desc id="description">A single hand H is three parts out of 128 along a line. Comparing with successively closer midpoints gives five zeros, a one, then a tie.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="23" y="30" class="heading" text-anchor="start">Read one present position, starting with the newest choice</text>
+  <text x="23" y="56" text-anchor="start">Show each remaining interval enlarged. The dot is always the same hand.</text>
+  <path d="M138 92H490m0 -6v12M138 86v12M314.0 85v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M146.2 92.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="146.2" cy="92.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="97" class="bold" text-anchor="start">Mark 6</text>
+  <text x="116" y="97" text-anchor="end">0</text>
+  <text x="508" y="97" text-anchor="start">1</text>
+  <text x="579" y="97" class="blue" text-anchor="start">Left     0</text>
+  <path d="M138 137H490m0 -6v12M138 131v12M314.0 130v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M154.5 137.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="154.5" cy="137.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="142" class="bold" text-anchor="start">Mark 5</text>
+  <text x="116" y="142" text-anchor="end">0</text>
+  <text x="508" y="142" text-anchor="start">1/2</text>
+  <text x="579" y="142" class="blue" text-anchor="start">Left     0</text>
+  <path d="M138 182H490m0 -6v12M138 176v12M314.0 175v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M171.0 182.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="171.0" cy="182.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="187" class="bold" text-anchor="start">Mark 4</text>
+  <text x="116" y="187" text-anchor="end">0</text>
+  <text x="508" y="187" text-anchor="start">1/4</text>
+  <text x="579" y="187" class="blue" text-anchor="start">Left     0</text>
+  <path d="M138 227H490m0 -6v12M138 221v12M314.0 220v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M204.0 227.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="204.0" cy="227.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="232" class="bold" text-anchor="start">Mark 3</text>
+  <text x="116" y="232" text-anchor="end">0</text>
+  <text x="508" y="232" text-anchor="start">1/8</text>
+  <text x="579" y="232" class="blue" text-anchor="start">Left     0</text>
+  <path d="M138 272H490m0 -6v12M138 266v12M314.0 265v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M270.0 272.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="270.0" cy="272.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="277" class="bold" text-anchor="start">Mark 2</text>
+  <text x="116" y="277" text-anchor="end">0</text>
+  <text x="508" y="277" text-anchor="start">1/16</text>
+  <text x="579" y="277" class="blue" text-anchor="start">Left     0</text>
+  <path d="M138 317H490m0 -6v12M138 311v12M314.0 310v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M402.0 317.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="402.0" cy="317.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="322" class="bold" text-anchor="start">Mark 1</text>
+  <text x="116" y="322" text-anchor="end">0</text>
+  <text x="508" y="322" text-anchor="start">1/32</text>
+  <text x="579" y="322" class="green" text-anchor="start">Right   1</text>
+  <path d="M138 362H490m0 -6v12M138 356v12M314.0 355v14" stroke="#6884a4" stroke-width="1.6" fill="none"/>
+  <path d="M314.0 362.0v0.0m-4 0h8m-8 0.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="314.0" cy="362.0" r="5.4" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="25" y="367" class="bold" text-anchor="start">Start</text>
+  <text x="116" y="367" text-anchor="end">1/64</text>
+  <text x="508" y="367" text-anchor="start">1/32</text>
+  <text x="579" y="367" class="gold" text-anchor="start">Tie</text>
+</svg>
