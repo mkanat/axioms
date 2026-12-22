@@ -148,7 +148,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{MutedColor}\textit{Nine Questions About Geometry}}
+\fancyhead[L]{\small\color{MutedColor}\textit{Seven Questions About Geometry}}
 \fancyhead[R]{\small\color{MutedColor}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
@@ -167,7 +167,7 @@
   citecolor=LinkColor,
   urlcolor=LinkColor,
   bookmarksnumbered=true,
-  pdftitle={Nine Questions About Geometry},
+  pdftitle={Seven Questions About Geometry},
   pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
 ]{hyperref}
 
@@ -187,7 +187,7 @@
 
 % --- Title block ---
 \begin{center}
-  {\LARGE\bfseries\color{black!92} Nine Questions About Geometry\par}
+  {\LARGE\bfseries\color{black!92} Seven Questions About Geometry\par}
       \vspace{0.75em}
   {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
       \vspace{0.3em}
@@ -211,7 +211,7 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} We use the Euclidean Representation Theorem from \emph{Space From Reason Alone} to express nine geometric concepts in terms of Similarity comparisons among individual Entities and Collections. We show how these comparisons classify angles, identify centroids and determine membership in a convex hull. We also use Radon's theorem to characterize affine dimension in terms of the patterns of agreement and disagreement that Similarity questions can produce.\par}
+  {\small\setstretch{1.12} We use the Euclidean Representation Theorem from \emph{Space From Reason Alone} to express seven geometric concepts in terms of Similarity comparisons among individual Entities and Collections. We show how these comparisons classify angles, identify centroids and determine membership in a convex hull. We also show how two ties force the four altitudes of a tetrahedron to meet at one point.\par}
 \end{tcolorbox}
 
 \section{Acute, Right and Obtuse Angles}\label{acute-right-and-obtuse-angles}
@@ -475,191 +475,26 @@ We can choose any set of points to play the role of the fire stations. We call t
 
 Each site belongs to its own region. In Figure 17, P belongs to the regions of A and B. Q belongs to all three.
 
-\section{The Nine-Point Circle}\label{the-nine-point-circle}
-
-\begin{minipage}{\linewidth}
-
-Drop a perpendicular from each corner of this triangle to the opposite side. These are the three \textbf{altitudes}. Suppose we have a point H where they meet, the \textbf{orthocenter}.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_heights.pdf}
-\captionof*{figure}{Figure 18: The three altitudes and H.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-\begin{minipage}{\linewidth}
-
-Now forget about the sides for a moment. We have just four individuals, A, B, C and H. Pair them up every possible way.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_six_pairs.pdf}
-\captionof*{figure}{Figure 19: The six two-member Collections.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-Take all four individuals together with equal shares. The resulting Collection \(((A,B),(C,H))\) is equally similar to all six pairs.
-
-\begin{minipage}{\linewidth}
-
-Let's see why. Leave out \((B,C)\) and \((A,H)\) for a moment. Join the other four marks.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_mid_rectangle.pdf}
-\captionof*{figure}{Figure 20: Four of the six marks and their center \(((A,B),(C,H))\).}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-Starting at \((A,B)\), one blue side runs parallel to BC and the other parallel to AH. They're half-size copies of those segments. Since AH is perpendicular to BC, we have a rectangle.
-
-\begin{minipage}{\linewidth}
-
-The two diagonals give us \(((A,B),(C,H))\) and \(((A,C),(B,H))\) as their midpoints. Each gives A, B, C and H a quarter of the say. So they are the same Collection, and its mark is equally far from all four corners. Choose a different altitude and we get another rectangle with the same center and two corners in common. That puts all six marks on one circle.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_six_circle.pdf}
-\captionof*{figure}{Figure 21: Six marks on a circle centered at the mark for
-\(((A,B),(C,H))\).}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-\begin{minipage}{\linewidth}
-
-There's another way to locate the center. Draw the circle through A, B and C and call its center O. Shrink that circle halfway toward H.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shrink.pdf}
-\captionof*{figure}{Figure 22: The original circle and its half-size copy.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-A goes to \((A,H)\), B to \((B,H)\) and C to \((C,H)\). Those three marks determine our green circle, so its center is halfway from O to H.
-
-\begin{minipage}{\linewidth}
-
-We were promised \emph{nine} points. Look where each altitude hits its side.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_nine_circle.pdf}
-\captionof*{figure}{Figure 23: The nine-point circle and the right angle at F.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-At F the two orange segments form a right angle. The blue segment opposite that angle is a diameter. So F lies on the circle by the very first test in this paper. The other two altitudes give us the last two points of the \href{https://mathworld.wolfram.com/Nine-PointCircle.html}{nine-point circle}.
-
-\textbf{Nine-Point Circle}: Let H be the orthocenter of triangle ABC, distinct from its corners. Then \(((A,B),(C,H))\) is equally similar to all six pairs we can form from A, B, C and H. If F is a point at the foot of any of the three altitudes, \(((A,B),(C,H))\) is equally similar to F and \((A,B)\).
-
-We drew the nine locations using just A, B, C and H. If we want to ask about F as an individual, we have to have a point there.
-
-\section{Radon's Theorem and Affine Dimension}\label{radons-theorem-and-affine-dimension}
-
-\begin{minipage}{\linewidth}
-
-Four people have each suggested a meeting place. I'd like to offer two alternatives so that A and D strictly favor one, and B and C strictly favor the other. In this example I can just offer \((A,D)\) and \((B,C)\).
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_split.pdf}
-\captionof*{figure}{Figure 24: A and D on one side, B and C on the other.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-\begin{minipage}{\linewidth}
-
-Keep everyone's suggestions exactly where they are. Now I want A and C against B and D. I can offer \emph{any} two Collections I like. Can I do it?
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_crossing.pdf}
-\captionof*{figure}{Figure 25: The two segments AC and BD.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-Where would the crossing go? The entire blue segment would have to be on one side of the line of ties and the entire orange segment on the other. They share a spot. We don't need an individual at that spot to see the contradiction in the drawing.
-
-\begin{minipage}{\linewidth}
-
-What if the four don't form a quadrilateral?
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_inside.pdf}
-\captionof*{figure}{Figure 26: One proposal inside the triangle of the other three.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-Now try getting A, B and C to agree against D. We saw in Section 5 why that's impossible.
-
-How many ways can four people disagree about two proposals? Let's count only answers where nobody ties and each proposal has at least one supporter. We only care who agrees with whom, so reversing the order of the proposals makes no difference.
-
-\begin{minipage}{\linewidth}
-
-Any one of the four can disagree with the other three. Or we can have two against two, in which case we just have to say who agrees with A.
-
-\begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_agreement_patterns.pdf}
-\captionof*{figure}{Figure 27: The seven patterns of disagreement among A, B, C and D.}
-\end{minipage}\end{center}
-
-\end{minipage}
-
-Look at the bottom row. Figure 24 gave us the pattern on the right. Figure 25 showed why we can't get the one in the middle with those same four points. In Figure 26 it's the last pattern in the top row that's impossible.
-
-What do Figures 25 and 26 have in common? The convex hulls of the two groups meet. \href{https://ti.inf.ethz.ch/ew/courses/Geo20/lecture/gca20-5.pdf}{Radon's theorem} says that we can always find two such groups among four points in a plane. Here's what it says in our language, in any number of dimensions.
-
-\textbf{Radon's Theorem}: Take any \(d+2\) points in \(d\) dimensions. We can always divide them into two nonempty groups such that no two Collections can make every point in one group more similar to the first Collection and every point in the other group more similar to the second.
-
-Go back to the four points in Figure 24. Can we get all six of the other patterns? Yes. In each case the two groups have disjoint convex hulls.
-
-To see why that's enough, find the two closest spots, one on each hull. If we could offer those two spots as meeting places, everybody would strictly favor their own group's proposal. As in Section 5, we can get close enough with finite Collections to preserve every answer. We can even give each person a small share in both Collections so that everybody can answer the question.
-
-So if we know the four points form a convex quadrilateral, we can find the missing pattern just by asking questions. Try all pairs of Collections made from those four points, starting with the simplest. As soon as we've seen six different patterns, we know which one is impossible. Each of the six occurs for some finite pair of Collections, so we'll finish.
-
-Now take just A, B and C from Figure 24. Can we get \emph{every} pattern of disagreement among those three? Yes. Whichever corner we pick to disagree with the other two lies outside the segment joining them. We can do this using only A, B and C.
-
-\textbf{Dimensional Independence}: Take three or more points. Divide them into two nonempty groups any way you like. If you can always form two Collections from those points so that every point in the first group is more similar to the first Collection and every point in the second group is more similar to the second, the points are dimensionally independent. Any two distinct points are dimensionally independent.
-
-We can use a different pair of Collections for each pattern. The points stay exactly where they are.
-
-The usual geometric term for this property is \emph{affine independence}. We treat two points separately because they establish one dimension even though we need a third point before we can ask a Similarity question.
-
-\textbf{Affine Dimension}: Start with a set of at least two points. Select three or more of them. However we divide the selected points into two nonempty groups, can we form two Collections from those points so that every point in one group strictly favors the first Collection and every point in the other group strictly favors the second? The affine dimension of the set is one less than the largest number of points for which we can do this. If no such selection exists, the dimension is one.
-
-For example, in Figure 24 we can get every pattern among three of the points, but only six of the seven among all four. So those four points require exactly two dimensions.
-
-Why does the rule work in general? Radon's theorem tells us why we can't have \(d+2\) independent points in \(d\) dimensions. If our points require \(d\) dimensions, we can pick \(d+1\) of them that span those dimensions. They form a \emph{simplex}, a triangle in two dimensions, a tetrahedron in three, and so on. Every spot in a simplex has a unique set of shares in its corners. So two groups with no corners in common can't have a spot in both their convex hulls.
-
-What does a third dimension give our four people?
-
-It gives them another way to disagree.
-
 \section{Orthocentric Tetrahedra}\label{orthocentric-tetrahedra}
 
 \begin{minipage}{\linewidth}
 
-Put A, B, C and D at the corners of a tetrahedron. Look again at the two segments that crossed in Figure 25.
+In a triangle, the three altitudes always meet at one point. What about a tetrahedron? From each corner, drop a perpendicular to the plane of the opposite face. These four \textbf{altitudes} can miss one another. How can we tell whether they meet?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra.pdf}
-\captionof*{figure}{Figure 28: The opposite edges AC and BD of tetrahedron ABCD.}
+\captionof*{figure}{Figure 18: The opposite edges AC and BD of tetrahedron ABCD.}
 \end{minipage}\end{center}
 
 \end{minipage}
 
-AC now passes behind BD. The two edges have no point in common. So we can get A and C to agree against B and D. That was the missing pattern in Figure 24. Now we can get all seven.
-
 \begin{minipage}{\linewidth}
 
-Let's do what we did for the nine-point circle. Pair the four corners every possible way. Join the marks for opposite edges. Each segment has the same midpoint, the mark for \(((A,B),(C,D))\).
+Pair the four corners every possible way. Now join the marks for opposite edges, like \((A,C)\) and \((B,D)\). At the midpoint of that segment, A, B, C and D each have a quarter of the say. Whichever pair of opposite edges we choose, we get the same Collection, \(((A,B),(C,D))\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_pairs.pdf}
-\captionof*{figure}{Figure 29: The six edge midpoints and the mark for \(((A,B),(C,D))\).}
+\captionof*{figure}{Figure 19: The six edge midpoints and the mark for \(((A,B),(C,D))\).}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -672,7 +507,7 @@ We've picked one end of each colored segment. The common midpoint is equally far
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_rectangle.pdf}
-\captionof*{figure}{Figure 30: Four edge midpoints seen from two directions.}
+\captionof*{figure}{Figure 20: Four edge midpoints seen from two directions.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -681,17 +516,17 @@ The diagonals bisect each other, so we have a parallelogram. They're also equal,
 
 \begin{minipage}{\linewidth}
 
-The other two choices of colored segments do the same for the other two pairs of opposite edges. This is precisely the condition for an \href{https://demonstrations.wolfram.com/TwoConditionsForATetrahedronToBeOrthocentric/}{orthocentric tetrahedron}. Drop a perpendicular from each corner to the plane of the opposite face.
+The other two choices of colored segments do the same for the other two pairs of opposite edges. This is precisely the condition for an \href{https://demonstrations.wolfram.com/TwoConditionsForATetrahedronToBeOrthocentric/}{orthocentric tetrahedron}.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_heights.pdf}
-\captionof*{figure}{Figure 31: The four altitudes through H.}
+\captionof*{figure}{Figure 21: The four altitudes through H.}
 \end{minipage}\end{center}
 
 \end{minipage}
 
 \textbf{Orthocentric Tetrahedron}: If \(((A,B),(C,D))\) is equally similar to \((A,B)\), \((A,C)\) and \((A,D)\), then the four altitudes of tetrahedron ABCD meet at one point.
 
-In a triangle the altitudes always meet. In a tetrahedron they can miss one another. Our two ties force all four through a single spot. Neither question mentioned an altitude.
+Neither question mentioned an altitude.
 
 \end{document}

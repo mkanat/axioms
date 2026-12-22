@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="322" viewBox="0 0 620 322" role="img" aria-labelledby="title desc">
+  <title id="title">Opposite edges of tetrahedron ABCD</title>
+  <desc id="desc">The blue edge AC passes behind the orange edge BD.</desc>
+  <rect width="620" height="322" fill="white"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M86 241 L547 282 L500 115 L221 32 Z" stroke="#97aebf" stroke-width="2.2"/>
+    <path d="M86 241 L500 115" stroke="#205dab" stroke-width="4" stroke-dasharray="8 6"/>
+    <path d="M547 282 L221 32" stroke="white" stroke-width="12"/>
+    <path d="M547 282 L221 32" stroke="#b34c10" stroke-width="4"/>
+  </g>
+  <g stroke="white" stroke-width="1.6">
+    <circle cx="86" cy="241" r="7.5" fill="#205dab"/>
+    <circle cx="547" cy="282" r="7.5" fill="#b34c10"/>
+    <circle cx="500" cy="115" r="7.5" fill="#205dab"/>
+    <circle cx="221" cy="32" r="7.5" fill="#b34c10"/>
+  </g>
+  <g font-family="Liberation Serif" font-size="20" font-weight="bold" text-anchor="middle">
+    <text x="67" y="247.6" fill="#205dab">A</text>
+    <text x="566" y="288.6" fill="#b34c10">B</text>
+    <text x="518" y="114.6" fill="#205dab">C</text>
+    <text x="221" y="19" fill="#b34c10">D</text>
+  </g>
+</svg>

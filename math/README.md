@@ -66,14 +66,22 @@ Three ties suffice if we already know that one point is between two others.
 Starting with no geometric information, we need four ties and five points. The
 paper gives both constructions and proves both lower bounds.
 
-## Nine Questions About Geometry
+## Seven Questions About Geometry
 
-[Read the paper](nine_geometry_questions.md) ·
-[PDF](nine_geometry_questions.pdf) · [TeX](nine_geometry_questions.tex)
+[Read the paper](seven_geometry_questions.md) ·
+[PDF](seven_geometry_questions.pdf) · [TeX](seven_geometry_questions.tex)
 
-Which angle do we get from a tie? How do we give three people equal say by
-pairing them up? Nine illustrated examples lead from a triangle to the
-nine-point circle, Radon's theorem and an orthocentric tetrahedron.
+Seven illustrated examples express geometric concepts in terms of Similarity
+comparisons, from the angles of a triangle to the altitudes of a tetrahedron.
+
+## Radon's Theorem and Dimensional Independence
+
+[Read the paper](dimensional_independence.md) ·
+[PDF](dimensional_independence.pdf) · [TeX](dimensional_independence.tex)
+
+Four points in a plane can realize at most six of the seven ways four people can
+disagree about two proposals. The corners of a tetrahedron can realize all
+seven. We use these patterns to characterize affine dimension.
 
 ## Why Does Induction Work?
 

@@ -1,0 +1,336 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Radon's Theorem and Dimensional Independence}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Radon's Theorem and Dimensional Independence},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Radon's Theorem and Dimensional Independence\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 22, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} We characterize the affine dimension of a finite set of points by the patterns of agreement and disagreement that Similarity questions can produce. We use only Collections formed from the selected points. As an example, we show how to identify the one impossible pattern among the four corners of a convex quadrilateral.\par}
+\end{tcolorbox}
+
+\section{Agreement and Disagreement}\label{agreement-and-disagreement}
+
+Four people have each suggested a meeting place. Can I offer two alternatives so that A and D favor one, and B and C favor the other?
+
+In \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} we can take two suggestions together as a \textbf{Collection}. The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#371-the-euclidean-representation-theorem}{Euclidean Representation Theorem} lets us draw the mark for \((A,D)\) halfway between A and D. We can pair Collections, too. Each time, the mark goes halfway between the two marks we paired.
+
+We can ask each person the same \textbf{Similarity} question. Which Collection is more similar to the place you suggested? In the drawing, you favor the closer one. If both are equally close, you give a tie.
+
+\begin{minipage}{\linewidth}
+
+For these four people, I can just offer \((A,D)\) and \((B,C)\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_split.pdf}
+\captionof*{figure}{Figure 1: A and D on one side, B and C on the other.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+The dashed line runs halfway between the two proposals. Everyone on the blue side favors \((A,D)\) and everyone on the orange side favors \((B,C)\). Anyone on the line would give a tie.
+
+\begin{minipage}{\linewidth}
+
+Keep everyone's suggestions exactly where they are. Now I want A and C against B and D. I can offer any two Collections all four people can compare. Can I do it?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_crossing.pdf}
+\captionof*{figure}{Figure 2: The two segments AC and BD.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Where would the crossing go? The entire blue segment would have to be on one side of the line of ties and the entire orange segment on the other. They share a spot. We don't need an individual at that spot to see the contradiction in the drawing.
+
+\begin{minipage}{\linewidth}
+
+What if the four don't form a quadrilateral?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_inside.pdf}
+\captionof*{figure}{Figure 3: One proposal inside the triangle of the other three.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Now try getting A, B and C to agree against D. Any side of a straight line that contains all three corners contains the whole triangle. So D has to agree with them.
+
+How many ways can four people disagree about two proposals? Let's count only answers where nobody ties and each proposal has at least one supporter. We only care who agrees with whom, so reversing the order of the proposals makes no difference.
+
+\begin{minipage}{\linewidth}
+
+Any one of the four can disagree with the other three. Or we can have two against two, in which case we just have to say who agrees with A.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_agreement_patterns.pdf}
+\captionof*{figure}{Figure 4: The seven patterns of disagreement among A, B, C and D.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Look at the bottom row. Figure 1 gave us the pattern on the right. Figure 2 showed why we can't get the one in the middle with those same four points. In Figure 3 it's the last pattern in the top row that's impossible.
+
+\section{Radon's Theorem}\label{radons-theorem}
+
+Imagine stretching a rubber band around a group of pins. The band and everything inside it give us the \textbf{convex hull} of the pins. For two points the hull is the segment between them. For one point it's just the point itself.
+
+Look at Figures 2 and 3 again. In both pictures the convex hulls of the two groups meet. That's why we can't put the groups on opposite sides of a line of ties. The same argument works in higher dimensions. In three dimensions the ties lie on a plane, and in \(d\) dimensions they lie on a hyperplane of dimension \(d-1\) whenever the two proposals have distinct marks.
+
+\href{https://ti.inf.ethz.ch/ew/courses/Geo20/lecture/gca20-5.pdf}{Radon's theorem} says that we can always find two such groups among four points in a plane. Here's what it says in our language, in any number of dimensions.
+
+\textbf{Radon's Theorem}: Take any \(d+2\) points in \(d\) dimensions. We can always divide them into two nonempty groups such that no two Collections can make every point in one group more similar to the first Collection and every point in the other group more similar to the second.
+
+Go back to the four points in Figure 1. We've ruled out A and C against B and D. Can we get all six of the other patterns? Yes. In each case the two groups have disjoint convex hulls.
+
+To see why that's enough, find the two closest spots in the drawing, one on each hull. Imagine standing at one spot looking straight at the other. Every member of your group is beside you or behind you. If anyone were ahead of you, you could take a small step toward that person, stay in your hull and get closer to the other spot. So everybody strictly favors their own group's spot.
+
+What if neither spot is the mark of a Collection? Every spot in a convex hull is a weighted average of the points in the group. By dividing the shares into halves, quarters, eighths and so on, we can \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{approximate those weights} as closely as we like with finite Collections. We can even give each person a small share in both Collections so that \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#28-participation}{Participation} lets everyone answer. There are only finitely many people and nobody tied, so sufficiently close approximations preserve every answer.
+
+The two closest spots belong to the proof. The Observer only needs the original suggestions and the Collections formed from them. This works for any finite number of people, provided there are at least three.
+
+So if we know the four points form a convex quadrilateral, we can find the missing pattern just by asking questions. Start with Collections made from those four points using one pair of parentheses, then allow two pairs, then three, and so on. At each step try every comparison all four people can answer. As soon as we've seen six different patterns, we know which one is impossible. Each of the six occurs for some finite pair of Collections, so we'll finish.
+
+\section{Dimensional Independence}\label{dimensional-independence}
+
+Now take just A, B and C from Figure 1. Can we get \emph{every} pattern of disagreement among those three? Yes. Whichever corner we pick to disagree with the other two lies outside the segment joining them. We can do this using only A, B and C.
+
+\textbf{Dimensional Independence}: Take three or more points. Divide them into two nonempty groups any way you like. If you can always form two Collections from those points so that every point in the first group is more similar to the first Collection and every point in the second group is more similar to the second, the points are dimensionally independent. Any two distinct points are dimensionally independent.
+
+We can use a different pair of Collections for each pattern. The points stay exactly where they are.
+
+The usual geometric term for this property is \emph{affine independence}. We treat two points separately because they establish one dimension even though we need a third point before we can ask a Similarity question.
+
+\section{Affine Dimension}\label{affine-dimension}
+
+The affine dimension of a set of points is the smallest number of dimensions we need to draw them while preserving all their distances. We can state it entirely in terms of Similarity.
+
+\textbf{Affine Dimension}: Start with a set of at least two points. Select three or more of them. However we divide the selected points into two nonempty groups, can we form two Collections from those points so that every point in one group strictly favors the first Collection and every point in the other group strictly favors the second? The affine dimension of the set is one less than the largest number of points for which we can do this. If no such selection exists, the dimension is one.
+
+For example, in Figure 1 we can get every pattern among three of the points, but only six of the seven among all four. So those four points require exactly two dimensions.
+
+Why does the rule work in general? Radon's theorem tells us why we can't have \(d+2\) independent points in \(d\) dimensions. If our points require \(d\) dimensions, we can pick \(d+1\) of them that span those dimensions. They form a \emph{simplex}, a triangle in two dimensions, a tetrahedron in three, and so on. Every spot in a simplex has a unique set of shares in its corners. So two groups with no corners in common can't have a spot in both their convex hulls.
+
+What does a third dimension give our four people?
+
+\begin{minipage}{\linewidth}
+
+Put A, B, C and D at the corners of a tetrahedron. Look again at the two segments that crossed in Figure 2.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/dimension_opposite_edges.pdf}
+\captionof*{figure}{Figure 5: The opposite edges AC and BD of a tetrahedron.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+AC now passes behind BD. The two edges have no point in common. So we can get A and C to agree against B and D. That was the missing pattern in Figure 1. Now we can get all seven.
+
+The third dimension gives them another way to disagree.
+
+\end{document}
