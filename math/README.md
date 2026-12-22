@@ -66,6 +66,15 @@ Three ties suffice if we already know that one point is between two others.
 Starting with no geometric information, we need four ties and five points. The
 paper gives both constructions and proves both lower bounds.
 
+## Nine Questions About Geometry
+
+[Read the paper](nine_geometry_questions.md) ·
+[PDF](nine_geometry_questions.pdf) · [TeX](nine_geometry_questions.tex)
+
+Which angle do we get from a tie? How do we give three people equal say by
+pairing them up? Nine illustrated examples lead from a triangle to the
+nine-point circle, Radon's theorem and an orthocentric tetrahedron.
+
 ## Why Does Induction Work?
 
 [Read the paper](why_induction_works.md) · [PDF](why_induction_works.pdf) ·

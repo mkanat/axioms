@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="230" viewBox="0 0 620 230" role="img" aria-labelledby="title">
+  <title id="title">AD and BC on opposite sides of a bisector</title>
+  <rect width="620" height="230" fill="white"/>
+  <path d="M127 48 L445 34 L502 190 L155 180 Z" fill="none" stroke="#bad0db" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M127 48 L155 180" fill="none" stroke="#205dab" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M445 34 L502 190" fill="none" stroke="#b34c10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M141 114 L473.5 112" fill="none" stroke="#63778b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M306.65 13 L307.85 213" fill="none" stroke="#63778b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <circle cx="141" cy="114" r="7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="100" y="120.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">(A,D)</text>
+  <circle cx="473.5" cy="112" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="515.5" y="118.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">(B,C)</text>
+  <circle cx="127" cy="48" r="7.5" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="109" y="54.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">A</text>
+  <circle cx="445" cy="34" r="7.5" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="462" y="40.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">B</text>
+  <circle cx="502" cy="190" r="7.5" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="519" y="196.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">C</text>
+  <circle cx="155" cy="180" r="7.5" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="138" y="186.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">D</text>
+</svg>

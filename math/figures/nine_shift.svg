@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="218" viewBox="0 0 620 218" role="img" aria-labelledby="title">
+  <title id="title">A step from A to B and a starting point C</title>
+  <rect width="620" height="218" fill="white"/>
+  <path d="M102 180 L390.09 148.62" fill="none" stroke="#205dab" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M396.05 147.97 L382.78 155.45 L381.49 143.53 Z" fill="#205dab" stroke="#205dab" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="290" y="75.25" text-anchor="middle" font-family="Liberation Serif" font-size="25" font-weight="bold" fill="#205dab">?</text>
+  <circle cx="102" cy="180" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="84" y="186.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">A</text>
+  <circle cx="405" cy="147" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="423" y="153.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">B</text>
+  <circle cx="215" cy="71" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="197" y="77.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">C</text>
+</svg>

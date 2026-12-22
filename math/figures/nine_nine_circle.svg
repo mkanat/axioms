@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="307" viewBox="0 0 620 307" role="img" aria-labelledby="title">
+  <title id="title">Six midpoints and three altitude feet on one circle</title>
+  <rect width="620" height="307" fill="white"/>
+  <path d="M130 270 L490 270 L265 35 Z" fill="none" stroke="#63778b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 270 L317.82 90.17" fill="none" stroke="#bad0db" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M309.15 98.47 L317.45 107.14 L326.12 98.84" fill="none" stroke="#63778b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M490 270 L219.33 114.51" fill="none" stroke="#bad0db" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M229.73 120.48 L235.71 110.08 L225.3 104.1" fill="none" stroke="#63778b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M265 35 L265 270" fill="none" stroke="#bad0db" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M265 258 L253 258 L253 270" fill="none" stroke="#63778b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="287.5" cy="178.94" r="93.8" fill="none" stroke="#087568" stroke-width="3.2"/>
+  <path d="M310 270 L265 87.87" fill="none" stroke="#205dab" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310 270 L265 270 L265 87.87" fill="none" stroke="#b34c10" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M277 270 L277 258 L265 258" fill="none" stroke="#b34c10" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="310" cy="270" r="6.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="377.5" cy="152.5" r="6.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="197.5" cy="152.5" r="6.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="197.5" cy="205.37" r="6.8" fill="#73449b" stroke="white" stroke-width="1.6"/>
+  <circle cx="377.5" cy="205.37" r="6.8" fill="#73449b" stroke="white" stroke-width="1.6"/>
+  <circle cx="265" cy="87.87" r="6.8" fill="#73449b" stroke="white" stroke-width="1.6"/>
+  <circle cx="317.82" cy="90.17" r="7.2" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="219.33" cy="114.51" r="7.2" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="265" cy="270" r="7.2" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="265" y="297.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">F</text>
+  <circle cx="130" cy="270" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="114" y="283.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">A</text>
+  <circle cx="490" cy="270" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="507" y="282.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">B</text>
+  <circle cx="265" cy="35" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="265" y="23.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">C</text>
+  <circle cx="265" cy="140.74" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="247" y="151.34" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">H</text>
+  <circle cx="287.5" cy="178.94" r="6.4" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <text x="304.5" y="185.54" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">N</text>
+</svg>

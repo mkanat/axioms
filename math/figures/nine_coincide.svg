@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="138" viewBox="0 0 620 138" role="img" aria-labelledby="title">
+  <title id="title">The midpoint of two separate marks and the midpoint of two coincident marks</title>
+  <rect width="620" height="138" fill="white"/>
+  <path d="M70 68 L308 68" fill="none" stroke="#63778b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M129.5 62 L129.5 74" fill="none" stroke="#63778b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M248.5 74 L248.5 62" fill="none" stroke="#63778b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="70" cy="68" r="7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="70" y="100.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">X</text>
+  <circle cx="189" cy="68" r="7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <text x="189" y="47.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">(X,Y)</text>
+  <circle cx="308" cy="68" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="308" y="100.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">Y</text>
+  <path d="M376 19 L376 119" fill="none" stroke="#bad0db" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="498" cy="68" r="14" fill="white" stroke="#087568" stroke-width="3"/>
+  <circle cx="498" cy="68" r="9" fill="white" stroke="#b34c10" stroke-width="3"/>
+  <circle cx="498" cy="68" r="6" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="498" y="42.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">(X,Y)</text>
+  <text x="466" y="75.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">X</text>
+  <text x="530" y="75.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">Y</text>
+</svg>

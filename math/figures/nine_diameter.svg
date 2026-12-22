@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="258" viewBox="0 0 660 258" role="img" aria-labelledby="title">
+  <title id="title">A right triangle in the circle with diameter AC</title>
+  <rect width="660" height="258" fill="white"/>
+  <circle cx="330" cy="129" r="85" fill="none" stroke="#087568" stroke-width="2.3"/>
+  <path d="M368.48 67.26 L374.74 79.78 L387.26 73.52" fill="none" stroke="#b34c10" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M245 129 L381 61 L415 129" fill="none" stroke="#63778b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M245 129 L415 129" fill="none" stroke="#205dab" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M330 129 L381 61" fill="none" stroke="#b34c10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M287.5 123 L287.5 135" fill="none" stroke="#205dab" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M372.5 123 L372.5 135" fill="none" stroke="#205dab" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M350.7 91.4 L360.3 98.6" fill="none" stroke="#b34c10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="245" cy="129" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="239" y="155.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">A</text>
+  <circle cx="415" cy="129" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="421" y="155.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">C</text>
+  <circle cx="381" cy="61" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="381" y="48.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">B</text>
+  <circle cx="330" cy="129" r="7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <text x="330" y="157.27" text-anchor="middle" font-family="Liberation Serif" font-size="19" font-weight="bold" fill="#087568">(A,C)</text>
+</svg>

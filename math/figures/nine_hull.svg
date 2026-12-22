@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="246" viewBox="0 0 620 246" role="img" aria-labelledby="title">
+  <title id="title">P inside the triangle ABC</title>
+  <rect width="620" height="246" fill="white"/>
+  <path d="M194 123 L426 36 L426 210 Z" fill="#e6f1ff" stroke="#205dab" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="194" cy="123" r="5.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="177" y="129.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">A</text>
+  <circle cx="426" cy="36" r="5.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="426" y="24.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">B</text>
+  <circle cx="426" cy="210" r="5.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="426" y="234.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">C</text>
+  <circle cx="316" cy="123" r="7" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="316" y="109.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">P</text>
+</svg>

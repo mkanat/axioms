@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" role="img" aria-labelledby="title">
+  <title id="title">The three nearest-station regions</title>
+  <rect width="620" height="300" fill="white"/>
+  <path d="M56 10 L310 10 L310 125 L56 276.09 Z" fill="#e6f1ff" stroke="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310 10 L564 10 L564 276.09 L310 125 Z" fill="#ffedd9" stroke="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M56 276.09 L310 125 L564 276.09 L564 290 L56 290 Z" fill="#dbf3ec" stroke="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310 125 L56 276.09" fill="none" stroke="#63778b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <path d="M310 125 L564 276.09" fill="none" stroke="#63778b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <path d="M310 125 L310 10" fill="none" stroke="#63778b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <path d="M56 10 L564 10 L564 290 L56 290 L56 10" fill="none" stroke="#bad0db" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="84" cy="51" r="4.7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="101" cy="161" r="4.7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="164" cy="179" r="4.7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="227" cy="130" r="4.7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="262" cy="38" r="4.7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="259" cy="83" r="4.7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <circle cx="245" cy="196" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="96" cy="261" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="157" cy="235" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="271" cy="251" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="399" cy="206" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="334" cy="190" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="400" cy="263" r="4.7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <circle cx="523" cy="230" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="495" cy="153" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="534" cy="64" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="335" cy="71" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="381" cy="123" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="472" cy="102" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="448" cy="183" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="370" cy="32" r="4.7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <circle cx="194" cy="62" r="9" fill="white" stroke="#205dab" stroke-width="3"/>
+  <circle cx="194" cy="62" r="5" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="194" y="45.93" text-anchor="middle" font-family="Liberation Serif" font-size="21" font-weight="bold" fill="#205dab">A</text>
+  <circle cx="426" cy="62" r="9" fill="white" stroke="#b34c10" stroke-width="3"/>
+  <circle cx="426" cy="62" r="5" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="426" y="45.93" text-anchor="middle" font-family="Liberation Serif" font-size="21" font-weight="bold" fill="#b34c10">B</text>
+  <circle cx="310" cy="257" r="9" fill="white" stroke="#087568" stroke-width="3"/>
+  <circle cx="310" cy="257" r="5" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <text x="331" y="263.93" text-anchor="middle" font-family="Liberation Serif" font-size="21" font-weight="bold" fill="#087568">C</text>
+  <path d="M310 125 L203.67 67.25" fill="none" stroke="#63778b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310 125 L416.33 67.25" fill="none" stroke="#63778b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310 125 L310 246" fill="none" stroke="#63778b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="310" cy="35" r="5" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="343" y="41.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">P</text>
+  <circle cx="310" cy="125" r="5" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="343" y="131.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">Q</text>
+</svg>

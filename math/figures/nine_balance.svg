@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="255" viewBox="0 0 620 255" role="img" aria-labelledby="title">
+  <title id="title">G halfway between (A,B) and (C,G)</title>
+  <rect width="620" height="255" fill="white"/>
+  <path d="M114 215 L506 215 L226 35 Z" fill="#f7f9fb" stroke="#63778b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M226 35 L310 215" fill="none" stroke="#bad0db" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M254 95 L310 215" fill="none" stroke="#087568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M290.56 187.54 L301.44 182.46" fill="none" stroke="#087568" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M262.56 127.54 L273.44 122.46" fill="none" stroke="#087568" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="310" cy="215" r="6" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="310" y="243.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">(A,B)</text>
+  <circle cx="254" cy="95" r="6" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <text x="219" y="110.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">(C,G)</text>
+  <circle cx="114" cy="215" r="7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="97" y="221.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">A</text>
+  <circle cx="506" cy="215" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="523" y="221.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">B</text>
+  <circle cx="226" cy="35" r="7" fill="#73449b" stroke="white" stroke-width="1.6"/>
+  <text x="226" y="23.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#73449b">C</text>
+  <circle cx="282" cy="155" r="7" fill="#087568" stroke="white" stroke-width="1.6"/>
+  <text x="304" y="161.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">G</text>
+</svg>

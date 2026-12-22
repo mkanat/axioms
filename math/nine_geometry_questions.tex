@@ -1,0 +1,643 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Nine Questions About Geometry}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Nine Questions About Geometry},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Nine Questions About Geometry\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 22, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} One Similarity question tells us whether an angle is acute, right or obtuse. Two ties can force the four altitudes of a tetrahedron to meet. In between, we'll see how to give three people equal say by pairing them up, and what the number of dimensions has to do with how people can disagree.\par}
+\end{tcolorbox}
+
+\section{How wide is the angle?}\label{how-wide-is-the-angle}
+
+\begin{minipage}{\linewidth}
+
+Here's a triangle. I'd like to know whether the angle at B is a right angle. Who should I ask?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_angle.pdf}
+\captionof*{figure}{Figure 1: Triangle ABC and the mark for \((A,C)\).}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+In \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} we can take A and C together as a \textbf{Collection}, written \((A,C)\). We can ask the Collection a question just as we would ask an individual point.
+
+\textbf{Is \((A,C)\) more similar to A or to B?}
+
+The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#371-the-euclidean-representation-theorem}{Euclidean Representation Theorem} lets us draw the answers. More similar means closer. Equally similar means equally far away. We'll call that a \textbf{tie}. The mark for a Collection is halfway between the marks for its two members.
+
+\begin{minipage}{\linewidth}
+
+So draw a circle around \((A,C)\) through A. Where's B?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_diameter.pdf}
+\captionof*{figure}{Figure 2: A, B and C on the same circle.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Here we got a tie. By Thales's theorem the angle at B is a right angle. What would the other two answers look like?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_angles.pdf}
+\captionof*{figure}{Figure 3: An acute angle, a right angle and an obtuse angle at B.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Read from left to right. If \((A,C)\) favors A, the angle is acute. If it ties A and B, the angle is right. If it favors B, the angle is obtuse.
+
+We'll use the same convention throughout. The drawings can show us a whole circle even if we have only three points. Drawing the circle creates no new Entities. Even the green mark in Figure 1 just stands for a Collection we can already ask about.
+
+\section{Is it a parallelogram?}\label{is-it-a-parallelogram}
+
+\begin{minipage}{\linewidth}
+
+Take four corners in order around a quadrilateral. Pair the opposite corners A and C.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_diagonal.pdf}
+\captionof*{figure}{Figure 4: The Collection \((A,C)\).}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Now pair B and D. Where do we put the second mark?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_diagonals.pdf}
+\captionof*{figure}{Figure 5: The two diagonal midpoints at the same place.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\textbf{The quadrilateral is a parallelogram exactly when \((A,C)\) and \((B,D)\) are indistinguishable.} That means they give the same answer to every Similarity question we can ask them both. In the drawing their marks coincide. That's the familiar rule that the diagonals bisect each other.
+
+Do we have to ask both Collections every question they can answer to see if we can tell them apart?
+
+\begin{minipage}{\linewidth}
+
+Here's a shortcut we'll use again. Call the two Collections X and Y. Ask X whether it's more similar to Y or to \((X,Y)\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_coincide.pdf}
+\captionof*{figure}{Figure 6: Separate and coincident marks for X and Y.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+If the marks are even a little way apart, the Collection is only half as far from X as Y is. \textbf{A tie means the two marks coincide.}
+
+We can ask this question under \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#28-participation}{Participation}. Pick A from X, B from Y and C from \((X,Y)\). We have three distinct participants and can pick a different individual from each.
+
+\section{How do I take the same step somewhere else?}\label{how-do-i-take-the-same-step-somewhere-else}
+
+\begin{minipage}{\linewidth}
+
+I took a step from A to B. You start at C. Where would the very same step take you?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shift.pdf}
+\captionof*{figure}{Figure 7: One step and a second starting point.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Pair my destination with your starting point. Let's call that mark M.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shift_mid.pdf}
+\captionof*{figure}{Figure 8: M halfway between B and C.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Now go from A to M and keep going just as far again. Call the endpoint D.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shift_end.pdf}
+\captionof*{figure}{Figure 9: The two steps AB and CD.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Notice which letters changed places since Figure 5. The steps from A to B and from C to D are \textbf{the same displacement} exactly when \((A,D)\) and \((B,C)\) are indistinguishable. That's a translation. The two blue arrows are parallel, point the same way and have the same length. The test works even when the four points happen to lie on one line.
+
+In the example above, we can first mark M with an individual point and then \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line}{extend the line} through M. At either step we use the point already there if we have one.
+
+\section{How do we give three people equal say?}\label{how-do-we-give-three-people-equal-say}
+
+Alice, Bob and Carol each propose a meeting place. We want the center of gravity of their three proposals. Pair Alice with Bob and then pair their committee with Carol. What's wrong?
+
+Carol gets half the say. Alice and Bob each get a quarter.
+
+\begin{minipage}{\linewidth}
+
+Try something odd. Give the fourth vote to the very meeting place G we're considering. Pair A with B and C with G.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shares.pdf}
+\captionof*{figure}{Figure 10: The four shares in \(((A,B),(C,G))\).}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+If G was already the balance point, adding another weight right there should leave it alone. So ask whether \textbf{G and \(((A,B),(C,G))\) are indistinguishable}. We can use the shortcut from Section 2 with G as X.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_balance.pdf}
+\captionof*{figure}{Figure 11: G between the two committees.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Look up the line from \((A,B)\) to C. The first step takes us to G. An equal step takes us to \((C,G)\). How far is it from there to C? Exactly one more step!
+
+\begin{minipage}{\linewidth}
+
+So G is two thirds of the way from C to the opposite midpoint. And we can pair those four votes any way we like. Try pairing G with Alice or Bob instead.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_medians.pdf}
+\captionof*{figure}{Figure 12: The three medians of a triangle.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+We've found the \textbf{centroid}. To place G from scratch, first put a point halfway between A and B. Then use the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#appendix-a-how-do-i-get-thirds-in-a-single-dimension}{construction of thirds} to go a third of the way from that point toward C.
+
+The same trick works for any finite number of proposals. Fill the empty places in the next power of two with references to G. Pair everything in equal rounds, keeping a participant whenever two references name it. In the drawing, adding any number of weights at G leaves the average at G exactly when the original average was G.
+
+\section{Is P inside?}\label{is-p-inside}
+
+\begin{minipage}{\linewidth}
+
+Suppose A, B and C all favor the same one of two proposals. Could P favor the other one?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_hull.pdf}
+\captionof*{figure}{Figure 13: P inside triangle ABC.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Try drawing a straight line that puts all three corners on one side and P on the other. You can't. Yet every question with two different marks divides the page just that way. The line of ties runs halfway between the marks, perpendicular to the segment joining them.
+
+\begin{minipage}{\linewidth}
+
+Here's a different P. Let U be \((B,C)\) and V be \((U,P)\). Ask everyone whether they favor U or V.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_separate.pdf}
+\captionof*{figure}{Figure 14: The line of ties between U and V.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+A, B and C favor U. P favors V.
+
+Imagine stretching a rubber band around a set of pins. The band and everything inside it give us the \textbf{convex hull}. For two pins it's just the segment between them. For four pins in three dimensions it can be a solid tetrahedron.
+
+\textbf{P belongs to the convex hull exactly when P shares every strict preference that all the pins have in common.} We use questions they can all answer.
+
+Why can we always catch an outside point? In the drawing, find the spot on the hull closest to P. Imagine looking straight at P from there. Every pin is beside you or behind you. If any pin were even a little way ahead, you could get closer to P by taking a small step toward that pin. So walking halfway to P takes you farther from every pin.
+
+We may have no Entity at that closest spot. But every spot in the hull is a weighted average of the pins. We can approximate those weights with \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{finite Collections} by dividing the votes into halves, quarters, eighths and so on. Use every pin, giving some a tiny share if necessary. Put U close enough to the spot and let V be \((U,P)\). Since all the preferences were strict and there are only finitely many pins, they still all favor U, and P favors V.
+
+This is a proof about all finite Collections. We haven't asked the Observer to keep trying questions forever to certify that P is inside.
+
+\section{Which station is closest?}\label{which-station-is-closest}
+
+\begin{minipage}{\linewidth}
+
+Here are three fire stations and the houses they serve. For simplicity the trucks can travel in a straight line.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_towns.pdf}
+\captionof*{figure}{Figure 15: Three stations and their neighborhood.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+First let each house choose between A and B.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_two_sites.pdf}
+\captionof*{figure}{Figure 16: Houses nearer A, houses nearer B and two ties.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+P and Q give exactly the same answer. Now ask each house to compare its nearest station so far with C. If it had a tie, either one will do.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_voronoi.pdf}
+\captionof*{figure}{Figure 17: The three regions of the Voronoi diagram.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+P still has a choice of two stations. Q has a choice of three.
+
+The houses for which A is at least as good as every other station belong to A's \textbf{Voronoi region}. A house can belong to more than one region. Drawing the entire map just shows how the same questions would sort houses anywhere on the page.
+
+\section{Where are the nine points?}\label{where-are-the-nine-points}
+
+\begin{minipage}{\linewidth}
+
+Drop a perpendicular from each corner of this triangle to the opposite side. These are the three \textbf{altitudes}. Suppose we have a point H where they meet, the \textbf{orthocenter}.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_heights.pdf}
+\captionof*{figure}{Figure 18: The three altitudes and H.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Now forget about the sides for a moment. We have just four individuals, A, B, C and H. Pair them up every possible way.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_six_pairs.pdf}
+\captionof*{figure}{Figure 19: The six two-member Collections.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Take all four individuals together with equal shares. Call the result \(N=((A,B),(C,H))\). Here's the surprise. \textbf{N is equally similar to all six Collections.}
+
+\begin{minipage}{\linewidth}
+
+Let's see why. Leave out \((B,C)\) and \((A,H)\) for a moment. Join the other four marks.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_mid_rectangle.pdf}
+\captionof*{figure}{Figure 20: Four of the six marks and their center N.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Starting at \((A,B)\), one blue side runs parallel to BC and the other parallel to AH. They're half-size copies of those segments. Since AH is perpendicular to BC, we have a rectangle.
+
+\begin{minipage}{\linewidth}
+
+Its diagonals both give N as their midpoint. Each gives A, B, C and H a quarter of the say. So N is equally far from all four corners. Choose a different altitude and we get another rectangle with the same center and two corners in common. That puts all six marks on one circle.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_six_circle.pdf}
+\captionof*{figure}{Figure 21: Six marks on a circle centered at N.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+There's another way to locate N. Draw the circle through A, B and C and call its center O. Shrink that circle halfway toward H.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shrink.pdf}
+\captionof*{figure}{Figure 22: The original circle and its half-size copy.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+A goes to \((A,H)\), B to \((B,H)\) and C to \((C,H)\). Those three marks determine our green circle, so its center is halfway from O to H.
+
+\begin{minipage}{\linewidth}
+
+We were promised \emph{nine} points. Look where each altitude hits its side.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_nine_circle.pdf}
+\captionof*{figure}{Figure 23: The nine-point circle and the right angle at F.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+At F the two orange segments form a right angle. The blue segment opposite that angle is a diameter. So F lies on the circle by the very first test in this paper. The other two altitudes give us the last two points of the \href{https://mathworld.wolfram.com/Nine-PointCircle.html}{nine-point circle}.
+
+We drew the nine locations using just A, B, C and H. If we want to ask F a question as an individual, we have to have a point there.
+
+\section{Can we get any split we want?}\label{can-we-get-any-split-we-want}
+
+\begin{minipage}{\linewidth}
+
+Four people have each suggested a meeting place. I'd like to offer two alternatives so that A and D strictly favor one, and B and C strictly favor the other. In this example I can just offer \((A,D)\) and \((B,C)\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_split.pdf}
+\captionof*{figure}{Figure 24: A and D on one side, B and C on the other.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Keep everyone's suggestions exactly where they are. Now I want A and C against B and D. I can offer \emph{any} two Collections I like. Can I do it?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_crossing.pdf}
+\captionof*{figure}{Figure 25: The two segments AC and BD.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Where would the crossing go? The entire blue segment would have to be on one side of the line of ties and the entire orange segment on the other. They share a spot. We don't need an individual at that spot to see the contradiction in the drawing.
+
+\begin{minipage}{\linewidth}
+
+What if the four don't form a quadrilateral?
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_inside.pdf}
+\captionof*{figure}{Figure 26: One proposal inside the triangle of the other three.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Now try getting A, B and C to agree against D. That's exactly the question we answered in Section 5.
+
+\href{https://ti.inf.ethz.ch/ew/courses/Geo20/lecture/gca20-5.pdf}{Radon's theorem} says that among any \(d+2\) points in \(d\) dimensions we can divide the points into two nonempty groups whose convex hulls meet. In our language, \textbf{there's always at least one split that no Similarity question can produce by strict preferences.}
+
+The converse is useful too. Whenever the two hulls are disjoint, take the closest pair of spots, one on each hull. The plane halfway between them separates the groups strictly. As in Section 5, we can approximate both spots by finite Collections closely enough to preserve every answer. We can even give everyone a small share in both proposals, so everyone can answer.
+
+That gives us a way to recognize dimension. In a universe with at least three individuals, take the largest set of individuals for which \textbf{every} split into two nonempty groups occurs for some question. Subtract one from its size. That's the dimension of the smallest Euclidean space in which we can draw the whole system.
+
+Why? Radon gives the upper bound. For the other direction, choose \(d+1\) corners spanning \(d\) dimensions, like the three corners of a triangle or the four corners of a tetrahedron. Every spot in their hull has a unique list of shares in those corners. Two disjoint groups of corners therefore have disjoint hulls. We can get every split.
+
+\section{What do two ties tell us about a tetrahedron?}\label{what-do-two-ties-tell-us-about-a-tetrahedron}
+
+\begin{minipage}{\linewidth}
+
+Here's a way to get all seven splits of four people. Give them the four corners of a tetrahedron.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra.pdf}
+\captionof*{figure}{Figure 27: Four points spanning three dimensions.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Let's do what we did for the nine-point circle. Pair the four corners every possible way. Join the marks for opposite edges. Each segment has the same midpoint, \(G=((A,B),(C,D))\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_pairs.pdf}
+\captionof*{figure}{Figure 28: The six edge midpoints and G.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Ask G whether it favors \((A,B)\) or \((A,C)\). Then ask G whether it favors \((A,B)\) or \((A,D)\). Suppose we get \textbf{two ties}.
+
+\begin{minipage}{\linewidth}
+
+We've picked one end of each colored segment. G is equally far from those three ends, so it's equally far from all six. Take just the blue and purple segments and join their ends.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_rectangle.pdf}
+\captionof*{figure}{Figure 29: Four edge midpoints seen from two directions.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+The diagonals bisect each other, so we have a parallelogram. They're also equal, so it's a rectangle. Its sides run parallel to AD and BC. Those two edges never meet, yet their directions are perpendicular!
+
+\begin{minipage}{\linewidth}
+
+The other two choices of colored segments do the same for the other two pairs of opposite edges. This is precisely the condition for an \href{https://demonstrations.wolfram.com/TwoConditionsForATetrahedronToBeOrthocentric/}{orthocentric tetrahedron}. Drop a perpendicular from each corner to the plane of the opposite face.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_heights.pdf}
+\captionof*{figure}{Figure 30: The four altitudes through H.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+In a triangle the altitudes always meet. In a tetrahedron they can miss one another. Our two answers from G force all four through a single spot. Neither question mentioned an altitude.
+
+\end{document}

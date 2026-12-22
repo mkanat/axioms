@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210" role="img" aria-labelledby="title">
+  <title id="title">The two diagonal midpoints in a parallelogram</title>
+  <rect width="620" height="210" fill="white"/>
+  <path d="M105 166 L405 166 L515 44 L215 44 Z" fill="#f5f8fb" stroke="#63778b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M105 166 L515 44" fill="none" stroke="#205dab" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M205.79 129.75 L209.21 141.25" fill="none" stroke="#205dab" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M410.79 68.75 L414.21 80.25" fill="none" stroke="#205dab" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M405 166 L215 44" fill="none" stroke="#b34c10" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M356.36 141.9 L362.85 131.8" fill="none" stroke="#b34c10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M352.15 139.2 L358.64 129.1" fill="none" stroke="#b34c10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M261.36 80.9 L267.85 70.8" fill="none" stroke="#b34c10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M257.15 78.2 L263.64 68.1" fill="none" stroke="#b34c10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="310" cy="105" r="9" fill="white" stroke="#b34c10" stroke-width="3"/>
+  <text x="310" y="144.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">(B,D)</text>
+  <circle cx="310" cy="105" r="6" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="310" y="79.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">(A,C)</text>
+  <circle cx="105" cy="166" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="87" y="172.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">A</text>
+  <circle cx="405" cy="166" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="423" y="172.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">B</text>
+  <circle cx="515" cy="44" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="533" y="50.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">C</text>
+  <circle cx="215" cy="44" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="197" y="50.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">D</text>
+</svg>

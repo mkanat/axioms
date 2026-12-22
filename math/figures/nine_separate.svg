@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="246" viewBox="0 0 620 246" role="img" aria-labelledby="title">
+  <title id="title">The line separating P from A, B and C</title>
+  <rect width="620" height="246" fill="white"/>
+  <path d="M40 5 L378 5 L378 241 L40 241 Z" fill="#e6f1ff" stroke="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 5 L580 5 L580 241 L378 241 Z" fill="#ffedd9" stroke="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 5 L378 241" fill="none" stroke="#63778b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M322 123 L546 123" fill="none" stroke="#63778b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90 123 L322 36 L322 210 Z" fill="#cfe3fa" stroke="#205dab" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="90" cy="123" r="5.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="73" y="129.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">A</text>
+  <circle cx="322" cy="36" r="5.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="322" y="24.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">B</text>
+  <circle cx="322" cy="210" r="5.8" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="322" y="234.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">C</text>
+  <circle cx="546" cy="123" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="546" y="109.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">P</text>
+  <circle cx="322" cy="123" r="7" fill="#205dab" stroke="white" stroke-width="1.6"/>
+  <text x="301" y="129.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">U</text>
+  <circle cx="434" cy="123" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
+  <text x="434" y="109.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">V</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="307" viewBox="0 0 620 307" role="img" aria-labelledby="title">
+  <title id="title">Three altitudes through H</title>
+  <rect width="620" height="307" fill="white"/>
+  <path d="M130 270 L490 270 L265 35 Z" fill="none" stroke="#63778b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 270 L317.82 90.17" fill="none" stroke="#087568" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M309.15 98.47 L317.45 107.14 L326.12 98.84" fill="none" stroke="#63778b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M490 270 L219.33 114.51" fill="none" stroke="#087568" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M229.73 120.48 L235.71 110.08 L225.3 104.1" fill="none" stroke="#63778b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M265 35 L265 270" fill="none" stroke="#087568" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M265 258 L253 258 L253 270" fill="none" stroke="#63778b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="130" cy="270" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="114" y="283.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">A</text>
+  <circle cx="490" cy="270" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="507" y="282.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">B</text>
+  <circle cx="265" cy="35" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="265" y="23.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">C</text>
+  <circle cx="265" cy="140.74" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
+  <text x="247" y="151.34" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">H</text>
+</svg>
