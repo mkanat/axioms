@@ -20,7 +20,6 @@
   <circle cx="384" cy="157" r="6.6" fill="#205dab" stroke="white" stroke-width="1.6"/>
   <text x="421" y="160.94" text-anchor="middle" font-family="Liberation Serif" font-size="18" font-weight="bold" fill="#205dab">(B,D)</text>
   <circle cx="338.5" cy="167.5" r="7" fill="#087568" stroke="white" stroke-width="1.6"/>
-  <text x="316.5" y="197.1" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">G</text>
   <circle cx="86" cy="241" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
   <text x="67" y="247.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">A</text>
   <circle cx="547" cy="282" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
@@ -35,7 +34,7 @@
   <path d="M408 281.76 L584 36.24" fill="none" stroke="#087568" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M408 36.24 L584 281.76" fill="none" stroke="#087568" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="496" cy="159" r="7" fill="#087568" stroke="white" stroke-width="1.6"/>
-  <text x="496" y="189.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">G</text>
+  <text x="496" y="256" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">((A,B),(C,D))</text>
   <circle cx="408" cy="281.76" r="6" fill="#205dab" stroke="white" stroke-width="1.6"/>
   <text x="408" y="309.7" text-anchor="middle" font-family="Liberation Serif" font-size="18" font-weight="bold" fill="#205dab">(A,B)</text>
   <circle cx="408" cy="36.24" r="6" fill="#205dab" stroke="white" stroke-width="1.6"/>

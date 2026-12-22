@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="307" viewBox="0 0 620 307" role="img" aria-labelledby="title">
-  <title id="title">N halfway between O and H</title>
+  <title id="title">((A,B),(C,H)) halfway between O and H</title>
   <rect width="620" height="307" fill="white"/>
   <path d="M130 270 L490 270 L265 35 Z" fill="none" stroke="#63778b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M130 270 L317.82 90.17" fill="none" stroke="#bad0db" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
@@ -29,5 +29,6 @@
   <circle cx="265" cy="140.74" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
   <text x="247" y="151.34" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">H</text>
   <circle cx="287.5" cy="178.94" r="6.4" fill="#087568" stroke="white" stroke-width="1.6"/>
-  <text x="304.5" y="185.54" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">N</text>
+  <path d="M296 173 L445 81 H475" stroke="#087568" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <text x="535" y="87" text-anchor="middle" font-family="Liberation Serif" font-size="18" font-weight="bold" fill="#087568">((A,B),(C,H))</text>
 </svg>

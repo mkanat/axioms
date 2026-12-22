@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="202" viewBox="0 0 680 202" role="img" aria-labelledby="title desc">
+  <title id="title">Seven patterns of agreement and disagreement among four people</title>
+  <desc id="desc">In the top row A, B, C and D each stand alone in turn. In the bottom row the pairs are AB against CD, AC against BD and AD against BC.</desc>
+  <style>
+    text { font-family: "Liberation Serif", serif; font-size: 21px; font-weight: bold; text-anchor: middle; }
+    .heading { fill: #15283e; font-size: 20px; }
+    .blue { fill: #205dab; }
+    .orange { fill: #b34c10; }
+  </style>
+  <rect width="680" height="202" fill="white"/>
+  <defs>
+    <g id="one">
+      <rect width="34" height="38" rx="7" fill="#e6f1ff" stroke="#205dab" stroke-width="1.6"/>
+      <rect x="44" width="94" height="38" rx="7" fill="#ffedd9" stroke="#b34c10" stroke-width="1.6"/>
+    </g>
+    <g id="two">
+      <rect width="64" height="38" rx="7" fill="#e6f1ff" stroke="#205dab" stroke-width="1.6"/>
+      <rect x="74" width="64" height="38" rx="7" fill="#ffedd9" stroke="#b34c10" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <text class="heading" x="340" y="26">One against three</text>
+  <g transform="translate(19 42)">
+    <use href="#one"/>
+    <text class="blue" x="17" y="26">A</text>
+    <text class="orange" x="91" y="26">B  C  D</text>
+  </g>
+  <g transform="translate(187 42)">
+    <use href="#one"/>
+    <text class="blue" x="17" y="26">B</text>
+    <text class="orange" x="91" y="26">A  C  D</text>
+  </g>
+  <g transform="translate(355 42)">
+    <use href="#one"/>
+    <text class="blue" x="17" y="26">C</text>
+    <text class="orange" x="91" y="26">A  B  D</text>
+  </g>
+  <g transform="translate(523 42)">
+    <use href="#one"/>
+    <text class="blue" x="17" y="26">D</text>
+    <text class="orange" x="91" y="26">A  B  C</text>
+  </g>
+  <path d="M19 103 H661" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="heading" x="340" y="133">Two against two</text>
+  <g transform="translate(103 149)">
+    <use href="#two"/>
+    <text class="blue" x="32" y="26">A  B</text>
+    <text class="orange" x="106" y="26">C  D</text>
+  </g>
+  <g transform="translate(271 149)">
+    <use href="#two"/>
+    <text class="blue" x="32" y="26">A  C</text>
+    <text class="orange" x="106" y="26">B  D</text>
+  </g>
+  <g transform="translate(439 149)">
+    <use href="#two"/>
+    <text class="blue" x="32" y="26">A  D</text>
+    <text class="orange" x="106" y="26">B  C</text>
+  </g>
+</svg>

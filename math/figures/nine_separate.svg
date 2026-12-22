@@ -15,7 +15,7 @@
   <circle cx="546" cy="123" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
   <text x="546" y="109.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">P</text>
   <circle cx="322" cy="123" r="7" fill="#205dab" stroke="white" stroke-width="1.6"/>
-  <text x="301" y="129.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">U</text>
+  <text x="281" y="129.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#205dab">(B,C)</text>
   <circle cx="434" cy="123" r="7" fill="#b34c10" stroke="white" stroke-width="1.6"/>
-  <text x="434" y="109.6" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">V</text>
+  <text x="442" y="103" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#b34c10">((B,C),P)</text>
 </svg>

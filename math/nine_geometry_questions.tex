@@ -211,10 +211,10 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} One Similarity question tells us whether an angle is acute, right or obtuse. Two ties can force the four altitudes of a tetrahedron to meet. In between, we'll see how to give three people equal say by pairing them up, and what the number of dimensions has to do with how people can disagree.\par}
+  {\small\setstretch{1.12} We use the Euclidean Representation Theorem from \emph{Space From Reason Alone} to express nine geometric concepts in terms of Similarity comparisons among individual Entities and Collections. We show how these comparisons classify angles, identify centroids and determine membership in a convex hull. We also use Radon's theorem to characterize affine dimension in terms of the patterns of agreement and disagreement that Similarity questions can produce.\par}
 \end{tcolorbox}
 
-\section{How wide is the angle?}\label{how-wide-is-the-angle}
+\section{Acute, Right and Obtuse Angles}\label{acute-right-and-obtuse-angles}
 
 \begin{minipage}{\linewidth}
 
@@ -229,9 +229,9 @@ Here's a triangle. I'd like to know whether the angle at B is a right angle. Who
 
 In \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} we can take A and C together as a \textbf{Collection}, written \((A,C)\). We can ask the Collection a question just as we would ask an individual point.
 
-\textbf{Is \((A,C)\) more similar to A or to B?}
+Is \((A,C)\) more similar to A or to B?
 
-The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#371-the-euclidean-representation-theorem}{Euclidean Representation Theorem} lets us draw the answers. More similar means closer. Equally similar means equally far away. We'll call that a \textbf{tie}. The mark for a Collection is halfway between the marks for its two members.
+The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#371-the-euclidean-representation-theorem}{Euclidean Representation Theorem} lets us draw the answers. More similar means closer. We'll say that \((A,C)\) \emph{favors} A if it's more similar to A than to B. Equally similar means equally far away. We'll call that a \textbf{tie}. The mark for a Collection is halfway between the marks for its two members.
 
 \begin{minipage}{\linewidth}
 
@@ -255,11 +255,11 @@ Here we got a tie. By Thales's theorem the angle at B is a right angle. What wou
 
 \end{minipage}
 
-Read from left to right. If \((A,C)\) favors A, the angle is acute. If it ties A and B, the angle is right. If it favors B, the angle is obtuse.
+\textbf{Angle at B}: If \((A,C)\) is more similar to A than to B, the angle is acute. If \((A,C)\) is equally similar to A and B, the angle is right. If \((A,C)\) is more similar to B than to A, the angle is obtuse.
 
 We'll use the same convention throughout. The drawings can show us a whole circle even if we have only three points. Drawing the circle creates no new Entities. Even the green mark in Figure 1 just stands for a Collection we can already ask about.
 
-\section{Is it a parallelogram?}\label{is-it-a-parallelogram}
+\section{Parallelograms}\label{parallelograms}
 
 \begin{minipage}{\linewidth}
 
@@ -283,26 +283,28 @@ Now pair B and D. Where do we put the second mark?
 
 \end{minipage}
 
-\textbf{The quadrilateral is a parallelogram exactly when \((A,C)\) and \((B,D)\) are indistinguishable.} That means they give the same answer to every Similarity question we can ask them both. In the drawing their marks coincide. That's the familiar rule that the diagonals bisect each other.
+The diagonals bisect each other. That's the familiar test for a parallelogram. In our language, \((A,C)\) and \((B,D)\) are \textbf{indistinguishable}. They give the same answer to every Similarity question we can ask them both.
 
 Do we have to ask both Collections every question they can answer to see if we can tell them apart?
 
 \begin{minipage}{\linewidth}
 
-Here's a shortcut we'll use again. Call the two Collections X and Y. Ask X whether it's more similar to Y or to \((X,Y)\).
+Here's a shortcut we'll use again. Take the two Collections together. Is \((A,C)\) more similar to \((B,D)\) or to \(((A,C),(B,D))\)?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_coincide.pdf}
-\captionof*{figure}{Figure 6: Separate and coincident marks for X and Y.}
+\captionof*{figure}{Figure 6: Separate and coincident marks for \((A,C)\) and \((B,D)\).}
 \end{minipage}\end{center}
 
 \end{minipage}
 
-If the marks are even a little way apart, the Collection is only half as far from X as Y is. \textbf{A tie means the two marks coincide.}
+If the blue and orange marks are even a little way apart, the green mark is only half as far from the blue one as the orange one is. A tie means all three marks coincide.
 
-We can ask this question under \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#28-participation}{Participation}. Pick A from X, B from Y and C from \((X,Y)\). We have three distinct participants and can pick a different individual from each.
+\textbf{Parallelogram}: The quadrilateral ABCD is a parallelogram exactly when \((A,C)\) is equally similar to \((B,D)\) and \(((A,C),(B,D))\).
 
-\section{How do I take the same step somewhere else?}\label{how-do-i-take-the-same-step-somewhere-else}
+We can ask this question under \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#28-participation}{Participation}. Pick A from \((A,C)\), B from \((B,D)\) and C from \(((A,C),(B,D))\). We have three distinct participants and can pick a different individual from each.
+
+\section{Displacement and Translation}\label{displacement-and-translation}
 
 \begin{minipage}{\linewidth}
 
@@ -317,18 +319,18 @@ I took a step from A to B. You start at C. Where would the very same step take y
 
 \begin{minipage}{\linewidth}
 
-Pair my destination with your starting point. Let's call that mark M.
+Pair my destination with your starting point. That gives us \((B,C)\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shift_mid.pdf}
-\captionof*{figure}{Figure 8: M halfway between B and C.}
+\captionof*{figure}{Figure 8: The mark for \((B,C)\) halfway between B and C.}
 \end{minipage}\end{center}
 
 \end{minipage}
 
 \begin{minipage}{\linewidth}
 
-Now go from A to M and keep going just as far again. Call the endpoint D.
+Now go from A to the mark for \((B,C)\) and keep going just as far again. Call the endpoint D.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shift_end.pdf}
@@ -337,11 +339,15 @@ Now go from A to M and keep going just as far again. Call the endpoint D.
 
 \end{minipage}
 
-Notice which letters changed places since Figure 5. The steps from A to B and from C to D are \textbf{the same displacement} exactly when \((A,D)\) and \((B,C)\) are indistinguishable. That's a translation. The two blue arrows are parallel, point the same way and have the same length. The test works even when the four points happen to lie on one line.
+Notice which letters changed places since Figure 5. This time we want \((A,D)\) and \((B,C)\) to be indistinguishable.
 
-In the example above, we can first mark M with an individual point and then \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line}{extend the line} through M. At either step we use the point already there if we have one.
+\textbf{Equal Displacements}: The step from A to B is the same as the step from C to D exactly when \((A,D)\) is equally similar to \((B,C)\) and \(((A,D),(B,C))\).
 
-\section{How do we give three people equal say?}\label{how-do-we-give-three-people-equal-say}
+The translation that takes A to B takes C to D. The two blue arrows point the same way and have the same length. The test works even when the four points happen to lie on one line.
+
+In the example above, we can first put an individual point halfway between B and C and then \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line}{extend the line} from A through that point. At either step we use the point already there if we have one.
+
+\section{Centroids}\label{centroids}
 
 Alice, Bob and Carol each propose a meeting place. We want the center of gravity of their three proposals. Pair Alice with Bob and then pair their committee with Carol. What's wrong?
 
@@ -358,9 +364,11 @@ Try something odd. Give the fourth vote to the very meeting place G we're consid
 
 \end{minipage}
 
+If G was already the balance point, adding another weight right there should leave it alone. So G and the four votes taken together should be indistinguishable. We can use the shortcut from Section 2 again.
+
 \begin{minipage}{\linewidth}
 
-If G was already the balance point, adding another weight right there should leave it alone. So ask whether \textbf{G and \(((A,B),(C,G))\) are indistinguishable}. We can use the shortcut from Section 2 with G as X.
+\textbf{Centroid}: G is the centroid of triangle ABC exactly when G is equally similar to \(((A,B),(C,G))\) and \((G,((A,B),(C,G)))\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_balance.pdf}
@@ -386,7 +394,7 @@ We've found the \textbf{centroid}. To place G from scratch, first put a point ha
 
 The same trick works for any finite number of proposals. Fill the empty places in the next power of two with references to G. Pair everything in equal rounds, keeping a participant whenever two references name it. In the drawing, adding any number of weights at G leaves the average at G exactly when the original average was G.
 
-\section{Is P inside?}\label{is-p-inside}
+\section{Convex Hulls}\label{convex-hulls}
 
 \begin{minipage}{\linewidth}
 
@@ -403,28 +411,28 @@ Try drawing a straight line that puts all three corners on one side and P on the
 
 \begin{minipage}{\linewidth}
 
-Here's a different P. Let U be \((B,C)\) and V be \((U,P)\). Ask everyone whether they favor U or V.
+Here's a different P. Ask everyone whether they favor \((B,C)\) or \(((B,C),P)\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_separate.pdf}
-\captionof*{figure}{Figure 14: The line of ties between U and V.}
+\captionof*{figure}{Figure 14: The line of ties between \((B,C)\) and \(((B,C),P)\).}
 \end{minipage}\end{center}
 
 \end{minipage}
 
-A, B and C favor U. P favors V.
+A, B and C favor \((B,C)\). P favors \(((B,C),P)\).
 
 Imagine stretching a rubber band around a set of pins. The band and everything inside it give us the \textbf{convex hull}. For two pins it's just the segment between them. For four pins in three dimensions it can be a solid tetrahedron.
 
-\textbf{P belongs to the convex hull exactly when P shares every strict preference that all the pins have in common.} We use questions they can all answer.
+\textbf{Convex Hull}: P belongs to the convex hull of the pins exactly when P favors the same Collection as the pins every time they all strictly favor one Collection over another. We use only questions P and all the pins can answer.
 
 Why can we always catch an outside point? In the drawing, find the spot on the hull closest to P. Imagine looking straight at P from there. Every pin is beside you or behind you. If any pin were even a little way ahead, you could get closer to P by taking a small step toward that pin. So walking halfway to P takes you farther from every pin.
 
-We may have no Entity at that closest spot. But every spot in the hull is a weighted average of the pins. We can approximate those weights with \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{finite Collections} by dividing the votes into halves, quarters, eighths and so on. Use every pin, giving some a tiny share if necessary. Put U close enough to the spot and let V be \((U,P)\). Since all the preferences were strict and there are only finitely many pins, they still all favor U, and P favors V.
+We may have no Entity at that closest spot. But every spot in the hull is a weighted average of the pins. We can approximate those weights with \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{finite Collections} by dividing the votes into halves, quarters, eighths and so on. Use every pin, giving some a tiny share if necessary. Once we have a Collection close enough to the spot, pair it with P as we did in Figure 14. Since all the preferences were strict and there are only finitely many pins, they still all favor the original Collection, and P favors the pair.
 
 This is a proof about all finite Collections. We haven't asked the Observer to keep trying questions forever to certify that P is inside.
 
-\section{Which station is closest?}\label{which-station-is-closest}
+\section{Voronoi Diagrams}\label{voronoi-diagrams}
 
 \begin{minipage}{\linewidth}
 
@@ -461,9 +469,13 @@ P and Q give exactly the same answer. Now ask each house to compare its nearest 
 
 P still has a choice of two stations. Q has a choice of three.
 
-The houses for which A is at least as good as every other station belong to A's \textbf{Voronoi region}. A house can belong to more than one region. Drawing the entire map just shows how the same questions would sort houses anywhere on the page.
+We can choose any set of points to play the role of the fire stations. We call those points \textbf{sites}.
 
-\section{Where are the nine points?}\label{where-are-the-nine-points}
+\textbf{Voronoi Region}: A point P distinct from the sites belongs to the Voronoi region of A exactly when P is never more similar to any other site than to A.
+
+Each site belongs to its own region. In Figure 17, P belongs to the regions of A and B. Q belongs to all three.
+
+\section{The Nine-Point Circle}\label{the-nine-point-circle}
 
 \begin{minipage}{\linewidth}
 
@@ -487,7 +499,7 @@ Now forget about the sides for a moment. We have just four individuals, A, B, C 
 
 \end{minipage}
 
-Take all four individuals together with equal shares. Call the result \(N=((A,B),(C,H))\). Here's the surprise. \textbf{N is equally similar to all six Collections.}
+Take all four individuals together with equal shares. The resulting Collection \(((A,B),(C,H))\) is equally similar to all six pairs.
 
 \begin{minipage}{\linewidth}
 
@@ -495,7 +507,7 @@ Let's see why. Leave out \((B,C)\) and \((A,H)\) for a moment. Join the other fo
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_mid_rectangle.pdf}
-\captionof*{figure}{Figure 20: Four of the six marks and their center N.}
+\captionof*{figure}{Figure 20: Four of the six marks and their center \(((A,B),(C,H))\).}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -504,18 +516,19 @@ Starting at \((A,B)\), one blue side runs parallel to BC and the other parallel 
 
 \begin{minipage}{\linewidth}
 
-Its diagonals both give N as their midpoint. Each gives A, B, C and H a quarter of the say. So N is equally far from all four corners. Choose a different altitude and we get another rectangle with the same center and two corners in common. That puts all six marks on one circle.
+The two diagonals give us \(((A,B),(C,H))\) and \(((A,C),(B,H))\) as their midpoints. Each gives A, B, C and H a quarter of the say. So they are the same Collection, and its mark is equally far from all four corners. Choose a different altitude and we get another rectangle with the same center and two corners in common. That puts all six marks on one circle.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_six_circle.pdf}
-\captionof*{figure}{Figure 21: Six marks on a circle centered at N.}
+\captionof*{figure}{Figure 21: Six marks on a circle centered at the mark for
+\(((A,B),(C,H))\).}
 \end{minipage}\end{center}
 
 \end{minipage}
 
 \begin{minipage}{\linewidth}
 
-There's another way to locate N. Draw the circle through A, B and C and call its center O. Shrink that circle halfway toward H.
+There's another way to locate the center. Draw the circle through A, B and C and call its center O. Shrink that circle halfway toward H.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_shrink.pdf}
@@ -539,9 +552,11 @@ We were promised \emph{nine} points. Look where each altitude hits its side.
 
 At F the two orange segments form a right angle. The blue segment opposite that angle is a diameter. So F lies on the circle by the very first test in this paper. The other two altitudes give us the last two points of the \href{https://mathworld.wolfram.com/Nine-PointCircle.html}{nine-point circle}.
 
-We drew the nine locations using just A, B, C and H. If we want to ask F a question as an individual, we have to have a point there.
+\textbf{Nine-Point Circle}: Let H be the orthocenter of triangle ABC, distinct from its corners. Then \(((A,B),(C,H))\) is equally similar to all six pairs we can form from A, B, C and H. If F is a point at the foot of any of the three altitudes, \(((A,B),(C,H))\) is equally similar to F and \((A,B)\).
 
-\section{Can we get any split we want?}\label{can-we-get-any-split-we-want}
+We drew the nine locations using just A, B, C and H. If we want to ask about F as an individual, we have to have a point there.
+
+\section{Radon's Theorem and Affine Dimension}\label{radons-theorem-and-affine-dimension}
 
 \begin{minipage}{\linewidth}
 
@@ -578,49 +593,86 @@ What if the four don't form a quadrilateral?
 
 \end{minipage}
 
-Now try getting A, B and C to agree against D. That's exactly the question we answered in Section 5.
+Now try getting A, B and C to agree against D. We saw in Section 5 why that's impossible.
 
-\href{https://ti.inf.ethz.ch/ew/courses/Geo20/lecture/gca20-5.pdf}{Radon's theorem} says that among any \(d+2\) points in \(d\) dimensions we can divide the points into two nonempty groups whose convex hulls meet. In our language, \textbf{there's always at least one split that no Similarity question can produce by strict preferences.}
-
-The converse is useful too. Whenever the two hulls are disjoint, take the closest pair of spots, one on each hull. The plane halfway between them separates the groups strictly. As in Section 5, we can approximate both spots by finite Collections closely enough to preserve every answer. We can even give everyone a small share in both proposals, so everyone can answer.
-
-That gives us a way to recognize dimension. In a universe with at least three individuals, take the largest set of individuals for which \textbf{every} split into two nonempty groups occurs for some question. Subtract one from its size. That's the dimension of the smallest Euclidean space in which we can draw the whole system.
-
-Why? Radon gives the upper bound. For the other direction, choose \(d+1\) corners spanning \(d\) dimensions, like the three corners of a triangle or the four corners of a tetrahedron. Every spot in their hull has a unique list of shares in those corners. Two disjoint groups of corners therefore have disjoint hulls. We can get every split.
-
-\section{What do two ties tell us about a tetrahedron?}\label{what-do-two-ties-tell-us-about-a-tetrahedron}
+How many ways can four people disagree about two proposals? Let's count only answers where nobody ties and each proposal has at least one supporter. We only care who agrees with whom, so reversing the order of the proposals makes no difference.
 
 \begin{minipage}{\linewidth}
 
-Here's a way to get all seven splits of four people. Give them the four corners of a tetrahedron.
+Any one of the four can disagree with the other three. Or we can have two against two, in which case we just have to say who agrees with A.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_agreement_patterns.pdf}
+\captionof*{figure}{Figure 27: The seven patterns of disagreement among A, B, C and D.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Look at the bottom row. Figure 24 gave us the pattern on the right. Figure 25 showed why we can't get the one in the middle with those same four points. In Figure 26 it's the last pattern in the top row that's impossible.
+
+What do Figures 25 and 26 have in common? The convex hulls of the two groups meet. \href{https://ti.inf.ethz.ch/ew/courses/Geo20/lecture/gca20-5.pdf}{Radon's theorem} says that we can always find two such groups among four points in a plane. Here's what it says in our language, in any number of dimensions.
+
+\textbf{Radon's Theorem}: Take any \(d+2\) points in \(d\) dimensions. We can always divide them into two nonempty groups such that no two Collections can make every point in one group more similar to the first Collection and every point in the other group more similar to the second.
+
+Go back to the four points in Figure 24. Can we get all six of the other patterns? Yes. In each case the two groups have disjoint convex hulls.
+
+To see why that's enough, find the two closest spots, one on each hull. If we could offer those two spots as meeting places, everybody would strictly favor their own group's proposal. As in Section 5, we can get close enough with finite Collections to preserve every answer. We can even give each person a small share in both Collections so that everybody can answer the question.
+
+So if we know the four points form a convex quadrilateral, we can find the missing pattern just by asking questions. Try all pairs of Collections made from those four points, starting with the simplest. As soon as we've seen six different patterns, we know which one is impossible. Each of the six occurs for some finite pair of Collections, so we'll finish.
+
+Now take just A, B and C from Figure 24. Can we get \emph{every} pattern of disagreement among those three? Yes. Whichever corner we pick to disagree with the other two lies outside the segment joining them. We can do this using only A, B and C.
+
+\textbf{Dimensional Independence}: Take three or more points. Divide them into two nonempty groups any way you like. If you can always form two Collections from those points so that every point in the first group is more similar to the first Collection and every point in the second group is more similar to the second, the points are dimensionally independent. Any two distinct points are dimensionally independent.
+
+We can use a different pair of Collections for each pattern. The points stay exactly where they are.
+
+The usual geometric term for this property is \emph{affine independence}. We treat two points separately because they establish one dimension even though we need a third point before we can ask a Similarity question.
+
+\textbf{Affine Dimension}: Start with a set of at least two points. Select three or more of them. However we divide the selected points into two nonempty groups, can we form two Collections from those points so that every point in one group strictly favors the first Collection and every point in the other group strictly favors the second? The affine dimension of the set is one less than the largest number of points for which we can do this. If no such selection exists, the dimension is one.
+
+For example, in Figure 24 we can get every pattern among three of the points, but only six of the seven among all four. So those four points require exactly two dimensions.
+
+Why does the rule work in general? Radon's theorem tells us why we can't have \(d+2\) independent points in \(d\) dimensions. If our points require \(d\) dimensions, we can pick \(d+1\) of them that span those dimensions. They form a \emph{simplex}, a triangle in two dimensions, a tetrahedron in three, and so on. Every spot in a simplex has a unique set of shares in its corners. So two groups with no corners in common can't have a spot in both their convex hulls.
+
+What does a third dimension give our four people?
+
+It gives them another way to disagree.
+
+\section{Orthocentric Tetrahedra}\label{orthocentric-tetrahedra}
+
+\begin{minipage}{\linewidth}
+
+Put A, B, C and D at the corners of a tetrahedron. Look again at the two segments that crossed in Figure 25.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra.pdf}
-\captionof*{figure}{Figure 27: Four points spanning three dimensions.}
+\captionof*{figure}{Figure 28: The opposite edges AC and BD of tetrahedron ABCD.}
 \end{minipage}\end{center}
 
 \end{minipage}
 
+AC now passes behind BD. The two edges have no point in common. So we can get A and C to agree against B and D. That was the missing pattern in Figure 24. Now we can get all seven.
+
 \begin{minipage}{\linewidth}
 
-Let's do what we did for the nine-point circle. Pair the four corners every possible way. Join the marks for opposite edges. Each segment has the same midpoint, \(G=((A,B),(C,D))\).
+Let's do what we did for the nine-point circle. Pair the four corners every possible way. Join the marks for opposite edges. Each segment has the same midpoint, the mark for \(((A,B),(C,D))\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_pairs.pdf}
-\captionof*{figure}{Figure 28: The six edge midpoints and G.}
+\captionof*{figure}{Figure 29: The six edge midpoints and the mark for \(((A,B),(C,D))\).}
 \end{minipage}\end{center}
 
 \end{minipage}
 
-Ask G whether it favors \((A,B)\) or \((A,C)\). Then ask G whether it favors \((A,B)\) or \((A,D)\). Suppose we get \textbf{two ties}.
+Ask \(((A,B),(C,D))\) whether it favors \((A,B)\) or \((A,C)\). Then ask it whether it favors \((A,B)\) or \((A,D)\). Suppose we get two ties.
 
 \begin{minipage}{\linewidth}
 
-We've picked one end of each colored segment. G is equally far from those three ends, so it's equally far from all six. Take just the blue and purple segments and join their ends.
+We've picked one end of each colored segment. The common midpoint is equally far from those three ends, so it's equally far from all six. Take just the blue and purple segments and join their ends.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_rectangle.pdf}
-\captionof*{figure}{Figure 29: Four edge midpoints seen from two directions.}
+\captionof*{figure}{Figure 30: Four edge midpoints seen from two directions.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -633,11 +685,13 @@ The other two choices of colored segments do the same for the other two pairs of
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/nine_tetra_heights.pdf}
-\captionof*{figure}{Figure 30: The four altitudes through H.}
+\captionof*{figure}{Figure 31: The four altitudes through H.}
 \end{minipage}\end{center}
 
 \end{minipage}
 
-In a triangle the altitudes always meet. In a tetrahedron they can miss one another. Our two answers from G force all four through a single spot. Neither question mentioned an altitude.
+\textbf{Orthocentric Tetrahedron}: If \(((A,B),(C,D))\) is equally similar to \((A,B)\), \((A,C)\) and \((A,D)\), then the four altitudes of tetrahedron ABCD meet at one point.
+
+In a triangle the altitudes always meet. In a tetrahedron they can miss one another. Our two ties force all four through a single spot. Neither question mentioned an altitude.
 
 \end{document}

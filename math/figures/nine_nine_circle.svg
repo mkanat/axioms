@@ -31,5 +31,6 @@
   <circle cx="265" cy="140.74" r="5.8" fill="#15283e" stroke="white" stroke-width="1.6"/>
   <text x="247" y="151.34" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#15283e">H</text>
   <circle cx="287.5" cy="178.94" r="6.4" fill="#087568" stroke="white" stroke-width="1.6"/>
-  <text x="304.5" y="185.54" text-anchor="middle" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#087568">N</text>
+  <path d="M296 173 L445 81 H475" stroke="#087568" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <text x="535" y="87" text-anchor="middle" font-family="Liberation Serif" font-size="18" font-weight="bold" fill="#087568">((A,B),(C,H))</text>
 </svg>
