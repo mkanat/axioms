@@ -2628,37 +2628,6 @@ Three points alone admit three Similarity questions. Forming Collections of
 those points gives us many more questions while leaving the universe at three
 points.
 
-### Drawing a distinction (§§2–5, 29, 32 and 43–44)
-
-[G. Spencer-Brown](#ref-spencer-brown) begins _Laws of Form_ with the ideas of
-distinction and indication (pp. 1–3). Drawing a distinction separates two sides
-of a boundary so that we can indicate either side. His laws of calling and
-crossing describe what happens when we repeat an indication or cross a boundary
-twice. At the end of the book he identifies the observer with the first
-distinction and its mark (p. 76). In §2 our Observer can make decisions before
-there are any Entities to distinguish.
-
-What can we distinguish in a universe with just two Entities? In §4 we can say
-that $A$ and $C$ are different. We cannot yet ask a single Similarity question.
-With a third Entity $P$, we can ask whether $P$ is more similar to $A$ or to
-$C$, allowing a tie. Separation (§32) requires that we can tell any two
-individual Entities apart by their answers to some common question.
-
-Now hold $A$ and $C$ fixed and vary the subject. In the drawing given by the
-Euclidean Representation Theorem, the subjects that favor $A$ lie on one side of
-the perpendicular bisector of $AC$, those that favor $C$ lie on the other, and
-those that tie lie on the bisector. Agreement (§29) says that two subjects on
-the same side stay on that side when we consider them together, whenever the
-comparisons are permissible. If both lie on the boundary, their Collection does
-too. This is Roundness (§43).
-
-We can even express Betweenness (§44) in these terms. For three distinct points
-$A,B,C$, consider every pair of Collections formed from them that all three can
-compare. Then $B$ is between $A$ and $C$ exactly when every such comparison that
-puts $A$ and $C$ strictly on the same side puts $B$ strictly on that side too.
-The Observer can state this test entirely in terms of answers. The boundary
-appears only when we represent those answers geometrically.
-
 ### From Similarity to an Ordering (§§5–9 and 40–41)
 
 [Robb](#ref-robb) developed a geometry of time and space from the relation
@@ -2878,6 +2847,28 @@ isometry onto a closed convex subset of a Banach space. Here we start with equal
 contributions from each member of a pair and qualitative comparisons. We must
 determine which lists have the same mark, obtain a metric on the resulting
 classes and show that it comes from an inner product.
+
+### From distinction to Similarity (§§4–7, 27–29 and 37)
+
+We can put the starting question of
+[G. Spencer-Brown's _Laws of Form_](#ref-spencer-brown) this way. What follows
+from the ability to distinguish one thing from another?
+
+We ask a related question. What follows from the ability to distinguish one
+thing from another _to different degrees_?
+
+I can distinguish an apple from a banana, and an apple from a zebra. I can also
+say that the apple is _more similar_ to the banana than to the zebra.
+
+That last statement is where we part ways. Spencer-Brown investigates what
+follows when we repeat an indication or cross the same boundary twice (pp. 1–3).
+We investigate what follows when we compare similarities and require those
+comparisons to obey the same laws for Collections as for individual Entities.
+
+Both works derive mathematical structures from elementary acts of reasoning.
+Spencer-Brown develops an algebra in which he can express propositional logic
+(Appendix 2). Starting with the richer act of comparing similarities, we arrive
+at Euclidean geometry (§37).
 
 ### Agreement, Betweenness and the first straight line (§§12, 29–30, 38 and 44)
 
@@ -3274,7 +3265,7 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-spencer-brown"></a>Spencer-Brown, G.
   [_Laws of Form_](https://www.siese.org/modulos/biblioteca/b/G-Spencer-Brown-Laws-of-Form.pdf).
   George Allen and Unwin, London, 1969. Cited from the Julian Press edition, New
-  York, 1972, pp. 1–3 and 76.
+  York, 1972, pp. 1–3 and Appendix 2.
 - <a id="ref-suppes-affine"></a>Suppes, Patrick.
   [Quantifier-Free Axioms for Constructive Affine Plane Geometry](https://suppescorpus.stanford.edu/sites/g/files/sbiybj32751/files/media/file/quantifier-free_axioms_for_constructive_affine_plane_geometry_385.pdf).
   _Synthese_ 125 (2000), 263–281.
