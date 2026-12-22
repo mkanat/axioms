@@ -6,12 +6,27 @@ _December 22, 2026_
 
 ## Abstract
 
-We use the Euclidean Representation Theorem from _Space From Reason Alone_ to
-express seven geometric concepts in terms of Similarity comparisons among
-individual Entities and Collections. We show how these comparisons classify
-angles, identify centroids and determine membership in a convex hull. We also
-show how two ties force the four altitudes of a tetrahedron to meet at one
-point.
+We show how to use the axioms from
+[Space From Reason Alone](../space/space_from_reason_alone.md) to express seven
+common geometric concepts:
+
+- **Angles**: If $(A,C)$ is more similar to A than to B, the angle is acute. If
+  $(A,C)$ is equally similar to A and B, the angle is right. If $(A,C)$ is more
+  similar to B than to A, the angle is obtuse.
+- **Parallelogram**: The quadrilateral ABCD is a parallelogram exactly when
+  $(A,C)$ is equally similar to $(B,D)$ and $((A,C),(B,D))$.
+- **Equal Displacements**: The step from A to B is the same as the step from C
+  to D exactly when $(A,D)$ is equally similar to $(B,C)$ and $((A,D),(B,C))$.
+- **Centroid**: G is the centroid of triangle ABC exactly when G is equally
+  similar to $((A,B),(C,G))$ and $(G,((A,B),(C,G)))$.
+- **Convex Hull**: P belongs to the convex hull of the pins exactly when P
+  favors the same Collection as the pins every time they all strictly favor one
+  Collection over another. We use only questions P and all the pins can answer.
+- **Voronoi Region**: A point P distinct from the sites belongs to the Voronoi
+  region of A exactly when P is never more similar to any other site than to A.
+- **Orthocentric Tetrahedron**: If $((A,B),(C,D))$ is equally similar to
+  $(A,B)$, $(A,C)$ and $(A,D)$, then the four altitudes of tetrahedron ABCD meet
+  at one point.
 
 ## 1. Acute, Right and Obtuse Angles
 
