@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1020 404" width="1020" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">Three answers to the same question about two Collections</title>
+  <desc id="desc">Each row has D at minus nine, A at zero, C at one and B at five. Moving E from two to three to four moves Y, the midpoint of D and E, from minus three and a half to minus three to minus two and a half. X, the midpoint of B and C, stays at three. A first favors X, then ties, then favors Y.</desc>
+  <defs>
+    <g id="ruler">
+      <path d="M32 0H807 M55 -6v12 M107 -6v12 M159 -6v12 M211 -6v12 M263 -6v12 M315 -6v12 M367 -6v12 M419 -6v12 M471 -6v12 M523 -6v12 M575 -6v12 M627 -6v12 M679 -6v12 M731 -6v12 M783 -6v12" stroke="#8297a9" stroke-width="1.6" fill="none"/>
+      <path d="M523 0H679" stroke="#20567f" stroke-width="5"/>
+      <g fill="#223f57">
+        <circle cx="55" r="6"/><circle cx="523" r="6"/><circle cx="575" r="6"/><circle cx="783" r="6"/>
+        <text x="55" y="-18">D</text><text x="523" y="-18">A</text>
+        <text x="575" y="-18">C</text><text x="783" y="-18">B</text>
+      </g>
+      <path d="M679 6l-9 14h18Z" fill="#20567f"/>
+      <text fill="#20567f" x="679" y="45">X = 3</text>
+    </g>
+    <g id="moving">
+      <circle r="6" fill="#223f57"/>
+      <text y="-18" fill="#223f57">E</text>
+    </g>
+    <path id="mark" d="M0 6l-9 14h18Z" fill="#a84214"/>
+  </defs>
+  <rect width="1020" height="404" rx="14" fill="#f6f9fc"/>
+  <path d="M26 148H994 M26 269H994 M827 22V382" stroke="#cddbe6" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="22" text-anchor="middle" fill="#a84214">
+    <g transform="translate(0 82)">
+      <use xlink:href="#ruler"/>
+      <path d="M341 0H517" stroke="#a84214" stroke-width="5"/>
+      <use xlink:href="#moving" x="627"/>
+      <use xlink:href="#mark" x="341"/>
+      <text x="341" y="45">Y = −3.5</text>
+      <text x="914" y="8" font-weight="bold" fill="#20567f">A favors X</text>
+    </g>
+    <g transform="translate(0 203)">
+      <use xlink:href="#ruler"/>
+      <path d="M367 0H517" stroke="#a84214" stroke-width="5"/>
+      <use xlink:href="#moving" x="679"/>
+      <use xlink:href="#mark" x="367"/>
+      <text x="367" y="45">Y = −3</text>
+      <text x="914" y="8" font-weight="bold" fill="#223f57">A ties</text>
+    </g>
+    <g transform="translate(0 324)">
+      <use xlink:href="#ruler"/>
+      <path d="M393 0H517" stroke="#a84214" stroke-width="5"/>
+      <use xlink:href="#moving" x="731"/>
+      <use xlink:href="#mark" x="393"/>
+      <text x="393" y="45">Y = −2.5</text>
+      <text x="914" y="8" font-weight="bold" fill="#a84214">A favors Y</text>
+    </g>
+  </g>
+</svg>

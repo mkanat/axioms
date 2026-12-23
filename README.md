@@ -20,6 +20,7 @@ sure they rely on nothing but the axioms in
 - [math/](math/) The foundations of mathematics.
 - [physics/](physics/) Potential explanations for physics based on our axioms.
 - [proof/](proof/) The basics of proof itself.
+- [ai/](ai/) What an AI can deduce from Similarity decisions.
 - [computation/](computation/) How computation can be performed starting from
   our core axioms.
 - [computer/](computer/) How to build an actual computer purely out of the
