@@ -2,16 +2,16 @@
 
 [Section 5 of the paper](collection_inference.md#5-how-often-does-this-settle-a-question)
 reports two counts and a timing comparison. Both use
-[revision 685f63a of the AI repository](https://github.com/mkanat/ai/tree/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8).
+[revision ab9829b of the Space AI repository](https://github.com/mkanat/space-ai/tree/ab9829b6d7572313090315448db5c202912fdd04).
 Run the following from the root of that checkout with its locked development
 dependencies.
 
 ## Two ways of checking each answer
 
 The graph follows the order of pairs and matches copies in batches. The
-[linear checker](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/test_utils/geometry.py)
+[linear checker](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/test_utils/geometry.py)
 asks Z3 for each of the three signs separately. Both use the same
-[coefficient expansion](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/core/question.py).
+[coefficient expansion](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/core/question.py).
 Thus agreement checks the inference after expansion. It would miss an error
 common to both expansions.
 
@@ -24,7 +24,7 @@ interface and solver setup. They will vary by machine.
 
 The word example loads one Universe and reuses it across questions. We select
 the first group from the
-[individual orderings test](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/words_test.py),
+[individual orderings test](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/words_test.py),
 retaining all decisions in the file. We count a question once, ignoring the
 order of each pair and the order of the alternatives. The order of the input
 names determines which pair we call first.
@@ -109,12 +109,12 @@ return `FIRST`. The question about pairs returns `None`.
 
 The following files prove parts of the argument.
 
-- [Question](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/core/question.lean)
+- [Question](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/core/question.lean)
   proves the squared distance expansion in `distance_sum`.
-- [Matching](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/core/graph/matching.lean)
+- [Matching](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/core/graph/matching.lean)
   proves the criterion for ordered sums in `matching_iff`, the strict conclusion
   in `one_way` and the attainable tie in `unmatched_tie`.
-- [Geometry](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/test_utils/geometry.lean)
+- [Geometry](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/test_utils/geometry.lean)
   proves that a common shift cancels in `balanced` and constructs a Euclidean
   drawing in `shifted`. That construction uses explicit axes. Section 3.3 of the
   paper gives a Gram matrix proof.

@@ -392,13 +392,13 @@ the fourth row of Theorem 1.
   arXiv:2111.08895v2, 2026, Proposition 8. The
   [published version](https://doi.org/10.1016/j.comgeo.2022.101898) appeared in
   _Computational Geometry_ 107 (2022), 101898.
-- <a id="ref-code"></a>Axiomatic Relational Observer.
-  [Space](https://github.com/mkanat/ai/tree/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space),
-  revision 685f63a, 2026.
-  [Matching algorithm](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/core/graph/matching.py),
-  [word judgments](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/words.csv)
+- <a id="ref-code"></a>Space AI contributors.
+  [Space AI](https://github.com/mkanat/space-ai/tree/ab9829b6d7572313090315448db5c202912fdd04/space),
+  revision ab9829b, 2026.
+  [Matching algorithm](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/core/graph/matching.py),
+  [word judgments](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/words.csv)
   and
-  [word tests](https://github.com/mkanat/ai/blob/685f63a1215d7b0f233b0ec42a0a5ff7471b18a8/space/words_test.py).
+  [word tests](https://github.com/mkanat/space-ai/blob/ab9829b6d7572313090315448db5c202912fdd04/space/words_test.py).
 - <a id="ref-z3"></a>de Moura, Leonardo, and Nikolaj Bjørner.
   [Z3: An Efficient SMT Solver](https://doi.org/10.1007/978-3-540-78800-3_24).
   _Tools and Algorithms for the Construction and Analysis of Systems_, 2008,
