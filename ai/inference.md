@@ -54,14 +54,6 @@ us introduce some terminology:
 - We say that a Similarity relationship is **possible** if it is one of multiple
   choices that could be true.
 
-## Knowing What We Do and Don't Know
-
-One of the most interesting things about this system is that we can know when we
-_don't_ know something, and also know what data would be required to find out.
-Any time we have only **possible** answers, we know that we don't know the
-answer. However, we also can clearly say which answers would have to be filled
-in to force an answer.
-
 ## General Rule of Equality
 
 Looking at the table above, you might notice certain patterns in how the arrows
@@ -142,3 +134,18 @@ We can never have all three of these simultaneously:
 - A favors B.
 - B favors C.
 - C favors A.
+
+## Knowing What We Do and Don't Know
+
+One of the most interesting things about this system is that we can know when we
+_don't_ know something, and also know what data would be required to find out.
+Any time we have only **possible** answers, we know that we don't know the
+answer. However, we also can clearly say which answers would have to be filled
+in to force an answer.
+
+For example, let's say we know $A \mathrel{-} B \mathrel{-} C$ and we want to
+know what C's Similarity relationship is to A and B. We know a few things:
+
+1. We know what's missing: we need to know A's relationship to B and C.
+2. We know there are only three possibilities for A's relationship.
+3. We know all of the relationships that A and C _can't_ have to B.
