@@ -1,0 +1,144 @@
+# Inference from Similarity
+
+Max Kanat-Alexander
+
+December 2026
+
+## Abstract
+
+The axioms of [Space From Reason Alone](../space/space_from_reason_alone.md)
+allow an Observer to infer certain facts about the universe without having to
+know all of them in advance. Let's explore what the Observer can infer from what
+starting information.
+
+## Notation
+
+Just as a reminder:
+
+- $B \leftarrow A \mathrel{-} C$ means "A is more similar to B."
+- $B \mathrel{-} A \rightarrow C$ means "A is more similar to C."
+- $B \mathrel{-} A \mathrel{-} C$ means "A is equally similar to both."
+
+For the rest of this article, whenever we refer to individual letters like A, B,
+C, D, etc. we are referring to Entities.
+
+We also sometimes say that B "favors" A if it is more similar to A than to C.
+
+## A First Example
+
+Let's take the axioms from
+[Space From Reason Alone](../space/space_from_reason_alone.md) and ask a simple
+question: if we know that $A \mathrel{-} B \mathrel{-} C$, what answers are
+still allowed for A's similarity to the two others and C's similarity to the two
+others?
+
+Well, only these possibilities are now allowed by the axioms:
+
+| A                               | C                               | Resulting ordering |
+| ------------------------------- | ------------------------------- | ------------------ |
+| $B \mathrel{-} A \rightarrow C$ | $A \leftarrow C \mathrel{-} B$  | $AC < AB = BC$     |
+| $B \mathrel{-} A \mathrel{-} C$ | $A \mathrel{-} C \mathrel{-} B$ | $AC = AB = BC$     |
+| $B \leftarrow A \mathrel{-} C$  | $A \mathrel{-} C \rightarrow B$ | $AB = BC < AC$     |
+
+If we pick one of those answers for A, say $B \mathrel{-} A \mathrel{-} C$, then
+as you can see in the table, C's answer becomes _forced_:
+$A \mathrel{-} C \mathrel{-} B$.
+
+So here, if we know two facts, we can automatically infer the third. This lets
+us introduce some terminology:
+
+- We say that a Similarity relationship is **forbidden** if previous Similarity
+  decisions make it impossible per our axioms.
+- We say that a Similarity relationship is **forced** if it is the only possible
+  answer given our past decisions.
+- We say that a Similarity relationship is **possible** if it is one of multiple
+  choices that could be true.
+
+## Knowing What We Do and Don't Know
+
+One of the most interesting things about this system is that we can know when we
+_don't_ know something, and also know what data would be required to find out.
+Any time we have only **possible** answers, we know that we don't know the
+answer. However, we also can clearly say which answers would have to be filled
+in to force an answer.
+
+## General Rule of Equality
+
+Looking at the table above, you might notice certain patterns in how the arrows
+look. These patterns let us state an interesting rule, which we call the General
+Rule of Equality:
+
+**If one Entity is equally similar to the other two, then the other two must
+either favor each other, both favor the first Entity, or all three must be
+equally similar to each other.**
+
+There's also an interesting side effect of that rule:
+
+**Among three Entities, there can be zero, one, or three equal Similarity
+relationships, but never exactly two.**
+
+## Unequal Relationships
+
+Above we gave the simplest example, when you have at least one Similarity
+relationship where something is equally similar to two other things. But what if
+you start off only knowing $A \leftarrow B \mathrel{-} C$? That gives you this
+table of possibilities:
+
+| A                               | C                               | Resulting ordering |
+| ------------------------------- | ------------------------------- | ------------------ |
+| $B \mathrel{-} A \rightarrow C$ | $A \leftarrow C \mathrel{-} B$  | $AC < AB < BC$     |
+| $B \mathrel{-} A \mathrel{-} C$ | $A \leftarrow C \mathrel{-} B$  | $AC = AB < BC$     |
+| $B \leftarrow A \mathrel{-} C$  | $A \leftarrow C \mathrel{-} B$  | $AB < AC < BC$     |
+| $B \leftarrow A \mathrel{-} C$  | $A \mathrel{-} C \mathrel{-} B$ | $AB < AC = BC$     |
+| $B \leftarrow A \mathrel{-} C$  | $A \mathrel{-} C \rightarrow B$ | $AB < BC < AC$     |
+
+We know that these options are **forbidden**:
+
+| A                               | C                               |
+| ------------------------------- | ------------------------------- |
+| $B \mathrel{-} A \rightarrow C$ | $A \mathrel{-} C \mathrel{-} B$ |
+| $B \mathrel{-} A \rightarrow C$ | $A \mathrel{-} C \rightarrow B$ |
+| $B \mathrel{-} A \mathrel{-} C$ | $A \mathrel{-} C \mathrel{-} B$ |
+| $B \mathrel{-} A \mathrel{-} C$ | $A \mathrel{-} C \rightarrow B$ |
+
+## General Rule of Favor
+
+Looking at the above table lets us lay out our second general rule:
+
+**Whenever one Entity favors another, either the favor is mutual, the third
+Entity also favors the favored Entity, or both.**
+
+In other words, given $A \leftarrow B \mathrel{-} C$, these are the three
+options:
+
+- $B \leftarrow A \mathrel{-} C$
+- $A \leftarrow C \mathrel{-} B$
+- Both $B \leftarrow A \mathrel{-} C$ and $A \leftarrow C \mathrel{-} B$
+
+### Inferring Using the General Rule of Favor
+
+Let's see how we can use that rule to make an inference. Suppose we already know
+that B favors A. Now we find out that A is equally similar to B and C.
+
+Well, the favor can't be mutual! So C must favor A.
+
+### If there are no equal answers, exactly one pair of Entities must favor each other
+
+Look at the three possibilities without equality:
+
+| A favors | B favors | C favors | Mutual favor |
+| -------- | -------- | -------- | ------------ |
+| C        | A        | A        | A and C      |
+| B        | A        | A        | A and B      |
+| B        | A        | B        | A and B      |
+
+Whenever three Entities each favor one of the other two, exactly one pair must
+favor each other.
+
+### Circular Similarity Is Impossible
+
+We can never have all three of these simultaneously:
+
+- A favors B.
+- B favors C.
+- C favors A.
