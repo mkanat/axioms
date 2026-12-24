@@ -418,11 +418,11 @@ the fourth row of Theorem 1.
   [Theorem 2.1 in the preprint](https://arxiv.org/pdf/1403.3855v3#page=6).
 - <a id="ref-proof"></a>GPT-6.3 Astra, under the direction of Max
   Kanat-Alexander.
-  [Proof From Reason Alone](../proof/proof_from_reason_alone.md). December 17,
-  2026, §§3–5.
+  [Proof From Reason Alone](../../proof/proof_from_reason_alone.md). December
+  17, 2026, §§3–5.
 - <a id="ref-formalization"></a>GPT-6.3 Astra, under the direction of Max
   Kanat-Alexander.
-  [Space From Reason Alone — Mathematical Formalization](../space/formalized.md).
+  [Space From Reason Alone — Mathematical Formalization](../../space/formalized.md).
   §§3–4, 10, 26–30.
 - <a id="ref-heim"></a>Heim, Eric, Hamed Valizadegan, and Milos Hauskrecht.
   [Relative Comparison Kernel Learning with Auxiliary Kernels](https://doi.org/10.1007/978-3-662-44848-9_36).
@@ -433,7 +433,7 @@ the fourth row of Theorem 1.
   _49th Annual Allerton Conference on Communication, Control, and Computing_,
   2011, 1077–1084. [DOI](https://doi.org/10.1109/Allerton.2011.6120287).
 - <a id="ref-space"></a>Kanat-Alexander, Max.
-  [Space From Reason Alone](../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem).
+  [Space From Reason Alone](../../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem).
   December 14, 2026, §37.1.
 - <a id="ref-mcfee"></a>McFee, Brian, and Gert Lanckriet.
   [Partial Order Embedding with Multiple Kernels](https://brianmcfee.net/papers/mkpoe.pdf).
