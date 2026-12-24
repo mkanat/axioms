@@ -69,6 +69,71 @@ There's also an interesting side effect of that rule:
 **Among three Entities, there can be zero, one, or three equal Similarity
 relationships, but never exactly two.**
 
+### Intuitive Example of the General Rule of Equality
+
+Let's say we have three people Alice, Bob, and Carol, and we want to know how
+similar their personalities are.
+
+Let's start off saying that Alice's personality is equally similar to Bob's and
+Carol's.
+
+![Alice is equally similar to Bob and Carol. How would Bob and Carol answer?](figures/personality_question.svg)
+
+That then gives us three possibilities:
+
+First: Bob and Carol could be practically twins in personality. (They favor each
+other.)
+
+![Bob and Carol are much closer to each other than either is to Alice.](figures/personality_twins.svg)
+
+Second: Bob could be extremely outgoing, Carol extremely shy, and Alice
+somewhere in the middle. (Both are more like Alice than they are like each
+other.)
+
+![Alice is halfway between outgoing Bob and shy Carol. Both are more like Alice than like each other.](figures/personality_middle.svg)
+
+Finally: All three could have equally different personalities.
+
+![Alice, Bob and Carol form an equilateral triangle. Each is equally similar to the other two.](figures/personality_equal.svg)
+
+### Impossible Relationships
+
+Let's look intuitively at why one of the forbidden relationships doesn't make
+sense, logically. Alice's personality is equally similar to Bob's and Carol's.
+Can these two statements both be true simultaneously?
+
+- Bob is more similar to Alice than to Carol.
+- Carol is more similar to Bob than to Alice.
+
+What would that mean? Well, let's say that Alice is sort of mild mannered. Bob
+and Carol are equally different from her, somehow.
+
+![Mild-mannered Alice is equally different from Bob and Carol. The difference between Bob and Carol is unknown.](figures/personality_unknown.svg)
+
+Okay, so let's say Bob's personality is more like that of mild-mannered Alice
+than it is like Carol's. So we could say something like "Bob is more calm and
+Carol is more aggressive."
+
+![Calm Bob is closer to mild-mannered Alice than to aggressive Carol.](figures/personality_bob.svg)
+
+But then we try to say Carol is more similar to Bob than she is to Alice. That
+all seems _maybe_ fine---you just say that Carol is more aggressive, but closer
+to Bob's calm than she is to Alice's mild mannered nature.
+
+![On a separate line, Carol is closer to Bob than to Alice. Bob is between Alice and Carol.](figures/personality_carol.svg)
+
+You can start to see the problem: it looks like Bob is in two different places
+at once.
+
+The problem becomes the most clear when you try to make all three statements
+together.
+
+![Both positions for Bob are as far from Alice as Carol is. On the longer dashed side, Bob is more like Alice than Carol. On the shorter solid side, Carol is more like Bob than Alice.](figures/personality_conflict.svg)
+
+The logical statements are irrational, and they also can't be drawn as a real
+triangle (as [Space From Reason Alone](../space/space_from_reason_alone.md)
+proves).
+
 ## Unequal Relationships
 
 Above we gave the simplest example, when you have at least one Similarity
