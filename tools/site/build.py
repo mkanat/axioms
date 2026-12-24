@@ -24,6 +24,8 @@ ASSETS = SITE_DIR / "assets"
 TEMPLATE = SITE_DIR / "template.html"
 SIMILARITY_FIGURE = SITE_DIR / "similarity.html"
 REPO_URL = "https://github.com/mkanat/axioms"
+# The CODE in https://CODE.goatcounter.com, where visits are counted.
+GOATCOUNTER_CODE = "mkanat"
 HOME = ROOT / "README.md"
 GRAVITY_NOTES = Path("physics/gravity/notes")
 SECTIONS = (
@@ -85,6 +87,7 @@ def _pandoc(md_path: Path) -> str:
         f"--metadata=pagetitle:{heading[1] if heading else md_path.stem}",
         f"--variable=root:{_relative_url(_page_path(HOME), page)}",
         f"--variable=repo-url:{REPO_URL}",
+        f"--variable=goatcounter:{GOATCOUNTER_CODE}",
     ]
     if md_path == HOME:
         command.append("--variable=home")
@@ -137,7 +140,11 @@ class SiteBuilder:
         new_url = self._site_url(target, _page_path(md_path))
         if url.fragment:
             new_url += f"#{url.fragment}"
-        return f'{attribute}="{escape(new_url)}"'
+        link = f'{attribute}="{escape(new_url)}"'
+        if attribute == "href" and target.suffix.lower() == ".pdf":
+            event = escape(target.relative_to(ROOT).as_posix())
+            link += f' data-goatcounter-click="{event}"'
+        return link
 
     def _site_url(self, target: Path, page: Path) -> str:
         """Add target to the site if it belongs there and return its URL."""
