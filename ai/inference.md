@@ -268,6 +268,12 @@ We can never have all three of these simultaneously:
 - B favors C.
 - C favors A.
 
+## Our Two Rules Are Complete
+
+The General Rule of Equality and the General Rule of Favor are all we need to
+tell whether any combination of Similarity answers among three individual
+Entities is valid.
+
 ## Knowing What We Do and Don't Know
 
 One of the most interesting things about this system is that we can know when we
