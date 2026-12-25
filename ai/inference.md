@@ -281,4 +281,4 @@ know what C's Similarity relationship is to A and B. We know a few things:
 
 1. We know what's missing: we need to know A's relationship to B and C.
 2. We know there are only three possibilities for A's relationship.
-3. We know all of the relationships that A and C _can't_ have to B.
+3. We know all of the relationships that C _can't_ have to A and B.
