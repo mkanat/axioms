@@ -242,14 +242,22 @@ As you can see, those relationships are both illogical and impossible to draw.
 
 ### Inferring Using the General Rule of Favor
 
-Let's see how we can use that rule to make an inference. Suppose we already know
-that B favors A. Now we find out that A is equally similar to B and C.
+Let's see how we can use this rule to make an inference. Suppose we already
+know:
 
-Well, the favor can't be mutual! So C must favor A.
+- $A \leftarrow B \mathrel{-} C$
+- $B \mathrel{-} A \mathrel{-} C$
 
-### If there are no equal answers, exactly one pair of Entities must favor each other
+Per the rule, our options are:
 
-Look at the three possibilities without equality:
+- **The favor is mutual**: already ruled out ($A \leftarrow B$ in the first item
+  and $B \mathrel{-} A$ in the second)
+- **The third Entity also favors the favored Entity**: this is the only
+  possibility, so $A \leftarrow C \mathrel{-} B$ is forced.
+
+### When There Are No Equal Answers
+
+Another interesting pattern arises when there are no equal similarities:
 
 | A favors | B favors | C favors | Mutual favor |
 | -------- | -------- | -------- | ------------ |
@@ -257,7 +265,7 @@ Look at the three possibilities without equality:
 | B        | A        | A        | A and B      |
 | B        | A        | B        | A and B      |
 
-Whenever three Entities each favor one of the other two, exactly one pair must
+Whenever three Entities each favor one of the other two, _exactly_ one pair must
 favor each other.
 
 ### Circular Similarity Is Impossible
