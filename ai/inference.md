@@ -172,6 +172,74 @@ options:
 - $A \leftarrow C \mathrel{-} B$
 - Both $B \leftarrow A \mathrel{-} C$ and $A \leftarrow C \mathrel{-} B$
 
+### Intuitively Using the General Rule of Favor
+
+Let's go back to Alice, Bob, and Carol. This time all we care about is their
+sense of humor. Bob's sense of humor is more like Alice's than it is like
+Carol's.
+
+![Bob’s sense of humor is more like Alice’s than Carol’s. Alice’s and Carol’s comparisons are still unknown.](figures/humor_question.svg)
+
+Let's say Bob loves dry humor. Somebody says something ridiculous with a
+perfectly straight face and Bob cracks up. Carol loves slapstick. She starts
+laughing when the guy falls out of his chair.
+
+What makes Alice laugh? Let's put the three of them on a line, with dry humor on
+the left and slapstick on the right.
+
+Well, maybe Alice likes her humor even drier than Bob does. Every once in a
+while Bob laughs when the guy falls out of his chair, too. Alice just wonders if
+he's okay.
+
+![Alice and Bob are close together at the dry end of the scale. Carol is closer to Bob than to Alice.](figures/humor_mutual.svg)
+
+So Alice and Bob are the most like each other. **The favor is mutual.** But Bob
+is a little more like Carol than Alice is.
+
+Now suppose Alice laughs at both jokes, but the guy falling out of his chair
+makes her laugh harder.
+
+![Alice is between Bob and Carol, a little closer to Carol.](figures/humor_both_favor_alice.svg)
+
+You can see the whole set of relationships most clearly as a triangle:
+
+![Bob and Carol are farthest apart. Both are closer to Alice, who is a little closer to Carol than to Bob.](figures/humor_favor_triangle.svg)
+
+Bob and Carol are both more similar to Alice than they are to each other.
+
+### Can Alice Change Her Mind?
+
+What if we change just one thing? Alice still laughs at both jokes, but now it's
+the one delivered with a straight face that makes her laugh harder.
+
+![Alice is still between Bob and Carol, but now she is closer to Bob.](figures/humor_both.svg)
+
+That gives us this triangle, also perfectly valid:
+
+![Alice is now closer to Bob than to Carol. Bob and Carol are still farthest apart, so both still favor Alice.](figures/humor_both_triangle.svg)
+
+Carol and Bob are still both more similar to Alice than to each other. Alice can
+change her mind, but Bob and Carol's relationship to each other doesn't change.
+
+### Violations of the General Rule of Favor
+
+Let's go back to when Alice laughed harder at the guy falling out of his chair.
+What did we know then?
+
+- Bob is more like Alice.
+- Alice is more like Carol.
+
+![Bob is closer to Alice than to Carol. Alice is closer to Carol than to Bob. Who is Carol closer to?](figures/humor_carol_question.svg)
+
+Now here are two things that _can't_ be true:
+
+- Carol is more like Bob
+- Carol is equally similar to Bob and Alice
+
+![The top line from Carol toward Bob is shorter than the distance from Carol to Alice. The bottom line equals that distance. Both leave a gap.](figures/humor_impossible.svg)
+
+As you can see, those relationships are both illogical and impossible to draw.
+
 ### Inferring Using the General Rule of Favor
 
 Let's see how we can use that rule to make an inference. Suppose we already know
