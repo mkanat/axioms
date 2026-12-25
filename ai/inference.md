@@ -296,3 +296,15 @@ know what C's Similarity relationship is to A and B. We know a few things:
 1. We know what's missing: we need to know A's relationship to B and C.
 2. We know there are only three possibilities for A's relationship.
 3. We know all of the relationships that C _can't_ have to A and B.
+
+## A Simple Inference
+
+Let's say that we know two facts:
+
+- A cat is more like a dog than a human.
+- A human is equally different from a dog and a cat.
+
+This then forces the statement: "a dog is more like a cat than a human."
+
+Here, one can start to see how an AI might use this Similarity system to infer
+information that it does not know.
