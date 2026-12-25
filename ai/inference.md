@@ -24,7 +24,9 @@ C, D, etc. we are referring to Entities.
 
 We also sometimes say that B "favors" A if it is more similar to A than to C.
 
-## A First Example
+## Part I: Inferring Similarity Between Three Entities
+
+### A First Example
 
 Let's take the axioms from
 [Space From Reason Alone](../space/space_from_reason_alone.md) and ask a simple
@@ -54,7 +56,7 @@ us introduce some terminology:
 - We say that a Similarity relationship is **possible** if it is one of multiple
   choices that could be true.
 
-## General Rule of Equality
+### General Rule of Equality
 
 Looking at the table above, you might notice certain patterns in how the arrows
 look. These patterns let us state an interesting rule, which we call the General
@@ -69,7 +71,7 @@ There's also an interesting side effect of that rule:
 **Among three Entities, there can be zero, one, or three equal Similarity
 relationships, but never exactly two.**
 
-### Intuitive Example of the General Rule of Equality
+#### Intuitive Example of the General Rule of Equality
 
 Let's say we have three people Alice, Bob, and Carol, and we want to know how
 similar their personalities are.
@@ -96,7 +98,7 @@ Finally: All three could have equally different personalities.
 
 ![Alice, Bob and Carol form an equilateral triangle. Each is equally similar to the other two.](figures/personality_equal.svg)
 
-### Impossible Relationships
+#### Impossible Relationships
 
 Let's look intuitively at why one of the forbidden relationships doesn't make
 sense, logically. Alice's personality is equally similar to Bob's and Carol's.
@@ -134,7 +136,7 @@ The logical statements are irrational, and they also can't be drawn as a real
 triangle (as [Space From Reason Alone](../space/space_from_reason_alone.md)
 proves).
 
-## Unequal Relationships
+### Unequal Relationships
 
 Above we gave the simplest example, when you have at least one Similarity
 relationship where something is equally similar to two other things. But what if
@@ -158,7 +160,7 @@ We know that these options are **forbidden**:
 | $B \mathrel{-} A \mathrel{-} C$ | $A \mathrel{-} C \mathrel{-} B$ |
 | $B \mathrel{-} A \mathrel{-} C$ | $A \mathrel{-} C \rightarrow B$ |
 
-## General Rule of Favor
+### General Rule of Favor
 
 Looking at the above table lets us lay out our second general rule:
 
@@ -172,7 +174,7 @@ options:
 - $A \leftarrow C \mathrel{-} B$
 - Both $B \leftarrow A \mathrel{-} C$ and $A \leftarrow C \mathrel{-} B$
 
-### Intuitively Using the General Rule of Favor
+#### Intuitively Using the General Rule of Favor
 
 Let's go back to Alice, Bob, and Carol. This time all we care about is their
 sense of humor. Bob's sense of humor is more like Alice's than it is like
@@ -207,7 +209,7 @@ You can see the whole set of relationships most clearly as a triangle:
 
 Bob and Carol are both more similar to Alice than they are to each other.
 
-### Can Alice Change Her Mind?
+#### Can Alice Change Her Mind?
 
 What if we change just one thing? Alice still laughs at both jokes, but now it's
 the one delivered with a straight face that makes her laugh harder.
@@ -221,7 +223,7 @@ That gives us this triangle, also perfectly valid:
 Carol and Bob are still both more similar to Alice than to each other. Alice can
 change her mind, but Bob and Carol's relationship to each other doesn't change.
 
-### Violations of the General Rule of Favor
+#### Violations of the General Rule of Favor
 
 Let's go back to when Alice laughed harder at the guy falling out of his chair.
 What did we know then?
@@ -240,7 +242,7 @@ Now here are two things that _can't_ be true:
 
 As you can see, those relationships are both illogical and impossible to draw.
 
-### Inferring Using the General Rule of Favor
+#### Inferring Using the General Rule of Favor
 
 Let's see how we can use this rule to make an inference. Suppose we already
 know:
@@ -255,7 +257,7 @@ Per the rule, our options are:
 - **The third Entity also favors the favored Entity**: this is the only
   possibility, so $A \leftarrow C \mathrel{-} B$ is forced.
 
-### When There Are No Equal Answers
+#### When There Are No Equal Answers
 
 Another interesting pattern arises when there are no equal similarities:
 
@@ -268,7 +270,7 @@ Another interesting pattern arises when there are no equal similarities:
 Whenever three Entities each favor one of the other two, _exactly_ one pair must
 favor each other.
 
-### Circular Similarity Is Impossible
+#### Circular Similarity Is Impossible
 
 We can never have all three of these simultaneously:
 
@@ -276,13 +278,13 @@ We can never have all three of these simultaneously:
 - B favors C.
 - C favors A.
 
-## Our Two Rules Are Complete
+### Our Two Rules Are Complete
 
 The General Rule of Equality and the General Rule of Favor are all we need to
 tell whether any combination of Similarity answers among three individual
 Entities is valid.
 
-## Knowing What We Do and Don't Know
+### Knowing What We Do and Don't Know
 
 One of the most interesting things about this system is that we can know when we
 _don't_ know something, and also know what data would be required to find out.
@@ -297,7 +299,7 @@ know what C's Similarity relationship is to A and B. We know a few things:
 2. We know there are only three possibilities for A's relationship.
 3. We know all of the relationships that C _can't_ have to A and B.
 
-## A Simple Inference
+### A Simple Inference
 
 Let's say that we know two facts:
 
