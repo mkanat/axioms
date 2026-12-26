@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="318" viewBox="0 0 624 318" role="img" aria-labelledby="title desc">
+  <title id="title">Two rounds of questions about Alice’s sense of humor</title>
+  <desc id="desc">The first round compares five people to Carol. Bob and Frank are more like Alice, Eve ties Carol, and David and Grace are less like Alice. Only the two outer pairs need a second round. From most to least like Alice, the result is Bob, Frank, Carol and Eve tied, David, then Grace.</desc>
+  <style>
+    text { text-anchor:middle; font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; fill:#142238 }
+    .name { font-size:18px }
+    .blue { fill:#164698 }
+    .green { fill:#116252 }
+    .orange { fill:#97370e }
+    .note { font-size:15px; fill:#455870 }
+    .line { fill:none; stroke:#65778d; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="624" height="318" fill="white"/>
+  <text x="312" y="23">Round 1 · Compare everyone else to Carol</text>
+  <rect x="8" y="38" width="192" height="74" rx="10" fill="#e2eeff" stroke="#235392" stroke-width="1.5"/>
+  <rect x="216" y="38" width="192" height="74" rx="10" fill="#d8f5ed" stroke="#116252" stroke-width="1.5"/>
+  <rect x="424" y="38" width="192" height="74" rx="10" fill="#fff0db" stroke="#97370e" stroke-width="1.5"/>
+  <text class="blue" x="104" y="63">More like Alice</text>
+  <text class="green" x="312" y="63">Tied with Carol</text>
+  <text class="orange" x="520" y="63">Less like Alice</text>
+  <text class="name" x="104" y="93">Bob and Frank</text>
+  <text class="name" x="312" y="93">Carol and Eve</text>
+  <text class="name" x="520" y="93">David and Grace</text>
+  <path class="line" d="M104 113v28m-5-6 5 6 5-6M520 113v28m-5-6 5 6 5-6"/>
+  <text x="312" y="140">Round 2</text>
+  <text class="blue" x="104" y="166">Bob or Frank?</text>
+  <text class="green" x="312" y="166">No question needed</text>
+  <text class="orange" x="520" y="166">David or Grace?</text>
+  <path class="line" d="M104 179v17m-5-6 5 6 5-6M520 179v17m-5-6 5 6 5-6"/>
+  <rect x="8" y="208" width="86" height="44" rx="8" fill="#e2eeff"/>
+  <rect x="114" y="208" width="86" height="44" rx="8" fill="#e2eeff"/>
+  <rect x="216" y="208" width="192" height="44" rx="8" fill="#d8f5ed"/>
+  <rect x="424" y="208" width="86" height="44" rx="8" fill="#fff0db"/>
+  <rect x="530" y="208" width="86" height="44" rx="8" fill="#fff0db"/>
+  <text class="name" x="51" y="236">Bob</text>
+  <text class="name" x="157" y="236">Frank</text>
+  <text class="name" x="312" y="236">Carol and Eve</text>
+  <text class="name" x="467" y="236">David</text>
+  <text class="name" x="573" y="236">Grace</text>
+  <path class="line" d="M10 272H614l-8-5m8 5-8 5"/>
+  <text class="note" x="66" y="297">Most like Alice</text>
+  <text class="note" x="559" y="297">Least like Alice</text>
+</svg>
