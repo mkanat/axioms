@@ -5,13 +5,18 @@ fig4_results.pdf from the arXiv source to verify the transcription too.
 Only the black error bars enter. Neither theory curve is read.
 """
 
+from __future__ import annotations
+
 import re
 import sys
 import zlib
-from collections.abc import Iterator
 from hashlib import sha256
 from math import fsum, sqrt
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 # Surface gap (mm), signed response (aN), plotted half-bar (aN).
 # Retain digitization precision so the extraction can be checked.

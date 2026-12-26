@@ -185,7 +185,7 @@ class Station:
                 *((flags[i],) if i < len(flags) else ()),
             )
             group: list[Clause] = []
-            self.edges[b, j] = a, group
+            self.edges[(b, j)] = a, group
             if v is not self:
                 self.emit(group, v.power, -a)
             for x, y in zip((v.live, *v.x, *v.age), outputs, strict=True):

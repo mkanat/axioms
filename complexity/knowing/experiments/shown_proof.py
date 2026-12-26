@@ -204,7 +204,7 @@ class Copies(Arms):
         for x, cycle in cycles.items():
             for j, v in enumerate(cycle):
                 port = self.offset + (len(self.edges) // 2) * len(PORT_ORDER) + 1
-                self.edges[x, j] = len(rows)
+                self.edges[(x, j)] = len(rows)
                 rows.append(row((-v, cycle[(j + 1) % len(cycle)], port)))
         self.port_start = len(rows)
         ports: list[int] = []
@@ -232,7 +232,7 @@ class Copies(Arms):
 
     def implication(self, tape: Tape, x: int, j: int) -> int:
         """Recover one directed edge including the entire unit proof of the port."""
-        i = self.edges[x, j]
+        i = self.edges[(x, j)]
         port = self.cnf[i][-1]
         p = (port - self.offset - 1) // len(PORT_ORDER)
         z = self.prove_port(tape, p, len(ENFORCER) + len(PORT_STEPS) - 1)

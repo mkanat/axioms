@@ -5,14 +5,19 @@ below 6e-10. Supply Fig1.pdf from arXiv:2310.19365 to check that premise
 against the individual vertical bars in panel c as well.
 """
 
+from __future__ import annotations
+
 import re
 import sys
 import zlib
-from collections.abc import Iterator
 from fractions import Fraction
 from hashlib import sha256
 from math import fsum
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 FIGURE = "b1679cd571ac8f1fc6cb6a1dc5d68a80208eb3d11a0e2227eac8993f8ae77e6c"
 COLORS = ("0.247059 0.490196 0.419608", "0.760784 0.729412 0.317647")

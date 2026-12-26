@@ -9,10 +9,10 @@ from .check import equal, require
 
 ZERO = Fraction(0)
 ONE = Fraction(1)
-Cell = tuple[int, int]
-Word = tuple[int | None, ...]
-Vector = tuple[Fraction, ...]
-Location = tuple[Cell | None, ...]
+type Cell = tuple[int, int]
+type Word = tuple[int | None, ...]
+type Vector = tuple[Fraction, ...]
+type Location = tuple[Cell | None, ...]
 Marks = frozenset[Cell]
 
 

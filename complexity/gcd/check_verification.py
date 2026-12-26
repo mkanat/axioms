@@ -5,16 +5,21 @@ is assigned to an actual individual, which can belong to the protected input.
 Doubled integer coordinates allow half-integral final midpoints.
 """
 
+from __future__ import annotations
+
 from itertools import combinations
 from math import gcd
 from typing import TYPE_CHECKING, override
 
-if TYPE_CHECKING or __package__:
-    from complexity.gcd.check_construction import Line, Point
-else:
-    from check_construction import Line, Point
+if TYPE_CHECKING:
+    from complexity.gcd.check_construction import Point
 
-Position = tuple[int, int]
+if TYPE_CHECKING or __package__:
+    from complexity.gcd.check_construction import Line
+else:
+    from check_construction import Line
+
+type Position = tuple[int, int]
 
 
 class Verifier(Line):

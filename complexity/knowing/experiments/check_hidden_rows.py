@@ -1,5 +1,7 @@
 """Finite checks of exclusion, row collisions and resolution proof search."""
 
+from __future__ import annotations
+
 from collections import Counter
 from itertools import combinations, product
 from math import comb

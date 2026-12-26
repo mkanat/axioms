@@ -1,5 +1,7 @@
 """Independent finite checks for four products at a common first operand."""
 
+from __future__ import annotations
+
 from collections import Counter
 from itertools import product
 from random import Random
@@ -64,7 +66,7 @@ def window_fibers(n: int, s: int, t: int, *, binary: bool) -> int:
                 second = ((u << s) >> start) & mask
                 diff = second ^ rotate(loc, s, m)
                 require(diff < 1 << s, x, n, m, start, t, s, binary)
-                counts[x & ~(mask << j), loc] += 1
+                counts[(x & ~(mask << j), loc)] += 1
             bound = t & -t
             if upper:
                 bound = (

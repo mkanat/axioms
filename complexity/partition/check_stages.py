@@ -1,19 +1,25 @@
 """Exercise the three-stage constructions and handoffs of §§13-15."""
 
+from __future__ import annotations
+
 from itertools import accumulate, pairwise, product
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING or __package__:
+if TYPE_CHECKING:
     from complexity.partition.check_partition import (
         Lengths,
-        Line,
         Mask,
+    )
+
+if TYPE_CHECKING or __package__:
+    from complexity.partition.check_partition import (
+        Line,
         groups,
         require,
     )
     from complexity.partition.check_uniform import CARRY, MAIN, STOCK, Counter
 else:
-    from check_partition import Lengths, Line, Mask, groups, require
+    from check_partition import Line, groups, require
     from check_uniform import CARRY, MAIN, STOCK, Counter
 
 

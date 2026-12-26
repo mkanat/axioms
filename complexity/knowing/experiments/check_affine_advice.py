@@ -19,12 +19,12 @@ PHASES = (
     (0, 1, 3, 0, 3, 0, 2, 3),
 )
 DIM = 8
-Z = tuple[int, int]  # a + i b
+type Z = tuple[int, int]  # a + i b
 ONE: Z = (1, 0)
 ZERO: Z = (0, 0)
 PHASE: tuple[Z, ...] = (ONE, (0, 1), (-1, 0), (0, -1))
-Vector = tuple[Z, ...]
-Matrix = tuple[Vector, ...]
+type Vector = tuple[Z, ...]
+type Matrix = tuple[Vector, ...]
 
 
 def chi(u: int, v: int) -> int:
@@ -121,7 +121,7 @@ def three_qubits() -> None:
         norm = 1 if label == DIM else DIM
         equal(inner(vec, vec), (norm, 0), p)
         for i, other in labels:
-            z = inner(vec, vectors[i, other])
+            z = inner(vec, vectors[(i, other)])
             if label == i:
                 equal(z, (norm if word == other else 0, 0), p, i, other)
             else:
@@ -129,7 +129,7 @@ def three_qubits() -> None:
                     times(z, conj(z)), (1 if DIM in {i, label} else DIM, 0), p, i, other
                 )
             overlap = sum(
-                a * b for a, b in zip(targets[p], targets[i, other], strict=True)
+                a * b for a, b in zip(targets[p], targets[(i, other)], strict=True)
             )
             equal(
                 overlap,
@@ -181,7 +181,7 @@ def one_more() -> None:
 
 
 # A two-by-two Hermitian matrix [[a,x-iy],[x+iy,d]].
-Two = tuple[int, int, int, int]
+type Two = tuple[int, int, int, int]
 
 
 def radical_nonnegative(a: int, b: int) -> bool:

@@ -1,12 +1,16 @@
 """Compare measured GCD procedures at exact prices on ordered reduced inputs."""
 
+from __future__ import annotations
+
 import argparse
 import csv
-from collections.abc import Iterator
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 class Run(NamedTuple):
@@ -16,8 +20,8 @@ class Run(NamedTuple):
     pair: str
 
 
-Choices = dict[str, list[Run]]
-Prices = list[Fraction]
+type Choices = dict[str, list[Run]]
+type Prices = list[Fraction]
 
 
 def load(

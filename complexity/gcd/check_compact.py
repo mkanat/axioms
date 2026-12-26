@@ -5,6 +5,8 @@ control a run. The harness rejects every collision, including with a helper
 that is just about to move. Numerical gcd is used only after a report.
 """
 
+from __future__ import annotations
+
 from argparse import ArgumentParser
 from dataclasses import dataclass
 from math import gcd

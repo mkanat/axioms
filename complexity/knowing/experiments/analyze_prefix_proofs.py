@@ -210,7 +210,7 @@ class State:
             if u.children:
                 picks = []
                 for b in range(2):
-                    v = mate[i, b]
+                    v = mate[(i, b)]
                     require(v not in self.bits)
                     self.bits[v] = bits | (b << u.depth)
                     picks.append(u.children.index(v))

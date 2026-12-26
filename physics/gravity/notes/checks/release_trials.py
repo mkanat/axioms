@@ -5,12 +5,17 @@ classifier gets two observed ratios, the age of the oldest record, and a way
 to request one more preparation in multiples of the original separation.
 """
 
+from __future__ import annotations
+
 from collections import Counter
-from collections.abc import Callable
 from enum import Enum, auto
 from fractions import Fraction
 from functools import cache
 from math import ceil
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class Rule(Enum):

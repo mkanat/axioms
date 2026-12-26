@@ -1,5 +1,7 @@
 """Finite checks for the shift bound, using only integer arithmetic."""
 
+from __future__ import annotations
+
 from collections import Counter
 from itertools import combinations_with_replacement, product
 from math import prod
@@ -188,7 +190,7 @@ def partial() -> None:
             matrix = {(x & left, x & right): (-1) ** x * (1 + 7 * x) for x in support}
             reps = {x & cross: x for x in support}
             require(len(support) <= len(reps) << (3 - cross.bit_count()))
-            require(prod(matrix[x & left, x & right] for x in reps.values()))
+            require(prod(matrix[(x & left, x & right)] for x in reps.values()))
             for a, x in reps.items():
                 for b, y in reps.items():
                     equal((x & left, y & right) in matrix, a == b)

@@ -15,10 +15,13 @@ from fractions import Fraction as Q
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from .burst_count import Assumptions
+
 if TYPE_CHECKING or __package__:
-    from .burst_count import PRIMARY, Assumptions, Burst, allowance, comparisons, excess
+    from .burst_count import PRIMARY, Burst, allowance, comparisons, excess
 else:
-    from burst_count import PRIMARY, Assumptions, Burst, allowance, comparisons, excess
+    from burst_count import PRIMARY, Burst, allowance, comparisons, excess
 
 FILES = {
     "main.tex": "2d0240ccaefb7617cd3bb86d660cf8c09ac885dba4ea8466eb376e4df33c4646",

@@ -10,13 +10,12 @@ import argparse
 from collections import Counter
 from functools import cache
 from itertools import product
+from typing import TYPE_CHECKING
 
 from .books import Formula
 from .check import equal, require
 from .implications import (
-    Batch,
     MapSolution,
-    Packet,
     Refutation,
     RejectedError,
     maps,
@@ -25,6 +24,12 @@ from .implications import (
     verify,
 )
 from .resolution import normalize, saturate
+
+if TYPE_CHECKING:
+    from .implications import (
+        Batch,
+        Packet,
+    )
 
 
 def _table(n: int, truth: int) -> Formula:

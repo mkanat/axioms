@@ -1,8 +1,13 @@
 """Check the collision lists and one finite alternative in counting_ions.md."""
 
-from collections.abc import Iterator
+from __future__ import annotations
+
 from fractions import Fraction
 from math import acos, degrees, lcm
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 type Triple = tuple[Fraction, Fraction, Fraction]
 

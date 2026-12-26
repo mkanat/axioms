@@ -1,6 +1,6 @@
 CXX ?= c++
 CXXFLAGS ?= -O3 -march=native -g
-Z3_DIR ?= $(firstword $(wildcard .venv/lib/python*/site-packages/z3))
+Z3_DIR ?= $(firstword $(wildcard ../../../.venv/lib/python*/site-packages/z3))
 ifneq ($(Z3_DIR),)
 CPPFLAGS += -isystem $(Z3_DIR)/include
 LDFLAGS += -L$(Z3_DIR)/lib -Wl,-rpath,$(abspath $(Z3_DIR)/lib)

@@ -9,14 +9,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from .affine import Fiber, cover, label
-from .saving import Build, Program
+from .affine import cover, label
+from .saving import Build
 from .wrong import Projection, copy_once, xor
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
-    from .affine import Group
+    from .affine import Fiber, Group
+    from .saving import Program
     from .wrong import Supply
 
 

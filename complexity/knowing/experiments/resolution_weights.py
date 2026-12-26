@@ -5,6 +5,8 @@ last variable exchanges the two nibbles of the mask. Store the smaller mask.
 Run check_signed_triples for a standard-library verification of this table.
 """
 
+from __future__ import annotations
+
 SCALE = 100_000
 SCORES = {
     0: (19179, -140607),

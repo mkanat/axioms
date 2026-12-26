@@ -4,6 +4,8 @@ Pass figures/spin_precession_three_panel_collage.pdf from arXiv:2606.16722v1.
 This checks the drawing in Fig. 8a. It does not reconstruct the sensor data.
 """
 
+from __future__ import annotations
+
 import re
 import sys
 import zlib

@@ -55,16 +55,16 @@ def remove(k: int, v: int, a: int) -> set[Arc]:
 def _scan(k: int, first: dict[Arc, int], cuts: dict[Arc, list[int]]) -> None:
     """Search all stages in parallel, one bit per time, in layer order."""
     reached: dict[Vertex, int] = defaultdict(int)
-    reached[0, 0] = (1 << (1 << (2 * k))) - 1
+    reached[(0, 0)] = (1 << (1 << (2 * k))) - 1
     for x, y in sorted(first):
-        start = first[x, y]
+        start = first[(x, y)]
         # From the first appearance through the end, except while cut.
         times = (reached[x] >> start) << start
         if (x, y) in cuts:
-            lo, hi = cuts[x, y]
+            lo, hi = cuts[(x, y)]
             times &= ~(((1 << (hi - lo + 1)) - 1) << lo)
         reached[y] |= times
-    bad = reached[3 * k + 1, 0]
+    bad = reached[(3 * k + 1, 0)]
     if bad:
         raise ArithmeticError(f"Unfinished route at {k}, step {bad.bit_length() - 1}")
 
@@ -81,7 +81,7 @@ def audit(k: int) -> int:
             if x[0] + 1 != y[0] or not 0 <= x[1] < width:
                 raise ArithmeticError(f"Invalid address on {x},{y}")
             first.setdefault((x, y), t)
-            last[x, y] = t
+            last[(x, y)] = t
     for t, (v, a) in enumerate(product(range(size), repeat=2)):
         cut = remove(k, v, a)
         if len(cut) > 3 * k + 1 or any(not first[e] <= last[e] <= t for e in cut):

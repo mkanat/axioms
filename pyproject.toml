@@ -1,0 +1,105 @@
+[project]
+name = "axioms"
+version = "0"
+requires-python = ">=3.12"
+# Most scripts here need only the standard library.
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pyrefly==1.5.1",
+  "ruff==0.17.6",
+]
+# complexity/gcd/search compiles against the headers and library in this wheel.
+gcd-search = ["z3-solver==4.16.0.0"]
+# PyTorch warns on every run if NumPy is missing.
+inference = ["numpy>=2", "torch>=2.16.0"]
+
+[tool.uv]
+package = false
+
+# The default Linux build of PyTorch downloads several GB of CUDA libraries.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.ruff]
+src = ["tools", "tools/latex", "ai/inference/heuristic", "ai/inference/notes"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+preview = true
+ignore = [
+  # Return annotations, including `-> None`, which this project omits.
+  "missing-return-type-public-function",
+  "missing-return-type-private-function",
+  "missing-return-type-special-method",
+  "missing-return-type-static-method",
+  "complex-structure", # Size and complexity limits with arbitrary thresholds.
+  "missing-copyright-notice", # Files do not carry copyright notices.
+  # Conflict with the ruff formatter.
+  "missing-trailing-comma",
+  "single-line-implicit-string-concatenation",
+  # These docstring layouts conflict with D211 and D212, respectively.
+  "incorrect-blank-line-before-class",
+  "multi-line-summary-second-line",
+  "missing-blank-line-after-last-section", # A blank line before closing docstring quotes adds no value here.
+  # Docstrings do not use Returns, Yields, or Raises sections.
+  "docstring-missing-returns",
+  "docstring-missing-yields",
+  "docstring-missing-exception",
+  "docstring-extraneous-exception",
+  "line-too-long", # The formatter owns line length.
+  "commented-out-code", # Its heuristic flags example and descriptive comments as code.
+  # Exception message style.
+  "EM",
+  "raise-vanilla-args",
+  # TODO comments are allowed and need no author or issue link.
+  "line-contains-todo",
+  "TD",
+  "implicit-namespace-package", # Tool directories are scripts, not packages.
+  "explicit-string-concatenation", # Explicit string concatenation is allowed.
+  "manual-list-comprehension", # Loops are preferred over comprehensions that are not simple.
+  "compare-to-empty-string", # Explicit empty-string comparisons distinguish other falsey values.
+  "magic-value-comparison", # Scripts compare against literal values.
+  "print", # Command-line tools print their progress.
+  "suspicious-subprocess-import", # Tooling deliberately imports subprocess to run commands.
+  "subprocess-without-shell-equals-true", # Commands are built from argument lists, never shell strings.
+  "start-process-with-partial-path", # Tools such as pandoc and latexmk are found on PATH.
+]
+
+[tool.ruff.lint.isort]
+required-imports = ["from __future__ import annotations"]
+
+[tool.ruff.lint.flake8-type-checking]
+strict = true
+
+[tool.ruff.lint.flake8-bandit]
+check-typed-exception = true
+
+[tool.ruff.lint.ruff]
+parenthesize-tuple-in-subscript = true
+
+[tool.pyrefly]
+preset = "all"
+search-path = [
+  "tools",
+  "tools/latex",
+  "ai/inference/heuristic",
+  "ai/inference/notes",
+]
+strict-callable-subtyping = true
+strict-partial-subtyping = true
+treat-all-caps-as-final = true
+
+[tool.pyrefly.errors]
+# Stdlib stubs such as argparse.Namespace and re.findall expose explicit Any.
+explicit-any-use = "ignore"
+# Idiomatic truthiness checks such as `if problems:` or `if not targets:`.
+implicit-bool = "ignore"
+# Standard calls whose return values are ignored, e.g. parser.add_argument().
+unused-call-result = "ignore"

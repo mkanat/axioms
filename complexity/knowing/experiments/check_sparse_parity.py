@@ -1,5 +1,7 @@
 """Finite tests of the sparse parity algorithm and the balanced obstruction."""
 
+from __future__ import annotations
+
 from collections import Counter
 from itertools import combinations, product
 from math import comb

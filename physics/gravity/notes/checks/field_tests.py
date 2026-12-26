@@ -4,6 +4,8 @@ Inputs are summarized in the notes. No gravitational constant or tick duration
 is used to predict a timing comparison. This does not refit the experiments.
 """
 
+from __future__ import annotations
+
 from math import hypot, isclose, pi, sqrt, tau
 from typing import NamedTuple
 

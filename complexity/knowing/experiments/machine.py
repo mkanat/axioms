@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
-from .books import Clause, Formula
-from .circuit import Circuit, Printer
+from .books import Formula
+from .circuit import Printer
+
+if TYPE_CHECKING:
+    from .books import Clause
+    from .circuit import Circuit
 
 type Rule = tuple[int, int, int]  # next state, written bit, movement
 type Program = tuple[tuple[Rule, Rule], ...]

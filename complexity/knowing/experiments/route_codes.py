@@ -82,7 +82,7 @@ class Code:
 
     def tag(self, word: int, s: int, k: int, part: int) -> Vector:
         """Use k in the first part coordinates and s in the remaining ones."""
-        return self.table[word, k][:part] + self.table[word, s][part:]
+        return self.table[(word, k)][:part] + self.table[(word, s)][part:]
 
     def samples(self, word: int, part: int) -> set[Sample]:
         """Enumerate all the possible locations at a single stage."""

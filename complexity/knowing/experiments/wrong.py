@@ -12,12 +12,13 @@ from typing import TYPE_CHECKING
 
 from .affine import greedy, label
 from .batch_tape import tape
-from .saving import Build, Program
+from .saving import Build
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
 
     from .books import Formula
+    from .saving import Program
 
 type Compare = Callable[[tuple[Formula, ...]], int]
 type Reject = Callable[[tuple[int, ...]], int]

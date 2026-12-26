@@ -1,5 +1,6 @@
 /tmp/
 /reference_papers/
+/.venv/
 __pycache__/
 node_modules/
 space/visual/dist/

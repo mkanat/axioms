@@ -47,7 +47,7 @@ def classes(test: System) -> Cycles:
     """Keep assigned and open portions of the current table separate."""
     groups: defaultdict[tuple[int, int], list[int]] = defaultdict(list)
     for i, value in enumerate(test.answers):
-        groups[value, test.free >> i & 1].append(i)
+        groups[(value, test.free >> i & 1)].append(i)
     return tuple(tuple(part) for part in groups.values() if len(part) > 1)
 
 

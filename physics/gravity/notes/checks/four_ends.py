@@ -10,12 +10,15 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import TYPE_CHECKING, NamedTuple
 
-if TYPE_CHECKING or __package__:
-    from .receiver import Band, Compare, RefineError, averages_series
-else:
-    from receiver import Band, Compare, RefineError, averages_series
+if TYPE_CHECKING:
+    from .receiver import Compare
 
-Vector = tuple[Fraction, Fraction, Fraction]
+if TYPE_CHECKING or __package__:
+    from .receiver import Band, RefineError, averages_series
+else:
+    from receiver import Band, RefineError, averages_series
+
+type Vector = tuple[Fraction, Fraction, Fraction]
 
 
 class Amount(NamedTuple):

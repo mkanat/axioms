@@ -1,5 +1,7 @@
 """Finite checks of the arguments in Monotone Real Circuits with Large Fan-in."""
 
+from __future__ import annotations
+
 from collections import Counter
 from itertools import combinations_with_replacement, product
 from math import comb

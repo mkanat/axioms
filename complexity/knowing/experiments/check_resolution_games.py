@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from itertools import product
+from typing import TYPE_CHECKING
 
 from .against_sat import solve
 from .books import Formula
@@ -10,7 +11,10 @@ from .check import equal, require
 from .prefix_proofs import Proof, chain
 from .regular_proofs import Regular
 from .resolution import encode, replay
-from .resolution_games import BINARY, Arena, Game, Station, signed
+from .resolution_games import BINARY, Arena, Game, signed
+
+if TYPE_CHECKING:
+    from .resolution_games import Station
 
 
 def safe(g: Game) -> set[int]:

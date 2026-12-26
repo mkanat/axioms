@@ -1,11 +1,16 @@
 """Enumerate opposite corners and exact clique supports for Negations for CLIQUE."""
 
-from collections.abc import Iterator
+from __future__ import annotations
+
 from dataclasses import dataclass
 from itertools import product
 from math import isqrt, prod
+from typing import TYPE_CHECKING
 
 from .check import equal, require
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 type Edge = tuple[int, int]
 type Tile = tuple[Edge, ...]
@@ -215,7 +220,7 @@ class Graph:
                 ):
                     address = edge.get((v.point, w.point))
                     if address is not None:
-                        variable[v, w] = (v.chunk, w.chunk, *address)
+                        variable[(v, w)] = (v.chunk, w.chunk, *address)
             return mask
 
         for j, part in enumerate(layers):
@@ -229,7 +234,7 @@ class Graph:
             if not possible:
                 found.add(
                     frozenset(
-                        variable[v, w]
+                        variable[(v, w)]
                         for j, v in enumerate(chosen)
                         for w in chosen[j + 1 :]
                         if (v, w) in variable

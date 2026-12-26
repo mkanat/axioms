@@ -4,6 +4,8 @@ Coordinates implement the geometry. Only the test harness calls gcd.
 Only the answers to individual Similarity questions control the construction.
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from math import gcd
 from typing import override

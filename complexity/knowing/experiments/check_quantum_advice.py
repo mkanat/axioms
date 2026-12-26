@@ -8,8 +8,8 @@ from math import prod
 
 from .check import equal, require
 
-Vector = tuple[Q, Q]
-Matrix = tuple[Vector, Vector]
+type Vector = tuple[Q, Q]
+type Matrix = tuple[Vector, Vector]
 STATES = ((Q(1), Q(0)), (Q(0), Q(1)), (Q(3, 5), Q(4, 5)), (Q(4, 5), Q(-3, 5)))
 HALF = Q(1, 2)
 DIMENSION = 2

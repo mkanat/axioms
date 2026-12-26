@@ -57,11 +57,11 @@ def _count(columns: list[Column], target: int, start: int, overflow: int) -> int
         both = not tail.reduce(vector)[0]
         for (rhs, used), count in states.items():
             if both or not tail.reduce(rhs)[0]:
-                new[rhs, used] += count
+                new[(rhs, used)] += count
             if not ((used + step) & overflow) and (
                 both or not tail.reduce(rhs ^ vector)[0]
             ):
-                new[rhs ^ vector, used + step] += count
+                new[(rhs ^ vector, used + step)] += count
         states = new
     return states.total() if columns or not target else 0
 

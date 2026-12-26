@@ -130,7 +130,7 @@ def encode(jobs: Jobs, free: set[Edge]) -> tuple[Graph, int]:
 
     def ticket_edge(i: int, j: int) -> bool:
         p, r, b, k = tickets[j - stop]
-        q = jobs[p, b]
+        q = jobs[(p, b)]
         if i < m:
             return q is not None and sees(i, p, b)
         if i < stop:
@@ -148,7 +148,7 @@ def encode(jobs: Jobs, free: set[Edge]) -> tuple[Graph, int]:
 
 def read_direct(jobs: Jobs, free: set[Edge]) -> bool:
     """Use truth tables for the questions independently of the graph."""
-    possible = {p: [b for b in ANSWERS if satisfiable(jobs[p, b])] for p in ANSWERS}
+    possible = {p: [b for b in ANSWERS if satisfiable(jobs[(p, b)])] for p in ANSWERS}
     return any(
         all(any(sees(x, p, b) and sees(y, p, b) for b in possible[p]) for p in ANSWERS)
         for x, y in free

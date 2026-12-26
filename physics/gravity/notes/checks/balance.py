@@ -17,8 +17,8 @@ if TYPE_CHECKING or __package__:
 else:
     from receiver import Band, RefineError, averages_series
 
-Ask = Callable[[int, int, int, Fraction], int]
-Vector = tuple[Fraction, Fraction, Fraction]
+type Ask = Callable[[int, int, int, Fraction], int]
+type Vector = tuple[Fraction, Fraction, Fraction]
 
 
 class Body(NamedTuple):

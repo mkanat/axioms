@@ -4,6 +4,8 @@ Only the long-orbit limit is used for the timing integrals. No empirical
 strength of gravity is needed. Run from anywhere with Python 3.10 or newer.
 """
 
+from __future__ import annotations
+
 from math import ceil, fsum, pi, sin, sqrt
 from math import pow as real_power
 

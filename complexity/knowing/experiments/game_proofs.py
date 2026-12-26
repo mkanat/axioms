@@ -51,7 +51,7 @@ def refute(arena: Arena, pi: Proof) -> None:
         for i, u in enumerate(arena.rows):
             decisions = u.conditions(x)
             if b is None:
-                ban[i, x] = exclude(pi, decisions, u.local)
+                ban[(i, x)] = exclude(pi, decisions, u.local)
                 continue
             replies: list[Clause] = []
             for c in (0, 1):
@@ -61,11 +61,11 @@ def refute(arena: Arena, pi: Proof) -> None:
                 for (challenge, j), (a, edge) in u.edges.items():
                     if challenge != b:
                         continue
-                    clauses = [*u.local, *edge, *arena.rows[j].decoder, ban[j, y]]
+                    clauses = [*u.local, *edge, *arena.rows[j].decoder, ban[(j, y)]]
                     choices.append(exclude(pi, (*current, a), clauses))
                 replies.append(exclude(pi, current, [*u.lists[b], *choices]))
-            ban[i, x] = exclude(pi, decisions, replies)
+            ban[(i, x)] = exclude(pi, decisions, replies)
         if x == arena.start:
             break
-    goal = [*arena.units, *arena.rows[0].decoder, ban[0, arena.start]]
+    goal = [*arena.units, *arena.rows[0].decoder, ban[(0, arena.start)]]
     equal(exclude(pi, (), goal), ())

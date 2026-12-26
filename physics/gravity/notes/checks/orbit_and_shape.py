@@ -4,6 +4,8 @@ Integrate the two step corrections separately around an unperturbed ellipse.
 This checks first-order secular effects, not a fit to pulse arrival times.
 """
 
+from __future__ import annotations
+
 from math import cos, fsum, isclose, pi, sin, sqrt, tau
 from typing import TYPE_CHECKING
 

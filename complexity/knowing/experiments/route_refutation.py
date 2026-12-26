@@ -65,7 +65,7 @@ class Refutation:
     def leaf(self, site: int, a: int, j: int) -> Clause:
         """Use a missing guard or one literal made true by the witness."""
         v = self.g.nodes[site]
-        guard = self.g.guard[site, j]
+        guard = self.g.guard[(site, j)]
         if not self.g.controls[guard]:
             return self.proof.resolve(self.read(v, (guard, -a)), self.off(guard), guard)
         for x in self.g.menu.clauses[j]:

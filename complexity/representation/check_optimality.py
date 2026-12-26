@@ -5,6 +5,8 @@ for two positions). Equal characters denote equal reports. Run with no
 argument to check examples from The Cost of Representation.
 """
 
+from __future__ import annotations
+
 import argparse
 from collections import Counter
 from functools import cache

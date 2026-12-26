@@ -7,7 +7,6 @@ from math import comb, factorial
 from typing import TYPE_CHECKING
 
 from .digits import (
-    Digit,
     join,
     multiset,
     ones,
@@ -21,6 +20,9 @@ from .matrix import bits, independent, mirror, permute, residual, unpack, upper
 from .palette import Interval, bad, sample_size
 
 if TYPE_CHECKING:
+    from .digits import (
+        Digit,
+    )
     from .palette import Graph, Histogram
 
 

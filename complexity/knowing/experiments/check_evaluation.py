@@ -1,11 +1,16 @@
 """Check the reductions for computing integer polynomials on a sparse set."""
 
-from collections.abc import Sequence
+from __future__ import annotations
+
 from itertools import product
 from math import factorial
 from random import Random
+from typing import TYPE_CHECKING
 
 from .check import equal, require
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 def window(z: int, j: int, n: int) -> int:

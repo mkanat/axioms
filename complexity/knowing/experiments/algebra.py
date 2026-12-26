@@ -7,10 +7,12 @@ from dataclasses import dataclass
 from itertools import combinations
 from typing import TYPE_CHECKING
 
-from .circuit import Circuit, Printer
+from .circuit import Printer
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+
+    from .circuit import Circuit
 
 type Equations = tuple[tuple[int, ...], ...]
 DEGREE = 3

@@ -1,21 +1,27 @@
 """Check the uniform counter, its costs and the finite search for short trees."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from itertools import product
 from math import factorial
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING or __package__:
+if TYPE_CHECKING:
     from complexity.partition.check_partition import (
         Lengths,
-        Line,
         Mask,
+    )
+
+if TYPE_CHECKING or __package__:
+    from complexity.partition.check_partition import (
+        Line,
         groups,
         require,
         sign,
     )
 else:
-    from check_partition import Lengths, Line, Mask, groups, require, sign
+    from check_partition import Line, groups, require, sign
 
 MAIN = 12
 CARRY = 18
@@ -225,7 +231,7 @@ class Tree:
     """An instruction with three continuations or a terminal report."""
 
     mask: Mask
-    children: tuple["Tree", ...] = ()
+    children: tuple[Tree, ...] = ()
 
 
 def leaf(rows: list[Lengths], answers: list[Mask]) -> Tree | None:

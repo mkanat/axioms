@@ -7,9 +7,10 @@ from typing import TYPE_CHECKING
 
 from .books import Formula
 from .check import equal, require
-from .prefix_proofs import Prefix, Proof, row
+from .prefix_proofs import Prefix, row
 
 if TYPE_CHECKING:
+    from .prefix_proofs import Proof
     from .resolution import CNF
 
 type Row = tuple[int, ...]

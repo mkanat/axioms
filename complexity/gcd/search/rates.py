@@ -1,5 +1,7 @@
 """Estimate the leading worst-case prices for the two GCD bisections."""
 
+from __future__ import annotations
+
 import argparse
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -78,12 +80,12 @@ def main() -> None:
                 print(f"R/F price ratio {cut:.10f}   {_name(p)} to {_name(s)}")
         print("Approximate worst-case coefficients per log2 N at fixed prices")
         print("The creation price affects the bounded term only.")
-        four = (r + 2 * f) * rows[2,].reads
+        four = (r + 2 * f) * rows[(2,)].reads
         prices = {p: row.price(r, f) for p, row in rows.items()}
         five = max(prices.values())
         # Subtract rates before pricing to preserve a small difference
         # when the shared read coefficient dominates both totals.
-        peak = rows[2,].reads
+        peak = rows[(2,)].reads
         saving = min(
             (peak - row.reads) * r + (2 * peak - row.decisions) * f
             for row in rows.values()

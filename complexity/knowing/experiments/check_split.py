@@ -1,5 +1,7 @@
 """Small field projections, pairwise constraints and vertex counts for Split Symbols."""
 
+from __future__ import annotations
+
 from collections import Counter, deque
 from itertools import combinations, product
 from math import comb
@@ -51,9 +53,9 @@ class Parts:
         for x in range(1 << v):
             for j in range(v):
                 if j < v // 2:
-                    ports[x, j] = (self.left[x], 1 << j)
+                    ports[(x, j)] = (self.left[x], 1 << j)
                 else:
-                    ports[x, j] = (self.right[x], 1 << (j - v // 2))
+                    ports[(x, j)] = (self.right[x], 1 << (j - v // 2))
         self.check_word(tuple(range(1 << v)), d, ports)
         q = 1 << v
         equal(len(self.domains), 2 * q + q * (1 + v * v + v**3))
@@ -103,13 +105,13 @@ class Parts:
         self.check_word(t, d // 2, w)
         for x in s:
             for j in range(self.v):
-                before = u[g[x], j]
+                before = u[(g[x], j)]
                 for i in range(self.v):
                     gate = self.add()
                     self.compare((gate, 1), before)
-                    self.compare((gate, 2), w[g[x], i])
+                    self.compare((gate, 2), w[(g[x], i)])
                     before = (gate, 3 if (mul(x, 1 << i, self.v) >> j) & 1 else 1)
-                self.compare(before, out[x, j])
+                self.compare(before, out[(x, j)])
 
     def solves(self, y: Word) -> bool:
         """Search for a full clique with the split vertices already fixed."""

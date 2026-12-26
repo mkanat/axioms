@@ -57,7 +57,7 @@ def _vertex(v: int, r: int, tables: dict[Entry, int], ones: int) -> Vertex | Non
         if old in WRITTEN and BOTH not in {scratch, new}:
             if not scratch or not new:
                 return ones, (step, old - 1)
-            return tables[step, old - 1, scratch - 1, new - 1], (step + 1, new - 1)
+            return tables[(step, old - 1, scratch - 1, new - 1)], (step + 1, new - 1)
         if old and scratch and new in WRITTEN:
             return ones, (step + 1, new - 1)
     return None
@@ -70,7 +70,7 @@ def _assignments(r: int, tables: dict[Entry, int], ones: int) -> int:
         run = (0, *v, 0)
         active = ones
         for i in range(r):
-            active &= tables[i, run[2 * i], run[2 * i + 1], run[2 * i + 2]]
+            active &= tables[(i, run[2 * i], run[2 * i + 1], run[2 * i + 2])]
         possible |= active
     return possible
 

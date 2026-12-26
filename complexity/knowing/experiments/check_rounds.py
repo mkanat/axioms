@@ -1,5 +1,7 @@
 """Finite checks of Logarithmic Queries to Sparse Sets."""
 
+from __future__ import annotations
+
 from collections import Counter
 from collections.abc import Callable
 from itertools import combinations, product

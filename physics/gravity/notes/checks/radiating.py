@@ -9,6 +9,7 @@ are per unit of reduced inertia. No Cartesian axes are needed as input.
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
 from fractions import Fraction
 from math import lcm
@@ -19,7 +20,7 @@ if TYPE_CHECKING or __package__:
 else:
     from receiver import Band, RefineError
 
-Compare = Callable[[int, Fraction], int]
+type Compare = Callable[[int, Fraction], int]
 
 
 class Reading(NamedTuple):
@@ -478,13 +479,11 @@ def _evaluate(ask: Compare, minimum_bits: int, *, endpoints: bool) -> Advance:
     bits = 1
     while True:
         if bits >= minimum_bits:
-            try:
+            with suppress(RefineError):
                 r, v, w, m, n = (
                     _length(ask, i, b, 1 << bits) for i, b in enumerate(bounds)
                 )
                 g = m * n / (5 * (m + n))
                 orbit = _Orbit(r * r, (w * w - r * r - v * v) / 2, v * v, m + n, g)
                 return orbit.read(limit, bits, endpoints=endpoints)
-            except RefineError:
-                pass
         bits *= 2

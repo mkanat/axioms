@@ -48,7 +48,7 @@ class LocalExamples(Routed):
         for j, c in enumerate(self.menu.clauses):
             a, b, d = (literal(bits[abs(x) - 1], x > 0) for x in c)
             t, u = v.private[-2 * m + 2 * j :][:2]
-            self.conditional(v, (self.guard[i, j], -v.live, t))
+            self.conditional(v, (self.guard[(i, j)], -v.live, t))
             self.conditional(v, (-t, a, u))
             self.conditional(v, (-u, b, d))
         self.checks[i] = set(range(start, len(self.slots)))
@@ -77,17 +77,17 @@ class LocalExamples(Routed):
         """Include every path, even for absent clauses, to keep the slot set fixed."""
         out: set[int] = set()
         for j in range(len(self.menu.clauses)):
-            x = self.guard[i, j]
+            x = self.guard[(i, j)]
             while x in self.up:
                 y = self.up[x]
                 out.add(self.indices[row((-x, y))])
                 x = y
-            out.add(self.indices[literal(x, self.controls[x]),])
+            out.add(self.indices[(literal(x, self.controls[x]),)])
         return out
 
     def support(self, bits: int) -> set[int]:
         """Visit valid addresses and their neighbors, stopping at mismatched tags."""
-        out = {self.indices[self.start.enabled,], self.indices[self.start.live,]}
+        out = {self.indices[(self.start.enabled,)], self.indices[(self.start.live,)]}
         pending = {ROOT_NODE}
         while pending:
             more: set[int] = set()

@@ -1,5 +1,7 @@
 """Try both ordered list algorithms against known tables and full enumeration."""
 
+from __future__ import annotations
+
 from collections import defaultdict
 from collections.abc import Callable
 from itertools import pairwise, product

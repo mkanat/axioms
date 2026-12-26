@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import suppress
 from itertools import combinations_with_replacement, permutations, product
 from typing import TYPE_CHECKING
 
@@ -249,11 +250,9 @@ def check_resolution() -> None:
         start + b"R 2 1 2 0\n",
         b"I 1 -2 -1 0\n",
     ):
-        try:
+        with suppress(ValueError):
             resolution.replay(cnf, bad)
-        except ValueError:
-            continue
-        raise ArithmeticError(f"Accepted malformed proof {bad!r}")
+            raise ArithmeticError(f"Accepted malformed proof {bad!r}")
     for n in (1, 2, 4, 8):
         f = resolution.normalize(families.decoys(n).clauses)
         simple, narrow = resolution.saturate(f, width=2)

@@ -1,5 +1,7 @@
 """Exact finite checks for the smaller CLIQUE query bound."""
 
+from __future__ import annotations
+
 from collections.abc import Callable
 from itertools import combinations, product
 from math import isqrt

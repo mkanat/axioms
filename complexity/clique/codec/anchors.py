@@ -7,10 +7,11 @@ from dataclasses import dataclass
 from math import comb, factorial, perm
 from typing import TYPE_CHECKING
 
-from .digits import Digit, join, multiset, require, restore_multiset, split
+from .digits import join, multiset, require, restore_multiset, split
 from .matrix import bits, mirror, permute, unpack, upper
 
 if TYPE_CHECKING:
+    from .digits import Digit
     from .palette import Graph
 
 

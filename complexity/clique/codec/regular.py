@@ -6,12 +6,13 @@ from itertools import accumulate, chain
 from math import prod
 from typing import TYPE_CHECKING
 
-from .digits import Digit, join, require, split
+from .digits import join, require, split
 from .matrix import bits, frame, regions, unpack
 from .palette import BLOCKS, bad
 from .profiles import Book
 
 if TYPE_CHECKING:
+    from .digits import Digit
     from .palette import Graph, Histogram
     from .profiles import Profile, Row
 

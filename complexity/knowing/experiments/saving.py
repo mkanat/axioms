@@ -234,7 +234,7 @@ def from_cut(f: Program, cut: Program) -> Program:
             x = t.x.copy()
             x[i] = 0
             literals = [
-                1 if i == k else pairs[min(i, k), max(i, k)][j - 1] for k in range(n)
+                1 if i == k else pairs[(min(i, k), max(i, k))][j - 1] for k in range(n)
             ]
             u = t.substitute(f, x, literals, flip=(j % 2 == 0))
             layer = t.fold("&", [others[i][j - 1], u, t.substitute(cut, x, literals)])

@@ -160,7 +160,7 @@ class Routed:
             self.switches.add(x)
             self.slots.append((literal(x, self.controls[x]),))
         if len(leaves) == 1:
-            self.guard[leaves[0], j] = x
+            self.guard[(leaves[0], j)] = x
         else:
             mid = len(leaves) // 2
             self.tree(j, leaves[:mid], x)
@@ -225,7 +225,7 @@ class Routed:
         """Require every selected entry to be present and all its literals false."""
         choices = self.choices(i, v, len(self.menu.clauses))
         for j, (a, c) in enumerate(zip(choices, self.menu.clauses, strict=True)):
-            self.conditional(v, (self.guard[i, j], -a))
+            self.conditional(v, (self.guard[(i, j)], -a))
             for x in c:
                 self.conditional(v, (literal(v.bits[abs(x) - 1], x < 0), -a))
 

@@ -5,11 +5,13 @@ lie halfway between consecutive integer positions. Endpoints and ranges
 are indexed from zero. A range [i,j) uses the two cuts at i and j.
 """
 
+from __future__ import annotations
+
 from itertools import accumulate, pairwise, product
 
-Lengths = tuple[int, ...]
-Mask = tuple[int, ...]
-Runs = list[tuple[int, int]]
+type Lengths = tuple[int, ...]
+type Mask = tuple[int, ...]
+type Runs = list[tuple[int, int]]
 
 
 def require(condition: bool, message: str) -> None:  # ruff: ignore[boolean-type-hint-positional-argument] - assertion helper

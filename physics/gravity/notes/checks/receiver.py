@@ -11,12 +11,13 @@ Run the checks in track.md for examples and an independent integration.
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
 from fractions import Fraction
 from math import isqrt
 from typing import NamedTuple
 
-Compare = Callable[[int, Fraction, Fraction], int]
+type Compare = Callable[[int, Fraction, Fraction], int]
 
 
 class Change(NamedTuple):
@@ -332,10 +333,8 @@ def update(d: int, ask: Compare, *, minimum_bits: int = 1) -> Change:
     n = 1
     while True:
         if n >= minimum_bits:
-            try:
+            with suppress(_RefineError):
                 return _trial(d, ask, n, left=a <= 0, right=end > 0)
-            except _RefineError:
-                pass
         n *= 2
 
 

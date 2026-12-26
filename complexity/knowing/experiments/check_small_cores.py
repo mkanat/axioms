@@ -182,7 +182,7 @@ def capacity_test() -> None:
     """Check the short proofs on an instance with fewer leaf rows than words."""
     graph = Network(Code(2, 1), (1, 2, 4, 8, 16))
     menu = Formula(graph.p, signs().clauses)
-    leaves = 2 * len(graph.layer[graph.p, END, 0])
+    leaves = 2 * len(graph.layer[(graph.p, END, 0)])
     require(leaves < (1 << graph.p))
     full = Instance(graph, menu, ALL)
     require(not any(full.satisfies(x) for x in range(1 << graph.p)))

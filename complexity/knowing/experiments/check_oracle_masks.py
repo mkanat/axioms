@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
 # Each row is a bit mask of destinations.
-Graph = tuple[int, ...]
+type Graph = tuple[int, ...]
 LAST = 4
 DELAY = 5
 

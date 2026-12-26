@@ -217,7 +217,7 @@ class Prefix:
                 self.links[x] = ids[(i - 1) // 2]
                 self.settings[x] = enabled
             for p, y in zip(leaves, ids[len(leaves) - 1 :], strict=True):
-                self.ports[p, j] = y
+                self.ports[(p, j)] = y
 
     def fresh(self) -> int:
         """Allocate a private variable."""

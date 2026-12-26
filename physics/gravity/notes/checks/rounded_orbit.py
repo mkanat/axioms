@@ -5,6 +5,8 @@ run are also rounded as specified in the note. Run with no arguments for a
 short example or pass 64 640 6400 64000 for all four trials.
 """
 
+from __future__ import annotations
+
 import sys
 from math import atan2, ceil, frexp, ldexp, sqrt, tau
 

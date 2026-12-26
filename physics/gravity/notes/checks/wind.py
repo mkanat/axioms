@@ -4,13 +4,18 @@ Use only standard Python. Run with the path to the data directory as
 argument. See the source list in verification.md for file names and units.
 """
 
+from __future__ import annotations
+
 import sys
 from calendar import isleap
-from collections.abc import Iterator
 from hashlib import sha256
 from math import cos, pi, radians, sin
 from pathlib import Path
 from statistics import fmean
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 AU = 149_597_870_700
 AREA = 4 * pi * AU**2

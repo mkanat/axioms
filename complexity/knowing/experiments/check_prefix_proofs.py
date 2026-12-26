@@ -66,7 +66,7 @@ def check_matching() -> None:
                 equal(len(set(mate.values())), 2 * len(rest))
                 require(
                     all(
-                        mate[i, b] in children[i] - blocked
+                        mate[(i, b)] in children[i] - blocked
                         for i in rest
                         for b in range(2)
                     )

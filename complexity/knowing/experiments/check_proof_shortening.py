@@ -193,7 +193,7 @@ def failed_union() -> None:
         "Crowded fixture",
         len(sets),
         "words",
-        2 * len(g.layer[g.p, END, 0]),
+        2 * len(g.layer[(g.p, END, 0)]),
         "leaf rows, two satisfiable sets cover all",
         len(sets[0]),
         "inputs for word 0",
@@ -209,7 +209,9 @@ def separation_test() -> None:
         if x ^ y < y:
             continue
         dim = 4
-        widths = [len({code.table[w, s] for w in (0, x, y, x ^ y)}) for s in code.seeds]
+        widths = [
+            len({code.table[(w, s)] for w in (0, x, y, x ^ y)}) for s in code.seeds
+        ]
         total += 1
         require(all(m == dim or 2 * m <= dim for m in widths))
         if 7 * q * dim <= 8 * sum(widths):

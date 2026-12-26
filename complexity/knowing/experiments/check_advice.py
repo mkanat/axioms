@@ -1,5 +1,7 @@
 """Small exhaustive tests for Linear Advice from Membership Comparability."""
 
+from __future__ import annotations
+
 from itertools import combinations, product
 from math import comb
 

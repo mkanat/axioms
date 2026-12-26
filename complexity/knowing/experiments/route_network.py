@@ -74,7 +74,7 @@ class Network:
                     self.add_role((t, b, part), dummy=t == self.p)
         self.sites = tuple(y for y in range(len(self.cells)) if y not in self.dummy)
         self.arcs = {y: self.next_cells(self.cells[y]) for y in self.sites}
-        first = tuple(y for y in self.layer[0, END, 0] if not any(self.cells[y].tag))
+        first = tuple(y for y in self.layer[(0, END, 0)] if not any(self.cells[y].tag))
         self.arcs[ROOT_NODE] = ((None, heads(first)),)
 
     def add_role(self, role: Role, *, dummy: bool) -> None:
@@ -123,7 +123,7 @@ class Network:
             return ((None, heads(ids)),)
         if i < self.code.r:
             return ((None, heads(self.flip(c, i, (t, b, i + 1)))),)
-        delta = self.code.table[self.basis[t] * b, c.k]
+        delta = self.code.table[(self.basis[t] * b, c.k)]
         word = tuple(x ^ y for x, y in zip(c.tag, delta, strict=True))
         ids = tuple(self.ids[Cell((t + 1, IN, i), s, c.k, word)] for s in seeds)
         return ((b, heads(ids)),)

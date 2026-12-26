@@ -1,5 +1,19 @@
 # Repository Instructions
 
+## Python
+
+`pyproject.toml` and `uv.lock` pin the Python tools and dependencies. Most
+scripts need only the standard library and run with plain `python3` (3.12 or
+later). The `inference` dependency group provides PyTorch, and `gcd-search`
+provides Z3.
+
+```bash
+prek run ruff-check --all-files
+prek run ruff-format --all-files
+prek run pyrefly --all-files
+uv run --group inference python ai/inference/heuristic/batched_rank.py 100
+```
+
 ## Building LaTeX and PDF papers
 
 Markdown papers are the source of truth. This command generates `.tex`, `.pdf`

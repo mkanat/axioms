@@ -341,7 +341,7 @@ def _combined_links(parts: dict[str, str]) -> None:
     targets = {}
     for stem, body in parts.items():
         for label in re.findall(r"\\label\{([^}]+)\}", body):
-            targets[stem, label.replace(".", "")] = f"{stem}:{label}"
+            targets[(stem, label.replace(".", ""))] = f"{stem}:{label}"
         parts[stem] = body.replace(r"\label{", rf"\label{{{stem}:").replace(
             r"\hyperref[", rf"\hyperref[{stem}:"
         )

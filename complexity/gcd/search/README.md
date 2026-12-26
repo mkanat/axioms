@@ -39,8 +39,7 @@ headers also works with just make.
 
 ```sh
 cd complexity/gcd/search
-uv venv .venv
-uv pip install --python .venv/bin/python z3-solver==4.16.0.0
+uv sync --inexact --group gcd-search
 make -j2 check
 make check-lean
 ./build/gcd-search 4 --jobs 8 --run 5 9

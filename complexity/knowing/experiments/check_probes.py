@@ -1,5 +1,7 @@
 """Finite checks for A Binomial Bound for Sparse Oracles."""
 
+from __future__ import annotations
+
 from collections import Counter
 from functools import cache
 from itertools import product

@@ -1,5 +1,7 @@
 """Finite checks of the dimension bounds on sparse decision trees."""
 
+from __future__ import annotations
+
 from collections import Counter
 from functools import cache
 from itertools import combinations, permutations, starmap
@@ -161,7 +163,7 @@ def table(label: Label, nodes: dict[Path, int]) -> set[Address]:
 def program(nodes: dict[Path, int], desired: dict[Label, int]) -> dict[Path, Address]:
     """Choose one query at each internal node for the given truth table."""
     return {
-        p: (p, sum(1 << i for i in range(r) if sum(p) % 2 != desired[p, i]))
+        p: (p, sum(1 << i for i in range(r) if sum(p) % 2 != desired[(p, i)]))
         for p, r in nodes.items()
     }
 

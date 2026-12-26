@@ -1,13 +1,18 @@
 """Execute §15.5 with doubled integer coordinates and exact dyadic midpoints."""
 
+from __future__ import annotations
+
 from fractions import Fraction
 from itertools import product
 from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from complexity.partition.check_partition import Lengths
+
 if TYPE_CHECKING or __package__:
-    from complexity.partition.check_partition import Lengths, Line, groups, require
+    from complexity.partition.check_partition import Line, groups, require
 else:
-    from check_partition import Lengths, Line, groups, require
+    from check_partition import Line, groups, require
 
 
 STOCK = 11

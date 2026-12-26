@@ -5,6 +5,8 @@ the early ratio increases with the number of projections, so three suffices
 for all larger integers. No measured masses or waveforms enter this check.
 """
 
+from __future__ import annotations
+
 from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from functools import cache
@@ -22,7 +24,7 @@ MAX_SECONDS = 78
 START = GRID * 16 // 1000
 SPLIT = GRID * 29 // 1000
 STOP = GRID // 20
-Bounds = tuple[int, int]
+type Bounds = tuple[int, int]
 
 
 def root_floor(n: int, power: int) -> int:
@@ -149,11 +151,11 @@ def ratios(
                 lower, upper = height_range(a, b, m)
                 lo += lower * w1
                 hi += upper * w2
-            totals[octave, m] = lo, hi
+            totals[(octave, m)] = lo, hi
     result: dict[int, tuple[Fraction, Fraction]] = {}
     for m in orders:
-        lo, hi = totals[first, m]
-        later_low, later_high = totals[2 * first, m]
+        lo, hi = totals[(first, m)]
+        later_low, later_high = totals[(2 * first, m)]
         result[m] = Fraction(later_low, hi), Fraction(later_high, lo)
     return result
 

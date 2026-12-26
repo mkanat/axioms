@@ -58,26 +58,24 @@ repos:
       - id: ruff-check
         priority: 30
         name: ruff check
-        entry: ruff check --fix
-        language: python
-        additional_dependencies: ["ruff==0.17.6"]
+        entry: uv run --locked ruff check --fix
+        language: system
         types: [python]
 
       - id: ruff-format
         priority: 40
         name: ruff format
-        entry: ruff format
-        language: python
-        additional_dependencies: ["ruff==0.17.6"]
+        entry: uv run --locked ruff format
+        language: system
         types: [python]
 
       - id: pyrefly
         priority: 50
         name: pyrefly check
-        entry: pyrefly check --min-severity warn
-        language: python
-        additional_dependencies: ["pyrefly==1.5.1"]
-        types: [python]
+        # Checking batched_rank.py needs PyTorch from the inference group.
+        entry: uv run --locked --group inference pyrefly check --min-severity warn
+        language: system
+        files: (\.py|^pyproject\.toml|^uv\.lock)$
         pass_filenames: false
 
       - id: eslint-visual

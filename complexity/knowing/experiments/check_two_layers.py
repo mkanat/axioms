@@ -1,5 +1,7 @@
 """Finite checks for separate input and output costs of two-layer codes."""
 
+from __future__ import annotations
+
 from collections import Counter
 from itertools import combinations, product
 from math import isqrt
