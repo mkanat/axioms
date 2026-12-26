@@ -21,15 +21,10 @@ order of the two pairs of Entity indices.
 |        4 |       3,147 |         7.9056 |      5 |   10 |
 |        5 |  22,840,883 |        17.2590 |      9 |   24 |
 
-The strategy takes 24 questions on 114 five-Entity answer sets. We can guarantee
-23 with another strategy. First settle four Entities in at most ten questions,
-as verified by [the exact search](../notes/minimax.py). Insert E into each of
-the four sorted lists of three alternatives using at most two questions per
-list. Then sort the four alternatives for E in at most five questions. Pair them
-off, compare the larger members of the two pairs, then insert the remaining
-smaller member into the resulting chain of three. Handle ties by keeping equal
-members together. This gives $10 + 4 \times 2 + 5 = 23$. The exact optimum for
-five Entities is undetermined here.
+With alphabetical tie-breaking, 114 five-Entity answer sets take 24 questions.
+[Searching among equally ranked questions](tiebreak.md) brings the worst case
+down to 22. An [unrestricted search](bounds.md) guarantees 21. We don't yet know
+whether 20 suffice.
 
 For each row below run `python3 heuristic.py N --samples T --seed 42`, then
 repeat with `--levels 5`. The first model permutes distinct ranks uniformly. The

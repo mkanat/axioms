@@ -85,8 +85,9 @@ strict.py counts strict answer sheets exactly via inclusion-exclusion over
 sources. For n = 5, 542880 sheets imply at least 20 questions. Adding E to four
 sorted Entities costs at most eight to insert E into their four lists and five
 to sort E's list (two pairs, compare their larger elements, then insert the
-remaining smaller element into three positions). Thus 20 to 23, not an exact
-value.
+remaining smaller element into three positions). That gives a simple upper bound
+of 23. A [decision tree search](../heuristic/bounds.md) improves the upper bound
+to 21, leaving 20 or 21 as the exact optimum.
 
 ## Practical strategies
 

@@ -66,8 +66,8 @@ again.
 
 How good is that guess? With four Entities, we tried every valid combination of
 answers. Closest Rank always finished in ten questions or fewer, the best
-possible guarantee. With five Entities, it sometimes needed 24 questions,
-although another strategy can guarantee 23.
+possible guarantee. With five Entities, it sometimes needed 24 questions, while
+a [different strategy](bounds.md) guarantees 21.
 
 You can try [Closest Rank in Python](heuristic.py). The
 [incremental Python](incremental.py) and [C++](closest_rank.cpp) versions choose
@@ -159,3 +159,11 @@ can only answer one question at a time, that advantage disappears.
 These measurements describe one experiment. We haven't measured GPU performance.
 The [experiments and implementation notes](experiments.md) explain how to
 reproduce the results, including tests with ties.
+
+## Further questions about Closest Rank
+
+- [How close is it to optimal?](bounds.md)
+- [What if several questions look equally promising?](tiebreak.md)
+- [Which questions can we safely ask at the same time?](batch_closest.md)
+- [How much knowledge do we need to store?](memory.md)
+- [When does one answer tell us the most?](gains.md)
