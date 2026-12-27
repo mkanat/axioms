@@ -1,5 +1,7 @@
 # How close is Closest Rank to optimal?
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 **For five Entities, Closest Rank needs three or four extra questions in the
 worst case.** We narrowed the optimum from 20–23 to 20–21.
 

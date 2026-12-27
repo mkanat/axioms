@@ -1,5 +1,7 @@
 # When is an answer most valuable?
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 Suppose an answer settles three other Similarity questions. Call its gain three.
 We count only questions about individual Entities, and we count each question
 once, when it first becomes answerable.

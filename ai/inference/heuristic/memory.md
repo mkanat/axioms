@@ -1,5 +1,7 @@
 # How much knowledge do we need to store?
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 If we know $AB < BC$ and $BC < AC$, we can always recover $AB < AC$. Storing
 that third fact saves time. Forgetting it costs us no inference power.
 

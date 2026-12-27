@@ -1,5 +1,7 @@
 # Testing algorithms for Similarity questions
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 These are the measurements and implementation details for
 [Choosing Which Similarity Questions to Ask](README.md). Run the commands from
 `ai/inference/heuristic/`. The input generator knows the Ordering. Each strategy

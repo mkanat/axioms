@@ -1,5 +1,7 @@
 # Breaking ties in Closest Rank
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 **Five Entities can always be settled in 22 questions.** We can keep choosing a
 question with the smallest score gap. All we have to change is how we choose
 between questions with the same gap.

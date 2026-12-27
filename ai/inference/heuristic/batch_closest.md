@@ -1,5 +1,7 @@
 # How many Closest Rank questions can we ask at once?
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 On the same 100 Entities as the [strategy guide](README.md), we settled all
 485,100 questions in **14 rounds**. We asked about 6% more questions than
 sequential Closest Rank.

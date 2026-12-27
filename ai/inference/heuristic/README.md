@@ -1,5 +1,7 @@
 # Choosing Which Similarity Questions to Ask
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 Given $n$ Entities, we want to answer every Similarity question about three
 distinct Entities. We can choose which questions to ask, but we don't control
 the answers. How much can we infer without asking?

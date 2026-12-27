@@ -1,5 +1,7 @@
 # Four individual Entities, Part II working notes
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 The central question is how much more we need to know to force all twelve
 answers. Exclude Collection questions. Allow arbitrary finite Euclidean
 dimension. Reversing the two alternatives gives the same question.
