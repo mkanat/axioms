@@ -60,3 +60,21 @@ alone.
 5. **[What does it cost to reduce the number of rounds?](tradeoff.md)** Placing
    one difference in a sorted list gives a case where we can calculate the
    entire tradeoff exactly.
+
+## How should we choose the next batch?
+
+The best choice depends on what we pay for asking a question, waiting for a
+round and computing the next batch. Four experiments separate those costs.
+
+- [Pricing a round](cost_policy.md) finds the exact worst-case tradeoff for
+  three and four Entities, even when the strategy can adjust its round budget as
+  answers arrive.
+- [Matching differences](adaptive_batch.md) gives each difference one
+  opportunity per round. On random inputs it often saved questions, but some
+  structured inputs favored larger batches.
+- [Choosing references from partial rankings](multipivot.md) uses what we know
+  about Alice's position on Bob's list to decide whether to use Bob as a
+  reference on Alice's list. It also tests when to use two references.
+- [Finishing in one batch](last_round.md) gives a test for when we can safely
+  ask everything that's left. It guarantees that the combined cost of questions
+  and waiting won't increase. The test itself takes computation.
