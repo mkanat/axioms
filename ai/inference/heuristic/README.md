@@ -6,11 +6,15 @@ Given $n$ Entities, we want to answer every Similarity question about three
 distinct Entities. We can choose which questions to ask, but we don't control
 the answers. How much can we infer without asking?
 
-We start with three algorithms. **Sorting with reuse** keeps memory use low.
-**Parallel three-way quicksort** lets us ask many questions in one round.
-**Closest Rank** spends more computation choosing each question in an effort to
-ask fewer of them. [Choosing an algorithm](#which-would-you-use) depends on how
-we obtain the answers and what each one costs.
+We can [sort each list](#sorting-individual-lists),
+[split lists around pivots](#partitioning-around-pivots), or
+[choose questions across all lists](#choosing-questions-across-lists). Each
+approach works with comparison answers alone. If we already have numerical
+differences or features that determine them, we can also
+[compute ranks directly](#ranking-from-numerical-data).
+
+[Which would you use?](#which-would-you-use) compares the methods by questions,
+rounds, memory and measured running time.
 
 ## The problem
 
@@ -32,12 +36,18 @@ With 100 Entities, that's **485,100 questions**. We can answer them all even if
 we never learn how $AB$ compares to $CD$. Those differences have no Entity in
 common, so we can't ask about them directly.
 
+We count ranks from zero. An Entity's rank is the number of others strictly
+ahead of it on the list. For example, if Bob and Carol tie for first and David
+comes next, their ranks are 0, 0 and 2.
+
 Throughout the examples we'll compare people's senses of humor. If Alice's sense
 of humor is more like Bob's than Carol's, and more like Carol's than David's, we
 have $AB < AC < AD$. Transitivity gives us $AB < AD$ for free. The algorithms
 differ in how they arrange for inferences like this to happen.
 
-## 1. Sorting with reuse
+## Sorting individual lists
+
+### Merge sort with reuse
 
 Sort one Entity's list at a time. Before asking a question, see if two completed
 lists give us the answer.
@@ -70,14 +80,46 @@ positions. Checking two finished lists takes constant time. The entire algorithm
 uses $O(n^2)$ storage in words and at most $O(n^2\log n)$ questions and
 operations, counting each answer as one operation.
 
-## 2. Parallel three-way quicksort
+### Bitonic sorting
+
+We can decide in advance which **positions** to compare. The answers determine
+which Entities occupy those positions at the next step. A GPU can follow the
+same schedule on every list.
+
+1. Skip lists with fewer than two members. Pad each remaining list to a power of
+   two $L$ with entries that come after every real member. Keep each Entity's
+   identity with its entry.
+2. Start with blocks of width two. Sort the first block in increasing order of
+   difference, the second in decreasing order, and so on, alternating
+   directions.
+3. Double the width. Within each new block, compare the first entry of the first
+   half with the first entry of the second half, the second with the second, and
+   so on. Exchange each pair if necessary to put the smaller difference first in
+   ascending blocks and the larger first in descending blocks. Alternate block
+   directions as in step 2.
+4. Repeat those comparisons within each half, then each quarter, down to pairs,
+   keeping the direction of the whole block. Repeat from step 3 until one
+   ascending block covers the list. If $L=2$, step 2 already finished the sort.
+5. Discard the padding. Compare neighbors to find where each tie group starts.
+   Give everyone in the group the rank of its first member.
+
+For four entries, compare positions 1 and 2 in ascending order and 3 and 4 in
+descending order. Then compare 1 with 3 and 2 with 4, both ascending. Finally
+compare 1 with 2 and 3 with 4, both ascending.
+
+With $L=2^d$, the [GPU implementation](gpu.wgsl) uses $1+2+\cdots+d$ parallel
+comparison layers to sort, plus one to identify ties.
+
+## Partitioning around pivots
+
+### Parallel three-way quicksort
 
 Work on every Entity's list simultaneously. A round consists of all the
 questions we can send together before waiting for answers.
 
 1. Start each list with all the other Entities in one unsorted group.
 2. In every unfinished group of at least two members, choose a member at random
-   as the reference.
+   as the reference, also called the pivot.
 3. For each other member of that group, ask whether it or the reference is more
    similar to the Entity whose list we're sorting. Send the questions for all
    groups on all lists in one batch.
@@ -87,8 +129,8 @@ questions we can send together before waiting for answers.
 5. The middle group is finished. Repeat from step 2 for the outer groups that
    still have at least two members. Stop when no such groups remain.
 
-**Example.** On Alice's list, choose Carol as the reference. In the first round,
-compare each of the other five people to Carol.
+**Example.** On Alice's list, choose Carol as the reference, also called the
+pivot. In the first round, compare each of the other five people to Carol.
 
 ![On Alice's list, Bob and Frank come before Carol, Eve ties Carol, and David and Grace come after Carol. The second round puts Bob before Frank and David before Grace.](figures/parallel.svg)
 
@@ -107,7 +149,58 @@ Each split finishes at least one rank along every branch. In a CPU test with
 1,000 Entities and five possible difference sizes, five rounds and 2,467,862
 questions settled all 498,501,000 comparisons.
 
-## 3. Closest Rank
+### Multi-pivot quicksort
+
+Two pivots can finish two ranks in one round. Here's how to change the
+single-pivot procedure for a group of $m$ members.
+
+1. Choose two distinct pivots. Compare them to each other once and compare each
+   remaining member to both. Send all $2m-3$ questions together.
+2. If the pivots tie, use the usual three groups. Otherwise put the earlier
+   pivot first and divide the list into five groups. Members can come before the
+   first pivot, tie it, fall between the pivots, tie the second, or come after
+   it. Include each pivot in its own tie group.
+3. Finish the tie groups. Repeat on the remaining groups of size two or more.
+
+**When to switch.** A second pivot costs extra questions in large groups. One
+[strategy we tested](multipivot.md) starts with one pivot per group and switches
+to two once at most a quarter of the original $n(n-1)$ entries remain in
+unfinished groups.
+
+**How to choose pivots.** To guess where Bob belongs on Alice's list, find the
+range of positions Alice currently occupies on Bob's list. Use its midpoint as
+Bob's estimated position. For one pivot, choose the member whose estimate is
+nearest the middle of the group. For two, aim for the one-third and two-thirds
+marks in turn, choosing distinct members. Choose randomly in the first round and
+break ties randomly.
+
+A guess can guide the choice of pivot. To skip a question we need evidence. We
+can use the same $AB \le BC \le AC$ check as in merge sort even on unfinished
+lists. Different groups are already ordered. Members of the same group are known
+to tie only once that group is finished.
+
+### Vectorized hybrid quicksort
+
+On a CPU, we can partition large groups and count ranks directly in small ones.
+The [CPU implementation](cpu.md) works on sixteen entries at a time.
+
+1. Divide the lists among threads. For each list, start with one group and an
+   offset of zero. The offset counts everyone ahead of the group.
+2. If the group has at most sixteen members, compare each member with the whole
+   group in parallel using vector instructions. Add the number of strictly
+   smaller differences to the offset to get that member's rank. This finishes
+   the group.
+3. Otherwise choose a pivot and compare blocks of sixteen entries to it,
+   ignoring unused lanes in the last block. Partition the group as in three-way
+   quicksort.
+4. If $s$ members precede the pivot and $e$ tie with it, including the pivot,
+   give all $e$ members rank $\text{offset}+s$. Repeat from step 2 on each
+   nonempty outer group. Keep the offset for the earlier group and increase it
+   by $s+e$ for the later one.
+
+## Choosing questions across lists
+
+### Closest Rank
 
 Keep track of everything the answers imply about the differences. Estimate each
 difference's position in the overall ordering and compare two whose estimated
@@ -164,6 +257,110 @@ paths in each direction. That takes $O(n^4)$ bits. The
 [incremental Python](incremental.py) and [C++](closest_rank.cpp) versions choose
 the same questions while updating only the lists affected by each answer.
 
+### Asking Closest Rank questions in parallel
+
+Parallel quicksort groups questions around a common reference. We can also build
+a batch from questions with small score gaps. The difficulty is that one answer
+might make another question in the batch unnecessary.
+
+There is a simple test. **Temporarily assume that every question chosen for the
+batch has an equal answer.** A tie adds arrows in both directions, so every path
+the real answers might produce is present in this temporary graph.
+
+1. Copy the current graph. On each Entity's list, keep one representative of
+   each known tie group and sort by decreasing score. Take the open comparisons
+   between neighbors as candidates. Order them across all lists by increasing
+   score gap, breaking ties alphabetically.
+2. Take each candidate in turn. If the copy already settles it, skip it.
+   Otherwise add it to the batch and record a tie in the copy.
+3. When the batch is full or the candidates run out, discard the copy. Ask all
+   selected questions together and record the real answers in the original
+   graph. Repeat until every list is settled.
+
+Every accepted question is still open whatever the earlier answers in the batch
+turn out to be. Conversely, if the test rejects a question, the earlier answers
+could really have all been ties. In that case the question would be redundant.
+This gives an exact test for whether every combination of answers in the batch
+is possible under our ordering assumptions.
+
+### Adaptive matching
+
+Suppose we choose to compare $AB$ with $AC$. The answer may change the score of
+$AC$ enough that we no longer want to compare it with $AD$ next.
+[Adaptive matching](adaptive_batch.md) gives us a chance to reconsider.
+
+1. Start each round with the same ordered candidates and temporary graph as in
+   batched Closest Rank. Mark every group of known equal differences unused. A
+   difference with no known ties forms a group by itself.
+2. Skip a candidate if either group has already been used this round or if the
+   temporary graph already settles the question.
+3. Otherwise accept it, mark both groups used and add a tie in the temporary
+   graph. Use the groups known at the start of the round for marking.
+4. When the candidates run out or the batch is full, discard the copy, ask the
+   batch and update the real graph. Recompute scores and repeat until every list
+   is settled.
+
+With $c$ groups we can ask at most $\lfloor c/2\rfloor$ questions per round. The
+same Entity can appear many times. For instance, with no known ties, $AB$ versus
+$AC$ and $AD$ versus $AE$ can go in the same batch.
+
+### Trading computation for memory
+
+We can preserve every Closest Rank choice while storing only the arrows from
+direct answers. For each difference, follow paths forward and backward, compute
+its score, and check open comparisons against previously scored differences.
+Then discard the two sets of reachable vertices.
+
+The [compact prototype](compact.py) stores the direct answers in one table per
+Entity. This takes $O(n^3)$ bits. For 1,000 Entities the two directions of the
+graph would occupy about 250 MB packed, compared with 62 GB for the full
+reachability tables. Repeated graph searches make this version slower.
+
+For arbitrary partial knowledge, cubic storage in bits is sometimes necessary.
+Color every difference red or blue independently with equal probability. On
+average half the questions compare different colors. Fix a coloring with at
+least that many. Choose any subset of those questions and answer each with red
+smaller than blue. No path has two steps, so no omitted answer is forced. With
+$Q$ questions we have at least $2^{Q/2}$ distinguishable states.
+
+Once all lists are finished, we need only $O(n^2\log n)$ bits to store their
+rankings. Whether we can use that little memory throughout a run depends on
+which partial states the algorithm visits. The [storage analysis](memory.md)
+explains that distinction.
+
+## Ranking from numerical data
+
+### Direct ranking from scores
+
+Suppose we have a numerical difference for each pair. If larger scores mean
+greater Similarity, reverse the order below.
+
+1. For each Entity, take its row of differences and omit the Entity itself.
+2. Sort the remaining entries from smallest to largest, keeping their
+   identities.
+3. Give every member of each tie group the position of its first entry.
+
+For a small range of integer differences, we can skip sorting. Count how many
+entries have each value. Starting at zero, visit the values in increasing order.
+Record the running total as the rank for that value, then add its count. Look up
+each member's rank by its value.
+
+### Ranking binary features
+
+Suppose each Entity has 128 yes-or-no properties, and Similarity depends on how
+many agree. We can compute every difference in either of two ways.
+
+- **Packed bits.** Store each Entity's answers in two 64-bit words. For each
+  pair, apply exclusive OR to corresponding words. Count the set bits in both
+  results and add the counts.
+- **Matrix multiplication.** Make a matrix $X$ with one row per Entity, using
+  $+1$ for yes and $-1$ for no. Compute $G=XX^\top$. Each agreement contributes
+  $+1$ and each disagreement $-1$, so the difference is $(128-G_{AB})/2$ for
+  Entities $A$ and $B$.
+
+Both methods give integer differences from 0 to 128. Use the counting procedure
+above with 129 possible values, again omitting each Entity from its own row.
+
 ## Which would you use?
 
 How do we get an answer? A person might take several seconds to provide one. A
@@ -171,15 +368,17 @@ remote service might answer a thousand questions in the same time as one. A
 processor can sometimes compare sixteen pairs in a single instruction. That
 changes which algorithm we should use.
 
-| What matters most?                                         | Where to start                                                   |
-| ---------------------------------------------------------- | ---------------------------------------------------------------- |
-| Few questions, with enough memory to track every inference | Closest Rank with [matching](adaptive_batch.md)                  |
-| Few questions on large lists, or a worst-case guarantee    | [Merge sort with reuse](local_sort.py)                           |
-| Few trips to a service that answers whole batches          | [Parallel quicksort with one or two pivots](multipivot.md)       |
-| Fast local comparisons on a CPU                            | [Vectorized three-way partitioning with a direct finish](cpu.md) |
-| GPU comparisons with mostly distinct differences           | [Bitonic sorting](gpu.md)                                        |
-| GPU comparisons with many ties                             | [Three-way partitioning](gpu.md)                                 |
-| Numerical scores or features already available             | [Rank the scores directly](bf16.md)                              |
+| What matters most?                                    | Where to start                                                                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Few questions, with memory to track every inference   | [Adaptive matching](#adaptive-matching)                                                                       |
+| Choosing one question at a time using every inference | [Closest Rank](#closest-rank)                                                                                 |
+| Few rounds while tracking every inference             | [Batched Closest Rank](#asking-closest-rank-questions-in-parallel)                                            |
+| Limited memory or a worst-case question guarantee     | [Merge sort with reuse](#merge-sort-with-reuse)                                                               |
+| Few trips to a service that answers whole batches     | [Parallel quicksort](#parallel-three-way-quicksort), possibly [adding a second pivot](#multi-pivot-quicksort) |
+| Fast local comparisons on a CPU                       | [Vectorized hybrid quicksort](#vectorized-hybrid-quicksort)                                                   |
+| GPU comparisons with mostly distinct differences      | [Bitonic sorting](#bitonic-sorting)                                                                           |
+| GPU comparisons with many ties                        | [Parallel three-way quicksort](#parallel-three-way-quicksort)                                                 |
+| Numerical differences or binary features available    | [Direct ranking](#direct-ranking-from-scores) or [ranking binary features](#ranking-binary-features)          |
 
 ### When we have to ask for answers
 
@@ -222,14 +421,17 @@ if a round costs less than two thirds of a question and one round if it costs
 more. If we already know $AB=BC$, the choice is between three rounds and one,
 and the threshold rises to the cost of one question.
 
-**When questions are expensive**, try matching. After choosing a question for
-the current batch, wait for its answer before reusing either difference or any
-difference known to equal it. Also
-[check the batch for redundant questions](#asking-closest-rank-questions-in-parallel).
-This gives us a chance to update a difference's score before using it again.
-Matching asked fewer questions than sequential Closest Rank on 39 of 40 random
-inputs with 30 Entities. On an input ordered by label, uncapped batching asked
-just 958 questions to matching's 2,340. Test on inputs like yours.
+**How large a batch?** On the 100-Entity input from the table, the
+[batching prototype](batch_closest.md) with a limit of 1,024 questions per batch
+asked 41,376 questions in 44 rounds. Removing the limit reduced that to 14
+rounds at the cost of 1,474 extra questions. The
+[C++ implementation](closest_rank.cpp) makes the same choices as the Python
+prototype.
+
+**When questions are expensive**, try matching. Matching asked fewer questions
+than sequential Closest Rank on 39 of 40 random inputs with 30 Entities. On an
+input ordered by label, uncapped batching asked just 958 questions to matching's
+2,340. Test on inputs like yours.
 
 **Check memory before choosing matching.** At 1,024 Entities the two tables of
 known comparisons and the temporary copy used to plan a batch take about 137 GB
@@ -237,19 +439,12 @@ together. If that's too much, use merge sort with reuse. It needs only the
 finished lists and space to sort the current list. It also guarantees
 $O(n^2\log n)$ questions even if the answers are particularly unhelpful.
 
-**When waiting is expensive**, try choosing two references in each unfinished
-group. Compare them to each other and everyone else to both. One round can then
-finish two ranks. On 500 Entities with distinct differences we got a useful
-compromise by starting with one reference and switching to two when only a
-quarter of the entries remained unfinished. We estimated where Bob would rank on
-Alice's list from Alice's position on Bob's unfinished list. Using this estimate
-to choose central references helped us split groups more evenly. We still used
-actual comparisons to determine the answers.
-
-Together, guided selection and the late switch saved 4.8% of questions and 26.5%
-of rounds compared with one random reference. With only five difference sizes, a
-single random reference and the $BC$ inference from the merge algorithm used the
-fewest questions in the [pivot experiments](multipivot.md).
+**When waiting is expensive**, try guided pivots and a late switch to two
+pivots. On 500 Entities with distinct differences, this combination saved 4.8%
+of questions and 26.5% of rounds compared with one random reference. With only
+five difference sizes, a single random reference and the $BC$ inference from the
+merge algorithm used the fewest questions in the
+[pivot experiments](multipivot.md).
 
 **Near the end**, there's a useful shortcut. Suppose we plan to ask five
 questions now and can prove we'll still need another round. If we could finish
@@ -267,18 +462,13 @@ differences. The algorithms could copy and compare entries. We timed the work
 from those tables to the complete rankings, including ties. The cost of
 calculating the differences is outside these measurements.
 
-**On this CPU**, start with one thread per physical core and divide the lists
-between threads. Compare sixteen entries at a time with a pivot using AVX-512.
-Once a group fits in sixteen lanes, directly count how many members precede each
-member. This repeats some comparisons but avoids splitting small groups again.
-For 1,024 Entities with distinct differences, this more than halved the time
-compared with partitioning all the way down.
+**On this CPU**, start with the vectorized hybrid and one thread per physical
+core. For 1,024 Entities with distinct differences, finishing small groups by
+counting more than halved the time compared with partitioning all the way down.
 
-**On this GPU**, the best method depended on how often the answers were ties.
-For distinct differences, a bitonic sorting network worked best. Each layer
-compares pairs of positions on every list in parallel, exchanging entries that
-are out of order. For five difference sizes, pivoting usually won because a
-single pivot can finish a large group of ties.
+**On this GPU**, [bitonic sorting](gpu.md) worked best for distinct differences.
+For five difference sizes, pivoting usually won because a single pivot can
+finish a large group of ties.
 
 Why would we choose a sorting network when it asks more questions? With 2,048
 Entities and distinct differences, the network made 142 million comparisons in
@@ -307,23 +497,13 @@ on the CPU cut the hybrid's time from 4.10 ms to 0.27 ms.
 
 ### When we already have numerical information
 
-If we have the scores themselves, sort each row directly. When scores come from
-a small set of integers, count the entries at each value and sum the counts of
-smaller values to obtain ranks.
-
-For example, suppose each Entity has 128 yes-or-no properties and Similarity
-depends on how many agree. Pack those properties into two 64-bit words and count
-differing bits with exclusive OR and population count. There are only 129
-possible distances. On eight CPU cores this took 0.56 ms for all 2,048 Entities,
-including packing and ranking.
-
-We also encoded each property as $+1$ or $-1$ and computed all the dot products
-with one matrix multiplication. On the same eight cores, the
-[BF16 experiment](bf16.md) took 0.46 ms for the multiplication alone. Including
-conversion and ranking brought that implementation to **8.47 ms**. The packed
-version was faster for the complete task. Both gave exact answers for these
-equally weighted binary properties. With real-valued features, rounding to BF16
-can turn distinct scores into ties.
+For 2,048 Entities with 128 equally weighted binary properties, the packed
+version took 0.56 ms on eight CPU cores, including packing and ranking. On the
+same eight cores, the [BF16 experiment](bf16.md) took 0.46 ms for the
+multiplication alone. Including conversion and ranking brought that
+implementation to **8.47 ms**. The packed version was faster for the complete
+task. Both gave exact answers for these equally weighted binary properties. With
+real-valued features, rounding to BF16 can turn distinct scores into ties.
 
 ## How few questions could any algorithm ask?
 
@@ -503,70 +683,6 @@ minimum question count for every $n$ remains open here.
 The [research notes on adaptivity](adaptivity.md) include the
 [four-Entity calculation and proof of the round bounds](frontier.md) and show
 how the tradeoff changes when we already know some answers.
-
-## Can we reduce the cost of choosing questions?
-
-### Asking Closest Rank questions in parallel
-
-Parallel quicksort groups questions around a common reference. We can also build
-a batch from questions with small score gaps. The difficulty is that one answer
-might make another question in the batch unnecessary.
-
-There is a simple test. **Temporarily assume that every question chosen for the
-batch has an equal answer.** A tie adds arrows in both directions, so every path
-the real answers might produce is present in this temporary graph.
-
-1. Copy the current graph. On each Entity's list, keep one representative of
-   each known tie group and sort by score. Take the open comparisons between
-   neighbors as candidates. Order them across all lists by increasing score gap.
-2. Take each candidate in turn. If the copy already settles it, skip it.
-   Otherwise add it to the batch and record a tie in the copy.
-3. When the batch is full or the candidates run out, discard the copy. Ask all
-   selected questions together and record the real answers in the original
-   graph. Repeat until every list is settled.
-
-Every accepted question is still open whatever the earlier answers in the batch
-turn out to be. Conversely, if the test rejects a question, the earlier answers
-could really have all been ties. In that case the question would be redundant.
-This gives an exact test for whether every combination of answers in the batch
-is possible under our ordering assumptions.
-
-On the same 100-Entity input, the [batching prototype](batch_closest.md) gave us
-the following tradeoff.
-
-| Maximum batch size | Questions asked | Rounds |
-| -----------------: | --------------: | -----: |
-|                  1 |          40,368 | 40,368 |
-|              1,024 |          41,376 |     44 |
-|          Unlimited |          42,850 |     14 |
-
-The last run used about 6% more questions than sequential Closest Rank. The
-[C++ implementation](closest_rank.cpp) makes the same choices as the Python
-prototype, with much less time spent preparing the batches.
-
-### Trading computation for memory
-
-We can preserve every Closest Rank choice while storing only the arrows from
-direct answers. For each difference, follow paths forward and backward, compute
-its score, and check open comparisons against previously scored differences.
-Then discard the two sets of reachable vertices.
-
-The [compact prototype](compact.py) stores the direct answers in one table per
-Entity. This takes $O(n^3)$ bits. For 1,000 Entities the two directions of the
-graph would occupy about 250 MB packed, compared with 62 GB for the full
-reachability tables. Repeated graph searches make this version slower.
-
-For arbitrary partial knowledge, cubic storage in bits is sometimes necessary.
-Color every difference red or blue independently with equal probability. On
-average half the questions compare different colors. Fix a coloring with at
-least that many. Choose any subset of those questions and answer each with red
-smaller than blue. No path has two steps, so no omitted answer is forced. With
-$Q$ questions we have at least $2^{Q/2}$ distinguishable states.
-
-Once all lists are finished, we need only $O(n^2\log n)$ bits to store their
-rankings. Whether we can use that little memory throughout a run depends on
-which partial states the algorithm visits. The [storage analysis](memory.md)
-explains that distinction.
 
 ## Conclusion
 
