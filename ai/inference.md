@@ -314,7 +314,7 @@ This then forces the statement: "a dog is more like a cat than a human."
 Here, one can start to see how an AI might use this Similarity system to infer
 information that it does not know.
 
-## Part II: Four Entities
+## Part II: Similarity on Four or More Entities
 
 What happens when you have more than three Entities?
 
@@ -691,6 +691,46 @@ $$
 regardless of what the Similarity relationships in a universe actually are, the
 proportion of knowledge necessary to describe them approaches zero as the number
 of Entities increases.
+
+### Discovering a Particular Answer
+
+What if we don't want to force every answer in the universe, we just want to
+provide enough information to force _one_ Similarity question?
+
+If we control the answers, then it requires just two answers, regardless of the
+size of the universe---basically our original rules about three entities.
+
+If we don't control the answers, we run into a problem: the question we are
+trying to force _could_ be a question whose answer we must supply in order to
+fully describe the universe. (That is, the answer might not _be_ inferrable in
+that universe---it might be required to infer other things, instead.)
+
+This gives us two types of Similarity answers for a universe:
+
+- **Necessary**: Its answer cannot be inferred even if we know every other
+  answer.
+- **Inferrable**: Its answer can be forced by some combination of other answers.
+
+#### The General Rule of Forcing Particular Answers
+
+In general, the rule would be:
+
+**General Rule of Forcing Particular Answers**: The minimum number of Similarity
+answers required to force a particular answer is the length of the shortest
+chain of inference connecting the two differences we are asking about.
+
+For example, suppose we want to know whether $AB < AC$. If we know:
+
+$AB < BC < AC$
+
+then we only needed two answers to force the answer we wanted. However, suppose
+the shortest available chain was:
+
+$AB < BD < CD < AC$
+
+Then we would need three answers.
+
+If no such chain exists, then the answer is Necessary.
 
 ### Orderings vs Similarity
 
