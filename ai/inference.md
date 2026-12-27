@@ -26,6 +26,9 @@ We also sometimes say that B "favors" A if it is more similar to A than to C.
 
 ## Part I: Inferring Similarity Between Three Entities
 
+We will start off talking about the simplest rules of inference: what you can
+know when you have just three Entities.
+
 ### A First Example
 
 Let's take the axioms from
@@ -310,3 +313,407 @@ This then forces the statement: "a dog is more like a cat than a human."
 
 Here, one can start to see how an AI might use this Similarity system to infer
 information that it does not know.
+
+## Part II: Four Entities
+
+What happens when you have more than three Entities?
+
+### The Math of Four Entities
+
+Now we have four entities: A, B, C, and D. Some basic math about those:
+
+- There are 12 total Similarity questions you can ask between four entities.
+- Before applying our axioms, there are $3^{12}$ (531,441) possible combinations
+  of those Similarity questions.
+- After applying our axioms, there are only 3,147 valid combinations.
+- This allows for 4,683 potential Orderings of differences in the universe.
+
+Let's say I know the answer to just one Similarity question. In this case, let's
+say it's $A \mathrel{-} B \mathrel{-} C$, like we started off with when
+analyzing three entities. That leaves us with:
+
+- 11 remaining Similarity questions
+- 453 possible combinations of answers to those 11 questions after applying our
+  axioms
+- 541 possible Orderings of differences
+
+Okay. What if I know two? Let's say I also know $A \mathrel{-} D \mathrel{-} C$.
+Then there are:
+
+- 10 remaining Similarity questions
+- 59 possible combinations of answers to those 10 questions (obeying our axioms)
+- 75 possible Orderings of differences
+
+These numbers keep getting smaller and smaller. However, there's an important
+thing to understand: they get smaller in different ways depending on _what_
+knowledge we have. I happened to pick the two relationships that narrow down the
+choices the fastest. If I had started with something like
+$A \leftarrow B \mathrel{-} C$ I would have had a lot more options to choose
+from for the remaining relationships.
+
+So things get a lot more complex with four Entities. Let's start to see what
+rules we _can_ figure out about four Entities.
+
+### Minimum Knowledge With Four Entities
+
+So, the first question we want to ask is: how much do we have to know before we
+know everything? We can think of this in two ways:
+
+1. How many Similarity questions have to be answered before we can force _every_
+   answer?
+2. How many Similarity questions have to be answered in order to give us one
+   _particular_ answer?
+
+### Forcing Every Answer
+
+Let's start off with the first one: forcing every answer. However, remember
+something from the section above: different starting knowledge reduces our
+possibilities in different ways. If we start with
+$A \leftarrow B \mathrel{-} C$, we actually might need to answer _more_
+Similarity questions about the universe than if we started with
+$A \mathrel{-} B \mathrel{-} C$.
+
+It turns out there are two different questions you can ask here:
+
+1. **We Control the Answers**: What is the fewest additional decisions that
+   _could_ force every answer, if we get to choose every answer along the way?
+   Like what is the shortest _possible_ path to having a universe with forced
+   answers?
+2. **We Don't Control The Answers**: What is the smallest set of additional
+   questions we must be prepared to ask to _guarantee_ that we know everything?
+   Like assume we can't control the answers---what's the maximum number of
+   questions we might _have_ to ask to force all the other answers in the
+   universe?
+
+### We Control the Answers
+
+I'll just give you the headline up front: it is impossible to completely
+determine the twelve individual Similarity relationships among four Entities
+with fewer than five decisions.
+
+Why five? Because four Entities have six differences ($AB$, $AC$, $AD$, $BC$,
+$BD$, and $CD$), and every Similarity decision connects two of those
+differences. It takes at least five such connections to connect all six
+differences.
+
+This continues to be the rule as you have more and more entities. The general
+rule is:
+
+**Law of Minimum Decisions**: The minimum number of decisions required to force
+every Similarity answer in a universe is exactly one less than the number of
+differences in that universe.
+
+Here's what that looks like as you climb up the number of entities:
+
+| Entities | Differences | Similarity questions | Minimum decisions |
+| -------: | ----------: | -------------------: | ----------------: |
+|        2 |           1 |                    0 |                 0 |
+|        3 |           3 |                    3 |                 2 |
+|        4 |           6 |                   12 |                 5 |
+|        5 |          10 |                   30 |                 9 |
+|        6 |          15 |                   60 |                14 |
+|        7 |          21 |                  105 |                20 |
+|        8 |          28 |                  168 |                27 |
+|       10 |          45 |                  360 |                44 |
+|      100 |       4,950 |              485,100 |             4,949 |
+
+Look at the table. Did you notice anything?
+
+**Law of Increasing Inference**: As the number of Entities increases, the
+proportion of knowledge we have to explicitly provide can approach zero.
+
+It can also be phrased: As the number of Entities in a universe increases, the
+proportion of all individual Similarity relationships that can be inferred from
+a minimum set of decisions approaches 100%.
+
+The mathematics is particularly elegant.
+
+For $n$ Entities, the proportion of answers we must explicitly provide in the
+best case is:
+
+$$
+\frac{\frac{n(n-1)}{2}-1}{\frac{n(n-1)(n-2)}{2}}
+= \frac{n+1}{n(n-1)}
+$$
+
+### We Don't Control the Answers
+
+Well, that all seems very convenient, but all of that is just about the case
+where we control the answers. In a real universe, things just _have_ Similarity
+relationships, we don't get to choose them.
+
+I'll once again give you the headline up front, for four entities: we can always
+determine all twelve Similarity relationships by asking at most **ten
+questions**, provided we choose our questions intelligently.
+
+In general there's a range of how many questions we might need to ask. Here's an
+example table that demonstrates this.
+
+|                                                                                Starting knowledge | Fewest additional decisions we could need | Maximum additional questions we must be prepared to ask |
+| ------------------------------------------------------------------------------------------------: | :---------------------------------------- | :------------------------------------------------------ |
+|                                                                                           Nothing | 5                                         | 10                                                      |
+|                                                                   $A \mathrel{-} B \mathrel{-} C$ | 4                                         | 7                                                       |
+|                                                                    $A \leftarrow B \mathrel{-} C$ | 4                                         | 9                                                       |
+|                                  $A \mathrel{-} B \mathrel{-} C$, $A \mathrel{-} D \mathrel{-} C$ | 3                                         | 5                                                       |
+| $A \mathrel{-} B \mathrel{-} C$, $A \mathrel{-} D \mathrel{-} C$, $B \mathrel{-} A \mathrel{-} D$ | 2                                         | 2                                                       |
+
+The next interesting fact is: _which_ question we ask matters quite a bit.
+
+Suppose we already know $A \leftarrow B \mathrel{-} C$. That leaves us with
+1,347 possible combinations of Similarity answers. We can guarantee completion
+with nine additional questions.
+
+Now consider two possible next questions:
+
+| Question                     | Possible answers | Maximum questions still needed afterward |
+| ---------------------------- | ---------------- | ---------------------------------------: |
+| Is A more similar to B or C? | B / Equal / C    |                                8 / 6 / 7 |
+| Is A more similar to B or D? | B / Equal / D    |                                9 / 6 / 7 |
+
+So, two weird facts there:
+
+1. There's a chance that asking that second question won't reduce the required
+   knowledge at all.
+2. Sometimes the answers reduce the required knowledge even more.
+
+That's a particularly interesting result for AI. Some questions are more useful
+than others, even when none of their answers are already known.
+
+### The Upper Bound for Necessary Questions
+
+Our axiom of Transitivity starts to give us insight into the maximum number of
+questions we could have to ask, for any number of Entities.
+
+Suppose we have 100 Entities. Pick one Entity, A. There are 99 other Entities
+that A can compare itself to, which could require 4,851 possible Similarity
+questions. But we don't have to ask all of those: we just have to sort the other
+99 Entities in order of their Similarity to A, allowing ties. Transitivity gives
+us every remaining answer. We just have to ask enough Similarity questions to
+establish the ordering of every difference involving A.
+
+For example, suppose we know:
+
+- $B \leftarrow A \mathrel{-} C$
+- $C \leftarrow A \mathrel{-} D$
+
+That gives us $AB < AC < AD$, which forces $B \leftarrow A \mathrel{-} D$ by
+Transitivity.
+
+We can then repeat that for every other Entity.
+
+| Entities | Total questions | At most this many questions needed | At least this much inferred |
+| -------: | --------------: | ---------------------------------: | --------------------------: |
+|       10 |             360 |                                210 |                      41.67% |
+|      100 |         485,100 |                             56,600 |                      88.33% |
+|    1,000 |     498,501,000 |                          8,967,000 |                      98.20% |
+
+So this gives us our _worst case_ of how many questions we have to ask to force
+every Similarity answer in the universe.
+
+It seems that the Law of Increasing Inference applies _even when we have no
+control over the answers_.
+
+The math here is actually quite simple.
+
+#### 1. How many questions are there?
+
+For $n$ Entities, each Entity can compare itself to every pair of the other
+$n-1$ Entities.
+
+That gives us:
+
+$$
+\frac{n(n-1)(n-2)}{2}
+$$
+
+total Similarity questions.
+
+#### 2. How many questions do we have to ask?
+
+By Transitivity, we only need to sort the other $n-1$ Entities by their
+Similarity to each Entity.
+
+A standard merge sort can sort $n-1$ items using at most
+$(n-1)\lceil\log_2(n-1)\rceil$ comparisons.
+
+Since we have to do this for all $n$ Entities, we need at most
+$n(n-1)\lceil\log_2(n-1)\rceil$ Similarity questions.
+
+#### 3. What proportion of questions must we ask?
+
+Divide the second expression by the first:
+
+$$
+\frac{n(n-1)\lceil\log_2(n-1)\rceil}
+{\frac{n(n-1)(n-2)}{2}}
+$$
+
+Which simplifies to:
+
+$$
+\frac{2\lceil\log_2(n-1)\rceil}{n-2}
+$$
+
+As $n$ increases, this approaches zero.
+
+|  Entities | Maximum proportion explicitly asked | Minimum proportion inferred |
+| --------: | ----------------------------------: | --------------------------: |
+|        10 |                                100% |                          0% |
+|       100 |                              14.29% |                      85.71% |
+|     1,000 |                              2.004% |                     97.996% |
+|    10,000 |                             0.2801% |                    99.7199% |
+|   100,000 |                             0.0340% |                    99.9660% |
+| 1,000,000 |                             0.0040% |                    99.9960% |
+
+### Our Two Equations so Far
+
+So now we have a lower bound and an upper bound for the Law of Increasing
+Inference:
+
+| Situation                    | Proportion of questions explicitly answered                                  |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| We control the answers       | $\displaystyle\frac{n+1}{n(n-1)}$ (exact minimum)                            |
+| We don't control the answers | $\displaystyle\frac{2\lceil\log_2(n-1)\rceil}{n-2}$ (guaranteed upper bound) |
+
+In fact, the general law is this:
+
+Let $Q(n)$ be the minimum number of questions we must be prepared to ask to
+guarantee complete knowledge of all individual Similarity relationships among
+$n$ Entities.
+
+Then:
+
+$$
+\boxed{Q(n) = \Theta(n^2 \log n)}
+$$
+
+And we can get more precise than that for different situations:
+
+| Situation                            | Growth of necessary decisions |
+| ------------------------------------ | ----------------------------- |
+| We control the answers               | $\Theta(n^2)$                 |
+| We don't control the answers         | $\Theta(n^2 \log n)$          |
+| Total available Similarity knowledge | $\Theta(n^3)$                 |
+
+Therefore, the proportion of knowledge we must explicitly acquire grows as
+follows:
+
+| Situation                    | Proportion explicitly acquired |
+| ---------------------------- | ------------------------------ |
+| We control the answers       | $\Theta(\frac{1}{n})$          |
+| We don't control the answers | $\Theta(\frac{\log n}{n})$     |
+
+### The Optimal Strategy for Inference
+
+Here's the exact recursive formula you can use to derive the above bounds:
+
+Let K represent everything we currently know.
+
+If every Similarity answer is already forced, then $Q(K)=0$.
+
+Otherwise, $Q(K)=1+\min_q\max_a Q(K\cup\{q=a\})$.
+
+In plain English:
+
+1. Consider each question whose answer we don't know.
+2. Consider every possible answer to that question.
+3. Determine how many additional questions would be required in each case.
+4. Assume we receive the least helpful answer.
+5. Choose the question whose least helpful answer leaves us with the least work.
+
+This gives us the exact optimal strategy, including when we start with
+particular knowledge.
+
+### The Efficient Strategy for Inference
+
+The problem with the recursive formula above is that _calculating_ the strategy
+becomes computationally expensive as the universe grows. There are alternative
+heuristic approaches in
+[Choosing Which Similarity Questions to Ask](inference/heuristic/README.md).
+
+You can read that paper to see the full algorithms. One particularly interesting
+outcome from that research is that we can put an upper bound on how many other
+Similarity questions can be settled by answering one question. In a universe of
+$n$ Entities, one new answer can force at most
+
+$$
+n\left\lfloor\frac{(n-1)^2}{4}\right\rfloor - 1
+$$
+
+_other_ Similarity answers. We subtract one because we supplied the first answer
+ourselves.
+
+### The Full Law of Minimum Decisions
+
+We can also slightly expand our Law of Minimum Decisions now that we have
+established all of the above facts.
+
+Let $M(U)$ be the minimum number of Similarity decisions necessary to completely
+describe a particular universe $U$ containing $n$ Entities.
+
+For $n \geq 4$:
+
+$$
+\boxed{\frac{n(n-1)}{2}-1 \leq M(U) \leq n(n-2)}
+$$
+
+Both bounds are attainable.
+
+The lower bound is our existing Law of Minimum Decisions.
+
+The upper bound follows because each Entity has $n-1$ other Entities ranked by
+Similarity. To describe that ranking, we only need to specify the $n-2$
+relationships between consecutive members of the ranking. Transitivity gives us
+everything else. Repeat that for all $n$ Entities.
+
+Here's some sample values showing the minimum and maximum decisions that would
+be _necessary_ to force all answers in the universe:
+
+| Entities | Minimum | Maximum |
+| -------: | ------: | ------: |
+|        4 |       5 |       8 |
+|        5 |       9 |      15 |
+|       10 |      44 |      80 |
+|      100 |   4,949 |   9,800 |
+|    1,000 | 499,499 | 998,000 |
+
+What's particularly interesting is that no universe requires even twice as many
+decisions to describe as the simplest possible universe of the same size.
+
+This also gives us a stronger formulation of the Law of Increasing Inference.
+Since
+
+$$
+\frac{n(n-2)}{\frac{n(n-1)(n-2)}{2}}
+=\frac{2}{n-1},
+$$
+
+regardless of what the Similarity relationships in a universe actually are, the
+proportion of knowledge necessary to describe them approaches zero as the number
+of Entities increases.
+
+### Orderings vs Similarity
+
+You may have noticed something odd in the above math. Once you have four
+entities in the universe, the number of available Orderings and the number of
+possible combinations of Similarity questions are not the same. That didn't
+happen at three entities---there were 13 valid combinations of Similarity
+answers and 13 valid Orderings that could result.
+
+To understand this, let's look at an example where we know all 12 Similarity
+answers but still don't know the Ordering of differences in the universe.
+
+- A's answers: $B \mathrel{-} A \rightarrow C$, $B \mathrel{-} A \mathrel{-} D$,
+  $C \leftarrow A \mathrel{-} D$
+- B's answers: $A \mathrel{-} B \mathrel{-} C$, $A \mathrel{-} B \rightarrow D$,
+  $C \mathrel{-} B \rightarrow D$
+- C's answers: $A \leftarrow C \mathrel{-} B$, $A \leftarrow C \mathrel{-} D$,
+  $B \mathrel{-} C \mathrel{-} D$
+- D's answers: $A \mathrel{-} D \rightarrow B$, $A \mathrel{-} D \mathrel{-} C$,
+  $B \leftarrow D \mathrel{-} C$
+
+Interestingly, knowing that, there are still multiple possible Orderings:
+
+- $AC < BD < AB = BC = AD = CD$
+- $AC = BD < AB = BC = AD = CD$
+- $BD < AC < AB = BC = AD = CD$
