@@ -171,14 +171,15 @@ remote service might answer a thousand questions in the same time as one. A
 processor can sometimes compare sixteen pairs in a single instruction. That
 changes which algorithm we should use.
 
-| What matters most?                                         | Where to start                                                         |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Few questions, with enough memory to track every inference | Closest Rank with [matching](adaptive_batch.md)                        |
-| Few questions on large lists, or a worst-case guarantee    | [Merge sort with reuse](local_sort.py)                                 |
-| Few trips to a service that answers whole batches          | [Parallel quicksort with one or two pivots](multipivot.md)             |
-| Fast local comparisons on a CPU                            | [Vectorized three-way partitioning with a direct finish](cpu.md)       |
-| Fast local comparisons on a GPU                            | [Bitonic sorting or three-way partitioning](gpu.md), depending on ties |
-| Numerical scores or features already available             | [Rank the scores directly](bf16.md)                                    |
+| What matters most?                                         | Where to start                                                   |
+| ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| Few questions, with enough memory to track every inference | Closest Rank with [matching](adaptive_batch.md)                  |
+| Few questions on large lists, or a worst-case guarantee    | [Merge sort with reuse](local_sort.py)                           |
+| Few trips to a service that answers whole batches          | [Parallel quicksort with one or two pivots](multipivot.md)       |
+| Fast local comparisons on a CPU                            | [Vectorized three-way partitioning with a direct finish](cpu.md) |
+| GPU comparisons with mostly distinct differences           | [Bitonic sorting](gpu.md)                                        |
+| GPU comparisons with many ties                             | [Three-way partitioning](gpu.md)                                 |
+| Numerical scores or features already available             | [Rank the scores directly](bf16.md)                              |
 
 ### When we have to ask for answers
 
@@ -230,6 +231,12 @@ Matching asked fewer questions than sequential Closest Rank on 39 of 40 random
 inputs with 30 Entities. On an input ordered by label, uncapped batching asked
 just 958 questions to matching's 2,340. Test on inputs like yours.
 
+**Check memory before choosing matching.** At 1,024 Entities the two tables of
+known comparisons and the temporary copy used to plan a batch take about 137 GB
+together. If that's too much, use merge sort with reuse. It needs only the
+finished lists and space to sort the current list. It also guarantees
+$O(n^2\log n)$ questions even if the answers are particularly unhelpful.
+
 **When waiting is expensive**, try choosing two references in each unfinished
 group. Compare them to each other and everyone else to both. One round can then
 finish two ranks. On 500 Entities with distinct differences we got a useful
@@ -255,8 +262,10 @@ whether to use it.
 ### When the machine can answer locally
 
 We ran [matched CPU and GPU tests](hardware.md) on a Ryzen 9 9950X and its
-integrated Radeon GPU. Each algorithm could compare two entries in a list
-locally. We measured the time to produce all the rankings, including ties.
+integrated Radeon GPU. Both devices used the same tables of simulated
+differences. The algorithms could copy and compare entries. We timed the work
+from those tables to the complete rankings, including ties. The cost of
+calculating the differences is outside these measurements.
 
 **On this CPU**, start with one thread per physical core and divide the lists
 between threads. Compare sixteen entries at a time with a pivot using AVX-512.
@@ -270,6 +279,16 @@ For distinct differences, a bitonic sorting network worked best. Each layer
 compares pairs of positions on every list in parallel, exchanging entries that
 are out of order. For five difference sizes, pivoting usually won because a
 single pivot can finish a large group of ties.
+
+Why would we choose a sorting network when it asks more questions? With 2,048
+Entities and distinct differences, the network made 142 million comparisons in
+67 rounds. Partitioning made 52 million in 33 rounds. Yet the network took **21
+ms versus 40 ms**. The network gives the GPU regular work, and all 67 rounds run
+in a single dispatch. The computer doesn't have to send a new batch to the GPU
+after every round.
+
+Here are the median times for the CPU hybrid and the faster GPU method for each
+input model. The GPU times include returning the rankings to the CPU.
 
 | 2,048 Entities        | CPU, one core | CPU, 16 cores | Integrated GPU, including transfers |
 | --------------------- | ------------: | ------------: | ----------------------------------: |
@@ -296,9 +315,15 @@ For example, suppose each Entity has 128 yes-or-no properties and Similarity
 depends on how many agree. Pack those properties into two 64-bit words and count
 differing bits with exclusive OR and population count. There are only 129
 possible distances. On eight CPU cores this took 0.56 ms for all 2,048 Entities,
-including packing and ranking. The [BF16 experiment](bf16.md) shows why timing
-the matrix multiplication alone can be misleading. These shortcuts require
-access to the numerical data.
+including packing and ranking.
+
+We also encoded each property as $+1$ or $-1$ and computed all the dot products
+with one matrix multiplication. On the same eight cores, the
+[BF16 experiment](bf16.md) took 0.46 ms for the multiplication alone. Including
+conversion and ranking brought that implementation to **8.47 ms**. The packed
+version was faster for the complete task. Both gave exact answers for these
+equally weighted binary properties. With real-valued features, rounding to BF16
+can turn distinct scores into ties.
 
 ## How few questions could any algorithm ask?
 
