@@ -51,6 +51,10 @@ tell us who still needs to be compared. In Closest Rank they change the scores
 we use to choose the next pair. Even in bitonic sorting, where the schedule of
 positions is fixed, earlier answers determine who occupies those positions.
 
+Several algorithms let us spend extra questions to save a round of waiting.
+We'll write $\lambda$ for the price of a round in units of one question. If
+waiting for a batch costs as much as asking ten questions, $\lambda=10$.
+
 ## Sorting individual lists
 
 ### Merge sort with reuse
@@ -185,6 +189,32 @@ can use the same $AB \le BC \le AC$ check as in merge sort even on unfinished
 lists. Different groups are already ordered. Members of the same group are known
 to tie only once that group is finished.
 
+### Adaptive quicksort
+
+Suppose one group of ten is holding up every list. One pivot takes nine
+questions. Asking all 45 pairs would finish the job for 36 extra questions. Is
+another round of waiting worth that much?
+
+Before each round, add up the following counts across **all** unfinished groups.
+We pay for one round trip whatever the number of groups.
+
+| Choice             | Questions for a group of size $m$ |
+| ------------------ | --------------------------------: |
+| One pivot          |                             $m-1$ |
+| Two pivots         |                            $2m-3$ |
+| Compare every pair |                        $m(m-1)/2$ |
+
+1. Set the budget to the total for one pivot plus $\lambda$.
+2. If comparing every pair fits the budget and the batch fits in memory, do that
+   and stop. Within each group, rank each member by counting how many others
+   strictly precede it.
+3. Otherwise use two pivots per group if that total fits the budget, or one if
+   it doesn't. Partition the groups and repeat with the new counts.
+
+The [prototype](pivot_policy.md) uses guided pivots and limits the final batch
+to $n(n-1)$ questions. This rule can spend extra questions without saving a
+round. For example, if all ten members tie, one pivot would have finished too.
+
 ### Vectorized hybrid quicksort
 
 On a CPU, we can partition large groups and count ranks directly in small ones.
@@ -310,6 +340,24 @@ With $c$ groups we can ask at most $\lfloor c/2\rfloor$ questions per round. The
 same Entity can appear many times. For instance, with no known ties, $AB$ versus
 $AC$ and $AD$ versus $AE$ can go in the same batch.
 
+### Switching to larger batches
+
+As fewer differences need comparisons, matching can leave us waiting a whole
+round for a handful of answers. We can relax the restriction on reusing a
+difference while keeping everything we've inferred.
+
+1. Start with matching. Before sending each batch, count its questions.
+2. If the count is at most $m/8+4\lambda$, where $m=\binom{n}{2}$ is the
+   original number of differences, rebuild this batch using
+   [batched Closest Rank](#asking-closest-rank-questions-in-parallel) with no
+   size limit. Keep using that method for the remaining rounds.
+3. In either case, keep the temporary tie test. Send the batch, record the
+   answers and continue until every list is settled.
+
+The [threshold is experimental](switching.md). At 30 Entities and a round price
+of 25 questions, we switch when the matching contains 154 questions or fewer. A
+higher price makes us switch sooner.
+
 ### Trading computation for memory
 
 We can preserve every Closest Rank choice while storing only the arrows from
@@ -374,17 +422,18 @@ remote service might answer a thousand questions in the same time as one. A
 processor can sometimes compare sixteen pairs in a single instruction. That
 changes which algorithm we should use.
 
-| What matters most?                                    | Where to start                                                                                                |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Few questions, with memory to track every inference   | [Adaptive matching](#adaptive-matching)                                                                       |
-| Choosing one question at a time using every inference | [Closest Rank](#closest-rank)                                                                                 |
-| Few rounds while tracking every inference             | [Batched Closest Rank](#asking-closest-rank-questions-in-parallel)                                            |
-| Limited memory or a worst-case question guarantee     | [Merge sort with reuse](#merge-sort-with-reuse)                                                               |
-| Few trips to a service that answers whole batches     | [Parallel quicksort](#parallel-three-way-quicksort), possibly [adding a second pivot](#multi-pivot-quicksort) |
-| Fast local comparisons on a CPU                       | [Vectorized hybrid quicksort](#vectorized-hybrid-quicksort)                                                   |
-| GPU comparisons with mostly distinct differences      | [Bitonic sorting](#bitonic-sorting)                                                                           |
-| GPU comparisons with many ties                        | [Parallel three-way quicksort](#parallel-three-way-quicksort)                                                 |
-| Numerical differences or binary features available    | [Direct ranking](#direct-ranking-from-scores) or [ranking binary features](#ranking-binary-features)          |
+| What matters most?                                            | Where to start                                                                                                                          |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Few questions, with memory to track every inference           | [Adaptive matching](#adaptive-matching)                                                                                                 |
+| Choosing one question at a time using every inference         | [Closest Rank](#closest-rank)                                                                                                           |
+| Balancing questions and rounds while tracking every inference | [Start with matching and switch to larger batches](#switching-to-larger-batches)                                                        |
+| Few rounds while tracking every inference                     | [Batched Closest Rank](#asking-closest-rank-questions-in-parallel)                                                                      |
+| Limited memory or a worst-case question guarantee             | [Merge sort with reuse](#merge-sort-with-reuse)                                                                                         |
+| Few trips to a service that answers whole batches             | [Adaptive quicksort](#adaptive-quicksort) for mostly distinct differences, [one pivot](#parallel-three-way-quicksort) for frequent ties |
+| Fast local comparisons on a CPU                               | [Vectorized hybrid quicksort](#vectorized-hybrid-quicksort)                                                                             |
+| GPU comparisons with mostly distinct differences              | [Bitonic sorting](#bitonic-sorting)                                                                                                     |
+| GPU comparisons with many ties                                | [Parallel three-way quicksort](#parallel-three-way-quicksort)                                                                           |
+| Numerical differences or binary features available            | [Direct ranking](#direct-ranking-from-scores) or [ranking binary features](#ranking-binary-features)                                    |
 
 ### When we have to ask for answers
 
@@ -439,26 +488,65 @@ than sequential Closest Rank on 39 of 40 random inputs with 30 Entities. On an
 input ordered by label, uncapped batching asked just 958 questions to matching's
 2,340. Test on inputs like yours.
 
+**When both questions and rounds are expensive**, try switching to larger
+batches. At $\lambda=25$, switching beat both matching and uncapped batching on
+[38 of 40 random inputs](switching.md) with 30 Entities. All three methods used
+the same final batch test. On an input ordered by label, switching cost 2,718
+units against 1,149 for uncapped batching. These comparisons count questions and
+waiting, excluding planning time.
+
 **Check memory before choosing matching.** At 1,024 Entities the two tables of
 known comparisons and the temporary copy used to plan a batch take about 137 GB
 together. If that's too much, use merge sort with reuse. It needs only the
 finished lists and space to sort the current list. It also guarantees
 $O(n^2\log n)$ questions even if the answers are particularly unhelpful.
 
-**When waiting is expensive**, try guided pivots and a late switch to two
-pivots. On 500 Entities with distinct differences, this combination saved 4.8%
-of questions and 26.5% of rounds compared with one random reference. With only
-five difference sizes, a single random reference and the $BC$ inference from the
-merge algorithm used the fewest questions in the
-[pivot experiments](multipivot.md).
+**When waiting is expensive**, try adaptive quicksort. With 500 Entities,
+distinct differences and $\lambda=100{,}000$, one guided pivot per group took
+23.9 rounds on average. Giving it the option to finish by comparing every
+remaining pair cut that to 13 rounds. Allowing a second pivot brought it to 12.
+Together the changes reduced mean cost $Q+\lambda R$ by 24%.
 
-**Near the end**, there's a useful shortcut. Suppose we plan to ask five
-questions now and can prove we'll still need another round. If we could finish
-by asking eight now, the choice is between eight questions in one round and at
-least six in two. If a round costs as much as two questions, we can safely
-finish now. The [final batch test](last_round.md) explains how to check this
-before receiving the answers. Include the time to run the check when deciding
-whether to use it.
+With five difference sizes, a single pivot already finished in at most five
+rounds. The [simpler switch to two pivots](#multi-pivot-quicksort) when a
+quarter of entries remained was slightly cheaper than adaptive quicksort at that
+price. The [experiment](pivot_policy.md) excludes planning time.
+
+### When can we safely finish in one round?
+
+Suppose we plan to ask five questions. Even with the most helpful answers, two
+independent groups of questions will each need at least one more answer. We
+could instead ask eight questions now and finish. If a round costs as much as
+one question, continuing costs at least $5+2+2=9$ units. Finishing now costs
+exactly $8+1=9$.
+
+Here's how to check for that opportunity when we track every inference.
+
+1. Count the $p$ questions needed to finish now. Combine differences known to
+   tie. Count one question per pair of groups whose order is unknown and whose
+   members we can compare directly.
+2. Find independent parts of the problem. Start with the arrows for known
+   comparisons and add arrows both ways for every open question. Groups that can
+   reach each other form a **strongly connected component**. No future answer
+   outside a component can help settle a question inside it, since a path cannot
+   leave the component and return.
+3. In a separate copy of our actual knowledge, temporarily give all $b$ proposed
+   questions equal answers. Count how many of the components from step 2 still
+   contain an open question. Call this count $h$.
+
+A tie adds arrows both ways, so any question still open in this copy will remain
+open after the real answers. If $h>0$, continuing takes at least $b+h$ questions
+and two rounds. **Finish now if**
+
+$$
+h>0 \quad\text{and}\quad p\le b+h+\lambda.
+$$
+
+The [guarantee](switch_bounds.md) is relative to sending the proposed batch. It
+assumes the final batch fits in one round and excludes the time to run the test.
+If counting components is expensive, the [simpler test](last_round.md) uses
+$h=1$ as a lower bound whenever any question stays open after the temporary
+ties.
 
 ### When the machine can answer locally
 
