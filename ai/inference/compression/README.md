@@ -1,21 +1,84 @@
 # Can Similarity inference eliminate neural network weights?
 
-[Inference from Similarity](../../inference.md) asks which answers follow from a
-given set of Similarity judgments. To apply that result to a neural network we
-need to identify the Entities, state what each judgment means in the network,
-and show why a forced judgment lets us omit a particular parameter.
+[Inference from Similarity](../../inference.md) tells us which judgments follow
+from other judgments. Can a smaller set of weights give all the same answers? We
+tested this on Pythia-70M, two SmolLM2 models and GPT-2.
 
-We use three checks throughout this investigation.
+**It works for specified sets of token comparisons.** We can even recover some
+original weights exactly if we supply enough other information. We found no
+general way to shrink a language model while guaranteeing all of its behavior.
 
-1. Which judgments were supplied? A deduction must follow from those judgments
-   in every consistent completion. The hidden answer cannot serve as a premise.
-2. What must the network return? A comparison, a numerical score and a
-   probability distribution have different requirements.
-3. What information remains? Count the identities of the questions, the supplied
-   answers and any numerical facts or other assumptions needed to execute the
-   replacement.
+## Which answer can we infer?
 
-[The ranking experiment](semantic/) examines a service whose outputs are
-themselves comparisons. [The counting example](limits/) checks whether having a
-vanishing fraction of necessary comparisons guarantees a corresponding reduction
-in independent weight bits.
+Suppose the three Entities are bank, lender and shore. In Pythia-70M, lender
+favors bank over shore, and shore favors bank over lender. Those answers leave
+bank's own choice open. Ask about saving money and bank favors lender. Ask about
+flowing water and it favors shore.
+
+In the first context we can infer lender's answer. In the second we can infer
+shore's. The two contexts retrieve precisely the same input row for bank.
+[The experiment](senses/triple.md) shows the two proofs and finds a minimum of
+two retained bank input weights for this particular set of restricted judgments.
+[The word sense tests](senses/) look at a different question. Can individual
+coordinates distinguish uses of the same token in context?
+
+[The shortest proof](tokens/particular.md) of any inferrable answer in a
+complete universe of $n$ Entities needs at most $n-1$ other answers. We prove
+the bound is tight, check every three- and four-Entity universe and measure
+proof lengths on actual token tables. This is a limit on the length of a proof
+once found. It leaves open how many questions we must ask to discover the proof.
+
+## What does a token's answer mean?
+
+| Observation                                                         | What we found                                                                                                                                                                                                      |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [An input vector is closer to one token than another](tokens/)      | For 15 tokens, 160 to 167 measured judgments determine all 1,365. Embeddings trained from these judgments in seven or eight dimensions reproduce every answer.                                                     |
+| [One occurrence of a word is nearer to another occurrence](senses/) | Withholding all answers at one occurrence at a time, 333 of 576 comparisons followed from the other anchors. All matched the geometry and 320 matched the intended word sense.                                     |
+| [A token attends more strongly to another token](attention/)        | In one Pythia head, 297 judgments imply all 1,220 stable choices. Other heads gave contradictions.                                                                                                                 |
+| [The model chooses between proposed next tokens](judgments/)        | SmolLM2-135M matched 154 of 172 predictions in both display orders. On [another 15 words](judgments/replication.md) it matched 152 of 166. Only 99 of these predictions held across both wordings and both orders. |
+
+An [evidence CSV](tokens/evidence/) lists the minimum premises for one geometric
+task. The [prompt CSVs](judgments/replication.md) record the model's actual
+choices under specified prompts. We compare logits before sampling. A changed
+winner by itself tells us nothing about which answer is better.
+
+## When is it safe to leave weights out?
+
+We used three checks throughout.
+
+1. **Which premises remain?** A forced answer must hold in every consistent
+   completion. Several individually inferrable answers can depend on one
+   another. Test the proposed omissions together.
+2. **What must the network return?** A small layer can answer the
+   [specified distance comparisons](tokens/#learning-from-the-judgments-alone)
+   directly. But [one reflection](witness/) preserves all input and output token
+   distances while changing Pythia's unrestricted next token from ` dog` to
+   ` car`. No amount of deduction from those distances alone can distinguish the
+   two states.
+3. **What information remains?** In [the recovery experiment](recovery/) we
+   removed 15 complete input rows, then used known reference vectors, geometric
+   judgments and the binary16 grid to prove all 7,680 missing weights. The
+   restored input table matched byte for byte. The stored judgments cost more
+   than the missing rows.
+
+[The identification argument](identification/) separates the order of
+differences from their numerical values. [The counting example](limits/) shows
+why a vanishing fraction of necessary judgments need not give a corresponding
+reduction in weight bits. [The ranking experiment](semantic/) tests a task where
+the desired output itself consists entirely of comparisons.
+
+## Try a deduction
+
+From the repository root, this command reads Pythia's saved token premises,
+shows a proof and fits a small table. It needs no original checkpoint.
+
+```sh
+uv run --locked --group inference python -m ai.inference.compression.tokens.learn ai/inference/compression/tokens/evidence/pythia.csv --ask cat dog car
+```
+
+Each experiment links to its code, input requirements and reproduction commands.
+The unit tests also run without downloading model weights.
+
+```sh
+uv run --locked --group inference python -m unittest $(find ai/inference/compression -name 'test_*.py' | sort)
+```

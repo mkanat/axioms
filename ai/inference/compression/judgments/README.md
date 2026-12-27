@@ -116,6 +116,14 @@ uses only stable answers.
 None of the three models' stable answers admits a single global ordering. The
 experiment concerns these words, prompts and constrained outputs only.
 
+## Will the prediction survive a paraphrase?
+
+We [repeated the experiment](replication.md) with 15 new words and a second
+prompt. For the original 15 words, 41 of 290 Pythia predictions held across both
+wordings and both display orders. For the fresh words it was 20 of 257. The
+other models also had failures. The test uses the same premises for both
+wordings and never filters on the target answer.
+
 ## Reproduction
 
 [Prompt version 1](ask.py) uses the following text, with the three words

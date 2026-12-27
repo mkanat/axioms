@@ -5,11 +5,14 @@
 from __future__ import annotations
 
 import unittest
+from collections import Counter
+from functools import reduce
 from graphlib import CycleError
 from itertools import combinations, product
 
 from ai.inference.compression.tokens.basis import Fact, neighbors, reduce_facts
-from ai.inference.notes.questions import questions
+from ai.inference.compression.tokens.particular import alternative, distribution, graph
+from ai.inference.notes.questions import differences, questions
 
 
 def _sheets(n: int) -> dict[tuple[int, ...], tuple[int, ...]]:
@@ -38,6 +41,57 @@ def _can_identify(masks: list[int], budget: int) -> bool:
 class TestBasis(unittest.TestCase):
     """Test logical consequences independently of the reduction algorithm."""
 
+    def test_one_question(self) -> None:
+        """Count other answers needed without using paths or a proposed basis."""
+        for n in (3, 4):
+            sheets = _sheets(n)
+            masks: Counter[tuple[int, int]] = Counter()
+            for index, sheet in enumerate(sheets):
+                for q, answer in enumerate(sheet):
+                    masks[(q, answer)] |= 1 << index
+            zero_necessary = 0
+            pairs = questions(n)
+            for sheet, values in sheets.items():
+                predictions: Counter[int] = Counter()
+                edges = graph(n, values)
+                for target, a in enumerate(sheet):
+                    wrong = ((1 << len(sheets)) - 1) ^ masks[(target, a)]
+                    other = [masks[(q, x)] for q, x in enumerate(sheet) if q != target]
+                    i, j = pairs[target]
+                    forward = alternative(edges, i, j)
+                    reverse = alternative(edges, j, i)
+                    if reduce(int.__and__, other, wrong):
+                        self.assertFalse(forward or reverse)
+                        predictions[0] += 1
+                        continue
+                    self.assertEqual(bool(forward), a <= 0)
+                    self.assertEqual(bool(reverse), a >= 0)
+                    for k in range(1, len(other) + 1):
+                        if any(
+                            not reduce(int.__and__, subset, wrong)
+                            for subset in combinations(other, k)
+                        ):
+                            self.assertEqual(len(forward or reverse) - 1, k)
+                            predictions[k] += 1
+                            break
+                actual, _ = distribution(n, values)
+                self.assertEqual(actual, predictions)
+                zero_necessary += predictions[0] == 0
+            self.assertEqual(zero_necessary, 1 if n == 3 else 57)
+
+    def test_tight_cycle(self) -> None:
+        """For every tested size a particular target takes n-1 other answers."""
+        for n in range(3, 17):
+            pairs = differences(n)
+            cycle = [pairs.index((i, i + 1)) for i in range(n - 1)] + [
+                pairs.index((0, n - 1))
+            ]
+            values = [i + n for i in range(len(pairs))]
+            for rank, index in enumerate(cycle):
+                values[index] = rank
+            result = alternative(graph(n, values), cycle[0], cycle[-1])
+            self.assertEqual(result, cycle)
+
     def test_all_sheets(self) -> None:
         """Check sufficiency and rule out every smaller set of premises."""
         for n, count in [(3, 13), (4, 3147)]:
@@ -49,11 +103,11 @@ class TestBasis(unittest.TestCase):
             for index, sheet in enumerate(sheets):
                 for q, answer in enumerate(sheet):
                     masks[(q, answer)] = masks.get((q, answer), 0) | (1 << index)
-            sizes = set()
+            sizes: Counter[int] = Counter()
             for sheet, d in sheets.items():
                 small = reduce_facts(n, neighbors(n, d))
                 k = len(small.facts)
-                sizes.add(k)
+                sizes[k] += 1
                 self.assertFalse(
                     _can_identify([masks[(q, a)] for q, a in enumerate(sheet)], k - 1)
                 )
@@ -81,7 +135,7 @@ class TestBasis(unittest.TestCase):
                                 Fact(f.second, f.first, equal=True), small.facts
                             )
                         start = f.second
-            self.assertEqual(sizes, {2} if n == 3 else {5, 6, 8})
+            self.assertEqual(sizes, {2: 13} if n == 3 else {5: 2829, 6: 300, 8: 18})
 
     def test_cross_anchor_proof(self) -> None:
         """Use B and C's answers to infer A's answer, leaving D open."""
