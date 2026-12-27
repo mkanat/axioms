@@ -78,3 +78,17 @@ round and computing the next batch. Four experiments separate those costs.
 - [Finishing in one batch](last_round.md) gives a test for when we can safely
   ask everything that's left. It guarantees that the combined cost of questions
   and waiting won't increase. The test itself takes computation.
+
+## Should we switch strategies as answers arrive?
+
+We can also use the answers to change how we choose a batch. The cost of a round
+matters because every list shares the same wait.
+
+- [Switching between Closest Rank strategies](switching.md) tests when to let a
+  difference appear in several questions in the same round.
+- [Choosing how to finish quicksort](pivot_policy.md) compares the cost of a
+  second pivot or a final batch with the price of waiting for another round.
+- [Starting quicksort with a round of matching](handoff.md) tests whether
+  sampling the frequency of ties pays for itself.
+- [Bounds on switching](switch_bounds.md) gives conditions under which we can
+  guarantee savings or choose an optimal shared round budget.

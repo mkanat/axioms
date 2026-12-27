@@ -45,6 +45,12 @@ of humor is more like Bob's than Carol's, and more like Carol's than David's, we
 have $AB < AC < AD$. Transitivity gives us $AB < AD$ for free. The algorithms
 differ in how they arrange for inferences like this to happen.
 
+Most of these algorithms already use **[adaptivity](#the-value-of-adaptivity)**.
+Earlier answers help us choose which questions to ask next. In quicksort they
+tell us who still needs to be compared. In Closest Rank they change the scores
+we use to choose the next pair. Even in bitonic sorting, where the schedule of
+positions is fixed, earlier answers determine who occupies those positions.
+
 ## Sorting individual lists
 
 ### Merge sort with reuse
