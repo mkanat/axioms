@@ -6,10 +6,11 @@ Given $n$ Entities, we want to answer every Similarity question about three
 distinct Entities. We can choose which questions to ask, but we don't control
 the answers. How much can we infer without asking?
 
-We consider three algorithms. **Sorting with reuse** keeps memory use low.
+We start with three algorithms. **Sorting with reuse** keeps memory use low.
 **Parallel three-way quicksort** lets us ask many questions in one round.
 **Closest Rank** spends more computation choosing each question in an effort to
-ask fewer of them.
+ask fewer of them. [Choosing an algorithm](#which-would-you-use) depends on how
+we obtain the answers and what each one costs.
 
 ## The problem
 
@@ -165,33 +166,139 @@ the same questions while updating only the lists affected by each answer.
 
 ## Which would you use?
 
-We gave all three algorithms the same 100 Entities with distinct differences. We
-timed the computation on a CPU with simulated answers. The first and third
-algorithms ask one question per round.
+How do we get an answer? A person might take several seconds to provide one. A
+remote service might answer a thousand questions in the same time as one. A
+processor can sometimes compare sixteen pairs in a single instruction. That
+changes which algorithm we should use.
 
-| Strategy                                | Questions asked | Rounds |       CPU time |
-| --------------------------------------- | --------------: | -----: | -------------: |
-| Sorting with reuse in Python            |          50,336 | 50,336 |  0.021 seconds |
-| Parallel three-way quicksort in PyTorch |          63,714 |     16 | 0.0053 seconds |
-| Closest Rank in C++                     |          40,368 | 40,368 |   0.85 seconds |
+| What matters most?                                         | Where to start                                                         |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Few questions, with enough memory to track every inference | Closest Rank with [matching](adaptive_batch.md)                        |
+| Few questions on large lists, or a worst-case guarantee    | [Merge sort with reuse](local_sort.py)                                 |
+| Few trips to a service that answers whole batches          | [Parallel quicksort with one or two pivots](multipivot.md)             |
+| Fast local comparisons on a CPU                            | [Vectorized three-way partitioning with a direct finish](cpu.md)       |
+| Fast local comparisons on a GPU                            | [Bitonic sorting or three-way partitioning](gpu.md), depending on ties |
+| Numerical scores or features already available             | [Rank the scores directly](bf16.md)                                    |
 
-**If memory is limited, sort one list at a time.** Doubling the number of
-Entities roughly quadruples storage for the lists. It multiplies the space for
-the Closest Rank tables by about sixteen.
+### When we have to ask for answers
 
-**If you can get many answers at once, try parallel quicksort.** If an entire
-batch takes one millisecond to answer, the 16 rounds above add just 16
-milliseconds of waiting. The PyTorch version can also run on a GPU. We haven't
-measured GPU performance.
+We can estimate the total time as
 
-**If each answer is expensive, try Closest Rank.** It spent about 0.83 seconds
-of extra computation to save 9,968 questions compared with sorting one list at a
-time. At one millisecond per sequential answer, that saves almost ten seconds of
-waiting.
+$$
+T + c_q Q + c_r R.
+$$
 
-These times describe one run with particular implementations. The
-[experiment notes](experiments.md) give the hardware, input generators,
-verification steps and commands for repeating the measurements.
+Here $T$ is the time spent computing, $Q$ the number of questions, and $R$ the
+number of rounds. Use $c_q$ for the additional time per question and $c_r$ for
+the fixed wait per round. If the service limits batch size, count the actual
+trips we have to make. If costs vary with batch size, use the measured time for
+each batch instead.
+
+Consider one example with 100 Entities and distinct differences. We gave every
+strategy the same input. The times are CPU measurements with simulated answers.
+The [original experiments](experiments.md) and
+[native batch measurements](hardware.md) used different implementations, so the
+times tell us about these particular programs.
+
+| Strategy                                | Questions | Rounds | CPU time |
+| --------------------------------------- | --------: | -----: | -------: |
+| Sorting with reuse in Python            |    50,336 | 50,336 |    21 ms |
+| Parallel three-way quicksort in PyTorch |    63,714 |     16 |   5.3 ms |
+| Sequential Closest Rank in C++          |    40,368 | 40,368 | 1,064 ms |
+| Batched Closest Rank in C++             |    42,850 |     14 |   705 ms |
+| Closest Rank with matching in C++       |    38,098 |     23 |   398 ms |
+
+If each answer takes a millisecond and there's no extra charge per round,
+matching wins here. If a whole batch takes ten milliseconds regardless of size,
+parallel quicksort finishes in about 165 ms. If a batch takes a full second, the
+14-round strategy wins among these five. If the service really can answer all
+485,100 questions in one batch at the same price, send them all.
+
+For three or four Entities, we can
+[calculate the optimal choice](cost_policy.md) for any price per round, assuming
+planning is free. With four Entities and no prior knowledge, choose four rounds
+if a round costs less than two thirds of a question and one round if it costs
+more. If we already know $AB=BC$, the choice is between three rounds and one,
+and the threshold rises to the cost of one question.
+
+**When questions are expensive**, try matching. After choosing a question for
+the current batch, wait for its answer before reusing either difference or any
+difference known to equal it. Also
+[check the batch for redundant questions](#asking-closest-rank-questions-in-parallel).
+This gives us a chance to update a difference's score before using it again.
+Matching asked fewer questions than sequential Closest Rank on 39 of 40 random
+inputs with 30 Entities. On an input ordered by label, uncapped batching asked
+just 958 questions to matching's 2,340. Test on inputs like yours.
+
+**When waiting is expensive**, try choosing two references in each unfinished
+group. Compare them to each other and everyone else to both. One round can then
+finish two ranks. On 500 Entities with distinct differences we got a useful
+compromise by starting with one reference and switching to two when only a
+quarter of the entries remained unfinished. We estimated where Bob would rank on
+Alice's list from Alice's position on Bob's unfinished list. Using this estimate
+to choose central references helped us split groups more evenly. We still used
+actual comparisons to determine the answers.
+
+Together, guided selection and the late switch saved 4.8% of questions and 26.5%
+of rounds compared with one random reference. With only five difference sizes, a
+single random reference and the $BC$ inference from the merge algorithm used the
+fewest questions in the [pivot experiments](multipivot.md).
+
+**Near the end**, there's a useful shortcut. Suppose we plan to ask five
+questions now and can prove we'll still need another round. If we could finish
+by asking eight now, the choice is between eight questions in one round and at
+least six in two. If a round costs as much as two questions, we can safely
+finish now. The [final batch test](last_round.md) explains how to check this
+before receiving the answers. Include the time to run the check when deciding
+whether to use it.
+
+### When the machine can answer locally
+
+We ran [matched CPU and GPU tests](hardware.md) on a Ryzen 9 9950X and its
+integrated Radeon GPU. Each algorithm could compare two entries in a list
+locally. We measured the time to produce all the rankings, including ties.
+
+**On this CPU**, start with one thread per physical core and divide the lists
+between threads. Compare sixteen entries at a time with a pivot using AVX-512.
+Once a group fits in sixteen lanes, directly count how many members precede each
+member. This repeats some comparisons but avoids splitting small groups again.
+For 1,024 Entities with distinct differences, this more than halved the time
+compared with partitioning all the way down.
+
+**On this GPU**, the best method depended on how often the answers were ties.
+For distinct differences, a bitonic sorting network worked best. Each layer
+compares pairs of positions on every list in parallel, exchanging entries that
+are out of order. For five difference sizes, pivoting usually won because a
+single pivot can finish a large group of ties.
+
+| 2,048 Entities        | CPU, one core | CPU, 16 cores | Integrated GPU, including transfers |
+| --------------------- | ------------: | ------------: | ----------------------------------: |
+| Distinct differences  |      30.25 ms |       3.05 ms |                            21.15 ms |
+| Five difference sizes |       7.75 ms |       0.82 ms |                            14.63 ms |
+
+The multicore CPU was faster here. Using all 32 hardware threads sometimes
+improved the median, but the timing was less predictable. These results apply to
+this machine. A discrete GPU deserves a separate measurement.
+
+**Randomize pivot priority when labels may be ordered.** We tried 512 equally
+spaced points on a line. Always picking the lowest label took 510 rounds with
+the points labeled in order. Shuffling the labels brought the median down to 21
+rounds. The [same experiment](hardware.md#does-the-order-of-the-labels-matter)
+on the CPU cut the hybrid's time from 4.10 ms to 0.27 ms.
+
+### When we already have numerical information
+
+If we have the scores themselves, sort each row directly. When scores come from
+a small set of integers, count the entries at each value and sum the counts of
+smaller values to obtain ranks.
+
+For example, suppose each Entity has 128 yes-or-no properties and Similarity
+depends on how many agree. Pack those properties into two 64-bit words and count
+differing bits with exclusive OR and population count. There are only 129
+possible distances. On eight CPU cores this took 0.56 ms for all 2,048 Entities,
+including packing and ranking. The [BF16 experiment](bf16.md) shows why timing
+the matrix multiplication alone can be misleading. These shortcuts require
+access to the numerical data.
 
 ## How few questions could any algorithm ask?
 
@@ -408,10 +515,9 @@ the following tradeoff.
 |              1,024 |          41,376 |     44 |
 |          Unlimited |          42,850 |     14 |
 
-The last run used about 6% more questions than sequential Closest Rank. Planning
-those batches took substantial work. The Python prototype took 18.26 seconds on
-the CPU, so the small number of rounds helps most when waiting for answers
-dominates the computation.
+The last run used about 6% more questions than sequential Closest Rank. The
+[C++ implementation](closest_rank.cpp) makes the same choices as the Python
+prototype, with much less time spent preparing the batches.
 
 ### Trading computation for memory
 
@@ -439,8 +545,8 @@ explains that distinction.
 
 ## Conclusion
 
-All three algorithms recover the same Similarity answers. The practical choice
-depends on what it costs to obtain them. Sorting with reuse gives a simple
-worst-case guarantee with small lists. Parallel quicksort fits a source that can
-answer many questions at once. Closest Rank gives us a way to spend more
-computation when saving even a few questions is valuable.
+The best use of inference depends on what we save by skipping a question. When a
+person supplies each answer, the number of questions matters. When a service
+answers a whole batch at once, the number of rounds may matter more. When a
+processor can answer locally, it can be faster to repeat a comparison than to
+look up whether we already know its answer.

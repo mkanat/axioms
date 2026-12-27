@@ -1,6 +1,7 @@
 // Closest Rank Heuristic, with the same tie-breaking as heuristic.py.
 // g++ -O3 -march=native -std=c++20 closest_rank.cpp -o /tmp/closest_rank
 // /tmp/closest_rank 4 --trace <<< "0 1 2 0 1 3"
+// Optional --matching or --uncapped selects independent batches.
 // Supply one integer rank per difference AB AC AD ... BC BD ... CD.
 // Lower ranks mean smaller differences. Equal ranks are allowed.
 // Output pairs of zero-based difference indices with --trace, then count Q.
@@ -145,6 +146,71 @@ public:
         }
     }
 
+    // Choose a whole round before asking. Match the ordering in batch_closest.py.
+    using Batch = std::vector<std::pair<int, int>>;
+    Batch next_batch(bool matching) {
+        std::vector<int> representative(m), seen(m, -1);
+        for (int i = 0; i < m; ++i) {
+            for (int k = 0; k < words; ++k) {
+                Word same = row(up, i)[k] & row(down, i)[k];
+                if (same) {
+                    representative[i] = 64 * k + std::countr_zero(same);
+                    break;
+                }
+            }
+        }
+        std::vector<Choice> candidates;
+        for (int a = 0; a < int(anchors.size()); ++a) {
+            // Batch mode keeps the original ascending indices in every anchor.
+            std::vector<int> ids;
+            for (int i : anchors[a].ids) {
+                int r = representative[i];
+                if (seen[r] != a) ids.push_back(i);
+                seen[r] = a;
+            }
+            std::sort(ids.begin(), ids.end(), [&](int i, int j) {
+                return std::tie(scores[i], i) < std::tie(scores[j], j);
+            });
+            for (int k = 1; k < int(ids.size()); ++k) {
+                int i = ids[k - 1], j = ids[k];
+                if (!le(i, j) && !le(j, i))
+                    candidates.emplace_back(scores[j] - scores[i], std::min(i, j), std::max(i, j));
+            }
+        }
+        Batch batch;
+        if (candidates.empty()) return batch;
+        std::sort(candidates.begin(), candidates.end());
+        std::vector<bool> used(m);
+        auto trial = *this;
+        for (auto [gap, i, j] : candidates) {
+            if (matching && (used[representative[i]] || used[representative[j]])) continue;
+            if (trial.le(i, j) || trial.le(j, i)) continue;
+            batch.emplace_back(i, j);
+            used[representative[i]] = used[representative[j]] = true;
+            trial.add(i, j);
+            trial.add(j, i);
+        }
+        return batch;
+    }
+
+    template<class AskBatch>
+    std::size_t run_batches(bool matching, AskBatch ask) {
+        std::size_t count = 0;
+        while (true) {
+            auto batch = next_batch(matching);
+            if (batch.empty()) return count;
+            auto answers = ask(batch);
+            if (answers.size() != batch.size()) throw std::runtime_error("Missing answers");
+            for (std::size_t k = 0; k < batch.size(); ++k) {
+                auto [i, j] = batch[k];
+                if (le(i, j) || le(j, i)) throw std::runtime_error("Redundant comparison");
+                if (answers[k] <= 0) add(i, j);
+                if (answers[k] >= 0) add(j, i);
+            }
+            count += batch.size();
+        }
+    }
+
     bool verify(const std::vector<int>& ranks) const {
         for (const auto& anchor : anchors) {
             for (int i : anchor.ids) {
@@ -158,8 +224,16 @@ public:
 };
 
 int main(int argc, char** argv) try {
-    bool trace = argc == 3 && std::string(argv[2]) == "--trace";
-    if (argc != 2 && !trace) throw std::runtime_error("Usage: closest_rank N [--trace]");
+    bool trace = false, matching = false, uncapped = false;
+    for (int k = 2; k < argc; ++k) {
+        std::string flag(argv[k]);
+        if (flag == "--trace") trace = true;
+        else if (flag == "--matching") matching = true;
+        else if (flag == "--uncapped") uncapped = true;
+        else throw std::runtime_error("Unknown option");
+    }
+    if (argc < 2 || (matching && uncapped))
+        throw std::runtime_error("Usage: closest_rank N [--trace] [--matching|--uncapped]");
     std::size_t end;
     int n = std::stoi(argv[1], &end);
     if (argv[1][end] || n < 2 || n > 46340) {
@@ -171,13 +245,22 @@ int main(int argc, char** argv) try {
     }
     auto start = std::chrono::steady_clock::now();
     Strategy strategy(n);
-    auto count = strategy.run([&](int i, int j) {
+    auto answer = [&](int i, int j) {
         if (trace) std::cout << i << ' ' << j << '\n';
         return (ranks[i] > ranks[j]) - (ranks[i] < ranks[j]);
-    });
+    };
+    std::size_t rounds = 0;
+    auto ask_batch = [&](const Strategy::Batch& batch) {
+        ++rounds;
+        std::vector<int> answers;
+        for (auto [i, j] : batch) answers.push_back(answer(i, j));
+        return answers;
+    };
+    auto count = matching || uncapped ? strategy.run_batches(matching, ask_batch) : strategy.run(answer);
     std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - start;
     if (!strategy.verify(ranks)) throw std::runtime_error("Invalid inference");
     std::cout << "count " << count << '\n';
+    if (matching || uncapped) std::cout << "rounds " << rounds << '\n';
     std::cerr << "seconds " << elapsed.count() << '\n';
 } catch (const std::exception& error) {
     std::cerr << error.what() << '\n';

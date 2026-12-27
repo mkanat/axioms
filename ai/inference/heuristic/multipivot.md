@@ -129,12 +129,12 @@ uv run --group inference python ai/inference/heuristic/multipivot.py 100 500 --s
 ```
 
 We used PyTorch 2.16.0 on an AMD Ryzen 9 9950X with eight CPU threads. The
-prototype supports `--device cuda`. We haven't measured GPU performance. The
-clock includes setup and simulated answers and excludes input generation and
-verification. We used seeds 42, 44, through 60 for the symmetric matrices and
-the next odd seed for each initial shuffle. Every policy on a given input gets
-the same shuffle. All final ranks were checked against direct sorting, including
-ties.
+prototype supports `--device cuda`. We haven't timed this prototype on a GPU.
+The [GPU tests](gpu.md) use separate Vulkan kernels. The clock includes setup
+and simulated answers and excludes input generation and verification. We used
+seeds 42, 44, through 60 for the symmetric matrices and the next odd seed for
+each initial shuffle. Every policy on a given input gets the same shuffle. All
+final ranks were checked against direct sorting, including ties.
 
 The program prints the number of Entities, whether ranks are distinct, the pivot
 count (zero means switch), whether guidance and chain checks are on, then mean

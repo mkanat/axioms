@@ -181,7 +181,8 @@ python3 batched_rank.py 1000 --device cuda
 
 CPU samples with PyTorch 2.15.0+cpu, Ryzen 9 9950X, eight threads, seed 42.
 Includes simulated answers, excludes generating inputs and checking the results.
-All ranks were verified. GPU execution has not been measured.
+All ranks were verified. These PyTorch timings are for the CPU. We later
+[measured separate Vulkan implementations on an integrated GPU](gpu.md).
 
 | Entities | Differences | Questions asked | Batches | Seconds |
 | -------: | ----------- | --------------: | ------: | ------: |
