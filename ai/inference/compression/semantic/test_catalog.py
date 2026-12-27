@@ -1,86 +1,45 @@
-"""Round-trip checks for packed decisions, rankings with cycles and exact scores."""
+"""Exhaustive checks of fixed-anchor deduction on five items."""
 
 # ruff: file-ignore[pytest-unittest-assertion, pytest-unittest-raises-assertion]  # Standard library tests.
 from __future__ import annotations
 
-from itertools import combinations, product
-from math import comb, factorial
-from struct import pack
+from itertools import combinations, pairwise, permutations, product
 from unittest import TestCase
 
-from ai.inference.compression.semantic.catalog import (
-    Choices,
-    Scores,
-    compile_choices,
-    compile_scores,
-)
+from ai.inference.compression.semantic.catalog import CycleError, proof, retain
 
 
-class CatalogTests(TestCase):
-    """Check actual deployed queries, including reversed presentations."""
+class TransitivityTests(TestCase):
+    """Accept exactly the strict orders. Check witnesses against observed facts."""
 
-    def test_all_five_item_outputs(self) -> None:
-        """Both codecs should cover every possible assignment, including cycles."""
-        n = 5
-        rows = list(product((True, False), repeat=comb(n, 2)))
-        result = compile_choices(n, rows)
-        self.assertEqual(result.transitive, factorial(n))
-        self.assertEqual(result.blob, result.packed)
-        for blob in (result.packed, result.ordered):
-            table = Choices(blob)
-            for user, row in enumerate(rows):
-                for (left, right), won in zip(
-                    combinations(range(n), 2), row, strict=True
-                ):
-                    winner = left if won else right
-                    self.assertEqual(table.pick(user, left, right), winner)
-                    self.assertEqual(table.pick(user, right, left), winner)
+    def test_every_five_item_assignment(self) -> None:
+        """Verify every proof and every rejected three-cycle independently."""
+        pairs = list(combinations(range(5), 2))
+        accepted: set[bytes] = set()
+        for answers in product((False, True), repeat=len(pairs)):
+            wins = {
+                (a, b) if first else (b, a)
+                for (a, b), first in zip(pairs, answers, strict=True)
+            }
+            try:
+                chain = retain(5, answers)
+            except CycleError as cycle:
+                a, b, c = cycle.items
+                self.assertLessEqual({(a, b), (b, c), (c, a)}, wins)
+                continue
+            accepted.add(chain)
+            for a, b in wins:
+                path = proof(chain, a, b)
+                self.assertEqual((path[0], path[-1]), (a, b))
+                self.assertEqual(proof(chain, b, a), path)
+                self.assertLessEqual(set(pairwise(path)), wins)
+        self.assertEqual(accepted, {bytes(p) for p in permutations(range(5))})
 
-    def test_corrections(self) -> None:
-        """Preserve a directed three-cycle despite the dominant sorted order."""
-        n = 257
-        straight = [True] * comb(n, 2)
-        cycle = straight.copy()
-        cycle[1] = False  # 0 beats 1, 1 beats 2, 2 beats 0.
-        result = compile_choices(n, [straight, cycle, straight, cycle])
-        self.assertEqual(result.transitive, 2)
-        self.assertEqual(result.exceptions, 2)
-        self.assertEqual(result.blob, result.ordered)
-        table = Choices(result.blob)
-        self.assertEqual(table.pick(1, 0, 1), 0)
-        self.assertEqual(table.pick(1, 1, 2), 1)
-        self.assertEqual(table.pick(1, 0, 2), 2)
-        self.assertEqual(table.pick(0, 0, 2), 0)
-        self.assertEqual(table.pick(0, 256, 255), 255)
-        self.assertEqual(table.pick(3, 0, 2), 2)
-
-    def test_rejection(self) -> None:
-        """Reject incomplete data, damaged bytes and queries outside the catalog."""
+    def test_unanswered(self) -> None:
+        """Missing answers and out-of-domain questions cannot be silently guessed."""
         with self.assertRaises(ValueError):
-            compile_choices(4, [[True]])
+            retain(3, [True, False])
         with self.assertRaises(ValueError):
-            compile_choices(2, [])
-        blob = compile_choices(2, [[False]]).blob
+            proof(bytes([2, 0, 1]), 0, 3)
         with self.assertRaises(ValueError):
-            Choices(blob[:-1])
-        with self.assertRaises(ValueError):
-            Scores(blob)
-        table = Choices(blob)
-        with self.assertRaises(ValueError):
-            table.pick(0, 1, 1)
-        with self.assertRaises(IndexError):
-            table.pick(-1, 0, 1)
-        with self.assertRaises(IndexError):
-            table.pick(0, 1, 2)
-
-    def test_exact_margins(self) -> None:
-        """Include signed zero and two differences at ties between binary32 values."""
-        table = Scores(compile_scores(5, [[-0.0, 0.0, 1.0, -(2**-24), -3 * 2**-24]]))
-        self.assertEqual(pack("<f", table.logit(0, 0, 1)), pack("<f", -0.0))
-        self.assertEqual(table.logit(0, 2, 3), 1.0)
-        self.assertEqual(table.logit(0, 2, 4), 1.0 + 2**-22)
-        for bad in (float("nan"), float("inf"), 1.0 + 2**-24, 2.0**128):
-            with self.assertRaises(ValueError):
-                compile_scores(2, [[1.0, bad]])
-        with self.assertRaises(ValueError):
-            compile_scores(2, [[2.0**127, -(2.0**127)]])
+            proof(bytes([2, 0, 1]), 2, 2)
