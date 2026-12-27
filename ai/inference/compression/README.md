@@ -18,9 +18,17 @@ flowing water and it favors shore.
 In the first context we can infer lender's answer. In the second we can infer
 shore's. The two contexts retrieve precisely the same input row for bank.
 [The experiment](senses/triple.md) shows the two proofs and finds a minimum of
-two retained bank input weights for this particular set of restricted judgments.
+two retained bank input weights when the others are set to zero.
+[Moving the origin](landmarks/coordinates.md#moving-the-origin-inside-pythia)
+reduces this minimum to one while preserving the unedited choices.
 [The word sense tests](senses/) look at a different question. Can individual
 coordinates distinguish uses of the same token in context?
+
+What if a word in context is a **Collection** of two fixed Entities?
+[Three answers can then force a fourth](landmarks/). Across four models, we
+asked 1,879 of 3,440 restricted questions and inferred the rest. A separate run
+checked every answer. Six predictions failed. Those failures rule out the
+proposed interpretation for some sets of prompts.
 
 [The shortest proof](tokens/particular.md) of any inferrable answer in a
 complete universe of $n$ Entities needs at most $n-1$ other answers. We prove

@@ -78,6 +78,11 @@ by 0.04736 in binary32 and 0.04845 in binary64. The selected pair favors lender
 by 0.92310 and 0.92298, respectively. The two precisions agreed on every entry
 in both tables.
 
+[Moving the origin of the input table](../landmarks/coordinates.md#moving-the-origin-inside-pythia)
+preserves every unedited choice in this test. With one shift, column 90 alone
+sufficed. With the opposite shift, column 253 alone sufficed. Translating the
+deletion baseline too restored the original results.
+
 This does not assign one weight to each sense. In the original four prompts,
 restoring either coefficient to the zero row **increased the lender logit
 relative to shore in both contexts**. Water cues had already made shore the
