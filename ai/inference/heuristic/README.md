@@ -355,6 +355,11 @@ those batches took substantial work. The Python prototype took 18.26 seconds on
 the CPU, so the small number of rounds helps most when waiting for answers
 dominates the computation.
 
+How many rounds do we actually need? With four Entities, the best possible worst
+case is 12 questions in one or two rounds, 11 in three rounds, and 10 in four
+rounds. The [research notes on adaptivity](adaptivity.md) explore how these
+guarantees change with the number of Entities and what we already know.
+
 ### Trading computation for memory
 
 We can preserve every Closest Rank choice while storing only the arrows from
