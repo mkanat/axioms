@@ -314,6 +314,64 @@ applies in reverse if the answer goes the other way. On each list the two groups
 have at most $n-1$ members between them. Their product is largest when they
 divide the list as evenly as possible. Sum over all $n$ lists to get the bound.
 
+## The Value of Adaptivity
+
+Suppose we start with no answers and have to choose all our questions in
+advance. Can we safely leave out even one?
+
+Say we skip the question of whether Alice is more like Bob or Carol. Imagine
+that $AB$ and $AC$ are next to each other in a strict ordering of all the
+differences. Swap them. Alice's answer changes, and every other answer stays the
+same. Since we could make this argument for any question we leave out, **one
+round requires asking every question** to guarantee success.
+
+Now suppose we can wait for the first batch of answers before choosing a second
+batch. That gives us just one opportunity to adapt. With a
+[carefully chosen first batch](two_rounds.md), **the fraction of questions we
+have to ask approaches zero** as the number of Entities grows, even in the worst
+case.
+
+### How much does each additional round save?
+
+For four Entities we can calculate the answer exactly. We searched for the
+smallest question budget that works for each round limit, then checked the
+strategies against all 3,147 possible sets of answers.
+
+| Rounds available | Fewest questions we must budget in the worst case |
+| ---------------: | ------------------------------------------------: |
+|                1 |                                                12 |
+|                2 |                                                12 |
+|                3 |                                                11 |
+|                4 |                                                10 |
+|        Unlimited |                                                10 |
+
+With just four Entities, a second round saves nothing in the worst case.
+Whatever we ask first, some consistent set of answers leaves every omitted
+question open. Yet four rounds let us match the best strategy that asks one
+question at a time.
+
+For larger universes, we can describe how the question count grows. Hold the
+number of rounds $r$ fixed and increase the number of Entities $n$. The
+[general bounds](rounds.md) give the following powers of $n$ for the best
+worst-case guarantee, omitting logarithmic factors.
+
+|    Rounds available | Growth of the question count, ignoring logarithmic factors |
+| ------------------: | ---------------------------------------------------------: |
+|                   1 |                                                      $n^3$ |
+|                   2 |                                                  $n^{5/2}$ |
+|                   3 |                                                  $n^{7/3}$ |
+|                   4 |                                                  $n^{9/4}$ |
+| Any fixed $r \ge 1$ |                                                $n^{2+1/r}$ |
+
+No fixed number of rounds achieves the optimal growth rate of
+$\Theta(n^2\log n)$ questions. To achieve that rate, **$\Theta(\log n)$ rounds
+are necessary and sufficient**. How many rounds we need to match the exact
+minimum question count for every $n$ remains open here.
+
+The [research notes on adaptivity](adaptivity.md) include the
+[four-Entity calculation and proof of the round bounds](frontier.md) and show
+how the tradeoff changes when we already know some answers.
+
 ## Can we reduce the cost of choosing questions?
 
 ### Asking Closest Rank questions in parallel
@@ -354,11 +412,6 @@ The last run used about 6% more questions than sequential Closest Rank. Planning
 those batches took substantial work. The Python prototype took 18.26 seconds on
 the CPU, so the small number of rounds helps most when waiting for answers
 dominates the computation.
-
-How many rounds do we actually need? With four Entities, the best possible worst
-case is 12 questions in one or two rounds, 11 in three rounds, and 10 in four
-rounds. The [research notes on adaptivity](adaptivity.md) explore how these
-guarantees change with the number of Entities and what we already know.
 
 ### Trading computation for memory
 
