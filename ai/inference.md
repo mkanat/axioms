@@ -732,6 +732,12 @@ Then we would need three answers.
 
 If no such chain exists, then the answer is Necessary.
 
+## Part III: Collections and Orderings
+
+The above covered the math, logic, and algorithms of pure Similarity comparisons
+between Entities. However, we get much more power once we start to consider
+Collections as well.
+
 ### Orderings vs Similarity
 
 You may have noticed something odd in the above math. Once you have four
