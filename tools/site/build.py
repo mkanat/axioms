@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GitHub Pages site from the public and unlisted entry points.
+"""Build the GitHub Pages site from the root README.
 
 Each README.md becomes its directory's index.html and every other Markdown file
 becomes a .html page. Linked figures and PDFs are copied; links to anything else
@@ -27,8 +27,6 @@ REPO_URL = "https://github.com/mkanat/axioms"
 # The CODE in https://CODE.goatcounter.com, where visits are counted.
 GOATCOUNTER_CODE = "mkanat"
 HOME = ROOT / "README.md"
-# Publish AI pages for direct access without linking them from the main site.
-ENTRY_POINTS = (HOME, ROOT / "ai" / "README.md")
 GRAVITY_NOTES = Path("physics/gravity/notes")
 SECTIONS = (
     "space",
@@ -36,6 +34,7 @@ SECTIONS = (
     "time",
     "physics",
     "math",
+    "ai",
     "computation",
     "computer",
     "complexity",
@@ -108,11 +107,11 @@ class SiteBuilder:
     def __init__(self, output: Path) -> None:
         """Prepare to build into the empty directory output."""
         self.output = output
-        self.pending = list(ENTRY_POINTS)
-        self.seen = set(ENTRY_POINTS)
+        self.pending = [HOME]
+        self.seen = {HOME}
 
     def build(self) -> int:
-        """Render pages reachable from either entry point and return the count."""
+        """Render pages reachable from the home page and return the count."""
         shutil.copytree(ASSETS, self.output / ASSETS.name)
         while self.pending:
             md_path = self.pending.pop()

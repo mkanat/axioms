@@ -1,4 +1,6 @@
 # Artificial Intelligence
 
-[Inference from Similarity](inference/) explores what an AI can deduce from
-Similarity decisions and how to choose which questions to ask next.
+[Inference from Similarity](inference.md) explores what an AI can infer from
+knowing which things are more like each other.
+
+[Research Notes](inference/)

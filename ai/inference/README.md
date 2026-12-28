@@ -1,12 +1,14 @@
-# Inference from Similarity
+# Research Notes on Inference from Similarity
 
-If Alice is more like Bob than Carol, and more like Carol than David, we already
-know whether she's more like Bob or David. How many questions can we answer this
-way?
-
-- [Inference from Similarity](../inference.md) introduces the rules and shows
-  how they work with three Entities.
+- [Four individual Entities](notes/notes.md) counts the valid combinations of
+  Similarity answers and explores how many decisions force all twelve answers.
+- [Collections and Orderings](notes/collections.md) examines what Collection
+  answers tell us about the Ordering of differences.
+- [Inference with Collections](collections/) gives practical rules, worked
+  examples, and supporting proofs.
 - [Choosing Which Similarity Questions to Ask](heuristic/) compares three
-  strategies for larger groups.
-- [Inference with Collections](collections/) summarizes what we can infer by
-  comparing Collections of Entities.
+  strategies and includes example implementations.
+- [Experiments](experiments/) test Similarity inference on human rankings,
+  neural networks, and language models.
+- [Tools](tools/) include a benchmark audit and an interactive ranking
+  assistant.
