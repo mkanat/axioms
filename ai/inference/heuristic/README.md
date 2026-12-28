@@ -16,6 +16,10 @@ differences or features that determine them, we can also
 [Which would you use?](#which-would-you-use) compares the methods by questions,
 rounds, memory and measured running time.
 
+The [example implementations](examples/README.md) include runnable code for each
+method. The [supporting papers](support/README.md) give proofs and experimental
+results.
+
 ## The problem
 
 Write $AB$ for the difference between $A$ and $B$. It's the same difference as
@@ -85,10 +89,10 @@ more like Bob's than Carol's before we ask anything about Alice.
 The shared difference $BC$ makes this work. The numerical positions on two
 different lists have no common scale.
 
-**Cost.** The [Python implementation](local_sort.py) stores $n$ lists of $n-1$
-positions. Checking two finished lists takes constant time. The entire algorithm
-uses $O(n^2)$ storage in words and at most $O(n^2\log n)$ questions and
-operations, counting each answer as one operation.
+**Cost.** The [Python implementation](examples/local_sort.py) stores $n$ lists
+of $n-1$ positions. Checking two finished lists takes constant time. The entire
+algorithm uses $O(n^2)$ storage in words and at most $O(n^2\log n)$ questions
+and operations, counting each answer as one operation.
 
 ### Bitonic sorting
 
@@ -117,8 +121,8 @@ For four entries, compare positions 1 and 2 in ascending order and 3 and 4 in
 descending order. Then compare 1 with 3 and 2 with 4, both ascending. Finally
 compare 1 with 2 and 3 with 4, both ascending.
 
-With $L=2^d$, the [GPU implementation](gpu.wgsl) uses $1+2+\cdots+d$ parallel
-comparison layers to sort, plus one to identify ties.
+With $L=2^d$, the [GPU implementation](examples/gpu.wgsl) uses $1+2+\cdots+d$
+parallel comparison layers to sort, plus one to identify ties.
 
 ## Partitioning around pivots
 
@@ -149,10 +153,10 @@ group. That leaves two questions. Is Alice more like Bob or Frank? Is she more
 like David or Grace? **Seven questions in two rounds settle all fifteen
 comparisons on Alice's list.**
 
-**Cost.** The [PyTorch implementation](batched_rank.py) uses $O(n^2)$ storage on
-a CPU or GPU. Random references give $O(n^2\log n)$ expected questions.
-Repeatedly picking an extreme member can take $O(n^3)$ questions in the worst
-case.
+**Cost.** The [PyTorch implementation](examples/batched_rank.py) uses $O(n^2)$
+storage on a CPU or GPU. Random references give $O(n^2\log n)$ expected
+questions. Repeatedly picking an extreme member can take $O(n^3)$ questions in
+the worst case.
 
 If each list has at most $k$ distinct ranks, **at most $k$ rounds suffice**.
 Each split finishes at least one rank along every branch. In a CPU test with
@@ -173,9 +177,9 @@ single-pivot procedure for a group of $m$ members.
 3. Finish the tie groups. Repeat on the remaining groups of size two or more.
 
 **When to switch.** A second pivot costs extra questions in large groups. One
-[strategy we tested](multipivot.md) starts with one pivot per group and switches
-to two once at most a quarter of the original $n(n-1)$ entries remain in
-unfinished groups.
+[strategy we tested](support/multipivot.md) starts with one pivot per group and
+switches to two once at most a quarter of the original $n(n-1)$ entries remain
+in unfinished groups.
 
 **How to choose pivots.** To guess where Bob belongs on Alice's list, find the
 range of positions Alice currently occupies on Bob's list. Use its midpoint as
@@ -211,14 +215,14 @@ We pay for one round trip whatever the number of groups.
 3. Otherwise use two pivots per group if that total fits the budget, or one if
    it doesn't. Partition the groups and repeat with the new counts.
 
-The [prototype](pivot_policy.md) uses guided pivots and limits the final batch
-to $n(n-1)$ questions. This rule can spend extra questions without saving a
-round. For example, if all ten members tie, one pivot would have finished too.
+The [prototype](support/pivot_policy.md) uses guided pivots and limits the final
+batch to $n(n-1)$ questions. This rule can spend extra questions without saving
+a round. For example, if all ten members tie, one pivot would have finished too.
 
 ### Vectorized hybrid quicksort
 
 On a CPU, we can partition large groups and count ranks directly in small ones.
-The [CPU implementation](cpu.md) works on sixteen entries at a time.
+The [CPU implementation](support/cpu.md) works on sixteen entries at a time.
 
 1. Divide the lists among threads. For each list, start with one group and an
    offset of zero. The offset counts everyone ahead of the group.
@@ -288,10 +292,11 @@ gives $x$ a strictly higher score. So the scores respect every known ordering.
 How much we learn from comparing nearby scores still depends on the answer.
 
 **Cost.** With $m=\binom{n}{2}$ differences, the
-[basic implementation](heuristic.py) keeps two $m$ by $m$ tables of bits for
-paths in each direction. That takes $O(n^4)$ bits. The
-[incremental Python](incremental.py) and [C++](closest_rank.cpp) versions choose
-the same questions while updating only the lists affected by each answer.
+[basic implementation](examples/heuristic.py) keeps two $m$ by $m$ tables of
+bits for paths in each direction. That takes $O(n^4)$ bits. The
+[incremental Python](examples/incremental.py) and
+[C++](examples/closest_rank.cpp) versions choose the same questions while
+updating only the lists affected by each answer.
 
 ### Asking Closest Rank questions in parallel
 
@@ -323,7 +328,7 @@ is possible under our ordering assumptions.
 
 Suppose we choose to compare $AB$ with $AC$. The answer may change the score of
 $AC$ enough that we no longer want to compare it with $AD$ next.
-[Adaptive matching](adaptive_batch.md) gives us a chance to reconsider.
+[Adaptive matching](support/adaptive_batch.md) gives us a chance to reconsider.
 
 1. Start each round with the same ordered candidates and temporary graph as in
    batched Closest Rank. Mark every group of known equal differences unused. A
@@ -354,9 +359,9 @@ difference while keeping everything we've inferred.
 3. In either case, keep the temporary tie test. Send the batch, record the
    answers and continue until every list is settled.
 
-The [threshold is experimental](switching.md). At 30 Entities and a round price
-of 25 questions, we switch when the matching contains 154 questions or fewer. A
-higher price makes us switch sooner.
+The [threshold is experimental](support/switching.md). At 30 Entities and a
+round price of 25 questions, we switch when the matching contains 154 questions
+or fewer. A higher price makes us switch sooner.
 
 ### Trading computation for memory
 
@@ -365,10 +370,11 @@ direct answers. For each difference, follow paths forward and backward, compute
 its score, and check open comparisons against previously scored differences.
 Then discard the two sets of reachable vertices.
 
-The [compact prototype](compact.py) stores the direct answers in one table per
-Entity. This takes $O(n^3)$ bits. For 1,000 Entities the two directions of the
-graph would occupy about 250 MB packed, compared with 62 GB for the full
-reachability tables. Repeated graph searches make this version slower.
+The [compact prototype](examples/compact.py) stores the direct answers in one
+table per Entity. This takes $O(n^3)$ bits. For 1,000 Entities the two
+directions of the graph would occupy about 250 MB packed, compared with 62 GB
+for the full reachability tables. Repeated graph searches make this version
+slower.
 
 For arbitrary partial knowledge, cubic storage in bits is sometimes necessary.
 Color every difference red or blue independently with equal probability. On
@@ -379,8 +385,8 @@ $Q$ questions we have at least $2^{Q/2}$ distinguishable states.
 
 Once all lists are finished, we need only $O(n^2\log n)$ bits to store their
 rankings. Whether we can use that little memory throughout a run depends on
-which partial states the algorithm visits. The [storage analysis](memory.md)
-explains that distinction.
+which partial states the algorithm visits. The
+[storage analysis](support/memory.md) explains that distinction.
 
 ## Ranking from numerical data
 
@@ -451,9 +457,9 @@ each batch instead.
 
 Consider one example with 100 Entities and distinct differences. We gave every
 strategy the same input. The times are CPU measurements with simulated answers.
-The [original experiments](experiments.md) and
-[native batch measurements](hardware.md) used different implementations, so the
-times tell us about these particular programs.
+The [original experiments](support/experiments.md) and
+[native batch measurements](support/hardware.md) used different implementations,
+so the times tell us about these particular programs.
 
 | Strategy                                | Questions | Rounds | CPU time |
 | --------------------------------------- | --------: | -----: | -------: |
@@ -470,18 +476,18 @@ parallel quicksort finishes in about 165 ms. If a batch takes a full second, the
 485,100 questions in one batch at the same price, send them all.
 
 For three or four Entities, we can
-[calculate the optimal choice](cost_policy.md) for any price per round, assuming
-planning is free. With four Entities and no prior knowledge, choose four rounds
-if a round costs less than two thirds of a question and one round if it costs
-more. If we already know $AB=BC$, the choice is between three rounds and one,
-and the threshold rises to the cost of one question.
+[calculate the optimal choice](support/cost_policy.md) for any price per round,
+assuming planning is free. With four Entities and no prior knowledge, choose
+four rounds if a round costs less than two thirds of a question and one round if
+it costs more. If we already know $AB=BC$, the choice is between three rounds
+and one, and the threshold rises to the cost of one question.
 
 **How large a batch?** On the 100-Entity input from the table, the
-[batching prototype](batch_closest.md) with a limit of 1,024 questions per batch
-asked 41,376 questions in 44 rounds. Removing the limit reduced that to 14
-rounds at the cost of 1,474 extra questions. The
-[C++ implementation](closest_rank.cpp) makes the same choices as the Python
-prototype.
+[batching prototype](support/batch_closest.md) with a limit of 1,024 questions
+per batch asked 41,376 questions in 44 rounds. Removing the limit reduced that
+to 14 rounds at the cost of 1,474 extra questions. The
+[C++ implementation](examples/closest_rank.cpp) makes the same choices as the
+Python prototype.
 
 **When questions are expensive**, try matching. Matching asked fewer questions
 than sequential Closest Rank on 39 of 40 random inputs with 30 Entities. On an
@@ -490,10 +496,10 @@ input ordered by label, uncapped batching asked just 958 questions to matching's
 
 **When both questions and rounds are expensive**, try switching to larger
 batches. At $\lambda=25$, switching beat both matching and uncapped batching on
-[38 of 40 random inputs](switching.md) with 30 Entities. All three methods used
-the same final batch test. On an input ordered by label, switching cost 2,718
-units against 1,149 for uncapped batching. These comparisons count questions and
-waiting, excluding planning time.
+[38 of 40 random inputs](support/switching.md) with 30 Entities. All three
+methods used the same final batch test. On an input ordered by label, switching
+cost 2,718 units against 1,149 for uncapped batching. These comparisons count
+questions and waiting, excluding planning time.
 
 **Check memory before choosing matching.** At 1,024 Entities the two tables of
 known comparisons and the temporary copy used to plan a batch take about 137 GB
@@ -510,7 +516,7 @@ Together the changes reduced mean cost $Q+\lambda R$ by 24%.
 With five difference sizes, a single pivot already finished in at most five
 rounds. The [simpler switch to two pivots](#multi-pivot-quicksort) when a
 quarter of entries remained was slightly cheaper than adaptive quicksort at that
-price. The [experiment](pivot_policy.md) excludes planning time.
+price. The [experiment](support/pivot_policy.md) excludes planning time.
 
 ### When can we safely finish in one round?
 
@@ -542,16 +548,16 @@ $$
 h>0 \quad\text{and}\quad p\le b+h+\lambda.
 $$
 
-The [guarantee](switch_bounds.md) is relative to sending the proposed batch. It
-assumes the final batch fits in one round and excludes the time to run the test.
-If counting components is expensive, the [simpler test](last_round.md) uses
-$h=1$ as a lower bound whenever any question stays open after the temporary
-ties.
+The [guarantee](support/switch_bounds.md) is relative to sending the proposed
+batch. It assumes the final batch fits in one round and excludes the time to run
+the test. If counting components is expensive, the
+[simpler test](support/last_round.md) uses $h=1$ as a lower bound whenever any
+question stays open after the temporary ties.
 
 ### When the machine can answer locally
 
-We ran [matched CPU and GPU tests](hardware.md) on a Ryzen 9 9950X and its
-integrated Radeon GPU. Both devices used the same tables of simulated
+We ran [matched CPU and GPU tests](support/hardware.md) on a Ryzen 9 9950X and
+its integrated Radeon GPU. Both devices used the same tables of simulated
 differences. The algorithms could copy and compare entries. We timed the work
 from those tables to the complete rankings, including ties. The cost of
 calculating the differences is outside these measurements.
@@ -560,9 +566,9 @@ calculating the differences is outside these measurements.
 core. For 1,024 Entities with distinct differences, finishing small groups by
 counting more than halved the time compared with partitioning all the way down.
 
-**On this GPU**, [bitonic sorting](gpu.md) worked best for distinct differences.
-For five difference sizes, pivoting usually won because a single pivot can
-finish a large group of ties.
+**On this GPU**, [bitonic sorting](support/gpu.md) worked best for distinct
+differences. For five difference sizes, pivoting usually won because a single
+pivot can finish a large group of ties.
 
 Why would we choose a sorting network when it asks more questions? With 2,048
 Entities and distinct differences, the network made 142 million comparisons in
@@ -586,14 +592,15 @@ this machine. A discrete GPU deserves a separate measurement.
 **Randomize pivot priority when labels may be ordered.** We tried 512 equally
 spaced points on a line. Always picking the lowest label took 510 rounds with
 the points labeled in order. Shuffling the labels brought the median down to 21
-rounds. The [same experiment](hardware.md#does-the-order-of-the-labels-matter)
-on the CPU cut the hybrid's time from 4.10 ms to 0.27 ms.
+rounds. The
+[same experiment](support/hardware.md#does-the-order-of-the-labels-matter) on
+the CPU cut the hybrid's time from 4.10 ms to 0.27 ms.
 
 ### When we already have numerical information
 
 For 2,048 Entities with 128 equally weighted binary properties, the packed
 version took 0.56 ms on eight CPU cores, including packing and ranking. On the
-same eight cores, the [BF16 experiment](bf16.md) took 0.46 ms for the
+same eight cores, the [BF16 experiment](support/bf16.md) took 0.46 ms for the
 multiplication alone. Including conversion and ranking brought that
 implementation to **8.47 ms**. The packed version was faster for the complete
 task. Both gave exact answers for these equally weighted binary properties. With
@@ -638,8 +645,8 @@ same worst-case guarantee remains open here.
 
 We can give Closest Rank a budget of $n^2$ questions and then finish by sorting
 the lists, reusing answers already known. This preserves the $O(n^2\log n)$
-worst-case guarantee. The [derivation of the bounds](bounds.md) also gives a
-lower bound on the mean for uniformly shuffled distinct ranks.
+worst-case guarantee. The [derivation of the bounds](support/bounds.md) also
+gives a lower bound on the mean for uniformly shuffled distinct ranks.
 
 ### What happens with four or five Entities?
 
@@ -654,9 +661,10 @@ give those answers.
 
 With five Entities there are 542,880 answer sets even if we exclude ties.
 Nineteen binary questions can distinguish at most 524,288 possibilities. That
-proves we need at least 20. A [decision tree search](five.cpp) verified that 21
-suffice. It tries questions that split the remaining possibilities as evenly as
-possible and accepts a question only if both branches can finish within budget.
+proves we need at least 20. A [decision tree search](examples/five.cpp) verified
+that 21 suffice. It tries questions that split the remaining possibilities as
+evenly as possible and accepts a question only if both branches can finish
+within budget.
 
 To handle real ties, consistently break them by label while following the tree
 and keep the actual answers. Every unasked comparison must follow from a path of
@@ -674,7 +682,7 @@ Looking further ahead did help. We searched for a decision tree that always
 chooses a question with the smallest score gap and can finish in **22
 questions** for every possible sequence of answers. The tree we found departs
 from alphabetical order at just 764 of its 11,420,441 decision points.
-[The full comparison](tiebreak.md) covers six ways of breaking ties.
+[The full comparison](support/tiebreak.md) covers six ways of breaking ties.
 
 ## When does one answer tell us the most?
 
@@ -694,8 +702,8 @@ draws from five equally likely ranks.
 
 With distinct differences, every run peaked in the third or fourth fifth. With
 five sizes, every run peaked in the last fifth. The algorithm didn't know how
-many sizes there were. The [measurements at other sizes](gains.md) show how the
-pattern changes with the number of Entities.
+many sizes there were. The [measurements at other sizes](support/gains.md) show
+how the pattern changes with the number of Entities.
 
 A single comparison can order two entire groups of equal differences. Imagine
 labeling the ten differences between five Entities as the sides and diagonals of
@@ -733,9 +741,9 @@ round requires asking every question** to guarantee success.
 
 Now suppose we can wait for the first batch of answers before choosing a second
 batch. That gives us just one opportunity to adapt. With a
-[carefully chosen first batch](two_rounds.md), **the fraction of questions we
-have to ask approaches zero** as the number of Entities grows, even in the worst
-case.
+[carefully chosen first batch](support/two_rounds.md), **the fraction of
+questions we have to ask approaches zero** as the number of Entities grows, even
+in the worst case.
 
 ### How much does each additional round save?
 
@@ -758,8 +766,8 @@ question at a time.
 
 For larger universes, we can describe how the question count grows. Hold the
 number of rounds $r$ fixed and increase the number of Entities $n$. The
-[general bounds](rounds.md) give the following powers of $n$ for the best
-worst-case guarantee, omitting logarithmic factors.
+[general bounds](support/rounds.md) give the following powers of $n$ for the
+best worst-case guarantee, omitting logarithmic factors.
 
 |    Rounds available | Growth of the question count, ignoring logarithmic factors |
 | ------------------: | ---------------------------------------------------------: |
@@ -774,9 +782,9 @@ $\Theta(n^2\log n)$ questions. To achieve that rate, **$\Theta(\log n)$ rounds
 are necessary and sufficient**. How many rounds we need to match the exact
 minimum question count for every $n$ remains open here.
 
-The [research notes on adaptivity](adaptivity.md) include the
-[four-Entity calculation and proof of the round bounds](frontier.md) and show
-how the tradeoff changes when we already know some answers.
+The [research notes on adaptivity](support/adaptivity.md) include the
+[four-Entity calculation and proof of the round bounds](support/frontier.md) and
+show how the tradeoff changes when we already know some answers.
 
 ## Conclusion
 

@@ -28,7 +28,7 @@ explicit = true
 torch = { index = "pytorch-cpu" }
 
 [tool.ruff]
-src = ["tools", "tools/latex", "ai/inference/heuristic", "ai/inference/notes"]
+src = ["tools", "tools/latex", "ai/inference/heuristic/examples", "ai/inference/notes"]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -89,7 +89,7 @@ preset = "all"
 search-path = [
   "tools",
   "tools/latex",
-  "ai/inference/heuristic",
+  "ai/inference/heuristic/examples",
   "ai/inference/notes",
 ]
 strict-callable-subtyping = true

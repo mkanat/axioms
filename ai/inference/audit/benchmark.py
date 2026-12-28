@@ -6,7 +6,12 @@ from random import Random
 from typing import NamedTuple
 
 from ai.inference.audit.audit import Index, Row
-from ai.inference.heuristic.similarity import Closure, compare, differences, questions
+from ai.inference.heuristic.examples.similarity import (
+    Closure,
+    compare,
+    differences,
+    questions,
+)
 
 N = 24
 LABELS = {-1: "left", 0: "equal", 1: "right"}

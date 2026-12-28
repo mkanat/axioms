@@ -13,7 +13,7 @@ from itertools import pairwise
 from math import sqrt
 from pathlib import Path
 
-from ai.inference.heuristic.similarity import Closure
+from ai.inference.heuristic.examples.similarity import Closure
 
 type Question = tuple[str, str, str]
 VALUES = {"left": -1, "equal": 0, "right": 1}

@@ -17,7 +17,7 @@ number of batches must grow logarithmically. That many batches also suffice.
 A **round** is a batch of questions chosen before we see any answers in that
 batch. We can use all the answers from earlier rounds. We want to recover every
 individual Similarity answer, allowing ties, as in
-[Choosing Which Similarity Questions to Ask](README.md).
+[Choosing Which Similarity Questions to Ask](../README.md).
 
 Write $Q_r(n)$ for the fewest questions we must budget in total to guarantee
 success with $n$ Entities in at most $r$ rounds. A strategy can finish early. We

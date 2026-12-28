@@ -78,8 +78,8 @@ original unlimited batch strategy on these inputs. The worst-case rule sometimes
 did worse on individual inputs. At price 10 it increased cost on 15 of the 50
 distinct inputs with matching.
 
-Run [last_round.py](last_round.py) from this directory. Omit `--matching` to use
-the original unlimited batches.
+Run [last_round.py](../examples/last_round.py) from the examples directory. Omit
+`--matching` to use the original unlimited batches.
 
 ```sh
 python3 last_round.py --matching --samples 50

@@ -20,16 +20,17 @@ There are 542,880 distinct ways to answer the 30 questions about five Entities
 without ties. Each question has only two possible answers on these inputs.
 Nineteen questions could distinguish at most 524,288 possibilities.
 
-[The search](five.cpp) starts with all 542,880 possibilities and tries the
-questions that split them most evenly first. It accepts a question only if
-**both** answers leave a problem it can solve within the remaining budget. If
-there are $r$ questions left, a branch with more than $2^r$ possibilities is
-impossible. A branch with at most $r+1$ is easy. Each question whose answer is
-still unknown eliminates at least one possibility.
+[The search](../examples/five.cpp) starts with all 542,880 possibilities and
+tries the questions that split them most evenly first. It accepts a question
+only if **both** answers leave a problem it can solve within the remaining
+budget. If there are $r$ questions left, a branch with more than $2^r$
+possibilities is impossible. A branch with at most $r+1$ is easy. Each question
+whose answer is still unknown eliminates at least one possibility.
 
 To reproduce the successful search, run
 
 ```sh
+cd ai/inference/heuristic/examples
 g++ -std=c++20 -O3 -march=native five.cpp -o /tmp/five
 /tmp/five
 ```

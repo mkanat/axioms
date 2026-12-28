@@ -38,8 +38,8 @@ free. We can't guarantee that we will.
 ## Exactly how many questions do we need in one round?
 
 Let $K$ be any consistent starting knowledge. As in the
-[strategy guide](README.md), assume all orderings of differences consistent with
-$K$ are possible, including ties. We ask only about individual Entities.
+[strategy guide](../README.md), assume all orderings of differences consistent
+with $K$ are possible, including ties. We ask only about individual Entities.
 
 1. Combine differences known to be equal into classes.
 2. Put the classes in the partial order implied by the known strict comparisons
@@ -85,7 +85,7 @@ one round.
 | $AB = BC = AD = CD$  |         2 |                        2 |                           0 |
 
 The last two rows illustrate how prior knowledge can eliminate the advantage of
-adapting. The [four-Entity calculations](../notes/notes.md) give the
+adapting. The [four-Entity calculations](../../notes/notes.md) give the
 unrestricted costs.
 
 ## An exact test for whether adapting can save a question

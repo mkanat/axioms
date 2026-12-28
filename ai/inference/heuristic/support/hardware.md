@@ -96,31 +96,31 @@ Generate the shared inputs once, then follow the [CPU](cpu.md) and [GPU](gpu.md)
 instructions. Run from the repository root.
 
 ```sh
-uv run --group inference python ai/inference/heuristic/hardware_inputs.py /tmp/axioms-hw
+uv run --group inference python ai/inference/heuristic/examples/hardware_inputs.py /tmp/axioms-hw
 ```
 
-The [generator](hardware_inputs.py) uses NumPy's default generator with seeds
-42, 43 and 44 for each size and model. Files contain row-major little-endian
-32-bit signed integers with the maximum value on the diagonal. The experiment
-uses NumPy 2.5.5. The [CPU program](cpu.cpp) and [Vulkan driver](gpu.py) both
-reject incorrect rankings.
+The [generator](../examples/hardware_inputs.py) uses NumPy's default generator
+with seeds 42, 43 and 44 for each size and model. Files contain row-major
+little-endian 32-bit signed integers with the maximum value on the diagonal. The
+experiment uses NumPy 2.5.5. The [CPU program](../examples/cpu.cpp) and
+[Vulkan driver](../examples/gpu.py) both reject incorrect rankings.
 
 For the line test, after compiling the CPU program as in the
 [CPU notes](cpu.md), run the following in Bash from the repository root.
 
 ```sh
-uv run --group inference python ai/inference/heuristic/hardware_inputs.py /tmp/axioms-hw --sizes 512 --line
+uv run --group inference python ai/inference/heuristic/examples/hardware_inputs.py /tmp/axioms-hw --sizes 512 --line
 OMP_NUM_THREADS=8 OMP_PROC_BIND=true taskset -c 0-7 /tmp/ax-cpu 512 5 /tmp/axioms-hw/512-{line,shuffled}-4{2,3,4}.bin
-uv run --no-project ai/inference/heuristic/gpu.py /tmp/axioms-hw --sizes 512 --models line shuffled
+uv run --no-project ai/inference/heuristic/examples/gpu.py /tmp/axioms-hw --sizes 512 --models line shuffled
 ```
 
 ## When obtaining an answer is expensive
 
 With 100 Entities we can afford to track all the inferences across lists. We
-added two batch modes to the [C++ implementation](closest_rank.cpp). Both use
-the [independence test](batch_closest.md). Uncapped batching accepts every
-candidate that passes. Matching also requires that each known group of equal
-differences be used at most once per round.
+added two batch modes to the [C++ implementation](../examples/closest_rank.cpp).
+Both use the [independence test](batch_closest.md). Uncapped batching accepts
+every candidate that passes. Matching also requires that each known group of
+equal differences be used at most once per round.
 
 | Differences | Policy     | Questions | Rounds | CPU ms |
 | ----------- | ---------- | --------: | -----: | -----: |
@@ -162,13 +162,13 @@ evaluated them on smaller problems.
 ### Reproducing the batch comparison
 
 ```sh
-cd ai/inference/heuristic
+cd ai/inference/heuristic/examples
 g++ -std=c++20 -O3 -march=native closest_rank.cpp -o /tmp/closest_rank
 taskset -c 9 python3 batch_native.py /tmp/closest_rank
 ```
 
-The [driver](batch_native.py) compares the questions and round counts of the two
-batch modes with their Python counterparts on 96 small trials. It then uses
-Python's random generator with seeds 42, 43 and 44 in each model. The first
-distinct input matches the one in the [strategy guide](README.md). The C++
-executable checks every legal comparison after each run.
+The [driver](../examples/batch_native.py) compares the questions and round
+counts of the two batch modes with their Python counterparts on 96 small trials.
+It then uses Python's random generator with seeds 42, 43 and 44 in each model.
+The first distinct input matches the one in the [strategy guide](../README.md).
+The C++ executable checks every legal comparison after each run.

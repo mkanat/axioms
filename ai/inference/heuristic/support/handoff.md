@@ -11,7 +11,7 @@ We tried the following rule.
 1. Ask one batch using matching. If fewer than one in ten answers are ties, keep
    using matching. Otherwise, switch to quicksort.
 2. When choosing a pivot, score the differences as in
-   [Closest Rank](README.md#closest-rank). Pick the middle member of each
+   [Closest Rank](../README.md#closest-rank). Pick the middle member of each
    unfinished group in score order, breaking ties randomly.
 3. Compare the other members to the pivot. Skip comparisons settled by earlier
    rounds and ask only once per pair of known equality classes across all lists.
@@ -54,6 +54,7 @@ These results concern one handoff and four distributions. They exclude planning
 time. In particular, every strategy here stores full reachability, so this
 experiment doesn't measure the memory advantage of ordinary quicksort.
 
-Run `python3 handoff.py` in this directory. The [experiment](handoff.py) uses
-seeds 0 through 39 for inputs and 1000 through 1039 for pivot tie breaking. It
-verifies every final comparison against the simulated answers.
+Run `python3 handoff.py` in the examples directory. The
+[experiment](../examples/handoff.py) uses seeds 0 through 39 for inputs and 1000
+through 1039 for pivot tie breaking. It verifies every final comparison against
+the simulated answers.

@@ -2,7 +2,7 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
-On the same 100 Entities as the [strategy guide](README.md), we settled all
+On the same 100 Entities as the [strategy guide](../README.md), we settled all
 485,100 questions in **14 rounds**. We asked about 6% more questions than
 sequential Closest Rank.
 
@@ -46,10 +46,10 @@ constraints such as a known limit on the number of distinct ranks.
 
 ## Results
 
-The [Python prototype](batch_closest.py) offers adjacent candidates in order of
-increasing score gap, breaking ties as in [Closest Rank](experiments.md). It
-keeps the scores fixed while filling a batch. This greedy choice needn't produce
-the largest possible batch.
+The [Python prototype](../examples/batch_closest.py) offers adjacent candidates
+in order of increasing score gap, breaking ties as in
+[Closest Rank](experiments.md). It keeps the scores fixed while filling a batch.
+This greedy choice needn't produce the largest possible batch.
 
 | Batch limit | Distinct ranks, questions | Rounds | Five ranks, questions | Rounds |
 | ----------: | ------------------------: | -----: | --------------------: | -----: |
@@ -74,10 +74,10 @@ and 16.53 seconds for the sequential Python implementation. The
 [parallel quicksort experiment](experiments.md) took 16 rounds and 63,714
 questions on the same input, with much cheaper planning.
 
-Run these commands from this directory. The program checks every final answer
-and prints the number of Entities, rank model, batch limit, mean questions, mean
-rounds and mean elapsed seconds excluding verification. A limit of one runs the
-original incremental algorithm.
+Run these commands from the examples directory. The program checks every final
+answer and prints the number of Entities, rank model, batch limit, mean
+questions, mean rounds and mean elapsed seconds excluding verification. A limit
+of one runs the original incremental algorithm.
 
 ```sh
 python3 batch_closest.py 100 --limits 1 256 1024 5000

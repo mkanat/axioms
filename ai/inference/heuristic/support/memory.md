@@ -16,7 +16,7 @@ number that can reach it. Vertices tied with it cancel. We can discard the two
 sets after checking all the questions involving this difference and a previously
 scored one. Every legal question gets checked once. This recovers the same
 scores, the same unanswered questions and the same alphabetical tie-breaking as
-[Closest Rank](README.md).
+[Closest Rank](../README.md).
 
 ## How much space does that save?
 
@@ -30,15 +30,16 @@ The two directions of the direct comparison graph would take about 250 MB
 packed, before overhead. A list of the arrows can be smaller still when we have
 asked very few questions.
 
-The price is repeated work. The [prototype](compact.py) searches the graph twice
-per difference every time it picks a question. It demonstrates the space bound.
-For speed on a large problem with limited memory, sorting one list at a time is
-still the better tested option.
+The price is repeated work. The [prototype](../examples/compact.py) searches the
+graph twice per difference every time it picks a question. It demonstrates the
+space bound. For speed on a large problem with limited memory, sorting one list
+at a time is still the better tested option.
 
-Run `python3 compact.py 8` and `python3 compact.py 12 --trials 3`. Across these
-39 runs with distinct ranks, five possible ranks or all ties, every question and
-the entire final reachability relation matched the original. The test harness
-keeps the original algorithm in memory for comparison.
+From the examples directory, run `python3 compact.py 8` and
+`python3 compact.py 12 --trials 3`. Across these 39 runs with distinct ranks,
+five possible ranks or all ties, every question and the entire final
+reachability relation matched the original. The test harness keeps the original
+algorithm in memory for comparison.
 
 ## Could we always do better?
 

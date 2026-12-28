@@ -3,13 +3,13 @@
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 These are the measurements and implementation details for
-[Choosing Which Similarity Questions to Ask](README.md). Run the commands from
-`ai/inference/heuristic/`. The input generator knows the Ordering. Each strategy
-sees only the answers to the questions it asks.
+[Choosing Which Similarity Questions to Ask](../README.md). Run the commands
+from `ai/inference/heuristic/examples/`. The input generator knows the Ordering.
+Each strategy sees only the answers to the questions it asks.
 
 ## Closest Rank Heuristic
 
-Run [heuristic.py](heuristic.py) with `python3 heuristic.py 4` or
+Run [heuristic.py](../examples/heuristic.py) with `python3 heuristic.py 4` or
 `python3 heuristic.py 5` for exact enumeration. Each unforced comparison is
 between incomparable classes of differences. Either strict order or a tie
 extends the partial order consistently. Every branch is therefore feasible, and
@@ -49,11 +49,13 @@ checks the final inferred answers against the input ranks.
 The original Closest Rank strategy scans every pending question. Two new
 implementations preserve its choices, including alphabetical tie-breaking.
 
-- [incremental.py](incremental.py) keeps sorted lists and a heap of adjacent
-  candidates. It replaces stale entries lazily and occasionally rebuilds the
-  heap. It uses the same `Strategy(n).run(ask)` interface as the original.
-- [closest_rank.cpp](closest_rank.cpp) caches the best candidate at each Entity,
-  rescans only changed lists and updates scores by counting new bits.
+- [incremental.py](../examples/incremental.py) keeps sorted lists and a heap of
+  adjacent candidates. It replaces stale entries lazily and occasionally
+  rebuilds the heap. It uses the same `Strategy(n).run(ask)` interface as the
+  original.
+- [closest_rank.cpp](../examples/closest_rank.cpp) caches the best candidate at
+  each Entity, rescans only changed lists and updates scores by counting new
+  bits.
 
 ### Why neighbors suffice
 
@@ -103,12 +105,13 @@ implementations.
 
 ### Lower-memory strategy
 
-[local_sort.py](local_sort.py) sorts each Entity's incident differences by merge
-sort, merging equal groups. Its default mode uses previously completed rows.
-When A compares AB and AC, B may already have compared AB to BC, and C may have
-compared BC to AC. If these comparisons form a chain in either direction, infer
-the answer. Otherwise ask. Each check takes constant time. Never compare
-numerical ranks belonging to two different rows directly.
+[local_sort.py](../examples/local_sort.py) sorts each Entity's incident
+differences by merge sort, merging equal groups. Its default mode uses
+previously completed rows. When A compares AB and AC, B may already have
+compared AB to BC, and C may have compared BC to AC. If these comparisons form a
+chain in either direction, infer the answer. Otherwise ask. Each check takes
+constant time. Never compare numerical ranks belonging to two different rows
+directly.
 
 This takes $O(n^2 \log n)$ time including constant-cost answers and $O(n^2)$
 words of storage. Two lookups in the same row answer any individual question.
@@ -116,9 +119,9 @@ The optional closure mode uses much more memory and has different costs.
 
 ### Reproducing the measurements
 
-Run [benchmark.py](benchmark.py) in this directory with Python 3.12+ and a C++20
-compiler. Omit the compilation step and the `--native` argument to compare only
-the Python implementations.
+Run [benchmark.py](../examples/benchmark.py) in the examples directory with
+Python 3.12+ and a C++20 compiler. Omit the compilation step and the `--native`
+argument to compare only the Python implementations.
 
 ```sh
 g++ -std=c++20 -O3 -march=native closest_rank.cpp -o /tmp/closest_rank
@@ -151,13 +154,13 @@ closure row sort above 50.
 
 ## Parallel batches of Similarity questions
 
-[batched_rank.py](batched_rank.py) runs randomized three-way quicksort across
-all Entities simultaneously. In each unresolved group, compare each alternative
-except the pivot to that group's pivot. Transitivity orders the three groups.
-The middle group is finished. Split the other two groups in the next batch. A
-row's rank for B counts the alternatives strictly closer to the row's Entity
-than B is. Comparing two ranks in the same row gives the original ternary
-answer.
+[batched_rank.py](../examples/batched_rank.py) runs randomized three-way
+quicksort across all Entities simultaneously. In each unresolved group, compare
+each alternative except the pivot to that group's pivot. Transitivity orders the
+three groups. The middle group is finished. Split the other two groups in the
+next batch. A row's rank for B counts the alternatives strictly closer to the
+row's Entity than B is. Comparing two ranks in the same row gives the original
+ternary answer.
 
 There are at most $n(n-2)$ questions per batch. With at most $k$ distinct
 difference sizes in any row, at most $k$ rounds suffice, since each pivot
@@ -169,8 +172,8 @@ requires synchronization. This strategy does not preserve the sequential Closest
 Rank choices.
 
 The `inference` dependency group installs a CPU build of PyTorch. To use a GPU,
-run the script in an environment with a CUDA build instead. Examples from this
-directory:
+run the script in an environment with a CUDA build instead. Examples from the
+examples directory:
 
 ```sh
 uv run --group inference python batched_rank.py 100 1000 2000 --model strict
@@ -191,7 +194,7 @@ All ranks were verified. These PyTorch timings are for the CPU. We later
 |    2,000 | Distinct    |      49,446,792 |      33 |   2.093 |
 |    2,000 | Five sizes  |       9,889,070 |       5 |   0.361 |
 
-For the 100-Entity comparison in the [strategy guide](README.md), we used the
+For the 100-Entity comparison in the [strategy guide](../README.md), we used the
 same input as `benchmark.py`. Its Python random generator and PyTorch's
 generator produce different permutations even with the same seed. To repeat the
 batched measurement on that exact input, run this from the same directory with

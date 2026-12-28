@@ -13,7 +13,7 @@ determine how many questions go into a batch.
 
 ## The algorithm
 
-Begin each round with the current [Closest Rank](README.md) scores.
+Begin each round with the current [Closest Rank](../README.md) scores.
 
 1. On each Entity's list, keep one member of each group of differences known to
    be equal. Sort by score and offer the unanswered comparisons between
@@ -89,7 +89,8 @@ uncapped batching at 8.25. Its worst case was 11 questions. The
 
 ## Reproducing the results
 
-Run the [Python prototype](adaptive_batch.py) from this directory.
+Run the [Python prototype](../examples/adaptive_batch.py) from the examples
+directory.
 
 ```sh
 python3 adaptive_batch.py

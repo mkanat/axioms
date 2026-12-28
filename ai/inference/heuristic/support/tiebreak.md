@@ -16,9 +16,9 @@ We found a tree that needs just 764 exceptions to alphabetical order among
 depends only on the previous answers. Finding that tree is much more work than
 following it.
 
-The [count of strict answer sets](../notes/notes.md) gives a lower bound of 20.
-An [unrestricted strategy](bounds.md) guarantees 21. We don't know whether
-Closest Rank can match it by changing only the tie-breaking rule.
+The [count of strict answer sets](../../notes/notes.md) gives a lower bound
+of 20. An [unrestricted strategy](bounds.md) guarantees 21. We don't know
+whether Closest Rank can match it by changing only the tie-breaking rule.
 
 ## Can we do it by looking just one question ahead?
 
@@ -46,7 +46,7 @@ lowest average here, but more than doubled the number of worst cases.
 
 ## Checking the result
 
-Run [tiebreak.cpp](tiebreak.cpp) from this directory.
+Run [tiebreak.cpp](../examples/tiebreak.cpp) from the examples directory.
 
 ```sh
 g++ -O3 -march=native -std=c++20 tiebreak.cpp -o /tmp/tiebreak

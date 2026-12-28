@@ -11,7 +11,7 @@ provides Z3.
 prek run ruff-check --all-files
 prek run ruff-format --all-files
 prek run pyrefly --all-files
-uv run --group inference python ai/inference/heuristic/batched_rank.py 100
+uv run --group inference python ai/inference/heuristic/examples/batched_rank.py 100
 ```
 
 ## Building LaTeX and PDF papers

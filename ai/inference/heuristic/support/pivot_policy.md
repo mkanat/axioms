@@ -28,10 +28,10 @@ on all lists, since they share the same round trip.
 3. Otherwise, use two pivots per group if that total fits the budget. Use one if
    it doesn't. Partition the groups and repeat.
 
-The [prototype](pivot_policy.py) caps the final batch at $n(n-1)$ questions to
-keep storage quadratic. It computes the totals from the sizes of the remaining
-groups before generating any questions. Pivots use the same estimates from the
-other lists as in the [earlier experiment](multipivot.md).
+The [prototype](../examples/pivot_policy.py) caps the final batch at $n(n-1)$
+questions to keep storage quadratic. It computes the totals from the sizes of
+the remaining groups before generating any questions. Pivots use the same
+estimates from the other lists as in the [earlier experiment](multipivot.md).
 
 If one pivot would require another round, finishing within this budget is at
 least as cheap as continuing with that pivot. But ties can let a single pivot
@@ -69,7 +69,7 @@ strategy first when ties are common.
 From the repository root run
 
 ```sh
-uv run --group inference python ai/inference/heuristic/pivot_policy.py 100 500 --prices 10000 100000
+uv run --group inference python ai/inference/heuristic/examples/pivot_policy.py 100 500 --prices 10000 100000
 ```
 
 The output lists size, whether differences are distinct, price, method, mean

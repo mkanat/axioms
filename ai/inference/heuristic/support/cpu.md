@@ -11,12 +11,12 @@ questions than either version.
 
 ## What the CPU actually does
 
-We used the same [C++ implementation](cpu.cpp) and input format for all five
-methods. The input is an in-memory table of simulated differences. The code uses
-the answers to comparisons only. Numerical distances never become rank estimates
-or bucket indices. This models cheap local comparisons that can be evaluated in
-parallel. It does not include waiting for people, a network or a model to
-answer.
+We used the same [C++ implementation](../examples/cpu.cpp) and input format for
+all five methods. The input is an in-memory table of simulated differences. The
+code uses the answers to comparisons only. Numerical distances never become rank
+estimates or bucket indices. This models cheap local comparisons that can be
+evaluated in parallel. It does not include waiting for people, a network or a
+model to answer.
 
 We assign whole lists to threads. Within a list, we tried five approaches.
 
@@ -116,8 +116,8 @@ extra work can easily outweigh these millisecond savings.
 From the repository root on a machine with AVX-512F, GCC and OpenMP, run
 
 ```sh
-uv run --group inference python ai/inference/heuristic/hardware_inputs.py /tmp/axioms-hw
-cd ai/inference/heuristic
+uv run --group inference python ai/inference/heuristic/examples/hardware_inputs.py /tmp/axioms-hw
+cd ai/inference/heuristic/examples
 g++ -O3 -march=native -std=c++20 -fopenmp cpu.cpp -o /tmp/ax-cpu
 for t in 8 16 32 1; do
     for n in 256 512 1024 2048; do
@@ -131,12 +131,12 @@ done
 
 Use Bash for the loop. This host has physical cores 0 through 15 and their
 siblings 16 through 31. Adjust affinity on other machines. We used GCC 16.2.1.
-The [input generator](hardware_inputs.py) makes symmetric matrices of 32-bit
-integers with the largest signed value on the diagonal. Each output has $-1$ on
-the diagonal. We check every entry against sorted lower bounds after every run.
-The clock includes thread-local scratch allocation, question selection,
-simulated comparisons and rank output. It excludes allocating the reusable input
-and output matrices, loading files and verification.
+The [input generator](../examples/hardware_inputs.py) makes symmetric matrices
+of 32-bit integers with the largest signed value on the diagonal. Each output
+has $-1$ on the diagonal. We check every entry against sorted lower bounds after
+every run. The clock includes thread-local scratch allocation, question
+selection, simulated comparisons and rank output. It excludes allocating the
+reusable input and output matrices, loading files and verification.
 
 Each CSV records one timed run per line. There is one untimed warmup per method
 and input. The order rotates over five timed runs per input. Take the median of

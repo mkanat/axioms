@@ -97,11 +97,11 @@ python3 -m unittest ai.inference.labeler.test_assistant
 ## How it works
 
 The [assistant](assistant.py) reuses the repository's
-[closure](../heuristic/similarity.py). For each candidate distance, count its
-known successors and predecessors, including itself and its ties in both counts.
-The score is their difference divided by the square root of their sum. The
-normalization moderates the influence of candidates with many observations. This
-is a variant of [Closest Rank](../heuristic/README.md).
+[closure](../heuristic/examples/similarity.py). For each candidate distance,
+count its known successors and predecessors, including itself and its ties in
+both counts. The score is their difference divided by the square root of their
+sum. The normalization moderates the influence of candidates with many
+observations. This is a variant of [Closest Rank](../heuristic/README.md).
 
 Sort by descending score within each ranking and choose the closest unresolved
 neighbors, preferring smaller combined counts when gaps tie. The score increases
@@ -114,5 +114,5 @@ Use modest lists. The closure uses quadratic space in the number of candidates
 for one ranking and quartic space in the number of entities in all-anchor mode.
 Scores and neighbor lists are recomputed for each question.
 
-See the [evaluation on 5,000 human rankings](../validation/) for results on the
+See the [evaluation on 5,000 human rankings](../validation) for results on the
 SUSHI preference survey.

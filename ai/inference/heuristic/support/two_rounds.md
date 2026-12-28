@@ -8,8 +8,8 @@ approaches zero. This holds for every consistent set of answers. We can fix the
 first batch in advance without knowing anything about the universe except its
 size.
 
-As in [the strategy guide](README.md), we ask only about individual Entities. A
-round is a batch chosen using only answers from earlier rounds. We count
+As in [the strategy guide](../README.md), we ask only about individual Entities.
+A round is a batch chosen using only answers from earlier rounds. We count
 questions and allow unlimited computation to choose them.
 
 ## Why one round requires every question

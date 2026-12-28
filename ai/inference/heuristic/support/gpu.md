@@ -20,10 +20,10 @@ tested a discrete GPU.
 
 The input is a symmetric matrix of 32-bit integers. Each row holds the
 differences from one Entity to the others, plus a sentinel on the diagonal. The
-[GPU kernels](gpu.wgsl) only copy and compare these scores. This simulates a
-source of inexpensive answers already available in memory. Computing the scores
-is outside the experiment. The required output is the number of strictly closer
-alternatives for every entry, with -1 on the diagonal.
+[GPU kernels](../examples/gpu.wgsl) only copy and compare these scores. This
+simulates a source of inexpensive answers already available in memory. Computing
+the scores is outside the experiment. The required output is the number of
+strictly closer alternatives for every entry, with -1 on the diagonal.
 
 **Bitonic sorting.** One workgroup sorts each row. At each stage every
 alternative has a comparison partner. The order of the positions to compare is
@@ -64,8 +64,8 @@ submission and waiting. The host and integrated GPU share physical memory.
 
 At 2,048 Entities with distinct differences, bitonic sorting took about half the
 wall time of partitioning while making almost three times as many comparisons.
-This is one reason [question counts](README.md) alone can be misleading on real
-hardware.
+This is one reason [question counts](../README.md) alone can be misleading on
+real hardware.
 
 | Method at 2,048 Entities      |   Comparisons | Logical rounds |
 | ----------------------------- | ------------: | -------------: |
@@ -89,20 +89,20 @@ workgroups of 1,024 lanes and at least 32,776 bytes of shared storage. Use
 `--sizes 256 512` for smaller limits.
 
 ```sh
-uv run --group inference python ai/inference/heuristic/hardware_inputs.py /tmp/axioms-hw
-uv run --no-project ai/inference/heuristic/gpu.py /tmp/axioms-hw --runs 4
+uv run --group inference python ai/inference/heuristic/examples/hardware_inputs.py /tmp/axioms-hw
+uv run --no-project ai/inference/heuristic/examples/gpu.py /tmp/axioms-hw --runs 4
 ```
 
-The [driver](gpu.py) uses inline dependencies including wgpu 0.33.0 and Vulkan
-bindings 1.3.275.1. It checks the adapter's Vulkan timestamp period (10 ns per
-tick here). It converts raw pass timestamps to milliseconds. On this device the
-direct counting pass at 2,048 took about 251 ms and the corresponding wall time
-was about 258 ms.
+The [driver](../examples/gpu.py) uses inline dependencies including wgpu 0.33.0
+and Vulkan bindings 1.3.275.1. It checks the adapter's Vulkan timestamp period
+(10 ns per tick here). It converts raw pass timestamps to milliseconds. On this
+device the direct counting pass at 2,048 took about 251 ms and the corresponding
+wall time was about 258 ms.
 
-The [shared inputs](hardware_inputs.py) use seeds 42, 43 and 44. We warmed up
-once per method per input, rotated the four methods through all four positions,
-and report separate pooled medians over twelve timed runs per cell. Pivot counts
-and round depths are medians from a separate instrumented dispatch on each
-input. We checked every timed output against independent CPU sorting.
+The [shared inputs](../examples/hardware_inputs.py) use seeds 42, 43 and 44. We
+warmed up once per method per input, rotated the four methods through all four
+positions, and report separate pooled medians over twelve timed runs per cell.
+Pivot counts and round depths are medians from a separate instrumented dispatch
+on each input. We checked every timed output against independent CPU sorting.
 Compilation, buffer allocation, input generation, verification and reading the
 timing records are outside the wall time.

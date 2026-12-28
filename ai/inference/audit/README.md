@@ -78,8 +78,9 @@ on the new training file before computing scores.
 [The benchmark](benchmark.py) draws five random strict rankings of pairwise
 differences among 24 entities. It assigns each question to training with
 probability 0.25 and puts the rest in test. Each question occurs once per
-universe. We ran the repository's existing [Closure](../heuristic/similarity.py)
-both per anchor and across all anchors.
+universe. We ran the repository's existing
+[Closure](../heuristic/examples/similarity.py) both per anchor and across all
+anchors.
 
 | Method                                     | Answers recovered out of 22,799 |
 | ------------------------------------------ | ------------------------------: |
@@ -100,5 +101,5 @@ python3 -m ai.inference.audit.benchmark
 python3 -m unittest ai.inference.audit.test_audit
 ```
 
-See the [evaluation on 5,000 human rankings](../validation/) for results on the
+See the [evaluation on 5,000 human rankings](../validation) for results on the
 SUSHI preference survey.

@@ -4,7 +4,7 @@ _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 A second pivot can save rounds. Adding it too early can cost a lot of questions.
 For 500 Entities with distinct differences, we found a way to reduce both counts
-relative to [parallel three-way quicksort](README.md). We used the other
+relative to [parallel three-way quicksort](../README.md). We used the other
 Entities' unfinished lists to choose pivots and switched from one pivot to two
 near the end.
 
@@ -69,7 +69,7 @@ all groups are finished.
 
 These are means over ten matched inputs with 500 Entities. Question counts are
 rounded to the nearest integer. Times measure CPU computation with simulated
-answers. All rows use the same [PyTorch prototype](multipivot.py).
+answers. All rows use the same [PyTorch prototype](../examples/multipivot.py).
 
 ### All differences distinct
 
@@ -125,7 +125,7 @@ distributions.
 From the repository root run
 
 ```sh
-uv run --group inference python ai/inference/heuristic/multipivot.py 100 500 --samples 10
+uv run --group inference python ai/inference/heuristic/examples/multipivot.py 100 500 --samples 10
 ```
 
 We used PyTorch 2.16.0 on an AMD Ryzen 9 9950X with eight CPU threads. The

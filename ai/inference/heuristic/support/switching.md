@@ -69,10 +69,10 @@ comparisons see the [hardware measurements](hardware.md).
 
 ## Reproduction
 
-Run [switching.py](switching.py) in this directory. Each model uses consecutive
-seeds starting at 2000, drawing either a random permutation or independent
-uniform values from five levels. Each policy gets the same inputs. The program
-checks every final comparison against the hidden order.
+Run [switching.py](../examples/switching.py) in the examples directory. Each
+model uses consecutive seeds starting at 2000, drawing either a random
+permutation or independent uniform values from five levels. Each policy gets the
+same inputs. The program checks every final comparison against the hidden order.
 
 ```sh
 python3 switching.py 12 --prices 4

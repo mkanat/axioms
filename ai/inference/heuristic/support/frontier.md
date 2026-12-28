@@ -60,11 +60,11 @@ required comparison follows from a directed path of queried comparisons, since
 otherwise two strict extensions could disagree about it. Its endpoints are equal
 exactly when every step was a real tie.
 
-Run [frontier.py](frontier.py) with `python3 frontier.py`. The program prints
-the budgets and the indices of one feasible first batch in the
-[shared question order](similarity.py). It also replays the selected strategies
-on all 13 and 3,147 answer sets respectively, including ties, and checks each
-inferred answer.
+Run [frontier.py](../examples/frontier.py) from the examples directory with
+`python3 frontier.py`. The program prints the budgets and the indices of one
+feasible first batch in the [shared question order](../examples/similarity.py).
+It also replays the selected strategies on all 13 and 3,147 answer sets
+respectively, including ties, and checks each inferred answer.
 
 ## Can a fixed number of rounds keep the optimal question count?
 

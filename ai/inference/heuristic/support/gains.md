@@ -27,10 +27,11 @@ One reason ties can matter so much is that a single comparison can order two
 whole groups of equal differences. The algorithm doesn't know in advance how
 many sizes there are.
 
-Run [gains.py](gains.py) with `python3 gains.py 40`, substituting 10 or 20 for
-the other sizes. We used random permutations or independent uniform draws from
-five ranks, with seed 42. The script checks every answer and verifies that total
-gain plus questions asked equals the number of questions.
+Run [gains.py](../examples/gains.py) from the examples directory with
+`python3 gains.py 40`, substituting 10 or 20 for the other sizes. We used random
+permutations or independent uniform draws from five ranks, with seed 42. The
+script checks every answer and verifies that total gain plus questions asked
+equals the number of questions.
 
 ## Can one answer settle most of what remains?
 

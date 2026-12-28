@@ -23,8 +23,8 @@ comparison between the two groups puts the first group earlier, and all
 remaining comparisons involving $CE$ and $DE$ are settled with both differences
 above the groups. Either insertion can come out any way regardless of the other.
 
-We use the [paper's ordering assumptions](README.md), with unlimited batch size
-and cost $Q+\lambda R$ for $Q$ questions and $R$ rounds, $\lambda\ge 0$. We
+We use the [paper's ordering assumptions](../README.md), with unlimited batch
+size and cost $Q+\lambda R$ for $Q$ questions and $R$ rounds, $\lambda\ge 0$. We
 exclude planning time.
 
 ## How to recognize independent work

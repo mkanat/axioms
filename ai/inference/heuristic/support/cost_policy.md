@@ -87,8 +87,8 @@ choose the questions.
 
 ## How the search works
 
-Run [cost_policy.py](cost_policy.py) with `python3 cost_policy.py`. It uses only
-the Python standard library.
+Run [cost_policy.py](../examples/cost_policy.py) from the examples directory
+with `python3 cost_policy.py`. It uses only the Python standard library.
 
 Start with a vertex for each difference. An edge indicates a comparison we can
 ask. Contract any subset of edges representing known ties. Remove loops and

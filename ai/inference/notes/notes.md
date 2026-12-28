@@ -88,10 +88,11 @@ sources. For n = 5, 542880 sheets imply at least 20 questions. Adding E to four
 sorted Entities costs at most eight to insert E into their four lists and five
 to sort E's list (two pairs, compare their larger elements, then insert the
 remaining smaller element into three positions). That gives a simple upper bound
-of 23. A [decision tree search](../heuristic/bounds.md) improves the upper bound
-to 21. The [five-Entity verifier](../collections/support/adaptive_five.md) shows
-that 21 is optimal with individual questions. Allowing one comparison of
-disjoint differences reduces the optimum to 20.
+of 23. A [decision tree search](../heuristic/support/bounds.md) improves the
+upper bound to 21. The
+[five-Entity verifier](../collections/support/adaptive_five.md) shows that 21 is
+optimal with individual questions. Allowing one comparison of disjoint
+differences reduces the optimum to 20.
 
 ## Collections and Orderings
 
@@ -101,5 +102,5 @@ questions and to discovering the full Ordering of differences.
 ## Practical strategies
 
 See [Choosing Which Similarity Questions to Ask](../heuristic/README.md) for the
-algorithms and [the experiments](../heuristic/experiments.md) for measurements
-and reproduction instructions.
+algorithms and [the experiments](../heuristic/support/experiments.md) for
+measurements and reproduction instructions.
