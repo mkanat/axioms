@@ -89,7 +89,14 @@ sorted Entities costs at most eight to insert E into their four lists and five
 to sort E's list (two pairs, compare their larger elements, then insert the
 remaining smaller element into three positions). That gives a simple upper bound
 of 23. A [decision tree search](../heuristic/bounds.md) improves the upper bound
-to 21, leaving 20 or 21 as the exact optimum.
+to 21. The [five-Entity verifier](../collections/support/adaptive_five.md) shows
+that 21 is optimal with individual questions. Allowing one comparison of
+disjoint differences reduces the optimum to 20.
+
+## Collections and Orderings
+
+The [Part III notes](collections.md) extend these results to Collection
+questions and to discovering the full Ordering of differences.
 
 ## Practical strategies
 
