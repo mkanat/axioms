@@ -13,6 +13,10 @@ These are **exact maxima**. The two simple maxima in the second row require
 different choices. The [unrestricted bounds](first.md) are attained by the same
 midpoint construction. No additional labels can improve any entry in the table.
 
+For any number $k$ of simple decisions, [exactly $k+2$ labels](enough.md)
+suffice to attain the maximum number of individual answers. The
+[construction](simple_growth.md) gives a lower bound for every $k$.
+
 One simple answer can say $AB<AC/2$, by having A favor B over $(A,C)$. Then
 $AB<AC$ and $AB<BC$ by the triangle inequality. Three settled comparisons would
 require the entirety of a triple by the

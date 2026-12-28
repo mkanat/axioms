@@ -14,7 +14,28 @@ For four Entities with nesting, the cost depends on what we can choose.
   targets. The proof explains why even Collections containing many more
   individuals cannot beat it. With [only simple pairs](first_two.md), two
   answers can settle at most nine individual answers or eleven Ordering
-  comparisons. Nesting raises those maxima to twelve and fifteen.
+  comparisons. Nesting raises those maxima to twelve and fifteen. For individual
+  answers the next exact maxima with simple Collections are
+  [25](three_decisions.md), [53](four_decisions.md) and
+  [97, 160, 243 and 351](more_decisions.md). For any number of decisions
+  [the gap from nesting is at most ten](simple_growth.md). Starting with nine
+  decisions, there is an example where each additional answer settles every new
+  question involving one new Entity.
+- **Keep the earlier answers.** At eight decisions we can settle 351 questions.
+  If we [keep an optimal seven](extend_optimum.md) and add one Entity with the
+  eighth decision, the maximum is 350. If we
+  [introduce one Entity at every step](extend_optimum.md#introducing-one-entity-at-every-step),
+  it is 349. For this last case the exact maximum for every $k$ is
+  $3\binom{k+2}{3}-\min\{2k-1,k+3,11\}$. One sequence
+  [keeps just eleven questions open](extend_optimum.md#keeping-the-same-eleven-questions-open)
+  indefinitely. Getting the best result at nine decisions requires giving up at
+  least one answer at seven.
+- **Update an existing inference.** With one question that
+  [genuinely uses a new Entity](extend_optimum.md#can-one-answer-about-a-new-entity-settle-an-old-question),
+  every old strict preference that was possible remains possible. The only old
+  questions worth rechecking are the ones with just one possible preference and
+  a possible tie. If all earlier answers were strict, even the set of possible
+  old Orderings stays the same.
 - **Choose a description.** The [line criterion](lines.md) tells us which
   individual answer sheets or Orderings can be forced with just $n-2$ nested
   Collection answers. Even those same answers can cost $\binom n2-1$ in a
