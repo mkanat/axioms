@@ -326,7 +326,6 @@ Now we have four entities: A, B, C, and D. Some basic math about those:
 - Before applying our axioms, there are $3^{12}$ (531,441) possible combinations
   of those Similarity questions.
 - After applying our axioms, there are only 3,147 valid combinations.
-- This allows for 4,683 potential Orderings of differences in the universe.
 
 Let's say I know the answer to just one Similarity question. In this case, let's
 say it's $A \mathrel{-} B \mathrel{-} C$, like we started off with when
@@ -335,14 +334,12 @@ analyzing three entities. That leaves us with:
 - 11 remaining Similarity questions
 - 453 possible combinations of answers to those 11 questions after applying our
   axioms
-- 541 possible Orderings of differences
 
 Okay. What if I know two? Let's say I also know $A \mathrel{-} D \mathrel{-} C$.
 Then there are:
 
 - 10 remaining Similarity questions
 - 59 possible combinations of answers to those 10 questions (obeying our axioms)
-- 75 possible Orderings of differences
 
 These numbers keep getting smaller and smaller. However, there's an important
 thing to understand: they get smaller in different ways depending on _what_
@@ -740,14 +737,19 @@ Collections as well.
 
 ### Orderings vs Similarity
 
-You may have noticed something odd in the above math. Once you have four
-entities in the universe, the number of available Orderings and the number of
-possible combinations of Similarity questions are not the same. That didn't
-happen at three entities---there were 13 valid combinations of Similarity
-answers and 13 valid Orderings that could result.
+Now, there's one thing we didn't go over in the Similarity equations above. When
+you have four entities and 12 total Similarity questions, you have 3,147 valid
+combinations of Similarity questions per our axioms. However, that actually
+allows for 4,683 potential Orderings of differences in the universe.
 
-To understand this, let's look at an example where we know all 12 Similarity
-answers but still don't know the Ordering of differences in the universe.
+Once you have four or more entities in the universe, the number of available
+Orderings and the number of possible combinations of Similarity questions are
+not the same. That didn't happen at three entities---there were 13 valid
+combinations of Similarity answers and 13 valid Orderings that could result.
+
+To understand how this can happen, let's look at an example where we know all 12
+Similarity answers but still don't know the Ordering of differences in the
+universe.
 
 - A's answers: $B \mathrel{-} A \rightarrow C$, $B \mathrel{-} A \mathrel{-} D$,
   $C \leftarrow A \mathrel{-} D$
@@ -763,3 +765,15 @@ Interestingly, knowing that, there are still multiple possible Orderings:
 - $AC < BD < AB = BC = AD = CD$
 - $AC = BD < AB = BC = AD = CD$
 - $BD < AC < AB = BC = AD = CD$
+
+This is because of a principle that the Space paper notes: you can't fix the
+geometry of a universe purely through Similarity questions on individual
+Entities. You must use Collections to get to a single fixed Ordering.
+
+Here are the Collection decisions that would fix each of the above Orderings:
+
+| Collection decision                         | Ordering                      |
+| ------------------------------------------- | ----------------------------- |
+| $(B,C) \leftarrow (A,B) \mathrel{-} (A,D)$  | $AC < BD < AB = BC = AD = CD$ |
+| $(B,C) \mathrel{-} (A,B) \mathrel{-} (A,D)$ | $AC = BD < AB = BC = AD = CD$ |
+| $(B,C) \mathrel{-} (A,B) \rightarrow (A,D)$ | $BD < AC < AB = BC = AD = CD$ |
