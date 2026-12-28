@@ -8,12 +8,5 @@ way?
   how they work with three Entities.
 - [Choosing Which Similarity Questions to Ask](heuristic/) compares three
   strategies for larger groups.
-- [Research notes on four Entities](notes/notes.md) count the possible answers
-  and explore how many questions it takes to settle them all.
-
-## Tools and experiments
-
-- [Tools](tools/) for auditing benchmarks and collecting judgments from a
-  person.
-- [Experiments](experiments/) on model behavior, compression, neural networks
-  and validation of the tools on human rankings.
+- [Inference with Collections](collections/) summarizes what we can infer by
+  comparing Collections of Entities.

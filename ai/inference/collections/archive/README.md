@@ -114,7 +114,7 @@ $$
 Since $K$ is a Gram matrix, the first test gives invertibility. The second gives
 $b^T K^{-1} b<1$. This is the squared Frobenius norm of the orthogonal
 projection $P$ of the identity onto the span of the $H_i$. Consequently $G=I-P$
-is positive definite, since $\|P\|_{\rm op}\leq\|P\|_F<1$. Also
+is positive definite, since $\|P\|_{\mathrm{op}}\leq\|P\|_F<1$. Also
 $\langle H_i,G\rangle=0$ for every i.
 
 Factor $G=ZZ^T$. Appending $Z$ to $X$ preserves every supplied dot product
