@@ -906,6 +906,34 @@ Entities---some answers don't tell us anything new.)
 
 ### Maximum Inference Power of Collection Answers
 
+If you allow arbitrarily nested Collections, you can determine at most
+
+$$
+\boxed{\frac{k(k+1)(k+2)}{2}}
+$$
+
+individual Entity Similarity answers, assuming at least $k+2$ Entities are
+available. That looks like this:
+
+| Decisions | Maximum Answers |
+| --------: | --------------: |
+|         1 |               3 |
+|         2 |              12 |
+|         3 |              30 |
+|         4 |              60 |
+|         5 |             105 |
+|        10 |             660 |
+
+To achieve this maximum, start with $(A,C) \mathrel{-} B \mathrel{-} (B,(A,C))$.
+This says that B is just as far from $(A,C)$ as it is from the point halfway
+there. So B must be the midpoint of A and C. Repeat the same pattern to make C
+the midpoint of B and D, and so on. After $k$ decisions, all $k+2$ Entities are
+equally spaced on a line.
+
+#### With Simple Collections
+
+What if we only allow two-Entity Collections?
+
 Let $F(k)$ be the maximum number of individual Similarity answers forced by $k$
 simple Collection decisions, starting with no prior knowledge and at least $k+2$
 Entities available.
@@ -920,7 +948,7 @@ $$
 Then for $k\geq 1$,
 
 $$
-\boxed{N(k)-\min(2k-1,14) \leq F(k) \leq N(k)}
+\boxed{N(k)-\min\{2k-1,5+\lceil k/2\rceil,10\} \leq F(k) \leq N(k)}
 $$
 
 Here are the bounds we know can be achieved:
@@ -931,15 +959,23 @@ Here are the bounds we know can be achieved:
 |         2 |          9 |
 |         3 |         25 |
 |         4 |         53 |
-|         5 |         96 |
-|        10 |        646 |
+|         5 |         97 |
+|         6 |        160 |
+|         7 |        243 |
+|         8 |        351 |
+|         9 |        485 |
+|        10 |        650 |
+
+We do not yet know the exact formula for what is achievable with simple
+Collections, but the general scale is similar to arbitrary Collections.
 
 ### General Uses of Collections in Inference
 
 There are a lot of different ways you can use Collections during inference. A
 few are:
 
-- Fixing positions. Force B to be the midpoint of A and C.
-- Comparing disjoint differences. Determine whether $AB < CD$, $AB = CD$, or
+- **Fixing positions**: Force B to be the midpoint of A and C.
+- **Comparing disjoint differences**: Determine whether $AB < CD$, $AB = CD$, or
   $AB > CD$.
-- Inferring preferences. If A favors B over $(A,C)$, then B must favor A over C.
+- **Inferring preferences**: If A favors B over $(A,C)$, then B must favor A
+  over C.
