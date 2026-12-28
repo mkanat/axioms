@@ -44,11 +44,13 @@ sound and demonstrates that you _can_ derive these things from the principles in
 
 ## Lean proofs
 
-[ReasonSpace](https://github.com/mkanat/reasonspace) is a Git submodule at
-`space/lean/ReasonSpace`. Clone with
-`git clone --recurse-submodules https://github.com/mkanat/axioms.git`. For an
-existing checkout, run `git submodule update --init` after pulling to use the
-proofs pinned here.
+There are numerous Lean proofs for these papers in the
+[GitHub repository](https://github.com/mkanat/axioms).
+
+The most carefully maintained proofs are the ones for
+[Space From Reason Alone](space/space_from_reason_alone.md), which are in their
+own repository:
+[https://github.com/mkanat/reasonspace](https://github.com/mkanat/reasonspace).
 
 ## Licenses
 
