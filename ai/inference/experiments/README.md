@@ -1,0 +1,13 @@
+# Experiments on inference from Similarity
+
+- [What do model comparisons mean?](behavior/) tests whether Similarity
+  judgments predict word senses and next-token choices.
+- [Can Similarity inference eliminate neural network weights?](compression/)
+  tests which token judgments can be inferred, when the original weights can be
+  recovered and what a language model still needs to answer.
+- [A network with grouped observations](neural/) learns to use common
+  intermediaries. A control can also improve just by counting wins.
+- [A Transformer with individual comparison tokens](transformer/) tests the
+  effect of changing the training examples while holding model size fixed.
+- [Validation on 5,000 human rankings](validation/) measures how much the audit
+  changes a model comparison and how many questions the assistant saves.
