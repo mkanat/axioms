@@ -11,14 +11,19 @@ me, [Max Kanat-Alexander](https://max.kanat.us/). (That is, the words are from
 me, not an AI, except in a few places that I have not finished editing, which
 are noted in the text as being written by the AI, still.)
 
-From those principles alone, I have had an AI derive all of these things and
-write numerous papers on them. I have done my best to check these papers to be
+## Further Papers Written by Me
+
+- [ai/](ai/) What an AI can infer from Similarity decisions alone.
+
+## Derived Papers Written by AI
+
+From the principles in the Space paper, I have had an AI derive numerous other
+things and write papers on them. I have done my best to check these papers to be
 sure they rely on nothing but the axioms in
 [Space From Reason Alone](space/space_from_reason_alone.md). They are:
 
 - [time/](time/) How to construct time itself.
 - [math/](math/) The foundations of mathematics.
-- [ai/](ai/) What an AI can infer from Similarity decisions.
 - [physics/](physics/) Potential explanations for physics based on our axioms.
 - [proof/](proof/) The basics of proof itself.
 - [computation/](computation/) How computation can be performed starting from
