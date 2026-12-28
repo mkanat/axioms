@@ -9,7 +9,7 @@ from math import isqrt
 type Row = tuple[int, ...]
 type Decision = tuple[str, str, str]
 
-LABELS = "CABDEFGHIJKLMNOPQRSTUVWXYZab"
+LABELS = "CABDEFGHIJKLMNOPQRSTUVWXYZabcd"
 FIRST = ("AA", "BC", "AB")
 BRIDGE = ("IJ", "MN", "HK")
 DOUBLE_ERROR = {BRIDGE, ("AD", "HI", "BB")}
@@ -168,13 +168,16 @@ def dominates(x: Row, y: Row) -> bool:
     limit = 3 * (r * r - s * s) + 2 * c[1]
     if limit >= 2 * (sum(map(abs, c[2:])) + sum(map(abs, d[1:]))):
         return True
-    for q in (0, 1):
+    # Try q = 0 and 1 first. The construction in nine.py also uses 7/8.
+    for eight_q in (0, 8, 7):
         intercept = Fraction(0)
         slope = Fraction(2 * d[1])
         for a, b in zip(c[2:], d[2:], strict=True):
             if a == b == 0:
                 continue
-            weight = Fraction(isqrt(10000 * (a * a + b * b - 2 * q * a * b)), 100)
+            weight = Fraction(
+                isqrt(2500 * (4 * (a * a + b * b) - eight_q * a * b)), 100
+            )
             if weight == 0:
                 break
             intercept += weight + (a * a + b * b) / weight

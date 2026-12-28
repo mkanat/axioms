@@ -11,17 +11,22 @@ $$
 The [general upper bound](first.md) is $N(k)$ even with arbitrary nesting. With
 simple Collections we get within **ten answers** of it for every $k$.
 
-Here is a compact way to write the best constructions in the table.
+For the first fifteen decisions and for all later decisions we have
 
 $$
 \begin{aligned}
-D(k)&=\min\{2k-1,\,5+\lceil k/2\rceil,\,10\},\\
+D(k)&=\begin{cases}
+\min\{2k-1,\,5+\lceil k/2\rceil,\,10\} & 1\le k\le15,\\
+9 & k\ge16,
+\end{cases}\\
 N(k)-D(k)&\le F(k)\le N(k).
 \end{aligned}
 $$
 
-**The lower bound is exact for $1\le k\le8$.** For $k\ge9$ we know how to settle
-$N(k)-10$ questions. Whether more can be settled remains open.
+**The lower bound is exact for $1\le k\le8$.** For $k\ge9$ optimality is open.
+The construction leaving ten questions open can be improved by
+[adding eight Entities together](nine.md) to the eight-decision example. This
+leaves only nine questions open for every $k\ge16$.
 
 The middle term records the paired gaps of eight and nine. The first four maxima
 follow from [one and two decisions](first_two.md),
@@ -42,7 +47,9 @@ next four maxima.
 |         9 |        485 |    495 |          10 |
 |        10 |        650 |    660 |          10 |
 |        11 |        848 |    858 |          10 |
-| 12 and up |  $N(k)-10$ | $N(k)$ |          10 |
+|  12 to 15 |  $N(k)-10$ | $N(k)$ |          10 |
+|        16 |      2,439 |  2,448 |           9 |
+| 17 and up |   $N(k)-9$ | $N(k)$ |           9 |
 
 The first break from $N(k)-(2k-1)$ occurs at **five**. That formula gives 96,
 and five decisions can settle 97. One can achieve each of the first five maxima
@@ -383,9 +390,9 @@ $$
 
 The right side is affine in $q$, so it suffices to check the resulting bound at
 $q=1$ and $q=-1$. The [verifier](simple_growth.py) tries the norms at $q=0$ and
-$q=1$ rounded down to hundredths as the two choices of weights. It skips zero
-terms and uses only valid positive weights. All comparisons use exact rational
-arithmetic.
+$q=1$ rounded down to hundredths. It also tries $q=7/8$ for the
+[sixteen-decision construction](nine.md). It skips zero terms and uses only
+valid positive weights. All comparisons use exact rational arithmetic.
 
 Run `python3 ai/inference/collections/support/simple_growth.py`. The output
 gives the number of decisions, the number of judgments left unchecked, and those

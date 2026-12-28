@@ -666,7 +666,7 @@ def check_eleven() -> None:
         ("CS", "PR", "AS"),
         ("CT", "QS", "AT"),
     ]
-    names = growth.LABELS
+    names = growth.LABELS[: len(rules) + 2 + 8]  # Continue through x_10.
     for i in range(len(rules) + 2, len(names)):
         z = names[i]
         rules.append(("A" + z, names[i - 3] + names[i - 1], "C" + z))

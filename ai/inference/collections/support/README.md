@@ -20,7 +20,8 @@ For four Entities with nesting, the cost depends on what we can choose.
   [97, 160, 243 and 351](more_decisions.md). For any number of decisions
   [the gap from nesting is at most ten](simple_growth.md). Starting with nine
   decisions, there is an example where each additional answer settles every new
-  question involving one new Entity.
+  question involving one new Entity. From sixteen decisions onward a different
+  example leaves just [nine questions open](nine.md).
 - **Keep the earlier answers.** At eight decisions we can settle 351 questions.
   If we [keep an optimal seven](extend_optimum.md) and add one Entity with the
   eighth decision, the maximum is 350. If we
