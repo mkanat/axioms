@@ -1,8 +1,9 @@
 # A finite formula for the first k simple decisions
 
-The formula here uses only integer arithmetic and signs. It is expensive. The
-[bounds](simple_growth.md) are more useful for estimates. A simple expression
-for the exact maximum remains open.
+The formula here uses only integer arithmetic and signs. The
+[reversal formula](reversals.md) lets us omit the search over assignments of
+answers. Both are expensive. The [bounds](simple_growth.md) are more useful for
+estimates. A simple expression for the exact maximum remains open.
 
 ## A dimension shortcut
 

@@ -27,8 +27,8 @@ decision to attain it.
 There is also a
 [construction starting at nine](simple_growth.md#a-construction-that-continues-from-nine-decisions)
 that settles every new question at every later step. It keeps the same ten old
-questions open. From sixteen decisions on we can improve this by starting with
-the [eight-decision example and adding eight Entities together](nine.md).
+questions open. By [adding several Entities together](nine.md) we can leave nine
+open from thirteen decisions on and seven from fifteen on.
 
 ## Introducing one Entity at every step
 

@@ -11,25 +11,28 @@ $$
 The [general upper bound](first.md) is $N(k)$ even with arbitrary nesting. With
 simple Collections we get within **ten answers** of it for every $k$.
 
-For the first fifteen decisions and for all later decisions we have
+The [reversal formula](reversals.md) is exact but expensive. Here are bounds we
+can evaluate directly.
 
 $$
 \begin{aligned}
 D(k)&=\begin{cases}
-\min\{2k-1,\,5+\lceil k/2\rceil,\,10\} & 1\le k\le15,\\
-9 & k\ge16,
+2k-1 & 1\le k\le4,\\
+8 & 5\le k\le6,\\
+9 & 7\le k\le8,\\
+10 & 9\le k\le12,\\
+9 & 13\le k\le14,\\
+7 & k\ge15,
 \end{cases}\\
 N(k)-D(k)&\le F(k)\le N(k).
 \end{aligned}
 $$
 
 **The lower bound is exact for $1\le k\le8$.** For $k\ge9$ optimality is open.
-The construction leaving ten questions open can be improved by
-[adding eight Entities together](nine.md) to the eight-decision example. This
-leaves only nine questions open for every $k\ge16$.
+By [adding several Entities together](nine.md) we can leave nine questions open
+from thirteen decisions on and just seven from fifteen decisions on.
 
-The middle term records the paired gaps of eight and nine. The first four maxima
-follow from [one and two decisions](first_two.md),
+The first four maxima follow from [one and two decisions](first_two.md),
 [three decisions](three_decisions.md) and [four decisions](four_decisions.md).
 The [check for five through eight decisions](more_decisions.md) establishes the
 next four maxima.
@@ -47,9 +50,12 @@ next four maxima.
 |         9 |        485 |    495 |          10 |
 |        10 |        650 |    660 |          10 |
 |        11 |        848 |    858 |          10 |
-|  12 to 15 |  $N(k)-10$ | $N(k)$ |          10 |
-|        16 |      2,439 |  2,448 |           9 |
-| 17 and up |   $N(k)-9$ | $N(k)$ |           9 |
+|        12 |      1,082 |  1,092 |          10 |
+|        13 |      1,356 |  1,365 |           9 |
+|        14 |      1,671 |  1,680 |           9 |
+|        15 |      2,033 |  2,040 |           7 |
+|        16 |      2,441 |  2,448 |           7 |
+| 17 and up |   $N(k)-7$ | $N(k)$ |           7 |
 
 The first break from $N(k)-(2k-1)$ occurs at **five**. That formula gives 96,
 and five decisions can settle 97. One can achieve each of the first five maxima
@@ -390,9 +396,9 @@ $$
 
 The right side is affine in $q$, so it suffices to check the resulting bound at
 $q=1$ and $q=-1$. The [verifier](simple_growth.py) tries the norms at $q=0$ and
-$q=1$ rounded down to hundredths. It also tries $q=7/8$ for the
-[sixteen-decision construction](nine.md). It skips zero terms and uses only
-valid positive weights. All comparisons use exact rational arithmetic.
+$q=1$ rounded down to hundredths. It also tries $q=7/8$ and $q=3/4$ for the
+[later constructions](nine.md). It skips zero terms and uses only valid positive
+weights. All comparisons use exact rational arithmetic.
 
 Run `python3 ai/inference/collections/support/simple_growth.py`. The output
 gives the number of decisions, the number of judgments left unchecked, and those

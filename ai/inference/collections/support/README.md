@@ -20,8 +20,12 @@ For four Entities with nesting, the cost depends on what we can choose.
   [97, 160, 243 and 351](more_decisions.md). For any number of decisions
   [the gap from nesting is at most ten](simple_growth.md). Starting with nine
   decisions, there is an example where each additional answer settles every new
-  question involving one new Entity. From sixteen decisions onward a different
-  example leaves just [nine questions open](nine.md).
+  question involving one new Entity. From fifteen decisions onward we can leave
+  just [seven questions open](nine.md).
+- **Compute the maximum.** The [reversal formula](reversals.md) uses only the
+  questions. Temporarily give all of them tied answers and count the individual
+  questions on which either preference is possible. Minimizing this count over
+  consistent sets gives the exact number we have to leave open.
 - **Keep the earlier answers.** At eight decisions we can settle 351 questions.
   If we [keep an optimal seven](extend_optimum.md) and add one Entity with the
   eighth decision, the maximum is 350. If we

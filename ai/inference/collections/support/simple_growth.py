@@ -168,8 +168,8 @@ def dominates(x: Row, y: Row) -> bool:
     limit = 3 * (r * r - s * s) + 2 * c[1]
     if limit >= 2 * (sum(map(abs, c[2:])) + sum(map(abs, d[1:]))):
         return True
-    # Try q = 0 and 1 first. The construction in nine.py also uses 7/8.
-    for eight_q in (0, 8, 7):
+    # Try q = 0 and 1 first. The later constructions also use interior points.
+    for eight_q in (0, 8, 7, 6):
         intercept = Fraction(0)
         slope = Fraction(2 * d[1])
         for a, b in zip(c[2:], d[2:], strict=True):
