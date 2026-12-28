@@ -10,6 +10,13 @@ general way to shrink a language model while guaranteeing all of its behavior.
 
 ## Which answer can we infer?
 
+In `the quick brown fox`, `quick` is closer to `the` than to `fox` by
+[word position](sequences/). For a separate test we measured how the words
+affect one another's probabilities.
+[Removing one Pythia weight](sequences/weights.md) preserved all 375 group
+judgments tested in a five-word sequence and its subsequences while changing a
+next-token choice.
+
 Suppose the three Entities are bank, lender and shore. In Pythia-70M, lender
 favors bank over shore, and shore favors bank over lender. Those answers leave
 bank's own choice open. Ask about saving money and bank favors lender. Ask about
