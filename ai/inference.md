@@ -808,8 +808,8 @@ relationship in the universe.
 However, that is "cheating" a little bit: it forces A, B, C, and D onto a single
 line. (That is, our "minimum answers" only work for a one-dimensional universe).
 
-It always takes $n - 1$ Collection decisions to force $n$ Entities onto a single
-line.
+With $n - 1$ simple Collection decisions, we can always put $n$ Entities at
+equal intervals on a single line.
 
 You can also see (in the table) that the Law of Increasing Inference could
 theoretically become even more powerful with Collections.
@@ -819,11 +819,16 @@ theoretically become even more powerful with Collections.
 Let $M_C(U)$ be the minimum number of Collection decisions necessary to
 determine every individual Similarity answer in a particular universe $U$.
 
-If we only allow Collections of two individual Entities, our bounds are:
+If we only allow Collections of two individual Entities, our bounds for
+$3 \leq n \leq 10$ are:
 
 $$
 \boxed{n-1 \leq M_C(U) \leq \frac{n(n-1)}{2}-1}
 $$
+
+For $n \geq 11$, the same upper bound holds. The minimum is
+[either $n-2$ or $n-1$](inference/collections/support/README.md#how-many-answers-do-simple-collections-save).
+We can achieve $n-1$, but we don't know whether we can save one more decision.
 
 | Entities | Individual minimum | Individual maximum | Collection minimum | Collection maximum |
 | -------: | -----------------: | -----------------: | -----------------: | -----------------: |
@@ -834,8 +839,8 @@ $$
 
 Wildly, the Collection _maximum_ is the individual Entity _minimum_.
 
-You can get a very slightly smaller lower bound if you allow arbitrarily nested
-Collections (not just two individual Entities per Collection):
+If we allow arbitrarily nested Collections, we can achieve the lower bound of
+$n-2$ for every $n \geq 3$:
 
 $$
 \boxed{n-2 \leq M_C(U) \leq \frac{n(n-1)}{2}-1}
@@ -863,7 +868,8 @@ regardless of what the Similarity relationships in a universe actually are, the
 proportion of knowledge necessary to describe them using Collection decisions
 approaches zero as the number of Entities increases.
 
-What's interesting is the comparison:
+What's interesting is the comparison. For simple Collections, the best-case
+figures in both tables use the $n-1$ decisions we know suffice.
 
 | Decisions allowed   | Worst-case proportion required | Best-case proportion required |
 | ------------------- | -----------------------------: | ----------------------------: |
@@ -1111,3 +1117,84 @@ The above gives us some examples of how to use Similarity and Collections to
 infer facts about a universe. It may or may not be clear yet exactly how these
 principles could be applied to create more advanced AI systems. That is the
 subject of future papers.
+
+## Appendix: Related Work
+
+_This section was written by Claude Opus 5.6, based on its own search of the
+literature. "We did not find" means just that. It isn't proof that nobody has
+done it before._
+
+### Three Entities
+
+The two general rules in Part I are already known, including the fact that they
+are complete. Victor, Aguilar and Waraich give an equivalent condition in
+Proposition 2.1 of
+[Ordinal Characterization of Similarity Judgments](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10593068/).
+They also show that checking every group of three is not enough once there are
+four Entities.
+
+Inferring new comparisons by chaining together known ones is also established.
+See, for example, McFee and Lanckriet's
+[Learning Multi-modal Similarity](https://jmlr.org/papers/volume12/mcfee11a/mcfee11a.pdf).
+
+### Four or More Entities
+
+Treating Similarity questions as connections between differences that share an
+Entity is known, at least when there are no ties. It appears in
+[Rank-based linkage I](https://arxiv.org/abs/2302.02200) by Darling, Grilliette
+and Logan, which builds on
+[earlier work by Baron and Darling](https://arxiv.org/abs/1908.07645).
+
+Several results in Part II are known or follow quickly from known results:
+
+- **Sorting each Entity's list**: Jamieson and Nowak describe this method in
+  [Low-Dimensional Embedding using Adaptively Selected Ordinal Data](https://nowak.ece.wisc.edu/activeMDS.pdf).
+- **The $\Theta(n^2 \log n)$ growth of necessary questions**: the upper bound
+  comes from that sorting method. The lower bound follows from a count of
+  possible orderings by
+  [Chatziafratis and Indyk](https://arxiv.org/abs/2312.13490).
+- **The Law of Minimum Decisions**: we did not find these bounds stated, but
+  they follow from standard facts about graphs and orderings.
+- **The worst case of ten questions for four Entities**: we did not find this
+  number. Without ties, finding it is a case of the "acyclic orientation game"
+  described by [Pikhurko](https://arxiv.org/abs/0904.1229). We could not get the
+  1995 paper by Aigner, Triesch and Tuza that Pikhurko's work builds on, which
+  may contain it.
+
+We also did not find the count of 3,147 valid combinations, or the limit on how
+many other answers one answer can force. Both can be derived with standard
+counting methods.
+
+How much can we learn if we know every individual Similarity answer? For
+finitely many Entities, those answers generally leave several possible shapes.
+Lassas, Laurikainen and Pankka [show](https://arxiv.org/abs/2612.14901) that if
+we know which pairs are closest in every triple of points on a complete,
+connected Riemannian manifold, we can recover all distances up to scale.
+
+### Collections
+
+The Agreement axiom has the same form as the Combination axiom in Gilboa and
+Schmeidler's
+[Inductive Inference: An Axiomatic Approach](http://www.dklevine.com/archive/refs4391749000000000544.pdf).
+Their axiom combines bodies of evidence rather than Entities. Reverse Agreement
+follows directly from an axiom of that form, but we did not find anyone using it
+this way to infer Similarity.
+
+Comparing $AB$ with $CD$ through Collections relies on a classical fact: the
+line between the midpoints of two sides of a triangle is half as long as the
+third side. We did not find anyone using this to turn a comparison of two
+disjoint differences into a single Similarity question. However, we could not
+check _Foundations of Measurement_ by Krantz, Luce, Suppes and Tversky, which is
+a likely place to find it.
+
+### What Appears to Be New
+
+We did not find these results in any earlier work:
+
+- The minimum number of decisions needed to force every individual Similarity
+  answer is $n-2$ with arbitrary nesting for $n \geq 3$. With simple
+  Collections, we have established a minimum of $n-1$ for $3 \leq n \leq 10$.
+  Whether that minimum holds for larger universes remains open.
+- With arbitrary nesting and at least $k+2$ Entities, $k$ decisions can force at
+  most $\frac{k(k+1)(k+2)}{2}$ individual Similarity answers, and we can achieve
+  that maximum. For simple Collections, Part III gives bounds on $F(k)$.
