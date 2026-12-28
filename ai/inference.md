@@ -923,14 +923,16 @@ $$
 \boxed{N(k)-\min(2k-1,14) \leq F(k) \leq N(k)}
 $$
 
-| Decisions | Achievable | Theoretical upper bound | Known exact maximum |
-| --------: | ---------: | ----------------------: | ------------------: |
-|         1 |          2 |                       3 |                   2 |
-|         2 |          9 |                      12 |                   9 |
-|         3 |         25 |                      30 |             Unknown |
-|         4 |         53 |                      60 |             Unknown |
-|         5 |         96 |                     105 |             Unknown |
-|        10 |        646 |                     660 |             Unknown |
+Here are the bounds we know can be achieved:
+
+| Decisions | Achievable |
+| --------: | ---------: |
+|         1 |          2 |
+|         2 |          9 |
+|         3 |         25 |
+|         4 |         53 |
+|         5 |         96 |
+|        10 |        646 |
 
 ### General Uses of Collections in Inference
 
