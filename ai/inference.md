@@ -729,7 +729,7 @@ Then we would need three answers.
 
 If no such chain exists, then the answer is Necessary.
 
-## Part III: Collections and Orderings
+## Part III: Collections
 
 The above covered the math, logic, and algorithms of pure Similarity comparisons
 between Entities. However, we get much more power once we start to consider
@@ -777,3 +777,109 @@ Here are the Collection decisions that would fix each of the above Orderings:
 | $(B,C) \leftarrow (A,B) \mathrel{-} (A,D)$  | $AC < BD < AB = BC = AD = CD$ |
 | $(B,C) \mathrel{-} (A,B) \mathrel{-} (A,D)$ | $AC = BD < AB = BC = AD = CD$ |
 | $(B,C) \mathrel{-} (A,B) \rightarrow (A,D)$ | $BD < AC < AB = BC = AD = CD$ |
+
+### Minimum Decisions with Collections
+
+We can revisit the minimum decisions required to fix every Similarity question
+in a universe, with Collections. Here is the minimum set of questions required
+to fix all answers in a universe if we just ask Entity Similarity questions vs
+if we _just_ ask Collection Similarity questions.
+
+| Entities | Entity Similarity | Collection Similarity |
+| -------: | ----------------: | --------------------: |
+|        3 |                 2 |                     2 |
+|        4 |                 5 |                     3 |
+|        5 |                 9 |                     4 |
+|        6 |                14 |                     5 |
+|       10 |                44 |                     9 |
+
+Let's look at this for an example of four entities. What are the three
+Collection decisions we have to make to fix the whole universe for four
+entities?
+
+- $B \mathrel{-} A \mathrel{-} (A,C)$
+- $C \mathrel{-} B \mathrel{-} (B,D)$
+- $(B,C) \mathrel{-} (A,C) \mathrel{-} (A,D)$
+
+Together, these three decisions force B to be the midpoint of A and C, and C to
+be the midpoint of B and D. Those three decisions then force every Entity
+relationship in the universe.
+
+However, that is "cheating" a little bit: it forces A, B, C, and D onto a single
+line. (That is, our "minimum answers" only work for a one-dimensional universe).
+
+It always takes $n - 1$ Collection decisions to force $n$ Entities onto a single
+line.
+
+You can also see (in the table) that the Law of Increasing Inference could
+theoretically become even more powerful with Collections.
+
+### Generalized Law of Minimum Collection Decisions
+
+Let $M_C(U)$ be the minimum number of Collection decisions necessary to
+determine every individual Similarity answer in a particular universe $U$.
+
+If we only allow Collections of two individual Entities, our bounds are:
+
+$$
+\boxed{n-1 \leq M_C(U) \leq \frac{n(n-1)}{2}-1}
+$$
+
+| Entities | Individual minimum | Individual maximum | Collection minimum | Collection maximum |
+| -------: | -----------------: | -----------------: | -----------------: | -----------------: |
+|        4 |                  5 |                  8 |                  3 |                  5 |
+|        5 |                  9 |                 15 |                  4 |                  9 |
+|        6 |                 14 |                 24 |                  5 |                 14 |
+|       10 |                 44 |                 80 |                  9 |                 44 |
+
+Wildly, the Collection _maximum_ is the individual Entity _minimum_.
+
+You can get a very slightly smaller lower bound if you allow arbitrarily nested
+Collections (not just two individual Entities per Collection):
+
+$$
+\boxed{n-2 \leq M_C(U) \leq \frac{n(n-1)}{2}-1}
+$$
+
+Given the complexity of arbitrary nesting, I would imagine that most of the time
+trying to use arbitrary nesting wouldn't be worth it, but perhaps there are
+practical applications that make it useful.
+
+### Generalized Law of Increasing Inference for Collections
+
+Since
+
+$$
+\frac{\frac{n(n-1)}{2}-1}{\frac{n(n-1)(n-2)}{2}}
+=\frac{n+1}{n(n-1)},
+$$
+
+regardless of what the Similarity relationships in a universe actually are, the
+proportion of knowledge necessary to describe them using Collection decisions
+approaches zero as the number of Entities increases.
+
+Here is how the number of decisions required grows with the number of Entities.
+
+| Entities | Individual Similarity questions | Individual minimum | Individual maximum | Collection minimum | Collection maximum |
+| -------: | ------------------------------: | -----------------: | -----------------: | -----------------: | -----------------: |
+|        4 |                              12 |                  5 |                  8 |                  3 |                  5 |
+|       10 |                             360 |                 44 |                 80 |                  9 |                 44 |
+|      100 |                         485,100 |              4,949 |              9,800 |                 99 |              4,949 |
+|    1,000 |                     498,501,000 |            499,499 |            998,000 |                999 |            499,499 |
+|   10,000 |                 499,850,010,000 |         49,994,999 |         99,980,000 |              9,999 |         49,994,999 |
+
+Once again, the worst case with Collections is the best case with individual
+Entities.
+
+And in the best case, Collections make the proportion of explicitly supplied
+knowledge approach zero quadratically rather than linearly.
+
+### General Uses of Collections in Inference
+
+There are a lot of different ways you can use Collections during inference. A
+few are:
+
+- Fixing positions. Force B to be the midpoint of A and C.
+- Comparing disjoint differences. Determine whether $AB < CD$, $AB = CD$, or
+  $AB > CD$.
+- Inferring preferences. If A favors B over $(A,C)$, then B must favor A over C.
