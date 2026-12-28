@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="171" viewBox="0 0 520 171" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing the individual fillings</title>
+  <desc id="desc">Each half of a line matches the corresponding sandwich change. The ham to turkey line is shorter than the Swiss to blue cheese line.</desc>
+  <defs>
+    <style>
+      text { fill:#142238; font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor:middle; }
+      .meat { fill:#164698; }
+      .cheese { fill:#116252; }
+    </style>
+    <g id="ham" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-44-2Q-35-12-21-6T3-6Q14-12 27-6Q39-11 46-2Q49 8 34 7Q27 12 13 7Q2 12-12 6Q-26 12-33 6Q-50 9-44-2Z" fill="#e67279" stroke="#9f3845" stroke-width="1.8"/>
+      <path d="M-43-1Q-35-11-23-5T-1-5Q10-11 22-5T42-4Q50 2 37 4Q30 6 21 1Q13-3 4 2T-15 2Q-21-2-29 2T-43-1Z" fill="#ffb1a9" stroke="#9f3845" stroke-width="1.5"/>
+      <path d="M-34 6q3-5 8-4M-13 6q6 1 12-3M14 7q6 0 7-5M34 7l5-3" stroke="#9f3845" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="turkey" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-44-2Q-35-12-21-6T3-6Q14-12 27-6Q39-11 46-2Q49 8 34 7Q27 12 13 7Q2 12-12 6Q-26 12-33 6Q-50 9-44-2Z" fill="#c58654" stroke="#90542e" stroke-width="1.8"/>
+      <path d="M-43-1Q-35-11-23-5T-1-5Q10-11 22-5T42-4Q50 2 37 4Q30 6 21 1Q13-3 4 2T-15 2Q-21-2-29 2T-43-1Z" fill="#f7d4a3" stroke="#90542e" stroke-width="1.5"/>
+      <path d="M-34 6q3-5 8-4M-13 6q6 1 12-3M14 7q6 0 7-5M34 7l5-3" stroke="#90542e" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="swiss" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46-2L-29-8H30L46-3V2L9 10L-46 3Z" fill="#ecaa26" stroke="#9a6310" stroke-width="1.6"/>
+      <path d="M-46-2L-29-8H30L46-3L9 6Z" fill="#ffdf67" stroke="#9a6310" stroke-width="1.4"/>
+      <g fill="#d8941e"><ellipse cx="-28" cy="-3" rx="5" ry="2.5"/><ellipse cx="-9" cy="2" rx="4" ry="2"/><ellipse cx="11" cy="-4" rx="5" ry="2.3"/><ellipse cx="30" cy="-1" rx="3" ry="2"/></g>
+    </g>
+    <g id="blue" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46-2L-29-8H30L46-3V2L9 10L-46 3Z" fill="#9dbab9" stroke="#3d6274" stroke-width="1.6"/>
+      <path d="M-46-2L-29-8H30L46-3L9 6Z" fill="#f4f5de" stroke="#3d6274" stroke-width="1.4"/>
+      <path d="M-35-1l7-1 5-5m-5 5 4 3m11-7 3 7 6 2m-6-2 4-4M8-7l6 5-3 4m3-4 6 2m9-6-2 4 6 1" stroke="#42788a" stroke-width="2.5" fill="none"/>
+    </g>
+  </defs>
+  <rect width="520" height="171" fill="white"/>
+  <path d="M60 46H284" stroke="#235392" stroke-width="3"/>
+  <circle cx="60" cy="46" r="5" fill="#235392"/>
+  <circle cx="284" cy="46" r="5" fill="#235392"/>
+  <path d="M172 39v14" stroke="#235392" stroke-width="2.5"/>
+  <use xlink:href="#ham" transform="translate(60 23) scale(1)"/>
+  <use xlink:href="#turkey" transform="translate(284 23) scale(1)"/>
+  <text x="60" y="71" class="meat">Ham</text>
+  <text x="284" y="71" class="meat">Turkey</text>
+  <path d="M60 132H460" stroke="#116252" stroke-width="3"/>
+  <circle cx="60" cy="132" r="5" fill="#116252"/>
+  <circle cx="460" cy="132" r="5" fill="#116252"/>
+  <path d="M260 125v14" stroke="#116252" stroke-width="2.5"/>
+  <use xlink:href="#swiss" transform="translate(60 109) scale(1)"/>
+  <use xlink:href="#blue" transform="translate(460 109) scale(1)"/>
+  <text x="60" y="157" class="cheese">Swiss</text>
+  <text x="460" y="157" class="cheese">Blue cheese</text>
+</svg>

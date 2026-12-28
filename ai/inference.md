@@ -1044,3 +1044,63 @@ But we can ask whether $(A,C)$ is more similar to $(B,C)$ or to $(A,D)$.
 
 This works because the two differences we are comparing are exactly half of $AB$
 and half of $CD$, respectively.
+
+### Simple Inference Examples with Collections
+
+#### A Trip to the Zoo
+
+Suppose we know two things:
+
+- A penguin is more like a duck than a seal.
+
+  ![The line from the penguin to the duck is shorter than the dotted line to the seal.](figures/zoo_penguin.svg)
+
+- Taken together, a penguin and an otter are equally similar to a duck and a
+  seal.
+
+  ![The penguin and otter together are equally far from the duck and the seal.](figures/zoo_pair.svg)
+
+Which is the otter more like? It has to be the seal. If the otter were more like
+the duck, or even equally similar to both, the pair would be more like the duck.
+
+![The midpoint between the penguin and otter is equally far from the duck and the seal. The penguin is closer to the duck, so the otter is closer to the seal.](figures/zoo_otter.svg)
+
+#### A Walk Down Main Street
+
+Let's say we know three things about the buildings in a town:
+
+- The library is exactly halfway between the school and the bakery.
+
+  ![Two equal stretches of Main Street connect the school to the library and the library to the bakery.](figures/street_midpoint.svg)
+
+- The library is equally far from the bank and the post office.
+
+  ![Two equal lines connect the library to the bank and the post office.](figures/street_library.svg)
+
+- The school is closer to the bank than to the post office.
+
+  ![The solid line from the school to the bank is shorter than the dotted line to the post office.](figures/street_school.svg)
+
+Which is closer to the bakery? The post office!
+
+![The library sits at the midpoint just like the pair at the zoo. The school is closer to the bank, and the bakery is closer to the post office.](figures/street_bakery.svg)
+
+How do we know? The library can stand in for the Collection of the school and
+the bakery. So we can make exactly the same inference we made at the zoo.
+
+#### Changing a Sandwich
+
+Suppose we're making a ham and Swiss sandwich. Let's consider just the two
+fillings as a Collection. We can change either the meat or the cheese.
+
+![The original ham and Swiss sandwich is in the middle. On the left, turkey replaces ham. On the right, blue cheese replaces Swiss.](figures/sandwich_choices.svg)
+
+Let's say that, as far as taste goes, ham and Swiss together are more like
+turkey and Swiss than ham and blue cheese.
+
+![The shorter line shows the smaller change in taste when we replace the ham. The longer line shows the larger change when we replace the Swiss.](figures/sandwich_taste.svg)
+
+What does that tell us about the ingredients? Ham and turkey taste more alike
+than Swiss and blue cheese do.
+
+![Each ingredient difference is twice the corresponding sandwich difference. The line from ham to turkey is shorter than the line from Swiss to blue cheese.](figures/sandwich_ingredients.svg)

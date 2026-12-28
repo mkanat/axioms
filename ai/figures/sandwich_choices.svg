@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="146" viewBox="0 0 520 146" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to change a ham and Swiss sandwich</title>
+  <desc id="desc">Keep the Swiss and replace the ham with turkey, or keep the ham and replace the Swiss with blue cheese.</desc>
+  <defs>
+    <style>
+      text { fill:#142238; font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor:middle; }
+      .meat { fill:#164698; }
+      .cheese { fill:#116252; }
+    </style>
+    <g id="ham" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-44-2Q-35-12-21-6T3-6Q14-12 27-6Q39-11 46-2Q49 8 34 7Q27 12 13 7Q2 12-12 6Q-26 12-33 6Q-50 9-44-2Z" fill="#e67279" stroke="#9f3845" stroke-width="1.8"/>
+      <path d="M-43-1Q-35-11-23-5T-1-5Q10-11 22-5T42-4Q50 2 37 4Q30 6 21 1Q13-3 4 2T-15 2Q-21-2-29 2T-43-1Z" fill="#ffb1a9" stroke="#9f3845" stroke-width="1.5"/>
+      <path d="M-34 6q3-5 8-4M-13 6q6 1 12-3M14 7q6 0 7-5M34 7l5-3" stroke="#9f3845" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="turkey" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-44-2Q-35-12-21-6T3-6Q14-12 27-6Q39-11 46-2Q49 8 34 7Q27 12 13 7Q2 12-12 6Q-26 12-33 6Q-50 9-44-2Z" fill="#c58654" stroke="#90542e" stroke-width="1.8"/>
+      <path d="M-43-1Q-35-11-23-5T-1-5Q10-11 22-5T42-4Q50 2 37 4Q30 6 21 1Q13-3 4 2T-15 2Q-21-2-29 2T-43-1Z" fill="#f7d4a3" stroke="#90542e" stroke-width="1.5"/>
+      <path d="M-34 6q3-5 8-4M-13 6q6 1 12-3M14 7q6 0 7-5M34 7l5-3" stroke="#90542e" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="swiss" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46-2L-29-8H30L46-3V2L9 10L-46 3Z" fill="#ecaa26" stroke="#9a6310" stroke-width="1.6"/>
+      <path d="M-46-2L-29-8H30L46-3L9 6Z" fill="#ffdf67" stroke="#9a6310" stroke-width="1.4"/>
+      <g fill="#d8941e"><ellipse cx="-28" cy="-3" rx="5" ry="2.5"/><ellipse cx="-9" cy="2" rx="4" ry="2"/><ellipse cx="11" cy="-4" rx="5" ry="2.3"/><ellipse cx="30" cy="-1" rx="3" ry="2"/></g>
+    </g>
+    <g id="blue" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46-2L-29-8H30L46-3V2L9 10L-46 3Z" fill="#9dbab9" stroke="#3d6274" stroke-width="1.6"/>
+      <path d="M-46-2L-29-8H30L46-3L9 6Z" fill="#f4f5de" stroke="#3d6274" stroke-width="1.4"/>
+      <path d="M-35-1l7-1 5-5m-5 5 4 3m11-7 3 7 6 2m-6-2 4-4M8-7l6 5-3 4m3-4 6 2m9-6-2 4 6 1" stroke="#42788a" stroke-width="2.5" fill="none"/>
+    </g>
+    <g id="toast" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-44 0H44V6Q44 10 37 10H-37Q-44 10-44 6Z" fill="#d99347" stroke="#824720" stroke-width="1.8"/>
+      <path d="M-39 4H38" stroke="#f6c77a" stroke-width="3"/>
+    </g>
+    <g id="top" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-45 0Q-47-13-34-18C-19-25 19-25 34-18Q47-13 45 0Q44 3 39 3H-39Q-44 3-45 0Z" fill="#e6a353" stroke="#824720" stroke-width="1.8"/>
+      <path d="M-41-5Q-34-21 1-20T41-5Q36-11 28-9Q23-7 15-10Q10-12 3-9T-9-9Q-16-12-24-9T-41-5" fill="#f7c87d"/>
+      <path d="M-31-11l4-2m8-3 4 1m6 4 4-2m8-4 4 1m5 6 4-2m7-2 4 2m5 4 3 1" stroke="#fff1bf" stroke-width="2.4"/>
+    </g>
+    <g id="original" stroke-linejoin="round" stroke-linecap="round">
+      <use xlink:href="#toast" transform="translate(0 14) scale(1)"/>
+      <use xlink:href="#ham" transform="translate(0 9) scale(1)"/>
+      <use xlink:href="#swiss" transform="translate(0 -2) scale(1)"/>
+      <use xlink:href="#top" transform="translate(0 -11) scale(1)"/>
+    </g>
+    <g id="changeMeat" stroke-linejoin="round" stroke-linecap="round">
+      <use xlink:href="#toast" transform="translate(0 14) scale(1)"/>
+      <use xlink:href="#turkey" transform="translate(0 9) scale(1)"/>
+      <use xlink:href="#swiss" transform="translate(0 -2) scale(1)"/>
+      <use xlink:href="#top" transform="translate(0 -11) scale(1)"/>
+    </g>
+    <g id="changeCheese" stroke-linejoin="round" stroke-linecap="round">
+      <use xlink:href="#toast" transform="translate(0 14) scale(1)"/>
+      <use xlink:href="#ham" transform="translate(0 9) scale(1)"/>
+      <use xlink:href="#blue" transform="translate(0 -2) scale(1)"/>
+      <use xlink:href="#top" transform="translate(0 -11) scale(1)"/>
+    </g>
+  </defs>
+  <rect width="520" height="146" fill="white"/>
+  <text x="87" y="23" class="meat">Change the meat</text>
+  <use xlink:href="#changeMeat" transform="translate(87 76) scale(1.16)"/>
+  <text x="87" y="132">Turkey &amp; Swiss</text>
+  <text x="260" y="23">Original</text>
+  <use xlink:href="#original" transform="translate(260 76) scale(1.16)"/>
+  <text x="260" y="132">Ham &amp; Swiss</text>
+  <text x="433" y="23" class="cheese">Change the cheese</text>
+  <use xlink:href="#changeCheese" transform="translate(433 76) scale(1.16)"/>
+  <text x="433" y="132">Ham &amp; blue cheese</text>
+</svg>

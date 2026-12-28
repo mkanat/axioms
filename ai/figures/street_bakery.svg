@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="224" viewBox="0 0 520 224" role="img" aria-labelledby="title desc">
+  <title id="title">The post office is closer to the bakery</title>
+  <desc id="desc">The library takes the place of the midpoint. The school is closer to the bank, so the bakery is closer to the post office.</desc>
+  <defs>
+    <style>
+      text { font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor:middle; }
+      .left, .right, .equal, .base, .far { fill:none; stroke-linecap:round; }
+      .left { stroke:#235392; stroke-width:3.2; }
+      .right { stroke:#116252; stroke-width:3.2; }
+      .equal { stroke:#945314; stroke-width:2.3; }
+      .base { stroke:#617087; stroke-width:2.1; }
+      .far { stroke:#8898af; stroke-width:1.8; stroke-dasharray:5 5; }
+    </style>
+    <g id="Bakery" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20-12H20V18H-20Z" fill="#eab471"/>
+      <path d="M-16 17V4H-7V17M-3 4H16V14H-3Z" fill="#457781" stroke="#fff8df" stroke-width="1.5"/>
+      <path d="M-20-17H20V-10H-20Z" fill="#854720"/>
+      <path d="M-10-13Q-10-22 0-22Q10-22 10-13Z" fill="#ffce79" stroke="#9d6026"/>
+      <path d="M-5-20L-3-17M0-21L2-18M5-20L7-17" stroke="#bd7234" stroke-width="1.4"/>
+      <path d="M-19-10H19L23-1Q20 5 14 0Q9 5 5 0Q0 5-5 0Q-9 5-14 0Q-19 5-23-1Z" fill="#bd423d"/>
+      <path d="M-11-10L-14 0Q-9 5-5 0L-4-10M11-10L14 0Q9 5 5 0L4-10" fill="#fff5d8"/>
+      <path d="M0 13Q4 5 8 13M7 13Q11 5 14 13" fill="#ffc568"/>
+      <path d="M-21 18H21" stroke="#784726" stroke-width="2.6"/>
+    </g>
+    <g id="Bank" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20-8H20V16H-20Z" fill="#8197ad"/>
+      <path d="M-23-9L0-22L23-9V-6H-23Z" fill="#567997" stroke="#324f6b" stroke-width="1.4"/>
+      <path d="M-14-10L0-18L14-10Z" fill="#c6d8e4"/>
+      <circle cy="-13" r="2.6" fill="#da9925"/>
+      <path d="M-17-5V14M-6-5V14M6-5V14M17-5V14" stroke="#fffdf3" stroke-width="5.5"/>
+      <path d="M-21 14H21M-24 18H24" stroke="#405f79" stroke-width="3"/>
+    </g>
+    <g id="Library" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-21-10H21V17H-21Z" fill="#efa753"/>
+      <path d="M-24-8L0-22L24-8Z" fill="#375370"/>
+      <path d="M-17-5V14M-9-5V14M9-5V14M17-5V14" stroke="#fff4d8" stroke-width="4"/>
+      <path d="M-5 15V3Q0-3 5 3V15" fill="#734034"/>
+      <path d="M-22 15H22M-24 19H24" stroke="#375370" stroke-width="3"/>
+      <path d="M0-14Q-5-17-10-15V-7Q-5-9 0-6Q5-9 10-7V-15Q5-17 0-14V-6" stroke="#375370" stroke-width="1.2" fill="white"/>
+    </g>
+    <g id="Post-office" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-21-10H21V18H-21Z" fill="#c5573f"/>
+      <path d="M-23-10H23L19-17H-19Z" fill="#21496c"/>
+      <path d="M-24-9H24M-22 18H22" stroke="#243d57" stroke-width="3"/>
+      <path d="M-5 18V5H5V18M-16 4H-10V12H-16ZM10 4H16V12H10Z" fill="#274c6e" stroke="#ffe8bd" stroke-width="1.6"/>
+      <path d="M-11-12H11V1H-11Z" fill="white" stroke="#23446b" stroke-width="1.3"/>
+      <path d="M-10-11L0-4L10-11" fill="none" stroke="#23446b" stroke-width="1.5"/>
+    </g>
+    <g id="School" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-22-5H22V18H-22Z" fill="#c7583a"/>
+      <path d="M-25-4L-21-11H21L25-4Z" fill="#354b65"/>
+      <path d="M-9 18V-12L0-20L9-12V18Z" fill="#e9914a"/>
+      <path d="M-11-11L0-21L11-11M-23 18H23" stroke="#453f4a" stroke-width="2.6" fill="none"/>
+      <path d="M0-21V-27" stroke="#324151" stroke-width="1.6"/>
+      <path d="M1-28L11-26L1-23Z" fill="#dc443b"/>
+      <circle cy="-7" r="5" fill="#fff" stroke="#4a3940"/>
+      <path d="M0-10V-7L3-6" stroke="#4a3940" fill="none" stroke-width="1.2"/>
+      <path d="M-5 17V3H5V17" fill="#70432c"/>
+      <path d="M-16 1v4m0 4v4M16 1v4m0 4v4" stroke="#fff0c7" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="520" height="224" fill="white"/>
+  <path class="far" d="M136 58L460 161"/>
+  <path class="far" d="M60 161L384 58"/>
+  <path class="base" d="M60 161L260 161"/>
+  <path d="M-3-6V6M3-6V6" transform="translate(160 161) rotate(0.000)" class="base"/>
+  <path class="base" d="M260 161L460 161"/>
+  <path d="M-3-6V6M3-6V6" transform="translate(360 161) rotate(0.000)" class="base"/>
+  <path class="equal" d="M136 58L260 161"/>
+  <path d="M0-6V6" transform="translate(175.68 90.96) rotate(39.715)" class="equal"/>
+  <path class="equal" d="M384 58L260 161"/>
+  <path d="M0-6V6" transform="translate(344.32 90.96) rotate(140.285)" class="equal"/>
+  <path class="left" d="M60 161L136 58"/>
+  <path class="right" d="M384 58L460 161"/>
+  <g transform="translate(136 58)">
+    <circle r="30" fill="#e5efff" stroke="#235392" stroke-width="1.8"/>
+    <use xlink:href="#Bank"/>
+    <text y="-38" fill="#235392">Bank</text>
+  </g>
+  <g transform="translate(384 58)">
+    <circle r="30" fill="#dbf5ed" stroke="#116252" stroke-width="1.8"/>
+    <use xlink:href="#Post-office"/>
+    <text y="-38" fill="#116252">Post office</text>
+  </g>
+  <g transform="translate(60 161)">
+    <circle r="30" fill="#e5efff" stroke="#235392" stroke-width="1.8"/>
+    <use xlink:href="#School"/>
+    <text y="51" fill="#235392">School</text>
+  </g>
+  <g transform="translate(260 161)">
+    <circle r="30" fill="#fff2d9" stroke="#945314" stroke-width="1.8"/>
+    <use xlink:href="#Library"/>
+    <text y="51" fill="#945314">Library</text>
+  </g>
+  <g transform="translate(460 161)">
+    <circle r="30" fill="#dbf5ed" stroke="#116252" stroke-width="1.8"/>
+    <use xlink:href="#Bakery"/>
+    <text y="51" fill="#116252">Bakery</text>
+  </g>
+</svg>

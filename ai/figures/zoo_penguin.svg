@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="224" viewBox="0 0 520 224" role="img" aria-labelledby="title desc">
+  <title id="title">Which animal is more like the penguin?</title>
+  <desc id="desc">The shorter line connects the penguin to the duck. The longer line connects it to the seal.</desc>
+  <defs>
+    <style>
+      text { font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor:middle; }
+      .left, .right, .equal, .base, .far { fill:none; stroke-linecap:round; }
+      .left { stroke:#235392; stroke-width:3.2; }
+      .right { stroke:#116252; stroke-width:3.2; }
+      .equal { stroke:#945314; stroke-width:2.3; }
+      .base { stroke:#617087; stroke-width:2.1; }
+      .far { stroke:#8898af; stroke-width:1.8; stroke-dasharray:5 5; }
+    </style>
+    <g id="Duck" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-26 1Q-17 6-8 2L7-4Q23-3 22 9Q19 20-4 18Q-21 17-26 1" fill="#9d5531"/>
+      <path d="M-25 2Q-15 5 0 1Q6 3 9 13Q-7 20-18 12Z" fill="#c0d0db"/>
+      <path d="M-20 7Q-7 8 2 3Q0 14-15 12Z" fill="#667882"/>
+      <path d="M-14 10L-4 9" stroke="#264d97" stroke-width="3"/>
+      <path d="M5-7L16-7 17 0Q11 4 4 1Z" fill="white"/>
+      <path d="M5-2C-6-23 19-27 20-13L18-4Q12 0 5-2" fill="#08765f"/>
+      <path d="M18-13L27-9Q28-6 17-8Z" fill="#e69718" stroke="#b0671c"/>
+      <circle cx="14" cy="-15" r="2" fill="#132633"/><circle cx="14.6" cy="-15.6" r=".65" fill="white"/>
+    </g>
+    <g id="Penguin" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-4 17Q-17 16-15 22L-3 22M4 17Q17 16 15 22L3 22" fill="#e78c16" stroke="#c97014"/>
+      <path d="M-14 0Q-26 17-20 16L-10 9M13-2Q24 9 21 14Q19 16 12 9" fill="#233244"/>
+      <path d="M-16 8Q-16-23-1-24Q15-26 16 7Q17 21 0 21Q-18 22-16 8" fill="#1a3048"/>
+      <path d="M-11-9Q-10-20 0-12Q10-21 12-8L11-3Q19 20 0 19Q-16 18-11 0Z" fill="#fffdf9"/>
+      <circle cx="-6" cy="-8" r="1.9" fill="#172136"/><circle cx="6" cy="-8" r="1.9" fill="#172136"/>
+      <path d="M-5-4Q0-9 5-4L0 0Z" fill="#ee9219"/>
+      <path d="M-8 13Q-3 18 6 14" fill="none" stroke="#d5e5ed" stroke-width="2"/>
+    </g>
+    <g id="Seal" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 9Q18 7 21-2Q24-3 23 6Q30 5 25 10L16 14" fill="#648397"/>
+      <path d="M-23-5Q-24-18-12-19Q-2-20 1-9Q3 1 17 9Q21 16 6 17Q-19 22-23-5Z" fill="#8faabc" stroke="#546f86" stroke-width="1.3"/>
+      <path d="M-21-1Q-15 0-10-2Q-10 10 5 16Q-14 19-21-1" fill="#dbe7ec"/>
+      <path d="M-6 4Q7 6 8 14Q-2 14-6 4" fill="#53758c"/>
+      <circle cx="-17" cy="-11" r="1.9"/><circle cx="-7" cy="-11" r="1.9"/>
+      <ellipse cx="-14" cy="-5" rx="8" ry="5" fill="#eef4f4"/>
+      <path d="M-17-8Q-14-10-11-8L-14-5Z" fill="#273c4c"/>
+      <path d="M-18-5l-8-2m9 4-9 1m16-3 8-2m-9 4 10 2" stroke="#344a58" stroke-width="1"/>
+      <g fill="#65869b"><circle cx="0" cy="3" r="2"/><circle cx="6" cy="6" r="1.4"/><circle cx="-3" cy="0" r="1.3"/></g>
+    </g>
+  </defs>
+  <rect width="520" height="224" fill="white"/>
+  <path class="left" d="M60 161L136 58"/>
+  <path class="far" d="M60 161L384 58"/>
+  <g transform="translate(136 58)">
+    <circle r="30" fill="#e5efff" stroke="#235392" stroke-width="1.8"/>
+    <use xlink:href="#Duck"/>
+    <text y="-38" fill="#235392">Duck</text>
+  </g>
+  <g transform="translate(384 58)">
+    <circle r="30" fill="#dbf5ed" stroke="#116252" stroke-width="1.8"/>
+    <use xlink:href="#Seal"/>
+    <text y="-38" fill="#116252">Seal</text>
+  </g>
+  <g transform="translate(60 161)">
+    <circle r="30" fill="#e5efff" stroke="#235392" stroke-width="1.8"/>
+    <use xlink:href="#Penguin"/>
+    <text y="51" fill="#235392">Penguin</text>
+  </g>
+</svg>
