@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, override
 
 import torch
-from ai.inference.compression.semantic.catalog import CycleError, proof, retain
+from ai.inference.compression.archive.semantic.catalog import CycleError, proof, retain
 from ai.inference.validation.sushi import orders
 from torch import nn
 

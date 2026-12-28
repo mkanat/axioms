@@ -6,7 +6,7 @@ from __future__ import annotations
 from itertools import combinations, pairwise, permutations, product
 from unittest import TestCase
 
-from ai.inference.compression.semantic.catalog import CycleError, proof, retain
+from ai.inference.compression.archive.semantic.catalog import CycleError, proof, retain
 
 
 class TransitivityTests(TestCase):

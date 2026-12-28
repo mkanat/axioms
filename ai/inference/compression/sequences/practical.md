@@ -1,9 +1,8 @@
 # A practical check before removing an output weight
 
 **Check the next-token decision directly.** A proposed edit can preserve every
-word and phrase comparison in a test and still change the model's answer. We
-found a cheap way to screen a whole output row for this failure on fixed
-prompts. We found no way to guarantee unchanged capability on arbitrary inputs.
+word and phrase comparison in a test and still change the model's answer. The
+Similarity judgments alone cannot certify that a weight is safe to remove.
 
 ## A removal that looked safe
 
@@ -30,31 +29,6 @@ We selected this example to expose a failure. These counts describe one row and
 one repetition prompt. They give no general failure rate or assessment of which
 continuation is better.
 
-## How to screen a whole row with one forward pass per prompt
-
-This works when the output matrix is a separate linear layer. Save its input
-vector $h$ and its output logits $z$. For token $t$, find the highest competing
-logit $m=\max_{u\ne t}z_u$. For each candidate column $j$, compute
-
-$$
-g_j=z_t-m-W_{tj}h_j.
-$$
-
-Zeroing that one entry changes only the logit for $t$. A positive $g_j$ makes
-$t$ the winner, a negative value leaves the best competitor ahead, and zero
-gives a tie. Compare with the original margin $z_t-m$. In the repetition example
-it went from $+0.4485$ to $-2.8079$.
-
-This screens all 512 candidates from the same saved values. We checked the
-shortcut against separate full-model runs. Both methods counted 479 winner
-changes on the ` gentleman` prompt and 443 on the corresponding ` tells` prompt
-in 64-bit arithmetic.
-
-Use this to **reject** a proposed removal when a required answer changes. Verify
-close calls in the deployment precision. Evaluate combined edits together. The
-formula assumes the edit leaves $h$ unchanged, which can fail for tied input and
-output weights or earlier layers. Even an unchanged winner can hide a changed
-probability distribution.
-
 [Measured cases and the link to inference from Similarity](weights.md) ·
-[Reproduction commands](reproduce.md#remove-one-weight)
+[Reproduction commands](reproduce.md#remove-one-weight) ·
+[Archived method for screening a whole output row](../archive/output-weight-screen.md)

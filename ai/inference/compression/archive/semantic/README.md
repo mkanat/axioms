@@ -1,6 +1,6 @@
 # Which of a trained ranker's judgments are forced?
 
-[Inference from Similarity](../../../inference.md#the-upper-bound-for-necessary-questions)
+[Inference from Similarity](../../../../inference.md#the-upper-bound-for-necessary-questions)
 uses Transitivity for one fixed anchor. If $AB < AC$ and $AC < AD$, then
 $AB < AD$. Here the anchor is one person. The question is which of two sushi
 items the network chooses for that person. We test just this ordering rule. We
@@ -72,6 +72,6 @@ initialization within each seed. The [tests](test_catalog.py) check all 1,024
 assignments on five items, including direct witnesses for every rejection.
 
 ```sh
-uv run --locked --group inference python -m ai.inference.compression.semantic.experiment --sushi tmp/sushi3-2016.zip
-python3 -m unittest ai.inference.compression.semantic.test_catalog
+uv run --locked --group inference python -m ai.inference.compression.archive.semantic.experiment --sushi tmp/sushi3-2016.zip
+python3 -m unittest ai.inference.compression.archive.semantic.test_catalog
 ```

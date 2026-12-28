@@ -4,9 +4,14 @@
 from other judgments. Can a smaller set of weights give all the same answers? We
 tested this on Pythia-70M, two SmolLM2 models and GPT-2.
 
-**It works for specified sets of token comparisons.** We can even recover some
-original weights exactly if we supply enough other information. We found no
-general way to shrink a language model while guaranteeing all of its behavior.
+**We found no general way to shrink a language model while guaranteeing all of
+its behavior.** For a fixed set of token comparisons, we can keep a smaller set
+of answers and [produce a proof for each omitted answer](tokens/particular.md).
+We can also test whether preserving those answers suffices for a particular
+model behavior.
+
+The [archive](archive/) holds work on preference ranking and direct output
+weight checks that can be used without any Similarity judgments.
 
 ## Which answer can we infer?
 
@@ -15,7 +20,8 @@ In `the quick brown fox`, `quick` is closer to `the` than to `fox` by
 affect one another's probabilities.
 [Removing one Pythia weight](sequences/weights.md) preserved all 375 group
 judgments tested in a five-word sequence and its subsequences while changing a
-next-token choice.
+next-token choice. [The practical check](sequences/practical.md) shows what this
+means for evaluating a proposed removal.
 
 Suppose the three Entities are bank, lender and shore. In Pythia-70M, lender
 favors bank over shore, and shore favors bank over lender. Those answers leave
@@ -79,8 +85,7 @@ We used three checks throughout.
 [The identification argument](identification/) separates the order of
 differences from their numerical values. [The counting example](limits/) shows
 why a vanishing fraction of necessary judgments need not give a corresponding
-reduction in weight bits. [The ranking experiment](semantic/) tests a task where
-the desired output itself consists entirely of comparisons.
+reduction in weight bits.
 
 ## Try a deduction
 
@@ -95,5 +100,5 @@ Each experiment links to its code, input requirements and reproduction commands.
 The unit tests also run without downloading model weights.
 
 ```sh
-uv run --locked --group inference python -m unittest $(find ai/inference/compression -name 'test_*.py' | sort)
+uv run --locked --group inference python -m unittest $(find ai/inference/compression -name archive -prune -o -name 'test_*.py' -print | sort)
 ```
