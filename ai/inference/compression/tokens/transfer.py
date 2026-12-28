@@ -8,15 +8,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import torch
-from ai.inference.compression.judgments.analyze import TRIPLES, possible, read
-from ai.inference.compression.judgments.ask import ask
-from ai.inference.compression.judgments.words import WORDS, questions
+from ai.inference.behavior.failed.judgments.analyze import TRIPLES, possible, read
+from ai.inference.behavior.failed.judgments.ask import ask
+from ai.inference.behavior.failed.judgments.words import WORDS, questions
 from ai.inference.compression.tokens.reduce import distances, mismatches, remove_columns
 
 if TYPE_CHECKING:
-    from ai.inference.compression.judgments.analyze import Displays
-    from ai.inference.compression.judgments.ask import Measurement
-    from ai.inference.compression.judgments.words import Question
+    from ai.inference.behavior.failed.judgments.analyze import Displays
+    from ai.inference.behavior.failed.judgments.ask import Measurement
+    from ai.inference.behavior.failed.judgments.words import Question
     from torch import Tensor
 
 type Run = dict[Question, Measurement]
@@ -164,7 +164,9 @@ def main() -> None:
     parser.add_argument("--controls", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
-    original = read(Path(__file__).parents[1] / "judgments" / "answers.csv")
+    original = read(
+        Path(__file__).parents[2] / "behavior" / "failed" / "judgments" / "answers.csv"
+    )
     for path in args.directories:
         baseline = record(path, "original")
         if displays(baseline) != original[path.name]:

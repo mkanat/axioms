@@ -8,14 +8,14 @@ from itertools import combinations
 from unittest import TestCase
 
 import torch
+from ai.inference.behavior.failed.judgments.analyze import rules
+from ai.inference.behavior.failed.judgments.words import questions
 from ai.inference.compression.attention.verify import (
     QUESTIONS,
     fallback,
     replay,
     stable,
 )
-from ai.inference.compression.judgments.analyze import rules
-from ai.inference.compression.judgments.words import questions
 
 
 class AttentionTests(TestCase):

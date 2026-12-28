@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import torch
-from ai.inference.compression.judgments.words import WORDS
+from ai.inference.behavior.failed.judgments.words import WORDS
 from ai.inference.compression.tokens.basis import incident
 from ai.inference.compression.tokens.premises import INDEX, PAIRS, read_premises
 from ai.inference.compression.tokens.reduce import distances, satisfies

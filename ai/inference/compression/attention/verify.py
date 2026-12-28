@@ -13,14 +13,14 @@ from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import torch
-from ai.inference.compression.judgments.analyze import TRIPLES, four, triangles
-from ai.inference.compression.judgments.words import WORDS, questions
+from ai.inference.behavior.failed.judgments.analyze import TRIPLES, four, triangles
+from ai.inference.behavior.failed.judgments.words import WORDS, questions
+from ai.inference.behavior.failed.witness.verify import verify_files
 from ai.inference.compression.tokens.basis import Fact, reduce_facts
-from ai.inference.compression.witness.verify import verify_files
 from torch.nn import functional
 
 if TYPE_CHECKING:
-    from ai.inference.compression.judgments.analyze import Answers
+    from ai.inference.behavior.failed.judgments.analyze import Answers
     from torch import Tensor
 
 QUESTIONS = tuple(q for triple in TRIPLES for q in questions(*triple))

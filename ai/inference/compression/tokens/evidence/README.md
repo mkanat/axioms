@@ -1,8 +1,8 @@
 # Where these comparisons come from
 
 Each CSV contains the **minimum set of token judgments** for one model's
-[15 input embeddings](../../judgments/words.py). For example, the first data
-line in [pythia.csv](pythia.csv) is
+[15 input embeddings](../../../behavior/failed/judgments/words.py). For example,
+the first data line in [pythia.csv](pythia.csv) is
 
 ```csv
 anchor,left,right,answer
@@ -13,7 +13,7 @@ With a space before each word, let $E_t$ be the input row for token $t$. That
 line records $\|E_{\text{apple}}-E_{\text{bus}}\|^2 <
 \|E_{\text{apple}}-E_{\text{bed}}\|^2$. It says nothing about which item a
 person would choose. It is also a different observation from
-[asking Pythia the question in words](../../judgments/answers.csv).
+[asking Pythia the question in words](../../../behavior/failed/judgments/answers.csv).
 
 [The experiment](../experiment.py) reads the checkpoint, verifies its digest and
 checks that each word has one token ID. It compares squared distances in exact
@@ -37,4 +37,5 @@ uv run --locked --group inference python -m ai.inference.compression.tokens.lear
 ```
 
 These premises determine the **answers** among the 15 words. Recovering the
-original numerical rows [requires additional information](../../recovery/).
+original numerical rows
+[requires additional information](../../failed/recovery/).

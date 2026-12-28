@@ -15,7 +15,7 @@ $$
 Zeroing that one entry changes only the logit for $t$. A positive $g_j$ makes
 $t$ the winner, a negative value leaves the best competitor ahead, and zero
 gives a tie. Compare with the original margin $z_t-m$. In the
-[Pythia repetition example](../sequences/practical.md#a-removal-that-looked-safe)
+[Pythia repetition example](../../behavior/failed/sequences/practical.md#a-removal-that-looked-safe)
 it went from $+0.4485$ to $-2.8079$.
 
 This screens all 512 candidates from the same saved values. We checked the
@@ -29,4 +29,4 @@ formula assumes the edit leaves $h$ unchanged, which can fail for tied input and
 output weights or earlier layers. Even an unchanged winner can hide a changed
 probability distribution.
 
-[Reproduce the full-model checks](../sequences/reproduce.md#remove-one-weight)
+[Reproduce the full-model checks](../../behavior/failed/sequences/reproduce.md#remove-one-weight)

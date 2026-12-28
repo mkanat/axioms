@@ -22,6 +22,8 @@ way?
 
 ## Neural experiments
 
+- [What do model comparisons mean?](behavior/) tests whether Similarity
+  judgments predict word senses and next-token choices.
 - [Can Similarity inference eliminate neural network weights?](compression/)
   tests which token judgments can be inferred, when the original weights can be
   recovered and what a language model still needs to answer.

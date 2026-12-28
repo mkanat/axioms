@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 
 import torch
-from ai.inference.compression.judgments.words import WORDS
+from ai.inference.behavior.failed.judgments.words import WORDS
 from ai.inference.compression.tokens.learn import check_runtime, fit_from_file, rows
 from ai.inference.compression.tokens.premises import (
     PAIRS,

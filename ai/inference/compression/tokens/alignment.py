@@ -9,15 +9,15 @@ from itertools import combinations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ai.inference.compression.judgments.analyze import possible, read
-from ai.inference.compression.judgments.words import FRESH, WORDS, questions
+from ai.inference.behavior.failed.judgments.analyze import possible, read
+from ai.inference.behavior.failed.judgments.words import FRESH, WORDS, questions
 from ai.inference.compression.tokens.experiment import checkpoint
 from ai.inference.compression.tokens.learn import rows
 from ai.inference.compression.tokens.reduce import distances, integer_rows
 
 if TYPE_CHECKING:
-    from ai.inference.compression.judgments.analyze import Displays
-    from ai.inference.compression.judgments.words import Question
+    from ai.inference.behavior.failed.judgments.analyze import Displays
+    from ai.inference.behavior.failed.judgments.words import Question
     from ai.inference.compression.tokens.reduce import Rows
 
 
@@ -102,7 +102,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directories", type=Path, nargs="+")
     parser.add_argument(
-        "--answers", type=Path, default=Path(__file__).parents[1] / "judgments"
+        "--answers",
+        type=Path,
+        default=Path(__file__).parents[2] / "behavior" / "failed" / "judgments",
     )
     args = parser.parse_args()
     for words, first, second in [

@@ -7,7 +7,7 @@ from itertools import combinations
 from typing import TYPE_CHECKING
 
 from ai.inference.audit.audit import FIELDS, read_csv
-from ai.inference.compression.judgments.words import WORDS
+from ai.inference.behavior.failed.judgments.words import WORDS
 from ai.inference.compression.tokens.basis import Fact, reduce_facts
 
 if TYPE_CHECKING:

@@ -2,7 +2,8 @@
 
 In Pythia-70M's input table, is `orange` nearer to `human` or to `train`?
 Withhold that question and allow every other comparison among the 15
-[tokens](../judgments/words.py). A shortest proof uses four other answers.
+[tokens](../../behavior/failed/judgments/words.py). A shortest proof uses four
+other answers.
 
 1. For human, orange is nearer than bed.
 2. For bed, human is nearer than apple.

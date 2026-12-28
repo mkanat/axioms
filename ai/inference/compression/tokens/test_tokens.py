@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 import torch
-from ai.inference.compression.judgments.ask import measure
+from ai.inference.behavior.failed.judgments.ask import measure
 from ai.inference.compression.tokens.alignment import cosine_ranks, evaluate, forecasts
 from ai.inference.compression.tokens.basis import Fact, neighbors, reduce_facts
 from ai.inference.compression.tokens.learn import check_runtime, learn, rows

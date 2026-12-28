@@ -13,8 +13,9 @@ to make a measurement. We never ask whether a coordinate favors one coordinate
 over another.
 
 We can preserve every one of these judgments on
-[15 tokens](../judgments/words.py) with substantially smaller embeddings. There
-are two limits. Extending the vocabulary can invalidate a deletion, and the
+[15 tokens](../../behavior/failed/judgments/words.py) with substantially smaller
+embeddings. There are two limits. Extending the vocabulary can invalidate a
+deletion, and the
 [language model can answer differently](#does-the-llm-still-give-the-same-answers)
 even on the original 15 tokens.
 
@@ -124,7 +125,7 @@ A direct table for these strict answers needs just 171 bytes at one bit per
 question. One byte per unordered token pair also suffices to rank 105
 differences. The distinctive result is a working Euclidean embedding trained
 only from the logically sufficient comparisons. Its distances can differ from
-the originals. [Exact recovery of the numerical rows](../recovery/) is a
+the originals. [Exact recovery of the numerical rows](../failed/recovery/) is a
 separate test.
 
 ## What happens as the vocabulary grows?
@@ -167,9 +168,9 @@ weights.
 [The transfer test](transfer.py) zeroed the jointly removable columns at the 15
 token rows in a running model, leaving the architecture unchanged. Every
 geometric judgment at those rows still passed. We repeated all 2,730
-[original prompt presentations](../judgments/) per model. We also repeated the
-two tied-table models with a separate input copy so the output weights stayed
-fixed. Neither test changes the checkpoint on disk.
+[original prompt presentations](../../behavior/failed/judgments/) per model. We
+also repeated the two tied-table models with a separate input copy so the output
+weights stayed fixed. Neither test changes the checkpoint on disk.
 
 | Model                 | Weights affected        | Strict switches among the two words and `equal` | Of these, both margins > 0.01 | Unrestricted winner switches |
 | --------------------- | ----------------------- | ----------------------------------------------: | ----------------------------: | ---------------------------: |
@@ -196,8 +197,9 @@ On Pythia we repeated the unedited and edited runs with seeds 0 and 1. All 2,730
 full logit vector digests matched on each repeat. Across edits all 2,730 digests
 changed. A binary64 rerun reproduced 58 of the 60 strict switches with the same
 winners, and no unrestricted switches. In the two that disappeared, one margin
-was below 0.001 in binary32. [Reflecting the two token tables](../witness/)
-gives a strict unrestricted switch on a different prompt.
+was below 0.001 in binary32.
+[Reflecting the two token tables](../../behavior/failed/witness/) gives a strict
+unrestricted switch on a different prompt.
 
 ### Does a change help?
 
@@ -218,8 +220,9 @@ retained general language ability.
 ## Reproduction
 
 The [CSV-only example](evidence/) needs no pretrained weights. To repeat the
-checkpoint tests, use the three [local directories](../judgments/#reproduction)
-plus `gpt2` containing `tokenizer.json` and `model.safetensors` from
+checkpoint tests, use the three
+[local directories](../../behavior/failed/judgments/#reproduction) plus `gpt2`
+containing `tokenizer.json` and `model.safetensors` from
 [GPT-2 revision 607a30d](https://huggingface.co/openai-community/gpt2/tree/607a30d783dfa663caf39e06633721c8d4cfcd7e).
 [The experiment](experiment.py) verifies all four weight digests. Its `--output`
 option saves CSVs and both kinds of layers and checks the reloaded files.

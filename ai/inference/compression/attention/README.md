@@ -7,11 +7,12 @@ contradictions even on choices that survived the swap.
 
 ## What is the question?
 
-The Entities are [15 single tokens](../judgments/words.py). For each anchor $A$
-and alternatives $B,C$, we feed the model ` B C A` and ` C B A` with a space
-before each word. We check the token IDs. In each head, we ask which earlier
-token has the higher attention score from the final token's query. For instance,
-in ` dog human cat` we compare the scores from cat to dog and from cat to human.
+The Entities are [15 single tokens](../../behavior/failed/judgments/words.py).
+For each anchor $A$ and alternatives $B,C$, we feed the model ` B C A` and
+` C B A` with a space before each word. We check the token IDs. In each head, we
+ask which earlier token has the higher attention score from the final token's
+query. For instance, in ` dog human cat` we compare the scores from cat to dog
+and from cat to human.
 
 This tests a proposed reading of the head's behavior. Attention can depend on
 position and context. Its stronger connection need not mean that the words are
@@ -42,11 +43,11 @@ alone supplies no premise about semantic equality.
 
 ## What can the stable answers force?
 
-We [withhold each anchor in turn](../judgments/analyze.py). Only the two other
-anchors' judgments can supply premises. We count a prediction when those
-premises permit exactly one answer and the target is stable. There were **4,498
-agreements and 510 contradictions**. Another 1,056 predictions had no stable
-target to check. These are conditional checks on a fixed sample.
+We [withhold each anchor in turn](../../behavior/failed/judgments/analyze.py).
+Only the two other anchors' judgments can supply premises. We count a prediction
+when those premises permit exactly one answer and the target is stable. There
+were **4,498 agreements and 510 contradictions**. Another 1,056 predictions had
+no stable target to check. These are conditional checks on a fixed sample.
 
 In layer 0 head 3, dog favors cat over human, and human favors dog over cat. So
 $d(\text{cat},\text{dog}) < d(\text{dog},\text{human}) <
@@ -109,7 +110,8 @@ contexts.
 
 ## Reproduce
 
-Set `PYTHIA` to the [pinned local checkpoint directory](../witness/). From the
+Set `PYTHIA` to the
+[pinned local checkpoint directory](../../behavior/failed/witness/). From the
 repository root run
 
 ```sh
