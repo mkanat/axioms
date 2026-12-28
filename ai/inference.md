@@ -971,11 +971,76 @@ Collections, but the general scale is similar to arbitrary Collections.
 
 ### General Uses of Collections in Inference
 
-There are a lot of different ways you can use Collections during inference. A
-few are:
+There are a lot of different ways you can use Collections during inference.
 
-- **Fixing positions**: Force B to be the midpoint of A and C.
-- **Comparing disjoint differences**: Determine whether $AB < CD$, $AB = CD$, or
-  $AB > CD$.
-- **Inferring preferences**: If A favors B over $(A,C)$, then B must favor A
-  over C.
+#### Fixing Positions
+
+You can force B to be the midpoint of A and C via Collections. This also means
+that B can stand in for $(A,C)$ in all Similarity questions, giving it the
+inference power of Collections.
+
+#### Inferring Preferences
+
+If $B \leftarrow A \mathrel{-} (A,C)$, then $A \leftarrow B \mathrel{-} C$.
+
+| A's answer                          | Possible preferences of B |
+| ----------------------------------- | ------------------------- |
+| $B \leftarrow A \mathrel{-} (A,C)$  | A only                    |
+| $B \mathrel{-} A \mathrel{-} (A,C)$ | A or equally similar      |
+| $B \mathrel{-} A \rightarrow (A,C)$ | All three possibilities   |
+
+#### Eliminating Possibilities
+
+If $B \mathrel{-} A \mathrel{-} (A,C)$, then these are allowed:
+
+- $A \leftarrow B \mathrel{-} C$
+- $A \mathrel{-} B \mathrel{-} C$
+
+But this is not: $A \mathrel{-} B \rightarrow C$.
+
+Notice that $B \mathrel{-} A \mathrel{-} (A,C)$ also tells us that
+$B \leftarrow A \mathrel{-} C$, because $AB = \frac{AC}{2}$. That eliminates
+$A \mathrel{-} B \rightarrow C$.
+
+If _all_ we knew were $B \leftarrow A \mathrel{-} C$, the General Rule of Favor
+would have still allowed $A \mathrel{-} B \rightarrow C$.
+
+#### Reverse Agreement
+
+We can apply the Space paper's
+[Agreement axiom](../space/space_from_reason_alone.md#29-agreement) backwards.
+
+Suppose we know A's Similarity to D and E, and we also know the Collection
+$(A,C)$'s Similarity to D and E. What can we infer about C's Similarity to D and
+E?
+
+| A favors | (A,C) favors | C can favor |
+| -------- | ------------ | ----------- |
+| D        | D            | Anything    |
+| D        | Neither      | E           |
+| D        | E            | E           |
+| Neither  | D            | D           |
+| Neither  | Neither      | Neither     |
+| Neither  | E            | E           |
+| E        | D            | D           |
+| E        | Neither      | D           |
+| E        | E            | Anything    |
+
+In seven of the nine cases, C's answer is forced.
+
+#### Comparing Disjoint Differences
+
+How can we determine whether $AB < CD$, $AB = CD$, or $AB > CD$? Since $AB$ and
+$CD$ have no Entity in common, we can't compare them directly with a single
+Similarity question about individual Entities.
+
+But we can ask whether $(A,C)$ is more similar to $(B,C)$ or to $(A,D)$.
+
+| Similarity answer                           | What we know |
+| ------------------------------------------- | ------------ |
+| $(B,C) \leftarrow (A,C) \mathrel{-} (A,D)$  | $AB < CD$    |
+| $(B,C) \mathrel{-} (A,C) \mathrel{-} (A,D)$ | $AB = CD$    |
+| $(B,C) \mathrel{-} (A,C) \rightarrow (A,D)$ | $AB > CD$    |
+
+This works because the two differences we are comparing are exactly half of $AB$
+and half of $CD$, respectively.
