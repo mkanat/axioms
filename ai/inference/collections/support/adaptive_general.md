@@ -5,8 +5,8 @@ dimension, the optimal worst-case costs from scratch are
 
 $$
 \begin{aligned}
-Q_{\rm Similarity}(n)&=\tfrac12 n^2\log_2 n+O(n^2),\\
-Q_{\rm Ordering}(n)&=n^2\log_2 n+O(n^2).
+Q_{\mathrm{Similarity}}(n)&=\tfrac12 n^2\log_2 n+O(n^2),\\
+Q_{\mathrm{Ordering}}(n)&=n^2\log_2 n+O(n^2).
 \end{aligned}
 $$
 
