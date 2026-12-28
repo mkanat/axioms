@@ -1104,3 +1104,10 @@ What does that tell us about the ingredients? Ham and turkey taste more alike
 than Swiss and blue cheese do.
 
 ![Each ingredient difference is twice the corresponding sandwich difference. The line from ham to turkey is shorter than the line from Swiss to blue cheese.](figures/sandwich_ingredients.svg)
+
+## Part IV: Conclusion
+
+The above gives us some examples of how to use Similarity and Collections to
+infer facts about a universe. It may or may not be clear yet exactly how these
+principles could be applied to create more advanced AI systems. That is the
+subject of future papers.
