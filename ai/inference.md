@@ -886,6 +886,52 @@ Entities.
 And in the best case, Collections make the proportion of explicitly supplied
 knowledge approach zero quadratically rather than linearly.
 
+### Inference from Collection Answers
+
+How much can we infer from one Collection answer, two answers, etc.?
+
+Starting with no prior knowledge, a single Collection answer can force **at most
+two** individual Entity Similarity answers, regardless of how many Entities
+exist in the universe.
+
+For example, suppose we know $B \leftarrow A \mathrel{-} (A,C)$ (A is more
+similar to B than to the midpoint of AC). We immediately know two other things:
+
+- $B \leftarrow A \mathrel{-} C$
+- $A \leftarrow B \mathrel{-} C$
+
+However, once we have _two_ Collection decisions, we can force _nine_ individual
+Entity answers, in the best case. (The worst case remains zero, just like with
+Entities---some answers don't tell us anything new.)
+
+### Maximum Inference Power of Collection Answers
+
+Let $F(k)$ be the maximum number of individual Similarity answers forced by $k$
+simple Collection decisions, starting with no prior knowledge and at least $k+2$
+Entities available.
+
+Let $N(k)$ be the total number of individual Similarity questions among $k+2$
+Entities.
+
+$$
+N(k)=\frac{k(k+1)(k+2)}{2}
+$$
+
+Then for $k\geq 1$,
+
+$$
+\boxed{N(k)-\min(2k-1,14) \leq F(k) \leq N(k)}
+$$
+
+| Decisions | Achievable | Theoretical upper bound | Known exact maximum |
+| --------: | ---------: | ----------------------: | ------------------: |
+|         1 |          2 |                       3 |                   2 |
+|         2 |          9 |                      12 |                   9 |
+|         3 |         25 |                      30 |             Unknown |
+|         4 |         53 |                      60 |             Unknown |
+|         5 |         96 |                     105 |             Unknown |
+|        10 |        646 |                     660 |             Unknown |
+
 ### General Uses of Collections in Inference
 
 There are a lot of different ways you can use Collections during inference. A
