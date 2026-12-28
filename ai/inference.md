@@ -847,6 +847,11 @@ practical applications that make it useful.
 
 ### Generalized Law of Increasing Inference for Collections
 
+Since both the "simple Collections" (two Entities) and "nested Collections" Law
+of Minimum Decisions have the same upper bound, the generalized version of the
+Law of Increasing Inference is the same no matter how you structure your
+Collections.
+
 Since
 
 $$
@@ -858,7 +863,14 @@ regardless of what the Similarity relationships in a universe actually are, the
 proportion of knowledge necessary to describe them using Collection decisions
 approaches zero as the number of Entities increases.
 
-Here is how the number of decisions required grows with the number of Entities.
+What's interesting is the comparison:
+
+| Decisions allowed   | Worst-case proportion required | Best-case proportion required |
+| ------------------- | -----------------------------: | ----------------------------: |
+| Individual Entities |                $\frac{2}{n-1}$ |          $\frac{n+1}{n(n-1)}$ |
+| Simple Collections  |           $\frac{n+1}{n(n-1)}$ |            $\frac{2}{n(n-2)}$ |
+
+Here is what that looks like as a table with actual numbers:
 
 | Entities | Individual Similarity questions | Individual minimum | Individual maximum | Collection minimum | Collection maximum |
 | -------: | ------------------------------: | -----------------: | -----------------: | -----------------: | -----------------: |
