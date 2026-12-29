@@ -2,7 +2,7 @@
 
 Max Kanat-Alexander
 
-December 2026
+December 28, 2026
 
 ## Abstract
 
@@ -1149,7 +1149,31 @@ You might be wondering, "how do I know which previous decisions constrain an
 answer?" The answer to that is fairly complex, so there is a whole separate
 paper about it: [Which Decisions Matter?](decisions.md).
 
-## Part V: Conclusion
+### The Rule of Forced Equality
+
+Here's a surprising fact:
+
+**The Rule of Forced Equality**: Whenever an equality is forced, the equalities
+we were given are enough to force it, alone.
+
+In other words, if an equality is forced, it was _only_ other equalities that
+forced it.
+
+### The Rule of Partial Knowledge
+
+When you look at both the Rule of Unforced Collection Answers and the Rule of
+Forced Equality, you discover an interesting fact:
+
+**The Rule of Partial Knowledge**: Only equalities can provide _partial_
+knowledge.
+
+A preference (B favoring A or C) can only teach us something when it forces an
+answer.
+
+Of course, this only applies when Collections are involved, because that's the
+only time you get partial knowledge.
+
+## Part VI: Conclusion
 
 The above gives us some examples of how to use Similarity and Collections to
 infer facts about a universe. It may or may not be clear yet exactly how these
