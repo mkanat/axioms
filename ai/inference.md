@@ -1111,7 +1111,31 @@ than Swiss and blue cheese do.
 
 ![Each ingredient difference is twice the corresponding sandwich difference. The line from ham to turkey is shorter than the line from Swiss to blue cheese.](figures/sandwich_ingredients.svg)
 
-## Part IV: Conclusion
+## Part IV: Consequences
+
+Now we understand the core principles of using Similarity and Collections. Given
+these rules, there are some interesting consequences that can be useful
+mathematically in different circumstances.
+
+### The Rule of Unforced Entity Answers
+
+All questions that involve only Entities (no Collections) either have one forced
+answer or three possible answers. There are no questions that have _two_
+possible answers. More specifically:
+
+**The Rule of Unforced Entity Answers**: As long as both the questions we've
+answered and the question we're asking are about individual Entities, either
+there is one forced answer, or all answers are possible.
+
+This is clear if you look back at the tables in Part I. Either there is one
+forced answer or all three possibilities remain.
+
+What's perhaps more interesting is that this is true of any question on Entities
+in any universe, no matter how many Entities there are and how many answers we
+already have. Either those answers force one answer, or we know _nothing_ about
+that question. Forcing is the only way to learn anything.
+
+## Part V: Conclusion
 
 The above gives us some examples of how to use Similarity and Collections to
 infer facts about a universe. It may or may not be clear yet exactly how these
