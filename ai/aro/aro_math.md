@@ -1,5 +1,7 @@
 # The Mathematics of the Axiomatic Relational Observer
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 The model in `src/aro` is called the **Axiomatic Relational Observer (ARO)**.
 Its central idea is that language can be modeled as relationships between points
 in a learned Euclidean space, with the neural network explicitly operating on
