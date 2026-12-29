@@ -1,0 +1,60 @@
+experiment,suite,methods
+batches,dense_1,Select Adaptive Search Closure
+batches,dense_4,Select Adaptive Search Closure
+batches,dense_8,Select Adaptive Search Closure
+batches,dense_96,Select Adaptive Search Closure
+batches,quarter,Select Adaptive Search Closure
+batches,twentieth,Select Adaptive Search Closure
+batches,pairs,Select Adaptive PairsSearch PairsClosure Ideals
+batches,nested_one,Select Adaptive Ideals Matching ClosureOnly
+batches,nested_batch,Select Adaptive Ideals Matching ClosureOnly
+batches,mixed_small,Select Adaptive Ideals Matching ClosureOnly
+batches,mixed,Select Adaptive Ideals Matching ClosureOnly
+batches,sparse_mix,Select Adaptive Ideals Matching ClosureOnly MatchingSearch
+words,words_held,Select Adaptive Search Closure
+words,words_implied,Select Adaptive Search Closure
+words,words_shared,Select Adaptive ClosureOnly Cross Ideals
+words,words_partner,Select Adaptive ClosureOnly Cross Ideals
+words,words_mix,Select Adaptive ClosureOnly Matching Ideals
+balanced,odd,Select Rules Adaptive Linear Signed SignedClosure
+balanced,even,Select Rules Adaptive Linear Signed SignedClosure
+balanced,orders,Select Rules Adaptive Linear Disjoint
+balanced,extra,Select Rules Adaptive Linear Disjoint
+balanced,unanimous,Select Rules Adaptive Linear Seeded
+balanced,opposed,Select Rules Adaptive Linear Seeded
+balanced,regrouped,Select Rules Adaptive Linear Indexed
+balanced,grid,Select Rules Adaptive Linear
+timed,triple,Select Rules Adaptive Hybrid Triangle
+timed,square,Select Rules Adaptive Hybrid
+timed,line,Select Rules Adaptive Hybrid
+timed,five,Select Rules Adaptive Hybrid Restart
+timed,feedback,Select Rules Adaptive Hybrid Integrated
+timed,open,Select Rules Adaptive Hybrid Integrated
+timed,nested,Select Rules Adaptive Hybrid Integrated Restart
+timed,partial,Select Rules Adaptive Hybrid Collision
+promote,shuffled,Adaptive Promote Broader Ideals Matching
+promote,larger,Adaptive Promote Broader Ideals Matching
+promote,wide_first,Adaptive Promote Broader Ideals Matching
+promote,sparse_short,Adaptive Promote Broader Ideals Matching MatchingSearch
+promote,sparse_long,Adaptive Promote Broader Ideals Matching MatchingSearch
+promote,individual_short,Adaptive Promote Broader Search Closure
+promote,individual_long,Adaptive Promote Broader Search Closure
+promote,compact_one,Adaptive Promote Broader Ideals Matching
+promote,compact_late,Adaptive Promote Broader Ideals Matching
+retain,all,Adaptive Retain Disjoint Linear
+retain,most,Adaptive Retain Disjoint Linear
+retain,half,Adaptive Retain Disjoint Linear
+retain,random,Adaptive Retain Disjoint Linear
+reuse,reuse_one,Select SearchOnly ClosureOnly
+reuse,reuse_three,Select SearchOnly ClosureOnly
+reuse,reuse_six,Select SearchOnly ClosureOnly
+batch,short,Adaptive Batch Promote ClosureOnly
+batch,narrow,Adaptive Batch Promote ClosureOnly
+batch,sparse,Adaptive Batch Promote ClosureOnly
+batch,word_1000,Adaptive Batch ClosureOnly
+batch,word_3000,Adaptive Batch ClosureOnly
+batch,individual_3000,Adaptive Batch ClosureOnly
+batch,extra,Adaptive Batch Linear
+batch,unanimous,Adaptive Batch Linear
+batch,opposed,Adaptive Batch Linear
+batch,grid,Adaptive Batch Linear

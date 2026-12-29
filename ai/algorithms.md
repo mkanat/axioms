@@ -4,10 +4,10 @@ _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 ## Abstract
 
-Suppose we've answered some Similarity questions. Now we want to ask another
-one. Can we infer the answer? If we can't, can we at least rule out one of the
-answers? We'll go through several algorithms for finding **every answer that's
-still possible**, starting with one we can use on any question.
+Given a consistent set of answers to Similarity questions, we want to determine
+**every possible answer** to a new question. This paper describes two general
+algorithms, specialized algorithms for particular kinds of decisions and
+questions, and ways to reduce the work required for inference.
 
 ## The General Principle of Inference
 
@@ -89,7 +89,7 @@ _Figure 3: A is 3 units from $(A,C)$._
 Now we can use the one answer we were given. Since A is equally similar to B and
 $(A,C)$, **wherever we put B, it has to be 3 units from A.**
 
-#### Can B Favor A?
+#### Testing B's Preference for A
 
 <!-- keep-instructions-with-figures -->
 
@@ -101,59 +101,47 @@ Let's put B 3 units to the left of A.
 
 _Figure 4: B favors A, since $3 < 9$._
 
-That works! A is still equally similar to B and $(A,C)$, so we keep our first
-answer.
+A is still equally similar to B and $(A,C)$, so **B can favor A**.
 
-#### Can B Be Equally Similar to A and C?
+#### Testing a Tie Between A and C
 
 <!-- keep-instructions-with-figures -->
 
-The other spot on the ruler that's 3 units from A already has a ring around it.
-
-Move B from $-3$ to $3$. That puts it right inside the ring for $(A,C)$. An
-Entity and a Collection can occupy the same spot.
+Move B from $-3$ to $3$. B is now at the midpoint $(A,C)$. An Entity and a
+Collection can occupy the same position.
 
 ![B and the ring for the Collection coincide at 3. A and C are each 3 units from B.](figures/inference_tie.svg)
 
 _Figure 5: B is equally similar to A and C._
 
-We keep that answer, too.
+B is still 3 units from A, so **a tie is possible**.
 
-#### Can B Favor C?
+#### Testing B's Preference for C
 
 <!-- keep-instructions-with-figures -->
 
-So far we've kept A's answer every time. Can we still do that if we move B
-closer to C?
-
-Let's move B one more unit to the right.
+Move B one more unit to the right, to 4.
 
 ![A cross at 4 marks the trial position of B. Now B is 4 units from A and 2 from C.](figures/inference_trial.svg)
 
 _Figure 6: B favors C, but now A favors $(A,C)$ over B._
 
-We've changed the answer we were given! That rules out putting B at 4. Does it
-rule out B favoring C? We haven't even tried going off the ruler yet.
-
-Let's move B up onto the page where it's 3 units from A again. Here's one place
-we can put it.
+This position contradicts A's tie. We still have to check positions off the
+ruler. Place B above the ruler, 3 units from A.
 
 ![B is above the ruler. The line from B to A is 3 units long and the line from B to C is 5 units long.](figures/inference_triangle.svg)
 
 _Figure 7: We've restored A's answer, but B favors A again._
 
-How many places do we have to try? Let's draw them all at once. Put the point of
-a compass at A, open it until the pencil touches B, and draw a semicircle above
-the ruler.
+To show all the possible positions above the ruler, draw a semicircle of radius
+3 centered at A.
 
 ![A dashed semicircle centered on A passes through B. Its endpoints are at minus 3 and 3.](figures/inference_arc.svg)
 
 _Figure 8: The semicircle joins the two positions of B we found on the ruler._
 
-Every spot on that semicircle is 3 units from A. Now let's shade the part of the
-page where B would favor C. Where does the shading start? The line straight up
-from $(A,C)$ is equally far from A and C at every point. Everything to the right
-of that line is closer to C.
+Draw a vertical line through $(A,C)$. Every point on this line is equally far
+from A and C. Shade the region to the right of the line, where B would favor C.
 
 ![The semicircle touches the dividing line at 3 but never enters the shaded region to its right.](figures/inference_boundary.svg)
 
@@ -166,13 +154,12 @@ Figure 5. It never crosses the line.
 We've finished checking the third answer. **B can favor A or be equally similar
 to A and C. B can't favor C.**
 
-### Where Do We Get the Distances?
+### Representing Unknown Distances
 
 <!-- keep-instructions-with-figures -->
 
-We picked 6 for the distance from A to C. Did we have to know how far apart they
-really were? No. We chose a scale for the drawing. We could have used a
-different scale and gotten the same answers.
+We chose 6 for the distance from A to C to set the scale of the drawing. Any
+other positive distance would give the same answers.
 
 Suppose all we have is a list of decisions, like the first two entries in
 [Space AI's `words.csv`](https://github.com/mkanat/space-ai/blob/f2d6e7a50080626c5c8ce443108fed2437f1224b/space/words.csv).
@@ -205,10 +192,9 @@ whether there's any drawing that satisfies all those relationships at once.
 
 ### Implementing the Euclidean Algorithm
 
-In Figure 9 we could _see_ that the semicircle never entered the shaded region.
-How would a computer figure that out?
-
-Let's do step 2 of the Euclidean algorithm again, this time using coordinates.
+We can use coordinates to perform step 2 of the Euclidean algorithm. In Figure 9
+this amounts to checking whether any point on the semicircle lies in the shaded
+region.
 
 #### Step 1. Give Each Entity a Position
 
@@ -230,9 +216,8 @@ every pair of distinct Entities to be greater than zero.
 
 #### Step 2. Find the Position of Each Collection
 
-Remember the ring we drew halfway between A and C? To find its position, we
-average the first coordinates of A and C, then average their second coordinates.
-That puts $(A,C)$ at
+To find the position of the midpoint $(A,C)$, we average the first coordinates
+of A and C, then average their second coordinates. That puts $(A,C)$ at
 
 $$
 \left(\frac{0+6}{2}, \frac{0+0}{2}\right) = (3,0).
@@ -245,15 +230,15 @@ _Figure 12: The ring stays at $(3,0)$ wherever we put B._
 If a Collection contains another Collection, just work from the inside out. We
 never have to guess where to put a Collection.
 
-#### Step 3. Write Down What We Already Know
+#### Step 3. Express the Decisions as Equations and Inequalities
 
 <!-- keep-instructions-with-figures -->
 
 A is equally similar to B and $(A,C)$. We just worked out that the ring is 3
 units from A. So B has to be 3 units from A, too.
 
-How do we say that in terms of $x$ and $y$? Draw a line straight down from B to
-the ruler and join B to A.
+To express this condition in terms of $x$ and $y$, draw a line straight down
+from B to the ruler and join B to A.
 
 ![The segment from A to B is the hypotenuse of a right triangle with legs x and y.](figures/alg_setup_radius.svg)
 
@@ -276,7 +261,7 @@ Do this for every answer we already have. For an equality, set the two squared
 distances equal. For a preference, make the squared distance to the favored
 alternative smaller.
 
-#### Step 4. Add the Answer We Want to Try
+#### Step 4. Add the Proposed Answer
 
 <!-- keep-instructions-with-figures -->
 
@@ -302,7 +287,7 @@ Figure 9.
 _Figure 16: We need a point on the circle that lies strictly inside the shaded
 region._
 
-#### Step 5. Can We Satisfy Both Answers at Once?
+#### Step 5. Solve the Constraints Together
 
 Can we find $x$ and $y$ that satisfy both $x^2 + y^2 = 9$ and $x > 3$?
 
@@ -318,9 +303,8 @@ _Figure 17: The circle includes $x=3$. The shaded region leaves it out._
 
 There's no overlap. Cross "B favors C" off the list.
 
-How does a computer do this in general? Each squared distance is a sum of
-squares, one for each coordinate. So what we've given the computer is a finite
-list of polynomial equations and inequalities.
+In general each squared distance is a sum of squares, one for each coordinate.
+This gives us a finite list of polynomial equations and inequalities.
 
 We can give that list to a program that does _quantifier elimination_ over the
 real numbers. We ask it, "Are there values for all these coordinates that make
@@ -412,10 +396,9 @@ add them._
 | -------------- | -------------- |
 | $AB^2$, $BD^2$ | $AC^2$, $CD^2$ |
 
-The question is now which list has the smaller sum, or whether the sums are
-equal. What numbers do we put in those lists? We **leave the distances
-unknown**. Our decisions tell us $AB^2<AC^2$ and $CD^2<BD^2$. To try a tie for
-the Collection, for example, we add one more condition.
+We compare the sums of the two lists. We leave the distances unknown. Our
+decisions tell us $AB^2<AC^2$ and $CD^2<BD^2$. To test a tie for the Collection,
+add one more condition.
 
 $$
 AB^2+BD^2=AC^2+CD^2.
@@ -465,7 +448,7 @@ If all the questions balance, we can do a simpler test.
    strict inequalities at once. Keep the answer if they do. Otherwise, cross it
    off.
 
-#### What Does the Tie Tell Us?
+#### Using the Tie Test to Select the Remaining Decisions
 
 If a tie is impossible, try the first preference. If it works, keep just that
 preference. Otherwise, keep just the second preference.
@@ -626,8 +609,8 @@ If a difference has never come up, give it a list containing only itself.
 
 <!-- keep-instructions-with-figures -->
 
-Suppose we want to show somebody which decisions forced A to favor B over C. Can
-we do it with fewer than the three decisions in our graph?
+To find the fewest decisions that force A to favor B over C, search for the
+shortest path from $AB$ to $AC$.
 
 1. Give each arrow the number of the decision it came from. Keep the two arrows
    for each tie, both with the same number.
@@ -699,7 +682,7 @@ original directions._
 <!-- keep-instructions-with-figures -->
 
 Suppose $(A,C)$ favors $(B,C)$ over $(A,D)$. We also know C favors D over A.
-What does A think of B and C?
+Does A favor B or C?
 
 Here's one drawing that fits the decisions. Mark the three Collections at the
 midpoints of the dashed lines.
@@ -753,7 +736,8 @@ Put the terms in two columns. Draw an arrow from one term to another in the
 opposite column whenever we find a path between them in that direction. Make the
 arrow thick when we use it for a match.
 
-With our two decisions, we can match $AB^2$ with $AC^2$. What about $BD^2$?
+With our two decisions, we can match $AB^2$ with $AC^2$. No path leads from $BD$
+to $CD$.
 
 ![The thick top arrow goes from AB² to AC². The only arrow at BD² points toward it from CD².](figures/alg_match_left.svg)
 
@@ -795,8 +779,8 @@ $BD$ through $AD$ to $AC$. Draw a dashed arrow for the match we'd like to make.
 
 _Figure 39: We need $AC^2$ for $BD^2$, but we've already used it._
 
-Can we move $AB^2$ somewhere else? Yes. We can get from $AB$ through $BC$ to
-$CD$. Draw a second dashed arrow.
+We can match $AB^2$ with $CD^2$ using the path from $AB$ through $BC$ to $CD$.
+Draw a second dashed arrow.
 
 ![A new dashed arrow leads from AB² to CD², crossing the dashed arrow from BD² to AC².](figures/alg_match_alternate.svg)
 
@@ -847,8 +831,8 @@ Here's how to handle any number of changes to earlier matches.
 4. Repeat until every left term has a match or a search fails.
 5. Switch the lists and repeat the whole procedure with no initial matches.
 
-In our example, how did we get from the unmatched $BD^2$ to the free $CD^2$?
-Let's put the terms in the order we visited them.
+The following diagram shows the path from the unmatched $BD^2$ to the free
+$CD^2$ in the order we visited the terms.
 
 ![The search visits BD², AC², AB² and CD² in order. The middle arrow points back from AB² to AC².](figures/alg_match_search.svg)
 
@@ -923,7 +907,7 @@ Here we saw both signs. **All three answers are possible.**
 
 _Figure 46: By the time we reach $AB$, we've been on both sides of zero._
 
-#### What If We Saw Only One Sign?
+#### Matching Terms in Order
 
 <!-- keep-instructions-with-figures -->
 
@@ -1012,8 +996,8 @@ are possible.**
 
 ### The Signed Graph Algorithm
 
-Suppose $(A,B)$, $(B,C)$ and $(C,A)$ all tie X and Y. What does A think? We
-haven't been given any individual's answer.
+Suppose $(A,B)$, $(B,C)$ and $(C,A)$ all tie X and Y. How does A compare X and
+Y? We haven't been given any individual's answer.
 
 Use this algorithm when **every question** compares the same two individual
 Entities X and Y. Each subject must be an individual or a pair of individuals,
@@ -1102,7 +1086,7 @@ one alone. If neither works, keep just equality.
 
 <!-- keep-instructions-with-figures -->
 
-Suppose A favors B over C, and $(A,D)$ ties B and C. What does D think?
+Suppose A favors B over C, and $(A,D)$ ties B and C. How does D compare B and C?
 
 Call the numbers for $AB^2$, $AC^2$, $BD^2$ and $CD^2$ respectively $a$, $b$,
 $c$ and $d$. Give the solver $a < b$ for A's preference. Let's draw two strips
@@ -1137,7 +1121,7 @@ unbalanced question when all the decisions balance.
 
 Suppose B ties A and C. Can A favor B over $(A,C)$?
 
-#### Step 1. Pick the Preference to Keep
+#### Step 1. Keep the Preference for the Shorter List
 
 <!-- keep-instructions-with-figures -->
 
@@ -1172,7 +1156,7 @@ $$
 x=1/6,\qquad y=4/6,\qquad z=1/6.
 $$
 
-#### Step 3. Read Off the Answers
+#### Step 3. Interpret the Triangle Test
 
 <!-- keep-instructions-with-figures -->
 
@@ -1245,8 +1229,8 @@ At $x=1/6$ we get a tie. At $x=1/10$ B favors A.
 
 _Figure 65: We've found a value of $x$ for each of the two remaining answers._
 
-What does $x=1/10$ look like? Put B three units directly above A. Keep C six
-units to the right of A.
+To draw the case $x=1/10$, put B three units directly above A. Keep C six units
+to the right of A.
 
 ![A right triangle has AB equal to 3, AC equal to 6 and BC squared equal to 45.](figures/alg_triangle_right.svg)
 
@@ -1274,7 +1258,7 @@ looking up the two members' answers. We can use that first step even when some
 of our decisions won't fit in the graph.
 
 Suppose we already know that A favors B over C, and D is equally similar to B
-and C. What does $(A,D)$ think?
+and C. How does $(A,D)$ compare B and C?
 
 Let's draw one example. Draw a line through all the points equally far from B
 and C. Put A on B's side of the line and D on the line itself.
@@ -1493,7 +1477,7 @@ cross answers off our list.
    return it. Otherwise, check the remaining answers with a geometric algorithm.
 
 Take the decision from Figure 3 again. A is equally similar to B and $(A,C)$.
-What does A think of B and C individually?
+How does A compare B and C individually?
 
 Write $x$ for $AB^2$ and $y$ for $AC^2$. Our decision gives $4x=y$. Replace $y$
 with $4x$ and require $x>0$.
@@ -1584,8 +1568,8 @@ comparing those alternatives.
 <!-- keep-instructions-with-figures -->
 
 Let's keep those two decisions. We've established that B is at the midpoint of A
-and C. Now suppose we also know that B ties D and E, and A favors D over E. What
-does C think?
+and C. Now suppose we also know that B ties D and E, and A favors D over E. How
+does C compare D and E?
 
 Here's one drawing that fits our decisions. Add E as far from B as D is.
 
@@ -1649,8 +1633,8 @@ If we'd forgotten about B after replacing it, we'd have allowed that tie.
 
 <!-- keep-instructions-with-figures -->
 
-What if our drawing has more than three Entities? Let's add a decision to the
-[example from Triangle Inference](#when-earlier-decisions-are-unbalanced).
+To apply Triangle Inference in a larger drawing, add a decision involving D to
+the [example from Triangle Inference](#when-earlier-decisions-are-unbalanced).
 
 - A ties B and $(A,C)$.
 - B favors C over D.
@@ -1698,7 +1682,8 @@ triple may still rule out more answers.
 
 ### Partial Knowledge Propagation
 
-How do we keep track of conclusions like $BA\le BC$ when we have a lot of them?
+We can record partial answers such as $BA\le BC$ in the graph and combine them
+with other answers.
 
 #### Following Weak Arrows
 
@@ -1752,7 +1737,8 @@ weak._
 <!-- keep-instructions-with-figures -->
 
 Suppose $(A,D)$ ties B and C. We know A can favor B or tie, and we've ruled out
-A favoring C. What does that tell us about D?
+A favoring C. For each remaining answer for A, use Reverse Agreement to
+determine D's answer.
 
 | Answer to try for A | Answer required of D |
 | ------------------- | -------------------- |
@@ -1819,7 +1805,7 @@ $BA=BC$ put B at $(A,C)$.
 _Figure 97: Under the trial tie, B is the midpoint of A and C._
 
 Now use the second decision and $BC=BD$. They put B at $(C,D)$. Keep B and C in
-place. Where would D have to go?
+place and locate D using this midpoint.
 
 ![The attempted placement puts D on top of A so that the two midpoints coincide at B.](figures/alg_weak_collision.svg)
 
@@ -1852,7 +1838,7 @@ If the test finds no collision, leave the tie for the drawing test.
 ## Part IV: Optimization Strategies
 
 Once we've chosen a way to answer a question, we can decide which calculations
-to repeat, which results to save and when to start a calculation over.
+to repeat, which results to save and which calculations to do at the same time.
 
 ### Repeated Inference
 
@@ -1899,7 +1885,7 @@ Use Reverse Agreement. **A ties B and M.**
 
 _Figure 103: Now we have $AB=AM$._
 
-#### Step 3. Go Back to the Triangle
+#### Step 3. Apply Local Triangle Inference to ABC
 
 <!-- keep-instructions-with-figures -->
 
@@ -1927,7 +1913,7 @@ _Figure 105: Even if $BA=BC$, we still have $BA<BD$._
 
 **B favors A over D.**
 
-#### Which Steps Do We Repeat?
+#### Updating Answers and Stopping the Calculation
 
 Keep a list of decisions, the question we're asking and the permissible
 questions about their members. Make the substitutions we can find and put the
@@ -1951,10 +1937,24 @@ We can also stop the repetition early. For example, if every question balances,
 skip the local triangles. We can try Graph Search followed by Agreement once and
 send any unresolved questions to Linear Feasibility.
 
+#### Selecting Repeated Inference Based on Collection Ties
+
+Our
+[Adaptive strategy](inference/experiments/algorithms/selection/#how-much-should-we-use-the-rules)
+uses the number of ties involving Collections to decide whether to try Repeated
+Inference on an unbalanced problem. In the experiment we used a threshold of two
+such ties.
+
+We ran 48 trials of the example in Figures 100 through 106, renaming the
+Entities and shuffling the decisions in each trial. With a time limit of 250
+milliseconds per question, Adaptive finished all 48 trials. Hybrid Inference
+alone finished two. When the rules failed to settle a question, the additional
+checks could make Adaptive slower than Hybrid Inference.
+
 ### Incremental Inference
 
-Suppose we've already answered a question as far as we can. Then we get one more
-decision. How much work do we have to do again?
+A new decision can narrow the set of possible answers to a question we've
+already asked.
 
 Keep the **complete set of possible answers** we found last time. We can use the
 following procedure as long as we only add decisions and they remain consistent.
@@ -2031,28 +2031,199 @@ each of our first two attempts.
 
 _Figure 111: After two attempts we have 170 milliseconds left._
 
+### Graph Inference From a Subset of the Decisions
+
+The [Retain strategy](inference/experiments/algorithms/selection/retain.py) uses
+the graph to find forced answers even when some decisions can't be represented
+by arrows.
+
+1. Build the graph from every decision that reduces to an order or a tie between
+   individual distances.
+2. If the graph forces an answer, return it.
+3. Otherwise, continue with **all** the decisions.
+
+For example, the three decisions in Figure 26 give $AB<BD=CD<AC$. Add two more
+decisions.
+
+1. C ties B and D.
+2. $(A,C)$ favors B over D.
+
+The tie puts $BC$ in the same group as $CD$ and $BD$. The Collection's
+preference compares two sums, $AB^2+BC^2<AD^2+CD^2$. Set it aside for the graph
+search.
+
+| Alternatives compared by A | Result from the graph                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| B and C                    | The path from $AB$ to $AC$ forces A to favor B.                                               |
+| B and D                    | $AD$ is absent from the graph. All three answers remain possible using these decisions alone. |
+
+For the second question, include the Collection's preference. Since C ties B and
+D, [Reverse Agreement](#reverse-agreement) gives **A favors B over D**. We can
+now add an arrow from $AB$ to $AD$.
+
+### Choosing Between Graph Search and Transitive Closure
+
+The cost of Graph Search depends on how many paths we need to look for and how
+many arrows we follow in each search. An individual Entity question compares two
+differences. [Two-Member Matching](#the-two-member-matching-algorithm) may
+require a second pairing. For nested Collections, we may need to compare each
+difference on one list with every difference on the other.
+
+#### Selecting an Algorithm for a Batch of Questions
+
+The [Batch strategy](inference/experiments/algorithms/selection/batch.py) uses
+the number and form of the questions to choose between searching as needed and
+computing Transitive Closure.
+
+1. Count the questions we'll ask before the decisions change. If we expect three
+   batches of 1,000 on the same graph, count 3,000.
+2. Look through the questions for Collections, especially Collections containing
+   other Collections. On a graph with many long paths, even one such question
+   can make it worthwhile to compute Transitive Closure.
+3. Choose once for the batch. If we choose Graph Search, we can use it for the
+   lookups in Weighted Matching. If we make the table, we can use it for
+   Ordering and Cuts. Use the same graph or table for the simpler questions too.
+
+We tested both methods on the 34,691 decisions in the
+[word file used in Figure 10](#representing-unknown-distances). In our mixed
+batches, half the questions involved Collections. Including setup, Graph Search
+was faster for 1,000 mixed questions. Transitive Closure was faster for 3,000
+mixed questions on the same graph. For 3,000 individual Entity questions, Graph
+Search was faster.
+
+#### Switching to Transitive Closure as Questions Arrive
+
+For a short sequence of questions, the
+[Promote strategy](inference/experiments/algorithms/selection/promote.py) starts
+with Graph Search. When the first question involving a nested Collection
+arrives, check the density of the graph. On a dense graph, compute Transitive
+Closure before matching terms. Reuse the table for subsequent questions. On a
+sparse graph, continue with Graph Search.
+
+We can [measure where to switch](inference/experiments/algorithms/selection/) by
+giving both methods the same batches of questions, starting each with just the
+decisions. Include the time to inspect the questions and prepare the graph or
+table.
+
+### Parallel Inference for Individual Entity Questions
+
+When the decisions and questions involve only individual Entities, we can divide
+the questions among processor cores. Each core reads the same reachability
+table. Give each Entity an integer identifier and store each question as three
+integers representing the subject and the two alternatives.
+
+#### Numbering Groups in Topological Order
+
+Group equal differences together as in Figure 30. Number the groups in reverse
+order of finishing their lists. Every arrow between groups now goes from a
+smaller number to a larger one.
+
+| Group | Differences | Other groups we can reach |
+| ----: | ----------- | ------------------------- |
+|     1 | $AB$        | 2, 3                      |
+|     2 | $BD$, $CD$  | 3                         |
+|     3 | $AC$        | None                      |
+
+For example, to determine A's preference between B and C, look up $AB$ and $AC$.
+They belong to groups 1 and 3. Group 1 can reach group 3, so **A favors B**.
+
+The numbers determine which direction to search. Two groups can have different
+numbers without any path between them.
+
+1. If either difference is absent from the graph, keep all three answers.
+2. If both differences belong to the same group, return a tie.
+3. Otherwise look for the larger number on the smaller number's list. If it
+   occurs there, the subject favors the alternative associated with the smaller
+   number. If it doesn't, keep all three answers.
+
+#### Vector Comparisons of Group Numbers
+
+Suppose each group number fits in 16 bits. Put up to 32 of them side by side. A
+processor with a 512-bit vector instruction can compare the number we're looking
+for with all 32 at once.
+
+We can also use vector comparisons to find the group for a given pair of
+Entities. For each Entity, store the identifiers of the Entities paired with it
+and the corresponding group numbers. In A's list, B has group number 1 and C has
+group number 3. If each Entity identifier fits in 16 bits, we can search 32
+entries at a time.
+
+On the word data, only 26 of the 27,161 groups could reach more than 32 other
+groups. For each short list we used a single comparison from the AVX-512
+instruction set.
+
+#### Storing Reachability as a Bit Matrix
+
+Use one row for each starting group and one column for each destination. Set a
+bit to 1 if a path of one or more arrows leads from the starting group to the
+destination. We can store just the 26 long lists this way or use a bit matrix
+for the entire graph.
+
+| Start |  1 |  2 |  3 |
+| ----: | -: | -: | -: |
+|     1 |  0 |  1 |  1 |
+|     2 |  0 |  0 |  1 |
+|     3 |  0 |  0 |  0 |
+
+To make row 1, put a 1 in column 2 for the arrow from 1 to 2. Now copy in all
+the 1s from row 2. That gives us the 1 in column 3. On a computer we can copy
+hundreds of bits at a time with a bitwise OR.
+
+We can fill in several rows at once whenever all the rows they need are
+finished. Once we have the table, we can also look up several questions at once.
+For each question with two different group numbers we need just one bit.
+
+In our
+[multicore experiments](inference/experiments/algorithms/selection/vector/),
+short lists were quicker for large batches on the word data with the table
+already built. Rows of bits were quicker on a smaller graph where many groups
+had long lists.
+
+#### Graph Search and Transitive Closure on a GPU
+
+For Graph Search, assign one question to each GPU worker. Limit the number of
+groups it can store and the number of arrows it can follow. If it reaches either
+limit before completing the search, mark the question unfinished. Repeat each
+unfinished search on the CPU without those limits.
+
+For
+[Transitive Closure](inference/experiments/algorithms/selection/gpu/closure/),
+assign each worker a block of bits in a row. Compute all the rows whose
+successors are already complete. Wait for those rows to finish before starting
+the next group of rows.
+
+Include the time to look up group numbers, transfer questions and answers, and
+complete any unfinished searches. In our
+[Graph Search experiment](inference/experiments/algorithms/selection/gpu/search/),
+the integrated GPU answered the largest word batch faster than one CPU core with
+the graph already built. Four CPU cores were faster than the GPU.
+
 ## Choosing an Algorithm
 
 We can always start with
 [Euclidean Inference](#the-euclidean-inference-algorithm) or
-[Hybrid Inference](#the-hybrid-inference-algorithm). Here's how to tell when
-there's a shorter way.
+[Hybrid Inference](#the-hybrid-inference-algorithm). When the same specialized
+algorithm applies to every question, we can select it once for the entire batch.
 
-### If Everything Involves Individual Entities
+### Individual Entity Decisions and Questions
 
 Use [Graph Search](#the-graph-search-algorithm) for one question. For many
-questions on a graph with long chains, use
-[Transitive Closure](#the-transitive-closure-algorithm). If the graph has very
-few connections, searching as needed can still be quicker, even for a batch.
+questions on the same decisions, check
+[whether to make a reachability table](#choosing-between-graph-search-and-transitive-closure).
+If we make one, we can
+[answer many questions at once](#parallel-inference-for-individual-entity-questions).
 
 Use [Shortest Chain](#the-shortest-chain-algorithm) to find the fewest decisions
 that force the answer.
 
-### If Any Question Involves a Collection
+### Decisions or Questions Involving Collections
 
 Try [Common Contribution Cancellation](#common-contribution-cancellation) and
 [Disjoint Differences](#the-disjoint-differences-algorithm). If everything
-reduces to orders and ties between distances, use the same graph as before.
+reduces to orders and ties between distances, use the same graph as before. If
+only some decisions reduce that far, we can still
+[keep their graph](#graph-inference-from-a-subset-of-the-decisions) and use any
+answer it forces.
 
 If the same alternatives keep coming up, check who's comparing them.
 
@@ -2066,7 +2237,7 @@ If the same alternatives keep coming up, check who's comparing them.
   [Indexed Agreement](#indexed-agreement). Try filling in missing member answers
   from the graph in a single pass.
 
-### If the Question Is Still Unanswered
+### Selecting a Complete Algorithm After Simplification
 
 <!-- keep-instructions-with-figures -->
 
@@ -2076,12 +2247,12 @@ every remaining decision for balance.
 
 ![If all questions balance, check the graph. Otherwise use Triangle Inference for three Entities or Hybrid Inference in general.](figures/alg_guide_method.svg)
 
-_Figure 112: An unbalanced question can still be a job for
-[Triangle Inference](#the-triangle-inference-algorithm)._
+_Figure 112: With three remaining Entities, we can test an unbalanced question
+using [Triangle Inference](#the-triangle-inference-algorithm)._
 
-If everything balances, can we express each decision as an order or a tie
-between two individual distances? If any decision needs more than that, use
-[Linear Feasibility](#the-linear-feasibility-algorithm).
+If everything balances, check whether each decision reduces to an order or a tie
+between two individual distances. If any decision still compares sums of squared
+distances, use [Linear Feasibility](#the-linear-feasibility-algorithm).
 
 ![For balanced problems use Linear Feasibility if the graph leaves out any decision. Otherwise choose a graph algorithm by the form of the new question.](figures/alg_guide_graph.svg)
 
@@ -2095,7 +2266,7 @@ _Figure 113: Once the graph expresses every decision, look at the new question._
   [Weighted Matching](#the-weighted-matching-algorithm) or
   [Ordering and Cuts](#the-ordering-and-cuts-algorithm).
 
-### If We Still Need Geometry
+### Inference for Unbalanced Problems
 
 - If equalities might put two participants in the same place, try
   [Coincident Marks](#coincident-marks) and [Substitution](#substitution).
@@ -2112,7 +2283,7 @@ _Figure 113: Once the graph expresses every decision, look at the new question._
 - For a drawing test that's taking too long, use
   [Geometric Restart](#geometric-restart).
 
-### If We Get Another Decision
+### Updating an Answer After a New Decision
 
 When we want to ask an old question again, use
 [Incremental Inference](#incremental-inference). If the new decision is a
@@ -2126,5 +2297,8 @@ algorithms. The
 which shortcuts work well together. The
 [study of repeated inference](inference/experiments/algorithms/propagation/)
 looks at when to repeat the rules, when to stop and what to do when a drawing
-test takes too long. The [mathematical notes](inference/algorithms/) explain why
-the algorithms work.
+test takes too long. The
+[algorithm selection experiments](inference/experiments/algorithms/selection/)
+include the cost of choosing a method. They also compare implementations on
+multiple CPU cores and an integrated graphics processor. The
+[mathematical notes](inference/algorithms/) explain why the algorithms work.

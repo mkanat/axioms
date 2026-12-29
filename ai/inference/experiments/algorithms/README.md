@@ -7,7 +7,9 @@ leave out the fact that B can't favor C.
 The [follow-up study](combinations/) tests seven additional algorithms and
 combinations, including specialized procedures for two-member Collections and
 three-Entity problems. The [propagation study](propagation/) tests which rules
-to combine, when to repeat them and when a direct solver is faster.
+to combine, when to repeat them and when a direct solver is faster. The
+[algorithm selection study](selection/) times the entire choice of method,
+including setup, and compares CPU and GPU implementations on the word data.
 
 In the first study we implemented seven algorithms and ran 48 paired trials on
 each of ten workloads. Three findings matter for

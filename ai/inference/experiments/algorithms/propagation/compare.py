@@ -56,10 +56,10 @@ type Groups = dict[tuple[str, str], tuple[bool, list[Record]]]
 type Plan = dict[tuple[str, str], tuple[str, ...]]
 
 
-def design() -> Plan:
+def design(path: Path = ROOT / "design.csv") -> Plan:
     """Use the fixed list of methods independently of the timing data."""
     plan: Plan = {}
-    with (ROOT / "design.csv").open(encoding="utf-8", newline="") as f:
+    with path.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             experiment, suite = row["experiment"], row["suite"]
             methods = row["methods"].split()
@@ -92,7 +92,13 @@ def validate(record: Record, methods: tuple[str, ...], *, limited: bool) -> None
             raise ValueError(t)
 
 
-def read(folder: Path, plan: Plan, *, size: int = BLOCKS) -> Groups:
+def read(
+    folder: Path,
+    plan: Plan,
+    *,
+    size: int = BLOCKS,
+    timed: frozenset[str] = frozenset(LIMITED),
+) -> Groups:
     """Validate case identity, randomization order, outcome sets and timeouts."""
     raw: dict[tuple[str, str, int], Record] = defaultdict(dict)
     for experiment in sorted({name for name, _ in plan}):
@@ -115,7 +121,7 @@ def read(folder: Path, plan: Plan, *, size: int = BLOCKS) -> Groups:
         first = [block[methods[0]] for block in blocks]
         if len({r.seed for r in first}) != size or len({r.queries for r in first}) != 1:
             raise ValueError((name, suite))
-        limited = name in LIMITED and first[0].queries == 1
+        limited = name in timed and first[0].queries == 1
         for block in blocks:
             validate(block, methods, limited=limited)
         result[(name, suite)] = (limited, blocks)
