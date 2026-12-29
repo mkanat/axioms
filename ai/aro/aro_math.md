@@ -1,772 +1,1231 @@
 # The Mathematics of the Axiomatic Relational Observer
 
-How can a language model use distance to represent a relationship that goes in
-one direction? The distance from France to Paris is the same as the distance
-from Paris to France. Yet "has capital" and "is the capital of" are different
-relationships.
+The model in `src/aro` is called the **Axiomatic Relational Observer (ARO)**.
+Its central idea is that language can be modeled as relationships between points
+in a learned Euclidean space, with the neural network explicitly operating on
+the geometry of those relationships.
 
-The Axiomatic Relational Observer (ARO) gives a pair of attention heads a shared
-space and a learned displacement $r$. From a point $U_i$, one head looks for
-points near $U_i+r$. The other looks near $U_i-r$. Learning one displacement
-gives the model both directions of a relationship.
+The most interesting part is that the architecture imposes mathematical
+constraints on how those points can interact, move, and retrieve information
+from one another.
 
-This is the central idea of **paired bipolar metric-gap attention**. We'll
-derive it, work through a numerical example, and follow the information it
-retrieves all the way to the next-token prediction.
+If I had to identify the single core construct that distinguishes ARO from a
+conventional transformer, it would be **paired bipolar metric-gap attention**,
+coupled with a geometrically equivariant feedforward network.
 
-## What a transformer computes
+Let's build up the mathematics from first principles.
 
-In a typical causal transformer, token position $i$ has a hidden state
-$x_i \in \mathbb R^d$. Omitting normalization and position information for a
-moment, one attention head computes a query, a key, and a value.
+## 1. What a transformer does
 
-$$
-q_i = W_Q x_i, \qquad k_i = W_K x_i, \qquad v_i = W_V x_i.
-$$
-
-The query at position $i$ scores the keys at positions $j \leq i$. The head
-turns these scores into weights and returns a weighted average of values.
+In a conventional transformer, each token has a hidden state
 
 $$
-\alpha_{ij} =
-\frac{\exp(q_i^\top k_j / \sqrt{d_k})}
-{\sum_{\ell \leq i}\exp(q_i^\top k_\ell / \sqrt{d_k})},
+x_i \in \mathbb R^d
+$$
+
+To determine what information token $i$ should retrieve from token $j$, we
+compute
+
+$$
+q_i = W_Qx_i
+$$
+
+$$
+k_j = W_Kx_j
+$$
+
+$$
+v_j = W_Vx_j
+$$
+
+Then the attention weight is
+
+$$
+\alpha_{ij} = \operatorname{softmax}_j
+\left(
+\frac{q_i^\top k_j}{\sqrt{d_k}}
+\right)
+$$
+
+And the resulting information is
+
+$$
+y_i = \sum_j \alpha_{ij}v_j
+$$
+
+The fundamental operation here is a **learned compatibility score** between two
+tokens.
+
+Ignoring normalization and positional encoding, that compatibility score is a
+bilinear form:
+
+$$
+q_i^\top k_j = x_i^\top W_Q^\top W_Kx_j
+$$
+
+The model has considerable freedom to learn what compatibility means.
+
+ARO takes a different starting point.
+
+## 2. ARO represents tokens as collections of points
+
+In ARO, each token has two simultaneous representations:
+
+$$
+\boxed{
+X_i \in \mathbb R^{C\times N}
 \qquad
-y_i = \sum_{j \leq i} \alpha_{ij} v_j.
+s_i \in \mathbb R^{d_s}
+}
 $$
 
-Here $d_k$ is the width of a key. The core compatibility score is a learned
-bilinear form,
+The first is its geometric state. The second is its scalar state.
+
+In the default configuration of `aro_lm.py`:
+
+| Parameter | Meaning                    | Default |
+| --------- | -------------------------- | ------: |
+| $C$       | Geometric channels         |       6 |
+| $N$       | Spatial dimensions         |     128 |
+| $K$       | Reference frame dimensions |     128 |
+| $d_s$     | Scalar dimensions          |     768 |
+| $H$       | Attention heads            |       4 |
+| $L$       | Layers                     |      14 |
+
+So a token is represented geometrically by six points, each living in a
+128-dimensional Euclidean space.
 
 $$
-q_i^\top k_j = x_i^\top W_Q^\top W_K x_j.
+X_i =
+\begin{bmatrix}
+x_{i,1}\\
+x_{i,2}\\
+\vdots\\
+x_{i,6}
+\end{bmatrix}
 $$
 
-The two projection matrices can learn different roles for the two positions. ARO
-retains separate queries and keys in one part of the model. To see what it adds,
-we need to look at how it represents a token.
+Each row is a 128-dimensional point.
 
-## Two representations of each token
+Although you could flatten this into a 768-dimensional vector, the architecture
+treats the channel and spatial dimensions very differently.
 
-At every layer, position $i$ carries both a geometric state and a scalar state.
-
-$$
-X_i \in \mathbb R^{C \times N}, \qquad s_i \in \mathbb R^{d_s}.
-$$
-
-Each row of $X_i$ is a point in the same $N$-dimensional Euclidean space. We
-call each row a _channel_. At the input, the $C$ points for a token come from a
-learned vocabulary table. By later layers they also depend on the context. The
-entries of $s_i$ record features whose values are independent of how we orient,
-locate, or scale that space.
-
-These are the defaults in `AROLMConfig`. Individual checkpoints can use
-different dimensions.
-
-| Symbol | Meaning              | Default |
-| ------ | -------------------- | ------: |
-| $C$    | Geometric channels   |       6 |
-| $N$    | Spatial dimensions   |     128 |
-| $K$    | Reference frame axes |     128 |
-| $d_s$  | Scalar features      |     768 |
-| $H$    | Attention heads      |       4 |
-| $L$    | Layers               |      14 |
-
-Six points with 128 coordinates each occupy 768 numbers. The distinction between
-six channels and 128 coordinates matters even though their product happens to
-equal the scalar width.
-
-For example, consider a geometric projection applied to displacements $X_c$ from
-some origin.
+For example, a geometric linear projection is
 
 $$
-Y = W X_c, \qquad W \in \mathbb R^{C_{\mathrm{out}}\times C_{\mathrm{in}}}.
+Y_i = WX_i
 $$
 
-The same matrix mixes the channels at every spatial coordinate. If one output
-channel takes twice the first input vector minus the second, it does that in
-every dimension. Rotating the vectors before mixing them gives the same answer
-as rotating the result.
-
-### Which transformations should leave the prediction alone?
-
-Suppose we change the origin, orientation, and unit of length of the entire
-vocabulary. We apply the same transformation to every point, written as a row
-vector.
+where
 
 $$
-T(X) = a X R^\top + \mathbf 1 b^\top.
+W\in\mathbb R^{C_{\text{out}}\times C_{\text{in}}}
 $$
 
-Here $a>0$, $R^\top R=I$, and $b \in \mathbb R^N$. The matrix $R$ can include a
-reflection. These transformations form the Euclidean similarity group
-$\operatorname{Sim}(N)$.
+The matrix mixes **channels**, while treating every spatial coordinate
+identically.
 
-Let $F$ and $G$ be the geometric and scalar outputs of a layer, with the
-vocabulary-derived frame and scale transformed along with the input. ARO aims to
-satisfy both equations.
+This distinction turns out to be essential.
 
-$$
-F(T(X),s) = T(F(X,s)), \qquad G(T(X),s) = G(X,s).
-$$
+### The governing mathematical constraint
 
-The first property is **equivariance**. The output points move along with the
-input points. The second is **invariance**. The scalar features keep their
-values. Ultimately the next-token probabilities should also stay the same. This
-is a constraint on a common change of coordinates. Moving France while keeping
-every other token fixed can certainly change the prediction.
-
-## Paired bipolar attention
-
-### Start with distance
-
-Let $X_0$ denote the state at the start of the current document. One pair of
-heads projects the points into a shared space.
+Suppose you take the entire geometric representation of the vocabulary and apply
+an arbitrary transformation
 
 $$
-U_i = W_U(X_i-X_0).
+T(X)=aXR^\top+b
 $$
 
-Subtracting the same origin cancels translations. The simplest comparison of
-positions $i$ and $j$ in this space is
+where:
+
+- $a>0$ is a scaling factor.
+- $R$ is any orthogonal matrix, including rotations and reflections.
+- $b$ is a translation applied to every point.
+
+ARO is designed so that a geometric layer satisfies
 
 $$
-\lVert U_j-U_i\rVert_F^2.
+\boxed{F(T(X),s)=T(F(X,s))}
 $$
 
-The squared Frobenius norm sums the squared differences over every channel and
-spatial coordinate. It gives the same result if we exchange $i$ and $j$.
-
-### Give distance a direction
-
-Suppose a pair of heads learns a displacement $r$ with the same shape as $U_i$.
-For illustration, imagine it learns a space where
+And its scalar processing satisfies
 
 $$
-U_{\mathrm{Paris}}-U_{\mathrm{France}}
-\approx U_{\mathrm{Tokyo}}-U_{\mathrm{Japan}}
-\approx U_{\mathrm{Rome}}-U_{\mathrm{Italy}}
-\approx r.
+\boxed{G(T(X),s)=G(X,s)}
 $$
 
-A head looking for a capital could start at a country's position, move by $r$,
-and look for a token near the destination. Its twin could start at a capital and
-move by $-r$. Other possible examples include parent and child, cause and
-effect, or function and argument. Training determines what relationships the
-heads actually use. No head is assigned any of these meanings in advance.
+These are called **equivariance** and **invariance**, respectively.
 
-Write the squared distances to the two destinations as
+Together they implement the Euclidean similarity group
 
 $$
-D_+^2(i,j) = \lVert U_j-U_i-r\rVert_F^2,
+\operatorname{Sim}(N) = \mathbb R^N\rtimes
+(\mathbb R_{>0}\times O(N))
+$$
+
+In practical terms, if you rotate the entire learned universe of concepts, move
+its origin, or change its unit of measurement, the model should produce exactly
+the same token probabilities in exact arithmetic.
+
+The model can use relationships between points, but the arbitrary coordinate
+system in which those points are expressed cannot affect its predictions.
+
+This requirement drives almost every unusual architectural decision in ARO.
+
+## 3. The core construct — bipolar metric attention
+
+This is the part I would spend the most time understanding.
+
+The implementation is in `MetricGapAttention`.
+
+### 3.1 Start with ordinary geometric distance
+
+Imagine that each token is projected into a geometric space shared by an
+attention head pair.
+
+$$
+U_i = W_U(X_i-X_0)
+$$
+
+Here $X_0$ is the beginning of the current document, used as a local origin.
+
+The simplest way to measure how closely two tokens are related would be their
+squared Euclidean distance:
+
+$$
+D_{ij}^2=\|U_j-U_i\|_F^2
+$$
+
+The Frobenius norm just means summing squared differences over all the channels
+and spatial coordinates.
+
+This gives us a straightforward similarity mechanism. Nearby points receive more
+attention.
+
+But there's an immediate problem.
+
+Euclidean distance is symmetric.
+
+$$
+D_{ij}=D_{ji}
+$$
+
+Language contains many asymmetric relationships.
+
+For example:
+
+- Parent and child.
+- Cause and effect.
+- Subject and object.
+- Country and capital.
+- Function and argument.
+
+How do you represent directed relationships using symmetric Euclidean geometry?
+
+### 3.2 Introduce a learned displacement
+
+ARO introduces a learned role displacement $r$.
+
+Instead of measuring the distance from $U_i$ directly, it measures the distance
+from a point displaced from $U_i$.
+
+$$
+\boxed{
+D_+^2(i,j)=
+\|U_j-(U_i+r)\|_F^2
+}
+$$
+
+This changes the question the attention mechanism is asking.
+
+Ordinary distance attention asks:
+
+> Which token is closest to me?
+
+ARO's geometric attention asks:
+
+> Which token is closest to where I would expect a particular relationship to
+> take me?
+
+For a simple hypothetical example, imagine that the following relationships
+emerge during training:
+
+$$
+\text{Paris}-\text{France}\approx r
 $$
 
 $$
-D_-^2(i,j) = \lVert U_j-U_i+r\rVert_F^2.
+\text{Tokyo}-\text{Japan}\approx r
 $$
 
-Now exchange the two positions and reverse the displacement. The vector inside
-the norm changes sign, so its length stays the same.
+$$
+\text{Rome}-\text{Italy}\approx r
+$$
+
+A head could retrieve a capital by looking near the country representation
+displaced by $r$.
+
+The actual model learns these displacements in contextual, projected spaces.
+There is no predefined assignment of a head to a semantic relationship.
+
+### 3.3 Give every displacement an opposite
+
+Here is the particularly interesting construction.
+
+ARO creates two attention heads that share the same geometric projection, with
+opposite displacements.
 
 $$
+\boxed{
+\begin{aligned}
+D_+^2(i,j)&=\|U_j-U_i-r\|_F^2\\
+D_-^2(i,j)&=\|U_j-U_i+r\|_F^2
+\end{aligned}
+}
+$$
+
+One head looks along $+r$.
+
+Its twin looks along $-r$.
+
+The following is a simplified one-dimensional example. The current token is at
+zero, with two earlier tokens at $-1$ and $+1$. Move the role displacement
+through zero to see how the two heads exchange their preferences. This isolates
+the geometric component using the model's attention kernel with $\beta=2$.
+
+|  $r$ | Head | A at $-1$ | Self at $0$ | B at $+1$ |
+| ---: | ---- | --------: | ----------: | --------: |
+|   -1 | $+r$ |     86.7% |       13.2% |      0.1% |
+|   -1 | $-r$ |      0.1% |       13.2% |     86.7% |
+| -0.5 | $+r$ |     49.3% |       49.3% |      1.4% |
+| -0.5 | $-r$ |      1.4% |       49.3% |     49.3% |
+|    0 | $+r$ |     11.7% |       76.7% |     11.7% |
+|    0 | $-r$ |     11.7% |       76.7% |     11.7% |
+|  0.5 | $+r$ |      1.4% |       49.3% |     49.3% |
+|  0.5 | $-r$ |     49.3% |       49.3% |      1.4% |
+|    1 | $+r$ |      0.1% |       13.2% |     86.7% |
+|    1 | $-r$ |     86.7% |       13.2% |      0.1% |
+
+The important mathematical consequence is an exact reversal identity:
+
+$$
+\boxed{
+D_+^2(i,j)=D_-^2(j,i)
+}
+$$
+
+You can prove this immediately:
+
+$$
+\begin{aligned}
 D_+^2(i,j)
-= \lVert -(U_j-U_i-r)\rVert_F^2
-= D_-^2(j,i).
+&=\|U_j-U_i-r\|^2\\
+&=\|-(U_j-U_i-r)\|^2\\
+&=\|U_i-U_j+r\|^2\\
+&=D_-^2(j,i)
+\end{aligned}
 $$
 
-This **reversal identity** is exact for the raw geometric distances. The two
-distance matrices are transposes of one another. A pair of independently
-parameterized transformer heads has no such requirement.
+**The inverse geometric relationship comes for free.**
 
-There are limits to what follows from this identity. For example, if the country
-occurs before the capital, causal attention lets the capital look back at the
-country. The country cannot look ahead at the capital. The model also adds
-head-specific terms and normalizes each row separately. The final attention
-matrices need not be transposes, and the identity alone gives no guarantee of
-answering a factual question in reverse.
+If a head learns a displacement that relates $A$ to $B$, its twin necessarily
+contains the corresponding displacement relating $B$ to $A$.
 
-### Separate proximity from orientation
+A standard transformer's independently parameterized heads have no corresponding
+requirement.
 
-Let $\delta_{ij}=U_j-U_i$. Expanding the squares gives
+There is an important qualification here. The current implementation guarantees
+this identity for the raw geometric component. Its additional scalar
+projections, positional terms, causal masking, and normalization allow the final
+attention weights to differ. This also means that the identity alone doesn't
+guarantee that the language model can answer every factual question in reverse.
+
+### 3.4 The deeper algebra behind bipolar attention
+
+Let's expand the squared distance.
+
+Write
 
 $$
+\delta_{ij}=U_j-U_i
+$$
+
+Then
+
+$$
+\begin{aligned}
 D_\pm^2(i,j)
-= \lVert\delta_{ij}\rVert_F^2 + \lVert r\rVert_F^2
-\mp 2\langle\delta_{ij},r\rangle_F.
+&=\|\delta_{ij}\mp r\|^2\\
+&=\|\delta_{ij}\|^2+\|r\|^2
+\mp 2\langle\delta_{ij},r\rangle
+\end{aligned}
 $$
 
-The inner product sums the products of corresponding entries. Taking the average
-of the two squared distances removes the directional term,
+We can separate this into two quantities:
 
 $$
-\frac{D_-^2+D_+^2}{2}
-= \lVert U_j-U_i\rVert_F^2+\lVert r\rVert_F^2.
+\underbrace{\|U_j-U_i\|^2+\|r\|^2}_{\text{Symmetric component}}
 $$
 
-Taking their difference isolates it,
+and
 
 $$
-D_-^2-D_+^2=4\langle U_j-U_i,r\rangle_F.
+\underbrace{2\langle U_j-U_i,r\rangle}_{\text{Directional component}}
 $$
 
-Two candidates equally far from the current point can be very different matches.
-The component of their displacement along $r$ decides which head prefers which
-candidate. A displacement perpendicular to $r$ gives the two heads equal
-geometric distances.
+The two heads share the first component and take opposite signs of the second.
 
-This decomposition also saves work. A single matrix multiplication gives all the
-pairwise inner products $\langle U_i,U_j\rangle_F$. Together with the squared
-norms, these determine all the unshifted squared distances. The model computes
-$\langle U_i,r\rangle_F$ once per position and takes differences to obtain the
-directional term for both heads.
+This is an elegant decomposition of a directed relationship into:
 
-## The complete attention score
+1. How far apart are these two representations?
+2. In which direction does one lie relative to the other?
 
-Each head combines three contributions. For a query at $i$, let $J_i$ contain
-all positions through $i$ in the same document, including $i$. Write $t=|i-j|$.
-Suppressing the head index, the combined squared distance is
+In fact, if you subtract the two squared distances, you get
 
 $$
+\boxed{
+D_-^2-D_+^2 = 4\langle U_j-U_i,r\rangle
+}
+$$
+
+And if you average them, you get
+
+$$
+\boxed{
+\frac{D_-^2+D_+^2}{2} = \|U_j-U_i\|^2+\|r\|^2
+}
+$$
+
+So the pair encodes both proximity and orientation.
+
+This expansion also has a computational advantage. Both heads can be calculated
+from one pairwise matrix multiplication, plus relatively inexpensive vector
+operations.
+
+You can see almost exactly these equations in `bipolar_pair_dist_sq`.
+
+## 4. How ARO turns distance into attention
+
+We now have a geometric distance, but the complete model incorporates three
+sources of information.
+
+### 4.1 Geometric distance
+
+The bipolar distance we just derived, divided by a causal reference scale:
+
+$$
+\frac{D_\pm^2(i,j)}{\sigma_i^2}
+$$
+
+The reference scale is approximately the RMS pairwise distance among the
+projected points observed so far.
+
+The implementation computes it efficiently using the identity
+
+$$
+\mathbb E\|U-U'\|^2 = 2\left(
+\mathbb E\|U\|^2-\|\mathbb E U\|^2
+\right)
+$$
+
+where $U,U'$ are independent samples from the observed prefix.
+
+This allows ARO to calculate its running geometric scale in linear time without
+explicitly averaging all pairs.
+
+The implementation also adds a small vocabulary-derived reference term to handle
+prefixes with little or no variation.
+
+See `fused_causal_prefix_rms_scale`.
+
+Why divide by this scale?
+
+Because if the entire space doubles in size, both the numerator and denominator
+quadruple.
+
+The relative distance remains unchanged.
+
+### 4.2 Temporal distance
+
+ARO treats separation in the token sequence as another contribution to distance.
+
+Let
+
+$$
+t=|i-j|
+$$
+
+Then the normalized temporal contribution is
+
+$$
+\boxed{
+D_{\text{time}}^2 = \frac{\gamma^2t^2}{1+t/\tau}
+}
+$$
+
+Both $\gamma$ and $\tau$ are learned per head.
+
+There are two interesting regimes.
+
+For nearby tokens, where $t\ll\tau$:
+
+$$
+D_{\text{time}}^2\approx\gamma^2t^2
+$$
+
+For distant tokens, where $t\gg\tau$:
+
+$$
+D_{\text{time}}^2\approx\gamma^2\tau t
+$$
+
+So the squared temporal penalty transitions from quadratic growth to linear
+growth.
+
+This gives different heads the ability to learn different temporal scales, using
+an explicit distance function in place of rotary positional embeddings.
+
+See `time_ruler_dist_sq`.
+
+### 4.3 Scalar distance
+
+The scalar stream also contributes to attention.
+
+It has separate learned query and key projections:
+
+$$
+q_i=W_Q\operatorname{RMSNorm}(s_i)
+$$
+
+$$
+k_j=W_K\operatorname{RMSNorm}(s_j)
+$$
+
+Its contribution is
+
+$$
+D_{\text{scalar}}^2 = \frac{\lambda^2}{m}\|q_i-k_j\|^2
+$$
+
+where $m$ is the scalar metric width per head.
+
+This is one place where the current architecture retains considerable
+flexibility familiar from transformers.
+
+Interestingly, expanding this gives
+
+$$
+\|q_i-k_j\|^2 = \|q_i\|^2+\|k_j\|^2-2q_i^\top k_j
+$$
+
+So the conventional query-key dot product is still present algebraically,
+alongside a key-norm penalty. The query-norm term cancels when the model
+computes gaps within a row.
+
+### 4.4 The complete attention equation
+
+Putting everything together gives the central equation of the model's attention
+mechanism:
+
+$$
+\boxed{
 \begin{aligned}
 \widehat D_{ij}^2
-&= \frac{\lVert U_j-U_i\mp r\rVert_F^2}{\sigma_i^2} \\
-&\quad + \frac{\gamma^2 t^2}{1+t/\tau} \\
-&\quad + \frac{\lambda^2}{m}\lVert q_i-k_j\rVert^2.
+={}&
+\frac{\|U_j-U_i\mp r\|_F^2}{\sigma_i^2}\\[4pt]
+&+\frac{\gamma^2|i-j|^2}{1+|i-j|/\tau}\\[4pt]
+&+\frac{\lambda^2}{m}\|q_i-k_j\|^2
 \end{aligned}
+}
 $$
 
-### The scale of the observed geometry
+Each candidate token is evaluated according to its:
 
-A distance of ten units might be large in one head and small in another. The
-model measures distance relative to the spread of the points that the head has
-seen so far.
+- Geometric relationship to the current token.
+- Separation in time.
+- Compatibility in the scalar representation.
 
-Let $U$ and $U'$ be independent uniform draws from the projected positions in
-$J_i$. Expanding their squared distance gives
+All three contribute to a single nonnegative quantity.
 
-$$
-\mathbb E\lVert U-U'\rVert_F^2
-=2\left(\mathbb E\lVert U\rVert_F^2
--\lVert\mathbb E U\rVert_F^2\right).
-$$
+The complete reference implementation is particularly readable in layers.py,
+lines 613–647.
 
-The implementation uses this mean squared distance plus a small reference term,
+## 5. The algebraic gap kernel replaces softmax
 
-$$
-\sigma_i^2 =
-\mathbb E\lVert U-U'\rVert_F^2 + 10^{-3}D_{\mathrm{ref}}^2.
-$$
+This is another distinctive part of ARO.
 
-Here $D_{\mathrm{ref}}$ is the vocabulary RMS pairwise distance adjusted by
-$\lVert W_U\rVert_F/\sqrt C$. It gives the head a scale even at the first
-position, when the observed spread is zero.
+A transformer takes its compatibility scores and applies exponential
+normalization.
 
-A running mean of $U$ and a running mean of its squared norm suffice to compute
-the scale for every prefix in linear time. The complete attention calculation
-still compares quadratically many pairs of positions.
-
-If we double all the coordinates, the displacement $r$ doubles with them. Both
-the squared geometric distance and $\sigma_i^2$ grow by a factor of four,
-leaving their ratio unchanged.
-
-### Distance in the sequence
-
-The second term accounts for position directly. Each head learns a scale
-$\gamma$ and a crossover length $\tau$.
+ARO first determines the distance to the nearest valid candidate:
 
 $$
-D_{\mathrm{time}}^2 = \frac{\gamma^2 t^2}{1+t/\tau}.
+D_{\min,i}^2 = \min_{j\leq i}\widehat D_{ij}^2
 $$
 
-For $t\ll\tau$, the penalty is approximately $\gamma^2t^2$. For $t\gg\tau$, it
-is approximately $\gamma^2\tau t$. The squared penalty therefore grows
-quadratically nearby and approximately linearly far away. Heads can learn
-different preferences for recency. This term plays the positional role that
-rotary position embeddings play in many transformers.
-
-### Compatibility in the scalar stream
-
-Each head projects the RMS-normalized scalar features into its own queries and
-keys of width $m$.
+Then it computes how much farther away every candidate is than the best
+candidate.
 
 $$
-q_i=W_Q\operatorname{RMSNorm}(s_i), \qquad
-k_j=W_K\operatorname{RMSNorm}(s_j).
+\boxed{
+\Delta_{ij} = \widehat D_{ij}^2-D_{\min,i}^2
+}
 $$
 
-The scalar contribution is $\lambda^2\lVert q_i-k_j\rVert^2/m$, where $\lambda$
-is learned. Its expansion reveals a familiar term.
+The nearest candidate therefore has a gap of zero.
+
+ARO converts these gaps into weights using an inverse-power function:
 
 $$
-\lVert q_i-k_j\rVert^2
-=\lVert q_i\rVert^2+\lVert k_j\rVert^2-2q_i^\top k_j.
+\boxed{
+w_{ij}=
+\left(
+1+\frac{\beta\Delta_{ij}}{p}
+\right)^{-p}
+}
 $$
 
-For a fixed query the first term is constant. It cancels when we compute the
-gaps below. The remaining terms favor a large query-key dot product and penalize
-a large squared key norm. Separate query and key projections also allow
-asymmetry independent of the bipolar geometry.
-
-## From distances to attention weights
-
-For each query, ARO finds the nearest allowed candidate and measures how much
-farther away each candidate is in squared distance.
+And normalizes them:
 
 $$
-\Delta_{ij}=\widehat D_{ij}^2-\min_{\ell\in J_i}\widehat D_{i\ell}^2.
+\alpha_{ij} = \frac{w_{ij}}{\sum_k w_{ik}}
 $$
 
-The nearest candidate has a gap of zero. ARO applies an **algebraic gap kernel**
-and normalizes the weights over the allowed positions.
+The default attention exponent is
 
 $$
-w_{ij}=\left(1+\frac{\beta\Delta_{ij}}{p}\right)^{-p},
+p=2^4=16
+$$
+
+The sharpness parameter $\beta$ is learned independently for each head.
+
+See `alg_gap_weights`.
+
+### Why this particular function?
+
+There is a fascinating connection to the exponential function:
+
+$$
+\lim_{p\rightarrow\infty}
+\left(1+\frac{x}{p}\right)^{-p}
+=e^{-x}
+$$
+
+So ARO's kernel approaches exponential distance weighting as $p$ increases.
+
+At finite $p$, it has a heavier tail.
+
+For example, with $\beta=1$, the unnormalized weights are:
+
+| Distance gap | Exponential $e^{-\Delta}$ | ARO $p=16$ |
+| -----------: | ------------------------: | ---------: |
+|            0 |                    1.0000 |     1.0000 |
+|            1 |                    0.3679 |     0.3791 |
+|            2 |                    0.1353 |     0.1519 |
+|            4 |                    0.0183 |     0.0281 |
+|            8 |                  0.000335 |   0.001522 |
+|           16 |               0.000000113 | 0.00001526 |
+
+Distant candidates retain more relative weight.
+
+The other useful property is that $p$ is a power of two, so the kernel can be
+calculated with a reciprocal followed by repeated squaring.
+
+For $p=16$:
+
+$$
+z=\frac{1}{1+\beta\Delta/16}
+$$
+
+$$
+w=((((z^2)^2)^2)^2)
+$$
+
+No exponential evaluation is required.
+
+## 6. What happens after attention?
+
+This is another very important difference that is easy to overlook in the code.
+
+A transformer aggregates values:
+
+$$
+y_i=\sum_j\alpha_{ij}V_j
+$$
+
+ARO's geometric stream aggregates **displacements**:
+
+$$
+\boxed{
+y_i=
+\sum_j\alpha_{ij}V_j-V_i
+}
+$$
+
+Since the attention weights sum to one, this is equivalent to
+
+$$
+\boxed{
+y_i=
+\sum_j\alpha_{ij}(V_j-V_i)
+}
+$$
+
+This is geometrically meaningful.
+
+Each attended token contributes a vector describing how to get from the current
+token's projected position to that token's projected position.
+
+The model then mixes these displacement vectors and applies a residual update:
+
+$$
+X_i' = X_i+\alpha_{\text{res}}W_Oy_i
+$$
+
+In the simplest case, this resembles moving a point toward a weighted center of
+surrounding points.
+
+The learned projections make the actual dynamics considerably more expressive.
+They can produce attraction, repulsion, and combinations of movements across
+channels.
+
+The scalar stream receives ordinary weighted values, along with two extra
+measurements from each head:
+
+$$
+\mathbb E_\alpha[D] = \sum_j\alpha_{ij}\widehat D_{ij}
+$$
+
+$$
+\mathbb E_\alpha[D^2] = \sum_j\alpha_{ij}\widehat D_{ij}^2
+$$
+
+Together these give the scalar network access to information about the distances
+and spread of the attended candidates.
+
+It can distinguish, for example, a collection of tightly clustered matches from
+a collection of widely separated matches even when their aggregated values are
+similar.
+
+See layers.py, lines 635–647.
+
+## 7. The geometric feedforward network
+
+The second major nonstandard construct is the `GeometricEquivariantBlock`.
+
+A conventional feedforward network might look like
+
+$$
+\operatorname{FFN}(x) = W_2\operatorname{GELU}(W_1x)
+$$
+
+There is a problem with applying this directly to geometric points.
+
+Coordinate-wise nonlinearities generally destroy rotational equivariance.
+
+For example, consider ReLU applied to a two-dimensional vector:
+
+$$
+x=
+\begin{bmatrix}
+1\\-1
+\end{bmatrix}
+$$
+
+$$
+\operatorname{ReLU}(x)=
+\begin{bmatrix}
+1\\0
+\end{bmatrix}
+$$
+
+If we rotate the original vector by 90 degrees counterclockwise first, we get
+
+$$
+Rx=
+\begin{bmatrix}
+1\\1
+\end{bmatrix}
+$$
+
+Then
+
+$$
+\operatorname{ReLU}(Rx)=
+\begin{bmatrix}
+1\\1
+\end{bmatrix}
+$$
+
+But rotating the original result gives
+
+$$
+R\operatorname{ReLU}(x)=
+\begin{bmatrix}
+0\\1
+\end{bmatrix}
+$$
+
+These differ.
+
+$$
+\operatorname{ReLU}(Rx)
+\ne
+R\operatorname{ReLU}(x)
+$$
+
+The activation function has introduced a preference for the coordinate axes.
+
+ARO needs a nonlinear operation that preserves its geometry.
+
+### 7.1 Construct two vectors
+
+First, it centers the geometric state around the causal centroid:
+
+$$
+X_c=X-\mu_{\text{causal}}
+$$
+
+Then it creates two sets of vectors using learned channel projections:
+
+$$
+u=W_1X_c
+$$
+
+$$
+k=W_2X_c
+$$
+
+For each corresponding pair of vectors, it computes their cosine:
+
+$$
+c=
+\frac{\langle u,k\rangle}
+{\|u\|\|k\|}
+$$
+
+This is invariant under rotation, reflection, and positive scaling.
+
+It also calculates a bounded ratio of their lengths:
+
+$$
+\rho=\frac{\|u\|}{\|k\|}
+$$
+
+$$
+\bar\rho=\frac{\rho}{1+\rho/4}
+$$
+
+### 7.2 Use those measurements to gate entire vectors
+
+ARO defines algebraic versions of familiar activation functions:
+
+$$
+\tanh_*(x)=\frac{x}{\sqrt{1+x^2}}
+$$
+
+$$
+\sigma_*(x)=\frac{1+\tanh_*(x)}{2}
+$$
+
+Then it computes two gates:
+
+$$
+g_1=\sigma_*(a_1c+b_1+\delta_1(s))
+$$
+
+$$
+g_2=\tanh_*(a_2c+\delta_2(s))
+$$
+
+Here $\delta_1(s)$ and $\delta_2(s)$ are learned contributions from the scalar
+stream.
+
+The core nonlinear operation is:
+
+$$
+\boxed{
+z=g_1u+g_2\bar\rho k
+}
+$$
+
+And the residual update is
+
+$$
+X'=X+\alpha_{\text{res}}W_3z
+$$
+
+This operation is often called a **vector neuron**.
+
+The nonlinearity is applied to measurements of the relationship between vectors.
+The resulting scalar gates multiply entire vectors.
+
+### 7.3 Why this preserves geometry
+
+Suppose we rotate and scale the two vectors:
+
+$$
+u'=aRu
 \qquad
-\alpha_{ij}=\frac{w_{ij}}{\sum_{\ell\in J_i}w_{i\ell}}.
+k'=aRk
 $$
 
-The sharpness $\beta$ is positive and learned independently for each head. The
-default attention exponent is $p=2^4=16$. Every nearest candidate gets an
-unnormalized weight of one, even if several tie.
-
-### A pair of heads on a number line
-
-Put two earlier tokens A and B at $-1$ and $+1$ in a projected space, with the
-current token at zero. Left and right describe positions in the learned space.
-They tell us nothing about the order in which A and B appeared in the document.
-
-To isolate the geometric effect, set the distance scale to one and omit the
-scalar and time terms. Use $\beta=2$ and $p=16$ for both heads.
-
-With $r=1$, the positive head looks at $+1$. Its squared distances to A, itself,
-and B are $4,1,0$. The smallest is zero, so the gaps are also $4,1,0$. The
-weights before normalization are
+Their cosine is unchanged:
 
 $$
-\left((1+4/8)^{-16},\ (1+1/8)^{-16},\ 1\right).
+\cos(u',k')=\cos(u,k)
 $$
 
-The negative head looks at $-1$ and gets the same weights in reverse order. Here
-is what happens as we change the displacement.
-
-| Shift $r$ | Head | A at $-1$ | Self at $0$ | B at $+1$ |
-| --------: | ---- | --------: | ----------: | --------: |
-|         0 | Both |    11.65% |      76.70% |    11.65% |
-|       0.5 | $+r$ |     1.39% |      49.31% |    49.31% |
-|       0.5 | $-r$ |    49.31% |      49.31% |     1.39% |
-|         1 | $+r$ |     0.13% |      13.17% |    86.70% |
-|         1 | $-r$ |    86.70% |      13.17% |     0.13% |
-
-At $r=0.5$, the positive target lies halfway between the current token and B.
-Their squared distances are both $0.25$. Subtracting that minimum gives gaps of
-$2,0,0$ for A, self, and B. Changing the sign of $r$ swaps the two heads'
-targets. The mirrored percentages here depend on the symmetric example and the
-identical kernel settings.
-
-### How the kernel relates to softmax
-
-The limit
+Their norm ratio is unchanged:
 
 $$
-\lim_{p\to\infty}\left(1+\frac{x}{p}\right)^{-p}=e^{-x}
+\frac{\|u'\|}{\|k'\|} = \frac{\|u\|}{\|k\|}
 $$
 
-connects this kernel to softmax on negative squared distances. In that limit the
-common minimum cancels in normalization. At finite $p$ the minimum matters, and
-the kernel has a heavier tail. Here are unnormalized weights for $\beta=1$.
-
-| Gap | Exponential | ARO with $p=16$ |
-| --: | ----------: | --------------: |
-|   0 |           1 |               1 |
-|   1 |      0.3679 |          0.3791 |
-|   2 |      0.1353 |          0.1519 |
-|   4 |      0.0183 |          0.0281 |
-|   8 |    0.000335 |        0.001522 |
-|  16 | 0.000000113 |      0.00001526 |
-
-Large gaps retain more weight relative to the nearest candidate. Choosing a
-power of two also makes the computation simple. Start with the reciprocal
-$z=(1+\beta\Delta/16)^{-1}$ and square it four times to get $z^{16}$. This
-evaluates the kernel without an exponential.
-
-## What moves after attention?
-
-A head projects the anchored geometric state into values $V_j=W_V(X_j-X_0)$. Its
-geometric output is a weighted displacement.
-
-$$
-y_i=\sum_{j\in J_i}\alpha_{ij}V_j-V_i
-=\sum_{j\in J_i}\alpha_{ij}(V_j-V_i).
-$$
-
-The equality follows because the weights sum to one. Each token contributes a
-vector from the current value to its own value. A head attending exclusively to
-itself contributes zero movement.
-
-Take the positive head with $r=1$ in our example. If the values equal the
-positions on the number line, its output is approximately
-$0.8670-0.0013=0.8657$. The other head contributes $-0.8657$. ARO keeps the two
-outputs separate until it applies a learned channel projection.
-
-$$
-X_i' = X_i + a_{\mathrm{attn}} W_O
-\operatorname{concat}_h(y_i^{(h)}).
-$$
-
-The learned projection and residual coefficient can turn these contributions
-into movement toward or away from other points. In particular, the opposite
-movements in our example cancel if the output projection gives them equal
-coefficients.
-
-The scalar stream uses the same attention weights to average scalar values. It
-also receives two measurements per head,
-
-$$
-M_1=\sum_j\alpha_{ij}\widehat D_{ij},
-\qquad
-M_2=\sum_j\alpha_{ij}\widehat D_{ij}^2.
-$$
-
-The first is the mean distance. Together they determine the variance
-$M_2-M_1^2$. Two sets of matches can return the same average scalar value and
-still differ in how far away or how spread out their distances are. A learned
-projection combines the values and these measurements in a scalar residual
-update.
-
-## A nonlinear operation on whole vectors
-
-An ordinary feedforward block can apply an activation to each coordinate
-independently, as in $W_2\operatorname{GELU}(W_1x)$. Why does the geometric
-stream need a different operation?
-
-Take a vector $x=(1,-1)$ and let $R$ rotate the plane counterclockwise by 90
-degrees. Applying ReLU gives $(1,0)$. Rotating that result gives $(0,1)$. If we
-rotate first, $Rx=(1,1)$, and ReLU leaves both entries positive.
-
-$$
-R\operatorname{ReLU}(x)=(0,1), \qquad
-\operatorname{ReLU}(Rx)=(1,1).
-$$
-
-The answer depends on the orientation of the axes.
-
-### Vector neurons
-
-ARO centers the post-attention points on the mean of all channels and positions
-in the current document prefix. Call this centroid $\mu_i$. Two channel matrices
-produce pairs of vectors from the centered points.
-
-$$
-X_c=X_i'-\mathbf 1\mu_i^\top, \qquad
-u=W_1 X_c, \qquad k=W_2 X_c.
-$$
-
-For each corresponding pair of rows of $u$ and $k$, the block computes an angle
-measurement and a bounded length ratio.
-
-$$
-c=\frac{\langle u,k\rangle}{\lVert u\rVert\lVert k\rVert},
-\qquad
-\rho=\frac{\lVert u\rVert}{\lVert k\rVert},
-\qquad
-\bar\rho=\frac{\rho}{1+\rho/4}.
-$$
-
-The implementation guards divisions involving zero lengths. For positive
-lengths, $\bar\rho$ stays below four even when $k$ is very short.
-
-Define two algebraic activation functions.
-
-$$
-f(x)=\frac{x}{\sqrt{1+x^2}}, \qquad
-g(x)=\frac{1+f(x)}{2}.
-$$
-
-The first takes values between $-1$ and $1$, the second between $0$ and $1$. The
-block computes two scalar gates per vector pair. The offsets $\delta_1$ and
-$\delta_2$ come from the normalized scalar state $s$.
-
-$$
-g_1=g(a_1c+b_1+\delta_1(s)), \qquad
-g_2=f(a_2c+\delta_2(s)).
-$$
-
-The central nonlinear operation is
-
-$$
-z=g_1 u+g_2\bar\rho k.
-$$
-
-Each gate multiplies an entire vector. The block stacks the resulting rows and
-mixes them back into the geometric state.
-
-$$
-X_i''=X_i'+a_{\mathrm{ffn}}W_3z.
-$$
-
-### Why the gates preserve geometry
-
-Centering removes the common translation. Under a rotation or reflection and a
-positive change of scale, the rows become $a u R^\top$ and $a k R^\top$. Their
-cosine stays the same. Their lengths both acquire a factor of $a$, which cancels
-in the ratio. The scalar state also stays the same, so neither gate changes.
-
-$$
-z'=g_1 a u R^\top+g_2\bar\rho a k R^\top
-=a z R^\top.
-$$
-
-This gives a nonlinear update that follows the change of coordinates. The
-residual connection carries the original translation through to the output
-points.
-
-Information also travels in the other direction. The scalar feedforward block
-receives the cosines and measurements of the lengths of the $u$ vectors relative
-to the mean length across channels. It combines them with the normalized scalar
-state and applies a SwiGLU network with a rational approximation to the SiLU
-gate. The scalar network can use ordinary feature projections because these
-measurements already have the required invariance.
-
-## Where the directions come from
-
-One question remains about the very first equation. If we learned a fixed vector
-$r$ in the coordinates of the machine, then rotating all the points while
-keeping $r$ fixed would change which points each head finds.
-
-ARO builds a reference frame from the vocabulary itself.
-
-### Constructing the frame
-
-Let $E\in\mathbb R^{V\times C\times N}$ be the vocabulary table, with $V$
-tokens. Let $\mu_E$ be its mean over tokens, retaining one point per channel.
-For each token, average its centered points over channels to obtain one row of
-$\bar E\in\mathbb R^{V\times N}$.
-
-The model constructs $K$ directions from fixed, reproducible contrasts of the
-vocabulary. Each row of the contrast matrix $A$ sums to zero.
-
-$$
-A\in\mathbb R^{K\times V}, \qquad A\mathbf 1=0,
-\qquad M=A\bar E.
-$$
-
-A QR decomposition of $M^\top$ with a consistent choice of signs gives
-orthonormal rows $Q\in\mathbb R^{K\times N}$ satisfying $QQ^\top=I_K$. The
-orthogonality requirement applies to the coordinate axes. Learned concepts can
-have any angle relative to one another.
-
-For a full-rank set of contrasts, rotating the vocabulary rotates the frame with
-it. Centering removes translations, and orthonormalization removes the positive
-scale factor.
-
-$$
-Q(T(E))=Q(E)R^\top.
-$$
-
-The model separately measures the RMS pairwise distance of the vocabulary and a
-corresponding scale per coordinate.
-
-$$
-D_E^2=\frac{2}{V}\sum_v\lVert E_v-\mu_E\rVert_F^2,
-\qquad \sigma_E=\frac{D_E}{\sqrt{2CN}}.
-$$
-
-### Using the frame for the role displacement
-
-The model takes the first $C$ rows of the frame, repeating rows if needed, and
-scales them by $D_E/\sqrt C$. Call the result $Q_{\mathrm{role}}$. Each head
-pair learns a matrix of coefficients.
-
-$$
-r=W_{\mathrm{role}}Q_{\mathrm{role}}.
-$$
-
-Now a change of coordinates turns $r$ into $a r R^\top$. This is precisely how
-the difference $U_j-U_i$ transforms. The two can be subtracted and measured in
-the same units.
-
-### Using the frame for the scalar input
-
-The same frame supplies the initial scalar features.
-
-$$
-s_i^{(0)}=W_{\mathrm{init}}\operatorname{vec}
-\left(\frac{(X_i^{(0)}-\mu_E)Q^\top}{\sigma_E}\right).
-$$
-
-Here $\operatorname{vec}$ flattens the $C\times K$ coordinates. To see why these
-numbers are invariant, write $Y=X_i^{(0)}-\mu_E$. Under the transformation of
-the whole vocabulary,
-
-$$
-\frac{(aYR^\top)(QR^\top)^\top}{a\sigma_E}
-=\frac{Y R^\top R Q^\top}{\sigma_E}
-=\frac{YQ^\top}{\sigma_E}.
-$$
-
-The choice of origin has already canceled in $Y$. The orientation and scale now
-cancel as well. This is how the model obtains the invariant scalar state that
-the attention and feedforward blocks rely on.
-
-## Predicting the next token
-
-A conventional language model usually maps its final hidden state to one logit
-per vocabulary item and applies softmax. ARO predicts a collection of $C$ points
-in the same space as the vocabulary embeddings.
-
-Let $X_i$ and $s_i$ now denote the final states, let $\mu_i$ be the causal
-centroid of the final points, and let $s_i'=\operatorname{RMSNorm}(s_i)$. The
-scalar stream produces a gate for each channel and a matrix of coordinates in
-the vocabulary frame.
-
-$$
-g_i=1+f(W_gs_i'), \qquad
-B_i=\operatorname{reshape}_{C\times K}(W_s s_i').
-$$
-
-Here $f$ is the algebraic activation from the vector neuron. The predicted
-points are
+Therefore both gates remain unchanged, and
 
 $$
 \begin{aligned}
-\widehat X_i
-&= \mu_E \\
-&\quad + W_{\mathrm{loc}}\operatorname{diag}(g_i)
-(X_i-\mathbf 1\mu_i^\top) \\
-&\quad + \sigma_E B_i Q.
+z'
+&=g_1(aRu)+g_2\bar\rho(aRk)\\
+&=aR(g_1u+g_2\bar\rho k)\\
+&=aRz
 \end{aligned}
 $$
 
-The vocabulary centroid provides an origin. The second term uses the local
-geometry of the final context, with a scalar gate controlling how much each
-channel contributes. The third term converts the scalar network's predicted
-coordinates back into spatial displacements.
+We have achieved nonlinear computation while retaining exact geometric
+equivariance.
 
-The model then measures the normalized squared distance to every vocabulary
-entry, retaining all $C$ points.
+I think this is one of the most mathematically satisfying parts of the model.
+
+## 8. How does the model know which direction is which?
+
+There is a subtle problem we have glossed over.
+
+Earlier, we introduced a learned role displacement $r$.
+
+But if $r$ were simply a learned constant vector in $\mathbb R^N$, it would
+break rotational equivariance.
+
+Imagine rotating all the vocabulary points while leaving the role vector
+pointing in its original direction. The relationships would change.
+
+ARO solves this with an **emergent spatial reference frame**.
+
+See `build_emergent_spatial_frame`.
+
+### 8.1 Derive coordinate axes from the vocabulary itself
+
+Let the vocabulary embedding tensor be
 
 $$
-A_{iv}=\frac{\lVert\widehat X_i-E_v\rVert_F^2}{D_E^2},
-\qquad
-\Delta_{iv}=A_{iv}-\min_u A_{iu}.
+E\in\mathbb R^{V\times C\times N}
 $$
 
-It applies the same family of gap kernels as in attention, with its own learned
-sharpness $\eta$ and a default exponent of $p=128$.
+The model first subtracts its vocabulary centroid and averages over channels.
+
+Call the resulting matrix
 
 $$
-P(v\mid x_{\leq i})=
-\frac{(1+\eta\Delta_{iv}/p)^{-p}}
-{\sum_u(1+\eta\Delta_{iu}/p)^{-p}}.
+\bar E\in\mathbb R^{V\times N}
 $$
 
-The nearest vocabulary entry has the highest probability, with equal
-probabilities for ties. The input and output embeddings are tied. A token's
-learned points serve both as its initial representation and as a possible
-destination of the prediction.
+Then it applies a fixed matrix of zero-sum contrasts:
 
-For a fixed prediction, its own squared norm contributes the same amount to
-every squared distance. The second version of the readout drops that common term
-before computing gaps. This preserves the formula in exact arithmetic and avoids
-losing small differences to rounding when the prediction is far from all the
-vocabulary points.
+$$
+A\in\mathbb R^{K\times V}
+$$
 
-The readout completes the argument for invariance. Under a common change of
-coordinates, $\widehat X_i$ moves with the vocabulary. Both the squared distance
-to $E_v$ and $D_E^2$ scale by $a^2$. Every normalized distance, gap, and
-probability therefore stays the same.
+$$
+A\mathbf 1=0
+$$
 
-## Following one token through the model
+This constructs a collection of directions:
+
+$$
+M=A\bar E
+$$
+
+The implementation orthonormalizes these directions using sign-canonicalized QR
+decomposition.
+
+$$
+Q=\operatorname{Orthonormalize}(M)
+$$
+
+Giving
+
+$$
+QQ^\top=I
+$$
+
+The resulting coordinate system is constructed entirely from the vocabulary.
+
+If the vocabulary rotates, the reference frame rotates with it.
+
+$$
+Q(E R^\top)=Q(E)R^\top
+$$
+
+For the nondegenerate frame used by the model, this provides a consistent way to
+express directions relative to the learned geometry.
+
+### 8.2 Express learned directions relative to that frame
+
+The role displacements can now be generated from learned scalar coefficients
+acting on scaled frame axes:
+
+$$
+r=W_{\text{role}}Q_{\text{role}}
+$$
+
+The code selects or repeats spatial frame axes to match the channel count and
+scales them according to the vocabulary's RMS distance.
+
+Consequently, when the vocabulary rotates or scales, the role vectors do too.
+
+### 8.3 Use the same frame to initialize the scalar stream
+
+The initial scalar representation is calculated from the coordinates of the
+token relative to this frame:
+
+$$
+\boxed{
+s_i=
+W_s\operatorname{vec}
+\left(
+\frac{(X_i-\mu_E)Q^\top}{\sigma_E}
+\right)
+}
+$$
+
+Now consider rotating both $X$ and $Q$ by the same rotation.
+
+$$
+(XR^\top)(QR^\top)^\top = XR^\top RQ^\top = XQ^\top
+$$
+
+The rotation cancels.
+
+This is why the scalar stream is free to use more conventional neural network
+operations. Its inputs are already invariant measurements of the geometry.
+
+This also explains why the model has two streams.
+
+| Geometric stream                   | Scalar stream                                          |
+| ---------------------------------- | ------------------------------------------------------ |
+| Represents points and directions   | Represents invariant measurements and learned features |
+| Changes with the coordinate system | Independent of the coordinate system                   |
+| Channel-wise linear projections    | General linear projections                             |
+| Whole-vector nonlinear gates       | Rational SwiGLU                                        |
+| Geometric displacement updates     | Scalar residual updates                                |
+
+The two streams continuously exchange information.
+
+## 9. Predicting the next token geometrically
+
+The final unusual component is the vocabulary readout.
+
+A conventional language model typically computes
+
+$$
+\operatorname{logits}=W_{\text{vocab}}h
+$$
+
+and then applies softmax.
+
+ARO predicts a point in the same geometric space occupied by vocabulary
+embeddings.
+
+The readout equation is approximately:
+
+$$
+\boxed{
+\begin{aligned}
+\widehat X_i
+={}&\mu_E\\
+&+W_{\text{loc}}\operatorname{diag}(g)
+(X_i-\mu_{\text{causal}})\\
+&+\sigma_E\operatorname{reshape}(W_ss_i')Q
+\end{aligned}
+}
+$$
+
+where $s_i'$ is the RMS-normalized scalar state.
+
+There are three contributions:
+
+1. The vocabulary centroid establishes the origin.
+2. The final geometric state contributes a local displacement.
+3. The scalar state supplies coordinates in the emergent reference frame.
+
+The result is a prediction of where the next token should be located.
+
+For every vocabulary token $v$, ARO then calculates
+
+$$
+D_v^2=
+\frac{\|\widehat X_i-E_v\|_F^2}
+{D_{\text{vocab}}^2}
+$$
+
+It computes the distance gaps:
+
+$$
+\Delta_v=D_v^2-\min_u D_u^2
+$$
+
+And applies the same family of algebraic kernels used in attention:
+
+$$
+\boxed{
+P(v\mid x_{\leq i}) = \frac{
+(1+\gamma\Delta_v/p)^{-p}
+}{
+\sum_u(1+\gamma\Delta_u/p)^{-p}
+}
+}
+$$
+
+The default readout exponent is $p=128$.
+
+The nearest vocabulary point receives the highest probability.
+
+The input and output embeddings are tied, so the space in which tokens are
+represented is also the space in which predictions are made.
+
+See the spatial frame readout and vocabulary distance calculation.
+
+## 10. Putting the whole architecture together
+
+Conceptually, the model looks like this:
 
 ```text
-                     Vocabulary embeddings
-                       and reference frame
-                                |
-                +---------------+---------------+
-                |                               |
-          Geometric points                Scalar features
-                |                               |
-      +---------+-------------------------------+---------+
-      |                                                   |
-      |    Bipolar distances + time + scalar distances     |
-      |                          |                        |
-      |                 Algebraic gap weights             |
-      |                          |                        |
-      |             +------------+------------+           |
-      |             |                         |           |
-      |      Weighted movements        Weighted values    |
-      |                               and distance data   |
-      |             |                         |           |
-      |       Vector neurons  <-------->  Scalar FFN      |
-      |                                                   |
-      +---------+-------------------------------+---------+
-                |          Repeat L times       |
-                +---------------+---------------+
-                                |
-                       Predicted points
-                                |
-                    Distances to vocabulary
-                                |
-                     Algebraic gap weights
-                                |
-                    Next-token probabilities
+                  Input token IDs
+                         │
+                         ▼
+              Vocabulary point cloud
+                         │
+              Emergent reference frame
+                         │
+             ┌───────────┴───────────┐
+             ▼                       ▼
+      Geometric state          Scalar state
+          C × N                     d
+             │                       │
+      ┌──────┴───────────────────────┴──────┐
+      │                                     │
+      │    Paired bipolar metric attention  │
+      │                                     │
+      │       Geometric distance            │
+      │     + Temporal distance             │
+      │     + Scalar distance               │
+      │                │                    │
+      │        Algebraic gap kernel         │
+      │                │                    │
+      │       ┌────────┴────────┐           │
+      │       ▼                 ▼           │
+      │  Displacement       Scalar values   │
+      │  aggregation        + statistics    │
+      │       │                 │           │
+      │       ▼                 ▼           │
+      │  Vector neurons ◄──► Scalar FFN     │
+      │                                     │
+      └──────┬──────────────────┬───────────┘
+             │    Repeat × L    │
+             └─────────┬────────┘
+                       ▼
+             Predicted geometric point
+                       │
+                       ▼
+            Distances to vocabulary
+                       │
+                       ▼
+              Algebraic gap kernel
+                       │
+                       ▼
+             Next-token probabilities
 ```
 
-The model retains the broad structure of a causal transformer. It stacks
-multihead attention and feedforward blocks with residual connections. Scalar
-queries, keys, and values are still learned, and full attention still takes
-quadratic work in sequence length.
+## 11. How fundamentally different is this from a transformer?
 
-| Operation       | Typical causal transformer    | ARO                                                                 |
-| --------------- | ----------------------------- | ------------------------------------------------------------------- |
-| Token state     | Hidden vector                 | Geometric points and invariant scalars                              |
-| Attention score | Query-key dot product         | Sum of three squared-distance terms                                 |
-| Direction       | Separate queries and keys     | Paired opposite displacements plus separate scalar queries and keys |
-| Weighting       | Exponential softmax           | Inverse powers of shifted distance gaps                             |
-| Position        | Often rotary embeddings       | Rational function of token separation                               |
-| Aggregation     | Weighted values               | Geometric displacements, scalar values, and distance moments        |
-| Nonlinearity    | Coordinate-wise activations   | Whole-vector gates and a scalar SwiGLU network                      |
-| Frame           | Learned feature coordinates   | Orthonormal axes derived from vocabulary contrasts                  |
-| Output          | Vocabulary logits and softmax | Predicted points and a vocabulary gap kernel                        |
+I would distinguish the overall computational structure from the mathematical
+operations inside it.
 
-Three operations tie the geometric part together. A head searches near a
-displaced point. It passes along a weighted sum of movements. A vector neuron
-uses angles, relative lengths, and scalar features to decide how to combine
-whole vectors. Repeating these operations lets the context change the
-configuration of points while preserving the model's behavior under a common
-change of coordinates.
+ARO still has several recognizable transformer characteristics:
 
-## What the mathematics guarantees
+- Multihead causal self-attention.
+- Residual connections.
+- Learned query, key, and value projections in the scalar stream.
+- Alternating attention and feedforward blocks.
+- Quadratic pairwise attention computation.
+- Autoregressive next-token prediction.
 
-The reversal identity follows from the squared norm. The similarity symmetry
-follows from the transformations of the frame, distances, displacements, gates,
-and readout. These statements concern exact arithmetic with a nondegenerate
-frame and well-defined scales. Floating-point rounding and guards for very small
-denominators can introduce discrepancies.
+Its distinguishing properties are concentrated in the mathematics of
+representation and interaction.
 
-The implementation's 15 tests in `tests/test_invariants.py` passed when this
-walkthrough was prepared. They include comparisons of the expanded bipolar
-distances with direct measurements, checks of the reversal identity, and tests
-of layer equivariance and end-to-end invariance under changes of coordinates.
-These checks exercise particular inputs and numerical tolerances.
+| Operation                 | Standard transformer        | ARO                                              |
+| ------------------------- | --------------------------- | ------------------------------------------------ |
+| Token representation      | Hidden vector               | Geometric points and invariant scalars           |
+| Attention score           | Query-key dot product       | Combined squared distances                       |
+| Directed relationships    | Independent Q/K projections | Opposite geometric displacements plus scalar Q/K |
+| Attention normalization   | Exponential softmax         | Algebraic inverse-power gap kernel               |
+| Position                  | Often RoPE                  | Rational temporal distance                       |
+| Geometric aggregation     | Weighted values             | Weighted displacements                           |
+| Geometric nonlinearity    | Coordinate-wise activation  | Angle-gated vector neurons                       |
+| Coordinate system         | Learned hidden basis        | Vocabulary-derived reference frame               |
+| Output                    | Vocabulary logits           | Predicted point and vocabulary distances         |
+| Global geometric symmetry | Generally unconstrained     | Explicit $\operatorname{Sim}(N)$ symmetry        |
 
-Whether those constraints help a trained model generalize a relationship to new
-examples, recall facts in reverse, or predict language more accurately is an
-empirical question.
+I also ran the repository's invariance tests. All 15 passed, including the
+bipolar reversal, geometric equivariance, and end-to-end language model
+invariance checks.
 
-## Where to find the equations in the implementation
+## 12. What I consider the most important mathematical idea
 
-These paths refer to the ARO implementation in the separate AI codebase. The
-most direct way to follow a forward pass is to start at
-`AROLanguageModel._forward_points` and then read `AROLayer.forward`.
+There are three equations I would remember.
 
-| Operation                           | Source under `src/aro/` | Function or class                                                        |
-| ----------------------------------- | ----------------------- | ------------------------------------------------------------------------ |
-| Configuration and scalar input      | `models/aro_lm.py`      | `AROLMConfig`, `encode_initial_scalars`                                  |
-| Vocabulary frame                    | `geometry.py`           | `build_emergent_spatial_frame`, `frame_role_axes`                        |
-| Role displacements and attention    | `layers.py`             | `MetricGapAttention.compute_role_shifts`, `MetricGapAttention.forward`   |
-| Opposite-pole expansion             | `geometry.py`           | `bipolar_pair_dist_sq`                                                   |
-| Causal centering and scale          | `kernels.py`            | `document_center`, `fused_causal_prefix_rms_scale`                       |
-| Temporal penalty and weights        | `geometry.py`           | `time_ruler_dist_sq`, `alg_gap_weights`                                  |
-| Vector neurons and scalar updates   | `layers.py`             | `GeometricEquivariantBlock`, `_ScalarFFNBranch`                          |
-| Prediction and vocabulary distances | `models/aro_lm.py`      | `_SpatialFrameReadout`, `vocab_dist_sq_from_stats`, `forward_pure_probs` |
+**First, directed geometric retrieval:**
+
+$$
+\boxed{D_\pm^2(i,j)=\|U_j-U_i\mp r\|^2}
+$$
+
+A relationship is represented as a displacement in a shared geometric space,
+with its inverse built into the architecture.
+
+**Second, geometric information propagation:**
+
+$$
+\boxed{
+\Delta X_i
+\propto
+W_O\sum_j\alpha_{ij}(V_j-V_i)
+}
+$$
+
+Information is propagated through relative movements between representations.
+
+**Third, geometrically consistent nonlinear computation:**
+
+$$
+\boxed{
+z=g_1(\cos\theta,s)u+
+g_2(\cos\theta,s)\bar\rho k
+}
+$$
+
+Nonlinear decisions are made from invariant measurements and applied to whole
+vectors.
+
+Together, these allow you to think of ARO as a **learned dynamical system of
+interacting points in a Euclidean space**, coupled to a scalar neural network
+that observes and controls their interactions.
+
+The overarching architectural hypothesis is that imposing this structure will
+make certain kinds of relational learning easier because the model receives
+geometric consistency as an inductive bias.
+
+The mathematics guarantees the specified geometric symmetries. Whether those
+symmetries translate into better reasoning, generalization, or language modeling
+at scale remains an empirical question.
