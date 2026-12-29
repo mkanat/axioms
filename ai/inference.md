@@ -1173,7 +1173,7 @@ answer.
 Of course, this only applies when Collections are involved, because that's the
 only time you get partial knowledge.
 
-## Part VI: Conclusion
+## Part V: Conclusion
 
 The above gives us some examples of how to use Similarity and Collections to
 infer facts about a universe. It may or may not be clear yet exactly how these
