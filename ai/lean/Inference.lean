@@ -8,3 +8,4 @@ import Inference.Sorting
 import Inference.Growth
 import Inference.Examples
 import Inference.PairMenu
+import Inference.Consequences

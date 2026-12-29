@@ -126,22 +126,23 @@ theorem grow (r : V → ℝ) (K : Finset (V × V)) (x : V) :
     · rw [Finset.card_insert_of_notMem fresh]
       omega
 
-/-- Move a closed set upward. If y is outside, the answer changes while
-every supplied answer survives, including ties. -/
+/-- Every supplied answer survives moving a closed set upward, including ties. -/
+theorem Closed.shift [DecidableEq V] {S : Finset V} (closed : Closed r K S)
+    {t : ℝ} (ht : 0 ≤ t) : Agrees r (fun v => if v ∈ S then r v + t else r v) K := by
+  rintro ⟨a,b⟩ he
+  have ab := closed _ he a b (.inl rfl)
+  have ba := closed _ he b a (.inr rfl)
+  simp only [Same]
+  split_ifs <;> grind
+
+/-- Move a closed set upward. If y is outside, the answer changes. -/
 theorem Forces.mem (f : Forces r K x y) (h : r x ≤ r y)
     {S : Finset V} (hx : x ∈ S) (closed : Closed r K S) : y ∈ S := by
   classical
   by_contra hy
   let t := r y - r x + 1
-  let s := fun v => if v ∈ S then r v + t else r v
-  have agrees : Agrees r s K := by
-    rintro ⟨a,b⟩ he
-    have ab := closed _ he a b (.inl rfl)
-    have ba := closed _ he b a (.inr rfl)
-    simp only [Same, s, t]
-    split_ifs <;> grind
-  have := (f s agrees).1.mp h
-  simp [s,hx,hy,t] at this
+  have := (f _ (closed.shift (t := t) (by linarith))).1.mp h
+  simp [hx,hy,t] at this
   linarith
 
 /-- The shortest chain rule, including the case where no chain exists.
