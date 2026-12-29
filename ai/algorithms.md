@@ -846,8 +846,8 @@ move many copies at once. This is a _maximum flow_ algorithm.
 
 Use the same graph as in Weighted Matching. Suppose we're asking whether $(A,D)$
 favors B or C, with four distinct Entities. We can do the whole job with Graph
-Search. For a batch of questions on a graph with long chains, use Transitive
-Closure for the same lookups.
+Search. If we've already computed Transitive Closure, use its table for the same
+lookups.
 
 1. Find A's and D's answers about B and C. If both are forced and agree, use
    their answer and stop. If one is forced to tie and the other has a forced
@@ -2073,32 +2073,37 @@ difference on one list with every difference on the other.
 
 The [Batch strategy](inference/experiments/algorithms/selection/batch.py) uses
 the number and form of the questions to choose between searching as needed and
-computing Transitive Closure.
+computing Transitive Closure. The experimental program uses thresholds from
+small graphs. For a new graph, include a memory check and measure the two costs
+on a sample of the questions.
 
 1. Count the questions we'll ask before the decisions change. If we expect three
    batches of 1,000 on the same graph, count 3,000.
-2. Look through the questions for Collections, especially Collections containing
-   other Collections. On a graph with many long paths, even one such question
-   can make it worthwhile to compute Transitive Closure.
-3. Choose once for the batch. If we choose Graph Search, we can use it for the
-   lookups in Weighted Matching. If we make the table, we can use it for
-   Ordering and Cuts. Use the same graph or table for the simpler questions too.
+2. Check for nested Collections. A single question with many terms on each side
+   can require more path searches than all the individual questions in the
+   batch.
+3. Count the groups of equal differences. A full table takes one bit for each
+   ordered pair of groups. If it would exceed the memory available during
+   construction, exclude that implementation.
+4. Estimate the time to prepare each remaining index and answer the entire
+   batch. Include the cost of Weighted Matching with Search or Ordering and Cuts
+   with Closure when we need them. Use the same index for the simpler questions.
 
-We tested both methods on the 34,691 decisions in the
-[word file used in Figure 10](#representing-unknown-distances). In our mixed
-batches, half the questions involved Collections. Including setup, Graph Search
-was faster for 1,000 mixed questions. Transitive Closure was faster for 3,000
-mixed questions on the same graph. For 3,000 individual Entity questions, Graph
-Search was faster.
+Choose the faster method that fits in memory. When the measurements are close,
+prefer Graph Search for its lower storage cost.
 
 #### Switching to Transitive Closure as Questions Arrive
 
-For a short sequence of questions, the
+For a short sequence of questions on a small, dense graph, the
 [Promote strategy](inference/experiments/algorithms/selection/promote.py) starts
-with Graph Search. When the first question involving a nested Collection
-arrives, check the density of the graph. On a dense graph, compute Transitive
-Closure before matching terms. Reuse the table for subsequent questions. On a
-sparse graph, continue with Graph Search.
+with Graph Search. It switches to Transitive Closure when the first question
+involving a nested Collection arrives. This saved time in tests with 48 and 72
+Entities. Switching for a comparison of two simple pairs cost extra in the same
+study.
+
+For a larger graph, check the storage requirement first. Include the original
+graph in the peak if we keep it while making the table. Switch only if we expect
+enough savings on the remaining questions to cover the time to build the table.
 
 We can [measure where to switch](inference/experiments/algorithms/selection/) by
 giving both methods the same batches of questions, starting each with just the
@@ -2108,9 +2113,10 @@ table.
 ### Parallel Inference for Individual Entity Questions
 
 When the decisions and questions involve only individual Entities, we can divide
-the questions among processor cores. Each core reads the same reachability
-table. Give each Entity an integer identifier and store each question as three
-integers representing the subject and the two alternatives.
+the questions among processor cores. Each core can search the same graph with
+its own list of places to visit, or read a shared reachability table. Give each
+Entity an integer identifier and store each question as three integers
+representing the subject and the two alternatives.
 
 #### Numbering Groups in Topological Order
 
@@ -2198,20 +2204,292 @@ complete any unfinished searches. In our
 the integrated GPU answered the largest word batch faster than one CPU core with
 the graph already built. Four CPU cores were faster than the GPU.
 
+## Time and Space Requirements
+
+For a fixed set of decisions, the total time for a batch is the time to prepare
+the index plus the time to answer all the questions. Count the preparation once
+for as long as we can reuse the index. For memory, count the index once and add
+the temporary storage for all the questions we process at the same time.
+Building the index can also require more memory than keeping it.
+
+### Graph Search and Transitive Closure
+
+Let $v$ be the number of distinct differences in the graph, $e$ the number of
+arrows and $g$ the number of groups after combining ties. In the word data,
+6,119 Entities gave us 30,206 differences and 27,161 groups.
+
+| Method                               | Preparation and storage                                       | Work for one reachability test                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Graph Search                         | Store $v$ differences and $e$ arrows.                         | Visit up to $v$ differences and follow up to $e$ arrows. Each search may need $v$ places for its queue and marks. |
+| Transitive Closure with lists        | Find and store every reachable group for each starting group. | Scan one list, or search it by halves if it's sorted.                                                             |
+| Transitive Closure with a bit matrix | Allocate $g^2$ bits and combine rows along the arrows.        | After finding the two group numbers, read one bit.                                                                |
+
+For the matrix, a processor that combines $w$ bits at a time can copy a whole
+row into another with $\lceil g/w\rceil$ bitwise OR operations. Allow one such
+pass for each arrow between groups, in addition to clearing the table and
+setting the bits for the arrows themselves.
+
+A graph with few arrows can still require a large table. A single chain of $g$
+groups has $g-1$ arrows, but its lists contain $g(g-1)/2$ entries if we omit
+each group's own number. On the word data there were only 38,568 such entries. A
+full matrix still required about 92 MB. Doubling the number of groups quadruples
+the size of the matrix.
+
+### Time and Memory on the Word Data
+
+We used the 34,691 decisions in the
+[word file from Figure 10](#representing-unknown-distances). Each mixed batch of
+1,000 questions included 500 individual Entity questions, 400 questions with a
+pair as the subject, 50 comparisons of disjoint differences expressed as
+Collection questions and 50 comparisons of Collections of four. For the
+individual batch, we chose questions with two-step answers.
+
+These are median times in milliseconds over 48 trials on one CPU core. Each
+trial includes building the index once and answering all the questions. Some
+original benchmarks ran concurrently on separate cores. We repeated the same
+batches with our other benchmarks paused, then ran a separate serial test. Other
+programs were active throughout.
+
+| Questions per index | Original Search | Original Closure | Serial Search | Serial Closure |
+| ------------------- | --------------: | ---------------: | ------------: | -------------: |
+| 1,000 mixed         |           21.70 |            34.58 |         25.73 |          37.10 |
+| 3,000 mixed         |           48.84 |            37.59 |         57.82 |          43.66 |
+| 6,000 mixed         |           93.99 |            41.34 |        101.15 |          44.84 |
+| 3,000 individual    |           19.85 |            36.77 |         20.87 |          37.81 |
+
+**There was no reliable switching point at 3,000 mixed questions.** Under
+heavier background load in the first replay, even with our other benchmarks
+paused, Search took 60.50 ms and Closure took 67.51 ms. The difference in that
+replay was inconclusive. Building Closure took much longer, while the time
+Search spent answering the questions changed little between the replay and the
+serial test.
+
+| 3,000 mixed questions                 | Search setup (ms) | Search queries (ms) | Closure setup (ms) | Closure queries (ms) |
+| ------------------------------------- | ----------------: | ------------------: | -----------------: | -------------------: |
+| Original                              |              8.25 |               40.30 |              33.71 |                 3.92 |
+| First replay, other benchmarks paused |             12.80 |               47.51 |              60.84 |                 6.67 |
+| Serial test                           |              9.39 |               49.01 |              38.52 |                 4.37 |
+
+We took the median of each column separately, so the times needn't add up to the
+median total. In a separate run we measured Python allocations beyond the input,
+in millions of bytes. The peak while answering questions includes the index and
+the batch of results.
+
+| 3,000 mixed questions | Peak during build (MB) | Index retained (MB) | Peak while answering (MB) |
+| --------------------- | ---------------------: | ------------------: | ------------------------: |
+| Graph Search          |                   4.82 |                4.82 |                      5.21 |
+| Transitive Closure    |                  33.41 |               28.96 |                     29.28 |
+
+This implementation of Transitive Closure stores each row as an integer that
+omits leading zeros. The 92 MB matrix above allocates the full width of every
+row.
+
+In the serial test, once both indexes were built, Closure took about 1.5
+microseconds per mixed question and Search took 16.3. Closure used about six
+times the memory to keep its index. If the table fits in memory, choose Closure
+when the time saved on the remaining questions exceeds the extra time to build
+it. Measure both costs with the expected mix of questions and
+[machine load](inference/experiments/algorithms/selection/#effect-of-concurrent-benchmarks).
+
+### Other Graph Algorithms
+
+| Algorithm            | Time and additional storage                                                                                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shortest Chain       | A breadth-first search can visit the whole graph. Keep a predecessor and a decision number for each difference reached. To search from both ends, also store the incoming arrows. |
+| Disjoint Differences | After cancellation, one comparison of two differences costs the same as an individual Entity comparison. Keep the expanded terms until cancellation is complete.                  |
+| Two-Member Matching  | Try at most two pairings in each direction. A fixed number of reachability tests suffices, with no separate matching graph.                                                       |
+| Signed Graph         | For one pair of alternatives, store two vertices per individual subject and at most four arrows per decision. Each search can visit the entire signed graph.                      |
+
+### Collection Questions and Matching
+
+Expanding a question involving $k$ distinct Entities can produce up to
+$k(k-1)/2$ different squared distances. Store each term once with its
+coefficient. A coefficient of a million then takes one integer instead of a
+million entries. Deeper nesting can require more bits per integer.
+
+Suppose cancellation leaves $l$ distinct terms on the left and $r$ on the right.
+
+- **Weighted Matching** can require $lr$ reachability tests in each direction.
+  Saving the results takes up to $lr$ links per direction and avoids repeating
+  searches when we change a match. We still have to find the matches, which can
+  require several searches through those links.
+- **Ordering and Cuts** first uses the reachability table and sorts the terms.
+  If the running totals settle the question, we only need a scan after sorting.
+  Otherwise we may have to build a network with $l+r+2$ vertices and up to
+  $lr+l+r$ arrows and compute a minimum cut.
+
+### Linear and Geometric Algorithms
+
+The following counts describe the problems we give the solver. The solver can
+require additional time and memory for intermediate calculations.
+
+| Algorithm           | Work and storage                                                                                                                                                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linear Feasibility  | Store one variable per distinct squared distance and one coefficient per nonzero term in each constraint. Test two preferences. Reusing the constraints saves setup time on later questions.                                            |
+| Triangle Inference  | Use three squared distances. With $m$ distinct inequalities, testing each boundary against the others can take up to $m$ scans of $m$ inequalities. We can check one boundary at a time.                                                |
+| Euclidean Inference | For $n$ Entities, the construction in Part I uses $(n-1)^2$ unknown coordinates and $n(n-1)/2$ conditions keeping Entities distinct. Writing out those conditions alone can take on the order of $n^3$ terms. Test up to three answers. |
+| Hybrid Inference    | Store the expanded comparisons and find the connected part of the problem. Use only the remaining Entities in the solver. Test the tie first. A possible tie lets us remove the given preferences from subsequent tests.                |
+
+### Storage for Shortcuts and Repeated Calculations
+
+- **Agreement and Reverse Agreement** use two known answers at a time. Indexed
+  Agreement spends additional space on rows of shares, references from members
+  to Collections and inferred answers. It saves repeated searches when many
+  questions use the same alternatives.
+- **Common Contribution Cancellation** takes time to compute and compare shares.
+  Removing members before expansion can reduce both the number of terms and the
+  size of the matching problem.
+- **Linear Elimination** can increase the number of constraints. Eliminating a
+  variable with $a$ lower bounds and $b$ upper bounds can produce $ab$ new
+  inequalities. Check that count before allocating space for them.
+- **Coincident Marks, Substitution and Collision Detection** use equalities to
+  simplify a question or reject a proposed tie. Keep the original decisions
+  available. Process one proposed substitution or tie at a time to limit
+  temporary storage.
+- **Local Triangle Inference, Partial Knowledge Propagation and Repeated
+  Inference** can save a drawing test. They require storage for intermediate
+  answers and comparisons. Recheck only the triples and questions affected by a
+  new conclusion.
+- **Incremental Inference** can store three bits per previous question to record
+  the possible answers. Saving a tying drawing as well costs up to $n(n-1)$
+  coordinate values per drawing. It can save a new solver call when the next
+  decision is a preference.
+- **Geometric Restart** repeats some calculations. Run the attempts in sequence
+  and release each attempt's solver state before starting the next to limit peak
+  memory.
+
+### Inference With a Million Entities
+
+A million Entity identifiers fit in about 4 MB if we use four bytes each. The
+main storage costs come from the comparisons we record and the results we
+precompute.
+
+For example, with 1,000,001 Entities there are 500,000,500,000 possible
+unordered pairs. Allocating four bytes for every pair would take about 2 TB.
+Instead, assign a group number only to pairs that occur in the decisions. A
+question can refer to a new pair without requiring us to allocate space for all
+the others.
+
+#### Sparse Graph Search
+
+We ran two [capacity tests](inference/experiments/algorithms/selection/scale/)
+on a single CPU core, limiting each process to 2 GiB of address space. Both used
+the C++ Graph Search implementation and individual Entity questions. The two
+graphs have very different numbers of reachable groups.
+
+- **One chain.** One subject ranked a million alternatives through 999,999
+  consecutive preferences. To compare the first and last alternatives, Graph
+  Search followed the entire chain. The index fit in memory. Storing every
+  reachable group in lists would have required almost 500 billion entries. For
+  repeated questions on a known chain we can store the position of each group in
+  the chain and compare positions directly.
+- **Repeated word data.** We gave 164 copies of the word data disjoint sets of
+  Entity identifiers. This gave 1,003,516 Entities and 5,689,324 decisions. The
+  resulting 4,454,404 groups had 6,325,152 entries in their lists of reachable
+  groups. Both Graph Search and Transitive Closure with sparse lists fit in
+  memory. The copies preserve the short paths of the original graph. They don't
+  model a single large connected word graph.
+
+We asked two questions about the ends of the chain, reversing the order of the
+alternatives for the second. We asked 3,000 questions in each copy of the word
+data, for a total of 492,000. Each run built one graph for the entire input. The
+times below are separate medians over 48 runs. The last column gives the largest
+peak memory use of the whole process.
+
+| Input and method                   | Build graph (ms) | Build lists (ms) | Answer questions (ms) | Total (ms) | Peak (MiB) |
+| ---------------------------------- | ---------------: | ---------------: | --------------------: | ---------: | ---------: |
+| Chain, Search                      |            58.13 |                — |                  6.34 |      64.46 |      165.1 |
+| Repeated words, Search             |           727.24 |                — |                 42.63 |     769.99 |      754.0 |
+| Repeated words, Closure with lists |           729.47 |            29.38 |                 38.99 |     798.03 |      754.0 |
+
+With the lists already built, we saved about 3.6 ms per batch. Building them
+took about 29 ms. **For one batch, Graph Search was faster in 46 of 48 runs.**
+The two methods had nearly identical peaks, even though keeping the lists
+required about 43 MB of additional data.
+
+#### Storage Limits for Transitive Closure
+
+A full bit matrix for the chain would require 125 GB. For the repeated word
+graph it would require 2.48 TB. Both exceed the memory of our test machine
+(about 65 GB) and of a single
+[NVIDIA H100](https://www.nvidia.com/en-us/data-center/h100/) (80 GB for SXM or
+94 GB for NVL). These are storage calculations. We didn't run the tests on an
+H100.
+
+With groups in topological order, only one direction is possible for each pair
+of distinct groups. Storing only that half of the matrix reduces the chain's
+table to about 62.5 GB and the word graph's to 1.24 TB. The chain's positions
+take only 4 MB using four bytes per position. Use positions alone only if the
+decisions establish the entire ordering.
+
+For a graph with disconnected components, find the components by ignoring arrow
+directions. Keep the directions for inference. A path can only connect groups in
+the same component. We can build a table for a small, frequently queried
+component and search a large component as needed. For a component with few
+reachable groups per row, try sparse lists. Set a storage limit before
+constructing them. If we stop building a list, use Graph Search for any lookup
+the incomplete list can't settle.
+
+#### Sparse Graphs on Vector Processors and GPUs
+
+The short-list vector implementation tested on the original word data uses
+16-bit identifiers. For the larger word graph, use 32-bit identifiers or
+renumber within small components. A 512-bit instruction compares 16 of the
+32-bit identifiers at once. Check array offsets separately. Even when every
+group number fits in 32 bits, an offset into a large table may require 64 bits.
+
+The [GPU search program](inference/experiments/algorithms/selection/gpu/search/)
+keeps the index of Entity pairs on the CPU. On the GPU it stores the arrows, the
+starting offset of each group's arrows and the largest group number reachable
+from each group. Using four bytes per entry, these three arrays would take about
+56 MB for the repeated word graph. The 492,000 questions and answers would add
+about 6 MB. This fits easily on an H100.
+
+Check how often the GPU would have to return a question to the CPU. Our program
+stops a search after examining 48 arrows if it needs to examine another. Both
+questions about the ends of the chain would have to run again on the CPU.
+
+#### Limits for Collection Questions
+
+Reduce the question and its decisions before allocating solver variables. When
+the graph expresses all the decisions, a pair comparing two other individuals
+can still use Two-Member Matching on a large sparse graph. For a larger
+Collection, check the number of distinct terms after cancellation. Two lists of
+100,000 terms each could require ten billion candidate links. Even four bytes
+per link would take 40 GB before storing capacities or reverse links.
+
+If a decision requires a sum of squared distances, a graph that omits it can
+still establish a forced answer. To finish an unresolved question, restore every
+relevant decision as in Hybrid Inference. Use the Entities connected through the
+simplified comparisons to size the solver problem. Two decisions can share an
+Entity even when their individual distances belong to different graph
+components.
+
+If a million Entities remain connected, even one eight-byte value for each
+unknown coordinate in the Euclidean construction would require about 8 TB. A
+linear solver on a balanced problem can use a sparse system, but the size of the
+intermediate calculations depends on the constraints. If the remaining
+calculation exceeds the available resources, report it as unfinished. The result
+of an incomplete search cannot establish that all three answers are possible.
+
 ## Choosing an Algorithm
 
-We can always start with
-[Euclidean Inference](#the-euclidean-inference-algorithm) or
-[Hybrid Inference](#the-hybrid-inference-algorithm). When the same specialized
-algorithm applies to every question, we can select it once for the entire batch.
+First check which decisions constrain the questions and how much space the
+calculation will need. When the same specialized algorithm applies to every
+question, we can select it once for the entire batch.
 
 ### Individual Entity Decisions and Questions
 
-Use [Graph Search](#the-graph-search-algorithm) for one question. For many
-questions on the same decisions, check
-[whether to make a reachability table](#choosing-between-graph-search-and-transitive-closure).
-If we make one, we can
-[answer many questions at once](#parallel-inference-for-individual-entity-questions).
+Start with [Graph Search](#the-graph-search-algorithm) on a large sparse graph.
+For repeated questions,
+[compare the cost of the indexes](#choosing-between-graph-search-and-transitive-closure)
+and [check the memory required](#storage-limits-for-transitive-closure). A large
+batch alone doesn't justify a full table.
+
+On the [word data](#time-and-memory-on-the-word-data), Search was faster for
+3,000 individual questions including setup. Reusing an existing table made the
+individual lookups faster with Closure. Both approaches allow
+[parallel queries](#parallel-inference-for-individual-entity-questions).
 
 Use [Shortest Chain](#the-shortest-chain-algorithm) to find the fewest decisions
 that force the answer.
@@ -2224,6 +2502,11 @@ reduces to orders and ties between distances, use the same graph as before. If
 only some decisions reduce that far, we can still
 [keep their graph](#graph-inference-from-a-subset-of-the-decisions) and use any
 answer it forces.
+
+For a batch with both individual and Collection questions, estimate the number
+of lookups after cancellation. On the word data, Search was faster for 1,000
+mixed questions and Closure for 6,000. At 3,000 the result varied with the run.
+Use these counts only for the tested mix and implementations.
 
 If the same alternatives keep coming up, check who's comparing them.
 
@@ -2252,7 +2535,10 @@ using [Triangle Inference](#the-triangle-inference-algorithm)._
 
 If everything balances, check whether each decision reduces to an order or a tie
 between two individual distances. If any decision still compares sums of squared
-distances, use [Linear Feasibility](#the-linear-feasibility-algorithm).
+distances, use [Linear Feasibility](#the-linear-feasibility-algorithm). On
+[small random balanced problems](inference/experiments/algorithms/selection/#how-much-should-we-use-the-rules),
+going directly to Linear Feasibility took 2.62 ms per batch. Trying to infer
+answers with the rules first took 3.16 ms including the solver.
 
 ![For balanced problems use Linear Feasibility if the graph leaves out any decision. Otherwise choose a graph algorithm by the form of the new question.](figures/alg_guide_graph.svg)
 
@@ -2262,9 +2548,11 @@ _Figure 113: Once the graph expresses every decision, look at the new question._
   or [Transitive Closure](#the-transitive-closure-algorithm).
 - If a pair compares two other individual Entities,
   [Two-Member Matching](#the-two-member-matching-algorithm) suffices.
-- For any other balanced question use
-  [Weighted Matching](#the-weighted-matching-algorithm) or
-  [Ordering and Cuts](#the-ordering-and-cuts-algorithm).
+- For any other balanced question, use
+  [Weighted Matching](#the-weighted-matching-algorithm) with Graph Search or
+  [Ordering and Cuts](#the-ordering-and-cuts-algorithm) if we have a
+  reachability table. In either case check the size of the matching problem
+  after cancellation.
 
 ### Inference for Unbalanced Problems
 

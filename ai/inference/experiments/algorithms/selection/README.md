@@ -1,10 +1,11 @@
 # Can we choose the fastest Similarity algorithm automatically?
 
-**Choose the method for the actual questions.** On the same 34,691 Space AI
-decisions, 3,000 individual questions favored Graph Search. For 3,000 questions
-with half involving Collections, Transitive Closure won. Even a single question
-about two Collections of eight could justify computing the whole reachability
-table on a dense record.
+On the same 34,691 Space AI decisions, Graph Search was faster for 1,000 mixed
+questions and 3,000 individual questions. Transitive Closure was faster for
+6,000 mixed questions. **The winner at 3,000 mixed questions changed between
+runs.** The [load tests](#effect-of-concurrent-benchmarks) show how much the
+setup time varied. A separate [memory replay](#index-and-peak-memory) measured
+the cost of keeping each index.
 
 We implemented a selector for the [algorithms paper](../../../../algorithms.md).
 We measured the cost of inspecting the decisions, choosing the method, building
@@ -14,11 +15,19 @@ its index and returning **every possible answer**. We also tested two ways to
 
 ## What would we use?
 
+First check the size of the index. The selectors below can choose Closure
+automatically and have no overall memory limit. In our
+[million-Entity tests](scale/), a full bit matrix would have required 125 GB on
+a chain and 2.48 TB on repeated word data. Start with a sparse graph in these
+cases. Consider Closure separately for each component that fits, allowing for
+temporary memory during construction.
+
 - When we know every question is about individual Entities, call Graph Search or
   Transitive Closure directly. For a pair comparing two other Entities, call
   Two-Member Matching on that same graph.
-- For a batch of different kinds of questions, use [Batch](batch.py). It looks
-  at the shapes of the questions before paying for an index.
+- For a batch of different kinds of questions on a small graph, try
+  [Batch](batch.py). It looks at the shapes of the questions before paying for
+  an index.
 - When questions arrive one at a time, [Promote](promote.py) can switch indexes
   when nesting first appears. Give it an estimate of the question count. A
   mistaken estimate affects the cost.
@@ -89,7 +98,7 @@ paired ratios with simultaneous 95% intervals.
 Always choosing Closure took 2.27 ms in the last row. There's still room to
 improve the choice for small Collections.
 
-### The useful life of an index matters
+### Reusing the index across batches
 
 We [reused each index](reuse.py) for one, three or six independently sampled
 batches on the unchanged word record. Each 1,000 questions included 500
@@ -103,12 +112,136 @@ constructed workload. The mix in an application may differ.
 | 3,000               |  48.84 |   37.59 |          1.25 [1.07, 1.51] |
 | 6,000               |  93.99 |   41.34 |          2.27 [2.11, 2.63] |
 
-On fresh batches of 3,000, Batch chose Closure for the mix and Search for
-individual questions. It took 40.34 ms for the mix against Adaptive's 48.72 ms
-(adjusted $p=0.012$). It took 20.81 ms for individual questions against 36.39 ms
-if forced to use Closure.
+In the original follow-up on fresh batches of 3,000, Batch chose Closure for the
+mix and Search for individual questions. It took 40.34 ms for the mix against
+Adaptive's 48.72 ms (adjusted $p=0.012$). It took 20.81 ms for individual
+questions against 36.39 ms if forced to use Closure.
 
-### One extra decision can hide an entire graph
+### Index and peak memory
+
+We [replayed](memory.py) all 48 blocks of each word workload with CPython
+3.13.15 allocation tracing. We used the original [reuse](reuse.csv) and
+[individual](words.csv) seeds and checked every answer set. Each run starts
+tracing after input generation, constructs one fresh index, reads the current
+and peak allocation counts, resets the peak and answers the whole batch. We keep
+the list of results through the second peak measurement. Timing and memory
+measurements are separate.
+
+| 3,000 mixed questions                         | Graph Search | Transitive Closure |
+| --------------------------------------------- | -----------: | -----------------: |
+| Original median setup (ms)                    |         8.25 |              33.71 |
+| Original median query time for the batch (ms) |        40.30 |               3.92 |
+| Median retained index (MB)                    |         4.82 |              28.96 |
+| Median peak during construction (MB)          |         4.82 |              33.41 |
+| Median peak while answering (MB)              |         5.21 |              29.28 |
+
+The [allocation counts](memory.csv) are bytes traced by `tracemalloc` beyond the
+already allocated input. A megabyte is a million bytes. These figures exclude
+the interpreter baseline, most native allocations and the space used by the
+tracer. They describe these Python implementations.
+[Python Closure](../chains.py) uses variable-length integer rows, so it can omit
+leading zeros. A right shift for a lookup can allocate an intermediate integer.
+The GPU experiment uses a full rectangular array.
+
+For a memory limit, allow room for the larger of the build peak and query peak,
+plus input and other program storage. For repeated queries, compare the extra
+setup cost with the savings in query time. The same number of individual
+questions took 12.41 ms with Search and 0.91 ms with Closure after setup in the
+original direct comparison. Mixed questions can require many more lookups.
+
+### Effect of concurrent benchmarks
+
+The original timing trials shared a machine with other work. Pinning each
+benchmark to one core prevented migration but left shared caches, memory
+bandwidth and processor frequency subject to competing work.
+
+We [replayed the same inputs](contention.py) with two extra benchmarks paused
+and active. In each of 48 blocks per workload, we ran both methods in random
+order, then ran them in the same order under the other load condition. We
+randomized which condition went first. Each background process repeatedly built
+and queried both indexes for its own batch of 1,000 mixed questions. We waited
+for both processes to start work or finish and sleep before timing the pair. The
+measured process used CPU 7. One background process shared its last-level cache
+on CPU 6 and the other ran on CPU 15. All three used different physical cores.
+
+We retained every block. We checked each answer set against the original record
+and excluded the check from the timer. The replay uses the same methods and case
+generators as the original trials. It omits the other competing methods, changes
+the scheduling order, and adds CPU time and system activity measurements. Only
+the comparison within a replay deliberately varies the two extra benchmarks. The
+machine was never reserved for this experiment.
+
+Median milliseconds including setup in the [first replay](contention.csv) are
+below. The last column is the median of the within-block ratios with the two
+extra benchmarks paused.
+
+| Questions        | Paused Search | Paused Closure | Active Search | Active Closure | Paused Search / Closure |
+| ---------------- | ------------: | -------------: | ------------: | -------------: | ----------------------: |
+| 1,000 mixed      |         28.07 |          63.06 |         29.51 |          68.06 |       0.51 [0.41, 0.57] |
+| 3,000 mixed      |         60.50 |          67.51 |         62.58 |          70.77 |       0.92 [0.80, 1.11] |
+| 6,000 mixed      |        118.88 |          75.80 |        120.50 |          81.65 |       1.55 [1.44, 1.68] |
+| 3,000 individual |         25.77 |          62.29 |         26.89 |          65.86 |       0.41 [0.40, 0.47] |
+
+On the 3,000 mixed questions the median paired active/paused time ratio was
+1.011 [0.990, 1.041] for Search and 1.052 [1.020, 1.079] for Closure. Dividing
+the active Search/Closure ratio by the paused one within each block gave a
+median of 0.965 [0.931, 0.991]. Extra work affected the relative cost on this
+run. It cannot by itself account for the reversal since the original study. Even
+with the extra benchmarks paused, Closure setup rose from 33.71 to 60.84 ms
+between the original and first replay. The corresponding Search setup times were
+8.25 and 12.80 ms.
+
+We repeated the [load experiment](repeat_load.csv) after observing a change in
+background activity. For 3,000 mixed questions with the extra benchmarks paused,
+the medians were 66.51 ms for Search and 62.68 ms for Closure. The paired ratio
+was 1.06 [0.91, 1.24]. With them active the medians were 67.68 and 73.07 ms,
+with a paired ratio of 1.01 [0.88, 1.17]. The change in ratio was 0.969 [0.884,
+1.041]. The effect on relative time in the first run was inconclusive in this
+second run.
+
+Finally, we ran a [serial replay](serial.csv) without creating any other
+benchmark processes. It used the same order of workloads and methods.
+
+| Questions        | Search (ms) | Closure (ms) |    Search / Closure | Search wins out of 48 |
+| ---------------- | ----------: | -----------: | ------------------: | --------------------: |
+| 1,000 mixed      |       25.73 |        37.10 |   0.57 [0.46, 0.71] |                    44 |
+| 3,000 mixed      |       57.82 |        43.66 | 1.16 [1.0007, 1.43] |                    12 |
+| 6,000 mixed      |      101.15 |        44.84 |   2.08 [1.83, 2.31] |                     0 |
+| 3,000 individual |       20.87 |        37.81 |   0.54 [0.51, 0.58] |                    48 |
+
+We estimated activity from changes in Linux CPU ticks over each pair of methods.
+The median number of busy logical CPUs outside CPU 7 was 10.53 and 14.63 during
+the paused portions of the two load experiments and 1.56 during the serial
+replay. In all three cases median thread CPU time was over 99% of wall time for
+the measured methods. A running thread can still contend for cache or memory
+bandwidth.
+
+For an exploratory breakdown of the 3,000 mixed questions in the serial replay,
+Closure won 27 of 30 blocks with fewer than five other logical CPUs busy, four
+of eight with five to under twenty, and five of ten with at least twenty. We
+chose these ranges after seeing the variation. Those blocks also used different
+question samples and ran at different times. We can't attribute the difference
+solely to other processes.
+
+**Use the preparation and query costs measured on the intended machine.** For
+3,000 mixed questions, Search and Closure changed places across runs. At 1,000
+mixed and 3,000 individual questions, Search had a lower median in every run. At
+6,000 mixed questions Closure did. These replays cover four Python workloads.
+They do not test the sensitivity of the GPU, vector or other algorithm
+measurements to machine load.
+
+The [analysis](resources.py) gives separate results for each run and uses the
+same 48 inputs for each workload in all three replays. We did not pool the
+replays as independent samples. For each workload in the two load experiments we
+computed five median ratios. We compared Search to Closure under each condition,
+active to paused for each method, and the change in the Search/Closure ratio.
+The serial run adds one Search/Closure ratio per workload. Brackets are
+simultaneous 95% binomial intervals with Bonferroni adjustment over all 44
+contrasts under the independent block assumption. Sustained changes in machine
+load can correlate adjacent blocks. These intervals describe the sampled runs
+and cannot establish a crossover on another machine or under arbitrary load.
+
+### Retaining the graph after adding a Collection decision
 
 We ordered all 120 distances among 16 Entities using 119 decisions. Then we
 added one Collection decision comparing sums. Adaptive sent the whole record to
@@ -296,3 +429,26 @@ taskset -c 2 .venv/bin/python -m "$pkg.batch" "$words"
 .venv/bin/python -m "$pkg.timed" "$INFERENCE_RESULTS/timed.csv"
 .venv/bin/python -m "$pkg.replay" "$words"
 ```
+
+### Reproducing the memory and load measurements
+
+Run these separately from the timing suites above. Use the original saved data,
+an empty output directory and Linux CPU numbers for three distinct physical
+cores. The activity monitor reads Linux CPU tick counters and expects two
+hardware threads per physical core. The load experiments use the same randomized
+schedule. Ambient load varies.
+
+```bash
+pkg=ai.inference.experiments.algorithms.selection
+words="$HOME/projects/space-ai/space/words.csv"
+out=$(mktemp -d)
+export PYTHONHASHSEED=0
+taskset -c 3 .venv/bin/python -m "$pkg.memory" "$words" "$out/memory.csv"
+taskset -c 7 .venv/bin/python -m "$pkg.contention" "$words" "$out/contention.csv" 6 15
+taskset -c 7 .venv/bin/python -m "$pkg.contention" "$words" "$out/repeat_load.csv" 6 15
+taskset -c 7 .venv/bin/python -m "$pkg.contention" "$words" "$out/serial.csv"
+.venv/bin/python -m "$pkg.resources" "$out"
+```
+
+Omit the output directory argument from the final command to analyze the saved
+replays.
