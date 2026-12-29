@@ -1135,6 +1135,20 @@ in any universe, no matter how many Entities there are and how many answers we
 already have. Either those answers force one answer, or we know _nothing_ about
 that question. Forcing is the only way to learn anything.
 
+### The Rule of Unforced Collection Answers
+
+Okay, so what if we allow Collection questions, does that change what we know
+about unforced answers? It does, it turns out.
+
+**The Rule of Unforced Collection Answers**: If a question involves a
+Collection, or if any of the decisions that constrain its answer involve
+Collections, then an unforced question can have two or three possible answers.
+However, if there are exactly two, one must be equality.
+
+You might be wondering, "how do I know which previous decisions constrain an
+answer?" The answer to that is fairly complex, so there is a whole separate
+paper about it: [Which Decisions Matter?](decisions.md).
+
 ## Part V: Conclusion
 
 The above gives us some examples of how to use Similarity and Collections to
