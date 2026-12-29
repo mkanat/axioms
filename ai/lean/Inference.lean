@@ -1,5 +1,6 @@
 import Inference.Three
 import Inference.FourBest
+import Inference.FourStrategy
 import Inference.Simplex
 import Inference.Sharp
 import Inference.Gain

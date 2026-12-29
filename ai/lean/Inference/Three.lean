@@ -1,7 +1,7 @@
 import Std
 
 /-! Part I. Read the comparisons cyclically as AB vs BC, BC vs CA, CA vs AB.
-A left preference is `lt`. A mutualCount preference appears as adjacent opposite signs. -/
+A left preference is `lt`. A mutual preference appears as adjacent opposite signs. -/
 
 namespace Inference.Three
 

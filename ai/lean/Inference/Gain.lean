@@ -9,9 +9,6 @@ open Finset
 variable {V : Type*} {r : V → ℝ} {K : Finset (V × V)}
   {a b x y : V}
 
-theorem Forces.symm (h : Forces r K x y) : Forces r K y x :=
-  fun s hs => (h s hs).symm
-
 private def Reach (r : V → ℝ) (K : Finset (V × V)) (a b : V) :=
   r a ≤ r b ∧ Forces r K a b
 
@@ -36,11 +33,7 @@ private theorem split_path {n : ℕ} (p : Chain r (insert (x,y) K) a b n) :
     · rcases j with eq | eq <;> cases eq <;>
         rcases ih with h | ⟨h,g⟩ | ⟨h,g⟩ <;>
         first | exact .inl h | exact .inr (.inl ⟨h,.refl _⟩) | exact .inr (.inr ⟨h,.refl _⟩)
-    · have step : Reach r K u v := by
-        refine ⟨le, fun t ht => ?_⟩
-        rcases j with rfl | rfl
-        · exact ht _ he
-        · exact (ht _ he).symm
+    · have step : Reach r K u v := ⟨le, j.forces fun _ ht => ht _ he⟩
       exact ih.imp (fun h => h.trans step)
         (Or.imp (fun h => ⟨h.1,h.2.trans step⟩) (fun h => ⟨h.1,h.2.trans step⟩))
 

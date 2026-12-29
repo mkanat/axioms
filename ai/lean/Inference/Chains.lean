@@ -41,6 +41,16 @@ theorem Same.trans (a : Same r s x y) (b : Same r s y z)
   unfold Same at *
   grind
 
+theorem Forces.symm (h : Forces r K x y) : Forces r K y x :=
+  fun s hs => (h s hs).symm
+
+/-- A comparison can be read in either orientation. -/
+theorem Joins.forces {e : V × V} (j : Joins e x y) (h : Forces r K e.1 e.2) :
+    Forces r K x y := by
+  rcases j with rfl | rfl
+  · exact h
+  · exact h.symm
+
 theorem Chain.mono (p : Chain r K x y n) (h : K ⊆ L) : Chain r L x y n := by
   induction p with
   | start => exact .start
@@ -50,10 +60,8 @@ theorem Chain.correct (p : Chain r K x y n) : r x ≤ r y ∧ Forces r K x y := 
   induction p with
   | start => exact ⟨le_rfl, fun _ _ => by simp [Same]⟩
   | step _ he j le ih =>
-    refine ⟨ih.1.trans le, fun s hs => (ih.2 s hs).trans ?_ ih.1 le⟩
-    rcases j with rfl | rfl
-    · exact hs _ he
-    · exact (hs _ he).symm
+    exact ⟨ih.1.trans le, fun s hs =>
+      (ih.2 s hs).trans (j.forces (fun _ ht => ht _ he) s hs) ih.1 le⟩
 
 /-- A chain of length n needs at most n distinct answers. -/
 theorem Chain.support (p : Chain r K x y n) :
@@ -172,8 +180,7 @@ theorem two_answers (ne : x ≠ y)
   · intro s L sub f
     rcases le_total (s x) (s y) with h | h
     · exact lower s x y ne excluded h L sub f
-    · exact lower s y x ne.symm (fun e he j => excluded e he (Or.symm j)) h L sub
-        (fun t g => (f t g).symm)
+    · exact lower s y x ne.symm (fun e he j => excluded e he (Or.symm j)) h L sub f.symm
   · intro s hx hy
     exact (shortest_chain (hx.trans hy) K 2).mpr
       ⟨2,le_rfl,.step (.step .start left (.inl rfl) hx) right (.inl rfl) hy⟩

@@ -23,10 +23,7 @@ theorem minimum_lower (connected : Connected D menu) (desc : Describes r K menu)
   obtain ⟨S,L,sub,root,closed,size,_⟩ := grow (fun _ => 0) K x
   have fixed : Closed (fun _ => 0) menu S := by
     intro e he a b j ha _
-    have f : Forces r K a b := by
-      rcases j with rfl | rfl
-      · exact desc _ he
-      · exact fun t ht => (desc _ he t ht).symm
+    have f : Forces r K a b := j.forces (desc _ he)
     by_contra hb
     let t (d : ℝ) (v : V) := if v ∈ S then r v + d else r v
     have keep (d : ℝ) : Agrees r (t d) K := by
@@ -111,6 +108,14 @@ theorem neighbors (r : V → ℝ) (D : Finset V) :
       exact (last b hb).symm
     exact all _ (mem_erase.mpr ⟨g,ha⟩) _ (mem_erase.mpr ⟨h,hb⟩) t old
 
+theorem pair_of_mem [DecidableEq V] {x : Finset V} (size : x.card = 2) {a : V}
+    (ha : a ∈ x) : ∃ b, a ≠ b ∧ x = {a,b} := by
+  obtain ⟨i,j,ne,rfl⟩ := card_eq_two.mp size
+  simp at ha
+  rcases ha with rfl | rfl
+  · exact ⟨_,ne,rfl⟩
+  · exact ⟨_,ne.symm,pair_comm ..⟩
+
 end Inference
 
 namespace Inference.Individual
@@ -158,16 +163,13 @@ theorem connected : Connected (differences U) (menu U) := by
 theorem star_size (a : E) (ha : a ∈ U) : (starAt U a).card = U.card - 1 := by
   have eq : starAt U a = (U.erase a).image fun b => ({a,b} : Finset E) := by
     ext x
-    simp only [starAt, differences, mem_filter, mem_powersetCard, card_eq_two, mem_image,
-      mem_erase]
+    simp only [starAt, differences, mem_filter, mem_powersetCard, mem_image, mem_erase]
     constructor
-    · rintro ⟨⟨sub,b,c,h,rfl⟩,mem⟩
-      simp at mem
-      rcases mem with rfl | rfl
-      · exact ⟨c,⟨h.symm,sub (by simp)⟩,rfl⟩
-      · exact ⟨b,⟨h,sub (by simp)⟩,pair_comm ..⟩
+    · rintro ⟨⟨sub,size⟩,mem⟩
+      obtain ⟨b,h,rfl⟩ := pair_of_mem size mem
+      exact ⟨b,⟨h.symm,sub (by simp)⟩,rfl⟩
     · rintro ⟨b,⟨h,hb⟩,rfl⟩
-      exact ⟨⟨insert_subset ha (singleton_subset_iff.mpr hb),a,b,h.symm,rfl⟩,by simp⟩
+      exact ⟨⟨insert_subset ha (singleton_subset_iff.mpr hb),card_pair h.symm⟩,by simp⟩
   rw [eq, ← card_erase_of_mem ha, card_image_iff]
   intro b hb c _ h
   have mem : b ∈ ({a,c} : Finset E) := by change ({a,b} : Finset E) = {a,c} at h; rw [← h]; simp

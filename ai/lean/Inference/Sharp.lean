@@ -50,11 +50,8 @@ omit [NeZero n] in
 private theorem rep {i : Fin n} {x : Edge n} (hx : x ∈ starAt univ i) :
     ∃ j, j ≠ i ∧ x = {i,j} := by
   obtain ⟨h,hi⟩ := mem_filter.mp hx
-  obtain ⟨a,b,ne,rfl⟩ := card_eq_two.mp (mem_powersetCard.mp h).2
-  simp at hi
-  rcases hi with rfl | rfl
-  · exact ⟨_,ne.symm,rfl⟩
-  · exact ⟨_,ne,pair_comm ..⟩
+  obtain ⟨j,ne,eq⟩ := pair_of_mem (mem_powersetCard.mp h).2 hi
+  exact ⟨j,ne.symm,eq⟩
 
 private theorem inject {i : Fin n} {x y : Edge n}
     (hx : x ∈ starAt univ i) (hy : y ∈ starAt univ i) (eq : level x = level y) : x = y := by

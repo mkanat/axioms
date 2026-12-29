@@ -28,29 +28,42 @@ theorem ambiguity :
     code 2 0 2 2 0 2 = code 2 1 2 2 0 2 ∧
     [digit 0 1, digit 0 0, digit 1 0] = [0,1,2] := by decide
 
-/-- Partition by successive base-three digits, counting each nonempty
-leaf once irrespective of how many total orderings reach it. -/
-def distinct : Nat → List Nat → Nat
-  | _, [] => 0
-  | 0, _ => 1
-  | n+1, xs =>
-    let branch := fun i => distinct n ((xs.filter fun x => x % 3 == i).map (· / 3))
-    branch 0 + branch 1 + branch 2
+/-- Known answers, as (question, digit) pairs. Question indices count from the
+low digit in `code`. Each name puts the judge in the middle: `abc` asks B about
+A and C. -/
+abbrev Prior := List (Nat × Nat)
+def abc := 1
+def adc := 0
+def bac := 11
+def bad := 10
+def abd := 8
 
-def count (p : Nat → Bool) : Nat :=
-  distinct 12 (((orders 6).map project).filter p)
+def accepts (known : Prior) (x : Nat) : Bool := known.all fun (q,a) => x / 3^q % 3 == a
+
+/-- Keep a single representative code per answer sheet, however many total
+orderings reach it. -/
+def collect : Nat → List Nat → List Nat
+  | _, [] => []
+  | 0, x :: _ => [x]
+  | n+1, xs =>
+    let group := fun i => collect n (xs.filter fun x => x / 3^n % 3 == i)
+    group 0 ++ group 1 ++ group 2
+
+def weakSheets := (orders 6).map project
+
+def count (known : Prior) : Nat := (collect 12 (weakSheets.filter (accepts known))).length
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 4000000
 
 theorem order_count : (orders 6).length = 4683 := by decide +kernel
 
-theorem valid : count (fun _ => true) = 3147 := by decide +kernel
+theorem valid : count [] = 3147 := by decide +kernel
 
-theorem tie : count (fun n => n / 3 % 3 == 1) = 453 := by decide +kernel
+theorem tie : count [(abc,1)] = 453 := by decide +kernel
 
-theorem strict : count (fun n => n / 3 % 3 == 0) = 1347 := by decide +kernel
+theorem strict : count [(abc,0)] = 1347 := by decide +kernel
 
-theorem two_ties : count (fun n => n % 9 == 4) = 59 := by decide +kernel
+theorem two_ties : count [(abc,1),(adc,1)] = 59 := by decide +kernel
 
 end Inference.Four

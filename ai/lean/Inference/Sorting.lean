@@ -39,9 +39,9 @@ theorem heads (avail : Available ask r) (K : Set W) (x y : V) :
   have h : ∀ w ∈ branch ask K q a, cmp (r w x) (r w y) = a :=
     fun w hw => (hq w).symm.trans hw.2
   cases a with
-  | lt => exact .inl (.inl (by intro w hw; specialize h w hw; unfold cmp at h; grind))
-  | eq => exact .inl (.inr (by intro w hw; specialize h w hw; unfold cmp at h; grind))
-  | gt => exact .inr (.inl (by intro w hw; specialize h w hw; unfold cmp at h; grind))
+  | lt => exact .inl (.inl fun w hw => (cmp_eq_lt_iff _ _).mp (h w hw))
+  | eq => exact .inl (.inr fun w hw => (cmp_eq_eq_iff _ _).mp (h w hw))
+  | gt => exact .inr (.inl fun w hw => (cmp_eq_gt_iff _ _).mp (h w hw))
 
 private theorem prepend (h : Sorted r (xs ++ ys) K)
     (hx : ∀ a ∈ xs, Before r K x a) (hy : ∀ a ∈ ys, Before r K x a) :
@@ -145,7 +145,7 @@ theorem sorted_decides (h : Sorted r xs K) (a b : V) (ha : a ∈ xs) (hb : b ∈
       · exact .inr (first _ ha')
       exact ih tail ha' hb
   rcases comparable with (h | h) | (h | h) <;>
-    have h1 := h u hu <;> have h2 := h v hv <;> unfold cmp <;> grind
+    have h1 := h u hu <;> have h2 := h v hv <;> simp [cmp,cmpUsing] <;> grind
 
 /-- Sort the n-1 alternatives separately at each of the n judges. -/
 theorem upper {E : Type} [Fintype E] (rank : W → E → E → ℝ)

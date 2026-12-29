@@ -82,9 +82,6 @@ theorem capacity {X : Type} [Fintype X] (world : X → W)
       _ ≤ ∑ _a : Ordering, 3^n := Finset.sum_le_sum fun a _ => bound a
       _ = _ := by simp [show Fintype.card Ordering = 3 by decide, pow_succ, Nat.mul_comm]
 
-noncomputable def cmp (a b : ℝ) : Ordering :=
-  if a < b then .lt else if b < a then .gt else .eq
-
 /-- m judges, m reference alternatives and m independently placed alternatives.
 Only cross-group distances are used. All other distances may have rank zero. -/
 abbrev Labels (m : ℕ) := Fin m ⊕ (Fin m ⊕ Fin m)
@@ -126,9 +123,8 @@ theorem lower {E : Type} [Fintype E] {test : Q → (E → E → ℝ) → Orderin
     funext ⟨a,b⟩
     have eq := ok _ hi _ hj (f (.inl a)) (f (.inr (.inl b))) (f (.inr (.inr (i (a,b)))))
       (by simp) (by simp) (by simp)
-    simp [world,back _,family,cmp] at eq
-    apply Fin.ext
-    split at eq <;> grind
+    simp only [world,back _,family,cmp_self_eq_eq] at eq
+    exact Fin.ext (by exact_mod_cast ((cmp_eq_eq_iff _ _).mp eq.symm).symm)
   have cap := capacity world sep h initial
   rw [Fintype.card_fun,Fintype.card_prod,Fintype.card_fin] at cap
   apply (Nat.pow_le_pow_iff_right (by decide : 1 < 3)).mp
