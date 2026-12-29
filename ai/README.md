@@ -15,4 +15,8 @@ algorithms for actually performing inference from Similarity and Collections.
 rule out a particular answer to a new question and how to find the fewest
 decisions that explain what we know.
 
+[The Mathematics of the Axiomatic Relational Observer](aro/aro_math.md) explains
+how a language model uses pairs of attention heads to look for opposite
+relationships and predicts the next token as a collection of points.
+
 [Research Notes](inference/)
