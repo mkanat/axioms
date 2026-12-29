@@ -1229,3 +1229,259 @@ geometric consistency as an inductive bias.
 The mathematics guarantees the specified geometric symmetries. Whether those
 symmetries translate into better reasoning, generalization, or language modeling
 at scale remains an empirical question.
+
+## 13. Related Work
+
+_This section was written by Claude Opus 5.6, based on its own search of the
+literature. "We did not find" means just that. It isn't proof that nobody has
+done it before._
+
+Most of ARO's individual parts are known, some of them for decades. We did not
+find another published model that puts them together, or three of the specific
+choices described above:
+
+- two causal language model heads that share one learned displacement and use it
+  with opposite signs,
+- a reference frame built from contrasts of the vocabulary, which supplies both
+  the displacements and the scalar input,
+- a text model whose output stays the same under every similarity transformation
+  of its vocabulary while its other weights stay fixed.
+
+### Displacements as relationships
+
+The idea that a relationship is an offset between points is well established.
+[Mikolov et al.](https://arxiv.org/abs/1301.3781) (2013) solved word analogies
+by adding and subtracting word vectors.
+[TransE](https://proceedings.neurips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html)
+(2013) learns one vector per relationship in a knowledge graph, so that a
+subject plus the vector lands near the object. It uses the same vector to rank
+candidates in both directions.
+
+Our shifted distance is older still. The slide-vector model of
+[Zielman and Heiser](https://doi.org/10.1007/BF02294474) (1993) represents
+asymmetric data by adding one shared displacement to the difference between two
+points before measuring its length. We could not get the full paper, and rely on
+its abstract and the formula in the first author's software manual. The reversal
+identity and the split into proximity and orientation follow from that formula
+in a line or two.
+
+The displacement has also been used in attention:
+
+- **Both signs**: [Zhang, Winn and Tomioka](https://arxiv.org/abs/1611.02266)
+  (2016) attend over stored entities with a Gaussian centered at the subject
+  plus a learned displacement. In one variant, the inverse relationship is the
+  same Gaussian with the displacement negated. They look up entities in a
+  knowledge base, and negate the displacement only after training.
+- **Self-attention heads**:
+  [Cordonnier, Loukas and Jaggi](https://arxiv.org/abs/1911.03584) (2019) give
+  each head a learned displacement $\Delta$ and the score
+  $-\alpha\lVert(k-q)-\Delta\rVert^2$. Here $k$ and $q$ are pixel positions in
+  an image, and no two heads are tied together.
+- **Tied heads**: [Sidharth S S](https://arxiv.org/abs/2611.38680) (2026) reuses
+  one head's query projection as another's key projection. With two heads, the
+  raw scores are transposes of one another, as ours are. There is no
+  displacement or distance.
+
+There's also a simpler way to see what the pair computes. Within a row, we can
+drop every term that doesn't depend on the candidate $j$. What is left of
+$D_\pm^2(i,j)$ is
+
+$$
+\lVert U_j\rVert_F^2-2\langle U_i\pm r,U_j\rangle_F.
+$$
+
+So the geometric part of each head is attention with the same projection for
+queries and keys, a penalty on large keys, and a learned bias of $+r$ or $-r$
+added to the query. How much the two heads disagree about two candidates depends
+on $r$ and the candidates. The current token affects it only through the scale
+$\sigma_i$.
+
+#### Evidence against constant displacements
+
+[Berglund et al.](https://arxiv.org/abs/2309.12288) (2023) named the "reversal
+curse", in which language models trained on "A is B" fail to learn "B is A".
+Would a shared displacement help? The existing evidence is mixed:
+
+- [Merullo, Eickhoff and Pavlick](https://arxiv.org/abs/2305.16130) (2023) found
+  that language models answer some questions, including questions about
+  capitals, by adding a vector.
+- [Kim et al.](https://arxiv.org/abs/2509.21993) (2025) tested whether models
+  store relationships as constant displacements. This failed for almost every
+  relationship, even in models that had overcome the reversal curse. Matrices
+  fit better, with the transpose giving the inverse.
+- [RotatE](https://arxiv.org/abs/1902.10197) (2019) points out that a
+  translation can represent a symmetric relationship, such as "is married to",
+  only if it is zero.
+- [Linzen](https://arxiv.org/abs/1606.07736) (2016) showed that much of the
+  success of word analogies comes from words being near each other, rather than
+  from the offset.
+
+"Has capital" is close to a best case, because each country generally has one
+capital. A single displacement can't place one subject exactly at several
+different objects. Another approach to reversal, by
+[Du](https://proceedings.mlr.press/v306/du26a.html) (2026), learns a reflection
+instead of a translation. Applying it twice returns to the starting point.
+
+### Attention from distances
+
+[Kim, Papamakarios and Mnih](https://arxiv.org/abs/2006.04710) (2020) replaced
+the dot product with squared Euclidean distance and tested it in a language
+model. [Kundu et al.](https://arxiv.org/abs/2605.02144) (2026) use Gaussian
+weights on distances without query or key projections. In
+[Millidge et al.](https://arxiv.org/abs/2202.04557) (2022), swapping Euclidean
+similarity into a small language model made relatively little difference.
+
+#### The gap kernel
+
+The algebraic gap kernel is a known function. Physicists
+[Hansmann and Okamoto](https://arxiv.org/abs/cond-mat/9710306) (1997) weight
+protein shapes by
+
+$$
+w(E)=\left(1+\beta\frac{E-E_{\min}}{m}\right)^{-m},
+$$
+
+which is ours with energy in place of squared distance and $m$ in place of $p$.
+It is an example of a Tsallis $q$-exponential, with $q=1-1/p$.
+[Da Costa and Modenesi](https://arxiv.org/abs/2608.02938) (2026) use the same
+family to normalize attention on graphs, including the shift by the best score.
+Their scores are not distances, and they learn $q$.
+
+The closest use in a language model is
+[Robust Filter Attention](https://arxiv.org/abs/2509.04154) (Racioppo, 2025),
+which weights tokens by an inverse power of one plus a squared distance.
+[McCarter](https://arxiv.org/abs/2310.18805) (2023) uses inverse distance
+weights in small classifiers. Neither subtracts the smallest distance. We did
+not find a language model that does so with a kernel like this one.
+
+What does the subtraction accomplish? After normalization, the weights
+
+$$
+\left(1+\frac{\beta\widehat D_{ij}^2}{p}\right)^{-p}
+\quad\text{and}\quad
+\left(1+\frac{\beta_i'\Delta_{ij}}{p}\right)^{-p},
+\qquad
+\beta_i'=\frac{\beta}{1+\beta D_{\min,i}^2/p},
+$$
+
+are the same. Without the subtraction, a head gets less sharp as its nearest
+match gets farther away. With it, the sharpness stays at $\beta$.
+
+#### Combining distances, position and scale
+
+- **Several scores in one head**: the invariant point attention in
+  [AlphaFold2](https://doi.org/10.1038/s41586-021-03819-2) (Jumper et al., 2021)
+  adds a scalar dot product, a pair term and a squared distance between points.
+  The [Geometric Algebra Transformer](https://arxiv.org/abs/2305.18415) (Brehmer
+  et al., 2023) also combines distances with scalar products.
+- **The time penalty**: [KERPLE](https://arxiv.org/abs/2205.09921) (Chi et
+  al., 2022) derives learned position penalties from a broad class of
+  distance-like kernels. By our calculation, $t^2/(1+t/\tau)$ belongs to that
+  class, though they don't test it. The same function smooths images in
+  [CT reconstruction](https://doi.org/10.1118/1.2789499) (Thibault et al.,
+  2007). We did not find it used for position in attention.
+- **Statistics of the prefix**: [Conv-TasNet](https://arxiv.org/abs/1809.07454)
+  (Luo and Mesgarani, 2018) and [Megalodon](https://arxiv.org/abs/2404.08801)
+  (Ma et al., 2024) normalize activations by the running mean and variance. We
+  did not find the running spread used as the scale of attention distances.
+- **Distance moments**:
+  [Principal Neighbourhood Aggregation](https://arxiv.org/abs/2004.05718) (Corso
+  et al., 2020) passes along the mean and standard deviation of messages in a
+  graph. We did not find the moments of attention distances used as features.
+
+### Geometry that follows a change of coordinates
+
+ARO's geometric stream draws on a large body of work, mostly about molecules and
+three-dimensional shapes:
+
+- **Channels of vectors**: [Vector Neurons](https://arxiv.org/abs/2104.12229)
+  (Deng et al., 2021) introduced features that are lists of vectors, mixed only
+  across channels. Their nonlinearity removes the part of $u$ that points
+  against $k$. ARO uses the name for a different operation, with two smooth
+  gates and a bounded length ratio. We did not find that exact formula
+  elsewhere.
+- **Vector and scalar streams**: [PaiNN](https://arxiv.org/abs/2102.03150)
+  (Schütt, Unke and Gastegger, 2021) keeps both, and exchanges information
+  through gates and inner products.
+- **Weighted movements**: [EGNN](https://arxiv.org/abs/2102.09844) (Satorras,
+  Hoogeboom and Welling, 2021) moves each point by a weighted sum of its
+  displacements from other points.
+  [Villar et al.](https://arxiv.org/abs/2106.06610) (2021) show in any number of
+  dimensions that rotation-equivariant functions can be built from invariant
+  scalars multiplying vectors.
+- **Similarity transformations**:
+  [Farina and Slade](https://arxiv.org/abs/2105.14058) (2021) and
+  [Hendriks et al.](https://arxiv.org/abs/2404.17365) (2024) handle changes of
+  scale along with rotations, reflections and translations in graph networks.
+  [Wang, Chen and Zhu](https://arxiv.org/abs/2509.26631) (2025) do so for
+  rotation, translation and scale in a transformer for three-dimensional shapes.
+
+#### Frames built from the data
+
+[Kaba et al.](https://arxiv.org/abs/2211.06489) (2022) describe how to express
+an input in a frame computed from the input itself, run any network, and convert
+the answer back. They use Gram-Schmidt, which like our QR decomposition gives a
+frame that rotates with the data. [Lin et al.](https://arxiv.org/abs/2406.07598)
+(2024) use QR directly and note that it needs full rank. These frames come from
+each individual input. ARO's comes from the vocabulary, so every document shares
+it.
+
+This work also shows a limit on what the symmetry tells us. With $K=N$ and a
+full-rank frame, the coordinates $(X_i-\mu_E)Q^\top/\sigma_E$ keep everything
+about $X_i$ except the choice of coordinate system. An ordinary transformer that
+received only those coordinates would have the same invariance. If ARO
+generalizes better than other models, the invariance alone won't explain why.
+
+### Language models with geometric states or outputs
+
+The closest whole model we found is by
+[Nunley](https://arxiv.org/abs/2602.18417) (2026). Each token is an orthogonal
+matrix, which we can read as several points in one space. Attention and
+prediction both use the inner product of matrices. For orthogonal matrices,
+ranking by that product is the same as ranking by distance. Rotating all the
+tokens and output matrices together leaves its predictions unchanged, by our own
+calculation. It has no displacements, scalar stream or symmetry under
+translation and scale.
+
+[Yukhimchuk et al.](https://arxiv.org/abs/2606.16461) (2026) modify GPT-2 and
+Llama so that rotating the embeddings leaves the model's behavior unchanged, as
+long as the weights are rotated to match. In ARO, only the vocabulary moves.
+
+Predicting tokens by distance is also known:
+
+- [Harmonic loss](https://arxiv.org/abs/2502.01628) (Baek et al., 2025) sets the
+  probability of a token proportional to $d_v^{-n}$, where $d_v$ is the distance
+  to its embedding. They train a model the size of GPT-2 small with tied
+  embeddings. ARO's readout matches this formula when $n=2p$ and its sharpness
+  $\gamma$ equals $p/\min_u D_u^2$. ARO instead learns one $\gamma$ for all
+  predictions.
+- [RiLM](https://arxiv.org/abs/2609.10305) (Li, 2026) applies softmax to
+  negative squared distances from tied embeddings, in a recurrent model without
+  attention.
+- [Gao et al.](https://arxiv.org/abs/1910.12554) (2019) compare output kernels
+  in a recurrent language model, including both distances and inverse powers of
+  distances.
+
+### What the published results suggest
+
+None of these experiments tests ARO's combination, but they give us some idea of
+what to expect from its parts.
+
+| Work         | What changed                | Result for the change | Baseline |
+| ------------ | --------------------------- | --------------------: | -------: |
+| Nunley       | Matrix-valued tokens        |  1.614 bits/character |    1.664 |
+| Kundu et al. | Gaussian distance attention |       0.819 bits/byte |    0.788 |
+| Baek et al.  | Inverse-power readout       |            3.146 loss |    3.159 |
+| Gao et al.   | Distance readout            |       46.8 perplexity |     46.8 |
+| Gao et al.   | Inverse-power readout       |      103.0 perplexity |     46.8 |
+
+Lower is better in every row, and each row uses its own data and models. Nunley
+reports a single run of a model with about 100,000 parameters. Kundu et al. use
+0.42 times as many parameters as their baseline. Baek et al. use different
+learning rates for the two models.
+
+Most of the differences are small. The exception is the inverse-power readout of
+Gao et al., which did far worse. Their kernel is $1/(1+\lVert W_v-h\rVert^p)$,
+with an outer exponent of one and no subtraction of the minimum. Baek et al.
+succeeded with a much steeper power, so the exponent and scale of a heavy-tailed
+readout may matter a great deal.
