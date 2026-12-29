@@ -1,0 +1,73 @@
+experiment,suite,methods
+feedback,chain,Linear Agreement Once NoGraph NoAgreement Full
+feedback,broken,Linear Agreement Once NoGraph NoAgreement Full
+feedback,batch,Linear Agreement Once NoGraph NoAgreement Full
+feedback,mixed,Hybrid Elimination NoLocal NoWeak Once NoGraph NoAgreement Full
+feedback,open,Hybrid Elimination NoLocal NoWeak Once NoGraph NoAgreement Full
+feedback,nested,Hybrid Elimination NoSubstitution Once Full
+substitution,street,Marks Substitute
+substitution,two,Marks Substitute
+substitution,nested,Marks Substitute
+substitution,miss,Marks Substitute
+substitution,open,Marks Substitute
+resubstitute,hidden,Hybrid Integrated Revisit Expanded
+resubstitute,direct,Hybrid Integrated Revisit Expanded
+resubstitute,miss,Hybrid Integrated Revisit Expanded
+weakbench,weak,Hybrid Elimination Strict Weak Pruned
+weakbench,strict,Hybrid Elimination Strict Weak Pruned
+weakbench,partial,Hybrid Elimination Strict Weak Pruned
+weakbench,hidden,Hybrid Elimination Strict Weak Pruned
+weakbench,tie,Hybrid Elimination Strict Weak Pruned
+weakbench,open,Hybrid Elimination Strict Weak Pruned
+weakbench,chain,Hybrid Elimination Strict Weak Pruned
+collisions,double,Hybrid Pruned Collision
+collisions,chain,Hybrid Pruned Collision
+collisions,hidden,Hybrid Pruned Collision
+collisions,weak,Hybrid Pruned Collision
+collisions,partial,Hybrid Pruned Collision
+collisions,tie,Hybrid Pruned Collision
+disjoint,one,Linear Search Closure
+disjoint,dense,Linear Search Closure
+disjoint,sparse,Linear Search Closure
+disjoint,nested,Linear Search Closure
+disjoint,late_dense,Linear Search Closure Restart
+disjoint,late_sparse,Linear Search Closure Restart
+words,linked,Matching Indexed Ideals Search Closure
+words,batch,Matching Indexed Ideals Search Closure
+words,random,Matching Indexed Ideals Search Closure
+general_agreement,direct,Linear Agreement General Indexed
+general_agreement,reverse,Linear Agreement General Indexed
+general_agreement,overlap,Linear Agreement General Indexed
+general_agreement,half,Linear Agreement General Indexed
+general_agreement,opposed,Linear Agreement General Indexed
+general_agreement,individual,Linear Agreement General Indexed
+general_agreement,regrouped,Linear Agreement General Indexed
+crossover,hits0,Linear Agreement Seeded Integrated NoLocal
+crossover,hits6,Linear Agreement Seeded Integrated NoLocal
+crossover,hits12,Linear Agreement Seeded Integrated NoLocal
+crossover,hits18,Linear Agreement Seeded Integrated NoLocal
+crossover,hits24,Linear Agreement Seeded Integrated NoLocal
+crossover,direct,Linear Agreement Seeded Integrated NoLocal
+cycles,odd,Linear Agreement General Search Closure
+cycles,even,Linear Agreement General Search Closure
+cycles,strict,Linear Agreement General Search Closure
+cycles,direct,Linear Agreement General Search Closure
+cycles,one,Linear Agreement General Search Closure
+cycles,unanimous,Linear Agreement General Search Closure
+incremental,partial,Restart Forced Reuse Witness
+incremental,forced,Restart Forced Reuse Witness
+incremental,equality,Restart Forced Reuse Witness
+incremental,repeated,Restart Forced Reuse Witness
+incremental,fresh,Restart Forced Reuse Witness
+incremental,triangle,Restart Forced Reuse Witness
+shortest,one,Search Closure Shortest Guided Meet
+shortest,batch,Search Closure Shortest Guided Meet
+shortest,sparse,Search Closure Shortest Guided Meet
+shortest,chains,Search Closure Shortest Guided Meet
+randomized,triple,Triangle Integrated
+randomized,square,Hybrid Elimination Integrated Combined
+randomized,line,Hybrid Elimination Integrated Combined
+randomized,five,Hybrid Elimination Integrated Combined
+randomized,sparse,Linear Integrated
+reroute,square,Hybrid Elimination Combined Restart CombinedRestart
+reroute,five,Hybrid Elimination Combined Restart CombinedRestart

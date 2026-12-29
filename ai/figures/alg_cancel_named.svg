@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="134" viewBox="0 0 520 134"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A and F compare the same alternatives</title>
+  <desc id="desc">On the line from X to Y, F lies halfway, and A lies closer to Y. The Collection of A and F is halfway between F and A, on the side nearer Y.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="134" fill="white"/>
+  <rect x="16" y="41" width="244" height="54" fill="#eff5fc"/>
+  <rect x="260" y="41" width="244" height="54" fill="#edf8f4"/>
+  <path d="M16 95H504" stroke="#95a5ba" stroke-width="1.6"/>
+  <path d="M260 41V95" stroke="#465872" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <text x="138" y="29" fill="#235392" font-size="17">Favors X</text>
+  <text x="260" y="29" fill="#465872" font-size="17">Tie</text>
+  <text x="382" y="29" fill="#116252" font-size="17">Favors Y</text>
+  <path d="M260 95H396" stroke="#69499b" stroke-width="2.5"/>
+  <path d="M294 89V101M362 89V101" stroke="#69499b" stroke-width="2.2"/>
+  <circle cx="52" cy="95" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="52" y="121" fill="#235392" font-size="18">X</text>
+  <circle cx="260" cy="95" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="260" y="121" fill="#a2420d" font-size="18">F</text>
+  <circle cx="396" cy="95" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="396" y="121" fill="#a2420d" font-size="18">A</text>
+  <circle cx="468" cy="95" r="9.1" fill="white" stroke="#116252" stroke-width="2.5"/>
+  <text x="468" y="121" fill="#116252" font-size="18">Y</text>
+  <circle cx="328" cy="95" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="328" y="74" fill="#69499b" font-size="16">(A,F)</text>
+</svg>

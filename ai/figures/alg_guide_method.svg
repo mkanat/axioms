@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="256" viewBox="0 0 520 256"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Choosing a complete test</title>
+  <desc id="desc">After simplification, check balance. For balanced questions use the graph when it expresses every decision, or linear feasibility otherwise. For unbalanced problems with three Entities, use triangle inference. Otherwise use hybrid inference.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; font-size: 16px; }
+    path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <rect width="520" height="256" fill="white"/>
+  <rect x="8" y="9" width="228" height="54" rx="16" fill="#eff5fc" stroke="#235392" stroke-width="1.6"/>
+  <text x="122" y="32" fill="#235392">Do all the questions</text>
+  <text x="122" y="52" fill="#235392">balance?</text>
+  <rect x="298" y="9" width="214" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="405" y="32" fill="#116252">Check whether every</text>
+  <text x="405" y="52" fill="#116252">decision fits the graph</text>
+  <path d="M237 36h56m-7 -5l7 5 -7 5" stroke="#116252"/>
+  <text x="266" y="29" fill="#116252">Yes</text>
+  <path d="M122 64v32m-5 -7l5 7 5 -7" stroke="#465872"/>
+  <text x="145" y="87" fill="#465872">No</text>
+  <rect x="8" y="101" width="228" height="54" rx="16" fill="#eff5fc" stroke="#235392" stroke-width="1.6"/>
+  <text x="122" y="124" fill="#235392">Are there just three</text>
+  <text x="122" y="144" fill="#235392">Entities left?</text>
+  <rect x="298" y="101" width="214" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="405" y="134" fill="#116252">Triangle Inference</text>
+  <path d="M237 128h56m-7 -5l7 5 -7 5" stroke="#116252"/>
+  <text x="266" y="121" fill="#116252">Yes</text>
+  <path d="M122 156v32m-5 -7l5 7 5 -7" stroke="#465872"/>
+  <text x="145" y="179" fill="#465872">No</text>
+  <rect x="8" y="193" width="228" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="122" y="226" fill="#116252">Hybrid Inference</text>
+</svg>

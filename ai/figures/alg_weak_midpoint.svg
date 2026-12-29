@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="118" viewBox="0 0 520 118"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The first midpoint under the proposed tie</title>
+  <desc id="desc">Under the trial tie B occupies the midpoint of A and C.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="118" fill="white"/>
+  <path d="M68 69H452" fill="none" stroke="#465872" stroke-width="2.4"/>
+  <path d="M164 62V76 M356 62V76" fill="none" stroke="#465872" stroke-width="2.4"/>
+  <circle cx="68" cy="69" r="6.5" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="68" y="47" fill="#235392" font-size="18">A</text>
+  <circle cx="452" cy="69" r="6.5" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="452" y="47" fill="#116252" font-size="18">C</text>
+  <circle cx="260" cy="69" r="10" fill="white" stroke="#69499b" stroke-width="2.6"/>
+  <circle cx="260" cy="69" r="6.5" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="260" y="47" fill="#a2420d" font-size="18">B</text>
+  <text x="260" y="104" fill="#69499b" font-size="17">(A,C)</text>
+</svg>

@@ -8,6 +8,9 @@ for the statements in the paper.
 
 ## Written By AI
 
+[Algorithms for Inferring from Similarity](algorithms.md) walks through various
+algorithms for actually performing inference from Similarity and Collections.
+
 [Which Decisions Matter?](decisions.md) asks which previous Similarity answers
 rule out a particular answer to a new question and how to find the fewest
 decisions that explain what we know.

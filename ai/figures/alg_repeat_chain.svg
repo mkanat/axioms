@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="142" viewBox="0 0 520 142"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Combining the two comparisons</title>
+  <desc id="desc">The triangle gives a weak arrow from BA to BC. Decision 4 gives a strict arrow from BC to BD. A solid arrow connects BA directly to BD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="142" fill="white"/>
+  <rect x="29" y="27" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="64" y="52" fill="#465872" font-size="18">BA</text>
+  <rect x="225" y="27" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="260" y="52" fill="#465872" font-size="18">BC</text>
+  <rect x="421" y="27" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="456" y="52" fill="#465872" font-size="18">BD</text>
+  <path d="M104 46H213" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <polygon points="220,46 210,41 210,51" fill="#69499b" stroke="#69499b"/>
+  <path d="M300 46H408" stroke="#235392" stroke-width="2.6"/>
+  <polygon points="416,46 406,41 406,51" fill="#235392" stroke="#235392"/>
+  <text x="162" y="31" fill="#69499b" font-size="16">Triangle</text>
+  <text x="358" y="31" fill="#235392" font-size="16">Decision 4</text>
+  <text x="162" y="70" fill="#69499b" font-size="18">≤</text>
+  <text x="358" y="70" fill="#235392" font-size="18">&lt;</text>
+  <path d="M64 71V92Q64 102 74 102H446Q456 102 456 92V78" stroke="#116252" stroke-width="2.6"/>
+  <polygon points="456,70 451,80 461,80" fill="#116252" stroke="#116252"/>
+  <text x="260" y="126" fill="#116252" font-size="18">BA &lt; BD</text>
+</svg>

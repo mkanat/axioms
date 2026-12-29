@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="348" viewBox="0 0 520 348"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Choosing a test for balanced questions</title>
+  <desc id="desc">Test whether the graph captures all decisions, then look at the form of the new question.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; font-size: 16px; }
+    path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <rect width="520" height="348" fill="white"/>
+  <rect x="8" y="9" width="228" height="54" rx="16" fill="#eff5fc" stroke="#235392" stroke-width="1.6"/>
+  <text x="122" y="32" fill="#235392">Does the graph express</text>
+  <text x="122" y="52" fill="#235392">every decision?</text>
+  <rect x="298" y="9" width="214" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="405" y="42" fill="#116252">Linear Feasibility</text>
+  <path d="M237 36h56m-7 -5l7 5 -7 5" stroke="#116252"/>
+  <text x="266" y="29" fill="#116252">No</text>
+  <path d="M122 64v32m-5 -7l5 7 5 -7" stroke="#465872"/>
+  <text x="145" y="87" fill="#465872">Yes</text>
+  <rect x="8" y="101" width="228" height="54" rx="16" fill="#eff5fc" stroke="#235392" stroke-width="1.6"/>
+  <text x="122" y="124" fill="#235392">Are we comparing two</text>
+  <text x="122" y="144" fill="#235392">individual distances?</text>
+  <rect x="298" y="101" width="214" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="405" y="124" fill="#116252">Graph Search or</text>
+  <text x="405" y="144" fill="#116252">Transitive Closure</text>
+  <path d="M237 128h56m-7 -5l7 5 -7 5" stroke="#116252"/>
+  <text x="266" y="121" fill="#116252">Yes</text>
+  <path d="M122 156v32m-5 -7l5 7 5 -7" stroke="#465872"/>
+  <text x="145" y="179" fill="#465872">No</text>
+  <rect x="8" y="193" width="228" height="54" rx="16" fill="#eff5fc" stroke="#235392" stroke-width="1.6"/>
+  <text x="122" y="216" fill="#235392">Is a pair comparing two</text>
+  <text x="122" y="236" fill="#235392">other individual Entities?</text>
+  <rect x="298" y="193" width="214" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="405" y="226" fill="#116252">Two-Member Matching</text>
+  <path d="M237 220h56m-7 -5l7 5 -7 5" stroke="#116252"/>
+  <text x="266" y="213" fill="#116252">Yes</text>
+  <path d="M122 248v32m-5 -7l5 7 5 -7" stroke="#465872"/>
+  <text x="145" y="271" fill="#465872">No</text>
+  <rect x="8" y="285" width="228" height="54" rx="6" fill="#edf8f5" stroke="#116252" stroke-width="1.6"/>
+  <text x="122" y="308" fill="#116252">Weighted Matching or</text>
+  <text x="122" y="328" fill="#116252">Ordering and Cuts</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="128" viewBox="0 0 520 128"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Two decisions about cat</title>
+  <desc id="desc">Each symbol names an unknown squared distance. Both comparisons use the same squared distance from cat to lion.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; fill: #465872; font-size: 16px; }
+    .symbol { font-size: 23px; font-style: italic; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  </style>
+  <rect width="520" height="128" fill="white"/>
+  <path d="M80 44V35H248V44 M272 44V35H440V44" stroke="#8596aa"/>
+  <text x="164" y="24">First row</text>
+  <text x="356" y="24">Second row</text>
+  <rect x="41" y="52" width="78" height="39" rx="8" stroke="#235392" stroke-width="1.6" fill="#eef4fb"/>
+  <rect x="221" y="52" width="78" height="39" rx="8" stroke="#69499b" stroke-width="1.6" fill="#f6f1fa"/>
+  <rect x="401" y="52" width="78" height="39" rx="8" stroke="#116252" stroke-width="1.6" fill="#eef8f5"/>
+  <text x="80" y="79" class="symbol" style="fill:#235392">K²</text>
+  <text x="260" y="79" class="symbol" style="fill:#69499b">L²</text>
+  <text x="440" y="79" class="symbol" style="fill:#116252">D²</text>
+  <path d="M176 64L161 72L176 80 M356 64L341 72L356 80" stroke="#465872"/>
+  <text x="80" y="115">cat to kitten</text>
+  <text x="260" y="115">cat to lion</text>
+  <text x="440" y="115">cat to dog</text>
+</svg>

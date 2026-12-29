@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Trying the other direction</title>
+  <desc id="desc">Only the lower arrow points left. It pairs CD squared with BD squared and leaves AC squared unmatched.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="180" fill="white"/>
+  <rect x="40" y="19" width="80" height="38" rx="9" fill="#edf4fc" stroke="#235392" stroke-width="1.8"/>
+  <text x="80" y="44" font-size="18" fill="#235392">AB²</text>
+  <rect x="40" y="123" width="80" height="38" rx="9" fill="#edf4fc" stroke="#235392" stroke-width="1.8"/>
+  <text x="80" y="148" font-size="18" fill="#235392">BD²</text>
+  <rect x="400" y="19" width="80" height="38" rx="9" fill="#ebf8f4" stroke="#116252" stroke-width="1.8"/>
+  <text x="440" y="44" font-size="18" fill="#116252">AC²</text>
+  <rect x="400" y="123" width="80" height="38" rx="9" fill="#ebf8f4" stroke="#116252" stroke-width="1.8"/>
+  <text x="440" y="148" font-size="18" fill="#116252">CD²</text>
+  <path d="M124 38L386.0 38.0" stroke="#73849a" stroke-width="1.8"/>
+  <polygon points="396,38 386.0,43.0 386.0,33.0" fill="#73849a"/>
+  <path d="M396 142L138.0 142.0" stroke="#116252" stroke-width="4.4"/>
+  <polygon points="124,142 138.0,134.0 138.0,150.0" fill="#116252"/>
+</svg>

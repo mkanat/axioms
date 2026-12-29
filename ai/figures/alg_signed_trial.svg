@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="142" viewBox="0 0 520 142"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Trying a shorter c than d</title>
+  <desc id="desc">Both parts of the upper strip are shorter than the parts directly below them. Its right end falls short of the lower strip’s end.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+  </style>
+  <rect width="520" height="142" fill="white"/>
+  <text x="44" y="47" fill="#235392" font-size="18">B</text>
+  <rect x="75" y="24" width="135" height="34" stroke="#235392" stroke-width="2" fill="#eaf2fc"/>
+  <text x="142" y="47" fill="#235392" font-size="18" font-style="italic">a</text>
+  <rect x="210" y="24" width="118" height="34" stroke="#235392" stroke-width="2" fill="#235392"/>
+  <text x="269" y="47" fill="white" font-size="18" font-style="italic">c</text>
+  <text x="44" y="107" fill="#116252" font-size="18">C</text>
+  <rect x="75" y="84" width="230" height="34" stroke="#116252" stroke-width="2" fill="#e8f5f0"/>
+  <text x="190" y="107" fill="#116252" font-size="18" font-style="italic">b</text>
+  <rect x="305" y="84" width="170" height="34" stroke="#116252" stroke-width="2" fill="#116252"/>
+  <text x="390" y="107" fill="white" font-size="18" font-style="italic">d</text>
+  <path d="M210 59V83 M305 59V83" stroke="#465872" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M475 18V83 M328 59V83" stroke="#465872" stroke-width="1.8"/>
+</svg>

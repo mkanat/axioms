@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="204" viewBox="0 0 520 204"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A path in both directions</title>
+  <desc id="desc">The upper path runs from t of A through minus t of B and t of C to minus t of A. Every arrow can be followed in either direction.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+  </style>
+  <rect width="520" height="204" fill="white"/>
+  <g transform="translate(55 102) rotate(-31.3452)" fill="#235392">
+    <path d="M41 0H87.80" fill="none" stroke="#235392" stroke-width="4"/>
+    <path d="M35 0l11 -6v12Z"/>
+    <path d="M93.80 0l-11 -6v12Z"/>
+  </g>
+  <g transform="translate(355 169) rotate(-31.3452)" fill="#465872">
+    <path d="M41 0H87.80" fill="none" stroke="#465872" stroke-width="2.3"/>
+    <path d="M35 0l11 -6v12Z"/>
+    <path d="M93.80 0l-11 -6v12Z"/>
+  </g>
+  <g transform="translate(355 35) rotate(180.0000)" fill="#235392">
+    <path d="M41 0H149.00" fill="none" stroke="#235392" stroke-width="4"/>
+    <path d="M35 0l11 -6v12Z"/>
+    <path d="M155.00 0l-11 -6v12Z"/>
+  </g>
+  <g transform="translate(355 169) rotate(180.0000)" fill="#465872">
+    <path d="M41 0H149.00" fill="none" stroke="#465872" stroke-width="2.3"/>
+    <path d="M35 0l11 -6v12Z"/>
+    <path d="M155.00 0l-11 -6v12Z"/>
+  </g>
+  <g transform="translate(355 35) rotate(31.3452)" fill="#235392">
+    <path d="M41 0H87.80" fill="none" stroke="#235392" stroke-width="4"/>
+    <path d="M35 0l11 -6v12Z"/>
+    <path d="M93.80 0l-11 -6v12Z"/>
+  </g>
+  <g transform="translate(55 102) rotate(31.3452)" fill="#465872">
+    <path d="M41 0H87.80" fill="none" stroke="#465872" stroke-width="2.3"/>
+    <path d="M35 0l11 -6v12Z"/>
+    <path d="M93.80 0l-11 -6v12Z"/>
+  </g>
+  <circle cx="55" cy="102" r="30" fill="none" stroke="#235392" stroke-width="2"/>
+  <circle cx="55" cy="102" r="25" fill="#edf4fc" stroke="#235392" stroke-width="2.2"/>
+  <text x="50" y="107" fill="#235392" font-size="19" font-style="italic">t</text>
+  <text x="59" y="112" fill="#235392" font-size="14">A</text>
+  <circle cx="165" cy="35" r="25" fill="#fdf3ec" stroke="#a2420d" stroke-width="2.2"/>
+  <text x="155" y="40" fill="#a2420d" font-size="18">−</text>
+  <text x="166" y="40" fill="#a2420d" font-size="19" font-style="italic">t</text>
+  <text x="175" y="45" fill="#a2420d" font-size="14">B</text>
+  <circle cx="355" cy="35" r="25" fill="#eaf6f3" stroke="#116252" stroke-width="2.2"/>
+  <text x="350" y="40" fill="#116252" font-size="19" font-style="italic">t</text>
+  <text x="359" y="45" fill="#116252" font-size="14">C</text>
+  <circle cx="465" cy="102" r="30" fill="none" stroke="#235392" stroke-width="2"/>
+  <circle cx="465" cy="102" r="25" fill="#edf4fc" stroke="#235392" stroke-width="2.2"/>
+  <text x="455" y="107" fill="#235392" font-size="18">−</text>
+  <text x="466" y="107" fill="#235392" font-size="19" font-style="italic">t</text>
+  <text x="475" y="112" fill="#235392" font-size="14">A</text>
+  <circle cx="355" cy="169" r="25" fill="#fdf3ec" stroke="#a2420d" stroke-width="2.2"/>
+  <text x="350" y="174" fill="#a2420d" font-size="19" font-style="italic">t</text>
+  <text x="359" y="179" fill="#a2420d" font-size="14">B</text>
+  <circle cx="165" cy="169" r="25" fill="#eaf6f3" stroke="#116252" stroke-width="2.2"/>
+  <text x="155" y="174" fill="#116252" font-size="18">−</text>
+  <text x="166" y="174" fill="#116252" font-size="19" font-style="italic">t</text>
+  <text x="175" y="179" fill="#116252" font-size="14">C</text>
+</svg>

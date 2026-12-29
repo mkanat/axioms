@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The tie at A</title>
+  <desc id="desc">The segments from A to B and M are highlighted with matching marks. The earlier ties at D and N are shown faintly.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="300" fill="white"/>
+  <path d="M40 125L292 125" stroke="#8799b1" stroke-width="2"/>
+  <path d="M380 197L468 269" stroke="#8799b1" stroke-width="2"/>
+  <path d="M166 125L380 53" stroke="#c8d2df" stroke-width="2"/>
+  <path d="M166 125L380 197" stroke="#c8d2df" stroke-width="2"/>
+  <path d="M40 125L380 53" stroke="#c8d2df" stroke-width="2"/>
+  <path d="M40 125L380 197" stroke="#c8d2df" stroke-width="2"/>
+  <path d="M292 125L380 53" stroke="#235392" stroke-width="3.2"/>
+  <path d="M332.2 84.36l7.6 9.29" stroke="#235392" stroke-width="2.4"/>
+  <path d="M292 125L380 197" stroke="#235392" stroke-width="3.2"/>
+  <path d="M339.8 156.36l-7.6 9.29" stroke="#235392" stroke-width="2.4"/>
+  <circle cx="40" cy="125" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="24" y="131" fill="#465872" font-size="18">D</text>
+  <circle cx="166" cy="125" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="182" y="113" fill="#69499b" font-size="18">N</text>
+  <circle cx="292" cy="125" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="285" y="110" fill="#235392" font-size="18">A</text>
+  <circle cx="380" cy="53" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="383" y="37" fill="#a2420d" font-size="18">B</text>
+  <circle cx="380" cy="197" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="404" y="203" fill="#69499b" font-size="18">M</text>
+  <circle cx="468" cy="269" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="486" y="276" fill="#116252" font-size="18">C</text>
+</svg>

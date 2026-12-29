@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="304" viewBox="0 0 520 304"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Restore T after using Agreement</title>
+  <desc id="desc">T connects to B, C and the midpoint of D and E. The three new midpoints form a triangle. Its short side runs from ((D,E),T) to (C,T).</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="304" fill="white"/>
+  <g transform="translate(0 -43)">
+    <path d="M252 322L104 168" stroke="#95a5ba" stroke-width="1.7" stroke-dasharray="5 5"/>
+    <path d="M252 322L416 168" stroke="#95a5ba" stroke-width="1.7" stroke-dasharray="5 5"/>
+    <path d="M252 322L413 95" stroke="#95a5ba" stroke-width="1.7" stroke-dasharray="5 5"/>
+    <path d="M372 124L454 66" stroke="#69499b" stroke-width="2.5"/>
+    <path d="M178 245L332.5 208.5" stroke="#235392" stroke-width="3.2"/>
+    <path d="M332.5 208.5L334 245" stroke="#116252" stroke-width="3.2"/>
+    <circle cx="104" cy="168" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+    <text x="84" y="173" fill="#235392" font-size="18">B</text>
+    <circle cx="416" cy="168" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+    <text x="436" y="173" fill="#116252" font-size="18">C</text>
+    <circle cx="372" cy="124" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+    <text x="350" y="122" fill="#a2420d" font-size="18">D</text>
+    <circle cx="454" cy="66" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+    <text x="474" y="71" fill="#a2420d" font-size="18">E</text>
+    <circle cx="252" cy="322" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+    <text x="274" y="328" fill="#465872" font-size="18">T</text>
+    <circle cx="413" cy="95" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+    <text x="448" y="115" fill="#69499b" font-size="16">(D,E)</text>
+    <circle cx="178" cy="245" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+    <text x="136" y="250" fill="#69499b" font-size="16">(B,T)</text>
+    <circle cx="334" cy="245" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+    <text x="376" y="250" fill="#69499b" font-size="16">(C,T)</text>
+    <circle cx="332.5" cy="208.5" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+    <text x="275.5" y="199.5" fill="#69499b" font-size="16">((D,E),T)</text>
+  </g>
+</svg>

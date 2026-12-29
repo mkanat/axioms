@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="86" viewBox="0 0 520 86"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Cancel T</title>
+  <desc id="desc">With T removed we are comparing the distance from A to B, four, with the distance from A to C, six.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="86" fill="white"/>
+  <path d="M60 42H220" stroke="#235392" stroke-width="3.2"/>
+  <path d="M220 42H460" stroke="#116252" stroke-width="3.2"/>
+  <circle cx="60" cy="42" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="60" y="70" fill="#235392" font-size="18">B</text>
+  <circle cx="220" cy="42" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="220" y="70" fill="#a2420d" font-size="18">A</text>
+  <circle cx="460" cy="42" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="460" y="70" fill="#116252" font-size="18">C</text>
+  <text x="140" y="29" fill="#235392" font-size="17">4</text>
+  <text x="340" y="29" fill="#116252" font-size="17">6</text>
+</svg>

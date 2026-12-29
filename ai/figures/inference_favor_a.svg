@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="148" viewBox="0 0 520 148"
+     role="img" aria-labelledby="title desc">
+  <title id="title">B favors A</title>
+  <desc id="desc">B at minus three is three units from A and nine from C. The ring for (A,C) stays at three.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="148" fill="white"/>
+  <rect x="20" y="66" width="480" height="43" rx="4" fill="#f4f7fb" stroke="#c8d2df"/>
+  <path d="M20 66H500" stroke="#60728b" stroke-width="1.7"/>
+  <path d="M68 66v6 M116 66v6 M164 66v6 M212 66v6 M260 66v6 M308 66v6 M356 66v6 M404 66v6 M452 66v6" stroke="#95a5ba" stroke-width="1.2"/>
+  <path d="M44 66v12 M92 66v12 M140 66v12 M188 66v12 M236 66v12 M284 66v12 M332 66v12 M380 66v12 M428 66v12 M476 66v12" stroke="#60728b" stroke-width="1.5"/>
+  <text x="44" y="99" fill="#465872" font-size="15">−3</text>
+  <text x="92" y="99" fill="#465872" font-size="15">−2</text>
+  <text x="140" y="99" fill="#465872" font-size="15">−1</text>
+  <text x="188" y="99" fill="#465872" font-size="15">0</text>
+  <text x="236" y="99" fill="#465872" font-size="15">1</text>
+  <text x="284" y="99" fill="#465872" font-size="15">2</text>
+  <text x="332" y="99" fill="#465872" font-size="15">3</text>
+  <text x="380" y="99" fill="#465872" font-size="15">4</text>
+  <text x="428" y="99" fill="#465872" font-size="15">5</text>
+  <text x="476" y="99" fill="#465872" font-size="15">6</text>
+  <path d="M44 12v10m0 -5H86M146 17H188m0 -5v10" stroke="#235392" stroke-width="1.6"/>
+  <text x="116" y="22" fill="#235392" font-size="15">AB = 3</text>
+  <path d="M44 125v10m0 -5H230M290 130H476m0 -5v10" stroke="#116252" stroke-width="1.6"/>
+  <text x="260" y="135" fill="#116252" font-size="15">BC = 9</text>
+  <path d="M44 66H188" stroke="#235392" stroke-width="3.5"/>
+  <circle cx="188" cy="66" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="188" y="52" fill="#235392" font-size="18">A</text>
+  <circle cx="476" cy="66" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="476" y="52" fill="#116252" font-size="18">C</text>
+  <circle cx="332" cy="66" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="332" y="51" fill="#69499b" font-size="16">(A,C)</text>
+  <circle cx="44" cy="66" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="44" y="52" fill="#a2420d" font-size="18">B</text>
+</svg>

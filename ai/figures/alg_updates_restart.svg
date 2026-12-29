@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="122" viewBox="0 0 520 122"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Two attempts share a single time limit</title>
+  <desc id="desc">The first drawing test uses 40 milliseconds in the order A, B, C, D. A second test uses 40 more in the order C, D, A, B. Together they leave 170 milliseconds of the original 250.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="122" fill="white"/>
+  <rect x="25" y="41" width="470" height="35" fill="#f4f7fb" stroke="#60728b" stroke-width="1.5"/>
+  <rect x="25" y="41" width="75.2" height="35" fill="#235392"/>
+  <rect x="100.2" y="41" width="75.2" height="35" fill="#116252"/>
+  <path d="M100.2 41V76" stroke="white" stroke-width="1.8"/>
+  <text x="62.6" y="64" fill="white" font-size="16">40 ms</text>
+  <text x="137.8" y="64" fill="white" font-size="16">40 ms</text>
+  <text x="335" y="64" fill="#465872" font-size="16">170 ms left</text>
+  <path d="M62.6 41V32" stroke="#235392" stroke-width="1.8"/>
+  <text x="62.6" y="24" fill="#235392" font-size="17">A, B, C, D</text>
+  <path d="M137.8 76V86" stroke="#116252" stroke-width="1.8"/>
+  <text x="137.8" y="106" fill="#116252" font-size="17">C, D, A, B</text>
+  <path d="M495 31V86" stroke="#465872" stroke-width="1.8"/>
+  <text x="465" y="106" fill="#465872" font-size="16">250 ms</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="119" viewBox="0 0 520 119"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The tie at the midpoint</title>
+  <desc id="desc">A and C are six units apart. B is on the ring, three units from either end.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="119" fill="white"/>
+  <path d="M104 42L260 42" stroke="#235392" stroke-width="3.2"/>
+  <text x="182" y="29" fill="#235392" font-size="16">AB = 3</text>
+  <path d="M260 42L416 42" stroke="#116252" stroke-width="3.2"/>
+  <text x="338" y="29" fill="#116252" font-size="16">BC = 3</text>
+  <circle cx="104" cy="42" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="88" y="48" fill="#235392" font-size="18">A</text>
+  <circle cx="416" cy="42" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="432" y="48" fill="#116252" font-size="18">C</text>
+  <circle cx="260" cy="42" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="260" y="71" fill="#69499b" font-size="16">(A,C)</text>
+  <circle cx="260" cy="42" r="5.2" fill="#a2420d" stroke="#a2420d" stroke-width="0"/>
+  <text x="260" y="28" fill="#a2420d" font-size="18">B</text>
+  <path d="M104 87v10m0 -5H222M298 92H416m0 -5v10" stroke="#465872" stroke-width="1.6"/>
+  <text x="260" y="98" fill="#465872" font-size="16">AC = 6</text>
+</svg>

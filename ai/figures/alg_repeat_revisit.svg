@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="138" viewBox="0 0 520 138"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Revisiting a triangle after Reverse Agreement</title>
+  <desc id="desc">The steps run from checking triangles to following arrows to combining answers. An arrow returns from the last step to the first when a new tie enables a triangle test.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="138" fill="white"/>
+  <rect x="13" y="60" width="144" height="62" fill="#eff5fc" rx="10" stroke="#235392" stroke-width="2.2"/>
+  <rect x="188" y="60" width="144" height="62" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <rect x="363" y="60" width="144" height="62" fill="#edf8f4" rx="10" stroke="#116252" stroke-width="2.2"/>
+  <text x="85" y="87" fill="#235392" font-size="17">Check</text>
+  <text x="85" y="108" fill="#235392" font-size="17">triangles</text>
+  <text x="260" y="87" fill="#465872" font-size="17">Follow</text>
+  <text x="260" y="108" fill="#465872" font-size="17">arrows</text>
+  <text x="435" y="87" fill="#116252" font-size="17">Combine</text>
+  <text x="435" y="108" fill="#116252" font-size="17">answers</text>
+  <path d="M162 91H175" stroke="#465872" stroke-width="2.6"/>
+  <polygon points="183,91 173,86 173,96" fill="#465872" stroke="#465872"/>
+  <path d="M337 91H350" stroke="#465872" stroke-width="2.6"/>
+  <polygon points="358,91 348,86 348,96" fill="#465872" stroke="#465872"/>
+  <path d="M435 54V42Q435 34 427 34H93Q85 34 85 42V47" stroke="#69499b" stroke-width="2.6"/>
+  <polygon points="85,55 80,45 90,45" fill="#69499b" stroke="#69499b"/>
+  <text x="260" y="23" fill="#69499b" font-size="16">A ties B and M. Check ABC again.</text>
+</svg>

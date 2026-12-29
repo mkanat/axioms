@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="248" viewBox="0 0 520 248"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Three midpoints with a common endpoint</title>
+  <desc id="desc">A, B and C each connect to T by a dashed line. The three midpoints on those lines form a shorter segment with lengths two and three.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="248" fill="white"/>
+  <path d="M60 208L260 32" stroke="#95a5ba" stroke-width="1.7" stroke-dasharray="5 5"/>
+  <path d="M220 208L260 32" stroke="#95a5ba" stroke-width="1.7" stroke-dasharray="5 5"/>
+  <path d="M460 208L260 32" stroke="#95a5ba" stroke-width="1.7" stroke-dasharray="5 5"/>
+  <path d="M60 208H460" stroke="#95a5ba" stroke-width="1.7"/>
+  <circle cx="60" cy="208" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="60" y="234" fill="#235392" font-size="18">B</text>
+  <circle cx="220" cy="208" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="220" y="234" fill="#a2420d" font-size="18">A</text>
+  <circle cx="460" cy="208" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="460" y="234" fill="#116252" font-size="18">C</text>
+  <circle cx="260" cy="32" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="260" y="18" fill="#465872" font-size="18">T</text>
+  <path d="M160 120H240" stroke="#235392" stroke-width="3.2"/>
+  <path d="M240 120H360" stroke="#116252" stroke-width="3.2"/>
+  <circle cx="160" cy="120" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <circle cx="240" cy="120" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <circle cx="360" cy="120" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="115" y="124" fill="#69499b" font-size="16">(B,T)</text>
+  <text x="264" y="152" fill="#69499b" font-size="16">(A,T)</text>
+  <text x="405" y="124" fill="#69499b" font-size="16">(C,T)</text>
+  <text x="200" y="109" fill="#235392" font-size="17">2</text>
+  <text x="300" y="109" fill="#116252" font-size="17">3</text>
+</svg>

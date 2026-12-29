@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="185" viewBox="0 0 520 185"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The running total has both signs</title>
+  <desc id="desc">From zero the total falls to minus one at AC, returns to zero at BD, rises to one at AB and returns to zero at CD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="185" fill="white"/>
+  <path d="M48 24H496" stroke="#c8d2df" stroke-width="1.2"/>
+  <text x="24" y="30" fill="#465872" font-size="17">+1</text>
+  <path d="M48 83H496" stroke="#95a5ba" stroke-width="1.6"/>
+  <text x="24" y="89" fill="#465872" font-size="17">0</text>
+  <path d="M48 142H496" stroke="#c8d2df" stroke-width="1.2"/>
+  <text x="24" y="148" fill="#465872" font-size="17">−1</text>
+  <path d="M72 24V149" stroke="#c8d2df" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <text x="72" y="173" fill="#465872" font-size="17">Start</text>
+  <path d="M172 24V149" stroke="#c8d2df" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <text x="172" y="173" fill="#116252" font-size="17">AC</text>
+  <path d="M272 24V149" stroke="#c8d2df" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <text x="272" y="173" fill="#235392" font-size="17">BD</text>
+  <path d="M372 24V149" stroke="#c8d2df" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <text x="372" y="173" fill="#235392" font-size="17">AB</text>
+  <path d="M472 24V149" stroke="#c8d2df" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <text x="472" y="173" fill="#116252" font-size="17">CD</text>
+  <path d="M72 83L172 142L272 83L372 24L472 83" stroke="#69499b" stroke-width="3.2"/>
+  <circle cx="72" cy="83" r="6.5" stroke="white" stroke-width="1.8" fill="#69499b"/>
+  <circle cx="172" cy="142" r="6.5" stroke="white" stroke-width="1.8" fill="#69499b"/>
+  <circle cx="272" cy="83" r="6.5" stroke="white" stroke-width="1.8" fill="#69499b"/>
+  <circle cx="372" cy="24" r="6.5" stroke="white" stroke-width="1.8" fill="#69499b"/>
+  <circle cx="472" cy="83" r="6.5" stroke="white" stroke-width="1.8" fill="#69499b"/>
+</svg>

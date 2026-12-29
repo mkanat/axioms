@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The triangle ABC</title>
+  <desc id="desc">A circle centered at A passes through B and M. The shaded region closer to C begins just beyond the tangent at M.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="300" fill="white"/>
+  <polygon points="500,50.333 500,290 303.909,290" fill="#fbeedc"/>
+  <path d="M500 50.333L303.909 290" stroke="#a2420d" stroke-width="2"/>
+  <circle cx="292" cy="125" r="113.701" fill="none" stroke="#60728b" stroke-width="2.4" stroke-dasharray="7 6"/>
+  <path d="M292 125L380 53" stroke="#235392" stroke-width="3.2"/>
+  <path d="M332.2 84.36l7.6 9.29" stroke="#235392" stroke-width="2.4"/>
+  <path d="M292 125L380 197" stroke="#235392" stroke-width="3.2"/>
+  <path d="M339.8 156.36l-7.6 9.29" stroke="#235392" stroke-width="2.4"/>
+  <path d="M380 197L468 269" stroke="#235392" stroke-width="3.2"/>
+  <path d="M427.8 228.36l-7.6 9.29" stroke="#235392" stroke-width="2.4"/>
+  <path d="M380 53L468 269" stroke="#116252" stroke-width="3.2"/>
+  <circle cx="292" cy="125" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="285" y="110" fill="#235392" font-size="18">A</text>
+  <circle cx="380" cy="53" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="383" y="37" fill="#a2420d" font-size="18">B</text>
+  <circle cx="380" cy="197" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="404" y="203" fill="#69499b" font-size="18">M</text>
+  <circle cx="468" cy="269" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="486" y="276" fill="#116252" font-size="18">C</text>
+  <text x="91" y="132" fill="#465872" font-size="17">BA = AM</text>
+  <path d="M135 127L177 144" stroke="#465872" stroke-width="1.5"/>
+  <text x="462" y="182" fill="#a2420d" font-size="15">Closer</text>
+  <text x="462" y="201" fill="#a2420d" font-size="15">to C</text>
+</svg>

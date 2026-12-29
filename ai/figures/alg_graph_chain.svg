@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="62" viewBox="0 0 520 62"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The last preference completes the chain</title>
+  <desc id="desc">AB points to BD. BD and CD point to each other. CD points to AC.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="62" fill="white"/>
+  <rect x="15" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="50" y="37" fill="#465872" font-size="18">AB</text>
+  <rect x="155" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="190" y="37" fill="#465872" font-size="18">BD</text>
+  <rect x="295" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="330" y="37" fill="#465872" font-size="18">CD</text>
+  <rect x="435" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="470" y="37" fill="#465872" font-size="18">AC</text>
+  <path d="M90 31L146 31" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M150 31L140 26L140 36Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+  <path d="M230 26L286 26" fill="none" stroke="#69499b" stroke-width="2.6"/>
+  <path d="M290 26L280 21L280 31Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M290 36L234 36" fill="none" stroke="#69499b" stroke-width="2.6"/>
+  <path d="M230 36L240 41L240 31Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M370 31L426 31" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M430 31L420 26L420 36Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+</svg>

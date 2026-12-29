@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="184" viewBox="0 0 520 184"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Replace the distance to C</title>
+  <desc id="desc">The segment from C to the same ring splits triangle ACD. The three sides are AC, CD and AD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="520" height="184" fill="white"/>
+  <g transform="translate(0 -94)">
+  <path d="M64 138H456" stroke="#8799ae" stroke-width="2.3"/>
+  <path d="M158 132l6 12M356 132l6 12" stroke="#465872" stroke-width="2"/>
+  <path d="M64 138L359 233L456 138" stroke="#116252" stroke-width="3.2"/>
+  <text x="205" y="208" fill="#116252" font-size="17" transform="rotate(17.85 205 208)">AC</text>
+  <text x="423" y="206" fill="#116252" font-size="17" transform="rotate(-44.4 423 206)">CD</text>
+  <path d="M359 233L260 138" stroke="#69499b" stroke-width="2.8" stroke-dasharray="5 5"/>
+  <circle cx="260" cy="138" r="9" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="260" y="119" fill="#69499b" font-size="17">(A,D)</text>
+  <circle cx="64" cy="138" r="6.4" fill="#235392" stroke="white" stroke-width="1.5"/>
+  <text x="43" y="144" fill="#235392" font-size="18">A</text>
+  <circle cx="456" cy="138" r="6.4" fill="#465872" stroke="white" stroke-width="1.5"/>
+  <text x="478" y="144" fill="#465872" font-size="18">D</text>
+  <circle cx="359" cy="233" r="6.4" fill="#116252" stroke="white" stroke-width="1.5"/>
+  <text x="359" y="261" fill="#116252" font-size="18">C</text>
+  </g>
+</svg>

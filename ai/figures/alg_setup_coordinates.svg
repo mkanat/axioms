@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="244" viewBox="0 0 520 244"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Coordinates of the three Entities</title>
+  <desc id="desc">B is shown above the ruler. Its horizontal coordinate is x and its vertical coordinate is y.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="520" height="244" fill="white"/>
+  <path d="M62 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M128 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M194 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M260 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M326 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M392 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M458 23V202" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M25 136H491" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M25 70H491" stroke="#e1e8ef" stroke-width="1.1"/>
+  <path d="M22 202H495m-7 -5l7 5 -7 5M62 219V17m-5 7l5 -7 5 7" stroke="#465872" stroke-width="1.8"/>
+  <path d="M128 202v6 M194 202v6 M260 202v6 M326 202v6 M392 202v6 M55 136h7 M55 70h7" stroke="#465872" stroke-width="1.6"/>
+  <path d="M172 202V37.37" stroke="#a2420d" stroke-width="2.3" stroke-dasharray="5 5"/>
+  <path d="M62 37.37H172" stroke="#a2420d" stroke-width="2.3" stroke-dasharray="5 5"/>
+  <text x="42" y="43" fill="#a2420d" font-size="18">y</text>
+  <text x="172" y="226" fill="#a2420d" font-size="18">x</text>
+  <circle cx="62" cy="202" r="6.5" fill="#235392" stroke="white" stroke-width="1.5"/>
+  <text x="62" y="232" fill="#235392" font-size="17">A (0, 0)</text>
+  <circle cx="458" cy="202" r="6.5" fill="#116252" stroke="white" stroke-width="1.5"/>
+  <text x="458" y="232" fill="#116252" font-size="17">C (6, 0)</text>
+  <circle cx="172" cy="37.37" r="6.5" fill="#a2420d" stroke="white" stroke-width="1.5"/>
+  <text x="180" y="22" fill="#a2420d" font-size="17">B (x, y)</text>
+</svg>

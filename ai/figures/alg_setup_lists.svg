@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="276" viewBox="0 0 520 276"
+     role="img" aria-labelledby="title desc">
+  <title id="title">After cancellation</title>
+  <desc id="desc">The upper two sides meet at B. The lower two sides meet at C. The common segment AD has been removed.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="520" height="276" fill="white"/>
+  <path d="M64 138L153 43L456 138" stroke="#235392" stroke-width="3.2"/>
+  <path d="M64 138L359 233L456 138" stroke="#116252" stroke-width="3.2"/>
+  <text x="94" y="80" fill="#235392" font-size="17" transform="rotate(-46.87 94 80)">AB</text>
+  <text x="312" y="78" fill="#235392" font-size="17" transform="rotate(17.408 312 78)">BD</text>
+  <text x="205" y="208" fill="#116252" font-size="17" transform="rotate(17.85 205 208)">AC</text>
+  <text x="423" y="206" fill="#116252" font-size="17" transform="rotate(-44.4 423 206)">CD</text>
+  <circle cx="64" cy="138" r="6.4" fill="#235392" stroke="white" stroke-width="1.5"/>
+  <text x="43" y="144" fill="#235392" font-size="18">A</text>
+  <circle cx="456" cy="138" r="6.4" fill="#465872" stroke="white" stroke-width="1.5"/>
+  <text x="478" y="144" fill="#465872" font-size="18">D</text>
+  <circle cx="153" cy="43" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.5"/>
+  <text x="153" y="28" fill="#a2420d" font-size="18">B</text>
+  <circle cx="359" cy="233" r="6.4" fill="#116252" stroke="white" stroke-width="1.5"/>
+  <text x="359" y="261" fill="#116252" font-size="18">C</text>
+</svg>

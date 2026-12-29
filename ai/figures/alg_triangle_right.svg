@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="234" viewBox="0 0 520 234"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A ties B and the midpoint</title>
+  <desc id="desc">B lies three units directly above A. C is six units to the right of A. The squared distance from B to C is 45.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="234" fill="white"/>
+  <path d="M104 192H260" stroke="#69499b" stroke-width="3.2"/>
+  <path d="M260 192H416" stroke="#465872" stroke-width="2.3"/>
+  <path d="M182 187v10" stroke="#69499b" stroke-width="2"/>
+  <text x="182" y="216" fill="#69499b" font-size="16">3</text>
+  <path d="M338 187v10" stroke="#465872" stroke-width="2"/>
+  <text x="338" y="216" fill="#465872" font-size="16">3</text>
+  <path d="M104 174h18v18" stroke="#465872" stroke-width="1.8"/>
+  <path d="M104 192L104 36" stroke="#235392" stroke-width="3.2"/>
+  <text x="91" y="114" fill="#235392" font-size="16" transform="rotate(-90 91 114)">AB = 3</text>
+  <path d="M104 36L416 192" stroke="#116252" stroke-width="3.2"/>
+  <text x="265.814" y="102.372" fill="#116252" font-size="16" transform="rotate(26.5651 265.814 102.372)">BC² = 45</text>
+  <circle cx="104" cy="192" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="88" y="198" fill="#235392" font-size="18">A</text>
+  <circle cx="416" cy="192" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="432" y="198" fill="#116252" font-size="18">C</text>
+  <circle cx="260" cy="192" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="260" y="221" fill="#69499b" font-size="16">(A,C)</text>
+  <circle cx="104" cy="36" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="104" y="22" fill="#a2420d" font-size="18">B</text>
+</svg>

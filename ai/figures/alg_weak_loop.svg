@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="137" viewBox="0 0 520 137"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Closing the weak path</title>
+  <desc id="desc">A dashed arrow from BD back to BA closes the chain of weak comparisons.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="137" fill="white"/>
+  <rect x="29" y="21" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="64" y="46" fill="#465872" font-size="18">BA</text>
+  <rect x="225" y="21" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="260" y="46" fill="#465872" font-size="18">BC</text>
+  <rect x="421" y="21" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="456" y="46" fill="#465872" font-size="18">BD</text>
+  <path d="M104 40H220" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M220 40L210.00 45.00L210.00 35.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M300 40H416" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M416 40L406.00 45.00L406.00 35.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M456 65C456 145 64 145 64 65" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M64 65L69.00 75.00L59.00 75.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <text x="260" y="104" fill="#69499b" font-size="17">Try BD ≤ BA</text>
+</svg>

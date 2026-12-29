@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="293" viewBox="0 0 520 293"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Two distances between midpoints</title>
+  <desc id="desc">Dashed segments join A to C, B to C and A to D. Their midpoints form two segments with lengths half of AB and half of CD. AB is shorter than CD, and CD is shorter than AC.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="293" fill="white"/>
+  <path d="M52 40L468 228" fill="none" stroke="#60728b" stroke-width="1.7" stroke-dasharray="6 5"/>
+  <path d="M208 40L468 228" fill="none" stroke="#60728b" stroke-width="1.7" stroke-dasharray="6 5"/>
+  <path d="M52 40L228 272" fill="none" stroke="#60728b" stroke-width="1.7" stroke-dasharray="6 5"/>
+  <path d="M52 40L208 40" fill="none" stroke="#235392" stroke-width="3.4"/>
+  <path d="M468 228L228 272" fill="none" stroke="#116252" stroke-width="3.4"/>
+  <path d="M260 134L338 134" fill="none" stroke="#235392" stroke-width="3.4"/>
+  <path d="M260 134L140 156" fill="none" stroke="#116252" stroke-width="3.4"/>
+  <circle cx="52" cy="40" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="35" y="45" fill="#465872" font-size="18">A</text>
+  <circle cx="208" cy="40" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="225" y="45" fill="#465872" font-size="18">B</text>
+  <circle cx="468" cy="228" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="485" y="233" fill="#465872" font-size="18">C</text>
+  <circle cx="228" cy="272" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="211" y="277" fill="#465872" font-size="18">D</text>
+  <circle cx="260" cy="134" r="8" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="237" y="176" fill="#69499b" font-size="16">(A,C)</text>
+  <circle cx="338" cy="134" r="8" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="362" y="116" fill="#69499b" font-size="16">(B,C)</text>
+  <circle cx="140" cy="156" r="8" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="102" y="162" fill="#69499b" font-size="16">(A,D)</text>
+  <text x="130" y="27" fill="#235392" font-size="17">AB</text>
+  <text x="348" y="277" fill="#116252" font-size="17" transform="rotate(-10.39 348 277)">CD</text>
+  <text x="286" y="125" fill="#235392" font-size="16">AB / 2</text>
+  <text x="190" y="136" fill="#116252" font-size="16" transform="rotate(-10.39 201 133)">CD / 2</text>
+</svg>

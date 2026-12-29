@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Individual contributions to ((B,C),(D,E))</title>
+  <desc id="desc">The two pairs (B,C) and (D,E) each have half the share. Each leaf has one quarter.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="220" fill="white"/>
+  <path d="M260 27L140 98L80 180M140 98L200 180M260 27L380 98L320 180M380 98L440 180" stroke="#465872" stroke-width="2"/>
+  <rect x="179" y="9" width="162" height="36" rx="8" fill="#f8f5fc" stroke="#69499b" stroke-width="1.8"/>
+  <text x="260" y="33" fill="#69499b" font-size="17">((B,C),(D,E))</text>
+  <rect x="94" y="81" width="92" height="34" rx="8" fill="#f8f5fc" stroke="#69499b" stroke-width="1.8"/>
+  <text x="140" y="104" fill="#69499b" font-size="17">(B,C)</text>
+  <text x="160" y="67" fill="#465872" font-size="19">½</text>
+  <rect x="334" y="81" width="92" height="34" rx="8" fill="#f8f5fc" stroke="#69499b" stroke-width="1.8"/>
+  <text x="380" y="104" fill="#69499b" font-size="17">(D,E)</text>
+  <text x="360" y="67" fill="#465872" font-size="19">½</text>
+  <text x="85" y="148" fill="#465872" font-size="19">¼</text>
+  <rect x="60" y="160" width="40" height="40" rx="20" fill="white" stroke="#235392" stroke-width="1.8"/>
+  <text x="80" y="186" fill="#235392" font-size="18">B</text>
+  <text x="195" y="148" fill="#465872" font-size="19">¼</text>
+  <rect x="180" y="160" width="40" height="40" rx="20" fill="white" stroke="#116252" stroke-width="1.8"/>
+  <text x="200" y="186" fill="#116252" font-size="18">C</text>
+  <text x="325" y="148" fill="#465872" font-size="19">¼</text>
+  <rect x="300" y="160" width="40" height="40" rx="20" fill="white" stroke="#a2420d" stroke-width="1.8"/>
+  <text x="320" y="186" fill="#a2420d" font-size="18">D</text>
+  <text x="435" y="148" fill="#465872" font-size="19">¼</text>
+  <rect x="420" y="160" width="40" height="40" rx="20" fill="white" stroke="#465872" stroke-width="1.8"/>
+  <text x="440" y="186" fill="#465872" font-size="18">E</text>
+</svg>

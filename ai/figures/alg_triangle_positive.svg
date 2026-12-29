@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="110" viewBox="0 0 520 110"
+     role="img" aria-labelledby="title desc">
+  <title id="title">All three squares must be positive</title>
+  <desc id="desc">The interval from zero to one fifth has open endpoints.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="110" fill="white"/>
+  <path d="M25 70H486m-6 -5l6 5l-6 5" stroke="#465872" stroke-width="1.8"/>
+  <text x="502" y="75" fill="#465872" font-size="17">x</text>
+  <path d="M42 65v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="42" y="95" fill="#465872" font-size="16">0</text>
+  <path d="M462 65v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="462" y="95" fill="#465872" font-size="16">1/5</text>
+  <path d="M42 40V64" stroke="#95a5ba" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M462 40V64" stroke="#95a5ba" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M42 40H462" stroke="#235392" stroke-width="5"/>
+  <circle cx="42" cy="40" r="5.75" fill="white" stroke="#235392" stroke-width="2.6"/>
+  <circle cx="462" cy="40" r="5.75" fill="white" stroke="#235392" stroke-width="2.6"/>
+  <text x="252" y="25" fill="#235392" font-size="16">0 &lt; x &lt; 1/5</text>
+</svg>

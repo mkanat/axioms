@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Another destination for the first term</title>
+  <desc id="desc">A second dashed arrow leads from AB squared to CD squared by way of BC. BD squared still needs AC squared.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="180" fill="white"/>
+  <rect x="40" y="19" width="80" height="38" rx="9" fill="#edf4fc" stroke="#235392" stroke-width="1.8"/>
+  <text x="80" y="44" font-size="18" fill="#235392">AB²</text>
+  <rect x="40" y="123" width="80" height="38" rx="9" fill="#edf4fc" stroke="#235392" stroke-width="1.8"/>
+  <text x="80" y="148" font-size="18" fill="#235392">BD²</text>
+  <rect x="400" y="19" width="80" height="38" rx="9" fill="#ebf8f4" stroke="#116252" stroke-width="1.8"/>
+  <text x="440" y="44" font-size="18" fill="#116252">AC²</text>
+  <rect x="400" y="123" width="80" height="38" rx="9" fill="#ebf8f4" stroke="#116252" stroke-width="1.8"/>
+  <text x="440" y="148" font-size="18" fill="#116252">CD²</text>
+  <path d="M124 38L382.0 38.0" stroke="#116252" stroke-width="4.4"/>
+  <polygon points="396,38 382.0,46.0 382.0,30.0" fill="#116252"/>
+  <path d="M396 142L134.0 142.0" stroke="#73849a" stroke-width="1.8"/>
+  <polygon points="124,142 134.0,137.0 134.0,147.0" fill="#73849a"/>
+  <path d="M124 129L384.5 54.3" stroke="#a2420d" stroke-width="2.9" stroke-dasharray="7.7 7.7"/>
+  <polygon points="396,51 386.4,61.0 382.5,47.6" fill="#a2420d"/>
+  <g transform="translate(182 112.4) rotate(-16.00)">
+    <rect x="-31" y="-11" width="62" height="22" rx="5" fill="white"/>
+    <text x="0" y="5" font-size="15" fill="#a2420d">via AD</text>
+  </g>
+  <path d="M235 82.83L285 97.17" stroke="white" stroke-width="12.9"/>
+  <path d="M124 51L384.5 125.7" stroke="#a2420d" stroke-width="2.9" stroke-dasharray="7.7 7.7"/>
+  <polygon points="396,129 382.5,132.4 386.4,119.0" fill="#a2420d"/>
+  <g transform="translate(182 67.6) rotate(16.00)">
+    <rect x="-31" y="-11" width="62" height="22" rx="5" fill="white"/>
+    <text x="0" y="5" font-size="15" fill="#a2420d">via BC</text>
+  </g>
+</svg>

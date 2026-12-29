@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="68" viewBox="0 0 520 68"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Every length on the path ties</title>
+  <desc id="desc">Weak arrows go both ways between BA and BC, and between BC and BD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="68" fill="white"/>
+  <rect x="29" y="15" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="64" y="40" fill="#465872" font-size="18">BA</text>
+  <rect x="225" y="15" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="260" y="40" fill="#465872" font-size="18">BC</text>
+  <rect x="421" y="15" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="456" y="40" fill="#465872" font-size="18">BD</text>
+  <path d="M104 28H220" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M220 28L210.00 33.00L210.00 23.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M220 40H104" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M104 40L114.00 35.00L114.00 45.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M300 28H416" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M416 28L406.00 33.00L406.00 23.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M416 40H300" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M300 40L310.00 35.00L310.00 45.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+</svg>

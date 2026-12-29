@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="285" viewBox="0 0 520 285"
+     role="img" aria-labelledby="title desc">
+  <title id="title">B ties A and C</title>
+  <desc id="desc">A and C are six units apart. B is five units from each of them. The ring marks the midpoint of AC.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="285" fill="white"/>
+  <path d="M104 244H260" stroke="#69499b" stroke-width="3.2"/>
+  <path d="M260 244H416" stroke="#465872" stroke-width="2.3"/>
+  <path d="M182 239v10" stroke="#69499b" stroke-width="2"/>
+  <text x="182" y="268" fill="#69499b" font-size="16">3</text>
+  <path d="M338 239v10" stroke="#465872" stroke-width="2"/>
+  <text x="338" y="268" fill="#465872" font-size="16">3</text>
+  <path d="M104 244L260 36" stroke="#235392" stroke-width="3.2"/>
+  <text x="171.6" y="132.2" fill="#235392" font-size="16" transform="rotate(-53.1301 171.6 132.2)">AB = 5</text>
+  <path d="M260 36L416 244" stroke="#116252" stroke-width="3.2"/>
+  <text x="348.4" y="132.2" fill="#116252" font-size="16" transform="rotate(53.1301 348.4 132.2)">BC = 5</text>
+  <circle cx="104" cy="244" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="88" y="250" fill="#235392" font-size="18">A</text>
+  <circle cx="416" cy="244" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="432" y="250" fill="#116252" font-size="18">C</text>
+  <circle cx="260" cy="244" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="260" y="273" fill="#69499b" font-size="16">(A,C)</text>
+  <circle cx="260" cy="36" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="260" y="22" fill="#a2420d" font-size="18">B</text>
+</svg>

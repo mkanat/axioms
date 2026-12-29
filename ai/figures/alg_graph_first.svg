@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="62" viewBox="0 0 520 62"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The first preference</title>
+  <desc id="desc">An arrow leads from AB to BD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="62" fill="white"/>
+  <rect x="155" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="190" y="37" fill="#465872" font-size="18">AB</text>
+  <rect x="295" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="330" y="37" fill="#465872" font-size="18">BD</text>
+  <path d="M230 31L286 31" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M290 31L280 26L280 36Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+</svg>

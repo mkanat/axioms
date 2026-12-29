@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="178" viewBox="0 0 520 178"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Following the last weak arrow again</title>
+  <desc id="desc">The path from BA through BE and BC to BD includes strict arrows. Both BC and BD have strict marks.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="178" fill="white"/>
+  <rect x="29" y="97" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="64" y="122" fill="#465872" font-size="18">BA</text>
+  <rect x="225" y="97" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="260" y="122" fill="#465872" font-size="18">BC</text>
+  <rect x="421" y="97" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="456" y="122" fill="#465872" font-size="18">BD</text>
+  <path d="M104 116H220" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M220 116L210.00 121.00L210.00 111.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M300 116H416" fill="none" stroke="#69499b" stroke-width="2.6" stroke-dasharray="6 6"/>
+  <path d="M416 116L406.00 121.00L406.00 111.00Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <text x="260" y="165" fill="#235392" font-size="16">Strict</text>
+  <text x="456" y="165" fill="#235392" font-size="16">Strict</text>
+  <text x="64" y="165" fill="#465872" font-size="16">Start</text>
+  <rect x="127" y="11" width="70" height="38" fill="#f4f7fb" rx="10" stroke="#465872" stroke-width="2.2"/>
+  <text x="162" y="36" fill="#465872" font-size="18">BE</text>
+  <path d="M80 92L132 54" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M132 54L126.88 63.94L120.98 55.87Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+  <path d="M192 54L244 92" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M244 92L232.98 90.13L238.88 82.06Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+  <text x="242" y="35" fill="#235392" font-size="16">Strict</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Checking the two pairs in order</title>
+  <desc id="desc">BD leads to AC through AD. AB leads to CD through BC. Each left term has a path to the right term on its row.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="180" fill="white"/>
+  <rect x="40" y="19" width="80" height="38" rx="9" fill="#f0f5fd" stroke="#235392" stroke-width="2"/>
+  <text x="80" y="44" fill="#235392" font-size="18">BD²</text>
+  <rect x="220" y="19" width="80" height="38" rx="9" fill="#f4f7fb" stroke="#465872" stroke-width="2"/>
+  <text x="260" y="44" fill="#465872" font-size="18">AD²</text>
+  <rect x="400" y="19" width="80" height="38" rx="9" fill="#eef8f5" stroke="#116252" stroke-width="2"/>
+  <text x="440" y="44" fill="#116252" font-size="18">AC²</text>
+  <path d="M123 38L212.0 38.0" stroke="#116252" stroke-width="3"/>
+  <polygon points="217,38 207.0,33.0 207.0,43.0" fill="#116252"/>
+  <path d="M303 38L392.0 38.0" stroke="#116252" stroke-width="3"/>
+  <polygon points="397,38 387.0,33.0 387.0,43.0" fill="#116252"/>
+  <rect x="40" y="123" width="80" height="38" rx="9" fill="#f0f5fd" stroke="#235392" stroke-width="2"/>
+  <text x="80" y="148" fill="#235392" font-size="18">AB²</text>
+  <rect x="220" y="123" width="80" height="38" rx="9" fill="#f4f7fb" stroke="#465872" stroke-width="2"/>
+  <text x="260" y="148" fill="#465872" font-size="18">BC²</text>
+  <rect x="400" y="123" width="80" height="38" rx="9" fill="#eef8f5" stroke="#116252" stroke-width="2"/>
+  <text x="440" y="148" fill="#116252" font-size="18">CD²</text>
+  <path d="M123 142L212.0 142.0" stroke="#116252" stroke-width="3"/>
+  <polygon points="217,142 207.0,137.0 207.0,147.0" fill="#116252"/>
+  <path d="M303 142L392.0 142.0" stroke="#116252" stroke-width="3"/>
+  <polygon points="397,142 387.0,137.0 387.0,147.0" fill="#116252"/>
+</svg>

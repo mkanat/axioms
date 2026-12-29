@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="128" viewBox="0 0 520 128"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Copy the middle list into the first one</title>
+  <desc id="desc">The first list now contains AB, BD, CD and AC. All three groups are finished.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="128" fill="white"/>
+  <rect x="14" y="11" width="160" height="84" rx="10" fill="#f1f9f7" stroke="#116252" stroke-width="2"/>
+  <path d="M14 51h160" fill="none" stroke="#116252" stroke-width="1.4"/>
+  <text x="94" y="37" fill="#116252" font-size="18">AB</text>
+  <text x="94" y="79" fill="#2f3f54" font-size="16">AB, BD, CD, AC</text>
+  <text x="94" y="118" fill="#116252" font-size="15">Finished</text>
+  <rect x="202" y="11" width="130" height="84" rx="10" fill="#f1f9f7" stroke="#116252" stroke-width="2"/>
+  <path d="M202 51h130" fill="none" stroke="#116252" stroke-width="1.4"/>
+  <text x="267" y="37" fill="#116252" font-size="18">BD = CD</text>
+  <text x="267" y="79" fill="#2f3f54" font-size="16">BD, CD, AC</text>
+  <text x="267" y="118" fill="#116252" font-size="15">Finished</text>
+  <rect x="361" y="11" width="130" height="84" rx="10" fill="#f1f9f7" stroke="#116252" stroke-width="2"/>
+  <path d="M361 51h130" fill="none" stroke="#116252" stroke-width="1.4"/>
+  <text x="426" y="37" fill="#116252" font-size="18">AC</text>
+  <text x="426" y="79" fill="#2f3f54" font-size="16">AC</text>
+  <text x="426" y="118" fill="#116252" font-size="15">Finished</text>
+  <path d="M178 31L194 31" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M198 31L188 26L188 36Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+  <path d="M336 31L353 31" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M357 31L347 26L347 36Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+</svg>

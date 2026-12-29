@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="62" viewBox="0 0 520 62"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The tie adds arrows in both directions</title>
+  <desc id="desc">AB points to BD. Opposing arrows connect BD and CD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="62" fill="white"/>
+  <rect x="85" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="120" y="37" fill="#465872" font-size="18">AB</text>
+  <rect x="225" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="260" y="37" fill="#465872" font-size="18">BD</text>
+  <rect x="365" y="12" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="400" y="37" fill="#465872" font-size="18">CD</text>
+  <path d="M160 31L216 31" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M220 31L210 26L210 36Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+  <path d="M300 26L356 26" fill="none" stroke="#69499b" stroke-width="2.6"/>
+  <path d="M360 26L350 21L350 31Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+  <path d="M360 36L304 36" fill="none" stroke="#69499b" stroke-width="2.6"/>
+  <path d="M300 36L310 41L310 31Z" fill="#69499b" stroke="#69499b" stroke-width="1"/>
+</svg>

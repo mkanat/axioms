@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Trying x greater than three</title>
+  <desc id="desc">The circle touches the dashed line x = 3. The shaded region to its right contains no point on the circle.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="520" height="300" fill="white"/>
+  <rect x="318" y="7" width="182" height="286" fill="#def4ed"/>
+  <path d="M20 150H500m-7 -5l7 5 -7 5M186 292V8m-5 7l5 -7 5 7" stroke="#8799ae" stroke-width="1.7"/>
+  <path d="M98 150v7 M142 150v7 M230 150v7 M274 150v7 M362 150v7 M406 150v7 M186 62h-7 M186 106h-7 M186 194h-7 M186 238h-7" stroke="#8799ae" stroke-width="1.4"/>
+  <circle cx="186" cy="150" r="132" fill="none" stroke="#a2420d" stroke-width="2.8"/>
+  <path d="M318 8V292" stroke="#116252" stroke-width="2.1" stroke-dasharray="6 5"/>
+  <text x="410" y="65" fill="#116252" font-size="19">x &gt; 3</text>
+  <text x="64" y="26" fill="#a2420d" font-size="17">x² + y² = 9</text>
+  <path d="M186 150L259.33 40.24" stroke="#235392" stroke-width="2.8"/>
+  <text x="208" y="91" fill="#235392" font-size="17">3</text>
+  <circle cx="259.33" cy="40.24" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.5"/>
+  <text x="276" y="32" fill="#a2420d" font-size="18">B</text>
+  <circle cx="186" cy="150" r="6.4" fill="#235392" stroke="white" stroke-width="1.5"/>
+  <text x="171" y="138" fill="#235392" font-size="18">A</text>
+  <circle cx="450" cy="150" r="6.4" fill="#116252" stroke="white" stroke-width="1.5"/>
+  <text x="450" y="135" fill="#116252" font-size="18">C</text>
+  <circle cx="318" cy="150" r="9" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="33" y="176" fill="#465872" font-size="16">−3</text>
+  <text x="171" y="176" fill="#465872" font-size="16">0</text>
+  <text x="338" y="176" fill="#69499b" font-size="16">3</text>
+  <text x="450" y="176" fill="#465872" font-size="16">6</text>
+  <text x="359" y="134" fill="#69499b" font-size="17">(A,C)</text>
+</svg>

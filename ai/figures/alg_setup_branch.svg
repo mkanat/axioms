@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="170" viewBox="0 0 520 170"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The two cases in Hybrid Inference</title>
+  <desc id="desc">If a tie is possible, set aside the earlier preferences and test each new preference. Otherwise keep all decisions and test just the first preference.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="520" height="170" fill="white"/>
+  <rect x="160" y="8" width="200" height="39" rx="18" fill="#f0eaf8" stroke="#69499b" stroke-width="1.8"/>
+  <text x="260" y="33" fill="#69499b" font-size="17">Is a tie possible?</text>
+  <path d="M201 47V71H134V94" stroke="#235392" stroke-width="2.2"/>
+  <path d="M319 47V71H386V94" stroke="#116252" stroke-width="2.2"/>
+  <path d="M129 89l5 6 5 -6" stroke="#235392" stroke-width="2.2"/>
+  <path d="M381 89l5 6 5 -6" stroke="#116252" stroke-width="2.2"/>
+  <text x="165" y="64" fill="#235392" font-size="16">No</text>
+  <text x="353" y="64" fill="#116252" font-size="16">Yes</text>
+  <rect x="14" y="98" width="240" height="63" rx="7" fill="#e5eef9" stroke="#235392" stroke-width="1.5"/>
+  <rect x="266" y="98" width="240" height="63" rx="7" fill="#def4ed" stroke="#116252" stroke-width="1.5"/>
+  <text x="134" y="122" fill="#235392" font-size="16">Keep all decisions.</text>
+  <text x="134" y="145" fill="#235392" font-size="16">Test the first preference.</text>
+  <text x="386" y="122" fill="#116252" font-size="16">Keep only the equalities.</text>
+  <text x="386" y="145" fill="#116252" font-size="16">Test each preference.</text>
+</svg>

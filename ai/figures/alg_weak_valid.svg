@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="116" viewBox="0 0 520 116"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A drawing with four distinct Entities</title>
+  <desc id="desc">B, A, C and D sit at zero, one, three and nine. The midpoints are at two and six.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="116" fill="white"/>
+  <rect x="21" y="64" width="478" height="41" fill="#f4f7fb" rx="4" stroke="#c8d2df"/>
+  <path d="M21 64H499" fill="none" stroke="#60728b" stroke-width="1.7"/>
+  <path d="M44 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="44" y="96" fill="#465872" font-size="15">0</text>
+  <path d="M92 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="92" y="96" fill="#465872" font-size="15">1</text>
+  <path d="M140 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="140" y="96" fill="#465872" font-size="15">2</text>
+  <path d="M188 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="188" y="96" fill="#465872" font-size="15">3</text>
+  <path d="M236 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="236" y="96" fill="#465872" font-size="15">4</text>
+  <path d="M284 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="284" y="96" fill="#465872" font-size="15">5</text>
+  <path d="M332 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="332" y="96" fill="#465872" font-size="15">6</text>
+  <path d="M380 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="380" y="96" fill="#465872" font-size="15">7</text>
+  <path d="M428 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="428" y="96" fill="#465872" font-size="15">8</text>
+  <path d="M476 64v12" fill="none" stroke="#60728b" stroke-width="1.5"/>
+  <text x="476" y="96" fill="#465872" font-size="15">9</text>
+  <circle cx="44" cy="64" r="6.5" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="44" y="47" fill="#a2420d" font-size="18">B</text>
+  <circle cx="92" cy="64" r="6.5" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="92" y="47" fill="#235392" font-size="18">A</text>
+  <circle cx="188" cy="64" r="6.5" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="188" y="47" fill="#116252" font-size="18">C</text>
+  <circle cx="476" cy="64" r="6.5" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="476" y="47" fill="#465872" font-size="18">D</text>
+  <circle cx="140" cy="64" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="140" y="28" fill="#69499b" font-size="16">(A,C)</text>
+  <circle cx="332" cy="64" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="332" y="28" fill="#69499b" font-size="16">(C,D)</text>
+</svg>

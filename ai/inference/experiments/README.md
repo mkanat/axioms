@@ -1,5 +1,11 @@
 # Experiments on inference from Similarity
 
+- [Which inference algorithm should we use?](algorithms/) compares seven methods
+  for finding every possible answer on synthetic and Space AI data.
+- [Which algorithms work well together?](algorithms/combinations/) tests
+  shortcuts, combinations and cases where the extra work slows inference.
+- [When should Similarity rules feed into one another?](algorithms/propagation/)
+  compares repeated inference with specialized algorithms and direct solvers.
 - [What do model comparisons mean?](behavior/) tests whether Similarity
   judgments predict word senses and next-token choices.
 - [Can Similarity inference eliminate neural network weights?](compression/)

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="164" viewBox="0 0 520 164"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Two individual preferences</title>
+  <desc id="desc">A and B each favor X. There is an arrow from each individual value to its negative, but no path connects t of A to minus t of B.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+  </style>
+  <rect width="520" height="164" fill="white"/>
+  <circle cx="110" cy="43" r="30" fill="none" stroke="#235392" stroke-width="2"/>
+  <circle cx="110" cy="43" r="25" fill="#edf4fc" stroke="#235392" stroke-width="2.2"/>
+  <text x="105" y="48" fill="#235392" font-size="19" font-style="italic">t</text>
+  <text x="114" y="53" fill="#235392" font-size="14">A</text>
+  <circle cx="410" cy="43" r="25" fill="#edf4fc" stroke="#235392" stroke-width="2.2"/>
+  <text x="400" y="48" fill="#235392" font-size="18">−</text>
+  <text x="411" y="48" fill="#235392" font-size="19" font-style="italic">t</text>
+  <text x="420" y="53" fill="#235392" font-size="14">A</text>
+  <g transform="translate(110 43) rotate(0.0000)" fill="#465872">
+    <path d="M35 0H259.00" fill="none" stroke="#465872" stroke-width="2.3"/>
+    <path d="M265.00 0l-11 -6v12Z"/>
+  </g>
+  <circle cx="110" cy="121" r="25" fill="#fdf3ec" stroke="#a2420d" stroke-width="2.2"/>
+  <text x="105" y="126" fill="#a2420d" font-size="19" font-style="italic">t</text>
+  <text x="114" y="131" fill="#a2420d" font-size="14">B</text>
+  <circle cx="410" cy="121" r="30" fill="none" stroke="#a2420d" stroke-width="2"/>
+  <circle cx="410" cy="121" r="25" fill="#fdf3ec" stroke="#a2420d" stroke-width="2.2"/>
+  <text x="400" y="126" fill="#a2420d" font-size="18">−</text>
+  <text x="411" y="126" fill="#a2420d" font-size="19" font-style="italic">t</text>
+  <text x="420" y="131" fill="#a2420d" font-size="14">B</text>
+  <g transform="translate(110 121) rotate(0.0000)" fill="#465872">
+    <path d="M35 0H259.00" fill="none" stroke="#465872" stroke-width="2.3"/>
+    <path d="M265.00 0l-11 -6v12Z"/>
+  </g>
+</svg>

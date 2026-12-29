@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="214" viewBox="0 0 520 214"
+     role="img" aria-labelledby="title desc">
+  <title id="title">B ties D and E</title>
+  <desc id="desc">The two equally marked segments from B to D and E are the same length. B is still at the midpoint of A and C.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="214" fill="white"/>
+  <path d="M68 168H452" stroke="#95a5ba" stroke-width="2"/>
+  <path d="M164 40L260 168" stroke="#a2420d" stroke-width="3"/>
+  <path d="M260 168L356 40" stroke="#a2420d" stroke-width="3"/>
+  <path d="M220.6 128.8l12.8 -9.6M286.6 119.2l12.8 9.6" stroke="#a2420d" stroke-width="2.4"/>
+  <circle cx="356" cy="40" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="356" y="24" fill="#465872" font-size="18">E</text>
+  <circle cx="164" cy="40" r="6.4" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="164" y="24" fill="#465872" font-size="18">D</text>
+  <circle cx="68" cy="168" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="68" y="196" fill="#235392" font-size="18">A</text>
+  <circle cx="452" cy="168" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="452" y="196" fill="#116252" font-size="18">C</text>
+  <circle cx="260" cy="168" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <circle cx="260" cy="168" r="5.2" fill="#a2420d" stroke="#a2420d" stroke-width="0"/>
+  <text x="239" y="196" fill="#a2420d" font-size="18">B</text>
+  <text x="280" y="196" fill="#69499b" font-size="16">(A,C)</text>
+</svg>

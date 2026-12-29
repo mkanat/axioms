@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="105" viewBox="0 0 520 105"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Three values allowed by the linear test</title>
+  <desc id="desc">With AB squared equal to nine, the number z for BC squared may be less than, equal to, or greater than nine. The marks show four, nine and sixteen.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="105" fill="white"/>
+  <path d="M44 50H483m-10 -6l10 6l-10 6" stroke="#465872" stroke-width="2"/>
+  <path d="M68 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M92 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M116 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M140 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M164 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M188 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M212 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M236 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M260 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M284 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M308 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M332 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M356 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M380 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M404 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M428 47v6" stroke="#465872" stroke-width="1.4"/>
+  <path d="M452 47v6" stroke="#465872" stroke-width="1.4"/>
+  <circle cx="44" cy="50" r="5" fill="white" stroke="#465872" stroke-width="2"/>
+  <text x="44" y="78" fill="#465872" font-size="17">0</text>
+  <text x="140" y="27" fill="#116252" font-size="17">B favors C</text>
+  <circle cx="140" cy="50" r="7" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="140" y="78" fill="#116252" font-size="18">4</text>
+  <text x="260" y="27" fill="#69499b" font-size="17">Tie</text>
+  <circle cx="260" cy="50" r="7" fill="#69499b" stroke="white" stroke-width="1.8"/>
+  <text x="260" y="78" fill="#69499b" font-size="18">9</text>
+  <text x="428" y="27" fill="#235392" font-size="17">B favors A</text>
+  <circle cx="428" cy="50" r="7" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="428" y="78" fill="#235392" font-size="18">16</text>
+  <text x="499" y="55" fill="#465872" font-size="17">z</text>
+</svg>

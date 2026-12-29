@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="276" viewBox="0 0 520 276"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The two distances from the Collection</title>
+  <desc id="desc">The ring at the midpoint of AD connects to B and C. This is one drawing that keeps the two individual preferences.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="0" y="0" width="520" height="276" fill="white"/>
+  <path d="M64 138H456" stroke="#8799ae" stroke-width="2.3"/>
+  <path d="M158 132l6 12M356 132l6 12" stroke="#465872" stroke-width="2"/>
+  <path d="M153 43L260 138" stroke="#69499b" stroke-width="2.8"/>
+  <path d="M359 233L260 138" stroke="#69499b" stroke-width="2.8"/>
+  <circle cx="260" cy="138" r="9" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="295" y="119" fill="#69499b" font-size="17">(A,D)</text>
+  <circle cx="64" cy="138" r="6.4" fill="#235392" stroke="white" stroke-width="1.5"/>
+  <text x="43" y="144" fill="#235392" font-size="18">A</text>
+  <circle cx="456" cy="138" r="6.4" fill="#465872" stroke="white" stroke-width="1.5"/>
+  <text x="478" y="144" fill="#465872" font-size="18">D</text>
+  <circle cx="153" cy="43" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.5"/>
+  <text x="153" y="28" fill="#a2420d" font-size="18">B</text>
+  <circle cx="359" cy="233" r="6.4" fill="#116252" stroke="white" stroke-width="1.5"/>
+  <text x="359" y="261" fill="#116252" font-size="18">C</text>
+</svg>

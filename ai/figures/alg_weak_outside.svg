@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="208" viewBox="0 0 520 208"
+     role="img" aria-labelledby="title desc">
+  <title id="title">D is beyond the circle</title>
+  <desc id="desc">The segment BD ends beyond the circle passing through C. A lies inside and could also be on the edge.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="208" fill="white"/>
+  <circle cx="194" cy="104" r="90" fill="#eff5fc" stroke="#235392" stroke-width="2.2"/>
+  <path d="M194 104L414 171" fill="none" stroke="#a2420d" stroke-width="2.8"/>
+  <path d="M194 104L164 44" fill="none" stroke="#235392" stroke-width="2.8"/>
+  <path d="M194 104H284" fill="none" stroke="#116252" stroke-width="2.8"/>
+  <circle cx="164" cy="44" r="6.5" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="145" y="48" fill="#235392" font-size="18">A</text>
+  <circle cx="194" cy="104" r="6.5" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="194" y="129" fill="#a2420d" font-size="18">B</text>
+  <circle cx="284" cy="104" r="6.5" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="302" y="87" fill="#116252" font-size="18">C</text>
+  <text x="194" y="165" fill="#235392" font-size="17">BA ≤ BC</text>
+  <circle cx="414" cy="171" r="6.5" fill="#465872" stroke="white" stroke-width="1.8"/>
+  <text x="435" y="177" fill="#465872" font-size="18">D</text>
+  <text x="363" y="132" fill="#a2420d" font-size="17">BC &lt; BD</text>
+</svg>

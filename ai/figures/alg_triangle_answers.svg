@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="152" viewBox="0 0 520 152"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Examples of the two remaining answers</title>
+  <desc id="desc">One tenth is inside the allowed interval and gives B a preference for A. One sixth is its right endpoint and gives B a tie.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="152" fill="white"/>
+  <path d="M25 112H486m-6 -5l6 5l-6 5" stroke="#465872" stroke-width="1.8"/>
+  <text x="502" y="117" fill="#465872" font-size="17">x</text>
+  <path d="M42 107v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="42" y="137" fill="#465872" font-size="16">0</text>
+  <path d="M192 107v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="192" y="137" fill="#465872" font-size="16">1/14</text>
+  <path d="M252 107v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="252" y="137" fill="#465872" font-size="16">1/10</text>
+  <path d="M392 107v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="392" y="137" fill="#465872" font-size="16">1/6</text>
+  <path d="M462 107v10" stroke="#465872" stroke-width="1.5"/>
+  <text x="462" y="137" fill="#465872" font-size="16">1/5</text>
+  <path d="M192 82V106" stroke="#95a5ba" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M252 82V106" stroke="#95a5ba" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M392 82V106" stroke="#95a5ba" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M192 82H392" stroke="#116252" stroke-width="5"/>
+  <circle cx="192" cy="82" r="5.75" fill="#116252" stroke="#116252" stroke-width="2.6"/>
+  <circle cx="392" cy="82" r="5.75" fill="#116252" stroke="#116252" stroke-width="2.6"/>
+  <text x="252" y="27" fill="#235392" font-size="16">B favors A</text>
+  <text x="392" y="27" fill="#a2420d" font-size="16">B ties A and C</text>
+  <path d="M252 37V66m-5 -6l5 6l5 -6" stroke="#235392" stroke-width="2"/>
+  <path d="M392 37V66m-5 -6l5 6l5 -6" stroke="#a2420d" stroke-width="2"/>
+  <circle cx="252" cy="82" r="6.4" fill="#235392" stroke="white" stroke-width="1.5"/>
+</svg>

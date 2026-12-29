@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150"
+     role="img" aria-labelledby="title desc">
+  <title id="title">C ties B and M</title>
+  <desc id="desc">C is three units from the midpoint M and three units from B. The saved drawing fails the new preference for M.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="150" fill="white"/>
+  <rect x="20" y="100" width="480" height="43" rx="4" fill="#f4f7fb" stroke="#c8d2df"/>
+  <path d="M20 100H500" stroke="#60728b" stroke-width="1.7"/>
+  <path d="M68 100v6 M116 100v6 M164 100v6 M212 100v6 M260 100v6 M308 100v6 M356 100v6 M404 100v6 M452 100v6" stroke="#95a5ba" stroke-width="1.2"/>
+  <path d="M44 100v12 M92 100v12 M140 100v12 M188 100v12 M236 100v12 M284 100v12 M332 100v12 M380 100v12 M428 100v12 M476 100v12" stroke="#60728b" stroke-width="1.5"/>
+  <text x="44" y="133" fill="#465872" font-size="15">−3</text>
+  <text x="92" y="133" fill="#465872" font-size="15">−2</text>
+  <text x="140" y="133" fill="#465872" font-size="15">−1</text>
+  <text x="188" y="133" fill="#465872" font-size="15">0</text>
+  <text x="236" y="133" fill="#465872" font-size="15">1</text>
+  <text x="284" y="133" fill="#465872" font-size="15">2</text>
+  <text x="332" y="133" fill="#465872" font-size="15">3</text>
+  <text x="380" y="133" fill="#465872" font-size="15">4</text>
+  <text x="428" y="133" fill="#465872" font-size="15">5</text>
+  <text x="476" y="133" fill="#465872" font-size="15">6</text>
+  <path d="M332 16v10m0 -5H370M438 21H476m0 -5v10" stroke="#69499b" stroke-width="1.8"/>
+  <text x="404" y="26" fill="#69499b" font-size="16">CM = 3</text>
+  <path d="M332 44v10m0 -5H370M438 49H476m0 -5v10" stroke="#a2420d" stroke-width="1.8"/>
+  <text x="404" y="54" fill="#a2420d" font-size="16">CB = 3</text>
+  <path d="M332 100H476" stroke="#116252" stroke-width="3.3"/>
+  <circle cx="188" cy="100" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="188" y="85" fill="#235392" font-size="18">A</text>
+  <circle cx="476" cy="100" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="476" y="85" fill="#116252" font-size="18">C</text>
+  <circle cx="332" cy="100" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <circle cx="332" cy="100" r="5.2" fill="#a2420d" stroke="#a2420d" stroke-width="0"/>
+  <text x="321" y="84" fill="#a2420d" font-size="18">B</text>
+  <text x="343" y="84" fill="#69499b" font-size="18">M</text>
+</svg>

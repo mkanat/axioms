@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="164" viewBox="0 0 520 164"
+     role="img" aria-labelledby="title desc">
+  <title id="title">One possible order of the four differences</title>
+  <desc id="desc">The differences read AC, BD, AB and CD from left to right. An arrow curves from AB back to AC and another from CD back to BD.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="164" fill="white"/>
+  <text x="68" y="22" fill="#465872" font-size="16">First</text>
+  <rect x="28" y="72" width="80" height="38" rx="9" fill="#eef8f5" stroke="#116252" stroke-width="2"/>
+  <text x="68" y="97" fill="#116252" font-size="18">AC</text>
+  <text x="196" y="22" fill="#465872" font-size="16">Second</text>
+  <rect x="156" y="72" width="80" height="38" rx="9" fill="#f0f5fd" stroke="#235392" stroke-width="2"/>
+  <text x="196" y="97" fill="#235392" font-size="18">BD</text>
+  <text x="324" y="22" fill="#465872" font-size="16">Third</text>
+  <rect x="284" y="72" width="80" height="38" rx="9" fill="#f0f5fd" stroke="#235392" stroke-width="2"/>
+  <text x="324" y="97" fill="#235392" font-size="18">AB</text>
+  <text x="452" y="22" fill="#465872" font-size="16">Fourth</text>
+  <rect x="412" y="72" width="80" height="38" rx="9" fill="#eef8f5" stroke="#116252" stroke-width="2"/>
+  <text x="452" y="97" fill="#116252" font-size="18">CD</text>
+  <path d="M324 70C324 22 68 22 68 62" stroke="#465872" stroke-width="2.4"/>
+  <polygon points="68,70 73.0,60.0 63.0,60.0" fill="#465872"/>
+  <path d="M452 112C452 160 196 160 196 120" stroke="#465872" stroke-width="2.4"/>
+  <polygon points="196,112 191.0,122.0 201.0,122.0" fill="#465872"/>
+</svg>

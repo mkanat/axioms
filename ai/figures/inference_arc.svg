@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="238" viewBox="0 0 520 238"
+     role="img" aria-labelledby="title desc">
+  <title id="title">All positions of B above the ruler</title>
+  <desc id="desc">The semicircle centered on A has radius three. Its ends are at minus three and at the mark for (A,C).</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="238" fill="white"/>
+  <rect x="20" y="188" width="480" height="43" rx="4" fill="#f4f7fb" stroke="#c8d2df"/>
+  <path d="M20 188H500" stroke="#60728b" stroke-width="1.7"/>
+  <path d="M68 188v6 M116 188v6 M164 188v6 M212 188v6 M260 188v6 M308 188v6 M356 188v6 M404 188v6 M452 188v6" stroke="#95a5ba" stroke-width="1.2"/>
+  <path d="M44 188v12 M92 188v12 M140 188v12 M188 188v12 M236 188v12 M284 188v12 M332 188v12 M380 188v12 M428 188v12 M476 188v12" stroke="#60728b" stroke-width="1.5"/>
+  <text x="44" y="221" fill="#465872" font-size="15">−3</text>
+  <text x="92" y="221" fill="#465872" font-size="15">−2</text>
+  <text x="140" y="221" fill="#465872" font-size="15">−1</text>
+  <text x="188" y="221" fill="#465872" font-size="15">0</text>
+  <text x="236" y="221" fill="#465872" font-size="15">1</text>
+  <text x="284" y="221" fill="#465872" font-size="15">2</text>
+  <text x="332" y="221" fill="#465872" font-size="15">3</text>
+  <text x="380" y="221" fill="#465872" font-size="15">4</text>
+  <text x="428" y="221" fill="#465872" font-size="15">5</text>
+  <text x="476" y="221" fill="#465872" font-size="15">6</text>
+  <path d="M44 188A144 144 0 0 1 332 188" stroke="#b95619" stroke-width="2.6" stroke-dasharray="6 5"/>
+  <path d="M188 188L268 68.267" stroke="#235392" stroke-width="3.2"/>
+  <path d="M268 68.267L476 188" stroke="#116252" stroke-width="3.2"/>
+  <text x="202" y="115" fill="#235392" font-size="15" transform="rotate(-56.251 202 115)">AB = 3</text>
+  <text x="382" y="114" fill="#116252" font-size="15" transform="rotate(29.926 382 114)">BC = 5</text>
+  <circle cx="268" cy="68.267" r="6.4" fill="#a2420d" stroke="white" stroke-width="1.8"/>
+  <text x="284" y="54.267" fill="#a2420d" font-size="18">B</text>
+  <circle cx="188" cy="188" r="6.4" fill="#235392" stroke="white" stroke-width="1.8"/>
+  <text x="178" y="174" fill="#235392" font-size="18">A</text>
+  <circle cx="476" cy="188" r="6.4" fill="#116252" stroke="white" stroke-width="1.8"/>
+  <text x="488" y="174" fill="#116252" font-size="18">C</text>
+  <circle cx="332" cy="188" r="9.1" fill="white" stroke="#69499b" stroke-width="2.5"/>
+  <text x="301" y="173" fill="#69499b" font-size="16">(A,C)</text>
+</svg>

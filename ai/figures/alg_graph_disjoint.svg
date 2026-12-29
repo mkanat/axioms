@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="88" viewBox="0 0 520 88"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A chain with a Collection decision</title>
+  <desc id="desc">The answer for (A,C) gives the arrow from AB to CD, and the answer for C gives the arrow from CD to AC.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-weight: 600; text-anchor: middle; }
+    path { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="88" fill="white"/>
+  <rect x="29" y="35" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="64" y="60" fill="#465872" font-size="18">AB</text>
+  <rect x="225" y="35" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="260" y="60" fill="#465872" font-size="18">CD</text>
+  <rect x="421" y="35" width="70" height="38" rx="10" fill="#f4f7fb" stroke="#465872" stroke-width="2.2"/>
+  <text x="456" y="60" fill="#465872" font-size="18">AC</text>
+  <path d="M104 54L216 54" fill="none" stroke="#235392" stroke-width="2.6"/>
+  <path d="M220 54L210 49L210 59Z" fill="#235392" stroke="#235392" stroke-width="1"/>
+  <path d="M300 54L412 54" fill="none" stroke="#116252" stroke-width="2.6"/>
+  <path d="M416 54L406 49L406 59Z" fill="#116252" stroke="#116252" stroke-width="1"/>
+  <text x="162" y="33" fill="#235392" font-size="17">(A,C)</text>
+  <text x="358" y="33" fill="#116252" font-size="17">C</text>
+</svg>
