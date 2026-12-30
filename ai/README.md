@@ -6,6 +6,11 @@
 knowing which things are more like each other. There are [Lean proofs](lean/)
 for the statements in the paper.
 
+[Similarity from Symbols](symbols.md) explores what sort of Similarity
+relationships we need to understand to reason with symbols (like words, for
+example) and how we would determine those Similarity relationships by analyzing
+existing collections of symbols.
+
 ## Written By AI
 
 [Algorithms for Inferring from Similarity](algorithms.md) walks through various
