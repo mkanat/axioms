@@ -1255,10 +1255,10 @@ checkpoints and from the experiment records in the ARO codebase. GPT-6.3 Astra
 revised the interpretation of the results._
 
 The guarantees above say what the architecture permits. They don't say what a
-trained model actually uses. We measured the 717M-parameter checkpoint that
-later post-training starts from, `aro_717m_cd2_21b_cooled.pt`, trained on 21
-billion tokens. It has 22 layers, 8 channels and three pairs of heads per layer.
-Each pair's shared projection $U$ has two channels.
+trained model actually uses. We measured the 717M-parameter ARO model after 21
+billion tokens of pretraining. We later used this checkpoint for post-training.
+It has 22 layers, 8 channels and three pairs of heads per layer. Each pair's
+shared projection $U$ has two channels.
 
 We scored 1,024 tokens from each of three PG-19 books, with 1,024 tokens of
 context. Then we removed one part of the bipolar distance in every layer and
@@ -1296,7 +1296,7 @@ total variation distances ranged from 0.33 to 0.92 across pairs. Reversing $r$
 exchanges the two geometric targets. Each head keeps its own scalar queries and
 keys, time penalty and sharpness. Those differences can explain why the heads
 disagree even when we remove the directional term. Claude reported a similar
-pattern for a second 717M checkpoint and on WikiText-103.
+pattern for a second 717M-parameter ARO checkpoint and on WikiText-103.
 
 So why did removing $r$ altogether cost 0.098 nats per token?
 
@@ -1331,7 +1331,7 @@ Earlier experiments gave mixed results.
 ARO replaces several standard functions with algebraic ones. The experiments
 that swapped them back found small differences either way:
 
-| Replacement                           | Model size | Training tokens | Change in loss |
+| Replacement                           | Parameters | Training tokens | Change in loss |
 | ------------------------------------- | ---------: | --------------: | -------------: |
 | Softmax attention                     |        15M |             36M |        +0.0046 |
 | Softmax readout                       |        15M |             36M |        +0.0036 |
@@ -1471,8 +1471,8 @@ sentences with prose.
 
 The main comparison uses two **base models** with about 718 million parameters
 each. We measured them before any instruction tuning, preference training or
-reinforcement learning. In the tables, 3B, 7B and 21B refer to billions of
-training tokens.
+reinforcement learning. Each model saw about 7 billion tokens during
+pretraining.
 
 | Property                  |         ARO |      OLMo 3 |
 | ------------------------- | ----------: | ----------: |
@@ -1485,9 +1485,9 @@ training tokens.
 
 We used `Olmo3ForCausalLM` from Hugging Face Transformers 5.27.1, with a hidden
 width of 1,280 and tied input and output embeddings. We configured every layer
-for full causal attention. The earlier 150M OLMo in section 13 had a sliding
-window in 12 of its 16 layers. The larger comparison removes that difference in
-access to earlier tokens.
+for full causal attention. The earlier 150M-parameter OLMo in section 13 had a
+sliding window in 12 of its 16 layers. The larger comparison removes that
+difference in access to earlier tokens.
 
 Both models used the same tokenizer, document boundaries and training batches.
 The main data came largely from FineWeb-Edu and DCLM, with smaller amounts of
@@ -1536,20 +1536,23 @@ excluding end-of-document markers and other targets with no bytes. We used the
 same targets throughout. We reset the context at document and sequence
 boundaries.
 
-| Model         |    Step | Tokens (B) |     BPB |    PPL |     NLL |
-| ------------- | ------: | ---------: | ------: | -----: | ------: |
-| ARO           |  48,000 |      6.291 | 1.02628 | 26.322 | 3.27039 |
-| OLMo 3        |  48,000 |      6.291 | 0.96220 | 21.460 | 3.06619 |
-| ARO           |  53,400 |      6.999 | 0.90395 | 17.824 | 2.88056 |
-| OLMo 3        |  53,400 |      6.999 | 0.86502 | 15.745 | 2.75650 |
-| ARO, original | 160,000 |     20.972 | 0.88445 | 16.751 | 2.81843 |
-| ARO, CD2      | 160,000 |     20.972 | 0.85279 | 15.143 | 2.71755 |
+| Model                   |    Step | Training tokens (billions) |     BPB |    PPL |     NLL |
+| ----------------------- | ------: | -------------------------: | ------: | -----: | ------: |
+| ARO                     |  48,000 |                      6.291 | 1.02628 | 26.322 | 3.27039 |
+| OLMo 3                  |  48,000 |                      6.291 | 0.96220 | 21.460 | 3.06619 |
+| ARO                     |  53,400 |                      6.999 | 0.90395 | 17.824 | 2.88056 |
+| OLMo 3                  |  53,400 |                      6.999 | 0.86502 | 15.745 | 2.75650 |
+| ARO (original cooldown) | 160,000 |                     20.972 | 0.88445 | 16.751 | 2.81843 |
+| ARO                     | 160,000 |                     20.972 | 0.85279 | 15.143 | 2.71755 |
 
-The first two rows use 512-token sequences. The remaining rows use 2,048. The
-two 21B ARO runs branched from the same main training run at step 144,000. They
-used different data mixtures and learning-rate schedules for their final 16,000
-updates. **CD2** is the 21B checkpoint examined in sections 13 and 14. We have
-no 21B OLMo run to compare with it.
+The first two rows use 512-token sequences. The remaining rows use 2,048.
+
+The last two rows show two ways we finished training ARO on 21 billion tokens.
+Both cooldowns started at step 144,000 and ran for 16,000 updates. They used
+different data mixtures and learning-rate schedules. We mark the earlier result
+**original cooldown**. The revised cooldown produced the ARO checkpoint we
+studied in sections 13 and 14 and used for post-training. We stopped training
+OLMo at 7 billion tokens.
 
 #### When did OLMo pull ahead?
 
@@ -1611,9 +1614,9 @@ with each candidate and scored the common ending. On LAMBADA, the model had to
 predict every token of the final word correctly, choosing its most probable
 token at each step.
 
-Here are the percentages correct for the two 7B runs. The last column gives
-OLMo's advantage in percentage points. Each task counts equally in the mean,
-regardless of how many examples it contains.
+Here are the percentages correct after 7 billion training tokens per model. The
+last column gives OLMo's advantage in percentage points. Each task counts
+equally in the mean, regardless of how many examples it contains.
 
 | Task           |  Items |   ARO |  OLMo |      OLMo minus ARO |
 | -------------- | -----: | ----: | ----: | ------------------: |
@@ -1666,33 +1669,36 @@ losses depend on the prompts and the kinds of answers each task calls for.
 
 #### Other model sizes and training budgets
 
-The first two sets of scores are for the 150M models from section 13. The next
-two are for the original 21B ARO and CD2. The last two are publicly available
-base models,
-[Qwen3 0.6B](https://huggingface.co/Qwen/Qwen3-0.6B-Base/tree/da87bfb608c14b7cf20ba1ce41287e8de496c0cd)
+The first two columns of scores are for the 150M-parameter models from
+section 13. Each saw 3 billion training tokens. The next two show how the
+717M-parameter ARO scored after 21 billion training tokens with each cooldown.
+
+The last two columns show publicly available base models,
+[Qwen3 (0.6B parameters)](https://huggingface.co/Qwen/Qwen3-0.6B-Base/tree/da87bfb608c14b7cf20ba1ce41287e8de496c0cd)
 and
-[Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68).
+[Qwen3.5 (0.8B parameters)](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68).
 We used the same questions and scoring rule. The Qwen models have different
 tokenizers, training data and training budgets. The raw mean uses total log
 probability for each choice.
 
-| Task          | ARO 3B | OLMo 3B | ARO 21B | CD2 21B | Qwen3 | Qwen3.5 |
-| ------------- | -----: | ------: | ------: | ------: | ----: | ------: |
-| ARC-Challenge |  22.95 |   23.55 |   27.13 |   27.82 | 38.40 |   40.70 |
-| ARC-Easy      |  45.24 |   45.75 |   47.60 |   51.98 | 59.26 |   68.22 |
-| BoolQ         |      — |       — |   62.17 |   61.41 | 68.50 |   63.09 |
-| HellaSwag     |  31.08 |   31.82 |   39.24 |   42.49 | 53.74 |   54.95 |
-| LAMBADA       |  32.39 |   31.24 |   46.65 |   43.64 | 54.32 |   51.19 |
-| PIQA          |  60.83 |   61.70 |   66.43 |   67.79 | 69.97 |   71.55 |
-| SciQ          |  73.70 |   69.90 |   78.60 |   83.60 | 92.00 |   92.30 |
-| WinoGrande    |  53.04 |   50.99 |   52.88 |   52.96 | 58.72 |   60.06 |
-| Mean          |  45.60 |   44.99 |   52.59 |   53.96 | 61.86 |   62.76 |
-| Raw mean      |  45.91 |   45.88 |   52.60 |   53.66 | 60.64 |   62.22 |
+| Task          | ARO, 3B tokens | OLMo, 3B tokens | ARO, 21B tokens (original cooldown) | ARO, 21B tokens | Qwen3 | Qwen3.5 |
+| ------------- | -------------: | --------------: | ----------------------------------: | --------------: | ----: | ------: |
+| ARC-Challenge |          22.95 |           23.55 |                               27.13 |           27.82 | 38.40 |   40.70 |
+| ARC-Easy      |          45.24 |           45.75 |                               47.60 |           51.98 | 59.26 |   68.22 |
+| BoolQ         |              — |               — |                               62.17 |           61.41 | 68.50 |   63.09 |
+| HellaSwag     |          31.08 |           31.82 |                               39.24 |           42.49 | 53.74 |   54.95 |
+| LAMBADA       |          32.39 |           31.24 |                               46.65 |           43.64 | 54.32 |   51.19 |
+| PIQA          |          60.83 |           61.70 |                               66.43 |           67.79 | 69.97 |   71.55 |
+| SciQ          |          73.70 |           69.90 |                               78.60 |           83.60 | 92.00 |   92.30 |
+| WinoGrande    |          53.04 |           50.99 |                               52.88 |           52.96 | 58.72 |   60.06 |
+| Mean          |          45.60 |           44.99 |                               52.59 |           53.96 | 61.86 |   62.76 |
+| Raw mean      |          45.91 |           45.88 |                               52.60 |           53.66 | 60.64 |   62.22 |
 
-The 150M means cover seven tasks because those runs omitted BoolQ. The
-normalized difference in ARO's favor was 0.61 points [−0.13, 1.36]. The other
-means cover all eight. Within the 21B runs, CD2 improved the mean by 1.37
-points, although the original run did better on LAMBADA.
+The means for the 150M-parameter models cover seven tasks because those runs
+omitted BoolQ. The normalized difference in ARO's favor was 0.61 points [−0.13,
+1.36]. The other means cover all eight. After 21 billion training tokens, ARO
+scored 1.37 points higher on average with the revised cooldown, although it did
+better on LAMBADA with the original cooldown.
 
 ### 15.4 How much does the preceding text help?
 
@@ -1701,22 +1707,22 @@ predicted those same tokens after reading successively longer prefixes. The
 table gives perplexity on those 1,856 predictions. A whole-corpus perplexity
 would score many more positions.
 
-| Prefix | ARO 3B | OLMo 3B | ARO 7B | OLMo 7B | ARO 21B | CD2 21B |
-| -----: | -----: | ------: | -----: | ------: | ------: | ------: |
-|    128 |  44.03 |   43.60 |  28.61 |   25.62 |   26.92 |   25.36 |
-|    256 |  36.29 |   36.29 |  23.27 |   21.22 |   21.71 |   20.45 |
-|    512 |  31.91 |   32.66 |  19.88 |   18.46 |   18.54 |   17.39 |
-|  1,024 |  25.39 |   27.43 |  15.66 |   15.24 |   14.68 |   13.57 |
+| Prefix (tokens) | ARO, 3B tokens | OLMo, 3B tokens | ARO, 7B tokens | OLMo, 7B tokens | ARO, 21B tokens (original cooldown) | ARO, 21B tokens |
+| --------------: | -------------: | --------------: | -------------: | --------------: | ----------------------------------: | --------------: |
+|             128 |          44.03 |           43.60 |          28.61 |           25.62 |                               26.92 |           25.36 |
+|             256 |          36.29 |           36.29 |          23.27 |           21.22 |                               21.71 |           20.45 |
+|             512 |          31.91 |           32.66 |          19.88 |           18.46 |                               18.54 |           17.39 |
+|           1,024 |          25.39 |           27.43 |          15.66 |           15.24 |                               14.68 |           13.57 |
 
 Within each matched pair the models saw the same inputs and predicted the same
-endings. The 150M pair used an earlier tokenizer, which also changes where those
-32-token passages begin and end.
+endings. The 150M-parameter models used an earlier tokenizer, which also changes
+where those 32-token passages begin and end.
 
 From 128 to 1,024 tokens the larger ARO reduced its loss by 0.08287 nats per
-token more than OLMo [0.05045, 0.11588]. The earlier 150M pair showed a similar
-difference of 0.087 [0.043, 0.135]. The larger ARO's greater improvement came
-from a worse starting score. At 1,024 tokens, OLMo still had a small lead of
-0.02722 nats per token [−0.02084, 0.07687].
+token more than OLMo [0.05045, 0.11588]. The earlier 150M-parameter models
+showed a similar difference of 0.087 [0.043, 0.135]. The larger ARO's greater
+improvement came from a worse starting score. At 1,024 tokens, OLMo still had a
+small lead of 0.02722 nats per token [−0.02084, 0.07687].
 
 #### Going past the training length
 
@@ -1737,44 +1743,47 @@ bytes to get the BPB scores below.
 
 ![OLMo has lower loss through 2,048 tokens. Beyond that length ARO stays near 1.11 bits per byte while OLMo reaches 1.90 at 32,768.](aro_pg19.svg)
 
-_Figure 2. Each point measures the cost of predicting exactly the same passages.
-The shaded region extends beyond the greatest length either model saw in
-training._
+_Figure 2. We trained each model on 7 billion tokens. Each point measures the
+cost of predicting exactly the same passages. The shaded region extends beyond
+the greatest length either model saw in training._
 
-| Length |  ARO 7B | OLMo 7B | CD2 21B |   Qwen3 | Qwen3.5 |
-| -----: | ------: | ------: | ------: | ------: | ------: |
-|    128 | 1.16268 | 1.12589 | 1.25039 | 1.15311 | 1.16805 |
-|    256 | 1.14381 | 1.10810 | 1.22876 | 1.12907 | 1.14486 |
-|    512 | 1.11658 | 1.08088 | 1.19165 | 1.09899 | 1.10893 |
-|  1,024 | 1.09623 | 1.06681 | 1.16651 | 1.07270 | 1.08136 |
-|  2,048 | 1.08738 | 1.05750 | 1.16038 | 1.06258 | 1.07118 |
-|  4,096 | 1.09534 | 1.27219 | 1.17461 | 1.05424 | 1.06208 |
-|  8,192 | 1.10970 | 1.28086 | 1.18564 | 1.04590 | 1.05302 |
-| 16,384 | 1.11111 | 1.50619 | 1.18695 | 1.04116 | 1.04699 |
-| 32,768 | 1.11160 | 1.90238 | 1.18793 | 1.03608 | 1.04234 |
+| Input (tokens) | ARO, 7B tokens | OLMo, 7B tokens | ARO, 21B tokens |   Qwen3 | Qwen3.5 |
+| -------------: | -------------: | --------------: | --------------: | ------: | ------: |
+|            128 |        1.16268 |         1.12589 |         1.25039 | 1.15311 | 1.16805 |
+|            256 |        1.14381 |         1.10810 |         1.22876 | 1.12907 | 1.14486 |
+|            512 |        1.11658 |         1.08088 |         1.19165 | 1.09899 | 1.10893 |
+|          1,024 |        1.09623 |         1.06681 |         1.16651 | 1.07270 | 1.08136 |
+|          2,048 |        1.08738 |         1.05750 |         1.16038 | 1.06258 | 1.07118 |
+|          4,096 |        1.09534 |         1.27219 |         1.17461 | 1.05424 | 1.06208 |
+|          8,192 |        1.10970 |         1.28086 |         1.18564 | 1.04590 | 1.05302 |
+|         16,384 |        1.11111 |         1.50619 |         1.18695 | 1.04116 | 1.04699 |
+|         32,768 |        1.11160 |         1.90238 |         1.18793 | 1.03608 | 1.04234 |
 
-In the matched 7B comparison, OLMo had lower aggregate loss at every length
-through 2,048. From 128 to 2,048, ARO gained 0.07531 BPB and OLMo gained
+After 7 billion training tokens, OLMo had lower aggregate loss than ARO at every
+length through 2,048. From 128 to 2,048, ARO gained 0.07531 BPB and OLMo gained
 0.06839. The difference was 0.00692 [−0.00556, 0.01831].
 
 Above 2,048, **ARO had lower loss than OLMo on every book at every length
 tested**. At 32,768, the difference was 0.79078 BPB [0.68288, 0.94534].
 
-The 21B CD2 model did worse on these books than the 7B ARO at every length, even
-though it did better on the general development set. One relevant difference is
-that the 7B cooldown included PG-19 training books and CD2's cooldown omitted
-them. Several other things changed, so we can't assign the gap to that
-difference alone.
+On these books, ARO did worse at every length after 21 billion training tokens
+than after 7 billion tokens, even though it did better on the general
+development set. The shorter run included PG-19 training books during cooldown.
+The longer run used the revised cooldown, which omitted them. Several other
+things changed, so we can't assign the gap to that difference alone.
 
-From 2,048 to 32,768, CD2's BPB rose by 0.02756. Qwen3's fell by 0.02650 and
-Qwen3.5's fell by 0.02884. Each Qwen improved on 25 of the 29 books. Those
-models were still within their configured context limits. The PG-19 training and
-validation splits are separate. We can't rule out overlap with the evaluation
-text in other sources for any of these models.
+For ARO trained on 21 billion tokens, loss rose by 0.02756 BPB as the input grew
+from 2,048 to 32,768 tokens. Qwen3's loss fell by 0.02650 and Qwen3.5's fell by
+0.02884. Each Qwen improved on 25 of the 29 books. Those models were still
+within their configured context limits. The PG-19 training and validation splits
+are separate. We can't rule out overlap with the evaluation text in other
+sources for any of these models.
 
 ### 15.5 Did the extra text improve prediction?
 
-There are two ways to ask that question, and they give different answers.
+For the rest of the tests we used the checkpoints trained on 7 billion tokens
+each. There are two ways to ask whether the extra text helped, and they give
+different answers.
 
 **Would the model have done better if we had discarded the distant text?** For
 every target token we gave each model just the previous 2,048 tokens. This
