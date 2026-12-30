@@ -12,7 +12,9 @@ us almost 500 billion integers.
 We call replacing the list with a shorter rule that reproduces every entry
 _functional compression_. This paper describes how to derive such a function
 from the list, how to correct a function that gets some entries wrong, and how
-to choose between functions that reproduce the list exactly.
+to choose between functions that reproduce the list exactly. We also consider
+when we can simplify the function by changing some integers while preserving
+every individual answer.
 
 ## Part I. Representing Similarity answers
 
@@ -63,6 +65,47 @@ This is the distinction between Similarity and an Ordering discussed in
 the ranks to compare pairs with a common Entity. We can't assume they give us
 the Ordering of all differences or use them as measured distances to calculate
 answers about Collections.
+
+### What the function must preserve
+
+Suppose we start with the ranks in the table above. There are three different
+tests we could apply to a replacement.
+
+| What we keep           | What we check                                                | Example of an allowed change             |
+| ---------------------- | ------------------------------------------------------------ | ---------------------------------------- |
+| Every integer          | Each pair gets its original number.                          | We can change how we compute the number. |
+| The Ordering           | All comparisons of pairs, including ties, stay the same.     | Double every rank.                       |
+| The individual answers | All comparisons of pairs with a common Entity stay the same. | Separate $AC$ and $BD$ as above.         |
+
+Sometimes the last two tests amount to the same thing. Consider a different set
+of answers on four Entities.
+
+$$
+AB < AC < BC < BD < AD < CD
+$$
+
+Each step compares pairs with a common Entity. For example, $BC < BD$ says B
+favors C over D. Five individual answers fix this entire Ordering, including
+$AB < CD$.
+
+Here is how to tell whether all the individual answers fix the Ordering of a
+given rank list.
+
+1. Within each rank, start with one pair. Mark it and then mark every pair at
+   that rank sharing an Entity with a marked pair. Repeat until no more pairs
+   can be marked. Check that every pair at that rank has been marked.
+2. For each two consecutive occupied ranks, check that at least one pair from
+   the first shares an Entity with a pair from the second.
+
+The first check establishes all the ties. The second establishes all the strict
+comparisons by transitivity. If the first fails, we can put the unmarked pairs
+at that rank just above the marked ones. If the second fails, we can merge the
+two ranks. Either change leaves all individual answers intact. In the original
+table the first check fails at rank 2.
+
+Of the 3,147 possible sets of individual answers on four Entities,
+[2,559 fix a single Ordering](inference/experiments/functional/panel/orderings.md).
+Even then, we can choose which increasing integers to use for its ranks.
 
 ### Storing the list
 
@@ -124,10 +167,8 @@ $g(a,b)=L[i(a,b)]$. We can convert either function into the other. Given a
 position, find the last row whose first position is at most that position. The
 offset in the row tells us the second Entity.
 
-**We hold the list fixed.** Changing $BD$ from 2 to 3 and $AD$ from 3 to 4 in
-our example preserves every individual answer, but it fails this test. When a
-list has already been generated, we want to know how much we can recover from
-the integers alone.
+This is the strongest of our three tests. We give the search the integers in
+pair order and the number of Entities.
 
 ### Finding a formula for pairs
 
@@ -159,6 +200,29 @@ If the Entity numbers were assigned in a different order, we'd keep a position
 $p_a$ for each Entity and use $|p_a-p_b|$. That takes $n$ positions to describe
 $n(n-1)/2$ ranks. The calculation works even when the individual answers leave
 open whether the Entities lie on a straight line.
+
+### Choosing simpler ranks for the same answers
+
+Suppose we had been given $1,2,4,1,3,1$ instead. The chain still gives
+$1,2,3,1,2,1$. The two lists disagree on $AD$ and $BD$. If we only want the
+individual answers, we can use the chain unchanged. For each Entity, arrange its
+alternatives in order under both lists and check that the order and all the ties
+match.
+
+In a [larger test](inference/experiments/functional/freedom/) we put 1,024
+Entities in random order along a line at equal intervals. We then gave some
+pairs with equal gaps different ranks wherever the individual answers allowed
+it. To recover the line from the ranks, find an Entity that has no ties. It must
+be an endpoint because every interior Entity finds its two immediate neighbors
+equally similar. Starting there, number the other Entities in order of their
+ranks with that endpoint.
+
+Taking the difference between positions changed 522,242 of the 523,776 integers.
+We checked every row. All individual answers survived. The positions and a
+one-byte header took 1,281 bytes. Storing the original integers at 18 bits each
+would take 1,178,496 bytes.
+
+For the rest of this part we require the original integers.
 
 ### Storing corrections
 
@@ -207,6 +271,36 @@ can contain and the work each can do. That gives us the best program within
 those limits, provided we test every permitted program and count the cost of its
 corrections.
 
+### Finding a formula for the corrections
+
+We can apply the same search twice. First find a short expression that predicts
+the entries. Subtract its prediction from each entry. The resulting list gives
+us a second problem of exactly the same kind. Find a formula for that list and
+add the two formulas together.
+
+Here is an
+[example with 1,024 Entities](inference/experiments/functional/beam/). We worked
+with the rank minus one. For $a<b$, the first expression divided $b-a$ by 64 and
+discarded the remainder. Hold $b$ at 150 and look at five entries.
+
+| $a$ | Prediction | Required value | Correction | $a$ in binary |
+| --: | ---------: | -------------: | ---------: | ------------: |
+|   0 |          2 |              2 |          0 |          0000 |
+|   1 |          2 |              3 |          1 |          0001 |
+|   3 |          2 |              4 |          2 |          0011 |
+|   7 |          2 |              5 |          3 |          0111 |
+|  15 |          2 |              2 |          0 |          1111 |
+
+Count the ones in the binary representation of $a$. Divide that count by four
+and keep the remainder. That was the correction the second search found. Add it
+to the prediction, keep the remainder after division by 16, then add one to get
+the rank.
+
+The combined formula reproduced all 523,776 ranks in a 26-byte description. Our
+search for one expression, even allowing more operations than the two formulas
+used together, missed it. Splitting the problem changed which expressions
+survived the early rounds of the search.
+
 ### Deriving a polynomial
 
 For a list in which the increase from one entry to the next is regular, we can
@@ -249,6 +343,83 @@ equation we must also find a way to compute the unknowns. A
 [single polynomial equation for a graph](inference/experiments/algorithms/compiler/functions/#a-single-diophantine-equation)
 can include every graph link in its coefficients. Counting equations alone tells
 us little about storage or computation.
+
+### Deriving a formula from the order of the ranks
+
+Suppose the integers in the list run from 1 to the number of pairs, with each
+integer appearing once. We can recover them by finding any calculation that puts
+the pairs in the right order. Call the result of the calculation a _score_. The
+rank of a pair is one plus the number of smaller scores.
+
+In a [test with 2,048 Entities](inference/experiments/functional/distinct/) we
+generated 2,096,128 different ranks this way. The search received only the list
+and its dimensions. Here is how it found a 25-byte description.
+
+#### Choosing terms for the score
+
+Number the Entities from 1 through 2,048 for this calculation. Write $x<y$ for
+the two numbers. The search tried one or two terms from a list of twelve,
+including $x$, $y$, their product and differences of powers. We'll follow the
+successful choice.
+
+$$
+F=y^2-x^2, \qquad G=y-x.
+$$
+
+Try the score $F+zG$. We need to find a number $z$ that puts every pair in the
+right place.
+
+#### Finding the possible coefficients
+
+Sort the pairs by the ranks in the input. For each two consecutive pairs,
+subtract the earlier score from the later one. The difference must be positive.
+Here are four actual entries.
+
+|      Rank | Pair $(x,y)$  |       $F$ |   $G$ |
+| --------: | ------------- | --------: | ----: |
+|   618,103 | $(1713,1872)$ |   570,015 |   159 |
+|   618,104 | $(9,755)$     |   569,944 |   746 |
+| 1,388,309 | $(3,1334)$    | 1,779,547 | 1,331 |
+| 1,388,310 | $(1546,2042)$ | 1,779,648 |   496 |
+
+From the first two rows, $F$ decreases by 71 while $G$ increases by 587. We need
+$-71+587z>0$, so $z>71/587$. From the last two rows we need $101-835z>0$, so
+$z<101/835$.
+
+Going through the whole list gave no tighter bounds. If the lower bound had
+reached or passed the upper bound, we would have discarded this choice of terms.
+
+#### Computing the ranks
+
+One way to get a fraction strictly between two fractions with positive
+denominators is to add their numerators and add their denominators.
+
+$$
+z=\frac{71+101}{587+835}=\frac{86}{711}.
+$$
+
+Multiplying all scores by 711 leaves their order unchanged. Our score is
+
+$$
+711(y^2-x^2)+86(y-x).
+$$
+
+We sorted these scores and verified every rank. The original generator actually
+used coefficients 65,537 and 7,927. Both formulas put all the pairs in exactly
+the same order.
+
+The description used seven bytes for the header, one byte for each of the two
+terms and eight bytes for each of the two coefficients. The reader already knew
+how to evaluate the twelve terms and sort the scores. The packed list took
+5,502,344 bytes including its header.
+
+For an individual Similarity question we can compare two scores immediately.
+Finding the exact integer at a position takes more work. For this formula we can
+count the smaller scores in a single pass through the Entity numbers. For each
+$x$, find the largest $y$ giving a smaller score than the target. If none
+qualifies, use $y=x$. Add $y-x$ to the count. As $x$ increases, the largest
+qualifying endpoint can only move forward, so we can resume the search where we
+left off.
 
 ### Combining functions for parts of a list
 
@@ -296,6 +467,61 @@ and from C to B. Take the smallest such sum over the selected Entities. We need
 to check whether our selection covers all the paths we need, or correct the
 remaining cases. This is the principle behind
 [shortest-path labeling](https://arxiv.org/abs/1304.4661).
+
+### Discovering a number for each Entity
+
+The numbers we used to put the pairs in order may tell us very little about the
+ranks. We can use the list itself to find better numbers.
+
+Suppose we have the following ranks. Each pair appears twice so we can easily
+compare rows.
+
+| Entity |  A |  B |  C |  D |  E |  F |
+| ------ | -: | -: | -: | -: | -: | -: |
+| A      |    |  2 |  3 |  1 |  2 |  3 |
+| B      |  2 |    |  1 |  2 |  3 |  1 |
+| C      |  3 |  1 |    |  3 |  1 |  2 |
+| D      |  1 |  2 |  3 |    |  2 |  3 |
+| E      |  2 |  3 |  1 |  2 |    |  1 |
+| F      |  3 |  1 |  2 |  3 |  1 |    |
+
+Compare A and D against every other Entity. Both have rank 2 with B and E, and
+rank 3 with C and F. Exchanging A and D leaves the table unchanged. We can give
+them the same number. Doing this for every pair gives three groups.
+
+| Number | Entities | Rank with group 0 | Rank with group 1 | Rank with group 2 |
+| -----: | -------- | ----------------: | ----------------: | ----------------: |
+|      0 | A, D     |                 1 |                 2 |                 3 |
+|      1 | B, E     |                 2 |                 3 |                 1 |
+|      2 | C, F     |                 3 |                 1 |                 2 |
+
+Within a group, the entry gives the rank of two distinct members. We can now
+look up any rank using just the group numbers. We can also see a rule in this
+smaller table. Each row starts one place further along the repeating sequence 1,
+2, 3. Add the two group numbers, divide by three and add one to the remainder.
+For instance, C and E give $2+1=3$, so their rank is 1.
+
+Even a few changed ranks can leave us with almost no identical rows. Here is one
+way to find groups in that case.
+
+1. Choose a sample of Entities. Describe every Entity by its ranks with the
+   sample. Use a fixed value where an Entity would be compared with itself.
+2. Choose a few descriptions to start the groups. Assign each Entity to the
+   group whose description differs from its own in the fewest places.
+3. At each position in a group's description, substitute the most frequent value
+   among its members. Assign the Entities again. Repeat until the groups stop
+   changing or we reach a limit on the number of attempts.
+4. For each two groups, including a group paired with itself, take the most
+   frequent rank among the pairs of distinct members. Keep the corrections for
+   every pair where this prediction fails.
+5. Try several numbers of groups. For each, compare storing the small table
+   directly with deriving a formula for it. Include the cost of telling the
+   reader which group each Entity belongs to.
+
+This lets us separate two searches. First find which Entities can share a
+number. Then try different assignments of numbers to the groups. In the example
+only six assignments are possible, even though there are 720 ways to number the
+original six Entities individually.
 
 ### Recovering coordinates
 
@@ -472,31 +698,76 @@ a shortest program producing a given list on a fixed general programming system.
 In general there is no algorithm that computes that length. We can still compare
 the sizes of the functions we actually find.
 
+### How much compression the Space axioms guarantee
+
+Choosing individual answers independently can lead to a contradiction. For
+example, $AB<AC$, $AC<BC$ and $BC<AB$ cannot all hold. Storing one integer per
+unordered pair already excludes such contradictions.
+
+In a finite universe with as many dimensions as we need and no additional
+Collection constraints, **any** assignment of positive ranks to the pairs can be
+drawn. One construction starts with all squared distances equal and adds a
+sufficiently small multiple of each pair's rank to its squared distance. The
+[drawing and counting argument](inference/experiments/functional/panel/orderings.md)
+gives the details.
+
+Consider a
+[file of 34,691 decisions](inference/experiments/algorithms/compiler/functions/)
+about 6,119 words. Only 30,206 different pairs occur in these decisions. Fix
+compatible ranks for all of those pairs. Each of the remaining 18,687,815 pairs
+can independently take any rank from 1 through 16.
+
+Could many of these choices give the same individual answers? In this example
+almost every assignment gives a different set of answers. If we choose each free
+rank uniformly and independently, it is overwhelmingly likely that at each rank
+we can get from any Entity to any other by following pairs of that rank. Then
+both tests in Part I pass. The individual answers fix the entire Ordering, and
+all 16 ranks occur.
+
+Even if the reader already has the file and knows how we ranked the pairs in it,
+some completions therefore require at least 74,751,259 bits to preserve the
+individual answers. Using four bits per free pair takes 74,751,260 bits. Any
+substantial saving depends on further regularity in the answers we actually
+have.
+
 ### A procedure for selecting a function
 
-1. Specify whether we need to regenerate the list in order, look up individual
-   positions, or both. Set limits on the time and memory we can spend.
-2. Store the list directly using the necessary number of bits per entry. Keep
-   this as a candidate throughout the search.
-3. Try short expressions, repeated sequences and functions for parts of the
-   list. For pair ranks, also try recovering links and coordinates from the
-   table.
-4. For each promising function, try several ways to encode the corrections.
-   Count the bytes after writing all the data required by the reader.
-5. Reopen the result using only the saved description. Reproduce every integer
-   and compare it with the original. Check that indexed lookups give the same
-   answers.
-6. Among the verified descriptions that meet the time and memory limits, keep
+1. Decide what the function must preserve. If we only need individual answers,
+   try assigning simpler ranks. If we need the whole Ordering, try a score that
+   puts every pair in the right place. If we need the original integers, include
+   the work of recovering them from the scores.
+2. Decide how we will use the result. Comparing two scores, looking up one rank
+   and regenerating the list can have very different costs. Set limits on time
+   and memory for the operations we need.
+3. Pack the integers directly. Keep this as a candidate throughout the search.
+4. Try expressions in the position and in the original Entity numbers. Also look
+   for repeated sequences and different rules for parts of the list.
+5. Try deriving new numbers for the Entities. Compare rows, look for groups,
+   follow links between pairs and fit coordinates. Repeat the expression search
+   on the new numbers.
+6. For each promising function, search for a rule for its errors. Encode any
+   remaining corrections. Count the bytes for the whole description, including
+   new Entity numbers and any index needed for lookup.
+7. Reopen the result using only the saved description and the common reader. For
+   individual answers, check the order and ties in every row. For an Ordering,
+   check the order and ties of the entire list. For exact integers, compare
+   every entry. Test the required lookups as well.
+8. Among the verified descriptions that meet the time and memory limits, keep
    the smallest.
 
-## Part V. Tests on two lists of word ranks
+## Part V. Tests on different universes
 
-### Preparing the lists
+We [compared searches on 17 lists](inference/experiments/functional/panel/).
+Nine came from different ways of completing the word file. Six came from human
+ratings of image pairs. For the other two we chose rules for comparing voting
+records and handwritten digits. In these tests we required the function to
+reproduce every integer in the list it received.
 
-We started with the same 6,119 words and 34,691 individual decisions. The
-decisions leave most questions open. For these tests we made two different
-choices of answers for the open questions. Both preserve every original
-decision.
+### Two completions of the word file
+
+We started with the same 6,119 words and 34,691 individual decisions. Most
+questions were still open. Here are the first two ways we supplied the missing
+answers.
 
 - For the [graph list](inference/experiments/algorithms/compiler/functions/), we
   used shortest paths to supply the missing ranks.
@@ -574,6 +845,106 @@ list if we could afford the memory. With less memory, we would use the graph
 with stored path lengths for the first list and the fitted coordinates with
 indexed corrections for the second. For storage alone we would compress the
 corrections together in both cases.
+
+### Seven more completions of the word file
+
+We tried seven more rules for assigning ranks. In each case we replaced the
+ranks of the 30,206 pairs in the original file with the ranks assigned by the
+procedure in Part I. We checked every original decision afterward.
+
+Here are examples of the sizes we obtained. Each original list took 9,359,021
+bytes. The sizes include the corrections. The searches used different ways of
+storing those corrections.
+
+| Rule for the remaining pairs                                                                                    | Representation                                                                             |     Bytes |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------: |
+| Always give rank 10.                                                                                            | [Constant and exceptions](inference/experiments/functional/panel/newton.csv)               |   111,873 |
+| Use a polynomial of degree four in the two Entity numbers.                                                      | [Polynomial](inference/experiments/functional/classes/)                                    |    35,711 |
+| Apply the same polynomial after randomly renumbering the Entities.                                              | Polynomial on 32 groups                                                                    |    39,404 |
+| Add two hidden numbers. Give rank 1 plus the remainder after division by 16.                                    | Polynomial on 16 groups                                                                    |    38,510 |
+| Give each Entity a binary label. Count places from the right through the highest digit where the labels differ. | Table for 256 groups                                                                       |   144,148 |
+| Use three different rules for three parts of the table.                                                         | [Three separate formulas](inference/experiments/functional/panel/#recovering-a-polynomial) |   104,548 |
+| Choose each rank independently from 1 through 16.                                                               | Packed list                                                                                | 9,359,021 |
+
+We knew which rules we had used. The search programs received only the completed
+lists and their dimensions. We chose some searches after seeing what earlier
+attempts had found.
+
+The two polynomial lists illustrate the effect of the Entity numbers. Taking
+differences along rows and columns recovered all six terms on the first list.
+The only errors were the 28,545 ranks we had changed to preserve original
+decisions. On the randomly renumbered list the same method cost more than
+storing all the ranks directly.
+
+The [grouping procedure](inference/experiments/functional/classes/) found 32
+groups on the renumbered list. A table of ranks between groups, the group
+assignments and the corrections took 39,665 bytes. Finding a polynomial for the
+group table brought the total down to 39,404 bytes. Of those, 35,563 bytes
+described the 28,574 corrections. **Finding the groups accounted for nearly all
+the saving.** Replacing the group table with a polynomial saved another 261
+bytes.
+
+On the list with three rules, fitting the three regions separately recovered all
+three rules. We had chosen the division in advance. On the randomly filled list,
+the expressions we found gave no substantial saving over four bits per entry.
+
+### Human ratings of image pairs
+
+In each of [six sets of images](inference/experiments/functional/observed/),
+people rated all 7,140 pairs of 120 images. We ranked pairs by their mean
+rating. For example, if the mean for $AB$ exceeded the mean for $AC$, we took A
+to favor B over C. These are comparisons of averages.
+
+The number of ranks matters even before we try to compress the list. Rounding
+the means to 16 levels turned 1,058,931 of the 5,055,120 individual answers into
+new ties. A function that reproduced the rounded list perfectly would still give
+a different answer to about one question in five.
+
+We also ranked the pairs by their exact means and applied the rank assignment in
+Part I. The six sets needed between 65 and 112 ranks to preserve all individual
+answers. We then tested the original lists of ranks from the exact means with
+the
+[two-term score search](inference/experiments/functional/distinct/#lower-bounds-for-the-exact-human-lists)
+that found the 25-byte formula in Part II. We tried 244 numberings per set.
+Every formula using the tested terms and numberings required corrections for at
+least 31.8% of the pair ranks in each set.
+
+### Recovering attributes from voting records
+
+In the [last two tests](inference/experiments/functional/empirical/) we computed
+ranks from observations. We compared handwritten digits by the overlap of their
+ink on a grid. We compared 435 voting records on 16 issues by counting
+disagreements. A missing vote on either side counted as half a disagreement. We
+dropped any fractional part, limited the count to 15 and added one to get the
+rank.
+
+Our [first search](inference/experiments/functional/symbolic/) limited
+expressions to five symbols and stored each error separately. It kept the packed
+list in both cases. For the votes we tried a more specific question. Given the
+voting rule and the ranks, could we recover how each person voted?
+
+Take two people who voted on every issue and differed on just one. Compare their
+ranks with a third person. The other 15 issues contribute exactly the same
+amount to both totals. The difference reveals which of the two the third person
+agreed with, unless the limit of 15 hides it. A missing vote on that issue gives
+the same contribution to both totals.
+
+The search subtracted rows to find candidate patterns of votes. It found 14 of
+the 16 columns this way and tried assignments for the remaining two, discarding
+any that contradicted a rank. We used the original records during development.
+The final program received only the ranks and recovered all 16 columns up to
+their order and an exchange of yes and no within each column. Those changes
+leave every rank unchanged.
+
+The recovered values and header took 1,400 bytes. They reproduced all 94,395
+ranks without corrections. The packed list took 47,208 bytes.
+
+For a new list of pair ranks, we would try changing how we represent the
+Entities early in the search. The voting records illustrate what we can do when
+we already know which attributes to look for. The randomly renumbered polynomial
+illustrates what we can do with just the rows of ranks. In that case we could
+have stopped after finding the groups and still obtained almost the entire
+saving.
 
 The [experiments](inference/experiments/functional/) include the programs,
 measurements and sources for these methods.
