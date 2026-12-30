@@ -1,0 +1,11 @@
+prefix tested 1386837 violated 0
+additive tested 1386837 violated 0
+inconsistent group 2 at 4078,4095,0,2 ranks 15 15 14 14 and 13 16
+additive groups 0 failed prefix discovery
+sum tested 1386837 violated 634725
+graph tested 3104165 violated 1721401
+inconsistent group 2 at 5666,6072,50,2428 ranks 12 13 9 11 and 13 14
+graph groups 0 failed prefix discovery
+vectors tested 3104165 violated 2502249
+inconsistent group 0 at 6061,6097,0,99 ranks 7 14 9 14 and 15 16
+vectors groups 0 failed prefix discovery

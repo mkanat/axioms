@@ -6,6 +6,40 @@ order count toward the size. The code for each method is shared across inputs
 and excluded. These are separate research programs with different access
 requirements.
 
+## Searching for mathematical rules
+
+The [comparison across 17 universes](panel/) includes seven more ways to
+complete the same word decisions, six sets of human image ratings and two sets
+of observations. The [literature review](literature/) explains three approaches
+to finding expressions, with an example.
+
+First decide whether we need to preserve the integers, the Ordering, or only the
+individual answers. The [Ordering test](panel/orderings.md) determines when
+individual answers force even the comparisons of disjoint pairs. In one
+[answer-preserving experiment](freedom/), changing 522,242 of 523,776 ranks
+allowed a formula using just 1,281 bytes.
+
+| Search                                                    | What the tests established                                                                                                            |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [Longer arithmetic expressions](beam/)                    | Searching for a second formula for the errors recovered two rules missed on the first pass.                                           |
+| [Evolving expressions](evolution/)                        | Up to 31 tokens recovered four hidden rules across repeated trials. The five-token search missed all four.                            |
+| [Shared expressions across rows](shared/)                 | A single 23-byte description generated 2,096,128 ranks in a synthetic example.                                                        |
+| [Polynomial coefficients](panel/#recovering-a-polynomial) | Repeated differences recovered the six terms of a quartic even with 28,545 altered entries.                                           |
+| [Hidden classes and arithmetic](classes/)                 | Learning 32 classes recovered the permuted quartic. Most savings came from the classes themselves.                                    |
+| [Ordering the outputs of a formula](distinct/)            | A rule with different coefficients reproduced 2,096,128 distinct ranks exactly.                                                       |
+| [Hidden line and circle coordinates](relabel/)            | Two methods recovered a cyclic rule even when the rank for each gap was random.                                                       |
+| [Tree distances](metric/)                                 | Two overlapping hierarchies could be separated and recovered in 21 synthetic trials.                                                  |
+| [Functions of ranks to reference Entities](circuits/)     | The search derived the combining operation as well as four reference columns on a synthetic test.                                     |
+| [Hidden voting attributes](empirical/)                    | Given the scoring rule, the ranks sufficed to recover 16 voting columns up to sign and order.                                         |
+| [Exact human rating means](observed/)                     | Preserving individual answers required 65 to 112 ranks in the six datasets.                                                           |
+| [Boolean formulas](boolean/)                              | Recovering 17 terms was possible even after 18,602 edits. The exact expanded expression for the edited data needed millions of terms. |
+| [Recurrences](recurrences/)                               | On both original word lists an exact fixed affine recurrence needs a window of over nine million entries.                             |
+
+The successes on planted examples establish that the searches can recover those
+structures. None of the new searches found a shorter exact description of the
+original two lists than the best archives reported below. The lower bounds in
+the studies each concern a particular family of functions.
+
 ## Input files
 
 Both tests concern the same 6,119 Entities. The original decisions leave most

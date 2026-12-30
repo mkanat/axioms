@@ -1,0 +1,3 @@
+file,minimum_memory,first_start,second_start,next_first,next_second,distinct_contexts
+tmp/word-ranks/ranks.bin,30484,9219762,8049177,1,16,18687537
+tmp/semantic-ranks/ranks.bin,5853,1574584,1592143,9,10,18712168

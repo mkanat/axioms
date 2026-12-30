@@ -1,0 +1,5 @@
+input,reduction,trials,matching,lower_bound
+graph,min,70001,2578,2578
+graph,max,70001,283,288
+vector,min,70003,3053,4636
+vector,max,70001,2947,3672

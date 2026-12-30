@@ -1,0 +1,15 @@
+list,method,tried,postfix,tokens,modal_errors,layout,bytes,packed
+graph,global,0,1,1,13195476,dense,6275359,9359021
+graph,ids-short,6090,Ga-,3,13195476,dense,6269244,9359021
+graph,ids-long,266256,aaahh^+,7,13195476,dense,6267783,9359021
+graph,ids-repair,174756,Ga-8+,5,13195476,dense,6269246,9359021
+graph,means-sum,0,xy+h,4,8884588,dense,4116075,9359021
+graph,means-short,9020,xyM8/,5,7961448,dense,3386322,9359021
+graph,means-long,289296,1Gxhyh+m+xyM8/G%m,17,7513524,dense,3194189,9359021
+vectors,global,0,1,1,15950918,dense,7904323,9359021
+vectors,ids-short,6090,ana/^,5,15942542,dense,7900826,9359021
+vectors,ids-long,266256,4ih^bl+H^bihMbl+M,17,15950918,dense,7904315,9359021
+vectors,ids-repair,174756,ana/^24a-il^nhM+^,17,15943295,dense,7899789,9359021
+vectors,means-sum,0,xy+h,4,14069456,dense,6648905,9359021
+vectors,means-short,9020,xhyh+,5,14068356,dense,6670496,9359021
+vectors,means-long,289296,12xhyh+-Gm-,11,14000099,dense,6512481,9359021
