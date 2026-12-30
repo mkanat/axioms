@@ -6,6 +6,11 @@ answers and then used that same family of functions to compress the result. The
 compression ratio of 249 to one measures this particular choice. The word data
 alone leave most answers open.
 
+A [second completion using word vectors](semantic/) tests how the same graph
+method performs on more realistic data. It needs 16.26 million corrections
+there. The vector method preserved the original decisions and agreed more often
+with external judgments.
+
 The
 [original file](https://github.com/mkanat/space-ai/blob/f2d6e7a/space/words.csv)
 has 6,119 words and 34,691 individual decisions. We kept every one and created a
