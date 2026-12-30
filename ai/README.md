@@ -11,6 +11,10 @@ for the statements in the paper.
 [Algorithms for Inferring from Similarity](algorithms.md) walks through various
 algorithms for actually performing inference from Similarity and Collections.
 
+[Functional Compression of Similarity Ranks](functional_compression.md) shows
+how to represent individual answers as a list of integers and derive smaller
+functions that reproduce the list exactly.
+
 [Which Decisions Matter?](decisions.md) asks which previous Similarity answers
 rule out a particular answer to a new question and how to find the fewest
 decisions that explain what we know.
