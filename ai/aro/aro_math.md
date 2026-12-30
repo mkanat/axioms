@@ -18,10 +18,12 @@ possible.
 
 ## The Axiomatic Relational Observer
 
-The model in `src/aro` is called the **Axiomatic Relational Observer (ARO)**.
-Its central idea is that language can be modeled as relationships between points
-in a learned Euclidean space, with the neural network explicitly operating on
-the geometry of those relationships.
+The model in
+[`src/aro`](https://github.com/mkanat/geometric-llm-poc/tree/main/src/aro) is
+called the **Axiomatic Relational Observer (ARO)**. Its central idea is that
+language can be modeled as relationships between points in a learned Euclidean
+space, with the neural network explicitly operating on the geometry of those
+relationships.
 
 The most interesting part is that the architecture imposes mathematical
 constraints on how those points can interact, move, and retrieve information
