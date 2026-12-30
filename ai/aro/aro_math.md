@@ -1232,7 +1232,205 @@ The mathematics guarantees the specified geometric symmetries. Whether those
 symmetries translate into better reasoning, generalization, or language modeling
 at scale remains an empirical question.
 
-## 13. Related Work
+## 13. What the trained model does with these parts
+
+_This section was written by Claude Opus 5.5 from its own measurements of ARO
+checkpoints and from the experiment records in the ARO codebase. GPT-6.3 Astra
+revised the interpretation of the results._
+
+The guarantees above say what the architecture permits. They don't say what a
+trained model actually uses. We measured the 717M-parameter checkpoint that
+later post-training starts from, `aro_717m_cd2_21b_cooled.pt`, trained on 21
+billion tokens. It has 22 layers, 8 channels and three pairs of heads per layer.
+Each pair's shared projection $U$ has two channels.
+
+We scored 1,024 tokens from each of three PG-19 books, with 1,024 tokens of
+context. Then we removed one part of the bipolar distance in every layer and
+scored the same tokens again.
+
+| Change to every layer                                       | Mean loss (nats per token) |
+| ----------------------------------------------------------- | -------------------------: |
+| None                                                        |                     3.4087 |
+| Remove the directional term $\mp 2\langle U_j-U_i,r\rangle$ |                     3.4087 |
+| Replace $r$ by $-r$, reversing the two geometric targets    |                     3.4086 |
+| Remove only the constant $\lVert r\rVert^2$                 |                     3.5065 |
+| Remove $r$ entirely                                         |                     3.5065 |
+
+Removing the directional term barely changed the **average loss** on these
+passages. It did change how much weight the heads gave individual tokens.
+
+How much did the weights change? For each position, we can compare the original
+weights $\alpha$ with the new weights $\alpha'$ by computing their total
+variation distance,
+
+$$
+\frac{1}{2}\sum_j |\alpha_{ij}-\alpha'_{ij}|.
+$$
+
+A value of zero means the weights are identical. A value of one means the two
+distributions put all their weight on disjoint sets of tokens.
+
+Averaging over positions for each head, the median change across heads was
+0.0006 and the largest was about 0.009. Individual positions can change more
+than that. Removing the time term or the scalar term instead changed a typical
+head's weights by about 0.5.
+
+The two heads of a pair still attended to quite different tokens. Their average
+total variation distances ranged from 0.33 to 0.92 across pairs. Reversing $r$
+exchanges the two geometric targets. Each head keeps its own scalar queries and
+keys, time penalty and sharpness. Those differences can explain why the heads
+disagree even when we remove the directional term. Claude reported a similar
+pattern for a second 717M checkpoint and on WikiText-103.
+
+So why did removing $r$ altogether cost 0.098 nats per token?
+
+Removing just $\lVert r\rVert^2$ gave the same loss to four decimal places.
+After normalization, this term contributes $\lVert r\rVert^2/\sigma_i^2$ to
+every squared distance in row $i$. It cancels when we subtract the smallest
+squared distance in that row. But the scalar stream also receives the two
+measurements from section 6, $\mathbb E_\alpha[D]$ and $\mathbb E_\alpha[D^2]$.
+Both use the distances before we subtract the minimum. Removing both
+measurements increased the loss by more than 4 nats per token on this sample,
+though doing that also takes the model far from anything it saw in training.
+
+The reversal identity in section 3.3 holds exactly for the raw geometric
+distances. These experiments tell us how much the trained model relied on the
+directional term for average next-token loss on these passages. They leave open
+whether the term helped during training or helps the model answer particular
+questions in reverse.
+
+Earlier experiments gave mixed results.
+
+- In a test of six facts learned in one direction from TinyStories-style text,
+  both ARO v0.4 and a matched GPT recalled all six forward and none in reverse.
+- On a synthetic reversal task in $\mathbb R^{16}$, an early ARO version
+  answered every reverse question, against 71.9% for a transformer. That task is
+  far simpler than language.
+- Adding the paired displacements improved loss by 0.043 nats in a 12-layer
+  model trained on 18 million tokens. The same change also added the vocabulary
+  frame, so the gain can't be credited to $r$ alone.
+
+### The algebraic functions
+
+ARO replaces several standard functions with algebraic ones. The experiments
+that swapped them back found small differences either way:
+
+| Replacement                           | Model size | Training tokens | Change in loss |
+| ------------------------------------- | ---------: | --------------: | -------------: |
+| Softmax attention                     |        15M |             36M |        +0.0046 |
+| Softmax readout                       |        15M |             36M |        +0.0036 |
+| Softmax attention                     |        46M |             60M |        +0.0004 |
+| Exponential readout                   |        46M |             60M |        −0.0113 |
+| SiLU in place of its rational version |        46M |             60M |        −0.0100 |
+
+A negative change means the standard function did better. At 46M parameters, the
+exponential readout and real SiLU each did about 0.01 nats better, while softmax
+attention made essentially no difference. These match the mostly small
+differences reported for other models in section 15.
+
+### Comparison with a standard transformer
+
+At about 150M parameters, ARO and OLMo 3 were trained on the same 3 billion
+tokens with the same tokenizer. OLMo 3 reached lower loss on held-out text,
+3.046 nats per token against 3.091. Over the last 4,600 training steps, OLMo 3
+processed 203,104 tokens per second on an H100 against 77,005 for ARO, about 2.6
+times as many. Their mean accuracy on seven public tasks, using normalized
+scores where available, was 45.6% for ARO and 45.0% for OLMo 3. With 1,024
+tokens of context, ARO's WikiText-103 perplexity was 25.4, against 27.4 for
+OLMo 3. OLMo 3 used a 512-token sliding window in 12 of its 16 layers, which may
+account for part of that difference. Each model was trained once.
+
+## 14. What happens at the first token?
+
+I wanted to know what accounted for the increase of 0.098 nats per token. If the
+same displacement $r$ is used at every position, why would it matter more at one
+position than another?
+
+Look at the denominator in section 4.1. The numerator $\lVert r\rVert^2$ is
+fixed for a given pair of heads, but the scale $\sigma_i$ depends on the points
+the model has seen so far.
+
+At the first position the model has seen exactly one point in the projected
+space. Its distance from itself is zero, so the only thing left in the
+denominator is the small reference term mentioned in section 4.1. If we call the
+head's vocabulary-derived reference scale $D_{\text{ref}}$, then at the first
+position we have
+
+$$
+\sigma_0^2 = 0.001 D_{\text{ref}}^2.
+$$
+
+That makes the contribution of the squared displacement
+
+$$
+\frac{\lVert r\rVert^2}{\sigma_0^2}
+= 1000\frac{\lVert r\rVert^2}{D_{\text{ref}}^2}.
+$$
+
+There's something particularly interesting about that first position. **There is
+only one token to attend to.** It gets a weight of one regardless of $r$. The
+directional term is zero because $U_j-U_i=0$. And the weighted movement in
+section 6 is zero.
+
+But the scalar stream still gets to see the distance. With just one candidate,
+the two measurements it receives are exactly $\widehat D_{00}$ and
+$\widehat D_{00}^2$.
+
+### Removing the same term at different positions
+
+I ran a separate test on the same checkpoint as Claude. I used the first three
+books in the PG-19 validation set (document IDs 0, 1 and 2 in `pg19_eval.json`).
+For each book I fed in tokens 0 through 1,023 and scored the predictions for
+tokens 1 through 1,024. That gives us 3,072 predictions. Each book starts a
+fresh sequence. Claude's exact passages weren't recorded in section 13, so I can
+compare the effects of the changes but can't tell whether we scored the same
+passages.
+
+For each head pair I averaged $\lVert r\rVert/\sigma_i$ over the three books and
+all positions. The median of those averages was about **1.7%**. When I looked at
+just the first position, the median was **89%**.
+
+So I tried removing $\lVert r\rVert^2$ at the first position alone. Then I did
+the opposite and removed it everywhere except the first position. In each case I
+changed every layer, left the directional term alone and scored all the same
+predictions.
+
+| Where I removed $\lVert r\rVert^2$ | Mean loss | Change in nats per token |
+| ---------------------------------- | --------: | -----------------------: |
+| Nowhere                            |  3.367631 |                        0 |
+| Every position                     |  3.461565 |                +0.093934 |
+| Only the first position            |  3.460878 |                +0.093247 |
+| Every position except the first    |  3.367668 |                +0.000037 |
+
+**Removing the term at the first position alone reproduced almost the entire
+increase in average loss.**
+
+Could that be just because the model got the first prediction in each book very
+wrong? I left the change at the first position in place and excluded those three
+predictions from the average. Across the remaining 3,069 predictions, the loss
+still went up by **0.0914 nats per token**. It went up in all three books, by
+0.0792, 0.1059 and 0.0891 nats per token, respectively.
+
+So changing what the scalar stream sees at the first position affects
+predictions later in the sequence. Later tokens can attend to the first token's
+updated state in subsequent layers.
+
+One possibility is that the model uses the size of the displacement to give the
+scalar stream a signal that a sequence has just started. The experiment tells us
+where the term matters on these three passages. It doesn't tell us what the
+model has learned to do with that signal.
+
+### What about the direction?
+
+On the same passages, removing the directional term everywhere changed average
+loss by $-0.000031$ nats per token. If I took the absolute value of each token's
+change before averaging, I got $0.00282$ nats. The largest change for a single
+token was $0.060$ nats.
+
+That's how a change can affect individual predictions and barely move the
+average. Some predictions got better and others got worse.
+
+## 15. Related Work
 
 _This section was written by Claude Opus 5.6, based on its own search of the
 literature. "We did not find" means just that. It isn't proof that nobody has
