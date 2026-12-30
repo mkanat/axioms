@@ -6,6 +6,8 @@
   shortcuts, combinations and cases where the extra work slows inference.
 - [When should Similarity rules feed into one another?](algorithms/propagation/)
   compares repeated inference with specialized algorithms and direct solvers.
+- [Functional compression](functional/) compares methods for deriving an exact
+  function from a fixed list of ranks.
 - [What do model comparisons mean?](behavior/) tests whether Similarity
   judgments predict word senses and next-token choices.
 - [Can Similarity inference eliminate neural network weights?](compression/)
