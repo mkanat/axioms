@@ -6,6 +6,17 @@ order count toward the size. The code for each method is shared across inputs
 and excluded. These are separate research programs with different access
 requirements.
 
+## Combining functions
+
+The [multiple-function study](multiple/) compares seven searches across the 17
+development lists and 24 additional synthetic lists. It investigates the cost of
+choosing a function, gives examples of discovered selection rules and separates
+the blind results from follow-up searches informed by the generators. For the
+original word lists, modeling graph links and corrections together reduced the
+archive to 20,859 bytes. Learning a second score from earlier corrections
+reduced the word-vector archive to 1,502,449 bytes. Both require sequential
+decoding.
+
 ## Searching for mathematical rules
 
 The [comparison across 17 universes](panel/) includes seven more ways to
@@ -36,9 +47,8 @@ allowed a formula using just 1,281 bytes.
 | [Recurrences](recurrences/)                               | On both original word lists an exact fixed affine recurrence needs a window of over nine million entries.                             |
 
 The successes on planted examples establish that the searches can recover those
-structures. None of the new searches found a shorter exact description of the
-original two lists than the best archives reported below. The lower bounds in
-the studies each concern a particular family of functions.
+structures. The lower bounds in the studies each concern a particular family of
+functions.
 
 ## Input files
 
@@ -99,6 +109,8 @@ numbers do not establish a single ordering by lookup speed across studies.
 | [Predict from earlier decoded entries](context/)                                                 | 1,409,385 |    2,523,612 | Sequential, requires matching numerical operations       |
 | [Fit intervals between ranks](ordinal/)                                                          |  Untested |    1,722,599 | Sequential                                               |
 | [Binary decision diagrams](bits/)                                                                | 3,407,415 |    9,116,184 | Expand node arrays for fast access.                      |
+| [Joint prediction of graph records](multiple/graph/)                                             |    20,859 |     Untested | Expand the link and correction records together.         |
+| [Learn a second score during decoding](multiple/ordinal/)                                        |  Untested |    1,502,449 | Sequential                                               |
 | XZ, preset 6                                                                                     | 2,311,844 |    6,887,556 | Sequential                                               |
 
 The signed dot product study also measures other block sizes. The decision

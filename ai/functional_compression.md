@@ -447,6 +447,48 @@ Our [piecewise compiler](inference/experiments/functional/pieces/) reduced one
 mixed list of 1,048,576 integers from 2,621,464 to 199,704 bytes. Shuffling the
 same integers left it unable to save any space.
 
+### Finding the division between functions
+
+When the entries represent pairs, we can divide the Entities into groups. Two
+groups give us three places to try functions. Both Entities could be in the
+first group, both in the second, or one in each.
+
+In a
+[test with 768 Entities](inference/experiments/functional/multiple/regions/) the
+search received the ranks in pair order. It found the following rule for the
+rank minus one, where $a<b$.
+
+| Condition              | Calculation                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| $b<220$                | Add $a+b+1$ and keep the remainder after division by 16.           |
+| $a<220$ and $b\ge 220$ | Return 13.                                                         |
+| $a\ge 220$             | Subtract $a$ from $b$ and keep the remainder after division by 16. |
+
+How did it find 220? A formula that works on part of the table can start making
+many errors when we reach another part. The search tried formulas on samples of
+pairs, then looked for rows and columns where the pattern of errors changed. At
+promising cuts it fitted functions separately on each side. It kept a split only
+when the complete description, including the instructions for choosing a side,
+saved space.
+
+The three formulas took nine bytes. Two tests specifying where to use them took
+six bytes. With a ten-byte header, 25 bytes reproduced all 294,528 ranks
+exactly.
+
+### Choosing between functions that agree
+
+Suppose one function adds the two Entity numbers and another subtracts the
+smaller from the larger. Both keep the remainder after division by 16. For the
+pair 8 and 32, both give 8. We can choose whichever function makes the selection
+rule simpler.
+
+On [another list](inference/experiments/functional/multiple/cascade/), switching
+from subtraction to addition only when subtraction gave the wrong answer took
+509 bytes including the functions. Allowing switches where the functions agreed
+revealed a simpler rule. Look at the sixth binary digit from the right in each
+Entity number. If the digits differ, add. Otherwise subtract. That description
+took 34 bytes in the same experiment, with no corrections.
+
 ## Part III. Using relationships between pairs
 
 ### Deriving a graph
@@ -742,17 +784,20 @@ have.
 3. Pack the integers directly. Keep this as a candidate throughout the search.
 4. Try expressions in the position and in the original Entity numbers. Also look
    for repeated sequences and different rules for parts of the list.
-5. Try deriving new numbers for the Entities. Compare rows, look for groups,
+5. Look for parts of the table where different functions work well. Try cuts at
+   changes in the pattern of errors. Where several functions agree, choose the
+   one that simplifies the rule for switching.
+6. Try deriving new numbers for the Entities. Compare rows, look for groups,
    follow links between pairs and fit coordinates. Repeat the expression search
    on the new numbers.
-6. For each promising function, search for a rule for its errors. Encode any
+7. For each promising function, search for a rule for its errors. Encode any
    remaining corrections. Count the bytes for the whole description, including
    new Entity numbers and any index needed for lookup.
-7. Reopen the result using only the saved description and the common reader. For
+8. Reopen the result using only the saved description and the common reader. For
    individual answers, check the order and ties in every row. For an Ordering,
    check the order and ties of the entire list. For exact integers, compare
    every entry. Test the required lookups as well.
-8. Among the verified descriptions that meet the time and memory limits, keep
+9. Among the verified descriptions that meet the time and memory limits, keep
    the smallest.
 
 ## Part V. Tests on different universes
@@ -794,16 +839,41 @@ XZ is a general file compressor.
 | [Predict from similar rows](inference/experiments/functional/reorder/)                                                                        |           297,386 |               4,200,854 |
 | [Recover the graph](inference/experiments/algorithms/compiler/functions/semantic/#cost-of-reproducing-this-list) and compress its corrections |            37,588 |              10,184,376 |
 
-The function that did best on the graph list cost more than the entire
-word-vector list when we applied it there.
+The graph method cost more than the entire word-vector list when we applied it
+there. For the word-vector list,
+[fitting rank intervals](inference/experiments/functional/ordinal/) with 288
+coordinates per Entity gave an archive of 1,722,599 bytes.
 
-For the word-vector list,
-[fitting rank intervals](inference/experiments/functional/ordinal/) gave a
-smaller result. The best archive we found used 288 coordinates per Entity. It
-took 1,168,804 bytes for the fitted numbers, 553,769 bytes for 1,414,279
-corrections and 26 bytes for the header. The total was **1,722,599 bytes**. We
-reproduced every byte of the original file. This fit required substantial work
-on the whole table. We haven't tested fitting it at a million Entities.
+### Learning from earlier corrections
+
+When we regenerate the list in order, the reader knows every entry already
+decoded. We can use these entries to learn a second function as we go. The
+writer can follow the same steps, so we need no separate record of what the
+reader learned.
+
+On the graph list, we need to tell the reader which pairs are links and which
+require corrections to the shortest path. An Entity with many links already
+recorded may be more likely to have another link. A correction can also tell us
+where to expect a link. Using the same predictors on separate lists of links and
+corrections took 25,526 bytes.
+[Predicting both together](inference/experiments/functional/multiple/graph/)
+took **20,859 bytes**. The graph and all 16,578 corrections stayed the same.
+
+On the word-vector list, we tried 320 coordinates, varied the precision of the
+stored numbers and changed how we encoded them. At the precision we chose, the
+archive took 1,626,265 bytes. We then added a
+[second function](inference/experiments/functional/multiple/ordinal/) to adjust
+scores near a threshold. If a pair needed a higher score, for example, the
+reader could learn to increase the score on later pairs involving either Entity
+and a similar partner. The remaining errors still received exact corrections.
+This brought the size down to **1,502,449 bytes**. The best result we found
+without the second function, trying several precisions, was 1,568,017 bytes.
+
+Both archives reproduced the original files byte for byte. They require
+sequential decoding. We haven't tested fitting these functions at a million
+Entities.
+
+### Limits of simpler formulas
 
 There is a mathematical reason to consider functions with thresholds and
 corrections. For either of these lists, an ordinary polynomial of the position
@@ -884,9 +954,14 @@ described the 28,574 corrections. **Finding the groups accounted for nearly all
 the saving.** Replacing the group table with a polynomial saved another 261
 bytes.
 
-On the list with three rules, fitting the three regions separately recovered all
-three rules. We had chosen the division in advance. On the randomly filled list,
-the expressions we found gave no substantial saving over four bits per entry.
+On the list with three rules, we first supplied the division in advance. We then
+repeated the test with the search from Part II. It found the division at Entity
+3,059 on both axes, recovered all three formulas and stored all 28,760
+corrections. Using the same options for storing the errors, the best unsplit
+description took 85,892 bytes. The one with the
+[learned division](inference/experiments/functional/multiple/regions/) took
+39,981 bytes. On the randomly filled list, the expressions we found gave no
+substantial saving over four bits per entry.
 
 ### Human ratings of image pairs
 
@@ -945,6 +1020,15 @@ we already know which attributes to look for. The randomly renumbered polynomial
 illustrates what we can do with just the rows of ranks. In that case we could
 have stopped after finding the groups and still obtained almost the entire
 saving.
+
+In a [comparison of seven searches](inference/experiments/functional/multiple/),
+we also tried 24 new synthetic lists. The teams finished developing the searches
+before testing them on the new lists. We withheld the rules used to make them.
+Allowing combinations of functions reduced the best size on 18 of the 24 lists.
+On the other six, the three single-rule lists and three random lists, keeping
+the original choices worked just as well. We designed these cases to test
+particular kinds of rules. The results tell us little about how often each kind
+occurs in human judgments.
 
 The [experiments](inference/experiments/functional/) include the programs,
 measurements and sources for these methods.

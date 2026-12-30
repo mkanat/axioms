@@ -1,0 +1,11 @@
+input,packed,baseline,one_family,mixed,final,k,grouping,method,label_bytes,rule_bytes,parameter_bytes,errors,constant,sum,xor,line
+tmp/fc-clusters/control-0.bin,147274,15806,3874,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-1.bin,147274,15490,4237,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-2.bin,147274,15903,4246,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-3.bin,147274,16112,4113,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-4.bin,147274,15693,3981,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-5.bin,147274,15787,3967,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-6.bin,147274,15496,3921,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-7.bin,147274,15908,3923,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-8.bin,147274,15834,4121,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
+tmp/fc-clusters/control-9.bin,147274,15648,3780,614,614,4,matches,mixed,192,10,394,0,7,1,1,1
