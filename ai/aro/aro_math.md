@@ -1601,6 +1601,26 @@ Their estimated BPB values were 0.99016 and 0.97566. Those older runs used the
 development split's average bytes per token. The newer runs count the actual
 bytes scored.
 
+#### Could a longer cooldown put ARO ahead?
+
+In the comparison at 7 billion training tokens, ARO closed 39% of the gap in NLL
+during cooldown. Nearly half of that gain came in the last 1,400 updates. In the
+earlier comparison at 150M parameters, ARO closed 40% of the gap during
+cooldown. OLMo finished ahead both times.
+
+One possibility is that ARO benefits more than OLMo from spending time at low
+learning rates. These runs can't tell us whether ARO would catch up or whether
+we chose the best peak learning rate for either model.
+
+In a transformer experiment by
+[Hägele et al.](https://arxiv.org/html/2405.18392v3) (2024, Figure 5), the
+benefit of a longer cooldown leveled off at about 20% of training. A follow-up
+could double the cooldown from 5,400 to 10,800 updates by starting it after step
+42,600. For each duration, try ending the linear decrease at 10% and at 0.1% of
+each model's peak rate. Use the same peak rates and replay all 53,400 batches in
+order, switching to longer sequences after step 48,000 as before. Compare the
+final BPB gap at 2,048 tokens across several random seeds.
+
 ### 15.3 Eight public benchmarks
 
 These were **zero-shot** tests. We gave the models no worked examples. For
