@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="344" viewBox="0 0 672 344" role="img" aria-labelledby="title desc">
+<title id="title">Continuation loss on 29 books from PG-19</title>
+<desc id="desc">OLMo 3 has lower loss through 2,048 positions. From there to 32,768, ARO rises from 1.087 to 1.112 bits per byte and OLMo from 1.058 to 1.902.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+<text x="5.00" y="21.00" text-anchor="start" fill="#111827" font-size="17" font-weight="700">PG-19 loss in bits per byte</text>
+<rect x="299.00" y="44.12" width="248.00" height="227.88" fill="#eef2f7"/>
+<path d="M51.00 272.00 L547.00 272.00" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="41.00" y="277.00" text-anchor="end" fill="#475569" font-size="14" font-weight="400">1.0</text>
+<path d="M51.00 228.80 L547.00 228.80" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="41.00" y="233.80" text-anchor="end" fill="#475569" font-size="14" font-weight="400">1.2</text>
+<path d="M51.00 185.60 L547.00 185.60" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="41.00" y="190.60" text-anchor="end" fill="#475569" font-size="14" font-weight="400">1.4</text>
+<path d="M51.00 142.40 L547.00 142.40" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="41.00" y="147.40" text-anchor="end" fill="#475569" font-size="14" font-weight="400">1.6</text>
+<path d="M51.00 99.20 L547.00 99.20" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="41.00" y="104.20" text-anchor="end" fill="#475569" font-size="14" font-weight="400">1.8</text>
+<path d="M51.00 56.00 L547.00 56.00" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="41.00" y="61.00" text-anchor="end" fill="#475569" font-size="14" font-weight="400">2.0</text>
+<path d="M51.00 272.00 L51.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="51.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">128</text>
+<path d="M113.00 272.00 L113.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="113.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">256</text>
+<path d="M175.00 272.00 L175.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="175.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">512</text>
+<path d="M237.00 272.00 L237.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="237.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">1,024</text>
+<path d="M299.00 272.00 L299.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="299.00" y="297.00" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">2,048</text>
+<path d="M361.00 272.00 L361.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="361.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">4,096</text>
+<path d="M423.00 272.00 L423.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="423.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">8,192</text>
+<path d="M485.00 272.00 L485.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="485.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">16,384</text>
+<path d="M547.00 272.00 L547.00 277.00" fill="none" stroke="#475569" stroke-width="1"/>
+<text x="547.00" y="297.00" text-anchor="middle" fill="#475569" font-size="14" font-weight="400">32,768</text>
+<text x="299.00" y="329.00" text-anchor="middle" fill="#111827" font-size="15" font-weight="400">Nominal context length (tokens)</text>
+<path d="M299.00 44.12 L299.00 272.00" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="288.00" y="87.00" text-anchor="end" fill="#475569" font-size="14" font-weight="400">Training limit</text>
+<text x="310.00" y="87.00" text-anchor="start" fill="#475569" font-size="14" font-weight="400">Longer than training</text>
+<polyline points="51.00,244.81 113.00,248.65 175.00,254.53 237.00,257.57 299.00,259.58 361.00,213.21 423.00,211.33 485.00,162.66 547.00,77.09" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="46.50" y="240.31" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="108.50" y="244.15" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="170.50" y="250.03" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="232.50" y="253.07" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="294.50" y="255.08" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="356.50" y="208.71" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="418.50" y="206.83" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="480.50" y="158.16" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<rect x="542.50" y="72.59" width="9.0" height="9.0" fill="#1d4ed8" stroke="white" stroke-width="1.5"/>
+<text x="560.00" y="74.09" text-anchor="start" fill="#1d4ed8" font-size="15" font-weight="700">OLMo 3</text>
+<text x="560.00" y="93.09" text-anchor="start" fill="#1d4ed8" font-size="14" font-weight="400">1.90238</text>
+<polyline points="51.00,236.86 113.00,240.94 175.00,246.82 237.00,251.21 299.00,253.13 361.00,251.41 423.00,248.31 485.00,248.00 547.00,247.90" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="51.00" cy="236.86" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="113.00" cy="240.94" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="175.00" cy="246.82" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="237.00" cy="251.21" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="299.00" cy="253.13" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="361.00" cy="251.41" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="423.00" cy="248.31" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="485.00" cy="248.00" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<circle cx="547.00" cy="247.90" r="4.5" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<text x="560.00" y="244.90" text-anchor="start" fill="#0f766e" font-size="15" font-weight="700">ARO</text>
+<text x="560.00" y="263.90" text-anchor="start" fill="#0f766e" font-size="14" font-weight="400">1.11160</text>
+</g>
+</svg>

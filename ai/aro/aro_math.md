@@ -2,6 +2,22 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
+December 2026
+
+## Foreword: A Note From Max
+
+The model described in this paper is a proof-of-concept of a non-Transformer
+model that uses only geometric operations. The model itself was vibe coded
+(though over the course of several weeks, with a fair bit of human interaction
+from me) and so it has a ton of rough edges and likely nonsensical internals
+that could probably be polished off were some human to care enough about it. For
+me, it has done what it needed to (shown that a pure-geometric, symmetric model
+can get the same order of magnitude of capability as a Transformer) and I am
+moving on to more fundamental research now that I know that this is generally
+possible.
+
+## The Axiomatic Relational Observer
+
 The model in `src/aro` is called the **Axiomatic Relational Observer (ARO)**.
 Its central idea is that language can be modeled as relationships between points
 in a learned Euclidean space, with the neural network explicitly operating on
@@ -1326,7 +1342,7 @@ that swapped them back found small differences either way:
 A negative change means the standard function did better. At 46M parameters, the
 exponential readout and real SiLU each did about 0.01 nats better, while softmax
 attention made essentially no difference. These match the mostly small
-differences reported for other models in section 15.
+differences reported for other models in section 16.
 
 ### Comparison with a standard transformer
 
@@ -1430,7 +1446,560 @@ token was $0.060$ nats.
 That's how a change can affect individual predictions and barely move the
 average. Some predictions got better and others got worse.
 
-## 15. Related Work
+## 15. Benchmark results
+
+How well does ARO model language compared with a transformer of the same size?
+We trained an OLMo 3 transformer from scratch on the same tokens in the same
+order as ARO. Then we asked the two models to predict the same text.
+
+**OLMo predicted the next token better within the training window.** After about
+7 billion training tokens it needed 4.31% fewer bits per byte on the development
+set. It also averaged 52.91% correct on eight public tasks, against 51.40% for
+ARO.
+
+**ARO handled inputs longer than the training window better.** It had lower loss
+on all 29 books we tested at 4,096, 8,192, 16,384 and 32,768 tokens. Yet both
+models predicted the books better if we kept only the most recent 2,048 tokens.
+
+**Could they use a specific fact from farther back?** We hid a number among
+repeated sentences, then changed the number and asked again. When the number was
+more than 2,048 tokens away, ARO got both answers right in 46 of 118 cases. OLMo
+did it in two. The results changed considerably when we replaced the repeated
+sentences with prose.
+
+### 15.1 What we held fixed
+
+The main comparison uses two **base models** with about 718 million parameters
+each. We measured them before any instruction tuning, preference training or
+reinforcement learning. In the tables, 3B, 7B and 21B refer to billions of
+training tokens.
+
+| Property                  |         ARO |      OLMo 3 |
+| ------------------------- | ----------: | ----------: |
+| Parameters                | 717,923,913 | 717,758,720 |
+| Layers                    |          22 |          27 |
+| Attention heads per layer |           6 |          10 |
+| Vocabulary size           |      49,152 |      49,152 |
+| Tokens per update         |     131,072 |     131,072 |
+| Peak learning rate        |      0.0100 |      0.0012 |
+
+We used `Olmo3ForCausalLM` from Hugging Face Transformers 5.27.1, with a hidden
+width of 1,280 and tied input and output embeddings. We configured every layer
+for full causal attention. The earlier 150M OLMo in section 13 had a sliding
+window in 12 of its 16 layers. The larger comparison removes that difference in
+access to earlier tokens.
+
+Both models used the same tokenizer, document boundaries and training batches.
+The main data came largely from FineWeb-Edu and DCLM, with smaller amounts of
+educational text, mathematics, code and dialogue. The last phase included longer
+documents and books from the PG-19 training split.
+
+- For the first 48,000 updates, each sequence had 512 tokens. We raised each
+  model's learning rate to its peak over 500 updates and then held it there.
+- For the last 5,400 updates, each sequence had 2,048 tokens. We lowered each
+  learning rate linearly to one tenth of its peak. This is the **cooldown**.
+
+That gives 6,999,244,800 training positions per model. ARO trained on eight H100
+GPUs and OLMo on four. The optimizers and training precision differed. We chose
+OLMo's learning rate from three candidates using development loss at step 750.
+We ran each model once at its chosen settings. This compares the two training
+recipes at equal exposure to text. It leaves open how much any one design choice
+contributed.
+
+### 15.2 How well did they predict the next token?
+
+Suppose the model assigns probability $p_i$ to the token that actually came
+next. Let $T$ be the number of tokens we score and $B$ the number of UTF-8 bytes
+they represent. The total cost of predicting them, in nats, is
+
+$$
+S = -\sum_{i=1}^{T} \ln p_i.
+$$
+
+We report that same loss three ways.
+
+$$
+\mathrm{NLL}=\frac{S}{T},\qquad
+\mathrm{PPL}=e^{S/T},\qquad
+\mathrm{BPB}=\frac{S}{B\ln 2}.
+$$
+
+**Negative log-likelihood** (NLL) here means the average cost in nats per token.
+**Perplexity** (PPL) is the number of equally likely choices that would give the
+same average cost. **Bits per byte** (BPB) measures the cost per byte of text.
+Lower is better for all three. BPB lets us compare different tokenizers when we
+give them the same text to read and the same bytes to predict.
+
+The development set contains held-out web pages, educational text, mathematics
+and code. Each measurement covers 523,769 predictions over 2,407,955 bytes,
+excluding end-of-document markers and other targets with no bytes. We used the
+same targets throughout. We reset the context at document and sequence
+boundaries.
+
+| Model         |    Step | Tokens (B) |     BPB |    PPL |     NLL |
+| ------------- | ------: | ---------: | ------: | -----: | ------: |
+| ARO           |  48,000 |      6.291 | 1.02628 | 26.322 | 3.27039 |
+| OLMo 3        |  48,000 |      6.291 | 0.96220 | 21.460 | 3.06619 |
+| ARO           |  53,400 |      6.999 | 0.90395 | 17.824 | 2.88056 |
+| OLMo 3        |  53,400 |      6.999 | 0.86502 | 15.745 | 2.75650 |
+| ARO, original | 160,000 |     20.972 | 0.88445 | 16.751 | 2.81843 |
+| ARO, CD2      | 160,000 |     20.972 | 0.85279 | 15.143 | 2.71755 |
+
+The first two rows use 512-token sequences. The remaining rows use 2,048. The
+two 21B ARO runs branched from the same main training run at step 144,000. They
+used different data mixtures and learning-rate schedules for their final 16,000
+updates. **CD2** is the 21B checkpoint examined in sections 13 and 14. We have
+no 21B OLMo run to compare with it.
+
+#### When did OLMo pull ahead?
+
+We measured both models at 108 common training steps. At step 2,500, ARO still
+led by a small amount, 1.13022 BPB against 1.13061. At step 3,000, OLMo led,
+1.11492 against 1.11701. OLMo stayed ahead at every subsequent measurement.
+
+![OLMo first recorded lower development loss at about 393 million training tokens. Its advantage reached 6.24% just before cooldown and ended at 4.31%.](aro_pretraining.svg)
+
+_Figure 1. The percentage reduction is
+$100(1-\mathrm{BPB}_{\text{OLMo}}/\mathrm{BPB}_{\text{ARO}})$. Below zero, ARO
+is ahead. The shaded region is the cooldown._
+
+Here are selected measurements from that curve. Each model's three columns give
+BPB, PPL and NLL in that order.
+
+|   Step | ARO BPB |    PPL |     NLL | OLMo BPB |    PPL |     NLL |
+| -----: | ------: | -----: | ------: | -------: | -----: | ------: |
+|  2,500 | 1.13022 | 36.658 | 3.60162 |  1.13061 | 36.703 | 3.60287 |
+|  3,000 | 1.11701 | 35.146 | 3.55952 |  1.11492 | 34.913 | 3.55286 |
+|  4,000 | 1.09894 | 33.180 | 3.50194 |  1.08909 | 32.154 | 3.47053 |
+|  8,000 | 1.06617 | 29.890 | 3.39752 |  1.03543 | 27.100 | 3.29954 |
+| 12,000 | 1.04819 | 28.225 | 3.34021 |  1.00748 | 24.791 | 3.21049 |
+| 16,000 | 1.04390 | 27.842 | 3.32653 |  0.99687 | 23.967 | 3.17669 |
+| 20,000 | 1.04014 | 27.510 | 3.31457 |  0.98972 | 23.427 | 3.15388 |
+| 24,000 | 1.03318 | 26.907 | 3.29239 |  0.97992 | 22.706 | 3.12264 |
+| 28,000 | 1.02828 | 26.490 | 3.27676 |  0.97283 | 22.199 | 3.10006 |
+| 32,000 | 1.02902 | 26.552 | 3.27912 |  0.97114 | 22.080 | 3.09468 |
+| 36,000 | 1.02432 | 26.158 | 3.26414 |  0.96532 | 21.674 | 3.07612 |
+| 40,000 | 1.02365 | 26.102 | 3.26201 |  0.96309 | 21.521 | 3.06903 |
+| 44,000 | 1.02288 | 26.038 | 3.25955 |  0.96134 | 21.401 | 3.06344 |
+| 48,000 | 1.02628 | 26.322 | 3.27039 |  0.96220 | 21.460 | 3.06619 |
+| 48,500 | 0.99187 | 23.588 | 3.16074 |  0.93265 | 19.532 | 2.97203 |
+| 52,000 | 0.93459 | 19.652 | 2.97819 |  0.88361 | 16.706 | 2.81575 |
+| 53,400 | 0.90395 | 17.824 | 2.88056 |  0.86502 | 15.745 | 2.75650 |
+
+During cooldown the gap narrowed from 0.06408 to 0.03893 BPB. The learning rate
+fell as we switched to a new data mixture and longer sequences for training and
+evaluation.
+
+For OLMo we also measured both endpoints at both lengths. At 512 tokens, OLMo
+improved from 0.96220 to 0.90156 BPB. At 2,048 tokens it improved from 1.42281
+to 0.86502. Before cooldown it struggled when we gave it positions beyond 512.
+After 500 updates at the longer length its loss had already fallen to 0.93265
+BPB.
+
+For comparison, the earlier pair in section 13 saw 3,001,548,800 tokens each.
+ARO reached 3.09103 NLL and 22.000 PPL, against 3.04577 and 21.026 for OLMo.
+Their estimated BPB values were 0.99016 and 0.97566. Those older runs used the
+development split's average bytes per token. The newer runs count the actual
+bytes scored.
+
+### 15.3 Eight public benchmarks
+
+These were **zero-shot** tests. We gave the models no worked examples. For
+multiple choice, we chose the continuation with the highest log probability per
+UTF-8 byte, including the leading separator. On WinoGrande, we filled the blank
+with each candidate and scored the common ending. On LAMBADA, the model had to
+predict every token of the final word correctly, choosing its most probable
+token at each step.
+
+Here are the percentages correct for the two 7B runs. The last column gives
+OLMo's advantage in percentage points. Each task counts equally in the mean,
+regardless of how many examples it contains.
+
+| Task           |  Items |   ARO |  OLMo |      OLMo minus ARO |
+| -------------- | -----: | ----: | ----: | ------------------: |
+| ARC-Challenge  |  1,172 | 27.13 | 28.92 | +1.79 [−0.34, 3.92] |
+| ARC-Easy       |  2,376 | 47.94 | 52.19 |  +4.25 [2.57, 5.93] |
+| BoolQ          |  3,270 | 61.74 | 61.68 | −0.06 [−0.76, 0.64] |
+| HellaSwag      | 10,042 | 37.43 | 41.49 |  +4.05 [3.42, 4.69] |
+| LAMBADA OpenAI |  5,153 | 42.93 | 41.98 | −0.95 [−2.12, 0.19] |
+| PIQA           |  1,838 | 65.40 | 67.68 |  +2.29 [0.60, 3.92] |
+| SciQ           |  1,000 | 77.70 | 76.40 | −1.30 [−3.40, 0.80] |
+| WinoGrande     |  1,267 | 50.91 | 52.96 | +2.05 [−1.26, 5.37] |
+| Mean           | 26,118 | 51.40 | 52.91 |  +1.52 [0.86, 2.17] |
+
+We calculated differences before rounding. Brackets give paired 95% bootstrap
+intervals from 50,000 resamples. We resampled the same examples for both models
+within each task. For the text experiments below, we resampled whole articles or
+books, keeping all lengths together. These intervals measure variation across
+the examples we tested. They don't capture variation from training the models
+again.
+
+OLMo's largest advantages were on ARC-Easy and HellaSwag. On HellaSwag, 742
+questions went to OLMo alone and 335 to ARO alone. If we use total log
+probability without dividing by bytes, the eight-task mean becomes 51.63% for
+ARO and 52.78% for OLMo, a difference of 1.14 points [0.47, 1.82].
+
+The nearly identical scores on BoolQ are easy to misread. Both models chose
+“yes” 3,188 times in 3,270 questions under byte normalization. Always answering
+“yes” would score 62.17%.
+
+#### What probability did each model give the correct answer?
+
+The model can give the right answer more probability and still rank another
+answer higher. On LAMBADA, for example, ARO completed more words exactly, but
+OLMo had slightly lower loss on the correct words.
+
+| Task          | ARO BPB |     PPL |    NLL | OLMo BPB |    PPL |    NLL |
+| ------------- | ------: | ------: | -----: | -------: | -----: | -----: |
+| ARC-Challenge |  1.0818 |  47.545 | 3.8617 |   1.0117 | 37.015 | 3.6113 |
+| ARC-Easy      |  1.0660 |  54.582 | 3.9997 |   0.9798 | 39.501 | 3.6763 |
+| BoolQ         |  0.8791 |   9.087 | 2.2069 |   1.0410 | 13.646 | 2.6134 |
+| HellaSwag     |  0.9048 |  18.413 | 2.9131 |   0.8686 | 16.392 | 2.7968 |
+| LAMBADA       |  0.6292 |   8.909 | 2.1870 |   0.6287 |  8.892 | 2.1852 |
+| PIQA          |  1.0784 |  27.382 | 3.3099 |   1.0296 | 23.573 | 3.1601 |
+| SciQ          |  1.1489 | 127.756 | 4.8501 |   1.0854 | 97.733 | 4.5822 |
+| WinoGrande    |  1.1434 |  33.568 | 3.5136 |   1.1087 | 30.180 | 3.4072 |
+
+Each row uses the correct continuation alone, with PPL and NLL measured per
+token. On WinoGrande that's the suffix after filling the blank correctly. These
+losses depend on the prompts and the kinds of answers each task calls for.
+
+#### Other model sizes and training budgets
+
+The first two sets of scores are for the 150M models from section 13. The next
+two are for the original 21B ARO and CD2. The last two are publicly available
+base models,
+[Qwen3 0.6B](https://huggingface.co/Qwen/Qwen3-0.6B-Base/tree/da87bfb608c14b7cf20ba1ce41287e8de496c0cd)
+and
+[Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base/tree/dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68).
+We used the same questions and scoring rule. The Qwen models have different
+tokenizers, training data and training budgets. The raw mean uses total log
+probability for each choice.
+
+| Task          | ARO 3B | OLMo 3B | ARO 21B | CD2 21B | Qwen3 | Qwen3.5 |
+| ------------- | -----: | ------: | ------: | ------: | ----: | ------: |
+| ARC-Challenge |  22.95 |   23.55 |   27.13 |   27.82 | 38.40 |   40.70 |
+| ARC-Easy      |  45.24 |   45.75 |   47.60 |   51.98 | 59.26 |   68.22 |
+| BoolQ         |      — |       — |   62.17 |   61.41 | 68.50 |   63.09 |
+| HellaSwag     |  31.08 |   31.82 |   39.24 |   42.49 | 53.74 |   54.95 |
+| LAMBADA       |  32.39 |   31.24 |   46.65 |   43.64 | 54.32 |   51.19 |
+| PIQA          |  60.83 |   61.70 |   66.43 |   67.79 | 69.97 |   71.55 |
+| SciQ          |  73.70 |   69.90 |   78.60 |   83.60 | 92.00 |   92.30 |
+| WinoGrande    |  53.04 |   50.99 |   52.88 |   52.96 | 58.72 |   60.06 |
+| Mean          |  45.60 |   44.99 |   52.59 |   53.96 | 61.86 |   62.76 |
+| Raw mean      |  45.91 |   45.88 |   52.60 |   53.66 | 60.64 |   62.22 |
+
+The 150M means cover seven tasks because those runs omitted BoolQ. The
+normalized difference in ARO's favor was 0.61 points [−0.13, 1.36]. The other
+means cover all eight. Within the 21B runs, CD2 improved the mean by 1.37
+points, although the original run did better on LAMBADA.
+
+### 15.4 How much does the preceding text help?
+
+We chose a 32-token passage in each of 58 WikiText-103 articles. We then
+predicted those same tokens after reading successively longer prefixes. The
+table gives perplexity on those 1,856 predictions. A whole-corpus perplexity
+would score many more positions.
+
+| Prefix | ARO 3B | OLMo 3B | ARO 7B | OLMo 7B | ARO 21B | CD2 21B |
+| -----: | -----: | ------: | -----: | ------: | ------: | ------: |
+|    128 |  44.03 |   43.60 |  28.61 |   25.62 |   26.92 |   25.36 |
+|    256 |  36.29 |   36.29 |  23.27 |   21.22 |   21.71 |   20.45 |
+|    512 |  31.91 |   32.66 |  19.88 |   18.46 |   18.54 |   17.39 |
+|  1,024 |  25.39 |   27.43 |  15.66 |   15.24 |   14.68 |   13.57 |
+
+Within each matched pair the models saw the same inputs and predicted the same
+endings. The 150M pair used an earlier tokenizer, which also changes where those
+32-token passages begin and end.
+
+From 128 to 1,024 tokens the larger ARO reduced its loss by 0.08287 nats per
+token more than OLMo [0.05045, 0.11588]. The earlier 150M pair showed a similar
+difference of 0.087 [0.043, 0.135]. The larger ARO's greater improvement came
+from a worse starting score. At 1,024 tokens, OLMo still had a small lead of
+0.02722 nats per token [−0.02084, 0.07687].
+
+#### Going past the training length
+
+We used
+[PG-19 validation books](https://huggingface.co/datasets/emozilla/pg19/tree/d2f3c93e25bc848bd62bec2aa27a6bec14f4faf4)
+for the longer test. Of 50 books, 29 supported all nine lengths for every
+tokenizer within the input limits we used. We kept those same books at every
+length. For each book we fixed one continuation and varied only how much text
+the model could read before it. All the models scored the same 5,709 bytes.
+That's 1,454 target tokens for ARO and OLMo.
+
+We kept the weights and position functions fixed and scored in FP32. The lengths
+are approximate, measured with ARO's tokenizer. We chose text boundaries near
+each length. At 2,048 the entire input, including the earlier tokens of the
+continuation, fits within the training window. Each Qwen model received the same
+text in its own tokens. We divided the total loss in bits by the total target
+bytes to get the BPB scores below.
+
+![OLMo has lower loss through 2,048 tokens. Beyond that length ARO stays near 1.11 bits per byte while OLMo reaches 1.90 at 32,768.](aro_pg19.svg)
+
+_Figure 2. Each point measures the cost of predicting exactly the same passages.
+The shaded region extends beyond the greatest length either model saw in
+training._
+
+| Length |  ARO 7B | OLMo 7B | CD2 21B |   Qwen3 | Qwen3.5 |
+| -----: | ------: | ------: | ------: | ------: | ------: |
+|    128 | 1.16268 | 1.12589 | 1.25039 | 1.15311 | 1.16805 |
+|    256 | 1.14381 | 1.10810 | 1.22876 | 1.12907 | 1.14486 |
+|    512 | 1.11658 | 1.08088 | 1.19165 | 1.09899 | 1.10893 |
+|  1,024 | 1.09623 | 1.06681 | 1.16651 | 1.07270 | 1.08136 |
+|  2,048 | 1.08738 | 1.05750 | 1.16038 | 1.06258 | 1.07118 |
+|  4,096 | 1.09534 | 1.27219 | 1.17461 | 1.05424 | 1.06208 |
+|  8,192 | 1.10970 | 1.28086 | 1.18564 | 1.04590 | 1.05302 |
+| 16,384 | 1.11111 | 1.50619 | 1.18695 | 1.04116 | 1.04699 |
+| 32,768 | 1.11160 | 1.90238 | 1.18793 | 1.03608 | 1.04234 |
+
+In the matched 7B comparison, OLMo had lower aggregate loss at every length
+through 2,048. From 128 to 2,048, ARO gained 0.07531 BPB and OLMo gained
+0.06839. The difference was 0.00692 [−0.00556, 0.01831].
+
+Above 2,048, **ARO had lower loss than OLMo on every book at every length
+tested**. At 32,768, the difference was 0.79078 BPB [0.68288, 0.94534].
+
+The 21B CD2 model did worse on these books than the 7B ARO at every length, even
+though it did better on the general development set. One relevant difference is
+that the 7B cooldown included PG-19 training books and CD2's cooldown omitted
+them. Several other things changed, so we can't assign the gap to that
+difference alone.
+
+From 2,048 to 32,768, CD2's BPB rose by 0.02756. Qwen3's fell by 0.02650 and
+Qwen3.5's fell by 0.02884. Each Qwen improved on 25 of the 29 books. Those
+models were still within their configured context limits. The PG-19 training and
+validation splits are separate. We can't rule out overlap with the evaluation
+text in other sources for any of these models.
+
+### 15.5 Did the extra text improve prediction?
+
+There are two ways to ask that question, and they give different answers.
+
+**Would the model have done better if we had discarded the distant text?** For
+every target token we gave each model just the previous 2,048 tokens. This
+window moves forward by one position after each prediction. That makes it
+slightly different from the fixed 2,048 row above.
+
+| Model  | Rolling 2,048 | Full 32,768 |             Increase in BPB |
+| ------ | ------------: | ----------: | --------------------------: |
+| ARO    |       1.08734 |     1.11160 | +0.02426 [0.01582, 0.03319] |
+| OLMo 3 |       1.05751 |     1.90238 | +0.84487 [0.73784, 0.99579] |
+
+Both models did better with the shorter window. With all 32,768 tokens, ARO
+improved on two books relative to its rolling window, and OLMo improved on none.
+ARO's advantage here was how little it lost when the input got very long.
+
+**At the same length, did it matter which text came first?** We kept the more
+recent half of the prefix and the entire continuation fixed. We replaced the
+older half with the same number of tokens from the next book, wrapping around at
+the end of the list. The table gives the replacement loss minus the original
+loss, in BPB. Positive values mean the correct older text helped.
+
+| Length |                  ARO benefit |                 OLMo benefit |
+| -----: | ---------------------------: | ---------------------------: |
+|  2,048 |  +0.01253 [0.00518, 0.02124] |  +0.01554 [0.00580, 0.02674] |
+|  4,096 |  +0.00339 [0.00152, 0.00546] | +0.01652 [−0.01947, 0.05606] |
+|  8,192 | −0.00006 [−0.00053, 0.00039] |  +0.01617 [0.00690, 0.02566] |
+
+At 4,096 tokens, ARO used some information in the older half. At 8,192 the
+effect on ARO was close to zero. OLMo illustrates why both tests matter. At
+8,192 it predicted better with the correct older text than with unrelated text,
+and better still with only the most recent 2,048 tokens.
+
+### 15.6 Can the model retrieve a particular fact?
+
+An average over a whole passage can hide the effect of a single sentence. We
+tried changing one sentence thousands of tokens back and asking a question whose
+answer had to change with it.
+
+We adapted the
+[Landmark Attention passkey test](https://github.com/epfml/landmark-attention/blob/d963e504fa2424687c6cbd412b54f1626e832292/llama/run_test.py#L96-L117).
+We placed a short passage giving a random number twice among repeated sentences,
+then asked for the number at the end. In a second version we substituted book
+text for the repeated sentences, preserving the number, its position and the
+total input length. Each number had to come out immediately, in full, followed
+by a non-digit.
+
+For each prompt we substituted a different number of the same length with a
+different first digit, changing both mentions. We scored both versions by greedy
+decoding. A **paired success** requires the model to get both right. Whenever
+the last digit of the second mention was more than 2,048 tokens back, the last
+2,048 tokens of the two prompts were identical. A model seeing only those tokens
+would have to give the same answer twice.
+
+Here are the results on just those distant cases. The last column gives the
+difference in paired success rates in percentage points.
+
+| Filler   | ARO original | OLMo original | ARO both | OLMo both |           ARO lead |
+| -------- | -----------: | ------------: | -------: | --------: | -----------------: |
+| Repeated |       47/118 |         6/118 |   46/118 |     2/118 | +37.3 [28.8, 45.8] |
+| Book     |        26/73 |         11/73 |    21/73 |      9/73 |  +16.4 [2.8, 29.7] |
+
+We used 50 random placements at each input size, with numbers drawn from 1 to
+50,000. The next table shows how many pairs each model got right when the answer
+was beyond 2,048 tokens. At about 1,400 input tokens, where every answer was
+nearby, both models got all 50 pairs right with repeated filler.
+
+|  Input tokens | Pairs | ARO repeated | OLMo repeated | ARO book | OLMo book |
+| ------------: | ----: | -----------: | ------------: | -------: | --------: |
+|   2,728–2,732 |    14 |           14 |             2 |        6 |         7 |
+|   3,795–3,800 |    29 |           29 |             0 |       15 |         2 |
+|   5,395–5,399 |    30 |            3 |             0 |        0 |         0 |
+| 10,194–10,199 |    45 |            0 |             0 |        — |         — |
+
+The two totals cover different lengths. On the 73 placements tested both ways,
+switching from repeated sentences to books changed ARO's paired score from 46/73
+to 21/73 and OLMo's from 2/73 to 9/73.
+
+Among these random placements the farthest paired successes with repeated filler
+were 4,207 tokens for ARO and 2,157 for OLMo. With book text they were 3,589 and
+2,669. The fixed-distance experiment below places the number differently.
+
+#### How much of the error was in starting the answer?
+
+We tried restricting the first output token to a digit from 1 to 9. The model
+still chose which digit, and we gave it no information about the length of the
+answer. All later steps used the entire vocabulary.
+
+At about 5,400 tokens with repeated filler, this changed ARO's score from **3/30
+to 29/30** pairs and OLMo's from **0/30 to 2/30**. With book text, both scored
+just 1/30 under the same constraint. Across all distant placements, the
+constrained scores were 73/118 for ARO and 21/118 for OLMo with repeated filler,
+and 32/73 and 19/73 with book text.
+
+#### What about remembering where somebody went?
+
+We used
+[BABILong QA1](https://huggingface.co/datasets/RMT-team/babilong/tree/ee0d588794c7ac098062ee0d247c733d62e94fe2/data/qa1).
+A story describes people moving between rooms. To answer, the model has to find
+the last move of the person named in the question. We started the answer with
+the person's name followed by “is in the” and scored the next token. We changed
+the correct room in the second version.
+
+Each row contains 100 questions. The length labels come from BABILong. The third
+column counts cases in which the relevant move was more than 2,048 tokens back.
+The last four columns count correct answers or pairs over **all 100** questions.
+
+| Label | Input tokens | Distant | ARO original | OLMo original | ARO both | OLMo both |
+| ----- | -----------: | ------: | -----------: | ------------: | -------: | --------: |
+| 0K    |        26–80 |       0 |           54 |            32 |       34 |        12 |
+| 1K    |      463–731 |       0 |           36 |            29 |        8 |        11 |
+| 2K    |  1,005–1,768 |       0 |           39 |            26 |       14 |        10 |
+| 4K    |  2,563–3,821 |      23 |           29 |             7 |        9 |         4 |
+| 8K    |  5,060–7,852 |      58 |            8 |             0 |        3 |         0 |
+
+Only 81 cases had a distant answer. ARO got 2/81 originals and 1/81 pairs right.
+OLMo got 0/81 on both measures. The paired difference was 1.2 percentage points
+[0.0, 3.9]. Restricting the answer to the six rooms gave 14/81 correct originals
+for ARO and 16/81 for OLMo. Uniform guessing would average 13.5. Even with no
+added book text, simply naming the room in the last movement sentence got
+53/100, almost exactly ARO's 54/100.
+
+#### Did the edit affect the model's probabilities?
+
+For each distant answer, we measured the log probability of its first token. We
+subtracted the log probability of that same token after we changed the evidence.
+We did this in both directions and averaged the differences. We also compared
+the full input with just the last 2,048 tokens. Each value below is a gain in
+nats. Positive values favor the full, correct history.
+
+| Task     | ARO vs. edit | OLMo vs. edit | ARO vs. 2,048 | OLMo vs. 2,048 |
+| -------- | -----------: | ------------: | ------------: | -------------: |
+| Repeated |       +2.278 |        +0.933 |        +4.124 |         +3.713 |
+| Book     |       +2.182 |        +1.132 |        +5.343 |         +3.785 |
+| Rooms    |       +0.071 |        +0.028 |        −0.033 |         −0.480 |
+
+Both models put more probability on the correct first digit when the
+corresponding number was present. The effect was much smaller for rooms. In 61
+of the 81 room pairs we could swap rooms between two people, preserving the
+number of mentions of each room. On those pairs alone ARO's gain over the
+opposite edit was 0.028 nats [−0.019, 0.081].
+
+These are controlled variations on the public tasks. The paired intervals use
+50,000 resamples, grouping by number draw, book or shared opening sentences of a
+story. The two passkey variants reuse numbers, so their counts overlap.
+
+### 15.7 How far back could ARO find the number?
+
+We ran a second experiment on **ARO alone**, using the same checkpoint trained
+on 7 billion tokens. This time we put the number near the beginning, fixed its
+length at five digits and varied the amount of text before the question. We also
+tested what happened if we stated the number just once.
+
+Distance counts back from the first output position to the last digit of the
+most recent mention. A digit immediately before the answer would be one token
+back. The last digit was at position 87 with one mention and 96 with two,
+counting from one. We used the same 29 pairs of numbers across distances, with
+one pair per book in the book conditions. We kept the end of the intervening
+text fixed as we shortened the passage.
+
+**Every score is out of 58.** Here we count each answer separately, including
+when only one answer in a pair was correct. The first number is the unrestricted
+score. The number in parentheses is the score with the first token restricted to
+a digit. A dash means we didn't run that condition.
+
+| Tokens back | Book, once | Book, twice | Repeated filler, twice |
+| ----------: | ---------: | ----------: | ---------------------: |
+|         512 |    33 (33) |     51 (51) |                58 (58) |
+|       1,024 |    31 (31) |     43 (43) |                58 (58) |
+|       2,048 |    49 (49) |     55 (55) |                58 (58) |
+|       2,560 |    56 (56) |     58 (58) |                58 (58) |
+|       3,072 |    53 (57) |     54 (58) |                58 (58) |
+|       3,584 |    19 (53) |     19 (53) |                58 (58) |
+|       3,840 |    10 (43) |     10 (43) |                58 (58) |
+|       4,096 |     4 (22) |      5 (22) |                58 (58) |
+|       4,352 |     2 (10) |      2 (10) |                58 (58) |
+|       4,480 |      2 (6) |       2 (6) |                58 (58) |
+|       4,608 |      0 (5) |       0 (5) |                57 (57) |
+|       4,864 |      0 (2) |       0 (2) |                51 (56) |
+|       5,120 |      0 (0) |       0 (0) |                30 (56) |
+|       5,376 |      0 (0) |       0 (0) |                 0 (51) |
+|       5,632 |      0 (0) |       0 (0) |                 0 (37) |
+|       5,888 |      0 (0) |       0 (0) |                 0 (15) |
+|       6,144 |      0 (0) |       0 (0) |                  0 (4) |
+|       8,192 |      0 (0) |       0 (0) |                  0 (0) |
+|      16,384 |      0 (0) |           — |                  0 (0) |
+|      32,768 |      0 (0) |           — |                  0 (0) |
+
+With a single mention in book text, the farthest unrestricted exact answers came
+at **4,480 tokens**, where ARO got 2/58. Both were on the same passage. With the
+original number it produced `49486`. After the edit it produced `38980`. We
+reproduced both answers by decoding one token at a time on a CPU. With only the
+last 2,048 tokens it began with “a key that is used to”.
+
+With two mentions among repeated sentences the farthest unrestricted hits came
+at **5,120 tokens**, with 30/58 answers and 12/29 pairs correct. Restricting the
+first token to a digit gave four correct answers at 6,144. No pair had both
+answers correct there.
+
+**Position mattered even at exactly the same distance.** We inserted 2,048
+tokens before the statement, keeping the number 3,072 tokens from the answer.
+
+| Text before the statement | Book, once | Book, twice | Repeated filler, twice |
+| ------------------------- | ---------: | ----------: | ---------------------: |
+| Original position         |    53 (57) |     54 (58) |                58 (58) |
+| 2,048 extra tokens        |      0 (7) |       0 (7) |                24 (58) |
+
+That insertion changed both the position of the statement and the total input
+length. After seeing the initial scores we added the tests at 4,480, 5,376,
+5,632 and 5,888 tokens. The farthest hits describe these particular prompts.
+They don't define a single context limit for ARO.
+
+### 15.8 What do these comparisons tell us?
+
+At this scale, ARO learned to predict text and answer many of the same questions
+as a transformer. The transformer had the better average scores at the matched
+training budget. ARO's clearest advantage appeared when we went beyond the
+training length.
+
+The change from `49486` to `38980` shows that the distant text could determine
+ARO's answer even when every recent token stayed the same. The PG-19 results
+show how little that tells us about predicting a whole passage. And since the
+models differ in many ways, attributing either result to the Euclidean geometry
+itself would require a more specific experiment.
+
+## 16. Related Work
 
 _This section was written by Claude Opus 5.6, based on its own search of the
 literature. "We did not find" means just that. It isn't proof that nobody has
