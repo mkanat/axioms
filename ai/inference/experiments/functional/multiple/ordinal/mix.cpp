@@ -1,5 +1,5 @@
 // Combine differently scaled dot products with a score learned from earlier
-// corrections. Frozen SR01 input only.
+// corrections. Four-bit SR01 word and holdout tables only.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -11,11 +11,19 @@
 #include <vector>
 using namespace std;
 
-constexpr int n = 6119, Q = 1 << 20, width = 8;
+constexpr int Q = 1 << 20, width = 8;
 using Bytes = vector<uint8_t>;
 void require(bool x) {
   if (!x)
     throw runtime_error("invalid input or different reconstruction");
+}
+int entities(const Bytes &data) {
+  require(data.size() >= 10 &&
+          string(data.begin(), data.begin() + 4) == "SR01" && !data[6] &&
+          !data[7] && data[8] == 16 && data[9] == 4);
+  int n = data[4] + 256 * data[5];
+  require(n == 6119 || n == 767);
+  return n;
 }
 Bytes readall(const string &name) {
   ifstream file(name, ios::binary);
@@ -112,10 +120,10 @@ struct Coder {
 };
 
 struct Model {
-  int k, shift;
+  int n, k, shift;
   vector<int> x, b, cut, scale;
-  Model(int k, int shift)
-      : k(k), shift(shift), x(n * k), b(n), cut(15), scale(k / width) {
+  Model(int n, int k, int shift)
+      : n(n), k(k), shift(shift), x(n * k), b(n), cut(15), scale(k / width) {
     require(k >= 8 && k <= 512 && k % width == 0 && shift >= 0 && shift <= 39);
   }
   void fit(const string &file, int base, int power) {
@@ -241,10 +249,11 @@ Bytes decode(const string &file) {
   for (int j = 0; j < 4; ++j)
     size |= size_t(saved[17 + j]) << (8 * j);
   require(size <= saved.size() - 21);
-  Model m(k, saved[16]);
   Bytes out(saved.begin() + 4, saved.begin() + 14),
       par(saved.begin() + 21, saved.begin() + 21 + size),
       stream(saved.begin() + 21 + size, saved.end());
+  int n = entities(out);
+  Model m(n, k, saved[16]);
   out.resize(10 + (n * (n - 1) + 3) / 4);
   Coder params(par, false), tail(stream, false);
   m.parameters(params);
@@ -260,13 +269,13 @@ int main(int argc, char **argv) {
   if (argc != 8)
     throw runtime_error("ranks.bin fit k scale power shift archive");
   Bytes data = readall(argv[1]);
-  require(data.size() == 10 + (n * (n - 1) + 3) / 4 && data[8] == 16 &&
-          data[9] == 4);
+  int n = entities(data);
+  require(data.size() == 10 + (n * (n - 1) + 3) / 4);
   int k = stoi(argv[3]), scale = stoi(argv[4]), power = stoi(argv[5]),
       shift = stoi(argv[6]);
   require(scale > 0 && scale <= 120 && power >= -1 && power <= 2 &&
           (power != -1 || scale == 32));
-  Model m(k, shift);
+  Model m(n, k, shift);
   m.fit(argv[2], scale, power);
   Bytes header = {'M', 'S', '0', '1'}, par, stream;
   header.insert(header.end(), data.begin(), data.begin() + 10);

@@ -8,6 +8,13 @@ requirements.
 
 ## Combining functions
 
+[Recursive Function Selection](integrated/) fits formulas, divides the pairs and
+tries new Entity numbers in one search. We compared the result with prediction
+from previously decoded ranks and the packed list. In 12 new synthetic universes
+the tree won five times with the original numbers and never after random
+renumbering. In a follow-up, graph and coordinate models improved eight of the
+24 files.
+
 The [multiple-function study](multiple/) compares seven searches across the 17
 development lists and 24 additional synthetic lists. It investigates the cost of
 choosing a function, gives examples of discovered selection rules and separates

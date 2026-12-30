@@ -772,35 +772,223 @@ individual answers. Using four bits per free pair takes 74,751,260 bits. Any
 substantial saving depends on further regularity in the answers we actually
 have.
 
-### A procedure for selecting a function
+## Part V. Recursive Function Selection
 
-1. Decide what the function must preserve. If we only need individual answers,
-   try assigning simpler ranks. If we need the whole Ordering, try a score that
-   puts every pair in the right place. If we need the original integers, include
-   the work of recovering them from the scores.
-2. Decide how we will use the result. Comparing two scores, looking up one rank
-   and regenerating the list can have very different costs. Set limits on time
-   and memory for the operations we need.
-3. Pack the integers directly. Keep this as a candidate throughout the search.
-4. Try expressions in the position and in the original Entity numbers. Also look
-   for repeated sequences and different rules for parts of the list.
-5. Look for parts of the table where different functions work well. Try cuts at
-   changes in the pattern of errors. Where several functions agree, choose the
-   one that simplifies the rule for switching.
-6. Try deriving new numbers for the Entities. Compare rows, look for groups,
-   follow links between pairs and fit coordinates. Repeat the expression search
-   on the new numbers.
-7. For each promising function, search for a rule for its errors. Encode any
-   remaining corrections. Count the bytes for the whole description, including
-   new Entity numbers and any index needed for lookup.
-8. Reopen the result using only the saved description and the common reader. For
-   individual answers, check the order and ties in every row. For an Ordering,
-   check the order and ties of the entire list. For exact integers, compare
-   every entry. Test the required lookups as well.
-9. Among the verified descriptions that meet the time and memory limits, keep
-   the smallest.
+Given a list of ranks, we can search for a rule that tells us both **which
+function to use for each pair** and **how to calculate its rank**. We start by
+looking for a function for the entire list. We then look for a division that
+lets us describe the two parts more simply. We repeat the same procedure on each
+part.
 
-## Part V. Tests on different universes
+We [implemented and tested](inference/experiments/functional/integrated/) the
+following algorithm. Its aim is to store the list in as few bytes as we can and
+regenerate **every original integer**. We allowed ranks 1 through 16.
+Subtracting one gives us the integers 0 through 15. In the calculations below we
+keep the remainder after division by 16. At the end we add one to recover the
+rank.
+
+### Finding a function for one part
+
+Start with all the pairs in one part. Write $a$ and $b$ for the Entity numbers,
+with $a<b$.
+
+1. **Try formulas.** On a sample of pairs, try constants, sums, differences,
+   products and operations on the binary digits of $a$ and $b$. Try fitting
+   coefficients to both numbers together. Also use differences along nearby rows
+   and columns to fit polynomials.
+2. **Calculate the errors.** Subtract each prediction from the value we wanted.
+   Keep a zero wherever the formula was right. Favor short formulas that leave a
+   few common errors. To estimate the cost of an error, count how often it
+   occurs in the sample. An error that occurs half the time costs about one bit
+   each time it occurs. One that occurs a quarter of the time costs about two
+   bits. Add these costs for all the sampled pairs and include the cost of the
+   formula.
+3. **Fit a formula to the errors.** Try adding or subtracting another term.
+   Suppose the first prediction was $b-a$ and the error is usually 1 when $a$ is
+   odd and 0 when $a$ is even. Add the last binary digit of $a$ to the
+   prediction. Recalculate the errors and try again. Our search allows up to
+   three additional terms and stops as soon as the estimated saving fails to
+   cover the new term.
+4. **Measure the complete descriptions.** Try up to two leading formulas from
+   the first search and two more from the search on the errors. Apply each to
+   every pair in the part. Store the remaining errors in order. When few
+   predictions are wrong, also try storing just the gaps between mistakes and
+   the corrections there. Try compressing these sequences with a general file
+   compressor. Include the option of storing the values themselves. Keep the
+   shortest description.
+
+We tested the example in step 3 on all 294,528 pairs of 768 Entities. Without
+fitting a formula to the errors, the description took 1,554 bytes. The search
+found the extra term and reproduced every rank in **15 bytes**.
+
+### Dividing the list
+
+1. **Find a test.** Try dividing the sampled pairs according to $a$, $b$, their
+   sum, their difference or particular binary digits, among other choices. For
+   each division, choose a formula separately for each side. Estimate the size
+   of the two formulas and their errors together. Keep the most promising
+   division if it appears to save enough to pay for the test.
+2. **Repeat the search on each side.** Apply the test to every pair in the part.
+   On each side, start again with the search for a function. Each side can have
+   its own further divisions. We allowed at most three tests on the way to any
+   pair, giving at most eight parts.
+3. **Decide whether to keep the division.** Once we have finished both sides,
+   add their actual sizes and the size of the test. Compare that with the best
+   size we found for the undivided part. Keep the division only if it saves
+   bytes.
+
+This gives us a tree. At a branch we perform the saved test to decide which way
+to go. At the end of a branch we have a formula and its corrections. The reader
+can follow the tree without repeating the search.
+
+### Assigning numbers to the Entities
+
+Two groups may be interspersed throughout the list. A test such as $a<220$ will
+have little chance of separating them.
+
+We ran the whole search first with the original Entity numbers. We then tried
+[assigning additional numbers](inference/experiments/functional/integrated/labels.md)
+to the Entities. For example, we compared rows at the same reference Entities
+and grouped rows with similar values. We also tried to find numbers whose sums
+would predict the ranks.
+
+For each assignment we repeated the search. Both the tests and the formulas
+could use the new numbers as well as the original ones. We charged for storing
+the assignment once for the entire tree.
+
+### An example with two groups
+
+Consider the example in Part II where we divided the Entities at 220. We gave
+the new program the same list. Its first test was $a<220$. If that was true, its
+second test was $b<220$. It found all three formulas.
+
+We also gave it a list in which the two groups were scattered among the 768
+Entities. This time it assigned one bit to each Entity. Its first test was
+whether the bits were equal. If so, it used the bit of $a$ to choose between
+$a+b+1$ and $b-a$. If the bits differed, it returned the constant 13. All these
+results are for the rank minus one.
+
+| What we allowed                               | Groups divided at 220, bytes | Groups scattered, bytes |
+| --------------------------------------------- | ---------------------------: | ----------------------: |
+| Packed list                                   |                      147,274 |                 147,274 |
+| One formula and corrections, original numbers |                        1,346 |                   8,899 |
+| Separate formulas, original numbers           |                           35 |                   8,899 |
+| Separate formulas, additional numbers allowed |                           35 |                     131 |
+
+The first tree took seven bytes for the header, twelve for the two tests and
+sixteen for the three formulas with their instructions. The second tree required
+another 96 bytes for the 768 bits. Neither needed a single correction. The
+earlier program in Part II used a more compact way to write the first tree and
+took 25 bytes.
+
+### Selecting the final file
+
+We also tried
+[predicting each rank from ranks already read](inference/experiments/functional/multiple/adaptive/).
+For example, one predictor counts how often each rank follows the two preceding
+ranks in a row. Another uses similar rows. The writer gives more weight to
+predictors that have done well so far. It uses the resulting probabilities to
+spend fewer bits on the ranks it considers more likely. The reader can make the
+same calculations as it recovers the ranks in order.
+
+We compare this file, the best tree and the packed list. We can also supply
+files made separately by fitting a graph or coordinates. We read each file back
+and require a byte-for-byte match with the input. We keep the smallest file and
+add one byte identifying how to read it. The two examples above took **36 and
+132 bytes** including that byte. When nothing compresses the list, we pay one
+byte more than the packed size.
+
+### Tests on unfamiliar lists
+
+We used 41 lists in developing the program. A separate experimenter prepared
+[twelve more universes](inference/experiments/functional/integrated/holdout/)
+without telling us how the ranks were assigned. Each had 767 Entities. We
+received each list twice, once in its original order and once with the Entities
+randomly renumbered. We fixed the program before learning which file was which.
+
+Here is how often each method supplied the smallest file. We kept the packed
+list in a tie.
+
+| Method                        | Original numbers | Randomly assigned numbers |
+| ----------------------------- | ---------------: | ------------------------: |
+| Recursive Function Selection  |                5 |                         0 |
+| Prediction from earlier ranks |                6 |                        11 |
+| Packed list                   |                1 |                         1 |
+
+The same individual Similarity answers can be easy or difficult to describe
+depending on how we number the Entities. On one list, the search recovered a
+polynomial of degree four. The whole file took **28 bytes**. After renumbering,
+the best tree would have taken 5,336 bytes. Prediction from earlier ranks won
+with 4,003 bytes. All three sizes include the byte identifying the reader.
+
+We also
+[measured what each step contributed](inference/experiments/functional/integrated/tree.csv).
+Allowing divisions made the tree smaller on 19 of the 24 files. Trying new
+Entity numbers helped on 15. Allowing formulas fitted to the errors, with the
+same proposed divisions, helped on eight. Only once did that last improvement
+survive comparison with prediction from earlier ranks. On a list describing a
+hierarchy it reduced the tree from 566 to 102 bytes. Prediction from earlier
+ranks took 556 bytes.
+
+The search can miss a much simpler rule. On a list with three groups of
+consecutive Entity numbers the new program used 292 bytes where an earlier
+search found a description in 43. Compared with the smallest result from
+[seven earlier searches](inference/experiments/functional/integrated/#results)
+on each file, our selection procedure gave a smaller file three times, the same
+size seventeen times and a larger file four times. We excluded the one byte for
+choosing a reader on both sides of this comparison.
+
+### Adding graph and coordinate functions
+
+After learning how the lists were made, we ran a
+[second comparison](inference/experiments/functional/integrated/followup.csv).
+We fitted 32 coordinates per Entity on every file. We also built the graph of
+pairs with rank 1 and counted how many pairs would need a link or a correction.
+After seeing the counts, we chose to encode the graph only when at most one pair
+in sixteen needed a record. Two files qualified.
+
+These additional functions gave smaller files for four of the twelve universes,
+in both numberings. Each entry shows the bytes before and after adding the
+winning function to the comparison, including the byte for choosing a reader.
+
+| Source of the ranks              | Winning function | Original numbering | Random numbering |
+| -------------------------------- | ---------------- | -----------------: | ---------------: |
+| Shortest paths                   | Graph            |      17,117 to 671 |  17,106 to 1,674 |
+| Distances on a grid              | Coordinates      |   23,384 to 18,996 | 23,537 to 19,000 |
+| Overlap between sets of topics   | Coordinates      |   62,020 to 50,698 | 62,052 to 50,702 |
+| Disagreements on simulated votes | Coordinates      |   81,183 to 21,010 | 81,170 to 21,017 |
+
+For storage, our recommendation is to compare complete files. Try both explicit
+formulas and prediction from earlier ranks. When we can afford to fit
+coordinates or recover a graph, include those files in the same comparison. Even
+when the tree finds a useful division, another method may describe the entire
+list more cheaply.
+
+### Time and memory
+
+We started with a file containing 34,691 individual Similarity decisions about
+6,119 words. To
+[supply the missing ranks](inference/experiments/functional/panel/), we used a
+polynomial for one group, the difference between Entity numbers for another and
+a constant for pairs crossing between groups. We changed 28,760 entries to
+preserve the decisions in the file. The program found the division at Entity
+3,059. Using one formula with corrections took 97,611 bytes. Allowing three
+parts reduced that to 39,982. Prediction from earlier ranks took 93,494. The
+selected file took 39,983 bytes.
+
+On one core of a Ryzen 9 9950X, trying both methods and checking the results
+took [15.79 seconds](inference/experiments/functional/integrated/timings.csv)
+and about 735 MiB of memory. Reading back the selected file took 0.24 seconds
+and about 249 MiB. These are medians of three runs, measuring peak memory per
+process. They exclude the separate graph and coordinate searches.
+
+The program keeps the list of pairs in memory. Doubling the number of Entities
+roughly quadruples the number of pairs. This implementation is limited to 6,500
+Entities and reconstructs the entire list. The tests do not establish a cost for
+looking up one arbitrary rank or for compressing a universe of a million
+Entities.
+
+## Part VI. Tests on different universes
 
 We [compared searches on 17 lists](inference/experiments/functional/panel/).
 Nine came from different ways of completing the word file. Six came from human

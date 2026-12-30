@@ -37,8 +37,8 @@ int main(int argc, char **argv) {
     throw runtime_error("Expected ranks.bin");
   int n = uint8_t(header[4]) + 256 * uint8_t(header[5]), k = stoi(argv[3]),
       loops = stoi(argv[4]);
-  if (n != 6119 || k <= 0 || k >= n)
-    throw runtime_error("Expected frozen 6119-word table");
+  if ((n != 6119 && n != 767) || k <= 0 || k >= n)
+    throw runtime_error("Expected 6119 or 767 Entities and fewer coordinates");
   vector<uint8_t> y(n * n);
   Floats m(n * n), b(n), eval(n);
   int p = 0, byte = 0;
