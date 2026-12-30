@@ -9,7 +9,9 @@ combinations, including specialized procedures for two-member Collections and
 three-Entity problems. The [propagation study](propagation/) tests which rules
 to combine, when to repeat them and when a direct solver is faster. The
 [algorithm selection study](selection/) times the entire choice of method,
-including setup, and compares CPU and GPU implementations on the word data.
+including setup, and compares CPU and GPU implementations on the word data. The
+[compiler experiments](compiler/) measure the cost of saving and reusing an
+index and examine what changes when every individual answer is forced.
 
 In the first study we implemented seven algorithms and ran 48 paired trials on
 each of ten workloads. Three findings matter for
