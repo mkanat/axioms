@@ -484,21 +484,20 @@ other.
 
 Let's take six sentences and align them on jumped.
 
-| -4      | −3      | −2     | −1    | 0      | +1   | +2  | +3     | +4    | +5 | +6 |
-| ------- | ------- | ------ | ----- | ------ | ---- | --- | ------ | ----- | -- | -- |
-| (Start) | The     | brown  | fox   | jumped | over | the | low    | wall  | .  |    |
-|         | (Start) | The    | cat   | jumped | onto | the | wall   | .     |    |    |
-|         | (Start) | The    | boy   | jumped | into | the | cold   | water | .  |    |
-|         | (Start) | The    | frog  | jumped | into | the | water  | .     |    |    |
-|         | (Start) | A      | horse | jumped | over | the | wooden | fence | .  |    |
-| (Start) | The     | little | dog   | jumped | over | the | fence  | .     |    |    |
+| -4      | −3      | −2     | −1    | 0      | +1   | +2  | +3     | +4    | +5 |
+| ------- | ------- | ------ | ----- | ------ | ---- | --- | ------ | ----- | -- |
+| (Start) | The     | brown  | fox   | jumped | over | the | low    | wall  | .  |
+|         | (Start) | The    | cat   | jumped | onto | the | wall   | .     |    |
+|         | (Start) | The    | boy   | jumped | into | the | cold   | water | .  |
+|         | (Start) | The    | frog  | jumped | into | the | water  | .     |    |
+|         | (Start) | A      | horse | jumped | over | the | wooden | fence | .  |
+| (Start) | The     | little | dog   | jumped | over | the | fence  | .     |    |
 
 There are several different things we could extract from this matrix.
 
 #### 1. Similarity by Column
 
-Looking down the columns, we have some immediate candidates for Mobility
-Similarity.
+Look at the columns that are near `jumped`, based on their offset to `jumped`:
 
 | Position | Symbols                               |
 | -------- | ------------------------------------- |
@@ -509,8 +508,12 @@ Similarity.
 | +4       | wall, water, fence, .                 |
 
 We can already see that some columns provide better information than others.
+Column -1 is all nouns, column +1 is all prepositions, column +2 is always
+"the." (None of these are universally true facts about English, but they are
+interesting observations about the specific sentences we have chosen.)
 
-But here's where it gets interesting.
+However, the words in the +3 column are not all the same type of word. Is there
+some way we can distinguish them?
 
 #### 2. Similarity by Set of Positions
 
@@ -569,23 +572,26 @@ Now we discover something else.
 
 - Wall, water, and fence always occur at −1 in our observations.
 - Low, cold, and wooden always occur at −2.
-- The occurs at either −2 or −3.
 
-This gives us additional evidence for our previous Similarity decisions.
+This gives us additional evidence to separate out these two sets of words.
 
 #### 4. Combining the Matrices
 
 We could summarize everything we've learned about these six symbols in a single
 matrix.
 
-| Symbol | Relative to jumped | Relative to the (following jumped) | Relative to . |
-| ------ | ------------------ | ---------------------------------- | ------------- |
-| low    | {+3}               | {+1}                               | {−2}          |
-| cold   | {+3}               | {+1}                               | {−2}          |
-| wooden | {+3}               | {+1}                               | {−2}          |
-| wall   | {+3, +4}           | {+1, +2}                           | {−1}          |
-| water  | {+3, +4}           | {+1, +2}                           | {−1}          |
-| fence  | {+3, +4}           | {+1, +2}                           | {−1}          |
+| Symbol | Relative to (Start) | Relative to jumped | Relative to the (following jumped) | Relative to . |
+| ------ | ------------------- | ------------------ | ---------------------------------- | ------------- |
+| low    | {+7}                | {+3}               | {+1}                               | {−2}          |
+| cold   | {+6}                | {+3}               | {+1}                               | {−2}          |
+| wooden | {+6}                | {+3}               | {+1}                               | {−2}          |
+| wall   | {+6, +8}            | {+3, +4}           | {+1, +2}                           | {−1}          |
+| water  | {+6, +7}            | {+3, +4}           | {+1, +2}                           | {−1}          |
+| fence  | {+7}                | {+3, +4}           | {+1, +2}                           | {−1}          |
+
+Compare `low`, `cold`, and `wooden`. They occupy exactly the same positions
+relative to `jumped`, `the`, and the period. Only `(Start)` distinguishes `low`
+from the other two in this matrix.
 
 Now imagine extending this matrix to every symbol in the vocabulary, both
 horizontally and vertically.
@@ -600,6 +606,11 @@ $$
 M(A,B)=\{i-j \mid s_i=A,\ s_j=B
 \text{ in the same sentence}\}
 $$
+
+Note that "sentence" here is an arbitrary construction we have been using fot
+the convenience of this paper, however. We could be analyzing a phrase, a
+sentence, a paragraph, a whole document, or some other structure in some other
+set of symbols (like a full equation in mathematical symbols).
 
 There are even some immediate mathematical properties:
 
@@ -616,19 +627,27 @@ Suppose we now encounter an incomplete sentence:
 
 Which of the following is most suitable to fill the blank?
 
+- low
 - cold
 - water
 - wooden
 - into
 
-The required position has three known properties:
+The required position has four known properties:
 
+- +6 relative to `(Start)`
 - +3 relative to `jumped`
 - +1 relative to `the`
 - −2 relative to `.`
 
-Our matrix gives us two candidates that satisfy all three observed positional
-requirements: cold and wooden.
+Which of our candidates have we seen at +3 relative to `jumped` and +1 relative
+to `the`? All of them except `into`. Of those four, we've seen `low`, `cold`,
+and `wooden` at −2 relative to the period.
+
+Now look at `(Start)`. We've only seen `low` at +7. That leaves `cold` and
+`wooden` as the two candidates that match all four observations. ("The horse
+jumped over the low fence" is a perfectly good sentence, but we haven't seen
+enough examples yet to be able to know that's a reasonable choice.)
 
 At that point, we might use Meaning or more specific observations about fence to
 choose between them.
