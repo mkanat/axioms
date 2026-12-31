@@ -24,6 +24,11 @@ functions that reproduce the list exactly.
 rule out a particular answer to a new question and how to find the fewest
 decisions that explain what we know.
 
+[Reproduction by Position](reproduction_by_position.md) discovers how many
+positional relationships you need in order to reproduce an entire corpus of
+English text, and describes a method of recursively reducing matrixes until you
+have the minimum data required to reproduce all of PG-19.
+
 [The Mathematics of the Axiomatic Relational Observer](aro/aro_math.md) explains
 how a language model uses pairs of attention heads to look for opposite
 relationships and predicts the next token as a collection of points.
