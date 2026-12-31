@@ -1,0 +1,20 @@
+test 860 opportunities 716 articles
+716 positions 706 distinct hints
+prefer_vs_readers n shown accepted spelling exact
+equal 472 470 376 212 58
+longer 123 44 14 0 1
+shorter 93 78 15 2 1
+unknown 28 26 7 1 0
+prefer_vs_equal n same_letters wins losses prefer_start equal_start prefer_spelling equal_spelling
+equal 3 0 0 0 1 1 1 0
+identical 565 565 0 0 373 373 178 178
+longer 136 0 35 10 96 6 32 4
+shorter 12 0 3 0 2 4 4 0
+prefer_vs_skip n same_letters wins losses prefer_start skip_start prefer_spelling skip_spelling
+equal 4 0 0 1 3 3 0 0
+identical 513 513 0 0 384 384 177 177
+shorter 173 0 63 7 73 32 34 4
+unknown 26 0 6 3 12 0 4 0
+later_use n accepted also_spelling also_start
+exact 32 32 29 29
+miss 2 2 2 2

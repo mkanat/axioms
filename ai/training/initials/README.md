@@ -196,6 +196,23 @@ the beginning of a paragraph. Both are examples from the 2023 snapshot by
 Wikipedia contributors. The [source and license](../corpus/README.md) apply to
 the tokenized extracts.
 
+## Does the proposed spelling identify the right thing?
+
+- An [independent replay](checks/README.md) agrees on every primary decision.
+  Removing all changes with tied literal counts or tied contributions to the
+  proposed spelling leaves a gain of 1,013 exact pairs.
+- [Readers](reading/README.md) given only the preceding passage agreed on 331
+  spellings in 716 selected articles. Prefer supplied 215 of these. In 29 of the
+  716, the proposed spelling agreed with both the readers and the author, both
+  additional readers accepted it and it also appeared later in the article.
+- [Checking both sides for prior uses](provenance/README.md) separated unseen
+  initials from unseen names. Among 158 cases with both absent, Prefer recovered
+  40 and Revised recovered 46. The writers made 526 and 1,994 proposals
+  respectively where both their proposed initials and source name were absent.
+- [Reading in reverse](expand/README.md) tests which of several names to write
+  given just the initials and earlier text. The choice can change the next word
+  as well.
+
 ## Reproduction
 
 Use the [full article preparation](../corpus/articles/README.md) with the four

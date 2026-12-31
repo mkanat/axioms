@@ -147,6 +147,12 @@ repetitions, direct English links and shared translations. The English positions
 and independent link labels are in different files. This export changes weekly.
 See its separate guide before fetching a new version.
 
+[ParlaMint-GB](speech/README.md) adds 670,912 English parliamentary turns. Use
+the identified speakers, breaks and order within a debate to change the unit
+from a word to one turn or an entire exchange. The first six years have
+108,720,991 training tokens. The following year and a half supply two later
+tests.
+
 Each source is processed separately. Brown, Books and Wiki keep repetitions
 within a split and remove case-folded exact row duplicates in later splits,
 prioritizing train, then dev, then test. PG-19 retains rows in their original

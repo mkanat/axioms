@@ -1,0 +1,100 @@
+test 860 opportunities 716 articles
+716 positions 706 distinct hints
+all 716
+start {'both': 707, 'neither': 7, 'one': 2, 'same_positive': 688, 'disagree_positive': 19}
+spelling {'both': 358, 'neither': 311, 'one': 47, 'same_positive': 331, 'disagree_positive': 27}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 331 688 331 328 688 688 331 331
+prefer 716 472 215 212 480 481 231 244
+equal 716 384 182 179 388 395 199 205
+skip 690 419 181 178 427 428 195 209
+caps 604 319 143 142 327 323 155 159
+author 183 0 102 0 0 0 110 110
+shown alone [((False, False), 96), ((False, True), 2), ((True, False), 148), ((True, True), 470)]
+prefer vs equal wins/losses (98, 10) (37, 4) (35, 2)
+prefer vs skip wins/losses (85, 32) (38, 4) (38, 4)
+prefer vs caps wins/losses (211, 58) (82, 10) (79, 9)
+distinct 706
+start {'both': 697, 'neither': 7, 'one': 2, 'same_positive': 678, 'disagree_positive': 19}
+spelling {'both': 357, 'neither': 302, 'one': 47, 'same_positive': 330, 'disagree_positive': 27}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 330 678 330 327 678 678 330 330
+prefer 706 462 214 211 470 471 230 243
+equal 706 375 181 178 379 386 198 204
+skip 680 410 181 178 418 419 195 209
+caps 602 318 143 142 326 322 155 159
+author 183 0 102 0 0 0 110 110
+shown alone [((False, False), 96), ((False, True), 2), ((True, False), 148), ((True, True), 460)]
+prefer vs equal wins/losses (97, 10) (37, 4) (35, 2)
+prefer vs skip wins/losses (84, 32) (37, 4) (37, 4)
+prefer vs caps wins/losses (202, 58) (81, 10) (78, 9)
+hit 60
+start {'both': 60, 'neither': 0, 'one': 0, 'same_positive': 60, 'disagree_positive': 0}
+spelling {'both': 59, 'neither': 1, 'one': 0, 'same_positive': 58, 'disagree_positive': 1}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 58 60 58 58 60 60 58 58
+prefer 60 58 56 55 58 58 56 57
+equal 60 49 45 45 49 49 45 46
+skip 59 51 50 49 51 51 50 51
+caps 55 35 34 34 35 35 34 34
+author 60 0 56 0 0 0 56 57
+shown alone [((False, True), 1), ((True, False), 2), ((True, True), 57)]
+prefer vs equal wins/losses (10, 1) (11, 0) (10, 0)
+prefer vs skip wins/losses (7, 0) (6, 0) (6, 0)
+prefer vs caps wins/losses (24, 1) (22, 0) (21, 0)
+miss 656
+start {'both': 647, 'neither': 7, 'one': 2, 'same_positive': 628, 'disagree_positive': 19}
+spelling {'both': 299, 'neither': 310, 'one': 47, 'same_positive': 273, 'disagree_positive': 26}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 273 628 273 270 628 628 273 273
+prefer 656 414 159 157 422 423 175 187
+equal 656 335 137 134 339 346 154 159
+skip 631 368 131 129 376 377 145 158
+caps 549 284 109 108 292 288 121 125
+author 123 0 46 0 0 0 54 53
+shown alone [((False, False), 96), ((False, True), 1), ((True, False), 146), ((True, True), 413)]
+prefer vs equal wins/losses (88, 9) (26, 4) (25, 2)
+prefer vs skip wins/losses (78, 32) (32, 4) (32, 4)
+prefer vs caps wins/losses (187, 57) (60, 10) (58, 9)
+ordinary 533
+start {'both': 525, 'neither': 7, 'one': 1, 'same_positive': 509, 'disagree_positive': 16}
+spelling {'both': 189, 'neither': 301, 'one': 43, 'same_positive': 180, 'disagree_positive': 9}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 180 509 180 179 509 509 180 180
+prefer 533 331 124 122 337 338 135 144
+equal 533 261 103 101 264 269 113 120
+skip 510 291 99 97 297 298 109 117
+caps 441 231 83 82 238 234 93 93
+author 0 0 0 0 0 0 0 0
+shown alone [((False, False), 79), ((False, True), 1), ((True, False), 123), ((True, True), 330)]
+prefer vs equal wins/losses (78, 8) (23, 2) (22, 1)
+prefer vs skip wins/losses (63, 23) (26, 1) (26, 1)
+prefer vs caps wins/losses (153, 53) (48, 7) (46, 6)
+accepted 412
+start {'both': 410, 'neither': 1, 'one': 1, 'same_positive': 405, 'disagree_positive': 5}
+spelling {'both': 307, 'neither': 69, 'one': 36, 'same_positive': 283, 'disagree_positive': 24}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 283 405 283 281 405 405 283 283
+prefer 412 376 215 212 379 379 231 243
+equal 412 317 179 177 319 321 195 201
+skip 401 311 178 175 314 314 192 204
+caps 368 228 135 134 229 229 143 148
+author 153 0 86 0 0 0 92 93
+shown alone [((False, False), 1), ((False, True), 1), ((True, False), 35), ((True, True), 375)]
+prefer vs equal wins/losses (63, 4) (37, 1) (35, 0)
+prefer vs skip wins/losses (67, 2) (38, 1) (38, 1)
+prefer vs caps wins/losses (154, 6) (82, 2) (79, 1)
+otherwise 304
+start {'both': 297, 'neither': 6, 'one': 1, 'same_positive': 283, 'disagree_positive': 14}
+spelling {'both': 51, 'neither': 242, 'one': 11, 'same_positive': 48, 'disagree_positive': 3}
+method offered agreed_start agreed_spelling agreed_pair start_a start_b spelling_a spelling_b
+reference 48 283 48 47 283 283 48 48
+prefer 304 96 0 0 101 102 0 1
+equal 304 67 3 2 69 74 4 4
+skip 289 108 3 3 113 114 3 5
+caps 236 91 8 8 98 94 12 11
+author 30 0 16 0 0 0 18 17
+shown alone [((False, False), 95), ((False, True), 1), ((True, False), 113), ((True, True), 95)]
+prefer vs equal wins/losses (35, 6) (0, 3) (0, 2)
+prefer vs skip wins/losses (18, 30) (0, 3) (0, 3)
+prefer vs caps wins/losses (57, 52) (0, 8) (0, 8)

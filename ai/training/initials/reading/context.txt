@@ -1,0 +1,44 @@
+test 860 opportunities 716 articles
+716 positions 706 distinct hints
+clipped 445 start clipped 0 quotes 24 double apostrophe 0
+response n accepted start named author both before later later_para later_accepted unsupported
+all 716 412 618 410 655 366 3 34 20 34 378
+ordinary 514 245 435 245 466 211 0 2 1 2 243
+miss 656 352 559 351 595 306 0 2 1 2 350
+exact 60 60 59 59 60 60 3 32 19 32 28
+hit 60 60 59 59 60 60 3 32 19 32 28
+different_short 123 93 106 92 111 82 0 0 0 0 93
+other_uppercase 18 13 17 13 17 12 0 0 0 0 13
+same_first 1 1 1 1 1 1 0 0 0 0 1
+against subset n prefer other wins losses
+literal full 716 412 261 278 127
+literal quote_free 692 400 250 269 119
+literal changed 716 412 261 278 127
+literal both_short 288 185 27 166 8
+literal same_length 51 35 2 33 0
+skip full 716 412 354 69 11
+skip quote_free 692 400 342 69 11
+skip changed 203 76 18 69 11
+skip both_short 184 68 10 66 8
+skip same_length 2 2 0 2 0
+equal full 716 412 384 38 10
+equal quote_free 692 400 372 38 10
+equal changed 151 73 45 38 10
+equal both_short 151 73 45 38 10
+equal same_length 4 0 0 0 0
+reverse full 716 412 3 409 0
+reverse quote_free 692 400 3 397 0
+reverse changed 714 410 1 409 0
+reverse both_short 714 410 1 409 0
+reverse same_length 714 410 1 409 0
+author full 716 412 655 46 289
+author quote_free 692 400 634 43 277
+author changed 656 352 595 46 289
+author both_short 123 93 111 11 29
+author same_length 23 18 19 4 5
+against net minimum maximum
+literal 151 132 158
+skip 58 49 59
+equal 28 23 30
+reverse 409 385 399
+author -243 -240 -222

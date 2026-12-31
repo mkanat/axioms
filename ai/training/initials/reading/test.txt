@@ -1,0 +1,86 @@
+test 860 opportunities 716 articles
+716 positions 706 distinct hints
+displays 3072 same grade 2975 both A or neither 2976
+[('AA', 1290), ('AM', 49), ('BA', 1), ('BB', 90), ('BM', 1), ('MA', 46), ('MM', 1595)]
+shorts 2132 same start including zero 2081 same positive 868 both positive 873 either positive 919
+group all 716
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 60 716 412 435 437 0 618 410 0 0 0 0 0
+literal 21 288 261 269 272 0 16 16 716 278 127 399 5
+skip 53 697 354 378 375 0 533 345 203 69 11 73 8
+equal 52 716 384 408 408 0 588 381 151 38 10 39 10
+reverse 2 716 3 4 4 0 2 2 714 409 0 408 0
+author 716 183 655 661 660 0 150 149 656 46 289 287 26
+agreed on inferred start 618 plus accepted 410
+group clear 685
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 59 685 399 422 423 0 591 397 0 0 0 0 0
+literal 19 281 240 248 251 0 16 16 685 271 112 386 5
+skip 52 666 346 370 366 0 511 337 195 64 11 68 8
+equal 51 685 372 396 396 0 563 369 149 37 10 38 10
+reverse 2 685 3 4 4 0 2 2 683 396 0 395 0
+author 685 179 626 632 631 0 148 147 626 45 272 276 26
+agreed on inferred start 591 plus accepted 397
+group distinct hints 706
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 60 706 411 434 436 0 608 409 0 0 0 0 0
+literal 21 288 252 260 263 0 16 16 706 278 119 398 5
+skip 53 687 354 378 375 0 523 345 202 68 11 72 8
+equal 52 706 382 406 406 0 578 379 150 38 9 39 9
+reverse 2 706 3 4 4 0 2 2 704 408 0 407 0
+author 706 183 645 651 650 0 150 149 646 46 280 286 26
+agreed on inferred start 608 plus accepted 409
+group uncut 271
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 23 271 146 157 155 0 250 146 0 0 0 0 0
+literal 5 95 105 107 109 0 2 2 271 101 60 145 1
+skip 22 266 134 146 143 0 227 133 60 14 2 15 2
+equal 16 271 126 138 136 0 221 124 102 27 7 29 7
+reverse 0 271 0 0 0 0 0 0 271 146 0 146 0
+author 271 54 241 242 244 0 45 45 248 23 118 104 3
+agreed on inferred start 250 plus accepted 146
+group short 183
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 60 183 153 155 157 0 165 151 0 0 0 0 0
+literal 10 115 47 51 47 0 12 12 183 117 11 144 5
+skip 53 181 136 141 139 0 152 133 42 24 7 24 6
+equal 52 183 143 146 147 0 161 141 25 12 2 12 2
+reverse 2 183 2 3 3 0 1 1 182 151 0 150 0
+author 183 183 171 173 172 0 150 149 123 11 29 28 26
+agreed on inferred start 165 plus accepted 151
+group other 533
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 0 533 259 280 280 0 453 259 0 0 0 0 0
+literal 11 173 214 218 225 0 4 4 533 161 116 255 0
+skip 0 516 218 237 236 0 381 212 161 45 4 49 2
+equal 0 533 241 262 261 0 427 240 126 26 8 27 8
+reverse 0 533 1 1 1 0 1 1 532 258 0 258 0
+author 533 0 484 488 488 0 0 0 533 35 260 259 0
+agreed on inferred start 453 plus accepted 259
+group all missed 632
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 0 632 338 361 361 0 537 337 0 0 0 0 0
+literal 0 239 230 238 241 0 8 8 632 226 118 330 1
+skip 0 615 287 310 306 0 458 280 187 59 8 63 6
+equal 0 632 314 337 336 0 508 312 135 33 9 34 9
+reverse 0 632 1 2 2 0 1 1 631 337 0 336 0
+author 632 110 573 579 578 0 81 80 632 45 280 278 21
+agreed on inferred start 537 plus accepted 337
+group prefer hit 60
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 60 60 60 60 60 0 59 59 0 0 0 0 0
+literal 0 38 9 9 9 0 0 0 60 51 0 59 0
+skip 53 59 54 54 54 0 55 53 7 6 0 6 0
+equal 49 60 55 56 55 0 57 54 11 5 0 5 0
+reverse 1 60 1 1 1 0 1 1 59 59 0 58 0
+author 60 60 60 60 60 0 59 59 0 0 0 0 0
+agreed on inferred start 59 plus accepted 59
+group prefer missed 656
+method exact short accept a b unusable start named changed win loss named_win named_loss
+prefer 0 656 352 375 377 0 559 351 0 0 0 0 0
+literal 21 250 252 260 263 0 16 16 656 227 127 340 5
+skip 0 638 300 324 321 0 478 292 196 63 11 67 8
+equal 3 656 329 352 353 0 531 327 140 33 10 34 10
+reverse 1 656 2 3 3 0 1 1 655 350 0 350 0
+author 656 123 595 601 600 0 91 90 656 46 289 287 26
+agreed on inferred start 559 plus accepted 351
