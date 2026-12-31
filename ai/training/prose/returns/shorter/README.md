@@ -82,4 +82,8 @@ again. The demonstration is independent of the corpus study.
 
 See the [frozen comparisons](freeze.md), [repeated writing](continue.md),
 [link outcomes](links.md), [data and table guide](tables.md) and
-[reproduction commands](reproduce.md). The held-out results remain sealed.
+[reproduction commands](reproduce.md). The [reserved results](results.md) show
+where this worked. The new choices gained 739 exact sixes. Repeating the same
+decision every six positions lost 237 exact replies at twenty-four. Requiring
+agreement beyond the returned expression reduced that loss and gave a net gain
+of 240 at twelve.

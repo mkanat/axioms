@@ -1,0 +1,37 @@
+look
+603501 transfers, 957554 origins, 510931 distinct, 781870876 sites of 35550956334 before sharing, 734782934 repeated Collections
+
+check
+603501 exchanges, 5385139 witnesses, 2266025 varied pairs, 178608 independent searches, 52746141 sites
+
+reopen
+6374972 openings with alignments, 2174627 shorter, 0 without exclusion list, 1755595 proposals, 319476 placed by multiple articles, 204713 with different repeated Collections
+
+recheck
+1755595 proposals, 5829220 witness checks, 6214 repeated searches, 195261 external sites, 1695 reproduced choices
+
+reverse
+239859 exchanges, 279956 origins, 96911 distinct, 545319365 sites, 31362421250 earlier edges, 11650782975 possible alignments
+
+issue
+5494 independent, 569 common, 276 conflicts
+94333 previous replies and 23969 additions
+
+trace
+23969 additions, 4023 further returns, 2019 through twelve, 1498 through twenty-four or End
+
+exposure
+23969 proposals, 22140 distinct, 1184 shorter than six, 16869 fresh sixes
+
+links
+627470 questions including overlaps, 426172 training paragraphs, 12100 equal displays, 2891 distinct
+
+audit
+19044 longer, 5494 shorter, 569 both, 118302 replies reproduced
+
+replay
+{3: 134, 12: 46} verified continuations
+1684 openings replayed, {'abstain': 2, 'confirmed': 481, 'one': 686, 'shorter': 515}
+
+carry
+205649 openings, 6532 witnessed at One, 2263 on other sites, 19657 aligned intervals
