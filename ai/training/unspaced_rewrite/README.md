@@ -143,3 +143,9 @@ evidence here for better meaning selection.
 The [additional checks](checks.md) include a separate split to test evidence
 from both ends, a transfer to longer Wikipedia rows, and every major negative
 comparison.
+
+In a [follow-up on the errors](edges.md), the proposed **ending** gave a useful
+warning. Is it usually a whole unit or a piece of something longer? Checking
+this before adding a space raised whole-word F1 from 78.47% to 79.96% on 59
+books and from 79.28% to 80.09% on WikiText. We also checked what the new
+divisions do to [next-word prediction](edge_next.md).
