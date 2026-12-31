@@ -49,6 +49,10 @@ occurrences. [Try it on an example](allpairs/explorer/README.md).
   is four. In English Tatoeba even four positions leave
   [3,381 possible collections](allpairs/recover/README.md). Five suffice. With
   positions measured from a fixed start, four suffice there too.
+  [Shuffling all tokens](allpairs/shuffle/README.md) in Brown and Books left
+  their minimum relative order at three in five runs each. With
+  [300,000 invented words](allpairs/invented/README.md), uniform random
+  sentences required two positions and inverse-rank draws required three.
 - **What happens if we keep going?** Reusing every pair that shares a column as
   a new origin
   [connects 99.97% of Brown word and punctuation pairs](allpairs/saturation/README.md)
