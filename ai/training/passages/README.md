@@ -10,6 +10,12 @@ Earlier positions help most when a three-token sequence repeats. They also
 recover words absent from training. Letting guesses stand in for observations
 gives mixed results and can propagate an error to the next blank.
 
+The [full-scale comparison](scale/README.md) repeats the article test on all 99
+million training tokens and independently checks 2.38 billion book tokens. It
+also tests open continuations. [Write from a prefix](scale/steps/README.md) to
+inspect the supporting rows, or see how adding one more origin changes
+repetition and exact recovery.
+
 ## How the evidence is used
 
 Take the visible origins in `A L ___ R B`. Search observed alphabetic fillers

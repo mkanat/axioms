@@ -1,0 +1,42 @@
+raw witnesses 737 distinct verified joins 611 fresh replays 64
+raw witnesses 689 distinct verified joins 584 fresh replays 64
+labels 77447 without an alphabetic anchor 1770
+panel n agree confident_agree
+rule first second both confident_both
+sample 80 76 66
+extent 75 74 73 66
+Capital 46 43 43 39
+RawCase 55 52 52 47
+Lead 47 44 44 39
+SharedCase 53 50 50 45
+case 24 23 18
+extent 15 14 14 14
+Capital 15 14 14 14
+RawCase 1 1 1 1
+Lead 3 3 3 3
+SharedCase 1 1 1 1
+shared 24 24 21
+extent 22 22 22 20
+Capital 0 0 0 0
+RawCase 22 22 22 20
+Lead 19 19 19 17
+SharedCase 22 22 22 20
+neither 24 23 16
+extent 20 21 20 15
+Capital 0 0 0 0
+RawCase 2 1 1 1
+Lead 0 0 0 0
+SharedCase 1 0 0 0
+linked 24 22 19
+extent 21 23 21 18
+Capital 15 13 13 12
+RawCase 16 16 15 13
+Lead 13 11 11 9
+SharedCase 17 15 15 13
+copy 24 22 14
+extent 13 15 13 11
+Capital 13 11 11 10
+RawCase 12 12 11 9
+Lead 8 6 6 6
+SharedCase 14 12 12 10
+both readers endorsed both extents of pair 13
