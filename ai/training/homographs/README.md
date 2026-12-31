@@ -279,6 +279,41 @@ reason to prefer a single inferred reading when writing freely. A different word
 can be sensible, and correct recovery can reuse a familiar phrase. No one judged
 the resulting prose for coherence.
 
+## Which spellings benefited from ignoring order?
+
+We checked the same decisions again after seeing these results. In nine spelling
+pairs at least one supplied title has the qualifier `given name` or `surname`.
+For example, `Brown` could be a colour or a surname. These pairs contributed
+3,344 of the 4,295 test gaps. We therefore separated them from the other fifteen
+pairs. The distinction enters only the report.
+
+First take the **no echo** judgments, again requiring both readings per spelling
+and giving each reading and spelling equal weight. Both columns use observations
+of the same Mass.
+
+| Titles                   | Set    | Spellings | Uses | Signed | Unordered |
+| ------------------------ | ------ | --------: | ---: | -----: | --------: |
+| Includes a personal name | Test   |         6 |  109 | 60.47% |    60.87% |
+| Includes a personal name | Repeat |         7 |   88 | 65.82% |    66.49% |
+| Other titles             | Test   |        11 |  168 | 70.96% |    79.56% |
+| Other titles             | Repeat |        13 |  186 | 70.26% |    80.41% |
+
+The overall advantage of ignoring order came mostly from the second group. Some
+readings there had only one judged example. This exploratory split uses the same
+short list of spellings in both sets.
+
+Now take **all** alphabetic gaps, again giving equal weight to each spelling. In
+both groups, matching local positions among all observations recovered more
+original words than choosing one reading. Even using the unordered choice made
+little difference to the test completions.
+
+| Titles                   | Set    |  Gaps | All, local | Assigned groups pooled | Choose by signed | Choose by unordered |
+| ------------------------ | ------ | ----: | ---------: | ---------------------: | ---------------: | ------------------: |
+| Includes a personal name | Test   | 3,344 |     46.87% |                 35.16% |           33.34% |              33.51% |
+| Includes a personal name | Repeat | 3,394 |     47.80% |                 35.91% |           34.55% |              34.51% |
+| Other titles             | Test   |   951 |     47.46% |                 37.69% |           35.89% |              35.97% |
+| Other titles             | Repeat |   993 |     49.99% |                 42.09% |           40.55% |              41.58% |
+
 ## Reproduce
 
 Prepare the [Structured corpus](../corpus/README.md) first. The shared index

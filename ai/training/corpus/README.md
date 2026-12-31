@@ -27,32 +27,43 @@ optional index. Use `--workers 1` on the PG-19 or Wikipedia commands to reduce
 memory and network concurrency. The default is four workers, except eight for
 the Structured download.
 
+For [complete articles](articles/README.md), start with the Encyclopedia
+download. The same page IDs and leads are used throughout. A second pass through
+the local files keeps the rest of each article, including headings and lists.
+Allow 20 GiB for the additional prepared text and lookups, 29 GiB for the
+optional indices and 20 GiB of temporary space. The article totals **include**
+the leads. Use [the overlap checks](articles/positions.md) when testing a
+continuation, since entire paragraphs sometimes recur on another page.
+
 ## Prepared text
 
 Tokens include punctuation. Removed counts are rows for the first three corpora
 and whole books for PG-19. Both Wikipedia snapshots remove repeated leads before
 splitting. Their counts exclude titles.
 
-| Text         | Split | Documents |       Rows |        Tokens | Removed | Blanks |
-| ------------ | ----- | --------: | ---------: | ------------: | ------: | -----: |
-| Brown        | train |       396 |     45,583 |       919,318 |       0 |        |
-| Brown        | dev   |        52 |      5,849 |       120,372 |      53 |  5,020 |
-| Brown        | test  |        52 |      5,775 |       121,147 |      80 |  4,908 |
-| Books        | train |         7 |     46,001 |       992,834 |       0 |        |
-| Books        | dev   |         2 |      6,538 |       123,811 |     188 |  5,561 |
-| Books        | test  |         2 |      5,303 |       130,813 |     138 |  3,983 |
-| Wiki         | train |    28,472 |    860,942 |    99,203,929 |       0 |        |
-| Wiki         | dev   |        60 |      1,826 |       209,061 |      15 |  1,758 |
-| Wiki         | test  |        59 |      2,074 |       229,878 |      79 |  1,952 |
-| PG-19        | train |    28,600 | 37,304,246 | 2,379,580,332 |       2 |        |
-| PG-19        | dev   |        50 |     48,133 |     3,600,077 |       0 |        |
-| PG-19        | test  |       100 |    139,022 |     8,370,882 |       0 |        |
-| Encyclopedia | train | 6,249,159 |  6,249,159 |   310,334,614 |         |        |
-| Encyclopedia | dev   |    63,781 |     63,781 |     3,180,410 |         |        |
-| Encyclopedia | test  |    63,625 |     63,625 |     3,154,827 |         |        |
-| Structured   | train | 7,024,915 |  7,024,915 |   596,602,881 |         |        |
-| Structured   | dev   |    71,624 |     71,624 |     6,102,349 |         |        |
-| Structured   | test  |    71,432 |     71,432 |     6,074,924 |         |        |
+| Text         | Split | Documents |        Rows |        Tokens | Removed | Blanks |
+| ------------ | ----- | --------: | ----------: | ------------: | ------: | -----: |
+| Brown        | train |       396 |      45,583 |       919,318 |       0 |        |
+| Brown        | dev   |        52 |       5,849 |       120,372 |      53 |  5,020 |
+| Brown        | test  |        52 |       5,775 |       121,147 |      80 |  4,908 |
+| Books        | train |         7 |      46,001 |       992,834 |       0 |        |
+| Books        | dev   |         2 |       6,538 |       123,811 |     188 |  5,561 |
+| Books        | test  |         2 |       5,303 |       130,813 |     138 |  3,983 |
+| Wiki         | train |    28,472 |     860,942 |    99,203,929 |       0 |        |
+| Wiki         | dev   |        60 |       1,826 |       209,061 |      15 |  1,758 |
+| Wiki         | test  |        59 |       2,074 |       229,878 |      79 |  1,952 |
+| PG-19        | train |    28,600 |  37,304,246 | 2,379,580,332 |       2 |        |
+| PG-19        | dev   |        50 |      48,133 |     3,600,077 |       0 |        |
+| PG-19        | test  |       100 |     139,022 |     8,370,882 |       0 |        |
+| Encyclopedia | train | 6,249,159 |   6,249,159 |   310,334,614 |         |        |
+| Encyclopedia | dev   |    63,781 |      63,781 |     3,180,410 |         |        |
+| Encyclopedia | test  |    63,625 |      63,625 |     3,154,827 |         |        |
+| Articles     | train | 6,249,159 | 165,133,872 | 3,559,279,376 |         |        |
+| Articles     | dev   |    63,781 |   1,675,644 |    36,198,367 |         |        |
+| Articles     | test  |    63,625 |   1,683,872 |    36,255,189 |         |        |
+| Structured   | train | 7,024,915 |   7,024,915 |   596,602,881 |         |        |
+| Structured   | dev   |    71,624 |      71,624 |     6,102,349 |         |        |
+| Structured   | test  |    71,432 |      71,432 |     6,074,924 |         |        |
 
 ## Sources and boundaries
 

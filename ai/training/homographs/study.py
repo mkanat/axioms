@@ -205,11 +205,18 @@ class Report:
             self.totals[k][name] += v
             self.ties[(k, name)] += 0 < v < 1
 
-    def show(self, key: str, *, minimum: int = 0) -> None:
+    def show(
+        self, key: str, *, minimum: int = 0, spellings: set[str] | None = None
+    ) -> None:
         """Optionally require and equally weight both readings of each Mass."""
-        groups = [
+        included = [
             g
             for g in self.counts
+            if spellings is None or (g[:-1] if minimum else g) in spellings
+        ]
+        groups = [
+            g
+            for g in included
             if not minimum
             or min(self.counts[g[:-1] + "A"], self.counts[g[:-1] + "B"]) >= minimum
         ]
@@ -220,7 +227,7 @@ class Report:
             "groups",
             count,
             "items",
-            self.counts.total(),
+            sum(self.counts[g] for g in included),
             "before balancing",
         )
         for method, by_group in self.totals.items():
@@ -432,6 +439,12 @@ def run(split: str, *, redact: bool = False) -> None:
     for name, r in reports.items():
         r.show(name, minimum=int(name.endswith("links")))
     reports["links"].show("three per side", minimum=3)
+    # Retrospective check using only the supplied titles after all decisions.
+    personal = {p.mass for p in data if {p.first, p.second} & {"given name", "surname"}}
+    rest = {p.mass for p in data} - personal
+    for label, group in (("personal", personal), ("other titles", rest)):
+        reports["clean links"].show(f"{label}, clean", minimum=1, spellings=group)
+        reports["word"].show(f"{label}, write", spellings=group)
 
 
 if __name__ == "__main__":

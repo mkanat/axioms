@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import unittest
 from collections import Counter
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -15,11 +17,41 @@ from ai.training.homographs import evidence
 from ai.training.homographs.evidence import Contrast, Deck, Matrix, frame, visible
 from ai.training.homographs.panel import Pair, Use
 from ai.training.homographs.shift import preceding, propose
-from ai.training.homographs.study import Choice, Evidence, Trial, crossing, new_context
+from ai.training.homographs.study import (
+    Choice,
+    Evidence,
+    Report,
+    Trial,
+    crossing,
+    new_context,
+)
 
 
 class TestStudy(unittest.TestCase):
     """Small enough to inspect the observations directly."""
+
+    def test_groups(self) -> None:
+        """Select spellings before requiring both readings and averaging equally."""
+        report = Report()
+        for word, score in [
+            ("AB", 1),
+            ("BA", 1),
+            ("BB", 0),
+            ("BB", 0),
+            ("CA", 0),
+            ("CB", 0),
+        ]:
+            report.add(word, {"signed": float(score)})
+        out = StringIO()
+        with redirect_stdout(out):
+            report.show("clean", minimum=1, spellings={"A", "B"})
+        self.assertIn("2 groups 3 items 4 before balancing", out.getvalue())
+        self.assertIn("50.00% total 1.00/3", out.getvalue())
+        out = StringIO()
+        with redirect_stdout(out):
+            report.show("word", spellings={"BA", "BB"})
+        self.assertIn("2 groups 3 items 3 before balancing", out.getvalue())
+        self.assertIn("50.00% total 1.00/3", out.getvalue())
 
     def test_positions(self) -> None:
         """A reflection preserves the bag and exchanges the two signed preferences."""

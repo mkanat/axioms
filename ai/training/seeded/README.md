@@ -438,6 +438,12 @@ concerns exactly the same scores on exactly the same positions. Identifying
 which of two words has more suitable Mobility can be useful without determining
 which of thousands to write.
 
+The one competitor also came from the answer's count band.
+[Holding the pool fixed](choices.md) lets us vary just the number offered.
+Drawing from all eligible PG-19 words gave Mass 77.04% with two choices, 26.43%
+with twenty and 1.61% with a thousand. Even when given the count band and asked
+to search only there, the first choice recovered 10 of 2,917.
+
 ## Reproduce
 
 Prepare [PG-19 and WikiText](../corpus/README.md), then run from the repository
