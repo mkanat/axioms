@@ -30,11 +30,11 @@ grammar open. [Read the comparison](size.md).
 
 **How much can we trust the spaces?** Of 1,121 single-sign words, 687 depend on
 gaps already marked uncertain in the transcription. With every space erased, the
-signs still indicate where recorded gaps tend to fall. We cannot conclude what
-those gaps mean. The [sensitivity tests](uncertainty.md) also show that the
-system can often detect an introduced change but rarely identify the original
-sign with certainty. A missing witness alone gives no reason to correct the
-manuscript.
+signs still indicate where recorded gaps tend to fall, as
+[others have also found](#what-the-spaces-mean). We cannot conclude what those
+gaps mean. The [sensitivity tests](uncertainty.md) also show that the system can
+often detect an introduced change but rarely identify the original sign with
+certainty. A missing witness alone gives no reason to correct the manuscript.
 
 ## What did we give the program?
 
@@ -86,7 +86,12 @@ before `dar`.
 There were 748 such witnesses at this cut. Every pair of positions and every
 consecutive triple in the proposed spelling had also occurred, including
 positions from the word boundaries. Three other spellings of this line were
-constructed in the same way.
+constructed in the same way. Neither [the exchange](#constructing-new-spellings)
+nor
+[the check on every pair of positions](#requiring-a-witness-for-every-position)
+is new. Kunegis published the same count of witnesses for predicting links in
+networks, and Riseman and Hanson used a similar table of positions to correct
+spelling.
 
 | New spelling | A best division | Supporting inner joins | Rank among new spellings |
 | ------------ | --------------- | ---------------------: | -----------------------: |
@@ -101,7 +106,8 @@ last two signs of each word with the first two of the next. For instance, `ar`
 followed by `ot` across a space occurred 105 times, including `ychear otchal` on
 f3v.5. Compare divisions by their weakest supported boundary, then the next
 weakest, using the [ordering experiment's comparison](../../ordering/README.md).
-There is one winner across all 48 possible word counts.
+This way of comparing is [already known](#dividing-and-ordering) in operations
+research. There is one winner across all 48 possible word counts.
 
 ```text
 dchedar oteey lchey ykeeeos aiin shear oteedy tedam oteey pchedey chedy lchedy
@@ -132,7 +138,9 @@ A compact description uses three levels of the same operation.
 1. **Signs within a word.** Align on an EVA unit or a boundary and ask what can
    occur at each signed displacement. Of 5,359 occurrences of `q`, 5,326 begin a
    word and 5,234 have `o` immediately after them. Of 5,830 occurrences of `n`,
-   5,763 end a word. These are separate counts with exceptions.
+   5,763 end a word. These are separate counts with exceptions. D'Imperio
+   described the pattern for `q` in 1978, and Stolfi described both in 1997.
+   [Earlier word grammars](#the-shapes-of-voynich-words)
 2. **Parts of words as Collections.** Align on a shared part, exchange whole
    parts as above and check the internal placements. Once constructed, a
    spelling can participate as a Mass. It contributes no new observations.
@@ -147,6 +155,13 @@ The choice of unit matters. A word ending in `dy` followed by one beginning in
 line gives an expectation of 1,101. For `in` followed by `qo` the result goes
 the other way, 375 against 688. A word ending in `am` occurs at the end of the
 line 500 times against 80 expected. [Position counts](results/profile.tsv)
+
+These relationships were [discovered before us](#which-word-follows-which).
+Currier reported in 1976 that words ending in `y` are often followed by `qo`.
+Smith and Ponzi measured both the excess after `y` and the shortage after `n`
+in 2019. Stolfi noted in 2000 that `m` is unusually common at the end of a line.
+Rozanova and Temerev also compare to rearrangements within each line, using
+random samples. We calculate the expected counts exactly.
 
 The observations support a grammar of **forms and placements**. They are
 compatible with several explanations, including writing conventions, layout,
@@ -252,6 +267,8 @@ reported in 1976 that, in one section of the manuscript, words ending in `y` are
 followed about four times as often by words beginning with `qo`. Currier also
 found a symbol that comes at the end of a line 85% of the time, and called the
 line "a functional entity".
+[Stolfi](http://www.voynich.nu/hist/stolfi/grammar.html) (2000) says that `m` is
+"inordinately common at the end of lines".
 
 [Smith and Ponzi](https://doi.org/10.1080/01611194.2019.1596998) (2019) compared
 every such pair of signs to what we would expect if the words were in random
