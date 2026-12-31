@@ -1,5 +1,7 @@
 # How far does a recursive matrix go?
 
+[Experiment 1 judged for logical completions](logical/README.md)
+
 Give the writer `The ___ way Fiedler could` and the rest of that Brown sentence.
 The closest consecutive matches prefer `same`. No one or two visible positions
 together identify a single answer across at least two training documents. But

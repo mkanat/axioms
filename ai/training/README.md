@@ -1,5 +1,6 @@
 # Learning English from Mass, Meaning and Mobility
 
+[Research goals and evaluation criteria](goals.md) ·
 [All-to-all relationships and recursive matrices](allpairs/README.md) ·
 [Full guide and experiment index](guide.md) ·
 [English corpora](corpus/README.md) · [Voynich manuscript](voynich/README.md) ·
@@ -7,6 +8,13 @@
 [The paper](../symbols.md) · [Open questions](#open-questions) ·
 [What was saved and what remains](checkpoint.md) ·
 [Try a prompt](prose/live/README.md)
+
+**For new experiments**, start with supplied tokens. Mass discovery is deferred.
+Judge whether each construction makes sense, including alternatives to the
+source. In [Experiment 1 rescored](allpairs/condition/logical/README.md),
+adjacent matching produced logical sentences on 57.95% of 4,908 Brown gaps, one
+matrix level on 54.10% and full recursion on 48.88%. These gaps supplied both
+sides of a missing word.
 
 **Findings through December 31, 2026.** The best evidence is for learning where
 things go. We can find words without spaces, discover exchanges between words,

@@ -1,5 +1,6 @@
 # From letters to documents
 
+[Research goals and evaluation criteria](goals.md) ·
 [Experiment tracker](README.md) ·
 [All-to-all matrix studies](allpairs/README.md) ·
 [English sources](corpus/README.md) ·
