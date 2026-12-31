@@ -121,6 +121,20 @@ isolated pair directions, [larger English references](scale.py) and
 [which recorded endings could possibly be reached](tails.py). These diagnostics
 use the same test texts.
 
+## Spacing and possible mistakes
+
+Use both sources above for the [sensitivity study](uncertainty.md). These
+programs leave the earlier predictions and reference texts untouched. The gap
+test builds the original C++ aligner and uses its own temporary files. The other
+three need only Python and the local inputs.
+
+```sh
+for task in uncertainty mistakes gaps witnesses
+do
+  python3 -m "ai.training.voynich.construct.$task" --jobs 4
+done
+```
+
 ## Checks
 
 ```sh
@@ -131,7 +145,8 @@ python3 -m unittest \
   ai.training.voynich.construct.test_existing \
   ai.training.voynich.construct.test_transfer \
   ai.training.voynich.construct.english.test_samples \
-  ai.training.voynich.construct.test_comparison
+  ai.training.voynich.construct.test_comparison \
+  ai.training.voynich.construct.test_uncertainty
 ```
 
 The tests include literal enumeration on small inputs, equality to the original

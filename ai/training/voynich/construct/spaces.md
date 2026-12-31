@@ -1,7 +1,7 @@
 # Which word divisions can we recover?
 
 [Overview](README.md) · [English comparison](size.md) · [Initial test](units.md)
-· [Follow-up](unspaced.md)
+· [Follow-up](unspaced.md) · [Uncertain spacing and mistakes](uncertainty.md)
 
 **The transcription supplies two quite different kinds of help.** One can learn
 which forms recur between spaces on the other folios, then remove the spaces

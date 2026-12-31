@@ -4,7 +4,8 @@
 · [Writing without a prompt](writing.md) ·
 [Recovering word divisions](spaces.md) ·
 [Word order and changes of form](order.md) ·
-[What the same methods recover from English](size.md)
+[What the same methods recover from English](size.md) ·
+[Uncertain spaces and possible mistakes](uncertainty.md)
 
 **We can learn how to assemble some new spellings, and use them to divide
 previously unseen lines into words.** We can often tell which way two words went
@@ -24,6 +25,14 @@ Voynich lines. Even with six times as much English training material, it
 admitted none of the 2,680 lines of eight words or more. These results tell us
 how much evidence the rules require. They leave the extent of the underlying
 grammar open. [Read the comparison](size.md).
+
+**How much can we trust the spaces?** Of 1,121 single-sign words, 687 depend on
+gaps already marked uncertain in the transcription. With every space erased, the
+signs still indicate where recorded gaps tend to fall. We cannot conclude what
+those gaps mean. The [sensitivity tests](uncertainty.md) also show that the
+system can often detect an introduced change but rarely identify the original
+sign with certainty. A missing witness alone gives no reason to correct the
+manuscript.
 
 ## What did we give the program?
 
