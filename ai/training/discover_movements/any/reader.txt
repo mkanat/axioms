@@ -1,0 +1,27 @@
+Read each pair of English passages in isolation. Each line gives a hidden ID,
+a source, and a proposed revision in that order, separated by tabs. Ignore
+capitalization, the spacing around punctuation, and mismatched exterior quote
+marks left by extracting a passage. Allow ordinary speech, dialogue and older
+writing. Take the words as they stand. Do not repair them, assume unmentioned
+facts, or force a peculiar interpretation to make a change work.
+
+Give each pair exactly one code.
+
+B   The source is already too broken or fragmentary to judge. Use this only
+    when it cannot be read even as an ordinary piece of speech or writing.
+U   The proposed revision is ungrammatical or too confused or unnatural to use
+    in ordinary English here.
+M   The revision is readable and makes essentially the same assertion or asks
+    essentially the same question. Allow differences of emphasis and wording.
+Q   The revision is readable. One passage asks a yes/no question and the other
+    makes the corresponding assertion. They are about the very same state of
+    affairs or event, keeping the same participants, roles, tense and polarity.
+    For example, changing a claim about one person to a question about another
+    fails this test.
+D   The revision is readable but has some other relation to the source,
+    including a change to who did what to whom.
+
+If the source is usable, readability is a requirement for M, Q or D. A change
+of facts or a reversed meaning can still be readable. Use D for those cases.
+Give one line per ID with the ID, one space, and the letter. No other text.
+Judge by reading the supplied material yourself. Consult no other material.
