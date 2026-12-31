@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="89" viewBox="0 0 720 89" role="img" aria-labelledby="title desc">
+  <title id="title">The three fixed positions identify one occurrence of dog.</title>
+  <desc id="desc">Old at −1, dog at 0 and mistress at +8 identify one occurrence. Seven intervening words remain unknown.</desc>
+  <style>text { font-family: "Liberation Sans", Arial, sans-serif; text-anchor: middle; }</style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="17" y="66" font-size="21" font-weight="400" fill="#24364a">…</text>
+  <text x="703" y="66" font-size="21" font-weight="400" fill="#24364a">…</text>
+  <text x="61" y="26" font-size="20" font-weight="700" fill="#155889">−1</text>
+  <rect x="31.5" y="37" width="59" height="42" rx="5" fill="#155889" stroke="none" stroke-width="2"/>
+  <text x="61" y="65" font-size="19" font-weight="700" fill="white">old</text>
+  <text x="126" y="26" font-size="20" font-weight="700" fill="#155889">0</text>
+  <rect x="96.5" y="37" width="59" height="42" rx="5" fill="#155889" stroke="none" stroke-width="2"/>
+  <text x="126" y="65" font-size="19" font-weight="700" fill="white">dog</text>
+  <text x="197" y="26" font-size="20" font-weight="400" fill="#526477">+1</text>
+  <text x="197" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="292" y="26" font-size="20" font-weight="400" fill="#526477">+2</text>
+  <text x="292" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="375" y="26" font-size="20" font-weight="400" fill="#526477">+3</text>
+  <text x="375" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="424" y="26" font-size="20" font-weight="400" fill="#526477">+4</text>
+  <text x="424" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="473" y="26" font-size="20" font-weight="400" fill="#526477">+5</text>
+  <text x="473" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="522" y="26" font-size="20" font-weight="400" fill="#526477">+6</text>
+  <text x="522" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="581" y="26" font-size="20" font-weight="400" fill="#526477">+7</text>
+  <text x="581" y="66" font-size="21" font-weight="400" fill="#526477">?</text>
+  <text x="646" y="26" font-size="20" font-weight="700" fill="#155889">+8</text>
+  <rect x="598" y="37" width="96" height="42" rx="5" fill="#155889" stroke="none" stroke-width="2"/>
+  <text x="646" y="65" font-size="19" font-weight="700" fill="white">mistress</text>
+</svg>

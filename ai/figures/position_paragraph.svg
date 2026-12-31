@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="84" viewBox="0 0 720 84" role="img" aria-labelledby="title desc">
+  <title id="title">Each word and the final period have a position relative to dog.</title>
+  <desc id="desc">From −2 through +9 we recover the old dog looked wonderingly in the face of his mistress followed by a period.</desc>
+  <style>text { font-family: "Liberation Sans", Arial, sans-serif; text-anchor: middle; }</style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="24.5" y="25" font-size="18" font-weight="400" fill="#526477">−2</text>
+  <rect x="2" y="34" width="45" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="24.5" y="62" font-size="18" font-weight="700" fill="#24364a">the</text>
+  <text x="75.5" y="25" font-size="18" font-weight="400" fill="#155889">−1</text>
+  <rect x="53" y="34" width="45" height="43" rx="5" fill="#155889" stroke="none" stroke-width="2"/>
+  <text x="75.5" y="62" font-size="18" font-weight="700" fill="white">old</text>
+  <text x="128.5" y="25" font-size="18" font-weight="400" fill="#155889">0</text>
+  <rect x="104" y="34" width="49" height="43" rx="5" fill="#155889" stroke="none" stroke-width="2"/>
+  <text x="128.5" y="62" font-size="18" font-weight="700" fill="white">dog</text>
+  <text x="193.0" y="25" font-size="18" font-weight="400" fill="#526477">+1</text>
+  <rect x="159" y="34" width="68" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="193.0" y="62" font-size="18" font-weight="700" fill="#24364a">looked</text>
+  <text x="292.0" y="25" font-size="18" font-weight="400" fill="#526477">+2</text>
+  <rect x="233" y="34" width="118" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="292.0" y="62" font-size="18" font-weight="700" fill="#24364a">wonderingly</text>
+  <text x="373.5" y="25" font-size="18" font-weight="400" fill="#526477">+3</text>
+  <rect x="357" y="34" width="33" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="373.5" y="62" font-size="18" font-weight="700" fill="#24364a">in</text>
+  <text x="418.0" y="25" font-size="18" font-weight="400" fill="#526477">+4</text>
+  <rect x="396" y="34" width="44" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="418.0" y="62" font-size="18" font-weight="700" fill="#24364a">the</text>
+  <text x="471.5" y="25" font-size="18" font-weight="400" fill="#526477">+5</text>
+  <rect x="446" y="34" width="51" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="471.5" y="62" font-size="18" font-weight="700" fill="#24364a">face</text>
+  <text x="520.0" y="25" font-size="18" font-weight="400" fill="#526477">+6</text>
+  <rect x="503" y="34" width="34" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="520.0" y="62" font-size="18" font-weight="700" fill="#24364a">of</text>
+  <text x="563.0" y="25" font-size="18" font-weight="400" fill="#526477">+7</text>
+  <rect x="543" y="34" width="40" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="563.0" y="62" font-size="18" font-weight="700" fill="#24364a">his</text>
+  <text x="633.0" y="25" font-size="18" font-weight="400" fill="#155889">+8</text>
+  <rect x="589" y="34" width="88" height="43" rx="5" fill="#155889" stroke="none" stroke-width="2"/>
+  <text x="633.0" y="62" font-size="18" font-weight="700" fill="white">mistress</text>
+  <text x="695.5" y="25" font-size="18" font-weight="400" fill="#526477">+9</text>
+  <rect x="683" y="34" width="25" height="43" rx="5" fill="#ebf0f6" stroke="none" stroke-width="2"/>
+  <text x="695.5" y="62" font-size="18" font-weight="700" fill="#24364a">.</text>
+</svg>

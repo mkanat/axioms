@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="234" viewBox="0 0 720 234" role="img" aria-labelledby="title desc">
+  <title id="title">Two collections of four rows each.</title>
+  <desc id="desc">The first collection contains aaab, abbb, baba and bbaa. The second contains aabb, abab, baaa and bbba.</desc>
+  <style>text { font-family: "Liberation Sans", Arial, sans-serif; text-anchor: middle; }</style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="178" y="29" font-size="23" font-weight="700" fill="#24364a">First collection</text>
+  <rect x="45" y="46" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="76" y="74" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="113" y="46" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="144" y="74" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="181" y="46" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="212" y="74" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="249" y="46" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="280" y="74" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="45" y="92" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="76" y="120" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="113" y="92" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="144" y="120" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="181" y="92" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="212" y="120" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="249" y="92" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="280" y="120" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="45" y="138" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="76" y="166" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="113" y="138" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="144" y="166" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="181" y="138" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="212" y="166" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="249" y="138" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="280" y="166" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="45" y="184" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="76" y="212" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="113" y="184" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="144" y="212" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="181" y="184" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="212" y="212" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="249" y="184" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="280" y="212" font-size="25" font-weight="700" fill="#155889">a</text>
+  <text x="542" y="29" font-size="23" font-weight="700" fill="#24364a">Second collection</text>
+  <rect x="409" y="46" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="440" y="74" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="477" y="46" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="508" y="74" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="545" y="46" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="576" y="74" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="613" y="46" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="644" y="74" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="409" y="92" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="440" y="120" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="477" y="92" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="508" y="120" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="545" y="92" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="576" y="120" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="613" y="92" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="644" y="120" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="409" y="138" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="440" y="166" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="477" y="138" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="508" y="166" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="545" y="138" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="576" y="166" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="613" y="138" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="644" y="166" font-size="25" font-weight="700" fill="#155889">a</text>
+  <rect x="409" y="184" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="440" y="212" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="477" y="184" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="508" y="212" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="545" y="184" width="62" height="40" rx="5" fill="#fae8d9" stroke="none" stroke-width="2"/>
+  <text x="576" y="212" font-size="25" font-weight="700" fill="#a13f0a">b</text>
+  <rect x="613" y="184" width="62" height="40" rx="5" fill="#e0effb" stroke="none" stroke-width="2"/>
+  <text x="644" y="212" font-size="25" font-weight="700" fill="#155889">a</text>
+</svg>
