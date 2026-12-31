@@ -1,0 +1,6 @@
+e7dbc755d0af5ef5afdbaebd85aefda8158497cff05e4787f048fa78083a9ea0  ai/training/prose/joint/shapes/remaining/plan.md
+c5788d2280da943dafffaf9fac18f6839bbcff3841b25f014739d6640ec3e354  ai/training/prose/joint/shapes/remaining/rules.py
+b0520fde4926f728966cade4299d195b0b5801cebafde2d3849cb8a25b6a9a48  ai/training/prose/joint/shapes/remaining/issue.py
+6119dbdf18b537526a0f5f4e026a94deddcf9d2a7c479bbcf00e3ad88c4181c6  ai/training/prose/joint/shapes/remaining/score.py
+2407daa3db52ad55d7b11deea513322f9dfc65ba76c299f5e10ddd074193e5b6  ai/training/prose/joint/shapes/remaining/test_remaining.py
+939ddce2c7add374a6989a9b394516d901af9d5613ec036241dba610e7c7fc29  ai/training/prose/joint/shapes/check/before.sha256

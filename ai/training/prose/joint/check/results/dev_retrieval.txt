@@ -1,0 +1,2 @@
+126065 changes, 679209 addresses from activated choices, 581441 other requests
+61840 distinct from intervals, 299365 distinct from text, 239665 training blocks

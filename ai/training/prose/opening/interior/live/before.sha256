@@ -1,0 +1,12 @@
+6960685ede752d64be806bd17537b210aef7c7ff4a86499dfa44b614f41a4a1f  ai/training/prose/opening/interior/live/__main__.py
+caa3f664d6834d34a42d63d5fab6c3e775142ed04bb30e2cca79547ae874dd2a  ai/training/prose/opening/interior/live/check.py
+1ca2998a2ea6a8c8cfbf0358643d2220ca2f22e7295ad3fbf172a4a6c16f3173  ai/training/prose/opening/interior/live/offers.py
+354e1474bc295e65d25227bad0d18fee0a645e42ee8365b5a8fa70efa72e58c3  ai/training/prose/opening/interior/live/reader.py
+29dba12e1ed601e6686e1881dda554432482ce1db0580e334cde6a5608cef3e2  ai/training/prose/opening/interior/live/test_live.py
+e37ffb11b5d02ad4d1671afc623974dd5abb7c6686d8fe4a85743848314bac5d  ai/training/prose/opening/interior/live/view.py
+cae3f94c05358430c3cfa1d8ab28a7bf214204958c4f069e7fcf32ca7a6c251f  ai/training/prose/opening/interior/live/example/aster.txt
+f259eddebf7e5fc5bee485d9a8b65f03637ea3f4d0770da91e088c3ba2c737a9  ai/training/prose/opening/interior/live/example/birch.txt
+4e7e10f048e9eba2ad25d5a8cc8aa39cbbf18a665706dc19ad7ef26354d7ed85  ai/training/prose/opening/interior/live/example/cedar.txt
+f37f9dc2cf95b2ef56e297d11e73e8aeb6dba8b4d901c52a2a6584ef6a670246  ai/training/prose/opening/interior/live/example/outside.txt
+90a66f14b41909f8929ddc26ab7150b2de6888ecf6ca6a64a68d8338c78d57bd  ai/training/prose/opening/interior/live/../mutual/columns/before.sha256
+367a9715db9af1f4ecc8d454dc579a26617ea223aac5620d3b0bd846af104109  ai/training/prose/opening/interior/live/../mutual/columns/dev.sha256

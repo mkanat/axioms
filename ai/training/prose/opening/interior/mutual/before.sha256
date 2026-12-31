@@ -1,0 +1,16 @@
+14ac684b19825bfac6b33edd3e93588794284cd8e719907a347c6c8bd09f3f95  ai/training/prose/opening/interior/mutual/plan.md
+c27ecd27d9142e54038684e9dab80242856f4d06240350ea92acd0e37682dd7e  ai/training/prose/opening/interior/mutual/plan.sha256
+e9955622fa9ce1f1c2a18e5525c0873dad9523b038e3e31f8aafbd8dd453ba57  ai/training/prose/opening/interior/mutual/reproduce.md
+5ac162d1d7d780195b50721637d31f77fe70be58d735435b8e5afbf838a459e4  ai/training/prose/opening/interior/mutual/audit.py
+751a2c5f0223f8fe6e53135a5b1f5247f88764457be8e4b3ccad850d9a9feda7  ai/training/prose/opening/interior/mutual/ledger.py
+5bd0cd8c630b02e1fe0e8622413274bf25e10956dbbd46ab8c3379b60835462e  ai/training/prose/opening/interior/mutual/report.py
+9b59e2ceeee8df97c7f93d7e97e171bba2d01bf1fb9861d889bc54a8d8be5e71  ai/training/prose/opening/interior/mutual/run.py
+106cc0477376d3df884ff82aa4723c0beb0371d96ed0a95165870ce2d7d5021b  ai/training/prose/opening/interior/mutual/test_mutual.py
+f6bf4c60b63a5aa5ce04bebe2c74f17d6b62aaee668ee714fca22017b0e73c07  ai/training/prose/opening/interior/mutual/collect.cpp
+eb47461530c579783613d1e4c46c7df537da7feea5df362c25bc6fc88ffbae3f  ai/training/prose/opening/interior/mutual/combine.cpp
+5d861920f8679d83a2cc23a29b820be204be3b33eacc55d2287b03428bc13ba8  ai/training/prose/opening/interior/mutual/choice.hpp
+062e283a0f195b23a2d3564c310fc151562a4e8665fe7f87318f38061812a57d  ai/training/prose/opening/interior/mutual/offer.hpp
+ebca6aa60ca4ff85cd2ca25cc2c39d0e1a73034b6ed666fb1f5c56d0ca9cef44  ai/training/prose/opening/interior/mutual/../before.sha256
+cfc5b777541958a90aa399cc763ce48569bb3e9038f4997cf92be0619d23a535  ai/training/prose/opening/interior/mutual/../dev.sha256
+7474678d5e45fd4b5cac9fa8d060e15a8d6122fa801a3261ffa7c8295025ba95  ai/training/prose/opening/interior/mutual/../resolve/before.sha256
+5685254cbe8010ebe29bbfc1a6c7edb4999bd842dd5adb2c0108b1a9909eddd0  ai/training/prose/opening/interior/mutual/../sensitivity/before.sha256

@@ -1,0 +1,7 @@
+0a760609c18ae5f7e4bc4df8b8ebb1a6f8fe86b229fba3e3cde01b50cf6c5c98  ai/training/prose/joint/gap/plan.md
+31463a748c287fbe8044b8959e816cfc8159ea14d972fd947c3a41e385170f60  ai/training/prose/joint/gap/positions.hpp
+cdb2d2009f6014f72e8a1eb1651a040c23da0ea9d8305c2ccc850b4e91fb4416  ai/training/prose/joint/gap/match.hpp
+9419fe4d4c044463244ccc108025243920c5f2f4097578fde50c05e30e6add9d  ai/training/prose/joint/gap/write.cpp
+ec950229d35cfbec70eb6e5804233664f5526c3d7856c5854ca51b26448ee0be  ai/training/prose/joint/gap/select.hpp
+9ae9777d448488301e89e3842748eefbc1808df0445b22f3adb73b4f998a953e  ai/training/prose/joint/gap/emit.cpp
+44372b8dfc005120cdd5d028a92fe62c1493a4ea3bf4ffd409b31d064cb03d51  ai/training/prose/joint/gap/run.py

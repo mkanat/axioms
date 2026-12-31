@@ -1,0 +1,5 @@
+horizon	view	changes	distinct	repeated	multiple_articles	sampled	replaced	zero_before	zero_after	early_before	early_after	silent_before	silent_after	author_end
+1	whole	6104	6057	30	2	6104	0	6104	6104	136	121	2965	0	128
+1	five	5853	5636	155	52	5853	0	5813	5815	133	118	2762	0	124
+6	whole	7784	7732	34	3	7784	0	7784	7784	1117	848	2668	0	0
+6	five	7521	7256	195	71	7521	0	7511	7503	1091	801	2486	0	0

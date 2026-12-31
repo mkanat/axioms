@@ -1,0 +1,7 @@
+ccf63a35c0314ad96dbaa74cdb5474c1b2978f5af0534350dbeb6e27a68b8518  ai/training/prose/joint/selection.md
+c77f8a5cc73074c3dda8b0dea17fdf4f808109d6dfa596194edb34ece56cc5ac  ai/training/prose/joint/combine.hpp
+458bbcfbcf7291d028e8700ec5898487ffa72c7c5d62f5227d731d65a0e3cc60  ai/training/prose/joint/gap/report.cpp
+5417f92c346e4cb6cd505332b8a7b03c49a4cda0a0c6e2ea900d4c2bfa11243d  ai/training/prose/joint/gap/score.hpp
+56d27713e492375df246febbe591a91af49fedd9e7ab73348d98e10c7d0aae1d  ai/training/prose/joint/live.hpp
+a6b6406ab380edd1ddb00a8619c0063deb3fc450073e7d0f84a9167ef6f71a4e  ai/training/prose/joint/verify.cpp
+a1f9efea5cbdd0f014c29235f40efe35befd5b752116153a1b8d9cd1475cc672  ai/training/prose/joint/review.py

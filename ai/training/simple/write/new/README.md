@@ -72,5 +72,5 @@ tasks, `positions` and `match` count the first decision only. The `both` fields
 appear with `value`, which uses the original ordinary text. `swap` reports the
 changed input alone. The published `observations.tsv` quotes all fields so empty
 final cells survive whitespace cleanup. The frozen writer uses minimal quoting.
-Reading both with Python's `csv.reader` and a tab delimiter gives the same 320
+Reading both with Python's `csv.reader` and a tab delimiter gives the same 384
 records and header.

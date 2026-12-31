@@ -1,0 +1,5 @@
+91905e39a2057d4ea0b11863a4221c3e8a144e6409bb5a9800fa071ffdf61bde  ai/training/prose/opening/following/carry/recount.sha256
+cb3377f26ca4a57ca17a17cca6d91a59de0e2c236e211c37a4c028e9856f01b6  ai/training/prose/opening/following/carry/results/dev.carry.pairs
+90802a14ef253cb460d92829e752510b36e2409480a5eba2fd85ef4b74036dc9  ai/training/prose/opening/following/carry/results/dev.carry.positions
+4144904fd7b30864daff6e3f172856017337d8004bcd413ae5fda30a5dc0f761  ai/training/prose/opening/following/carry/results/dev.carry.scores
+81414f29fd4e3de4170d06458839f3b610d78f66bb005cfb502321513643f9a3  ai/training/prose/opening/following/carry/results/dev.replay

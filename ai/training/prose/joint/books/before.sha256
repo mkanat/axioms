@@ -1,0 +1,6 @@
+28f8e0a76f4c0a0ce89ba7270511c98fad2f816a922d91c13ef091691592224b  ai/training/prose/joint/books/plan.md
+b67caae6c88e6a640eaaede50b145f9fdba69e5b86562d7e69f20e2305137ff4  ai/training/prose/joint/books/run.py
+e09a263d1d3469cdfd0bfb4f6b628f3a19ae48f45b82fd96cd9e8a6ab8daaec6  ai/training/prose/joint/books/score.cpp
+157c454c105d6a7a7a052f922927442057b7b0c7223edf2b01450a01d8922fd0  ai/training/prose/joint/books/scores.py
+9b1c5b78f07f4da4f699f2f65d1b7748c7e29598b893ef54cc8e3410277fff90  ai/training/prose/joint/books/opening.py
+cd1f0a92720a2230de0c283a02152878e7a70b5394d335a755f0a9ddc192751e  ai/training/prose/joint/books/test_books.py

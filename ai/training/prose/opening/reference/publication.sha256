@@ -1,0 +1,5 @@
+fe21273677ce7898aafb37a2747b87eb8bc8417e783dbe07d9f4bbfc2cf71220  ai/training/prose/opening/reference/displays.py
+5dfba2800ac90fbd27ef12ea3f49b99f85c289ebb8f91cd09a9c6c7f88d693d5  ai/training/prose/opening/reference/test_publication.py
+c8f196ce8ac2a19095b3297e57a3e1d60266b4e9b3f7c5f09dfc25d4d478650f  ai/training/prose/opening/reference/publication.diff
+7e0413efb9f056c5b9f882846d4c6b21403dc845b1e1550d80c7886cf626d652  ai/training/prose/opening/reference/design.sha256
+92493bdaa2455eaad83b6fa2f3b153474ac8d14fbe9847008dbe992d5606dadc  ai/training/corpus/links/merge.py

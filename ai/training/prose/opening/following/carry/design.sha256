@@ -1,0 +1,7 @@
+c2998b171e5f91ed466c4ea5a7a8a813b28ca3a6ed249c7cd76a09cd1d1d5db3  ai/training/prose/opening/following/again_dev.sha256
+10aa67e029d511f2046599f0473faa84b420b8c62bf3f12c1750dadeac2fa8cf  ai/training/prose/opening/following/replay.py
+2f77e3f372ec199af234044bf6da8d5dc3fb6383ede752f6260cfc5328f1119a  ai/training/prose/opening/following/test_replay.py
+f5b3fb848a8cd242d0d37f5ccb4b88d4e02f3e0737b516f55b3e272d1fffd02a  ai/training/prose/opening/following/carry/plan.md
+a7272f06750f8dfbb7a08e1aed523335aba842b8c68fc32b8ac49692f9eb9a2b  ai/training/prose/opening/following/carry/write.py
+40c91c3292130f0e35c0f2658c8ff4fc93eb4437030589ae4f909e89416cb07a  ai/training/prose/opening/following/carry/score.py
+f597d498a7c20ce3bffce2e755e51d1741642045f25ee22a7d9e81855797b2f9  ai/training/prose/opening/following/carry/test_carry.py

@@ -1,0 +1,168 @@
+scope method n pages changed_pages agreement control different gain loss up down
+sample vote_anchor 2767 394 379 608 254 2313 418 64 197 22
+sample vote_end_pair 2767 394 286 608 551 1127 111 54 71 30
+sample vote_cells 2767 394 305 608 575 1311 146 113 85 56
+sample vote_counts 2767 394 334 608 449 1731 234 75 127 29
+sample vote_together 2767 394 290 608 536 1220 155 83 86 46
+sample vote_nearest 2767 394 256 608 569 850 74 35 51 22
+sample vote_present 2767 394 273 608 546 1007 143 81 82 44
+sample vote_continuous 2767 394 266 608 544 973 139 75 79 40
+sample vote_priority 2767 394 271 608 542 984 144 78 82 42
+sample vote_reversed 2767 394 314 608 443 1420 200 35 125 18
+sample policy_primary 2767 394 271 608 542 984 144 78 82 42
+sample policy_reflect 2767 394 365 608 342 1847 456 190 171 67
+sample policy_repeated 2767 394 321 608 497 1455 281 170 118 80
+sample policy_majority 2767 394 336 608 496 1519 293 181 121 82
+sample policy_tied 2767 394 347 608 405 1615 397 194 154 78
+sample policy_backed 2767 394 271 608 542 984 144 78 82 42
+sample policy_longer 2767 394 338 608 467 1487 324 183 133 76
+sample policy_match_more 2767 394 273 608 546 1007 143 81 82 44
+sample policy_anywhere 2767 394 271 608 542 984 144 78 82 42
+sample policy_extension 2767 394 262 608 548 926 134 74 76 41
+sample policy_agree 2767 394 314 608 560 1316 216 168 94 83
+sample policy_add 2767 394 271 608 542 984 144 78 82 42
+sample remove_site 2767 394 341 608 512 1844 296 200 117 78
+sample remove_article 2767 394 343 608 508 1855 298 198 117 79
+sample two_sites 2767 394 321 608 497 1455 281 170 118 80
+sample two_articles 2767 394 323 608 494 1474 284 170 119 80
+sample still_site 2767 394 326 608 532 1447 257 181 111 84
+sample still_article 2767 394 328 608 529 1459 259 180 111 85
+sample one 2767 394 364 608 339 1783 464 195 171 70
+sample keep_joint 2767 394 0 608 608 0 0 0 0 0
+sample keep_each 2767 394 191 608 622 436 50 64 32 46
+sample keep_pass 2767 394 286 608 640 1123 135 167 65 86
+sample extra_match 2767 394 315 608 620 1352 174 186 79 83
+sample raw_joint 2767 394 244 608 569 777 68 29 46 21
+sample hold_rank 2767 394 269 608 548 970 142 82 80 43
+sample hold_both 2767 394 268 608 534 953 158 84 83 45
+sample hold_higher 2767 394 271 608 544 990 143 79 82 43
+sample hold_tie 2767 394 263 608 582 963 122 96 68 49
+sample hold_rank_or_tie 2767 394 265 608 586 964 122 100 68 51
+first vote_anchor 394 394 311 120 48 311 76 4 76 4
+first vote_end_pair 394 394 115 120 114 115 12 6 12 6
+first vote_cells 394 394 155 120 112 155 23 15 23 15
+first vote_counts 394 394 218 120 85 218 44 9 44 9
+first vote_together 394 394 138 120 110 138 22 12 22 12
+first vote_nearest 394 394 90 120 116 90 10 6 10 6
+first vote_present 394 394 110 120 112 110 19 11 19 11
+first vote_continuous 394 394 104 120 116 104 15 11 15 11
+first vote_priority 394 394 109 120 112 109 19 11 19 11
+first vote_reversed 394 394 152 120 100 152 26 6 26 6
+first policy_primary 394 394 109 120 112 109 19 11 19 11
+first policy_reflect 394 394 284 120 62 284 96 38 96 38
+first policy_repeated 394 394 197 120 105 197 47 32 47 32
+first policy_majority 394 394 215 120 102 215 52 34 52 34
+first policy_tied 394 394 258 120 68 258 89 37 89 37
+first policy_backed 394 394 109 120 112 109 19 11 19 11
+first policy_longer 394 394 225 120 88 225 69 37 69 37
+first policy_match_more 394 394 110 120 112 110 19 11 19 11
+first policy_anywhere 394 394 109 120 112 109 19 11 19 11
+first policy_extension 394 394 101 120 116 101 15 11 15 11
+first policy_agree 394 394 180 120 112 180 40 32 40 32
+first policy_add 394 394 109 120 112 109 19 11 19 11
+first remove_site 394 394 243 120 100 243 54 34 54 34
+first remove_article 394 394 245 120 103 245 53 36 53 36
+first two_sites 394 394 197 120 105 197 47 32 47 32
+first two_articles 394 394 200 120 106 200 47 33 47 33
+first still_site 394 394 199 120 105 199 48 33 48 33
+first still_article 394 394 201 120 107 201 47 34 47 34
+first one 394 394 285 120 58 285 101 39 101 39
+first keep_joint 394 394 0 120 120 0 0 0 0 0
+first keep_each 394 394 52 120 126 52 4 10 4 10
+first keep_pass 394 394 162 120 125 162 29 34 29 34
+first extra_match 394 394 197 120 117 197 39 36 39 36
+first raw_joint 394 394 83 120 117 83 8 5 8 5
+first hold_rank 394 394 106 120 112 106 19 11 19 11
+first hold_both 394 394 111 120 108 111 24 12 24 12
+first hold_higher 394 394 109 120 112 109 19 11 19 11
+first hold_tie 394 394 111 120 113 111 20 13 20 13
+first hold_rank_or_tie 394 394 111 120 112 111 21 13 21 13
+scope evidence method withheld net mean variable_withheld variable_net variable_mean
+sample ordinary keep_joint 984 66 9.303 786 56 -0.697
+sample ordinary keep_each 796 80 38.224 645 66 24.224
+sample ordinary keep_pass 1699 98 70.751 231 10 -17.249
+sample ordinary extra_match 1402 78 78.000 0 0 0.000
+sample ordinary policy_primary 0 0 0.000 0 0 0.000
+sample ordinary policy_repeated 2255 -45 -45.000 0 0 0.000
+sample ordinary policy_majority 2391 -46 -46.000 0 0 0.000
+sample ordinary policy_tied 2301 -137 -153.134 1171 -14 -30.134
+sample ordinary policy_backed 0 0 0.000 0 0 0.000
+sample ordinary policy_longer 1945 -75 -109.946 1001 11 -23.946
+sample ordinary policy_anywhere 0 0 0.000 0 0 0.000
+sample ordinary policy_agree 1696 18 -12.513 976 10 -20.513
+sample ordinary policy_add 0 0 0.000 0 0 0.000
+sample ordinary two_sites 2255 -45 -45.000 0 0 0.000
+sample ordinary two_articles 2296 -48 -52.133 17 -1 -5.133
+sample ordinary still_site 2313 -10 -24.739 293 -51 -65.739
+sample ordinary still_article 2339 -13 -31.872 307 -52 -70.872
+sample ordinary hold_rank 126 6 8.298 102 6 8.298
+sample ordinary hold_both 271 -8 -10.843 203 -3 -5.843
+sample ordinary hold_higher 20 2 2.123 18 2 2.123
+sample ordinary hold_tie 467 40 40.000 0 0 0.000
+sample ordinary hold_rank_or_tie 558 44 44.789 77 4 4.789
+sample plus_literal keep_joint 984 66 21.455 710 52 7.455
+sample plus_literal keep_each 796 80 47.311 591 60 27.311
+sample plus_literal keep_pass 1699 98 76.220 209 9 -12.780
+sample plus_literal extra_match 1402 78 78.000 0 0 0.000
+sample plus_literal policy_primary 0 0 0.000 0 0 0.000
+sample plus_literal policy_repeated 2255 -45 -45.000 0 0 0.000
+sample plus_literal policy_majority 2391 -46 -46.000 0 0 0.000
+sample plus_literal policy_tied 2301 -137 -137.000 0 0 0.000
+sample plus_literal policy_backed 0 0 0.000 0 0 0.000
+sample plus_literal policy_longer 1945 -75 -75.000 0 0 0.000
+sample plus_literal policy_anywhere 0 0 0.000 0 0 0.000
+sample plus_literal policy_agree 1696 18 18.000 0 0 0.000
+sample plus_literal policy_add 0 0 0.000 0 0 0.000
+sample plus_literal two_sites 2255 -45 -45.000 0 0 0.000
+sample plus_literal two_articles 2296 -48 -49.267 13 -3 -4.267
+sample plus_literal still_site 2313 -10 -22.583 213 -29 -41.583
+sample plus_literal still_article 2339 -13 -26.849 223 -32 -45.849
+sample plus_literal hold_rank 126 6 8.268 101 6 8.268
+sample plus_literal hold_both 271 -8 -9.777 196 -3 -4.777
+sample plus_literal hold_higher 20 2 2.455 18 2 2.455
+sample plus_literal hold_tie 467 40 40.000 0 0 0.000
+sample plus_literal hold_rank_or_tie 558 44 45.138 76 4 5.138
+first ordinary keep_joint 109 8 8.349 59 2 2.349
+first ordinary keep_each 87 14 11.687 52 7 4.687
+first ordinary keep_pass 215 13 10.717 19 1 -1.283
+first ordinary extra_match 174 5 5.000 0 0 0.000
+first ordinary policy_primary 0 0 0.000 0 0 0.000
+first ordinary policy_repeated 276 -7 -7.000 0 0 0.000
+first ordinary policy_majority 308 -10 -10.000 0 0 0.000
+first ordinary policy_tied 345 -44 -43.354 58 1 1.646
+first ordinary policy_backed 0 0 0.000 0 0 0.000
+first ordinary policy_longer 284 -24 -28.648 68 7 2.352
+first ordinary policy_anywhere 0 0 0.000 0 0 0.000
+first ordinary policy_agree 227 0 -5.148 66 9 3.852
+first ordinary policy_add 0 0 0.000 0 0 0.000
+first ordinary two_sites 276 -7 -7.000 0 0 0.000
+first ordinary two_articles 279 -6 -6.500 1 0 -0.500
+first ordinary still_site 288 -7 -8.250 9 -2 -3.250
+first ordinary still_article 290 -5 -6.750 10 -2 -3.750
+first ordinary hold_rank 11 0 -0.205 8 0 -0.205
+first ordinary hold_both 30 -4 -2.305 15 -6 -4.305
+first ordinary hold_higher 0 0 0.000 0 0 0.000
+first ordinary hold_tie 52 1 1.000 0 0 0.000
+first ordinary hold_rank_or_tie 60 0 -0.205 7 0 -0.205
+first plus_literal keep_joint 109 8 10.117 41 2 4.117
+first plus_literal keep_each 87 14 13.983 42 5 4.983
+first plus_literal keep_pass 215 13 11.633 14 1 -0.367
+first plus_literal extra_match 174 5 5.000 0 0 0.000
+first plus_literal policy_primary 0 0 0.000 0 0 0.000
+first plus_literal policy_repeated 276 -7 -7.000 0 0 0.000
+first plus_literal policy_majority 308 -10 -10.000 0 0 0.000
+first plus_literal policy_tied 345 -44 -44.000 0 0 0.000
+first plus_literal policy_backed 0 0 0.000 0 0 0.000
+first plus_literal policy_longer 284 -24 -24.000 0 0 0.000
+first plus_literal policy_anywhere 0 0 0.000 0 0 0.000
+first plus_literal policy_agree 227 0 0.000 0 0 0.000
+first plus_literal policy_add 0 0 0.000 0 0 0.000
+first plus_literal two_sites 276 -7 -7.000 0 0 0.000
+first plus_literal two_articles 279 -6 -6.500 1 0 -0.500
+first plus_literal still_site 288 -7 -7.500 3 1 0.500
+first plus_literal still_article 290 -5 -6.000 4 1 0.000
+first plus_literal hold_rank 11 0 -0.350 7 0 -0.350
+first plus_literal hold_both 30 -4 -2.950 13 -5 -3.950
+first plus_literal hold_higher 0 0 0.000 0 0 0.000
+first plus_literal hold_tie 52 1 1.000 0 0 0.000
+first plus_literal hold_rank_or_tie 60 0 -0.350 6 0 -0.350

@@ -1,0 +1,12 @@
+5c323d5834a8c38fac78fb1eb97de9ab9011de64020e935aaeb466099cf2f049  ai/training/prose/joint/slot/check/signed.md
+c44750b4d589df550adb3539b36a396cbc16031840aaf579d50873a8b7bc7fef  ai/training/prose/joint/slot/check/masks.py
+3aabe0fd4032496731b8487286473222437261fcb257441d89970157948e2695  ai/training/prose/joint/slot/check/pairing.py
+4c9996a89f0025043526d1708d6f05c4988bb720236bf57b6eca55c55e00ac85  ai/training/prose/joint/slot/check/pilot.py
+89888f86554270885507f35bdeca3caf761578e2b6b97984c39b7ccb1b0f4e4a  ai/training/prose/joint/slot/check/replay.py
+e17e0c61add91b024ddba2baa458598c57d3911109bb4594691b65e4fee0c3c3  ai/training/prose/joint/slot/check/scores.py
+e2c6634691d2eb9886489c878cc9b8b127e1544354198295ce601f94fc5fef77  ai/training/prose/joint/slot/check/signed.py
+ccb24df93caa24ed60c54aeff05610603e2b7c6dd57aacb138a1ccf665d2b564  ai/training/prose/joint/slot/check/tables.py
+7dca890b5261710231c3988f436fae465cf23ad4ca69cbf8e610cc41339e688a  ai/training/prose/joint/slot/check/test_replay.py
+2c8509f1142f5a51eb51ad9e623007f5848505b5431a7545d39724cafaec87ce  ai/training/prose/joint/slot/check/test_signed.py
+b9438326c28059c8d58e0ceeca1599b48a10e9fb66b2f9442401c3b4c32f3af5  ai/training/prose/joint/slot/check/signed.cpp
+7ccfdc0b88198a56da6a631d7221db856415f26a29ea35bf330f1f2bfbccaf9e  ai/training/prose/joint/slot/check/results/pilot.signed.tsv

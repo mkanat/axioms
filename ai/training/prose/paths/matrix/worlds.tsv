@@ -1,0 +1,7 @@
+markers	unit	groups	questions	silent	width_varies	same_choices	no_common	only_end	only_real	real_agree	same_finish_real
+real	matrix	101	1414	42	112	894	184	476	0	452	0
+real	collection	16383	229362	98	90240	57744	149664	19184	0	12896	0
+end	matrix	161	2254	42	124	1906	172	718	260	938	224
+end	collection	16383	229362	98	89664	66872	147488	19784	2080	13792	1840
+both	matrix	621	8694	98	424	7536	550	2700	1008	3606	906
+both	collection	16383	229362	98	89056	67992	146730	20124	2248	14476	2008

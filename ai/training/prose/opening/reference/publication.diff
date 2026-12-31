@@ -1,0 +1,44 @@
+--- displays-initial.py
++++ displays.py
+@@ -7,0 +8 @@
++from functools import cache
+@@ -14 +15 @@
+-from ai.training.corpus.links.plan import config
++from ai.training.corpus.links.plan import PLANS, config
+@@ -18 +19 @@
+-    from collections.abc import Iterator
++    from collections.abc import Iterable, Iterator
+@@ -65,0 +67,22 @@
++def unique_colons(rows: Iterable[bytes]) -> set[bytes]:
++    """Keep a colon title only when it occurs once in the article directory."""
++    seen: Counter[bytes] = Counter()
++    for row in rows:
++        if b":" in row:
++            title = row.rstrip(b"\n").split(b"\t", 1)[1]
++            seen[title] += 1
++    return {title for title, n in seen.items() if n == 1}
++
++
++@cache
++def confirmed() -> set[bytes]:
++    """Use the same corpus-wide article-title directory as the publisher."""
++    with (PLANS / "titles.tsv").open("rb") as rows:
++        return unique_colons(rows)
++
++
++def article(title: str) -> bool:
++    """Apply the publication stage's exclusion of unconfirmed namespaces."""
++    return ":" not in title or title.encode("utf-8") in confirmed()
++
++
+@@ -70 +93 @@
+-        s[:5] for s in extracted
++        s[:5] for s in extracted if article(s.title)
+@@ -95,5 +118,2 @@
+-        if (
+-            not label
+-            or not destination(link.get("url", ""), Counter())
+-            or not repeated(text, label)
+-        ):
++        title = destination(link.get("url", ""), Counter())
++        if not label or not title or not article(title) or not repeated(text, label):

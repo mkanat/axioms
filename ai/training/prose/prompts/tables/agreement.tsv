@@ -1,0 +1,9 @@
+window	part	n	equal	extreme	both_full	both_zero
+36	all	483	418	2	105	57
+36	content	483	468	0	105	332
+36	grammar	483	442	2	262	98
+36	join	483	465	0	384	57
+6	all	466	409	0	120	51
+6	content	466	440	0	121	246
+6	grammar	466	436	0	311	66
+6	join	466	455	0	371	55

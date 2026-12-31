@@ -1,0 +1,8 @@
+4bc5ca517fb4967a39cf02b7d73766fcc981d253fd5727452ef784fb79566749  ai/training/prose/opening/interior/live/rollout/exit/plan.md
+b90bc99ed7fc2b85deb4b2d22373c23c4bf56c6a77c9da17632a0cebf956fc02  ai/training/prose/opening/interior/live/rollout/exit/plan.sha256
+0b926218f60a75b6c377cc09f1720ccf2b3b9a7803cfae5ec192e1f8dda09998  ai/training/prose/opening/interior/live/rollout/exit/audit.py
+94629b2b4c88e22b09c27921f38386b769adc4ad5d65884423444b5a00cabfc2  ai/training/prose/opening/interior/live/rollout/exit/report.py
+c77a361ba989babeb0c9943f87268852f066d5bca473de169b2929f6ba0057f8  ai/training/prose/opening/interior/live/rollout/exit/test_exit.py
+faa44e21a075ed56e0554787f8555ae376e2504e218d3ac3734734fa2d47a206  ai/training/prose/opening/interior/live/rollout/exit/write.py
+94eed92c611ab90b1f176ef9946231d3cef51c41a2dce3c1f75c8beac4bfc0a3  ai/training/prose/opening/interior/live/rollout/exit/../before.sha256
+49526f8be2306ac6c0896a4a449bf1a430a1e4ca4283ca2700d29aadd36acd6c  ai/training/prose/opening/interior/live/rollout/exit/../dev.sha256

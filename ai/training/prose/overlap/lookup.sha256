@@ -1,0 +1,6 @@
+3ca7426fb30d3ff4fbd07573ce4b4ce8c28508fdf6d161d4f2756a48d0f15183  ai/training/prose/overlap/lookup.hpp
+c0a8b97768c41b8d8d981713b870f5151048c0647236c45818329a6e4d0974ec  ai/training/prose/overlap/benchmark.cpp
+c7f4ea2b8be0f4c92ec7601a698006f8d53040a248371311d5ada9a03e462328  ai/training/prose/overlap/projection.py
+d1ce165b4412c2c48542d57f1e1f22c24037dcd80b9ae6827573117b4eb95aa9  ai/training/prose/overlap/test_lookup.cpp
+1000843783257c9e70ddb75c5ce7cd18e674de195f6e282e69eba04e00216e8f  ai/training/prose/overlap/spot.cpp
+7cf94d30d6a02681d92f5c64549c6a87d241a80818cbe4214b184f2a397245d4  ai/training/prose/overlap/spot.py

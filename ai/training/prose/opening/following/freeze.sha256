@@ -1,0 +1,8 @@
+23dcff5011a8787768cd224754ec2b0ac478edf4ac2be493fd6c30229d221cf1  ai/training/prose/opening/following/design.sha256
+00134b040f0aaec04e6c5ea9a405f27c76d01af3b340dd997e148b43bbb1bc54  ai/training/prose/opening/following/results/dev.beyond.check
+f7e2a4f67de81018a7e502408413ac9345ab4e5e81e8446f878b5fad9ac03ea4  ai/training/prose/opening/following/results/dev.beyond.pairs
+41ff674e4ae8e280d9b4df02e42972b82d89bca9e61270cd19876e80e3e3342c  ai/training/prose/opening/following/results/dev.beyond.scores
+b5094b3b370bb35b8c8389a3d874e0cdacc125d3fdf9abdf186807a64124f084  ai/training/prose/opening/following/results/dev.edge.check
+6295b55f9d41fac070aec33c7f1ff78b7e99b6f717255bfe46db782599655bf6  ai/training/prose/opening/following/results/dev.edge.pairs
+47cd9659536812a84f882426a9bdc164f697d67c75ab90a10b08c878354a1418  ai/training/prose/opening/following/results/dev.edge.scores
+3d9ba055ef3f9f2abacf951e83bbcf6dc33193869b67eca50ab943d2304b4960  ai/training/prose/opening/following/results/dev.generation

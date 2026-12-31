@@ -1,0 +1,10 @@
+a0f16fbe799bc13e552b73b6915e656adceff630bf0aa4515fe8e1324243083a  ai/training/prose/joint/shapes/check/cells.py
+7e1f56352e311db3cdfc8868a654c3501d4c82b648ca5dce4f1c0bdc35bd8967  ai/training/prose/joint/shapes/check/openings.py
+16d14915748ffe6ce68c5520a99c0ca6a748c7e5a7d2488a13e019486cb0fe52  ai/training/prose/joint/shapes/check/origins.py
+5115dab42109bdbba6d80e9d9b12c72577fb49f37ceea63709e67855a2b7aedb  ai/training/prose/joint/shapes/check/replay.py
+804e3d2ad84e66473efb45ca1f10023005f3e6fbf15d20f3c14dbd0c51c5a25a  ai/training/prose/joint/shapes/check/sample.py
+bd599ca2b058d0c23fbb2a2ee72cd6b24c0bfdadb6896a4e2ce1e26bc745fa77  ai/training/prose/joint/shapes/check/scores.py
+5e2265356f7ca7693a83e120fa77cb768b11806816962801c27735ef1a968d13  ai/training/prose/joint/shapes/check/test_replay.py
+d90651a03ed1c4ea015d6056665adab3e580bf883646ece23ba7c89c5a48b50c  ai/training/prose/joint/shapes/check/test_sample.py
+042cb0a74dcd1ae7239d79f6aa8157985a56759597a349a1852ecc85f18c544b  ai/training/prose/joint/shapes/check/recount.cpp
+fcbceb5e8981ca545de03e1aea745cef92add599590958f6003fe1264abbc1f1  ai/training/prose/joint/shapes/check/origins.hpp

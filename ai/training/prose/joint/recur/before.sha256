@@ -1,0 +1,6 @@
+709ffa18d4465f0c15d454d3d9564725d9cdede79c856bf3a3b33b332124ccf3  ai/training/prose/joint/recur/plan.md
+18e76315eb9224468120d68ae0a4e54afb96ffde515b15cde30af689d3b31b14  ai/training/prose/joint/recur/reader.hpp
+3ef4ae011e09eb95c03231da911ce9b2f5b3dd4602f883063afdef84a0e2f6a8  ai/training/prose/joint/recur/record.hpp
+9865f2168cb4396051cab880265c5bc2478f1e905a06fd55c3b477d174601bfa  ai/training/prose/joint/recur/write.cpp
+635a003e732add9fa1e0d8aad3a2f0ee0ab3dc2063a6f5452e008fa589b255b7  ai/training/prose/joint/recur/report.cpp
+ccd62dca5a7800c6317e3b86b5f85bf128906fe794ac046302992747c92c7a7c  ai/training/prose/joint/recur/run.py

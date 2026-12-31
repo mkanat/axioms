@@ -1,0 +1,6 @@
+0fafe85d4bb1221c263684b27b989e4b0d64a9d76bd5f4c5c30ab194b708ecb1  ai/training/prose/combined/checks/references.md
+08bd5583a7d45b5ab8ce3905cca96d98bd78aafb1d827c5a2cf0dea4a32d67e9  ai/training/prose/combined/checks/title_probe.hpp
+8ac8fd72d7fdd483141c7ef897ff4a190282e4215b9b5212d25aeb89427b74e3  ai/training/prose/combined/checks/title_requests.cpp
+0cbe680cee847d59ea298702f2b6914fef4f321fc84b4aaa687674800d55e5aa  ai/training/prose/combined/checks/title_scan.cpp
+2ab9adac68b8522c1c53f177d78d3a12a4a27c0c2bd9a55cdffe3315e0271ef4  ai/training/prose/combined/checks/titles.py
+ce1c74a04f0e9b2bafaeb85c652e3499d811681afe44718bf368a6941c462b90  ai/training/prose/combined/checks/title_pilot.py

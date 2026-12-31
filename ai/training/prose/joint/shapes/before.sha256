@@ -1,0 +1,9 @@
+ecac5c9798c0eb238ceb4f733671b033eeb98a76bee12cfa244359c777347480  ai/training/prose/joint/shapes/plan.md
+5c8b321a1ea3657fd1d76e4ab512717615cef72a584fbe4377fead9499a9bfdc  ai/training/prose/joint/shapes/frames.hpp
+a9ab38e76cf4e3e5e0b694792b8e72d442903bacef2449219d55374179c7dbb5  ai/training/prose/joint/shapes/select.cpp
+d6c0d36647427d4dbc256fe65469ceb3f85aa3845617c855016fa40b150a16a4  ai/training/prose/joint/shapes/matrix.hpp
+2cdbcd51911140f4490c0b4c36777cc48947c636853f6f454ff8f9e74375de41  ai/training/prose/joint/shapes/observe.cpp
+efba5b6fcdbd6adf6f3bf12792f6d786adacfa7e6eda4f8377b861fab2c67f8b  ai/training/prose/joint/shapes/rank.hpp
+5a4b6b7b5fa187016b69398f6e35f4768457150f15e26e3a653daf8c1248136a  ai/training/prose/joint/shapes/rank.cpp
+56510d1f79bb8a5ab26c0b621015be6948aaf36f8e4684f2e0a064a0cb753bcd  ai/training/prose/joint/shapes/report.cpp
+7b7d921b60d0e6618ef0cac72b981c2b062c15ed135006102310ed9828a293ee  ai/training/prose/joint/shapes/run.py

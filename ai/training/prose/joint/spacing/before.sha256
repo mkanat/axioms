@@ -1,0 +1,5 @@
+df44309385b74ec26fd9004ef5368cbe2711e21ce656ea6916749bb2b588abeb  ai/training/prose/joint/spacing/plan.md
+47b524b4df1757d23fc60b7871d8efdf4c18d0b9a20120b068d3e6509398c2b2  ai/training/prose/joint/spacing/search.hpp
+04efac75e107c3be9de681900d3886e38c420789ebd4ad69f23c6103c49feee8  ai/training/prose/joint/spacing/write.cpp
+c8283ac9644857db56237a39a190ae21faadc19a8b8c123e57ccbf2e90856110  ai/training/prose/joint/spacing/report.cpp
+8d160e83f3e0739eb75ed62bcdbc19fb6a5187bb38a63881d70cd7fc4fdb4eda  ai/training/prose/joint/spacing/run.py

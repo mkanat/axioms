@@ -1,0 +1,7 @@
+method	hold	raw_supported	raw_missing	groups	kept_supported	kept_missing	matched_groups	supported	missing	pairs	largest	f_supported	f_missing	f_up_pairs	f_down_pairs	f_up	f_down	z_supported	z_missing	z_up_pairs	z_down_pairs	z_up	z_down	net_up	net_down
+exact	f_d	136	93	119	125	91	6	28	8	47	36	4	0	7	0	2	0	8	4	5	15	1	2	3	1
+exact	f_d_u	136	93	204	131	92	1	1	1	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+exact	f_d_z	136	93	162	130	92	5	20	6	21	14	3	0	3	0	2	0	8	4	5	2	2	2	2	2
+other	f_d	330	199	197	293	195	35	188	72	487	100	9	1	22	11	6	1	85	50	63	184	6	21	23	5
+other	f_d_u	330	199	437	314	197	8	13	10	16	4	0	0	0	0	0	0	4	7	0	4	0	3	3	0
+other	f_d_z	330	199	338	307	196	26	76	39	121	34	3	0	6	0	2	0	37	31	13	49	2	14	15	1

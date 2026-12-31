@@ -1,0 +1,9 @@
+4c64c0ff54334aa09f3653a0a3e6181431a1e8cdf66524419db3afc1a82d7169  ai/training/prose/joint/check/follow.md
+cce6b7d64eb7913936a6a260071d2726289dab1d63a93a0ca1b397fcd222941b  ai/training/prose/joint/check/hold.py
+6d4db7124d5a7adcd03bf521abe24e1cf22e8001f90569e92fa62e89b15e1251  ai/training/prose/joint/check/collect.py
+ed7f49d523086637c7993d7a4965028c9195d41489fbf29936ff4cd92ac4f2cd  ai/training/prose/joint/check/count.py
+40184ad58671be3fb2935091213d86f9d04ef3d858b1a4708a2d3ceb506612b7  ai/training/prose/joint/check/sample.py
+16605d4641bada2f2e04dfb08d604ef7aedba1de0c0a51548f895d8718ff79eb  ai/training/prose/joint/check/collect.cpp
+6eeee72ca89f2c23eca82c44787aa5720fb43fc607e9cefb59e9fe111410a604  ai/training/prose/joint/check/replay.py
+8ea1d047bf29ee3fe74124e07c00e5b868522e1a2dfacd38c14ea2c0eda0e992  ai/training/prose/joint/check/masks.cpp
+c62d78a9b2b402d97cc59a38d500a3bfcfc8376f506945991ca7568b449ce859  ai/training/prose/joint/check/challenge.py

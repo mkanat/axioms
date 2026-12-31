@@ -1,0 +1,27 @@
+ledger exact distinct_text articles pairs disjoint alphabetic clear once max_articles
+width k proposals both_complete author_absent exact
+replies 0 0 0 0 0 0 0 0 0
+novel 0 0 0 0 0 0 0 0 0
+slot 0 0 0 0 0 0 0 0 0
+exchange 4 4 4 4 4 1 4 4 1
+width 1 5143 4710 4211 1
+width 2 11770 10908 9688 1
+width 3 9216 8459 7416 1
+width 4 3837 3527 3002 1
+width 5 1310 1204 1015 0
+agreement 0 0 0 0 0 0 0 0 0
+unseen 0 0 0 0 0 0 0 0 0
+J-rest 388 388 136 388 151 140 280 388 1
+width 0 48 44 35 9
+width 1 414 396 348 61
+width 2 4387 4168 3089 178
+width 3 5801 5500 4144 98
+width 4 3932 3712 2678 35
+width 5 1265 1202 857 7
+E-rest 325 325 110 325 126 120 232 325 1
+width 0 48 44 33 9
+width 1 353 343 302 54
+width 2 3989 3783 2812 150
+width 3 5388 5133 3827 80
+width 4 3590 3396 2393 27
+width 5 1141 1086 770 5

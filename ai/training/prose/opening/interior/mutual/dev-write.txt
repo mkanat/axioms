@@ -1,0 +1,2 @@
+128540 double ties 43565004 literal sites 1728246 A 1517362 D 1556771 G 26557364 pairs 236645 largest
+128540 double ties 4652 external exact 3531 changed

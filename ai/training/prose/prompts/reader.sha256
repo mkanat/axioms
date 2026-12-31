@@ -1,0 +1,8 @@
+36dd6bad29caa41740654d992c1e4ee4978a54d15894c8149cbbfce2f9439f2e  ai/training/prose/live/engine.py
+6a07017dd745456e8d04fed403802fd86830881776d56d7a9bcbfbdc06565c86  ai/training/prose/live/names.py
+0fc309400e62167e50b19ece0143cec7a1250e19958e5acf13f1c65e832788ba  ai/training/prose/live/write.py
+361f749ce65c96ef4eb00ebe5116ae8e53af8cd44ae1d1de45be91a5881dd0f8  ai/training/prose/live/inspect.cpp
+1151fd4a74c3c94756ef68317bd681f8dbedb0ebb10fe686487b33926633642c  ai/training/prose/live/joint.cpp
+58dd4622d7dcfaa83ab9544bd2a8116b6baf2876e98245d00030009d934161a3  ai/training/prose/combined/live.py
+a5657b66ac1abf14672bb1651e14b8e75678434e1e56da634863fda34b0d2780  ai/training/prose/history/live.py
+42aa4fbbadfe16fcbb89584533399510d3a33e2a3ca1f9169193369282ebdc0d  ai/training/prose/literal/selected.hpp

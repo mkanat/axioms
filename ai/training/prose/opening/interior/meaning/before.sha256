@@ -1,0 +1,14 @@
+5d19394a8f769c7c60a6e15413b8ae297e95e7d3bd50e506bd10ca7082733499  ai/training/prose/opening/interior/meaning/plan.md
+ba5b3cc7bc22cadd4a4cfca77908ef39a412c80f6c1fa5a1296e1d21dc86466b  ai/training/prose/opening/interior/meaning/plan.sha256
+a068b8e406e27f4ea3fc37d75cdcc6e2a2888316db758885dcf47c214596e789  ai/training/prose/opening/interior/meaning/reproduce.md
+2e42eafe5e31cb813369407007b49767dc2596517ec0c1fc507c0117bf600cc4  ai/training/prose/opening/interior/meaning/audit.py
+7003d840f08c266b6a0b3711a44df7236328cd68c6b965af183ee53fc5a73a8c  ai/training/prose/opening/interior/meaning/ledger.py
+58b3b0d15223b53bbebfc1c7c3c974df2a5de832af534717f98cfc46d783c36e  ai/training/prose/opening/interior/meaning/report.py
+c5f0adac063ba540787fdaa959a7daed5e0f0dbcfee5ff45586d84616beb3685  ai/training/prose/opening/interior/meaning/run.py
+d2ccef26182e5b3ace14f28f8214d560fc8b17956499e67590255ed898cb5c06  ai/training/prose/opening/interior/meaning/test_meaning.py
+a735f2b616a4b3ff16420eb0eafc0eb16b716dcedaffa7cb0febe7a0a7ce5514  ai/training/prose/opening/interior/meaning/format.hpp
+225dfc10fb7497e7b70c1adae9719fb3de959ff86a0b33a4c0b1c2dcaa386c5c  ai/training/prose/opening/interior/meaning/align.cpp
+21a39ebb43286eea36615b6d7219e8e71d3dbf87c95ad32bb33ba71ebf51c955  ai/training/prose/opening/interior/meaning/labels.cpp
+ebca6aa60ca4ff85cd2ca25cc2c39d0e1a73034b6ed666fb1f5c56d0ca9cef44  ai/training/prose/opening/interior/meaning/../before.sha256
+cfc5b777541958a90aa399cc763ce48569bb3e9038f4997cf92be0619d23a535  ai/training/prose/opening/interior/meaning/../dev.sha256
+990cf266f7596d4bf3a66d9cb8d1fdc2981a9695676c67cad232bb5712ed19a5  ai/training/prose/opening/interior/meaning/../../../returns/shorter/labels.hpp

@@ -1,0 +1,14 @@
+6a4af7281c288d65b24ae78a5d081d93214efe7c0b61afc0768104b048fca13a  ai/training/prose/free/echo/reading/plan.md
+427d2a61be241868b863ed20f28ef5e2c6e01f5ec5a3453ed7313c253674c87e  ai/training/prose/free/echo/reading/purpose.md
+49769d6df161444984c4859f125f9bf2509907931d9edfe8aeaea912155960ba  ai/training/prose/free/echo/reading/changes.py
+441b0a3d7c484441c5186d384b088949a50684bbb3012c161b99024404d36fa1  ai/training/prose/free/echo/reading/design.py
+005752298878a95c181b3375bd8136df639fc3a04e885c89e12be39e71a5fb4b  ai/training/prose/free/echo/reading/evidence.py
+cf2ab669f977fb775b72928c6c51fbb71e6b5e4c9b5a6ea80a902629ae97d617  ai/training/prose/free/echo/reading/measure.py
+4d6f17f75292d65cb6ba7e29067850ac89a809ebd719faeac224430b42768eea  ai/training/prose/free/echo/reading/packets.py
+6fe4728474e649d7fe7f28261c98e86dab0f9848d911851e762ddd035182f898  ai/training/prose/free/echo/reading/ratings.py
+b37acda3f7b2994b69f722f4a78755f59c81df97ead9f0d1009f27d6db04074a  ai/training/prose/free/echo/reading/run.py
+0b94765b040d7764a46a3b48dc1b6a8c64e8bd410581255cd9bab72eb900617a  ai/training/prose/free/echo/reading/test_reading.py
+88dced594750418422b9bcbf234a63f67bb4d3e1f137e8cf8ad8c60d3013e430  ai/training/prose/free/reading/before.sha256
+73506b0c941f0852c98f57f92fbaa81350c4678a7d0cfb5ec864a5efcd021b7b  ai/training/prose/free/metrics.py
+bd28bbb3cf0ce0766879abd6ad83472b71fbd017eee717029894d12c2e25d893  ai/training/prose/free/sample.py
+0b022f3bb8baafef03edeb9bbd1040e5aaae38d8336bf1d05674247fc2c21215  ai/training/prose/prepare.py

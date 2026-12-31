@@ -1,0 +1,17 @@
+writer panel source n n0 n1 n2 n3 n4 n5 n6 k0 k1 k2 k3 k4 k5 k6
+support_whole all training 6871 246 0 5250 1358 16 1 0 246 1699 2498 1461 684 283 0
+support_whole all training_opening 6871 0 0 5500 1371 0 0 0 0 1729 2602 1531 710 299 0
+support_whole all article 6871 6001 0 259 261 216 107 27 6001 717 114 25 10 4 0
+support_whole all all 6871 0 0 5553 1318 0 0 0 0 1640 2643 1555 725 308 0
+support_whole disjoint training 2327 98 0 1990 237 2 0 0 98 469 776 468 312 204 0
+support_whole disjoint training_opening 2327 0 0 2093 234 0 0 0 0 510 806 481 317 213 0
+support_whole disjoint article 2327 2067 0 96 72 56 30 6 2067 202 37 19 2 0 0
+support_whole disjoint all 2327 0 0 2097 230 0 0 0 0 489 817 481 322 218 0
+support_column all training 6809 248 0 5206 1340 14 1 0 248 1678 2498 1443 663 279 0
+support_column all training_opening 6809 0 0 5450 1359 0 0 0 0 1720 2591 1513 691 294 0
+support_column all article 6809 5949 0 250 260 215 109 26 5949 710 111 25 10 4 0
+support_column all all 6809 0 0 5502 1307 0 0 0 0 1629 2636 1535 706 303 0
+support_column disjoint training 2269 97 0 1954 218 0 0 0 97 453 772 455 295 197 0
+support_column disjoint training_opening 2269 0 0 2056 213 0 0 0 0 496 797 470 302 204 0
+support_column disjoint article 2269 2012 0 93 71 56 32 5 2012 203 34 18 2 0 0
+support_column disjoint all 2269 0 0 2060 209 0 0 0 0 475 808 470 307 209 0

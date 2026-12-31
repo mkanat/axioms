@@ -1,0 +1,104 @@
+[replay]
+75452 openings, 61807 anchors, 7246846 placements
+method answered tied End
+anchor 61210 19793 1433
+end_pair 15912 4982 1127
+cells 48651 12920 1202
+counts 48651 14432 1438
+together 48651 18213 1226
+nearest 15912 4683 1039
+present 15912 3858 847
+continuous 15912 3631 841
+priority 48651 16353 1305
+reversed 41606 15408 1324
+[challenge]
+0 decoys, 75452 cuts, 3408 widths clipped, 61807 joint ballots
+7 decoys, 75452 cuts, 3408 widths clipped, 61807 joint ballots
+[collect]
+14118 sampled, 12652 with origins, 4313 issued, 2767 changed
+[sample]
+14118 samples, 12652 with anchors, 4707 different origins, 1870926 placements
+[count]
+15 report groups and all primary article counts verified
+all 500 75452 4313 2767 19136 19339 542 339 162 107 15 -11
+issued 431 4313 4313 2767 1475 1678 542 339 162 107 15 -11
+author_new 414 3876 3876 2617 1133 1361 497 269 154 88 14 -8
+proposal_new 418 3858 3858 2662 1195 1361 497 331 148 112 13 -11
+proposal_outside_ending 301 1134 1134 1134 162 170 170 162 90 78 4 -8
+[mirror]
+group mode n pages literal ordinary reflected different win loss up down
+union raw 4538 434 1515 1688 1271 2142 512 95 189 38
+union gated 4538 434 1515 1718 1493 2881 551 326 169 99
+disjoint_ordinary raw 378 378 135 165 143 117 35 13 35 13
+disjoint_ordinary gated 378 378 135 165 135 259 73 43 73 43
+first_union raw 434 434 154 187 166 139 35 14 35 14
+first_union gated 434 434 154 187 158 283 73 44 73 44
+ordinary raw 3954 424 1398 1593 1176 1785 488 71 186 29
+ordinary gated 3954 424 1398 1593 1398 2496 504 309 161 104
+first_ordinary raw 424 424 155 180 150 141 44 14 44 14
+first_ordinary gated 424 424 155 180 155 288 74 49 74 49
+ordinary_passes raw 4313 431 1475 1678 1250 1982 509 81 188 30
+ordinary_passes gated 4313 431 1475 1678 1472 2693 525 319 162 103
+first_ordinary_passes raw 431 431 157 188 166 135 35 13 35 13
+first_ordinary_passes gated 431 431 157 188 161 281 73 46 73 46
+mirror raw 225 113 40 10 21 160 3 14 3 14
+mirror gated 225 113 40 40 21 188 26 7 19 7
+first_mirror raw 113 113 26 8 19 82 2 13 2 13
+first_mirror gated 113 113 26 26 19 88 14 7 14 7
+mirror_passes raw 584 208 117 95 95 357 24 24 20 21
+mirror_passes gated 584 208 117 125 95 385 47 17 35 13
+first_mirror_passes raw 208 208 58 55 57 116 13 15 13 15
+first_mirror_passes gated 208 208 58 64 57 119 18 11 18 11
+disjoint_both raw 41 41 18 21 21 12 0 0 0 0
+disjoint_both gated 41 41 18 21 21 12 0 0 0 0
+both raw 359 168 77 85 74 197 21 10 17 8
+both gated 359 168 77 85 74 197 21 10 17 8
+first_both raw 168 168 50 53 46 86 13 6 13 6
+first_both gated 168 168 50 53 46 86 13 6 13 6
+both_moved raw 359 168 77 85 74 197 21 10 17 8
+both_moved gated 359 168 77 85 74 197 21 10 17 8
+first_both_moved raw 168 168 50 53 46 86 13 6 13 6
+first_both_moved gated 168 168 50 53 46 86 13 6 13 6
+both_rank raw 141 78 24 20 20 71 4 4 4 4
+both_rank gated 141 78 24 20 20 71 4 4 4 4
+first_both_rank raw 78 78 15 15 15 40 3 3 3 3
+first_both_rank gated 78 78 15 15 15 40 3 3 3 3
+both_evidence raw 78 48 17 15 15 24 2 2 2 2
+both_evidence gated 78 48 17 15 15 24 2 2 2 2
+first_both_evidence raw 48 48 12 12 12 16 2 2 2 2
+first_both_evidence gated 48 48 12 12 12 16 2 2 2 2
+disjoint_mirror raw 15 15 1 1 2 10 0 1 0 1
+disjoint_mirror gated 15 15 1 1 2 12 0 1 0 1
+[hold]
+scope rule n pages one ordinary chosen held gain loss up down vs_one_gain vs_one_loss vs_one_up vs_one_down matched_mean variable_held variable_net variable_mean
+changes rank 2767 394 339 542 548 126 11 5 9 5 537 328 164 107 8.298 102 6 8.298
+first rank 394 394 58 112 112 11 1 1 1 1 111 57 111 57 -0.205 8 0 -0.205
+changes both 2767 394 339 542 534 271 30 38 24 27 504 309 161 104 -10.843 203 -3 -5.843
+first both 394 394 58 112 108 30 4 8 4 8 104 54 104 54 -2.305 15 -6 -4.305
+changes higher 2767 394 339 542 544 20 2 0 2 0 542 337 162 106 2.123 18 2 2.123
+first higher 394 394 58 112 112 0 0 0 0 0 112 58 112 58 0.000 0 0 0.000
+changes tie 2767 394 339 542 582 467 60 20 43 13 522 279 164 97 40.000 0 0 0.000
+first tie 394 394 58 112 113 52 7 6 7 6 106 51 106 51 1.000 0 0 0.000
+changes rank_or_tie 2767 394 339 542 586 558 68 24 48 16 518 271 164 95 44.789 77 4 4.789
+first rank_or_tie 394 394 58 112 112 60 7 7 7 7 105 51 105 51 -0.205 7 0 -0.205
+[orders]
+2767 sampled, 1650348 orders including original, 2520 directly rechecked
+scope n pages orders any_pass any_same all_same any_hold one ordinary reflected held hold_correct mean_pass mean_same mean_held mean_correct mean_hold_correct
+all 2767 394 1647581 2652 2649 0 2193 339 542 342 126 548 551.987 372.223 209.828 399.769 558.016
+first_all 394 394 213428 358 357 0 239 58 112 62 11 112 81.971 63.584 20.058 77.132 113.875
+strict 2644 390 108812 2192 2163 26 1446 325 508 328 126 514 917.233 689.022 302.357 453.167 531.437
+first_strict 390 390 15396 306 301 6 141 55 107 59 11 107 144.070 119.667 27.968 91.508 109.729
+[comparable]
+scope n pages orders words varies one ordinary by_order by_word shared win loss
+changed 2186 358 45850 3277 658 251 426 416.420 408.500 404.887 21.113 11.533
+first_changed 358 358 7914 497 87 43 102 100.764 100.617 98.776 3.224 1.988
+changed_different 658 222 12688 1114 658 64 50 19.929 19.567 0.000 50.000 19.929
+first_changed_different 222 222 3958 352 222 24 23 4.458 4.483 0.000 23.000 4.458
+rank 1432 263 18248 1957 359 187 121 123.920 123.117 116.302 4.698 7.618
+first_rank 263 263 2834 342 60 37 33 33.271 32.750 30.963 2.037 2.308
+rank_different 359 125 5636 555 359 41 8 12.243 11.917 0.000 8.000 12.243
+first_rank_different 125 125 1893 181 125 15 6 4.500 4.500 0.000 6.000 4.500
+ballot 1371 255 13065 1564 180 178 113 115.637 115.500 112.200 0.800 3.437
+first_ballot 255 255 2204 288 29 34 31 33.025 33.000 31.000 0.000 2.025
+ballot_different 180 82 1964 213 180 20 1 5.000 5.000 0.000 1.000 5.000
+first_ballot_different 82 82 959 100 82 10 1 3.000 3.000 0.000 1.000 3.000

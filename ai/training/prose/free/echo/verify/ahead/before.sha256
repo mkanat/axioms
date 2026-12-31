@@ -1,0 +1,13 @@
+9584cc45adb82051a2b2cb630d1e714cc24a6fc6aa2233faa6ab3fb8f5010f6a  ai/training/prose/free/echo/verify/before.sha256
+36711dc94ad0946e19e8347a97e536573bd3eed70ee670c886ee6b69fc1a73de  ai/training/prose/free/echo/verify/paths/before.sha256
+71ed8a657dacbee847ba8ccabe5636467366aea4c77d845715a6b938ae09e118  ai/training/prose/free/echo/verify/ahead/plan.md
+3f3f598d241b564c478c77f0235e45d5fa5253fe074a777444a57f8d26a90eba  ai/training/prose/free/echo/verify/ahead/__main__.py
+cd1e568fbe70d702d7933e13d232fc781fd4ff20ddd4ed80ff6a1b468c1a84b9  ai/training/prose/free/echo/verify/ahead/check.py
+933a3042131367e1aa57becd28e03f10a3fe3739997dad7f2c6f876ab064ada5  ai/training/prose/free/echo/verify/ahead/issue.py
+59728805b818d7fcec1741540e316ab511829a12220e6824229cd1cb466b820e  ai/training/prose/free/echo/verify/ahead/preceding.py
+c0785e0686ee53003d03a60ca46af605c375f10043876a3e6c74c1d8e04510da  ai/training/prose/free/echo/verify/ahead/report.py
+a2f8e57045939f661bd40b448ab715afed1c696a8b00d8527f95485904f6bdb0  ai/training/prose/free/echo/verify/ahead/test_ahead.py
+f80d48dcbc62167ca423911b8553c19e8a9f24afdf92196467e55caeaab0a1f8  ai/training/prose/free/echo/verify/ahead/write.py
+73506b0c941f0852c98f57f92fbaa81350c4678a7d0cfb5ec864a5efcd021b7b  ai/training/prose/free/metrics.py
+49065a551cffb587291da24a27da45bfd22c8a4c1a11212ea58c4db2470f638d  ai/training/prose/free/score.py
+530c7e46252b9781129594ff983d36ff9defa2c4bb3bda18a6aa2c07b63c3c10  ai/training/prose/free/before.sha256

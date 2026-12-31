@@ -1,0 +1,3 @@
+earlier dev legacy 68183 active 32910 both tied
+earlier dev transfer 68183 active 32910 both tied
+Equivalent transfer records

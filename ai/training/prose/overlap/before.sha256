@@ -1,0 +1,6 @@
+82afef71d8b839eba6174cefcab25cda3fb3068527c5492a47d11c5f62fcfd97  ai/training/prose/overlap/audit.py
+9e8b3ba853ffbb5d46b64398d019e90b4318ec69fb5c71ed0206ad065bda8bb6  ai/training/prose/overlap/pieces.py
+f9ae2cb3dd10ce4def6463e595d7c84f6012e6f3b21fc1cc95a386cfacf21743  ai/training/prose/overlap/plan.md
+f51effd71c11587fff388b46b053569ae7abd39e4b19f4feb0b7728e8353d0d1  ai/training/prose/overlap/run.py
+b1f782d6f7131d96a343400d763ab422915d8112f07af4629f3516287f9d7aaf  ai/training/prose/overlap/scan.cpp
+20e33a7bebc03f3e4d12a97ad2bf9b48d162239412c61f7367259b83e5bdb854  ai/training/prose/overlap/test_overlap.py

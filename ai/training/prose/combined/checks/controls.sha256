@@ -1,0 +1,4 @@
+9094ee2a6adb94e35c0f23e0c244754da1da12bfbc69f98e10fa1379fcf4b45e  ai/training/prose/combined/checks/direction.md
+ff10033c5f490756b6854a17ff703da92696601ad570c25ed8547932ff7aa2aa  ai/training/prose/combined/checks/direction.py
+d8f03795070010786229eadcd66491bf823a557baeb1d962b5ff3fbb708a38d6  ai/training/prose/combined/checks/consistency.py
+323910ff4467bb3c84058c539df88f6c7f94f929b5e765a783dea5ced5fa83b9  ai/training/prose/combined/checks/test_controls.py

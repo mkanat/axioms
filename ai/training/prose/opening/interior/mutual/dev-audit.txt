@@ -1,0 +1,2 @@
+dev 473900 overrides 128540 double ties 422 directly verified 8862 votes
+checked by K 125 95 65 38 32 28 39

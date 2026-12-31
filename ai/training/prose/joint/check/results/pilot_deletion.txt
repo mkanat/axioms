@@ -1,0 +1,82 @@
+scope exclude n pages origins removed supported lower none silent weak one same lower_same rival
+all site 2767 394 1207 2767 512 1813 27 37 1432 82 454 49 735
+all article 2767 394 1207 6996 471 1861 53 46 1446 78 428 48 716
+across site 471 220 280 471 471 0 0 0 0 9 377 0 85
+across article 471 220 280 958 471 0 0 0 0 8 380 0 83
+single site 2255 341 1047 2255 0 1813 27 37 1432 72 49 49 638
+single article 2255 341 1047 5630 0 1833 52 45 1429 68 47 47 614
+tied site 467 192 327 467 25 0 0 0 0 42 0 0 425
+tied article 467 192 327 1360 20 21 3 2 15 39 1 0 407
+within site 41 18 27 41 41 0 0 0 0 1 28 0 12
+within article 41 18 27 408 0 28 1 1 17 2 1 1 19
+first_all site 394 394 322 394 118 228 6 3 186 15 106 4 78
+first_all article 394 394 322 723 115 231 8 3 187 14 104 4 78
+first_across site 220 220 172 220 220 0 0 0 0 4 175 0 41
+first_across article 220 220 172 398 220 0 0 0 0 3 176 0 41
+first_single site 341 341 297 341 0 266 7 3 215 15 7 7 94
+first_single article 341 341 297 646 0 268 9 4 214 15 7 7 92
+first_tied site 192 192 165 192 9 0 0 0 0 18 0 0 174
+first_tied article 192 192 165 443 9 4 1 1 2 17 1 0 170
+first_within site 18 18 16 18 18 0 0 0 0 1 13 0 4
+first_within article 18 18 16 242 0 14 1 1 9 2 0 0 5
+scope method n pages one proposal ordinary different gain loss up down
+all remove_site 2767 394 339 512 542 2313 276 306 105 99
+all remove_article 2767 394 339 508 542 2339 278 312 108 100
+all two_sites 2767 394 339 497 542 2255 286 331 108 112
+all two_articles 2767 394 339 494 542 2296 290 338 109 112
+all still_site 2767 394 339 532 542 2313 296 306 116 107
+all still_article 2767 394 339 529 542 2339 299 312 118 107
+across remove_site 471 220 49 210 204 94 12 6 11 6
+across remove_article 471 220 49 209 204 91 10 5 10 5
+across two_sites 471 220 49 204 204 0 0 0 0 0
+across two_articles 471 220 49 204 204 0 0 0 0 0
+across still_site 471 220 49 210 204 94 12 6 12 6
+across still_article 471 220 49 211 204 91 12 5 12 5
+single remove_site 2255 341 286 294 331 2206 263 300 102 100
+single remove_article 2255 341 286 296 331 2208 265 300 103 100
+single two_sites 2255 341 286 286 331 2255 286 331 108 112
+single two_articles 2255 341 286 286 331 2255 286 331 108 112
+single still_site 2255 341 286 314 331 2206 283 300 111 107
+single still_article 2255 341 286 314 331 2208 283 300 111 107
+tied remove_site 467 192 60 38 20 467 38 20 28 13
+tied remove_article 467 192 60 40 20 466 39 19 31 13
+tied two_sites 467 192 60 58 20 442 56 18 40 12
+tied two_articles 467 192 60 58 20 447 56 18 40 12
+tied still_site 467 192 60 60 20 467 60 20 43 13
+tied still_article 467 192 60 61 20 466 60 19 44 13
+within remove_site 41 18 4 8 7 13 1 0 1 0
+within remove_article 41 18 4 3 7 40 3 7 2 2
+within two_sites 41 18 4 7 7 0 0 0 0 0
+within two_articles 41 18 4 4 7 41 4 7 3 2
+within still_site 41 18 4 8 7 13 1 0 1 0
+within still_article 41 18 4 4 7 40 4 7 3 2
+first_all remove_site 394 394 58 100 112 288 40 52 40 52
+first_all remove_article 394 394 58 103 112 290 42 51 42 51
+first_all two_sites 394 394 58 105 112 276 44 51 44 51
+first_all two_articles 394 394 58 106 112 279 45 51 45 51
+first_all still_site 394 394 58 105 112 288 45 52 45 52
+first_all still_article 394 394 58 107 112 290 46 51 46 51
+first_across remove_site 220 220 26 98 100 45 3 5 3 5
+first_across remove_article 220 220 26 99 100 44 3 4 3 4
+first_across two_sites 220 220 26 100 100 0 0 0 0 0
+first_across two_articles 220 220 26 100 100 0 0 0 0 0
+first_across still_site 220 220 26 103 100 45 8 5 8 5
+first_across still_article 220 220 26 104 100 44 8 4 8 4
+first_single remove_site 341 341 54 52 66 334 47 61 47 61
+first_single remove_article 341 341 54 53 66 334 48 61 48 61
+first_single two_sites 341 341 54 54 66 341 54 66 54 66
+first_single two_articles 341 341 54 54 66 341 54 66 54 66
+first_single still_site 341 341 54 59 66 334 54 61 54 61
+first_single still_article 341 341 54 59 66 334 54 61 54 61
+first_tied remove_site 192 192 26 12 13 192 12 13 12 13
+first_tied remove_article 192 192 26 15 13 191 14 12 14 12
+first_tied two_sites 192 192 26 25 13 183 23 11 23 11
+first_tied two_articles 192 192 26 25 13 183 23 11 23 11
+first_tied still_site 192 192 26 26 13 192 26 13 26 13
+first_tied still_article 192 192 26 27 13 191 26 12 26 12
+first_within remove_site 18 18 2 4 3 5 1 0 1 0
+first_within remove_article 18 18 2 2 3 18 2 3 2 3
+first_within two_sites 18 18 2 3 3 0 0 0 0 0
+first_within two_articles 18 18 2 2 3 18 2 3 2 3
+first_within still_site 18 18 2 4 3 5 1 0 1 0
+first_within still_article 18 18 2 2 3 18 2 3 2 3

@@ -1,0 +1,6 @@
+d5967a2b2706f246a3b2482a6f694104cff61054f8576664f6b79e8b3b397b07  ai/training/prose/joint/check/stability.md
+62d5e588bbd66bc0188d2b9265e7886c8f1e8eccc736c5389c67aca9e66f4c1f  ai/training/prose/joint/check/stability.cpp
+c2845f1cfab0fcfd19389b363d160d8fd297c38b3370a4e6813d5f84fb8ae6a7  ai/training/prose/joint/check/stability.py
+f9545267c53c7d3ca76af1314e072afacd47083acbc9a8c5dea4d23539b12640  ai/training/prose/joint/check/test_stability.py
+a9f75c60f043e23d7ca03c2de6f8023ca3b2e3653be2f589ee4c6b3762713184  ai/training/prose/joint/check/../joint.hpp
+a0368ab802e23341ef7bdcc5562de12c0eded4a2a7fb06bd0b1b5b41a8e2003f  ai/training/prose/joint/check/../select.hpp

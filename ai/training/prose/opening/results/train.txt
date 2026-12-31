@@ -1,0 +1,11 @@
+paragraphs 48642388
+tokens 3391170214
+strict_positive 53697458
+scaled_positive 74475656
+strict_frames 572865
+scaled_frames 702143
+strict_sites 96814886
+scaled_sites 130797228
+scaled_returns 5940414
+largest_frame 377809
+largest_partition 1432641
