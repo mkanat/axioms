@@ -1,0 +1,64 @@
+changed 726 available
+broad 2048 available
+1428 unique displays 1391 same grade
+grades [('AA', 782), ('AB', 3), ('AM', 16), ('BA', 2), ('BB', 156), ('BM', 4), ('MA', 5), ('MB', 7), ('MM', 453)]
+broad all 256
+method n abstain AA both_formed any_B any_X
+Whole 256 3 104 202 51 0
+Prefer 256 4 105 202 50 0
+Near 256 4 104 199 53 0
+Author 256 0 244 245 11 0
+a b criterion gain loss changed a_changed b_changed low_pp high_pp
+Whole Prefer accept 2 1 10 1 2 0.00 0.85
+Whole Prefer form 2 2 10 7 7 -0.84 0.42
+Whole Near accept 6 6 43 14 14 -0.84 0.84
+Whole Near form 2 5 43 35 32 -1.70 -0.42
+Prefer Near accept 6 7 40 15 14 -1.26 0.84
+Prefer Near form 2 5 40 34 31 -1.69 0.00
+Whole Author accept 144 4 231 79 219 52.94 56.90
+Whole Author form 50 7 231 177 220 15.06 18.67
+broad long 82
+method n abstain AA both_formed any_B any_X
+Whole 82 0 23 65 17 0
+Prefer 82 0 24 64 18 0
+Near 82 0 24 64 18 0
+Author 82 0 76 76 6 0
+a b criterion gain loss changed a_changed b_changed low_pp high_pp
+Whole Prefer accept 1 0 3 0 1 0.00 1.37
+Whole Prefer form 0 1 3 2 1 -1.37 0.00
+Whole Near accept 2 1 18 6 7 0.00 2.63
+Whole Near form 0 1 18 15 14 -1.37 0.00
+Prefer Near accept 1 1 16 6 6 -1.33 1.33
+Prefer Near form 0 0 16 13 13 0.00 0.00
+Whole Author accept 55 2 80 21 74 61.84 69.23
+Whole Author form 15 4 80 63 74 9.33 16.22
+changed all 256
+method n abstain AA both_formed any_B any_X
+Whole 256 0 81 233 23 0
+Prefer 256 0 72 197 59 0
+Near 256 0 98 223 33 0
+Author 256 0 252 252 4 0
+a b criterion gain loss changed a_changed b_changed low_pp high_pp
+Whole Prefer accept 39 48 256 81 72 -6.11 -0.44
+Whole Prefer form 12 48 256 233 197 -16.37 -11.89
+Whole Near accept 45 28 232 65 82 3.52 8.89
+Whole Near form 12 22 232 210 200 -5.24 -2.19
+Prefer Near accept 38 12 158 35 61 8.73 11.56
+Prefer Near form 32 6 158 118 144 8.19 11.84
+Whole Author accept 172 1 254 79 250 64.63 70.18
+Whole Author form 22 3 254 231 250 5.65 8.77
+changed long 235
+method n abstain AA both_formed any_B any_X
+Whole 235 0 74 212 23 0
+Prefer 235 0 67 181 54 0
+Near 235 0 91 204 31 0
+Author 235 0 232 232 3 0
+a b criterion gain loss changed a_changed b_changed low_pp high_pp
+Whole Prefer accept 37 44 235 74 67 -5.71 0.00
+Whole Prefer form 12 43 235 212 181 -15.38 -11.00
+Whole Near accept 43 26 212 59 76 4.35 9.80
+Whole Near form 12 20 212 190 182 -4.72 -1.92
+Prefer Near accept 36 12 146 33 57 8.57 11.59
+Prefer Near form 29 6 146 109 132 7.51 11.54
+Whole Author accept 158 0 233 72 230 65.24 70.48
+Whole Author form 22 2 233 210 230 6.60 10.00
