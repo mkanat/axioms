@@ -1,0 +1,104 @@
+{'frames': 652182, 'one_listed_middle': 347553, 'predicted': 315477, 'choices': 3951375, 'multiple': 289753}
+automatic matches 3092698974
+all {'attempts': 315477, 'seen': 25852, 'novel': 7638, 'eligible': 4597, 'direct': 1996, 'direct+': 0, 'direct-': 0, 'joint': 803, 'joint+': 351, 'joint-': 1544, 'product': 1959, 'product+': 350, 'product-': 387, 'reverse': 1496, 'reverse+': 225, 'reverse-': 725, 'separate': 1986, 'separate+': 151, 'separate-': 161, 'breadth': 1914, 'breadth+': 313, 'breadth-': 395}
+repeated {'attempts': 58033, 'seen': 13999, 'novel': 2105, 'eligible': 1346, 'direct': 554, 'direct+': 0, 'direct-': 0, 'joint': 261, 'joint+': 124, 'joint-': 417, 'product': 583, 'product+': 128, 'product-': 99, 'reverse': 432, 'reverse+': 79, 'reverse-': 201, 'separate': 562, 'separate+': 48, 'separate-': 40, 'breadth': 536, 'breadth+': 101, 'breadth-': 119}
+once {'attempts': 257444, 'seen': 11853, 'novel': 5533, 'eligible': 3251, 'direct': 1442, 'direct+': 0, 'direct-': 0, 'joint': 542, 'joint+': 227, 'joint-': 1127, 'product': 1376, 'product+': 222, 'product-': 288, 'reverse': 1064, 'reverse+': 146, 'reverse-': 524, 'separate': 1424, 'separate+': 103, 'separate-': 121, 'breadth': 1378, 'breadth+': 212, 'breadth-': 276}
+eligible single answers 4466
+trials 2207 rule win tie loss improved worse vs direct
+direct 2015 0 192 0 0
+joint 1639 96 472 105 465
+product 2021 1 185 38 32
+reverse 1755 97 355 59 299
+separate 2017 0 190 14 12
+breadth 2009 0 198 0 6
+uncovered 650941 ambiguous 55 unique 1186
+kinds {'antonyms': 288, 'coordinate_terms': 170, 'hypernyms': 25, 'hyponyms': 37, 'synonyms': 666}
+same kind / checkable by first kind ('synonyms', 'antonyms', 'coordinate_terms', 'hypernyms', 'hyponyms')
+all 139071 351288 permuted 139071.0 110633/200326 20732/83804 7216/47068 150/8610 340/11480
+match 31879 83662 permuted 31022.4 22920/46082 5948/21559 2947/13694 15/1140 49/1187
+match_once 10948 26285 permuted 10694.32 9021/16683 984/4564 921/4287 8/446 14/305
+once 45681 114880 permuted 45681.0 37152/69120 5767/23360 2597/15680 84/3840 81/2880
+reverse 10932 31030 permuted 10639.44 6658/17197 3092/7909 1175/5024 4/426 3/474
+synonyms antonyms
+trials 141 rule win tie loss improved worse vs joint
+joint 47 78 16 0 0
+marginal 73 0 68 43 57
+reverse 22 108 11 17 37
+count 30 78 33 30 55
+synonyms coordinate_terms
+trials 82 rule win tie loss improved worse vs joint
+joint 19 48 15 0 0
+marginal 45 0 37 32 28
+reverse 15 59 8 19 14
+count 18 49 15 21 22
+synonyms hypernyms
+trials 10 rule win tie loss improved worse vs joint
+joint 2 5 3 0 0
+marginal 7 0 3 5 2
+reverse 2 8 0 4 2
+count 1 9 0 3 2
+synonyms hyponyms
+trials 17 rule win tie loss improved worse vs joint
+joint 4 10 3 0 0
+marginal 12 0 5 9 4
+reverse 1 15 1 4 4
+count 3 10 4 4 6
+antonyms coordinate_terms
+trials 82 rule win tie loss improved worse vs joint
+joint 27 41 14 0 0
+marginal 41 0 41 25 32
+reverse 17 53 12 18 25
+count 20 46 16 18 28
+antonyms hypernyms
+trials 10 rule win tie loss improved worse vs joint
+joint 3 5 2 0 0
+marginal 8 0 2 5 1
+reverse 3 6 1 2 1
+count 3 7 0 2 1
+antonyms hyponyms
+trials 17 rule win tie loss improved worse vs joint
+joint 6 8 3 0 0
+marginal 12 0 5 8 3
+reverse 4 11 2 4 5
+count 4 7 6 3 6
+coordinate_terms hypernyms
+trials 10 rule win tie loss improved worse vs joint
+joint 2 7 1 0 0
+marginal 8 0 2 6 2
+reverse 1 9 0 1 1
+count 1 8 1 2 2
+coordinate_terms hyponyms
+trials 17 rule win tie loss improved worse vs joint
+joint 3 12 2 0 0
+marginal 11 0 6 9 6
+reverse 4 12 1 4 3
+count 2 11 4 1 3
+hypernyms hyponyms
+trials 10 rule win tie loss improved worse vs joint
+joint 2 7 1 0 0
+marginal 6 0 4 5 4
+reverse 2 8 0 2 1
+count 1 6 3 1 3
+pooled
+trials 396 rule win tie loss improved worse vs joint
+joint 115 221 60 0 0
+marginal 223 0 173 147 139
+reverse 71 289 36 75 93
+count 83 231 82 85 128
+uncovered 650941 ambiguous 55 unique 1186
+kinds {'antonyms': 288, 'coordinate_terms': 170, 'hypernyms': 25, 'hyponyms': 37, 'synonyms': 666}
+Most widespread middle in these frames and 409 954
+all [349, 146, 317, 142] joint range 0.4457 0.6007
+trials 14059 rule win tie loss improved worse vs joint
+joint 3319 7951 2789 0 0
+marginal 7070 0 6989 5186 5414
+reverse 1721 10758 1580 2612 2988
+count 3073 7863 3123 3545 3981
+without_common 1632 11477 950 2047 1916
+once [216, 73, 172, 79] joint range 0.4247 0.5694
+trials 7249 rule win tie loss improved worse vs joint
+joint 1272 4913 1064 0 0
+marginal 3719 1 3529 2973 2924
+reverse 432 6305 512 1049 1296
+count 0 7249 0 1064 1272
+without_common 439 6530 280 784 833

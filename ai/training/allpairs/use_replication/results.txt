@@ -1,0 +1,338 @@
+eligible {'example': 780, 'quotation': 5005}
+duplicate windows 6 shared references 370
+example 780 Counter({'test': 455, 'overlap': 268, 'dev': 57, 'reference': 0})
+quotation 4754 Counter({'test': 4139, 'reference': 759, 'dev': 453, 'overlap': 150, 'duplicate': 12})
+batches [1462, 1023, 952, 912, 755] occurrences 133872473 18956756
+finished 1
+finished 2
+finished 3
+finished 4
+finished 5
+dev example
+strict 57 456
+literal 50.00 100.00
+offsets 49.78 15.79
+sets 53.51 1.75
+counts 53.40 1.54
+witness 48.68 32.46
+size 47.59 11.40
+shuffle 52.96 30.48
+witness - counts -4.71 +/- 4.81 triples 83 126 words 18 25
+both 36 219
+literal 50.00 100.00
+offsets 44.25 0.00
+sets 50.31 0.00
+counts 46.00 0.00
+witness 48.36 1.39
+size 41.25 0.00
+shuffle 56.11 1.97
+witness - counts 2.36 +/- 12.31 triples 30 28 words 12 10
+complete 22 176
+literal 50.00 100.00
+offsets 51.14 0.00
+sets 52.84 0.00
+counts 46.59 0.00
+witness 47.16 0.00
+size 48.30 0.00
+shuffle 54.83 0.57
+witness - counts 0.57 +/- 6.54 triples 22 21 words 6 7
+unique 57 456
+literal 50.00 100.00
+offsets 49.78 15.79
+sets 53.51 1.75
+counts 53.40 1.54
+witness 48.68 32.46
+size 47.59 11.40
+shuffle 52.96 30.48
+witness - counts -4.71 +/- 4.81 triples 83 126 words 18 25
+from_0 1 8
+literal 50.00 100.00
+offsets 50.00 100.00
+sets 18.75 12.50
+counts 25.00 0.00
+witness 50.00 100.00
+size 50.00 100.00
+shuffle 50.00 100.00
+witness - counts 25.00 +/- nan triples 6 2 words 1 0
+from_1 5 40
+literal 50.00 100.00
+offsets 45.00 90.00
+sets 65.00 0.00
+counts 72.50 0.00
+witness 50.00 80.00
+size 50.00 60.00
+shuffle 55.00 90.00
+witness - counts -22.50 +/- 24.99 triples 8 26 words 1 4
+from_100 11 88
+literal 50.00 100.00
+offsets 50.57 12.50
+sets 53.41 4.55
+counts 48.86 4.55
+witness 41.48 53.41
+size 46.59 9.09
+shuffle 51.14 40.91
+witness - counts -7.39 +/- 8.87 triples 19 30 words 3 6
+from_1000 16 128
+literal 50.00 100.00
+offsets 48.83 7.03
+sets 51.95 0.78
+counts 55.86 0.78
+witness 47.66 32.81
+size 44.53 3.12
+shuffle 54.30 27.34
+witness - counts -8.20 +/- 8.71 triples 22 42 words 4 9
+from_10000 24 192
+literal 50.00 100.00
+offsets 51.04 4.17
+sets 53.65 1.04
+counts 51.04 1.04
+witness 52.34 9.90
+size 49.48 4.17
+shuffle 52.60 12.50
+witness - counts 1.30 +/- 6.12 triples 28 26 words 9 6
+dev quotation
+strict 453 3624
+literal 50.00 100.00
+offsets 49.92 57.34
+sets 52.07 0.00
+counts 53.26 0.00
+witness 51.37 63.00
+size 50.47 48.12
+shuffle 48.69 63.55
+witness - counts -1.89 +/- 1.90 triples 1300 1442 words 130 173
+both 152 764
+literal 50.00 100.00
+offsets 48.60 1.97
+sets 51.85 0.00
+counts 51.27 0.00
+witness 55.18 0.00
+size 50.18 0.00
+shuffle 47.65 6.75
+witness - counts 3.92 +/- 6.90 triples 141 120 words 60 43
+complete 58 464
+literal 50.00 100.00
+offsets 51.08 0.00
+sets 52.59 0.00
+counts 55.60 0.00
+witness 59.48 0.00
+size 49.78 0.00
+shuffle 51.51 0.43
+witness - counts 3.88 +/- 5.66 triples 76 58 words 26 15
+unique 391 3128
+literal 50.00 100.00
+offsets 49.79 62.95
+sets 51.66 0.00
+counts 53.29 0.00
+witness 51.39 68.25
+size 50.59 53.10
+shuffle 48.66 68.99
+witness - counts -1.90 +/- 1.98 triples 1179 1306 words 110 147
+from_0 109 872
+literal 50.00 100.00
+offsets 50.00 100.00
+sets 51.03 0.00
+counts 52.75 0.00
+witness 50.00 100.00
+size 50.00 100.00
+shuffle 50.00 100.00
+witness - counts -2.75 +/- 2.97 triples 412 460 words 23 42
+from_1 169 1352
+literal 50.00 100.00
+offsets 49.56 84.32
+sets 52.07 0.00
+counts 53.11 0.00
+witness 50.74 81.66
+size 51.18 62.72
+shuffle 49.33 83.58
+witness - counts -2.37 +/- 2.70 triples 565 633 words 40 59
+from_100 95 760
+literal 50.00 100.00
+offsets 49.93 8.29
+sets 51.71 0.00
+counts 51.58 0.00
+witness 52.17 35.13
+size 51.12 2.76
+shuffle 46.91 34.61
+witness - counts 0.59 +/- 4.72 triples 219 226 words 38 40
+from_1000 56 448
+literal 50.00 100.00
+offsets 51.23 0.67
+sets 53.57 0.00
+counts 57.14 0.00
+witness 52.23 8.04
+size 47.88 0.67
+shuffle 44.64 7.59
+witness - counts -4.91 +/- 8.08 triples 80 106 words 20 26
+from_10000 24 192
+literal 50.00 100.00
+offsets 48.96 0.00
+sets 54.69 0.00
+counts 54.17 0.00
+witness 56.77 2.08
+size 51.04 0.00
+shuffle 54.69 2.08
+witness - counts 2.60 +/- 5.90 triples 24 17 words 9 6
+test example
+strict 455 3640
+literal 50.00 100.00
+offsets 50.18 16.18
+sets 53.39 1.79
+counts 55.74 1.54
+witness 55.05 26.04
+size 49.74 11.79
+shuffle 49.45 25.66
+witness - counts -0.69 +/- 1.98 triples 702 788 words 156 177
+both 337 2012
+literal 50.00 100.00
+offsets 50.98 1.42
+sets 54.17 0.00
+counts 54.98 0.00
+witness 57.73 0.00
+size 51.34 0.00
+shuffle 49.65 1.11
+witness - counts 2.76 +/- 3.33 triples 278 223 words 114 100
+complete 183 1464
+literal 50.00 100.00
+offsets 50.31 1.71
+sets 53.01 0.00
+counts 55.94 0.00
+witness 58.40 0.00
+size 51.57 0.00
+shuffle 48.29 0.27
+witness - counts 2.46 +/- 3.06 triples 177 141 words 69 58
+unique 455 3640
+literal 50.00 100.00
+offsets 50.18 16.18
+sets 53.39 1.79
+counts 55.74 1.54
+witness 55.05 26.04
+size 49.74 11.79
+shuffle 49.45 25.66
+witness - counts -0.69 +/- 1.98 triples 702 788 words 156 177
+from_0 4 32
+literal 50.00 100.00
+offsets 50.00 100.00
+sets 62.50 18.75
+counts 68.75 18.75
+witness 50.00 100.00
+size 50.00 100.00
+shuffle 50.00 100.00
+witness - counts -18.75 +/- 25.50 triples 7 19 words 1 3
+from_1 24 192
+literal 50.00 100.00
+offsets 52.34 92.19
+sets 53.39 4.69
+counts 57.55 3.65
+witness 48.18 94.27
+size 47.92 75.00
+shuffle 49.74 95.31
+witness - counts -9.38 +/- 7.07 triples 70 106 words 3 13
+from_100 74 592
+literal 50.00 100.00
+offsets 48.56 38.34
+sets 52.87 2.70
+counts 55.49 2.53
+witness 52.96 60.30
+size 48.90 25.84
+shuffle 49.75 55.57
+witness - counts -2.53 +/- 4.99 triples 186 227 words 26 32
+from_1000 113 904
+literal 50.00 100.00
+offsets 50.28 10.29
+sets 53.98 1.77
+counts 55.70 1.22
+witness 55.20 29.42
+size 47.51 8.08
+shuffle 51.49 28.87
+witness - counts -0.50 +/- 4.16 triples 198 215 words 41 41
+from_10000 240 1920
+literal 50.00 100.00
+offsets 50.42 3.12
+sets 53.12 0.94
+counts 55.44 0.89
+witness 56.41 5.83
+size 51.22 1.41
+shuffle 48.36 6.72
+witness - counts 0.96 +/- 2.66 triples 241 221 words 85 88
+test quotation
+strict 4139 33112
+literal 50.00 100.00
+offsets 49.85 59.24
+sets 52.27 0.06
+counts 54.82 0.05
+witness 51.05 63.36
+size 50.15 51.01
+shuffle 49.79 64.03
+witness - counts -3.77 +/- 0.62 triples 11265 13525 words 1117 1736
+both 1443 7752
+literal 50.00 100.00
+offsets 51.30 2.16
+sets 53.41 0.00
+counts 55.71 0.00
+witness 55.50 0.27
+size 51.51 0.12
+shuffle 51.07 6.69
+witness - counts -0.21 +/- 1.96 triples 1219 1246 words 477 505
+complete 648 5184
+literal 50.00 100.00
+offsets 49.75 0.15
+sets 52.08 0.00
+counts 54.71 0.00
+witness 53.90 0.00
+size 50.56 0.00
+shuffle 48.51 0.60
+witness - counts -0.81 +/- 1.77 triples 731 773 words 226 260
+unique 3442 27536
+literal 50.00 100.00
+offsets 49.89 66.22
+sets 52.33 0.06
+counts 55.00 0.04
+witness 50.83 69.75
+size 50.24 57.94
+shuffle 50.08 70.35
+witness - counts -4.17 +/- 0.67 triples 9946 12015 words 886 1451
+from_0 1263 10104
+literal 50.00 100.00
+offsets 50.00 100.00
+sets 52.14 0.09
+counts 54.64 0.07
+witness 50.00 100.00
+size 50.00 100.00
+shuffle 50.00 100.00
+witness - counts -4.64 +/- 0.88 triples 4580 5517 words 232 470
+from_1 1298 10384
+literal 50.00 100.00
+offsets 50.04 84.80
+sets 52.40 0.07
+counts 54.70 0.05
+witness 50.08 83.76
+size 50.17 62.27
+shuffle 50.22 84.05
+witness - counts -4.63 +/- 1.04 triples 4200 5115 words 315 559
+from_100 725 5800
+literal 50.00 100.00
+offsets 49.89 11.47
+sets 52.39 0.02
+counts 56.55 0.00
+witness 52.79 31.79
+size 49.83 4.83
+shuffle 49.41 33.81
+witness - counts -3.76 +/- 1.85 triples 1466 1784 words 261 358
+from_1000 554 4432
+literal 50.00 100.00
+offsets 49.05 0.77
+sets 52.17 0.05
+counts 53.73 0.02
+witness 52.85 6.84
+size 50.03 0.74
+shuffle 48.83 8.48
+witness - counts -0.88 +/- 2.01 triples 765 816 words 217 230
+from_10000 299 2392
+literal 50.00 100.00
+offsets 49.75 0.33
+sets 52.13 0.08
+counts 53.93 0.08
+witness 52.13 1.34
+size 51.67 0.33
+shuffle 49.71 1.42
+witness - counts -1.80 +/- 2.20 triples 254 293 words 92 119

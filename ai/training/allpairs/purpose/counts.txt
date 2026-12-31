@@ -1,0 +1,569 @@
+cards 414960 conflict 4443 balance [(0, 67092), (1, 92556), (2, 96319), (3, 81111), (4, 54469), (5, 20772), (6, 2441), (7, 194), (8, 6)]
+pool k method request strict recovered abstained other
+conflict 1 route at-2 9 0 32 0
+conflict 1 route at-1 5 0 32 0
+conflict 1 route at+1 12 0 32 0
+conflict 1 route at+2 8 0 32 0
+conflict 1 route share-2 32 0 32 0
+conflict 1 route share-1 31 0 32 0
+conflict 1 route share+1 31 0 31 1
+conflict 1 route share+2 30 0 32 0
+conflict 1 route share-2,-1 25 0 31 1
+conflict 1 route share-2,+1 26 0 32 0
+conflict 1 route share-2,+2 22 0 32 0
+conflict 1 route share-1,+1 27 0 32 0
+conflict 1 route share-1,+2 22 0 32 0
+conflict 1 route share+1,+2 27 0 32 0
+conflict 1 route atAll 21 0 32 0
+conflict 1 route shareAll 31 0 32 0
+conflict 4 route at-2 33 1 29 2
+conflict 4 route at-1 19 0 32 0
+conflict 4 route at+1 59 0 32 0
+conflict 4 route at+2 32 0 31 1
+conflict 4 route share-2 124 7 17 8
+conflict 4 route share-1 119 4 26 2
+conflict 4 route share+1 122 11 16 5
+conflict 4 route share+2 125 6 17 9
+conflict 4 route share-2,-1 92 0 27 5
+conflict 4 route share-2,+1 100 3 19 10
+conflict 4 route share-2,+2 80 1 27 4
+conflict 4 route share-1,+1 99 4 23 5
+conflict 4 route share-1,+2 87 0 30 2
+conflict 4 route share+1,+2 102 0 26 6
+conflict 4 route atAll 78 1 29 2
+conflict 4 route shareAll 125 3 23 6
+conflict 16 route at-2 128 4 20 8
+conflict 16 route at-1 87 2 24 6
+conflict 16 route at+1 265 11 21 0
+conflict 16 route at+2 125 2 21 9
+conflict 16 route share-2 490 22 4 6
+conflict 16 route share-1 489 23 6 3
+conflict 16 route share+1 498 25 4 3
+conflict 16 route share+2 496 19 7 6
+conflict 16 route share-2,-1 343 3 11 18
+conflict 16 route share-2,+1 376 7 8 17
+conflict 16 route share-2,+2 342 5 8 19
+conflict 16 route share-1,+1 393 21 11 0
+conflict 16 route share-1,+2 356 5 12 15
+conflict 16 route share+1,+2 416 4 12 16
+conflict 16 route atAll 331 10 15 7
+conflict 16 route shareAll 506 14 9 9
+conflict 64 noise at-2 531 6 7 19
+conflict 64 omit at-2 531 0 8 24
+conflict 64 rotate at-2 531 1 14 17
+conflict 64 route at-2 531 11 10 11
+conflict 64 swap at-2 531 0 8 24
+conflict 64 route at-1 333 16 14 2
+conflict 64 noise at+1 1022 21 5 6
+conflict 64 omit at+1 1022 0 0 32
+conflict 64 rotate at+1 1022 3 6 23
+conflict 64 route at+1 1022 29 2 1
+conflict 64 swap at+1 1022 0 0 32
+conflict 64 route at+2 519 7 3 22
+conflict 64 route share-2 1953 32 0 0
+conflict 64 route share-1 1953 32 0 0
+conflict 64 route share+1 1997 32 0 0
+conflict 64 route share+2 1983 31 1 0
+conflict 64 route share-2,-1 1344 13 2 17
+conflict 64 route share-2,+1 1478 5 4 23
+conflict 64 noise share-2,+2 1381 9 3 20
+conflict 64 omit share-2,+2 1381 0 3 29
+conflict 64 rotate share-2,+2 1381 1 9 22
+conflict 64 route share-2,+2 1381 6 6 20
+conflict 64 swap share-2,+2 1381 0 2 30
+conflict 64 noise share-1,+1 1542 19 2 11
+conflict 64 omit share-1,+1 1542 0 6 26
+conflict 64 rotate share-1,+1 1542 6 3 23
+conflict 64 route share-1,+1 1542 29 1 2
+conflict 64 swap share-1,+1 1542 0 0 32
+conflict 64 route share-1,+2 1409 12 3 17
+conflict 64 route share+1,+2 1611 9 3 20
+conflict 64 route atAll 1296 20 6 6
+conflict 64 route shareAll 2030 32 0 0
+split 1 route at-2 13 0 32 0
+split 1 route at-1 25 0 32 0
+split 1 route at+1 21 0 32 0
+split 1 route at+2 25 0 32 0
+split 1 route share-2 32 0 32 0
+split 1 route share-1 32 0 32 0
+split 1 route share+1 32 0 32 0
+split 1 route share+2 27 0 32 0
+split 1 route share-2,-1 16 0 32 0
+split 1 route share-2,+1 18 0 32 0
+split 1 route share-2,+2 32 0 32 0
+split 1 route share-1,+1 26 0 32 0
+split 1 route share-1,+2 17 0 32 0
+split 1 route share+1,+2 32 0 32 0
+split 1 route atAll 32 0 32 0
+split 1 route shareAll 32 0 32 0
+split 4 route at-2 60 0 32 0
+split 4 route at-1 88 0 24 8
+split 4 route at+1 84 0 32 0
+split 4 route at+2 87 0 32 0
+split 4 route share-2 128 10 20 2
+split 4 route share-1 128 0 32 0
+split 4 route share+1 128 0 32 0
+split 4 route share+2 107 0 16 16
+split 4 route share-2,-1 66 0 32 0
+split 4 route share-2,+1 84 0 32 0
+split 4 route share-2,+2 128 7 16 9
+split 4 route share-1,+1 106 0 32 0
+split 4 route share-1,+2 81 0 24 8
+split 4 route share+1,+2 128 0 32 0
+split 4 route atAll 128 0 32 0
+split 4 route shareAll 128 0 32 0
+split 16 route at-2 259 17 9 6
+split 16 route at-1 249 8 10 14
+split 16 route at+1 295 10 18 4
+split 16 route at+2 275 10 14 8
+split 16 route share-2 495 31 0 1
+split 16 route share-1 508 22 7 3
+split 16 route share+1 506 28 2 2
+split 16 route share+2 463 22 6 4
+split 16 route share-2,-1 323 2 11 19
+split 16 route share-2,+1 378 0 8 24
+split 16 route share-2,+2 431 9 5 18
+split 16 route share-1,+1 398 25 3 4
+split 16 route share-1,+2 377 3 6 23
+split 16 route share+1,+2 442 4 6 22
+split 16 route atAll 481 26 3 3
+split 16 route shareAll 504 24 5 3
+split 64 noise at-2 1035 18 4 10
+split 64 omit at-2 1035 0 2 30
+split 64 rotate at-2 1035 0 5 27
+split 64 route at-2 1035 27 2 3
+split 64 swap at-2 1035 0 4 28
+split 64 route at-1 917 29 1 2
+split 64 noise at+1 1016 22 4 6
+split 64 omit at+1 1016 0 0 32
+split 64 rotate at+1 1016 1 12 19
+split 64 route at+1 1016 29 2 1
+split 64 swap at+1 1016 0 7 25
+split 64 route at+2 1009 20 2 10
+split 64 route share-2 1966 32 0 0
+split 64 route share-1 2011 32 0 0
+split 64 route share+1 2002 32 0 0
+split 64 route share+2 1917 32 0 0
+split 64 route share-2,-1 1408 10 5 17
+split 64 route share-2,+1 1565 6 4 22
+split 64 noise share-2,+2 1576 11 4 17
+split 64 omit share-2,+2 1576 0 2 30
+split 64 rotate share-2,+2 1576 1 5 26
+split 64 route share-2,+2 1576 13 1 18
+split 64 swap share-2,+2 1576 0 3 29
+split 64 noise share-1,+1 1553 20 1 11
+split 64 omit share-1,+1 1553 0 4 28
+split 64 rotate share-1,+1 1553 1 3 28
+split 64 route share-1,+1 1553 31 1 0
+split 64 swap share-1,+1 1553 0 9 23
+split 64 route share-1,+2 1522 10 3 19
+split 64 route share+1,+2 1742 21 1 10
+split 64 route atAll 1871 32 0 0
+split 64 route shareAll 2023 32 0 0
+uniform 1 route at-2 3 0 32 0
+uniform 1 route at-1 1 0 32 0
+uniform 1 route at+1 2 0 32 0
+uniform 1 route at+2 1 0 32 0
+uniform 1 route share-2 29 0 31 1
+uniform 1 route share-1 31 0 31 1
+uniform 1 route share+1 32 1 31 0
+uniform 1 route share+2 32 4 28 0
+uniform 1 route share-2,-1 20 0 32 0
+uniform 1 route share-2,+1 24 0 30 2
+uniform 1 route share-2,+2 20 0 28 4
+uniform 1 route share-1,+1 22 1 31 0
+uniform 1 route share-1,+2 19 0 31 1
+uniform 1 route share+1,+2 23 0 31 1
+uniform 1 route atAll 5 0 32 0
+uniform 1 route shareAll 30 0 32 0
+uniform 4 route at-2 5 0 32 0
+uniform 4 route at-1 2 0 32 0
+uniform 4 route at+1 2 0 32 0
+uniform 4 route at+2 3 0 32 0
+uniform 4 route share-2 117 3 21 8
+uniform 4 route share-1 120 9 20 3
+uniform 4 route share+1 127 11 19 2
+uniform 4 route share+2 125 17 8 7
+uniform 4 route share-2,-1 87 0 26 6
+uniform 4 route share-2,+1 102 2 19 11
+uniform 4 route share-2,+2 80 2 27 3
+uniform 4 route share-1,+1 86 2 26 4
+uniform 4 route share-1,+2 77 1 25 6
+uniform 4 route share+1,+2 99 4 20 8
+uniform 4 route atAll 8 0 32 0
+uniform 4 route shareAll 125 5 19 8
+uniform 16 route at-2 24 0 29 3
+uniform 16 route at-1 15 0 32 0
+uniform 16 route at+1 21 0 30 2
+uniform 16 route at+2 21 1 30 1
+uniform 16 route share-2 483 11 8 13
+uniform 16 route share-1 486 25 2 5
+uniform 16 route share+1 493 27 4 1
+uniform 16 route share+2 490 19 6 7
+uniform 16 route share-2,-1 338 5 12 15
+uniform 16 route share-2,+1 381 5 7 20
+uniform 16 route share-2,+2 320 2 9 21
+uniform 16 route share-1,+1 342 9 12 11
+uniform 16 route share-1,+2 339 6 7 19
+uniform 16 route share+1,+2 380 5 14 13
+uniform 16 route atAll 55 2 19 11
+uniform 16 route shareAll 505 20 6 6
+uniform 64 noise at-2 103 2 14 16
+uniform 64 omit at-2 103 0 16 16
+uniform 64 rotate at-2 103 0 20 12
+uniform 64 route at-2 103 2 18 12
+uniform 64 swap at-2 103 0 20 12
+uniform 64 route at-1 72 1 23 8
+uniform 64 noise at+1 71 1 26 5
+uniform 64 omit at+1 71 0 22 10
+uniform 64 rotate at+1 71 0 24 8
+uniform 64 route at+1 71 2 24 6
+uniform 64 swap at+1 71 0 22 10
+uniform 64 route at+2 82 1 26 5
+uniform 64 route share-2 1954 25 1 6
+uniform 64 route share-1 1926 32 0 0
+uniform 64 route share+1 1965 32 0 0
+uniform 64 route share+2 1957 32 0 0
+uniform 64 route share-2,-1 1351 6 2 24
+uniform 64 route share-2,+1 1558 17 5 10
+uniform 64 noise share-2,+2 1292 6 5 21
+uniform 64 omit share-2,+2 1292 0 3 29
+uniform 64 rotate share-2,+2 1292 4 7 21
+uniform 64 route share-2,+2 1292 11 3 18
+uniform 64 swap share-2,+2 1292 0 11 21
+uniform 64 noise share-1,+1 1361 9 6 17
+uniform 64 omit share-1,+1 1361 0 5 27
+uniform 64 rotate share-1,+1 1361 1 9 22
+uniform 64 route share-1,+1 1361 20 2 10
+uniform 64 swap share-1,+1 1361 0 17 15
+uniform 64 route share-1,+2 1339 10 5 17
+uniform 64 route share+1,+2 1494 8 2 22
+uniform 64 route atAll 240 9 12 11
+uniform 64 route shareAll 2020 32 0 0
+conflict 1 route correct 0
+conflict 4 route correct 41
+conflict 16 route correct 177
+conflict 64 route correct 316
+split 1 route correct 0
+split 4 route correct 17
+split 16 route correct 241
+split 64 route correct 388
+uniform 1 route correct 6
+uniform 4 route correct 56
+uniform 16 route correct 137
+uniform 64 route correct 240
+queries 413140 B opposed 3952
+subset request pool k rule wins ties losses better worse toWin toLoss
+all at-2 - 0 named 3045 2244 385 2475 1178 1182 139
+all at-2 - 0 vote 2802 390 2482 0 0 0 0
+all at-2 - 0 frequency 2704 290 2680 1553 1709 1234 1374
+all at-2 conflict 1 majority 25933 130502 25133 70385 78785 11544 12584
+all at-2 conflict 1 route 0 181568 0 79424 89664 0 0
+all at-2 conflict 4 majority 40518 102132 38918 65530 72730 18124 19564
+all at-2 conflict 4 route 6748 170944 3876 77575 85854 2194 1283
+all at-2 conflict 16 majority 73602 34044 73922 52078 58318 32116 36436
+all at-2 conflict 16 route 29018 141664 10886 73983 72831 9582 2842
+all at-2 conflict 64 majority 85430 11348 84790 48344 53464 37530 42010
+all at-2 conflict 64 noise 61111 87419 33038 62088 53770 18947 9432
+all at-2 conflict 64 omit 62347 97484 21737 69487 53663 20697 6151
+all at-2 conflict 64 rotate 43781 103014 34773 58597 61772 10735 8792
+all at-2 conflict 64 route 58871 107116 15581 73517 56794 20921 4594
+all at-2 conflict 64 swap 43538 89936 48094 48351 59457 7680 11370
+all at-2 split 1 majority 37121 107806 36641 66051 73971 16358 18198
+all at-2 split 1 route 0 181568 0 79424 89664 0 0
+all at-2 split 4 majority 57860 68088 55620 59554 65474 25870 27950
+all at-2 split 4 route 0 181568 0 79424 89664 0 0
+all at-2 split 16 majority 71965 39718 69885 54249 59449 32000 34960
+all at-2 split 16 route 59676 109571 12321 76201 57187 22156 4055
+all at-2 split 64 majority 83473 17022 81073 50215 54615 37114 40554
+all at-2 split 64 noise 77884 87706 15978 75049 47015 28717 5085
+all at-2 split 64 omit 92424 65514 23630 70506 37326 32270 6896
+all at-2 split 64 rotate 54032 76790 50746 50434 56168 13507 14727
+all at-2 split 64 route 91857 76889 12822 78323 40359 35289 4458
+all at-2 split 64 swap 69744 28643 83181 20852 35615 5354 14268
+all at-2 uniform 1 majority 8431 164546 8591 76211 86051 3648 4208
+all at-2 uniform 1 route 0 181568 0 79424 89664 0 0
+all at-2 uniform 4 majority 13945 153198 14425 73969 83649 5980 7020
+all at-2 uniform 4 route 0 181568 0 79424 89664 0 0
+all at-2 uniform 16 majority 30807 119154 31607 67543 76423 13276 15436
+all at-2 uniform 16 route 7120 166972 7476 74854 84956 1435 1929
+all at-2 uniform 64 majority 70685 39718 71165 53049 59529 30800 35040
+all at-2 uniform 64 noise 41178 105011 35379 58501 63780 10293 9455
+all at-2 uniform 64 omit 40339 108407 32822 60706 64809 10642 9262
+all at-2 uniform 64 rotate 25596 127420 28552 61640 72476 4807 7167
+all at-2 uniform 64 route 37074 115656 28838 63505 67304 10229 8434
+all at-2 uniform 64 swap 23002 132815 25751 64075 74966 5121 7219
+all at+1 - 0 named 2803 1675 224 1669 882 725 75
+all at+1 - 0 vote 2753 338 1611 0 0 0 0
+all at+1 - 0 frequency 2448 241 2013 1107 1458 830 1186
+all at+1 conflict 1 majority 27708 94040 28716 43491 73735 9291 16599
+all at+1 conflict 1 route 0 150464 0 51552 88096 0 0
+all at+1 conflict 4 majority 50882 47020 52562 36844 61746 17096 30418
+all at+1 conflict 4 route 0 150464 0 51552 88096 0 0
+all at+1 conflict 16 majority 55920 37616 56928 35853 59245 18957 33117
+all at+1 conflict 16 route 30833 117167 2464 52190 67515 7975 825
+all at+1 conflict 64 majority 67927 14106 68431 32882 53143 23172 39959
+all at+1 conflict 64 noise 75261 63967 11236 50694 38077 19221 4357
+all at+1 conflict 64 omit 92256 38784 19424 48416 27712 23616 8032
+all at+1 conflict 64 rotate 50904 62461 37099 33891 52605 9435 13460
+all at+1 conflict 64 route 84170 59191 7103 53136 31950 21763 2426
+all at+1 conflict 64 swap 29664 79872 40928 26816 65088 2784 12320
+all at+1 split 1 majority 50127 51722 48615 38820 62545 17478 28785
+all at+1 split 1 route 0 150464 0 51552 88096 0 0
+all at+1 split 4 majority 58440 37616 54408 37968 58600 20832 32712
+all at+1 split 4 route 0 150464 0 51552 88096 0 0
+all at+1 split 16 majority 74645 4702 71117 33301 50212 26283 42388
+all at+1 split 16 route 37420 108242 4802 51652 63282 9649 1945
+all at+1 split 64 majority 71957 4702 73805 31045 50900 24283 42820
+all at+1 split 64 noise 75402 65531 9531 51425 37883 19299 3514
+all at+1 split 64 omit 92120 37821 20523 47656 27651 23367 8319
+all at+1 split 64 rotate 34710 85481 30273 35999 63250 5561 10417
+all at+1 split 64 route 84170 59191 7103 53136 31950 21763 2426
+all at+1 split 64 swap 39387 72724 38353 28183 56896 3381 10178
+all at+1 uniform 1 majority 4870 141060 4534 50420 85638 1736 2726
+all at+1 uniform 1 route 0 150464 0 51552 88096 0 0
+all at+1 uniform 4 majority 4870 141060 4534 50420 85638 1736 2726
+all at+1 uniform 4 route 0 150464 0 51552 88096 0 0
+all at+1 uniform 16 majority 26113 98742 25609 44762 74749 9048 15101
+all at+1 uniform 16 route 5180 141526 3758 49852 84558 1011 1427
+all at+1 uniform 64 majority 51554 47020 51890 37408 61574 17596 30310
+all at+1 uniform 64 noise 12014 130563 7887 48376 80128 2637 3302
+all at+1 uniform 64 omit 25693 112650 12121 46673 70779 5696 4562
+all at+1 uniform 64 rotate 16030 121971 12463 45349 76824 2815 4317
+all at+1 uniform 64 route 19767 120556 10141 47181 74585 4194 3708
+all at+1 uniform 64 swap 19209 113592 17663 42532 74147 2733 6116
+all share-2,+2 - 0 named 24069 10087 10074 10000 9398 4990 3437
+all share-2,+2 - 0 vote 27045 1980 15205 0 0 0 0
+all share-2,+2 - 0 frequency 16021 12106 16103 10350 17928 5497 9841
+all share-2,+2 conflict 1 majority 486356 442300 486704 339282 588180 165536 295866
+all share-2,+2 conflict 1 route 0 1415360 0 486560 865440 0 0
+all share-2,+2 conflict 4 majority 553020 309610 552730 322750 553415 191495 339420
+all share-2,+2 conflict 4 route 117492 1232734 65134 449146 775624 20161 20205
+all share-2,+2 conflict 16 majority 619394 176920 619046 303213 516075 214589 380259
+all share-2,+2 conflict 16 route 601567 480167 333626 290086 403082 98533 96476
+all share-2,+2 conflict 64 majority 685478 44230 685652 280671 476160 234818 418383
+all share-2,+2 conflict 64 noise 589043 502523 323794 300774 415982 100167 98590
+all share-2,+2 conflict 64 omit 785537 185195 444628 236305 273351 139454 140379
+all share-2,+2 conflict 64 rotate 460051 654318 300991 317787 513505 75426 99528
+all share-2,+2 conflict 64 route 684678 364833 365849 280778 349689 123307 114447
+all share-2,+2 conflict 64 swap 514912 430732 469716 227715 460862 69033 169570
+all share-2,+2 split 1 majority 707448 0 707912 272556 462340 240988 430548
+all share-2,+2 split 1 route 0 1415360 0 486560 865440 0 0
+all share-2,+2 split 4 majority 243120 928830 243410 412320 726295 82195 147390
+all share-2,+2 split 4 route 283149 995080 137131 411111 653918 53595 43650
+all share-2,+2 split 16 majority 685478 44230 685652 280671 476160 234818 418383
+all share-2,+2 split 16 route 655161 419587 340612 290535 367911 114512 101467
+all share-2,+2 split 64 majority 641132 132690 641538 292694 500195 218467 390252
+all share-2,+2 split 64 noise 690219 374518 350623 292402 348161 128319 111844
+all share-2,+2 split 64 omit 818834 132166 464360 212938 236758 133798 134384
+all share-2,+2 split 64 rotate 513342 567384 334634 287591 462198 74438 100003
+all share-2,+2 split 64 route 803739 201533 410088 251927 256643 142540 123053
+all share-2,+2 split 64 swap 597116 253486 564758 180452 397264 78836 208546
+all share-2,+2 uniform 1 majority 442184 530760 442416 353108 613760 150904 269364
+all share-2,+2 uniform 1 route 108546 1244701 62113 454908 786791 22338 22902
+all share-2,+2 uniform 4 majority 375868 663450 376042 373246 651615 128383 229068
+all share-2,+2 uniform 4 route 130709 1218832 65819 452980 770543 27273 23700
+all share-2,+2 uniform 16 majority 685710 44230 685420 283075 478220 237110 420555
+all share-2,+2 uniform 16 route 598513 472957 343890 273715 394078 86355 90249
+all share-2,+2 uniform 64 majority 685478 44230 685652 280671 476160 234818 418383
+all share-2,+2 uniform 64 noise 692929 342068 380363 273325 342870 123981 120750
+all share-2,+2 uniform 64 omit 762988 216116 436256 205325 254138 100024 103359
+all share-2,+2 uniform 64 rotate 575958 475213 364189 281944 425552 96257 119760
+all share-2,+2 uniform 64 route 737788 296719 380853 262502 299488 124011 108970
+all share-2,+2 uniform 64 swap 223512 994517 197331 383945 696285 35905 76264
+all share-1,+1 - 0 named 105231 9015 13087 15173 9668 9144 3719
+all share-1,+1 - 0 vote 102176 4195 20962 0 0 0 0
+all share-1,+1 - 0 frequency 43817 37672 45844 14642 68466 7180 36597
+all share-1,+1 conflict 1 majority 1718982 636665 1719009 447152 1949161 285246 1382112
+all share-1,+1 conflict 1 route 0 4074656 0 670784 3269632 0 0
+all share-1,+1 conflict 4 majority 1782647 509332 1782677 439071 1900423 295978 1433504
+all share-1,+1 conflict 4 route 823055 3030642 220959 588307 2541488 62496 106067
+all share-1,+1 conflict 16 majority 1782653 509332 1782671 437861 1899413 294974 1432288
+all share-1,+1 conflict 16 route 2209851 1589978 274827 549215 1326964 192024 78099
+all share-1,+1 conflict 64 majority 1846324 381999 1846333 428570 1849665 304702 1482464
+all share-1,+1 conflict 64 noise 3064651 456736 553269 422614 551979 234744 192845
+all share-1,+1 conflict 64 omit 2618472 812800 643384 361825 916023 159269 228831
+all share-1,+1 conflict 64 rotate 2196980 1163644 714032 394708 1307929 142726 345405
+all share-1,+1 conflict 64 route 3256753 390342 427561 470945 395432 270614 115783
+all share-1,+1 conflict 64 swap 35034 3989872 49750 657882 3241576 3700 33570
+all share-1,+1 split 1 majority 1655320 763998 1655338 454628 1997394 274012 1330112
+all share-1,+1 split 1 route 0 4074656 0 670784 3269632 0 0
+all share-1,+1 split 4 majority 1655305 763998 1655353 457653 1999919 276522 1333152
+all share-1,+1 split 4 route 0 4074656 0 670784 3269632 0 0
+all share-1,+1 split 16 majority 1782623 509332 1782701 443911 1904463 299994 1438368
+all share-1,+1 split 16 route 2987794 626982 459880 478434 639974 252860 162254
+all share-1,+1 split 64 majority 1909953 254666 1910037 427749 1806987 321458 1541152
+all share-1,+1 split 64 noise 3100483 384457 589716 425627 529040 246129 230797
+all share-1,+1 split 64 omit 2575499 643314 855843 336951 970812 166336 411667
+all share-1,+1 split 64 rotate 1623010 1827586 624060 439143 1814919 98368 322490
+all share-1,+1 split 64 route 3262161 406798 405697 491325 401884 283464 115289
+all share-1,+1 split 64 swap 881303 2665686 527667 507654 2489865 58788 321789
+all share-1,+1 uniform 1 majority 1400666 1273330 1400660 485742 2191336 230080 1123328
+all share-1,+1 uniform 1 route 105231 3956338 13087 664995 3177124 9144 3719
+all share-1,+1 uniform 4 majority 1718988 636665 1719003 445942 1948151 284242 1380896
+all share-1,+1 uniform 4 route 536676 3344774 193206 611375 2799789 43615 110579
+all share-1,+1 uniform 16 majority 1846339 381999 1846318 425545 1847140 302192 1479424
+all share-1,+1 uniform 16 route 2010835 1655407 408414 484412 1478026 143668 146481
+all share-1,+1 uniform 64 majority 1846339 381999 1846318 425545 1847140 302192 1479424
+all share-1,+1 uniform 64 noise 2442427 1026990 605239 408965 1081444 160273 249454
+all share-1,+1 uniform 64 omit 2680277 766610 627769 347140 843115 148436 198801
+all share-1,+1 uniform 64 rotate 1844920 1559120 670616 418719 1616364 113287 340186
+all share-1,+1 uniform 64 route 3133470 448424 492762 418366 477124 228762 128144
+all share-1,+1 uniform 64 swap 659125 2890598 524933 545190 2704770 55997 361073
+conflict at+1 - 0 named 185 0 9 133 7 125 6
+conflict at+1 - 0 vote 58 9 127 0 0 0 0
+conflict at+1 - 0 frequency 108 11 75 80 25 66 19
+conflict at+1 conflict 1 majority 1146 3880 1182 3326 1547 729 336
+conflict at+1 conflict 1 route 0 6208 0 4064 1856 0 0
+conflict at+1 conflict 4 majority 2104 1940 2164 2716 1292 1342 618
+conflict at+1 conflict 4 route 0 6208 0 4064 1856 0 0
+conflict at+1 conflict 16 majority 2310 1552 2346 2618 1253 1491 684
+conflict at+1 conflict 16 route 2035 4074 99 4130 1295 1375 66
+conflict at+1 conflict 64 majority 2804 582 2822 2338 1138 1825 835
+conflict at+1 conflict 64 noise 4745 1028 435 4056 541 3191 188
+conflict at+1 conflict 64 omit 5536 224 448 4064 384 3776 160
+conflict at+1 conflict 64 rotate 1911 1910 2387 2331 1142 1002 459
+conflict at+1 conflict 64 route 5538 395 275 4238 331 3743 179
+conflict at+1 conflict 64 swap 288 0 5920 96 1920 64 1664
+conflict at+1 split 1 majority 2064 2134 2010 2870 1364 1383 627
+conflict at+1 split 1 route 0 6208 0 4064 1856 0 0
+conflict at+1 split 4 majority 2400 1552 2256 2768 1328 1656 744
+conflict at+1 split 4 route 0 6208 0 4064 1856 0 0
+conflict at+1 split 16 majority 3070 194 2944 2340 1149 2084 941
+conflict at+1 split 16 route 2395 3661 152 4114 1199 1618 82
+conflict at+1 split 64 majority 2974 194 3040 2180 1069 1908 877
+conflict at+1 split 64 noise 4842 983 383 4098 512 3254 173
+conflict at+1 split 64 omit 5458 222 528 3989 386 3700 165
+conflict at+1 split 64 rotate 1117 2764 2327 2364 1410 517 473
+conflict at+1 split 64 route 5538 395 275 4238 331 3743 179
+conflict at+1 split 64 swap 666 1724 3818 1218 1477 89 774
+conflict at+1 uniform 1 majority 200 5820 188 3956 1812 138 62
+conflict at+1 uniform 1 route 0 6208 0 4064 1856 0 0
+conflict at+1 uniform 4 majority 200 5820 188 3956 1812 138 62
+conflict at+1 uniform 4 route 0 6208 0 4064 1856 0 0
+conflict at+1 uniform 16 majority 1076 4074 1058 3430 1594 715 325
+conflict at+1 uniform 16 route 179 5840 189 3922 1782 89 31
+conflict at+1 uniform 64 majority 2128 1940 2140 2756 1312 1386 634
+conflict at+1 uniform 64 noise 567 5245 396 3789 1665 332 77
+conflict at+1 uniform 64 omit 1225 4372 611 3646 1464 750 110
+conflict at+1 uniform 64 rotate 587 4820 801 3452 1607 275 126
+conflict at+1 uniform 64 route 903 4732 573 3658 1546 528 102
+conflict at+1 uniform 64 swap 523 4518 1167 3186 1608 198 212
+conflict share-1,+1 - 0 named 178 0 16 53 10 44 10
+conflict share-1,+1 - 0 vote 135 9 50 0 0 0 0
+conflict share-1,+1 - 0 frequency 77 11 106 22 83 16 69
+conflict share-1,+1 conflict 1 majority 2547 970 2691 1042 2691 675 1890
+conflict share-1,+1 conflict 1 route 0 6208 0 1600 4320 0 0
+conflict share-1,+1 conflict 4 majority 2636 776 2796 1021 2636 700 1965
+conflict share-1,+1 conflict 4 route 1286 4558 364 1490 3366 257 179
+conflict share-1,+1 conflict 16 majority 2668 776 2764 1023 2604 700 1935
+conflict share-1,+1 conflict 16 route 3738 2134 336 1663 1695 924 210
+conflict share-1,+1 conflict 64 majority 2789 582 2837 1004 2517 725 1980
+conflict share-1,+1 conflict 64 noise 5010 443 755 1448 657 1083 339
+conflict share-1,+1 conflict 64 omit 4058 1221 929 1184 1157 666 284
+conflict share-1,+1 conflict 64 rotate 3413 743 2052 942 1762 608 1147
+conflict share-1,+1 conflict 64 route 5468 198 542 1635 439 1308 298
+conflict share-1,+1 conflict 64 swap 526 14 5668 202 4276 194 3982
+conflict share-1,+1 split 1 majority 2474 1164 2570 1064 2730 650 1800
+conflict share-1,+1 split 1 route 0 6208 0 1600 4320 0 0
+conflict share-1,+1 split 4 majority 2394 1164 2650 1059 2810 650 1875
+conflict share-1,+1 split 4 route 0 6208 0 1600 4320 0 0
+conflict share-1,+1 split 16 majority 2508 776 2924 1013 2764 700 2085
+conflict share-1,+1 split 16 route 4991 622 595 1596 770 1185 335
+conflict share-1,+1 split 64 majority 2686 388 3134 971 2654 750 2235
+conflict share-1,+1 split 64 noise 5039 345 824 1447 646 1098 404
+conflict share-1,+1 split 64 omit 3889 1050 1269 1065 1257 603 511
+conflict share-1,+1 split 64 rotate 2500 1930 1778 975 2382 360 951
+conflict share-1,+1 split 64 route 5518 194 496 1693 445 1364 310
+conflict share-1,+1 split 64 swap 1293 2437 2478 830 3385 175 1525
+conflict share-1,+1 uniform 1 majority 2150 1940 2118 1150 2918 550 1470
+conflict share-1,+1 uniform 1 route 178 6014 16 1603 4195 44 10
+conflict share-1,+1 uniform 4 majority 2579 970 2659 1044 2659 675 1860
+conflict share-1,+1 uniform 4 route 850 5079 279 1524 3695 176 154
+conflict share-1,+1 uniform 16 majority 2869 582 2757 1009 2437 725 1905
+conflict share-1,+1 uniform 16 route 3162 2414 632 1408 1964 630 264
+conflict share-1,+1 uniform 64 majority 2869 582 2757 1009 2437 725 1905
+conflict share-1,+1 uniform 64 noise 3762 1478 968 1254 1436 666 410
+conflict share-1,+1 uniform 64 omit 4081 1181 946 1146 1092 622 261
+conflict share-1,+1 uniform 64 rotate 2697 2343 1168 1135 2190 394 530
+conflict share-1,+1 uniform 64 route 5126 408 674 1460 560 1096 264
+conflict share-1,+1 uniform 64 swap 1013 3845 1350 1213 3588 177 859
+opposed at+1 - 0 named 170 0 1 128 1 120 1
+opposed at+1 - 0 vote 43 8 120 0 0 0 0
+opposed at+1 - 0 frequency 96 10 65 77 19 64 14
+opposed at+1 conflict 1 majority 993 3420 1059 3132 1163 684 255
+opposed at+1 conflict 1 route 0 5472 0 3840 1376 0 0
+opposed at+1 conflict 4 majority 1826 1710 1936 2548 986 1260 468
+opposed at+1 conflict 4 route 0 5472 0 3840 1376 0 0
+opposed at+1 conflict 16 majority 2019 1368 2085 2460 953 1404 513
+opposed at+1 conflict 16 route 1870 3591 11 3928 914 1320 11
+opposed at+1 conflict 64 majority 2463 513 2496 2198 867 1722 622
+opposed at+1 conflict 64 noise 4348 903 221 3888 300 3060 57
+opposed at+1 conflict 64 omit 5056 160 256 3872 160 3584 32
+opposed at+1 conflict 64 rotate 1617 1691 2164 2192 882 951 344
+opposed at+1 conflict 64 route 5088 347 37 4073 120 3592 30
+opposed at+1 conflict 64 swap 32 0 5440 0 1600 0 1344
+opposed at+1 split 1 majority 1845 1881 1746 2718 1013 1314 456
+opposed at+1 split 1 route 0 5472 0 3840 1376 0 0
+opposed at+1 split 4 majority 2184 1368 1920 2640 968 1584 528
+opposed at+1 split 4 route 0 5472 0 3840 1376 0 0
+opposed at+1 split 16 majority 2766 171 2535 2230 844 1986 677
+opposed at+1 split 16 route 2197 3222 53 3913 836 1550 19
+opposed at+1 split 64 majority 2590 171 2711 2038 828 1794 661
+opposed at+1 split 64 noise 4437 859 176 3924 274 3118 43
+opposed at+1 split 64 omit 4975 160 337 3799 167 3510 40
+opposed at+1 split 64 rotate 895 2432 2145 2205 1097 479 373
+opposed at+1 split 64 route 5088 347 37 4073 120 3592 30
+opposed at+1 split 64 swap 423 1495 3554 1090 1195 64 626
+opposed at+1 uniform 1 majority 182 5130 160 3740 1342 132 44
+opposed at+1 uniform 1 route 0 5472 0 3840 1376 0 0
+opposed at+1 uniform 4 majority 182 5130 160 3740 1342 132 44
+opposed at+1 uniform 4 route 0 5472 0 3840 1376 0 0
+opposed at+1 uniform 16 majority 957 3591 924 3242 1185 678 238
+opposed at+1 uniform 16 route 150 5149 173 3706 1324 84 25
+opposed at+1 uniform 64 majority 1870 1710 1892 2596 990 1308 472
+opposed at+1 uniform 64 noise 491 4623 358 3577 1238 314 56
+opposed at+1 uniform 64 omit 1081 3848 543 3444 1076 708 74
+opposed at+1 uniform 64 rotate 484 4244 744 3250 1201 253 98
+opposed at+1 uniform 64 route 789 4170 513 3456 1144 500 72
+opposed at+1 uniform 64 swap 408 3983 1081 2999 1218 181 171
+opposed share-1,+1 - 0 named 170 0 1 50 0 42 0
+opposed share-1,+1 - 0 vote 120 8 43 0 0 0 0
+opposed share-1,+1 - 0 frequency 65 10 96 19 77 14 64
+opposed share-1,+1 conflict 1 majority 2259 855 2358 908 2382 585 1674
+opposed share-1,+1 conflict 1 route 0 5472 0 1376 3840 0 0
+opposed share-1,+1 conflict 4 majority 2339 684 2449 891 2332 607 1740
+opposed share-1,+1 conflict 4 route 1184 4018 270 1297 2958 235 124
+opposed share-1,+1 conflict 16 majority 2361 684 2427 889 2308 605 1716
+opposed share-1,+1 conflict 16 route 3570 1881 21 1523 1320 882 0
+opposed share-1,+1 conflict 64 majority 2463 513 2496 870 2234 625 1758
+opposed share-1,+1 conflict 64 noise 4714 389 369 1344 385 1025 103
+opposed share-1,+1 conflict 64 omit 3758 1068 646 1080 915 630 147
+opposed share-1,+1 conflict 64 rotate 3024 661 1787 818 1562 527 1010
+opposed share-1,+1 conflict 64 route 5206 175 91 1537 130 1248 4
+opposed share-1,+1 conflict 64 swap 46 10 5416 40 4082 32 3824
+opposed share-1,+1 split 1 majority 2190 1026 2256 924 2420 562 1596
+opposed share-1,+1 split 1 route 0 5472 0 1376 3840 0 0
+opposed share-1,+1 split 4 majority 2135 1026 2311 929 2480 567 1656
+opposed share-1,+1 split 4 route 0 5472 0 1376 3840 0 0
+opposed share-1,+1 split 16 majority 2251 684 2537 899 2428 615 1836
+opposed share-1,+1 split 16 route 4734 548 190 1483 457 1124 70
+opposed share-1,+1 split 64 majority 2411 342 2719 865 2328 659 1968
+opposed share-1,+1 split 64 noise 4737 302 433 1339 375 1036 160
+opposed share-1,+1 split 64 omit 3514 919 1039 930 1059 538 398
+opposed share-1,+1 split 64 rotate 2194 1689 1589 826 2136 306 855
+opposed share-1,+1 split 64 route 5270 171 31 1593 120 1302 0
+opposed share-1,+1 split 64 swap 999 2150 2323 675 3108 95 1450
+opposed share-1,+1 uniform 1 majority 1892 1710 1870 990 2596 472 1308
+opposed share-1,+1 uniform 1 route 170 5301 1 1383 3720 42 0
+opposed share-1,+1 uniform 4 majority 2281 855 2336 906 2358 583 1650
+opposed share-1,+1 uniform 4 route 788 4478 206 1326 3261 166 113
+opposed share-1,+1 uniform 16 majority 2518 513 2441 865 2174 620 1698
+opposed share-1,+1 uniform 16 route 2955 2123 394 1265 1634 593 127
+opposed share-1,+1 uniform 64 majority 2518 513 2441 865 2174 620 1698
+opposed share-1,+1 uniform 64 noise 3471 1296 705 1124 1178 621 265
+opposed share-1,+1 uniform 64 omit 3784 1022 666 1044 856 594 128
+opposed share-1,+1 uniform 64 rotate 2435 2053 984 989 1918 357 441
+opposed share-1,+1 uniform 64 route 4840 358 274 1366 286 1046 24
+opposed share-1,+1 uniform 64 swap 852 3397 1223 1040 3228 149 796
+exact B mask [('both', 331), ('matchedOnly', 56), ('matchedStrict', 25388), ('neither', 68), ('sharedCards', 525), ('splitOnly', 57), ('splitStrict', 25133)]
