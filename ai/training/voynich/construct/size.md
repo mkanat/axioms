@@ -14,6 +14,10 @@ side carry more evidence of which word goes first in Voynich. Yet once the
 spaces are erased, the Voynich vocabulary offers enormously more ways to put
 them back.
 
+A [direct test of local rules](english/constraints.md) found that the system can
+recover the English `a/an` distinction at this size. It struggles to determine
+which noun controls a verb.
+
 ## What was held equal?
 
 We used five nonoverlapping sets of 100 documents each from Brown. Each sample

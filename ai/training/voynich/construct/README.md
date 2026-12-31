@@ -5,6 +5,7 @@
 [Recovering word divisions](spaces.md) ·
 [Word order and changes of form](order.md) ·
 [What the same methods recover from English](size.md) ·
+[Which rules transfer to new words](english/constraints.md) ·
 [Uncertain spaces and possible mistakes](uncertainty.md)
 
 **We can learn how to assemble some new spellings, and use them to divide

@@ -7,6 +7,9 @@ Every success supplied just one word. At the level of individual signs, with or
 without spaces, there were no exact endings in either text. Poor continuation
 alone tells us little about whether the manuscript records language.
 
+The [rule discovery test](constraints.md) asks a different question. Can the
+system discover a choice like `a/an` and apply it to words it has never seen?
+
 ## Matching the texts
 
 We pooled the three prepared [Brown corpus](../../../corpus/README.md)
