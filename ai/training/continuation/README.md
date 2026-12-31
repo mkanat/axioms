@@ -2,8 +2,9 @@
 
 With **nothing to the right visible**, a predicted End can guarantee that a
 sentence finishes. Requiring the last two Masses and End to agree in one row
-greatly reduced repetition. But under that rule even a perfect chooser could
-reconstruct only **6 of 9,133 new held-out endings** containing words.
+greatly reduced repetition. Under that rule even a perfect chooser could
+reconstruct only **6 of 9,133 new endings** containing an alphabetic token on
+the prefixes it could answer. Including abstentions gives **6 of 9,411**.
 
 This applies [alignment by Mass](../../symbols.md#alignment-by-mass),
 [Collections](../../symbols.md#alignment-of-collections) and
@@ -151,13 +152,36 @@ counts entire endings that still have a possible path.
 
 | Cumulative requirements                                             | Brown | Books |
 | ------------------------------------------------------------------- | ----: | ----: |
-| New ending containing an alphabetic token                           | 4,823 | 4,310 |
+| New ending containing an alphabetic token                           | 5,010 | 4,401 |
+| Last visible Mass observed (answered prefixes)                      | 4,823 | 4,310 |
 | All its Masses observed                                             | 2,884 | 2,954 |
 | All adjacent steps observed, from the last visible Mass through End |   182 |   509 |
 | Every Mass on this path observed at the required offset from End    |   155 |   447 |
 | First step and distance together in one row (Separate)              |   106 |   313 |
 | Each step and its remaining distance together (Shared)              |    21 |    95 |
 | Also the preceding Mass in each step's row (Pair)                   |     0 |     6 |
+
+The [evaluator](run.py) skips unanswerable prefixes before testing paths. The
+first row restores the 187 Brown and 91 Books cases where the fifth Mass was
+unseen. Recount both rows directly from the splits with the same definition of a
+[new ending](matrix.py).
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from ai.training.continuation.matrix import Matrix
+from ai.training.continuation.run import _read
+
+for name in ("brown", "books"):
+    path = Path("tmp/symbols") / name
+    m = Matrix(_read(path / "train.txt"))
+    rows = [r for r in _read(path / "test.txt")
+            if len(r) >= 5 and any(w.isalpha() for w in r[5:])
+            and not m.seen_ending(r[5:])]
+    print(name, len(rows), sum(r[4] in m.positions for r in rows))
+    del m
+PY
+```
 
 The biggest loss after vocabulary came from requiring exact neighbors. Even the
 first step to a hidden Mass can fail if the visible and hidden Masses have never
@@ -175,12 +199,15 @@ those rows predict the most frequent Mass at −1 from End, then take the shorte
 observed distance to End with that final Mass. Retrieve the most common entire
 ending from those witnesses.
 
-**Mobile** first compares the Mass just before that Collection in the prefix and
-in each witness. For each Mass take its set of observed (signed offset,
-neighbor) cells at −1 and +1, including Start and End. Rank agreement by the
-size of the intersection divided by the size of the union. Keep the strongest
-witnesses and compare the next earlier position, repeating to the beginning.
-Missing positions give zero agreement. Resolve ties by Brief.
+**Mobile** keeps Brief's choice of final Mass and shortest distance to End.
+Among those witnesses compare the Mass just before the aligned Collection with
+the Mass at the corresponding position in the prefix. For each Mass take its set
+of observed (signed offset, neighbor) cells at −1 and +1, including Start and
+End. Rank agreement by the size of the intersection divided by the size of the
+union. Keep the strongest witnesses and compare the next earlier position,
+repeating to the beginning. Missing positions give zero agreement. Take the most
+common entire ending among the remaining witnesses, breaking ties
+lexicographically.
 
 Brown training contains no `jumped over`. Of 287 occurrences of `over the`, 271
 come in rows ending in a period. The shortest such endings have two tokens.

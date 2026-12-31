@@ -149,6 +149,28 @@ i was too frightened to go.” Changing `bus` to `boat` gave “other end of the
 shore in safety.” These judgments allow awkward phrasing. The ability to carry a
 clue is much stronger than the evidence for good writing.
 
+### Two openings with errors
+
+Two of the one-word changes left the wrong article in the opening, `a oven` and
+`A owl` on lines 40 and 47 of [pairs.tsv](pairs.tsv). That can cost a writer
+credit for a sentence it cannot repair. We kept every original trial above. As a
+check we dropped both pairs from scoring, keeping the original outputs,
+displaced origins and reader decisions.
+
+| Rule      | Matched /48 | Reversed | Uncertain | Same | Formed /96 | Coherent /96 | Matched and both coherent /48 |
+| --------- | ----------: | -------: | --------: | ---: | ---------: | -----------: | ----------------------------: |
+| repeated  |          15 |        3 |         5 |   25 |         63 |            9 |                             0 |
+| early     |          31 |        5 |         6 |    6 |         73 |            9 |                             1 |
+| displaced |          11 |       13 |        15 |    9 |          — |            — |                             — |
+
+To check the difference after running [contrast.py](contrast.py), look up
+zero-based pair numbers 39 and 46 in `tmp/symbols/completion/contrast/key.tsv`.
+Compare column four's ID with [assign.tsv](assign.tsv) and column five's
+expected assignment. Both removed pairs matched under `early`, both were
+uncertain under `displaced`, and `repeated` had one uncertain and one identical
+pair. The last two columns give the [individual grade IDs](single.tsv). Each
+graded rule lost one formed sentence and no coherent ones.
+
 ## Reproduce
 
 Run from the repository root after building the PG-19 position index.

@@ -177,15 +177,49 @@ across scales was the value of including relationships displaced by insertion.
 With Brown counts that helped pairwise placement in 49 of 52 documents. Exact
 placement remained difficult.
 
+## Does the gain survive a check on length?
+
+Long paragraphs can share more symbols simply because they have more room. In an
+exploratory [recalculation](length.py) after seeing both tests, keep the
+original WikiText distance counts on **both** sources. Vary only the number
+assigned to each pair of paragraphs or sentences. For sets of distinct Masses
+$A,B$, compare $|A \cap B|$ with $|A \cap B|/(|A|+|B|)$. The latter gives less
+weight to a match between two large sets. Both measures use the actual shared
+words and punctuation.
+
+The next three controls use just sizes. Give every pair the length of its
+shorter row, the smaller of its two distinct Mass counts, or the product of
+those counts. The last control repeats the original redistribution of tokens
+within each document and counts shared Masses. Every cell shows **gains only →
+gains less losses**, in percent, on the same 1,955 WikiText and 5,671 Brown
+trials.
+
+| Evidence                                 | WikiText exact | WikiText pairwise | Brown exact | Brown pairwise |
+| ---------------------------------------- | -------------: | ----------------: | ----------: | -------------: |
+| Shared Masses                            |  10.27 → 16.69 |     69.42 → 82.66 | 3.70 → 5.62 |  66.41 → 71.74 |
+| Shared Masses divided by total set sizes |  12.71 → 16.75 |     75.75 → 82.86 | 4.41 → 5.81 |  68.48 → 71.65 |
+| Shorter row                              |    3.49 → 4.53 |     52.92 → 62.59 | 1.05 → 0.93 |  50.20 → 51.65 |
+| Smaller distinct count                   |    3.59 → 4.79 |     52.93 → 62.76 | 1.07 → 0.91 |  50.27 → 51.99 |
+| Product of distinct counts               |    3.12 → 4.43 |     50.14 → 62.06 | 0.92 → 1.06 |  49.87 → 51.96 |
+| Redistributed tokens                     |    3.48 → 3.93 |     50.76 → 61.15 | 0.76 → 0.91 |  49.80 → 50.75 |
+
+Length alone carries information about paragraph placement. Adjusting for set
+sizes narrowed the advantage of charging losses on both sources. With this
+adjustment, charging losses improved exact credit on 250 WikiText trials and
+hurt on 164, with a net gain in 37 of 58 articles. In Brown it helped on 241
+trials, hurt on 169 and gained in 31 of 52 documents. These comparisons reuse
+the original texts.
+
 ## Reproduce
 
 Run both [corpus preparation commands](../corpus/README.md), then run from the
 repository root with Python 3.12 or newer.
 
 ```sh
-python3 -m unittest ai.training.hierarchy.test_run
+python3 -m unittest ai.training.hierarchy.test_run ai.training.hierarchy.test_length
 python3 -m ai.training.hierarchy.run dev --transfer
 python3 -m ai.training.hierarchy.run test --transfer
+python3 -m ai.training.hierarchy.length --verify
 ```
 
 Omit `--transfer` to use only WikiText. The [script](run.py) reads training
@@ -193,3 +227,7 @@ articles one at a time and recomputes the counts on every run. In the output,
 `gains` counts new support, `breaks` prefers the smallest loss, and `net`
 subtracts the losses from the gains. The Brown section labels its own sentence
 counts `token`.
+
+The length check computes gains from exact distances independently and keeps
+ties exact by using a common denominator per document. Omit `--verify` to use
+the five published training counts without rescanning WikiText training.
