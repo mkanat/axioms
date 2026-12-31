@@ -15,6 +15,10 @@ corresponding [2023 and 2026 source rows](../../corpus/revisions/README.md) are
 versions and mark the changed spans. Source text is available under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
+The [reserved comparisons](test.md) cover exact rewriting, references, blind
+substitutions and borrowing a partner's positions. The [archive](STATUS.md)
+includes all five sets of returned judgments.
+
 ## From Mass to a possible Meaning
 
 [Similarity from Symbols](../../../symbols.md#a-recursive-process-for-learning)

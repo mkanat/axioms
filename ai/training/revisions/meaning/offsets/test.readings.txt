@@ -1,0 +1,416 @@
+group joint  comparisons 128
+judgment both proposal_only positions_only neither proposal positions
+same 0 7 5 116 7 5
+related 11 18 14 85 29 25
+fluent 78 18 18 14 96 96
+different 39 26 31 32 65 70
+failure 13 15 15 85 28 28
+unclear 0 0 0 128 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 121 7 1 0 0 0 0 21 1 0 0 0 1 65 2 0 0 0 2 28 0 0 0 0 0 0
+positions 122 5 0 0 0 0 1 19 0 0 0 0 1 70 2 0 0 1 1 28 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 127 8 7 7
+positions 127 5 6 5
+omit_packet remaining proposal_only positions_only net
+0-0 118 6 5 1
+0-1 114 6 4 2
+0-10 117 7 4 3
+0-11 115 6 5 1
+0-2 118 7 5 2
+0-3 119 7 5 2
+0-4 118 7 3 4
+0-5 121 7 5 2
+0-6 118 6 5 1
+0-7 111 5 5 0
+0-8 121 6 5 1
+0-9 118 7 4 3
+1-0 117 6 3 3
+1-1 115 6 4 2
+1-10 115 6 4 2
+1-11 118 7 5 2
+1-2 114 7 5 2
+1-3 119 7 5 2
+1-4 115 7 4 3
+1-5 119 6 5 1
+1-6 121 6 5 1
+1-7 119 6 5 1
+1-8 115 6 5 1
+1-9 121 7 5 2
+group joint_collection  comparisons 2
+judgment both proposal_only positions_only neither proposal positions
+same 0 0 0 2 0 0
+related 0 0 0 2 0 0
+fluent 2 0 0 0 2 2
+different 1 1 0 0 2 1
+failure 0 0 0 2 0 0
+unclear 0 0 0 2 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 2 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+positions 1 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 2 0 0 0
+positions 2 0 0 0
+omit_packet remaining proposal_only positions_only net
+0-3 1 0 0 0
+0-7 1 0 0 0
+1-11 1 0 0 0
+1-6 1 0 0 0
+group joint_full  comparisons 126
+judgment both proposal_only positions_only neither proposal positions
+same 0 7 4 115 7 4
+related 10 18 13 85 28 23
+fluent 77 18 17 14 95 94
+different 39 26 31 30 65 70
+failure 13 14 15 84 27 28
+unclear 0 0 0 126 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 119 7 1 0 0 0 0 20 1 0 0 0 1 65 2 0 0 0 2 27 0 0 0 0 0 0
+positions 120 4 0 0 0 0 1 18 0 0 0 0 1 70 2 0 0 1 1 28 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 125 8 7 7
+positions 125 4 5 4
+omit_packet remaining proposal_only positions_only net
+0-0 116 6 4 2
+0-1 112 6 3 3
+0-10 115 7 3 4
+0-11 113 6 4 2
+0-2 116 7 4 3
+0-3 117 7 4 3
+0-4 117 7 3 4
+0-5 119 7 4 3
+0-6 117 6 4 2
+0-7 109 5 4 1
+0-8 119 6 4 2
+0-9 116 7 3 4
+1-0 116 6 3 3
+1-1 113 6 3 3
+1-10 113 6 3 3
+1-11 116 7 4 3
+1-2 112 7 4 3
+1-3 117 7 4 3
+1-4 113 7 3 4
+1-5 117 6 4 2
+1-6 119 6 4 2
+1-7 118 6 4 2
+1-8 113 6 4 2
+1-9 119 7 4 3
+group joint_matched  comparisons 128
+judgment both proposal_only positions_only neither proposal positions
+same 0 7 5 116 7 5
+related 11 18 14 85 29 25
+fluent 78 18 18 14 96 96
+different 39 26 31 32 65 70
+failure 13 15 15 85 28 28
+unclear 0 0 0 128 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 121 7 1 0 0 0 0 21 1 0 0 0 1 65 2 0 0 0 2 28 0 0 0 0 0 0
+positions 122 5 0 0 0 0 1 19 0 0 0 0 1 70 2 0 0 1 1 28 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 127 8 7 7
+positions 127 5 6 5
+omit_packet remaining proposal_only positions_only net
+0-0 118 6 5 1
+0-1 114 6 4 2
+0-10 117 7 4 3
+0-11 115 6 5 1
+0-2 118 7 5 2
+0-3 119 7 5 2
+0-4 118 7 3 4
+0-5 121 7 5 2
+0-6 118 6 5 1
+0-7 111 5 5 0
+0-8 121 6 5 1
+0-9 118 7 4 3
+1-0 117 6 3 3
+1-1 115 6 4 2
+1-10 115 6 4 2
+1-11 118 7 5 2
+1-2 114 7 5 2
+1-3 119 7 5 2
+1-4 115 7 4 3
+1-5 119 6 5 1
+1-6 121 6 5 1
+1-7 119 6 5 1
+1-8 115 6 5 1
+1-9 121 7 5 2
+group other  comparisons 75
+judgment both proposal_only positions_only neither proposal positions
+same 1 2 3 69 3 4
+related 5 9 7 54 14 12
+fluent 38 9 10 18 47 48
+different 21 12 14 28 33 35
+failure 17 9 7 42 26 24
+unclear 0 0 0 75 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 73 3 0 0 0 0 0 11 0 0 0 0 0 33 2 0 0 0 0 26 0 0 0 0 0 0
+positions 70 4 1 0 0 0 0 7 1 0 0 0 0 35 2 0 0 0 1 24 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 75 3 3 3
+positions 74 5 4 4
+omit_packet remaining proposal_only positions_only net
+0-0 73 2 2 0
+0-1 68 1 3 -2
+0-10 69 2 3 -1
+0-11 70 2 2 0
+0-2 69 2 3 -1
+0-3 67 2 3 -1
+0-4 71 2 3 -1
+0-5 67 2 2 0
+0-6 68 1 3 -2
+0-7 69 2 3 -1
+0-8 66 2 3 -1
+0-9 68 2 3 -1
+1-0 69 2 3 -1
+1-1 69 2 3 -1
+1-10 71 2 3 -1
+1-11 71 2 3 -1
+1-2 70 2 2 0
+1-3 70 2 2 0
+1-4 68 1 3 -2
+1-5 68 2 3 -1
+1-6 66 2 3 -1
+1-7 67 2 3 -1
+1-8 72 2 3 -1
+1-9 64 1 2 -1
+group other_collection  comparisons 4
+judgment both proposal_only positions_only neither proposal positions
+same 0 0 0 4 0 0
+related 0 2 0 2 2 0
+fluent 4 0 0 0 4 4
+different 2 0 1 1 2 3
+failure 0 0 0 4 0 0
+unclear 0 0 0 4 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 4 0 0 0 0 0 0 2 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+positions 3 0 0 0 0 0 0 0 1 0 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 4 0 0 0
+positions 4 0 0 0
+omit_packet remaining proposal_only positions_only net
+0-11 3 0 0 0
+0-4 3 0 0 0
+0-5 3 0 0 0
+0-7 3 0 0 0
+1-1 3 0 0 0
+1-5 2 0 0 0
+1-6 3 0 0 0
+group other_full  comparisons 74
+judgment both proposal_only positions_only neither proposal positions
+same 1 2 3 68 3 4
+related 5 8 7 54 13 12
+fluent 37 9 10 18 46 47
+different 21 12 13 28 33 34
+failure 17 9 7 41 26 24
+unclear 0 0 0 74 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 72 3 0 0 0 0 0 10 0 0 0 0 0 33 2 0 0 0 0 26 0 0 0 0 0 0
+positions 69 4 1 0 0 0 0 7 1 0 0 0 0 34 2 0 0 0 1 24 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 74 3 3 3
+positions 73 5 4 4
+omit_packet remaining proposal_only positions_only net
+0-0 72 2 2 0
+0-1 67 1 3 -2
+0-10 68 2 3 -1
+0-11 69 2 2 0
+0-2 68 2 3 -1
+0-3 66 2 3 -1
+0-4 71 2 3 -1
+0-5 66 2 2 0
+0-6 67 1 3 -2
+0-7 68 2 3 -1
+0-8 65 2 3 -1
+0-9 67 2 3 -1
+1-0 68 2 3 -1
+1-1 68 2 3 -1
+1-10 70 2 3 -1
+1-11 70 2 3 -1
+1-2 69 2 2 0
+1-3 69 2 2 0
+1-4 67 1 3 -2
+1-5 67 2 3 -1
+1-6 66 2 3 -1
+1-7 66 2 3 -1
+1-8 71 2 3 -1
+1-9 63 1 2 -1
+group other_matched  comparisons 75
+judgment both proposal_only positions_only neither proposal positions
+same 1 2 3 69 3 4
+related 5 9 7 54 14 12
+fluent 38 9 10 18 47 48
+different 21 12 14 28 33 35
+failure 17 9 7 42 26 24
+unclear 0 0 0 75 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 73 3 0 0 0 0 0 11 0 0 0 0 0 33 2 0 0 0 0 26 0 0 0 0 0 0
+positions 70 4 1 0 0 0 0 7 1 0 0 0 0 35 2 0 0 0 1 24 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 75 3 3 3
+positions 74 5 4 4
+omit_packet remaining proposal_only positions_only net
+0-0 73 2 2 0
+0-1 68 1 3 -2
+0-10 69 2 3 -1
+0-11 70 2 2 0
+0-2 69 2 3 -1
+0-3 67 2 3 -1
+0-4 71 2 3 -1
+0-5 67 2 2 0
+0-6 68 1 3 -2
+0-7 69 2 3 -1
+0-8 66 2 3 -1
+0-9 68 2 3 -1
+1-0 69 2 3 -1
+1-1 69 2 3 -1
+1-10 71 2 3 -1
+1-11 71 2 3 -1
+1-2 70 2 2 0
+1-3 70 2 2 0
+1-4 68 1 3 -2
+1-5 68 2 3 -1
+1-6 66 2 3 -1
+1-7 67 2 3 -1
+1-8 72 2 3 -1
+1-9 64 1 2 -1
+group position  comparisons 128
+judgment both proposal_only positions_only neither proposal positions
+same 0 3 6 119 3 6
+related 7 8 15 98 15 22
+fluent 69 13 21 25 82 90
+different 43 22 24 39 65 67
+failure 19 23 11 75 42 30
+unclear 1 0 0 127 1 1
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 123 3 0 0 0 0 0 12 1 0 0 0 1 65 1 0 0 0 2 42 0 0 0 0 0 1
+positions 119 6 1 0 0 0 0 15 1 0 0 0 0 67 4 0 0 2 1 30 0 0 0 0 0 1
+method binary_agree first_E second_E both_E
+proposal 128 3 3 3
+positions 127 7 6 6
+omit_packet remaining proposal_only positions_only net
+0-0 112 3 5 -2
+0-1 121 3 5 -2
+0-10 117 2 6 -4
+0-11 123 3 5 -2
+0-2 116 3 6 -3
+0-3 117 1 5 -4
+0-4 114 3 6 -3
+0-5 115 3 6 -3
+0-6 117 3 6 -3
+0-7 123 3 6 -3
+0-8 116 3 6 -3
+0-9 117 3 4 -1
+1-0 117 3 6 -3
+1-1 119 3 6 -3
+1-10 117 3 5 -2
+1-11 119 3 6 -3
+1-2 119 3 4 -1
+1-3 114 1 4 -3
+1-4 120 3 6 -3
+1-5 116 2 6 -4
+1-6 116 3 6 -3
+1-7 117 3 5 -2
+1-8 116 3 6 -3
+1-9 118 3 6 -3
+group position_collection  comparisons 6
+judgment both proposal_only positions_only neither proposal positions
+same 0 1 1 4 1 1
+related 0 1 1 4 1 1
+fluent 1 3 1 1 4 2
+different 1 2 0 3 3 1
+failure 0 2 2 2 2 2
+unclear 0 0 0 6 0 0
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 6 1 0 0 0 0 0 0 0 0 0 0 0 3 0 0 0 0 0 2 0 0 0 0 0 0
+positions 4 1 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 1 0 2 0 0 0 0 0 0
+method binary_agree first_E second_E both_E
+proposal 6 1 1 1
+positions 6 1 1 1
+omit_packet remaining proposal_only positions_only net
+0-10 5 1 1 0
+0-3 4 0 1 -1
+0-4 5 1 1 0
+0-7 5 1 1 0
+0-9 5 1 0 1
+1-0 5 1 1 0
+1-11 5 1 1 0
+1-2 5 1 1 0
+1-3 3 0 0 0
+group position_full  comparisons 125
+judgment both proposal_only positions_only neither proposal positions
+same 0 3 6 116 3 6
+related 7 8 15 95 15 22
+fluent 69 11 21 24 80 90
+different 43 20 24 38 63 67
+failure 19 22 10 74 41 29
+unclear 1 0 0 124 1 1
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 120 3 0 0 0 0 0 12 1 0 0 0 1 63 1 0 0 0 2 41 0 0 0 0 0 1
+positions 118 6 1 0 0 0 0 15 1 0 0 0 0 67 3 0 0 1 1 29 0 0 0 0 0 1
+method binary_agree first_E second_E both_E
+proposal 125 3 3 3
+positions 124 7 6 6
+omit_packet remaining proposal_only positions_only net
+0-0 109 3 5 -2
+0-1 118 3 5 -2
+0-10 115 2 6 -4
+0-11 120 3 5 -2
+0-2 113 3 6 -3
+0-3 115 1 5 -4
+0-4 111 3 6 -3
+0-5 112 3 6 -3
+0-6 114 3 6 -3
+0-7 121 3 6 -3
+0-8 113 3 6 -3
+0-9 114 3 4 -1
+1-0 115 3 6 -3
+1-1 116 3 6 -3
+1-10 114 3 5 -2
+1-11 117 3 6 -3
+1-2 117 3 4 -1
+1-3 111 1 4 -3
+1-4 117 3 6 -3
+1-5 113 2 6 -4
+1-6 113 3 6 -3
+1-7 114 3 5 -2
+1-8 113 3 6 -3
+1-9 115 3 6 -3
+group position_matched  comparisons 128
+judgment both proposal_only positions_only neither proposal positions
+same 0 3 6 119 3 6
+related 7 8 15 98 15 22
+fluent 69 13 21 25 82 90
+different 43 22 24 39 65 67
+failure 19 23 11 75 42 30
+unclear 1 0 0 127 1 1
+method agree EE EN ED EF EU NE NN ND NF NU DE DN DD DF DU FE FN FD FF FU UE UN UD UF UU
+proposal 123 3 0 0 0 0 0 12 1 0 0 0 1 65 1 0 0 0 2 42 0 0 0 0 0 1
+positions 119 6 1 0 0 0 0 15 1 0 0 0 0 67 4 0 0 2 1 30 0 0 0 0 0 1
+method binary_agree first_E second_E both_E
+proposal 128 3 3 3
+positions 127 7 6 6
+omit_packet remaining proposal_only positions_only net
+0-0 112 3 5 -2
+0-1 121 3 5 -2
+0-10 117 2 6 -4
+0-11 123 3 5 -2
+0-2 116 3 6 -3
+0-3 117 1 5 -4
+0-4 114 3 6 -3
+0-5 115 3 6 -3
+0-6 117 3 6 -3
+0-7 123 3 6 -3
+0-8 116 3 6 -3
+0-9 117 3 4 -1
+1-0 117 3 6 -3
+1-1 119 3 6 -3
+1-10 117 3 5 -2
+1-11 119 3 6 -3
+1-2 119 3 4 -1
+1-3 114 1 4 -3
+1-4 120 3 6 -3
+1-5 116 2 6 -4
+1-6 116 3 6 -3
+1-7 117 3 5 -2
+1-8 116 3 6 -3
+1-9 118 3 6 -3
