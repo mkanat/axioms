@@ -1,0 +1,5 @@
+panel	held	train	steps	rank	size	parents	ties	internal	route
+s1	f32r.5,+P0	f37v.23,+P0	2	16458	41982	1	31676	0	yto chol daiin -> qotchy chol daiin -> qotchy qokchy daiin
+s2	f15v.12,+P0	f35v.17,+P0	3	185564	384999	2	128285	0	daiin dain chkaly choly -> daiin dain chol choly -> daiin cthor chol choly -> daiin cthor chol chor
+j1	f32r.5,+P0	f37v.23,+P0	2	8487	23242	1	17351	0	yto chol daiin -> qotchy chol daiin -> qotchy qokchy daiin
+j2	f15v.12,+P0	f35v.17,+P0	3	61149	127655	2	36919	0	daiin dain chkaly choly -> daiin dain chol choly -> daiin cthor chol choly -> daiin cthor chol chor

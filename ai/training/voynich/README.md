@@ -1,6 +1,8 @@
 # Reproduction by position in the Voynich manuscript
 
-[Testing positional rules on unseen folios](grammar.md)
+[Testing positional rules on unseen folios](grammar.md) ·
+[A surface grammar of the transcription](construct/README.md) ·
+[English controls of the same size](construct/size.md)
 
 **Four EVA character positions or two whole-word positions** uniquely determine
 the 5,385 nonempty text units in the

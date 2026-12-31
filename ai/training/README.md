@@ -3,6 +3,7 @@
 [All-to-all relationships and recursive matrices](allpairs/README.md) ·
 [Full guide and experiment index](guide.md) ·
 [English corpora](corpus/README.md) · [Voynich manuscript](voynich/README.md) ·
+[Constructing Voynich words and lines](voynich/construct/README.md) ·
 [The paper](../symbols.md) · [Open questions](#open-questions) ·
 [What was saved and what remains](checkpoint.md) ·
 [Try a prompt](prose/live/README.md)
@@ -13,6 +14,14 @@ move participants while preserving a statement and sometimes write a new ending
 that carries the right name. **Several quite different Meanings can occupy
 exactly the same positions.** This becomes the central difficulty when the
 writer has to decide for itself what to say next.
+
+We also tried the systems on the
+[Voynich transcription](voynich/construct/README.md). They proposed 537 new
+spellings later confirmed on withheld folios in 5,000 attempts. Given the signs
+of a line in order, the program sometimes recovered all its spaces even when it
+needed several new spellings. The
+[same tests on equal amounts of English](voynich/construct/size.md) help explain
+why whole-line completion remains difficult on both texts.
 
 ## What do the matrices determine?
 
