@@ -1,0 +1,134 @@
+# Selecting literal continuations on development
+
+We chose [two rules](selected.hpp) from the [32 declared controls](controls.md)
+using **all** the development cuts in the [prose comparison](README.md). The
+separate clear panel excludes whole-paragraph matches and passages with a shared
+run of at least 32 tokens. The two choices are also first there. The development
+results measure the data used to select them.
+
+## What the alignments allow
+
+Of 34,488,176 openings, One found a continuation on 34,403,518 and Three on
+34,331,251. The longest alignments spanned 1,372 and 314 written positions,
+respectively. With the overlap screen, both maxima fell to 31. One reached at
+least three matching positions on 27,801,106 turns, of which 25,518,415 survived
+the screen.
+
+One had just one possible training site on 7,924,639 turns. Among the 26,478,879
+turns with several sites, the type of question made a substantial difference.
+
+| Evidence at that ending               |  Next Mass | Complete reply |
+| ------------------------------------- | ---------: | -------------: |
+| All sites agreed                      |  2,710,254 |        707,521 |
+| One reply led, with some disagreement | 18,048,711 |     12,368,581 |
+| Several replies tied for the lead     |  5,719,914 |     13,402,777 |
+
+The first position tied on 21.60% of these turns. The complete continuation tied
+on 50.62%. Looking at just one position joins rows that diverge later. The
+choice of ballot changed the first Mass on 10,710,834 turns and at least one
+position of the reply on 13,552,059.
+
+## Which controls led?
+
+For **next**, use Short Column. When the ending that reaches three articles is
+exactly one position shorter and One's leading first Mass has only one vote, use
+the three-article ending. Otherwise use One. This is `extra_short_col`. Its
+nearest rival, `distinct_col`, made 11,139 fewer hits.
+
+For **six**, use Short Whole at One's longest matching ending, `short_one`. Its
+lead over `majority_priority` was 888 hits out of 31,573,483 eligible turns.
+Several alternatives made almost the same number of exact matches. The small
+separation matters when interpreting this ranking.
+
+| Decision               |  All turns |    Correct | Clear turns |   Correct |
+| ---------------------- | ---------: | ---------: | ----------: | --------: |
+| Next, Three Column     | 34,488,176 | 10,252,408 |  32,016,615 | 9,001,001 |
+| Next, One Column       | 34,488,176 | 10,950,083 |  32,016,615 | 9,085,166 |
+| Next, Short One Column | 34,488,176 | 11,260,613 |  32,016,615 | 9,388,946 |
+| Next, selected         | 34,488,176 | 11,477,984 |  32,016,615 | 9,615,946 |
+| Six, Three Whole       | 31,573,483 |    957,482 |  29,320,240 |   382,240 |
+| Six, One Whole         | 31,573,483 |  1,889,376 |  29,320,240 |   616,610 |
+| Six, selected          | 31,573,483 |  1,908,914 |  29,320,240 |   632,965 |
+
+The next-position selection gained 1,010,460 and lost 482,559 against ordinary
+One Column. On the clear subset it gained 986,352 and lost 455,572. The
+six-position selection gained 32,732 and lost 13,194 against ordinary One Whole.
+On the clear subset it gained 25,641 and lost 9,286.
+
+The same width change can matter differently for the two questions. On clear
+openings where One gained exactly one more written position than Three, its
+Column gained 414,867 and lost 657,721 next positions. Its Whole gained 38,225
+and lost 15,525 sixes. On a gain of two positions, Column gained 183,949 and
+lost 166,720 next positions.
+
+The count at Three also matters. On the same clear one-position gap, a unique
+leader with less than half the votes at Three gave two different results. Moving
+to One gained 279,337 and lost 448,164 **next** positions when counting the
+first column. It gained 19,557 and lost 9,321 **sixes** when counting the full
+reply. With a strict majority short of unanimity for the full reply at Three,
+One gained only 1,599 and lost 2,789 sixes. Each comparison uses the votes for
+its own kind of question. The groups can therefore include different turns.
+
+## Two decisions in context
+
+These are the first clear development cases in each direction where Short Whole
+changed One's six-word continuation and exactly one choice matched the author.
+For readability we required a matched ending of at least three positions, at
+most eight occurrences and only alphabetic tokens in that ending and the two
+proposals. This selection illustrates the counts. It cannot estimate how often
+each kind of answer works.
+
+### When a narrower description is lost
+
+On
+[18th North Carolina Infantry Regiment](https://en.wikipedia.org/wiki/18th_North_Carolina_Infantry_Regiment)
+([revision](https://en.wikipedia.org/w/index.php?oldid=1196639619)), the ending
+`the accidental shooting of stonewall` matched two training rows. Both continue
+with `jackson during the`.
+
+| Where the continuation came from                                                                                                               | Next six words                                | Votes at widths 5, 4, 3, 2, 1 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ----------------------------- |
+| [William Henry Palmer](https://en.wikipedia.org/wiki/William_Henry_Palmer) ([revision](https://en.wikipedia.org/w/index.php?oldid=1352358648)) | jackson during the battle of chancellorsville | 1, 1, 1, 1, 2                 |
+| [Friendly fire](https://en.wikipedia.org/wiki/Friendly_fire) ([revision](https://en.wikipedia.org/w/index.php?oldid=1353603163))               | jackson during the american civil war         | 1, 1, 1, 1, 4                 |
+
+One's earliest row reproduced all six words. Short had to release every
+condition except `stonewall` to break the tie. The extra evidence favored a
+broader description of the event. That choice had the correct first three words
+and missed the six-word target.
+
+### When a recurring description helps
+
+On [Abacetus harpaloides](https://en.wikipedia.org/wiki/Abacetus_harpaloides)
+([revision](https://en.wikipedia.org/w/index.php?oldid=1148941721)), three
+training rows matched `harpaloides is a species`. Each complete continuation had
+one vote. Here are the two that the writers chose.
+
+| Where the continuation came from                                                                                                           | Next six words                    | Votes at widths 4, 3, 2, 1 |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- | -------------------------- |
+| [Ocys harpaloides](https://en.wikipedia.org/wiki/Ocys_harpaloides) ([revision](https://en.wikipedia.org/w/index.php?oldid=1321471765))     | of ground beetle native to europe | 1, 69, 69, 69              |
+| [Metius harpaloides](https://en.wikipedia.org/wiki/Metius_harpaloides) ([revision](https://en.wikipedia.org/w/index.php?oldid=1322271038)) | of ground beetle in the subfamily | 1, 4103, 4103, 4104        |
+
+Releasing only `harpaloides` broke the tie. The second reply then led by 4,103
+to 69. It matched the author's next six words. Each writer used the same
+original four-position observation. The shorter count let one of them prefer a
+much more common form of the description.
+
+The excerpts above adapt the linked English Wikipedia contributors' text by
+tokenizing and case-folding it. They retain the
+[CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). The
+[source notes](../../corpus/links/README.md) describe the edition and selection
+of paragraphs. To inspect the underlying origins and [recount](evidence.py)
+support independently, run the following commands after preparing the
+development ledgers.
+
+```sh
+python3 -m ai.training.prose.literal.evidence dev 118 13 --profile
+python3 -m ai.training.prose.literal.evidence dev 720 5 --profile
+```
+
+## Tables
+
+[Widths and votes](results/dev.widths.tsv) ·
+[All 32 controls](results/dev.totals.tsv) ·
+[Paired comparisons](results/dev.paired.tsv) ·
+[Repeat sites](results/dev.repeated.tsv)

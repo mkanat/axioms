@@ -1,0 +1,3 @@
+test prefix 491 ties 450 active 4127 leading sites 8550 selections
+test observed 6 ties 6 active 67 leading sites 114 selections
+test generated 36 ties 35 active 276 leading sites 665 selections

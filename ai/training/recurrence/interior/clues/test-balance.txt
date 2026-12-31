@@ -1,0 +1,34 @@
+comparison tie 848 distinct recurring spellings
+kind spelling changes gains losses positive negative
+group all 9878 1764 1113 1478 895
+group letters 8691 1551 919 1331 756
+group punctuation 1060 202 185 200 184
+group number 103 9 8 8 8
+group mixed 24 2 1 2 1
+word the 2810 656 184 627 171
+word a 775 107 57 105 56
+word , 600 99 127 98 126
+word in 542 97 94 96 93
+word is 412 109 60 105 57
+word . 375 94 52 94 52
+word and 340 31 74 30 74
+word of 334 95 52 92 51
+word was 259 61 21 61 21
+word by 116 22 40 22 40
+comparison column 444 distinct recurring spellings
+kind spelling changes gains losses positive negative
+group all 3103 584 245 551 226
+group letters 2695 498 212 472 197
+group punctuation 359 81 32 81 32
+group number 39 5 1 4 1
+group mixed 10 0 0 0 0
+word the 910 234 39 231 38
+word a 198 20 14 20 14
+word , 175 35 25 35 25
+word in 159 33 14 33 14
+word . 149 43 6 43 6
+word is 118 31 13 30 13
+word and 103 6 17 5 17
+word of 95 27 14 26 14
+word was 76 15 10 15 10
+word located 35 6 3 6 3

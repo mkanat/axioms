@@ -1,0 +1,3 @@
+dev 158154 checked cuts 22073 active openings 2759234 checked placements
+Count(total=20066, present=622, possible=117, restricted=80, gain=74, loss=27)
+dev 22073 earlier responses verified

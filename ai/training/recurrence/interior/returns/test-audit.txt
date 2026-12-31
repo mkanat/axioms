@@ -1,0 +1,3 @@
+test 154700 checked cuts 21298 active openings 2582845 checked placements
+Count(total=19408, present=709, possible=118, restricted=87, gain=78, loss=65)
+test 21298 earlier responses verified
