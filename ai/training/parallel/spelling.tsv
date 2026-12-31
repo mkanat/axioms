@@ -1,0 +1,40 @@
+plural_regular	one lamp, two lamps|one chair, two chairs|one spoon, two	 spoons
+plural_counterexample	one lamp, two lamps|one chair, two chairs|one tooth, two	 teeth
+plural_regular	one peach, two peaches|one bench, two benches|one torch, two torches|one porch, two	 porches
+plural_counterexample	one peach, two peaches|one bench, two benches|one torch, two torches|one stomach, two	 stomachs
+plural_regular	one city, two cities|one puppy, two puppies|one story, two stories|one penny, two pennies|one berry, two	 berries
+plural_counterexample	one city, two cities|one puppy, two puppies|one story, two stories|one penny, two pennies|one key, two	 keys
+plural_regular	one leaf, two leaves|one wolf, two wolves|one shelf, two shelves|one thief, two	 thieves
+plural_counterexample	one leaf, two leaves|one wolf, two wolves|one shelf, two shelves|one chief, two	 chiefs
+plural_regular	one potato, two potatoes|one tomato, two tomatoes|one hero, two heroes|one echo, two	 echoes
+plural_counterexample	one potato, two potatoes|one tomato, two tomatoes|one hero, two heroes|one piano, two	 pianos
+past_regular	I often jump. Yesterday I jumped|I often work. Yesterday I worked|I often cook. Yesterday I	 cooked
+past_counterexample	I often jump. Yesterday I jumped|I often work. Yesterday I worked|I often sleep. Yesterday I	 slept
+past_regular	I usually dance. Yesterday I danced|I usually smile. Yesterday I smiled|I usually wave. Yesterday I waved|I usually skate. Yesterday I	 skated
+past_counterexample	I usually dance. Yesterday I danced|I usually smile. Yesterday I smiled|I usually wave. Yesterday I waved|I usually ride. Yesterday I	 rode
+past_regular	I sometimes hurry. Yesterday I hurried|I sometimes worry. Yesterday I worried|I sometimes study. Yesterday I studied|I sometimes cry. Yesterday I	 cried
+past_counterexample	I sometimes hurry. Yesterday I hurried|I sometimes worry. Yesterday I worried|I sometimes study. Yesterday I studied|I sometimes fly. Yesterday I	 flew
+past_regular	I often hop. Yesterday I hopped|I often clap. Yesterday I clapped|I often nod. Yesterday I nodded|I often jog. Yesterday I jogged|I often skip. Yesterday I	 skipped
+past_counterexample	I often hop. Yesterday I hopped|I often clap. Yesterday I clapped|I often nod. Yesterday I nodded|I often jog. Yesterday I jogged|I often run. Yesterday I	 ran
+past_regular	I usually play. Yesterday I played|I usually stay. Yesterday I stayed|I usually pray. Yesterday I	 prayed
+past_counterexample	I usually play. Yesterday I played|I usually stay. Yesterday I stayed|I usually pay. Yesterday I	 paid
+progressive_regular	I can kick. Now I am kicking|I can read. Now I am reading|I can sing. Now I am singing|I can walk. Now I am	 walking
+progressive_counterexample	I can kick. Now I am kicking|I can read. Now I am reading|I can sing. Now I am singing|I can sit. Now I am	 sitting
+progressive_regular	I can bake. Now I am baking|I can skate. Now I am skating|I can dive. Now I am diving|I can write. Now I am writing|I can hike. Now I am	 hiking
+progressive_counterexample	I can bake. Now I am baking|I can skate. Now I am skating|I can dive. Now I am diving|I can write. Now I am writing|I can flee. Now I am	 fleeing
+progressive_regular	I can swim. Now I am swimming|I can hum. Now I am humming|I can spin. Now I am	 spinning
+progressive_counterexample	I can swim. Now I am swimming|I can hum. Now I am humming|I can row. Now I am	 rowing
+third_person_regular	I run and he runs|I sing and he sings|I talk and he talks|I dance and he	 dances
+third_person_counterexample	I run and he runs|I sing and he sings|I talk and he talks|I go and he	 goes
+third_person_regular	We hurry and she hurries|We study and she studies|We worry and she worries|We try and she	 tries
+third_person_counterexample	We hurry and she hurries|We study and she studies|We worry and she worries|We play and she	 plays
+comparative_regular	This one is small. That one is even smaller|This one is tall. That one is even taller|This one is short. That one is even	 shorter
+comparative_counterexample	This one is small. That one is even smaller|This one is tall. That one is even taller|This one is good. That one is even	 better
+comparative_regular	This one is big. That one is even bigger|This one is thin. That one is even thinner|This one is wet. That one is even wetter|This one is hot. That one is even	 hotter
+comparative_counterexample	This one is big. That one is even bigger|This one is thin. That one is even thinner|This one is wet. That one is even wetter|This one is low. That one is even	 lower
+comparative_regular	This one is easy. That one is even easier|This one is noisy. That one is even noisier|This one is tiny. That one is even tinier|This one is busy. That one is even busier|This one is heavy. That one is even	 heavier
+comparative_counterexample	This one is easy. That one is even easier|This one is noisy. That one is even noisier|This one is tiny. That one is even tinier|This one is busy. That one is even busier|This one is gray. That one is even	 grayer
+adverb_regular	a slow walk, walking slowly|a quiet walk, walking quietly|a careful walk, walking carefully|a quick walk, walking	 quickly
+adverb_counterexample	a slow walk, walking slowly|a quiet walk, walking quietly|a careful walk, walking carefully|a fast walk, walking	 fast
+adverb_regular	a happy smile, smiling happily|a sleepy smile, smiling sleepily|a dreamy smile, smiling dreamily|a weary smile, smiling	 wearily
+adverb_counterexample	a happy smile, smiling happily|a sleepy smile, smiling sleepily|a dreamy smile, smiling dreamily|a coy smile, smiling	 coyly

@@ -1,0 +1,40 @@
+list	Tray: pear, fig.|Tray: pear,	 fig.
+list	In order: flint, wax, silk.|In order: flint, wax,	 silk.
+list	Stops: mill, lake, ridge, fort.|Stops: mill, lake,	 ridge, fort.
+list	Pack chalk, twine, soap and salt.|Pack chalk, twine, soap and	 salt.
+list	Queue: harp, flute, drum, horn, bell.|Queue: harp, flute, drum, horn,	 bell.
+list	Blue, red, blue, green, gold.|Blue, red, blue,	 green, gold.
+list	Beds: sage, mint, thyme, dill, chives, fennel.|Beds: sage, mint, thyme, dill,	 chives, fennel.
+list	Cargo: oak, tin, rice, coal, wool, tea, lime.|Cargo: oak, tin, rice, coal, wool, tea,	 lime.
+names	The pilot is Zella.|The pilot is	 Zella.
+names	Ask for Ovin Marr.|Ask for Ovin	 Marr.
+names	On watch: Tavi and Lenra.|On watch: Tavi and	 Lenra.
+names	Neris called Joss, then Pella.|Neris called Joss, then	 Pella.
+names	Team: Brel, Nyla, Daro, Senn.|Team: Brel, Nyla, Daro,	 Senn.
+names	First came Vey, then Miro, then Isa.|First came Vey, then	 Miro, then Isa.
+names	Signed by Kessa Dune and Rolan Pike.|Signed by Kessa Dune and	 Rolan Pike.
+names	Roll call: Orla, Fen, Rumi, Edra, Pell, Ziv.|Roll call: Orla, Fen, Rumi, Edra, Pell,	 Ziv.
+phrase	The kettle sang at noon.|The kettle sang at	 noon.
+phrase	Leave the parcel under the stairs.|Leave the parcel under	 the stairs.
+phrase	A brass key hung from a blue ribbon.|A brass key hung from a	 blue ribbon.
+phrase	We met by the broken gate.|By morning the gate was gone.|We met by the	 broken gate.
+phrase	Fold the cloth twice and tuck it away.|Fold the cloth twice and	 tuck it away.
+phrase	When the fog lifts, light the west lamp.|When the fog lifts, light the	 west lamp.
+phrase	A gull landed on the roof of the shed.|A gull landed on the roof of the	 shed.
+phrase	The last train carried only mail.|The last train	 carried only mail.
+parallel	Una owns a sled. The sled belongs to Una.|Kiro owns a cart. The cart belongs to	 Kiro.
+parallel	I drew a star. You drew a star.|I drew a shell. You drew a	 shell.
+parallel	Tess chose amber. Her color was amber.|Mina chose lilac. Her color was	 lilac.
+parallel	From Elin to Beck. Beck thanked Elin.|From Jora to Hale. Hale thanked	 Jora.
+parallel	One fox, two foxes.|One box, two boxes.|One brush, two	 brushes.
+parallel	Toma and Vina lined up. Vina was last.|Reva and Cato lined up. Cato was	 last.
+parallel	Order: ash, elm, yew. First was ash.|Order: fir, pine, birch. First was	 fir.
+parallel	Pair: cup and jar. Reversed: jar and cup.|Pair: pan and pot. Reversed: pot and	 pan.
+near_miss	Day crew: Eda, Kit, Sol.|Night crew: Eda, Kit, Paz.|Day crew: Eda, Kit,	 Sol.
+near_miss	Day crew: Eda, Kit, Sol.|Night crew: Eda, Kit, Paz.|Night crew: Eda, Kit,	 Paz.
+near_miss	The red boat sails at dawn.|The red bus leaves at dusk.|The red boat sails at	 dawn.
+near_miss	The red boat sails at dawn.|The red bus leaves at dusk.|The red bus leaves at	 dusk.
+near_miss	Jori put the key in the vase.|Jora put the key in the box.|Jori put the key in the	 vase.
+near_miss	Jori put the key in the vase.|Jora put the key in the box.|Jora put the key in the	 box.
+near_miss	Row A: pin, nut, peg, cap, hook.|Row B: pin, nut, peg, cap, ring.|Row A: pin, nut, peg, cap,	 hook.
+near_miss	Row A: pin, nut, peg, cap, hook.|Row B: pin, nut, peg, cap, ring.|Row B: pin, nut, peg, cap,	 ring.

@@ -1,42 +1,57 @@
 # Shared English data
 
-Run from the repository root. These commands verify SHA-256 checksums on every
-run and download missing archives with curl. Everything large stays under
-`tmp/symbols/`, which Git ignores. The small experiments need only the first
-command and Python 3.12 or newer. The next two use DuckDB solely to read Parquet
-in an isolated environment. Each can run independently.
+Run from the repository root. The downloaders verify SHA-256 checksums on each
+run, including cached copies. Everything large stays under `tmp/symbols/`, which
+Git ignores. The small experiments need only the first command and Python 3.12
+or newer. The larger corpora use DuckDB for Parquet input and preparation in an
+isolated environment. Each source can be prepared independently. The last two
+commands go together.
 
 ```sh
 python3 -m ai.training.corpus.prepare
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.wiki
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.pg19
+uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.encyclopedia
+uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.structured
+uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.abstracts
 ```
 
 The PG-19 download occupies about 6.6 GiB. Allow another 23 GiB for the prepared
 files, including a copy per book for studies of scale, plus 19 GiB if building
-the [optional position index](../completion/README.md). Use `--workers 1` on the
-last command to reduce memory and network concurrency. The default is four
-workers.
+the [optional position index](../completion/README.md). The encyclopedia
+download occupies 10.8 GiB plus 3.6 GiB for prepared files and 2.5 GiB for its
+optional index. The second Wikipedia snapshot (Structured) transfers 4.5 GiB,
+stores 1.4 GiB and needs about 6.8 GiB for prepared files and 4.6 GiB for the
+optional index. Use `--workers 1` on the PG-19 or Wikipedia commands to reduce
+memory and network concurrency. The default is four workers, except eight for
+the Structured download.
 
 ## Prepared text
 
 Tokens include punctuation. Removed counts are rows for the first three corpora
-and whole books for PG-19.
+and whole books for PG-19. Both Wikipedia snapshots remove repeated leads before
+splitting. Their counts exclude titles.
 
-| Text  | Split | Documents |       Rows |        Tokens | Removed | Blanks |
-| ----- | ----- | --------: | ---------: | ------------: | ------: | -----: |
-| Brown | train |       396 |     45,583 |       919,318 |       0 |        |
-| Brown | dev   |        52 |      5,849 |       120,372 |      53 |  5,020 |
-| Brown | test  |        52 |      5,775 |       121,147 |      80 |  4,908 |
-| Books | train |         7 |     46,001 |       992,834 |       0 |        |
-| Books | dev   |         2 |      6,538 |       123,811 |     188 |  5,561 |
-| Books | test  |         2 |      5,303 |       130,813 |     138 |  3,983 |
-| Wiki  | train |    28,472 |    860,942 |    99,203,929 |       0 |        |
-| Wiki  | dev   |        60 |      1,826 |       209,061 |      15 |  1,758 |
-| Wiki  | test  |        59 |      2,074 |       229,878 |      79 |  1,952 |
-| PG-19 | train |    28,600 | 37,304,246 | 2,379,580,332 |       2 |        |
-| PG-19 | dev   |        50 |     48,133 |     3,600,077 |       0 |        |
-| PG-19 | test  |       100 |    139,022 |     8,370,882 |       0 |        |
+| Text         | Split | Documents |       Rows |        Tokens | Removed | Blanks |
+| ------------ | ----- | --------: | ---------: | ------------: | ------: | -----: |
+| Brown        | train |       396 |     45,583 |       919,318 |       0 |        |
+| Brown        | dev   |        52 |      5,849 |       120,372 |      53 |  5,020 |
+| Brown        | test  |        52 |      5,775 |       121,147 |      80 |  4,908 |
+| Books        | train |         7 |     46,001 |       992,834 |       0 |        |
+| Books        | dev   |         2 |      6,538 |       123,811 |     188 |  5,561 |
+| Books        | test  |         2 |      5,303 |       130,813 |     138 |  3,983 |
+| Wiki         | train |    28,472 |    860,942 |    99,203,929 |       0 |        |
+| Wiki         | dev   |        60 |      1,826 |       209,061 |      15 |  1,758 |
+| Wiki         | test  |        59 |      2,074 |       229,878 |      79 |  1,952 |
+| PG-19        | train |    28,600 | 37,304,246 | 2,379,580,332 |       2 |        |
+| PG-19        | dev   |        50 |     48,133 |     3,600,077 |       0 |        |
+| PG-19        | test  |       100 |    139,022 |     8,370,882 |       0 |        |
+| Encyclopedia | train | 6,249,159 |  6,249,159 |   310,334,614 |         |        |
+| Encyclopedia | dev   |    63,781 |     63,781 |     3,180,410 |         |        |
+| Encyclopedia | test  |    63,625 |     63,625 |     3,154,827 |         |        |
+| Structured   | train | 7,024,915 |  7,024,915 |   596,602,881 |         |        |
+| Structured   | dev   |    71,624 |     71,624 |     6,102,349 |         |        |
+| Structured   | test  |    71,432 |     71,432 |     6,074,924 |         |        |
 
 ## Sources and boundaries
 
@@ -77,12 +92,43 @@ and whole books for PG-19.
   first copy, prioritizing test, then dev, then train. Both skipped books
   duplicate other training books. [pg19.py](pg19.py) saves `books.tsv` with the
   ID, row and token counts and checksum for each retained book.
+- [English Wikipedia, 1 November 2023](https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.en)
+  by Wikipedia contributors, via the [41-file manifest](encyclopedia.sha256).
+  All 6,407,814 source page IDs and titles were distinct, each with a nonempty
+  opening. [encyclopedia.py](encyclopedia.py) takes the first nonblank line and
+  uses the PG-19 tokenizer on it and the separate title. Keep the first copy of
+  each case-folded tokenized opening, removing 31,249 repeats. Assign page IDs
+  by SHA-256 modulo 100, with 0 for dev, 1 for test and the remainder for train.
+  This snapshot is incomplete. For instance, even its original Parquet files
+  contain no articles titled `Japan`, `Hydrogen` or `London`. A mention of one
+  of these words can still occur on other pages. The
+  [source discussion](https://huggingface.co/datasets/wikimedia/wikipedia/discussions/59)
+  documents further gaps.
+- [Structured Wikipedia, 13 May 2026](https://huggingface.co/datasets/wikimedia/structured-wikipedia/tree/693ec78d0facb1bda16ed3356728f184cf2c4c83/enwiki/data)
+  from Wikimedia Enterprise and Wikipedia contributors
+  ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+  [structured.py](structured.py) requests just the English identifiers, titles,
+  abstracts and revision IDs in the [86 pinned files](structured.sha256) by HTTP
+  byte range. Verify the source revision, advertised size and digest, downloaded
+  bytes and local Parquet projections. Use DuckDB 1.4.4 for matching
+  serialization. [abstracts.py](abstracts.py) takes the highest revision ID per
+  page, choosing the earliest physical occurrence for ties. There were 7,597,149
+  source records for 7,182,883 distinct IDs. Drop 9,230 empty abstracts and
+  5,682 repeated tokenized abstracts. The row is the **whole abstract**, which
+  can contain several paragraphs, lists or markup. Use the same tokenizer,
+  duplicate rule and ID split as for the earlier snapshot. All three example
+  titles above occur in this training split.
+
+WikiText and both Wikipedia snapshots can include versions of the same articles.
+Keep their evidence and evaluation separate. Checking a rule on the same
+questions in two snapshots measures sensitivity to coverage, wording, unit
+length and time. It does not double the number of independent questions.
 
 Each source is processed separately. Brown, Books and Wiki keep repetitions
 within a split and remove case-folded exact row duplicates in later splits,
 prioritizing train, then dev, then test. PG-19 retains rows in their original
-book context. All four contain repeated phrases and possible near-duplicates.
-The original collections can contain outdated and offensive language.
+book context. All contain repeated phrases and possible near-duplicates. The
+original collections can contain outdated and offensive language.
 
 **Check for overlapping editions before interpreting a score.** Our
 [passage audit](overlap.md) found matches to training covering 12.85% of PG-19
@@ -94,11 +140,13 @@ built independently of PG-19.
 
 ## Interface
 
-Within each of `brown`, `books`, `wiki` and `pg19`, the UTF-8 files
-`<split>.txt` and `<split>.ids` have one matching line per row, in document
-order. Tokens are space-separated in original case. Row and token indices start
-at zero. No artificial start or end is stored. Analyses can retain punctuation,
-change the unit, or add boundaries explicitly.
+Within each of `brown`, `books`, `wiki`, `pg19`, `encyclopedia` and
+`structured`, the UTF-8 files `<split>.txt` and `<split>.ids` have one matching
+line per row, in document order. In `encyclopedia` and `structured`,
+`<split>.titles` is aligned with these two files. Tokens are space-separated in
+original case. Row and token indices start at zero. No artificial start or end
+is stored. Analyses can retain punctuation, change the unit, or add boundaries
+explicitly.
 
 Brown, Books and Wiki include an optional single-hole task. Development and test
 TSV files contain document ID, row index, token index and the complete tokenized
@@ -108,3 +156,18 @@ eligible row, without consulting the training observations. Require 6–40 token
 for Brown and Books, at least 6 for Wiki paragraphs. Positions include
 punctuation. Exact recovery rewards the writer's particular choice. Many other
 continuations may be coherent.
+
+## Verify the prepared inputs
+
+[prepared.sha256](prepared.sha256) records the files used here, including the
+blank positions, document IDs and article titles. The reference preparation used
+Python 3.14 for the small archives and 3.13 for the Parquet preparations.
+Differences between Unicode versions can affect the treatment of some letters.
+To check one prepared source, use its path as a filter. The revision test uses
+its own small Parquet files.
+
+```sh
+sha256sum --check ai/training/corpus/prepared.sha256
+grep 'tmp/symbols/brown/' ai/training/corpus/prepared.sha256 | sha256sum --check
+uv run --no-project --with duckdb==1.4.4 python -m unittest ai.training.corpus.test_data
+```
