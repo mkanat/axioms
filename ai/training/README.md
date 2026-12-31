@@ -6,12 +6,12 @@
 [What was saved and what remains](checkpoint.md) ·
 [Try a prompt](prose/live/README.md)
 
-**What we have learned so far, December 31, 2026.** The best evidence is for
-learning where things go. We can find words without spaces, discover exchanges
-between words, move participants while preserving a statement and sometimes
-write a new ending that carries the right name. **Several quite different
-Meanings can occupy exactly the same positions.** This becomes the central
-difficulty when the writer has to decide for itself what to say next.
+**Findings through December 31, 2026.** The best evidence is for learning where
+things go. We can find words without spaces, discover exchanges between words,
+move participants while preserving a statement and sometimes write a new ending
+that carries the right name. **Several quite different Meanings can occupy
+exactly the same positions.** This becomes the central difficulty when the
+writer has to decide for itself what to say next.
 
 ## One example of recursion
 
@@ -47,6 +47,14 @@ observations. Repeatedly treating our own
 [proposals as observations](recursion/README.md) can send the result into a
 cycle.
 
+**Knowing where an edit belongs helps.** Given the old expression and where a
+replacement belonged, [the revision writer](revisions/meaning/test.md) recovered
+10,236 of 24,598 exact replacements against 9,394 by choosing the most common
+exchange. At new positions, using the most common exchange partner to break a
+tie scored 52.17% against 52.14% for a partner chosen by ordinary positions. And
+in a blinded comparison, both readers judged only 32 of 128 preferred direct
+exchanges equivalent in their new context.
+
 ## Can we construct more than a missing word?
 
 - **Change a statement into a question.**
@@ -76,25 +84,49 @@ expressions had made that move, or that the surrounding text matched through a
 boundary, gained 7,499. This is about 0.024 percentage points overall. It
 changed just 87,703 replies in that comparison. After excluding paragraphs with
 long training matches, the unrestricted version gained 675 and the selective
-version gained 6,512.
+version gained 6,512. A [further check](prose/returns/shorter/results.md) raised
+the selective gain to 8,238 over the simplest literal writer. The gain from that
+extra step reversed by 24 positions when the writer simply asked again every
+six.
+
+[Moving words without being told where to edit](revisions/movement/README.md)
+was much harder. Among 62,581 article openings the writer offered 175 changes.
+The new local passage appeared in 96 places, against 43 for keeping the old one.
+For complete paragraphs it gained just 28 and lost 27.
 
 ## Can we continue an arbitrary prompt?
 
-The [2026 prose study](prose/README.md) uses 3.39 billion training tokens.
-**These results are from development.** Each row below asks a different
-question. The [combined writer](prose/combined/plan.md) can use earlier
+The [2026 prose study](prose/README.md) uses 3.39 billion training positions.
+**These figures are from reserved articles.** Each row asks a different
+question. The [combined writer](prose/combined/README.md) can use earlier
 paragraphs, the current opening and changes seen between aligned rows. The
-literal comparison uses matching endings of the opening in training.
+strong literal comparison uses matching endings of the opening in training.
 
-| What the writer gets                                                                                                               |  Exact agreement with the author | Literal comparison |
-| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------: | -----------------: |
-| [A fresh true opening each time, predict one position including End](prose/combined/tables/dev.next.panels.tsv)                    | 11,792,324 / 34,488,176 (34.19%) |             33.28% |
-| [A fresh true opening, write all six positions together](prose/combined/tables/dev.six.panels.tsv)                                 |   2,035,155 / 31,573,483 (6.45%) |              6.05% |
-| [One sampled opening per selected article, continue on the writer's own text for 36 positions](prose/free/tables/dev.outcomes.tsv) |               58 / 3,167 (1.83%) | 59 / 3,167 (1.86%) |
+| What the writer gets                                                                                     |  Exact agreement with the author | Strong literal comparison |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------: | ------------------------: |
+| [True opening each time, predict one position including End](prose/combined/tables/test.next.panels.tsv) | 11,813,268 / 34,462,828 (34.28%) |                    33.39% |
+| [True opening each time, write six positions together](prose/combined/tables/test.six.panels.tsv)        |   2,072,900 / 31,567,164 (6.57%) |                     6.18% |
+| [One sampled opening per article, continue on the writer's words for 36 positions](prose/free/README.md) |               52 / 3,136 (1.66%) |        49 / 3,136 (1.56%) |
 
 Counts for six and 36 require that many positions left in the original. The
 writer never gets that length. Different openings within an article overlap.
-Exact agreement rewards copying and can miss good alternatives.
+Exact agreement rewards copying and can miss good alternatives. Excluding
+paragraphs with long training matches left **zero exact 36-position answers for
+either writer in 2,910 sampled openings**.
+
+**How much did we assemble?** Of the 2,072,900 exact sixes, only
+[7,196](prose/combined/checks/README.md) were missing from both training and the
+visible article. There were 23,812,909 opportunities for such a reply. **Even
+with the answer visible to the checker**, relaxing the votes left at most
+[128,778 reachable targets](prose/combined/checks/README.md#what-repeated-on-reserved-articles)
+(0.54%) under the tested single-exchange rules. Better voting alone has a
+limited reach here.
+
+At twelve positions, the [full comparison](prose/combined/chains/test.md) found
+5,860 exact answers missing as a unit, against four for direct article
+alignment. In 1,543 cases replacing either decision with the direct article
+choice would break the answer. This is a measurable use of a second origin, and
+still rare.
 
 **Fresh writing exposed a larger problem.** On
 [96 newly written openings](prose/prompts/README.md), two blinded agent readers
@@ -123,12 +155,12 @@ previously seen letter strings left 637 of 45,217.
 ## Open questions
 
 The [study record](checkpoint.md) distinguishes completed comparisons from
-paused studies, with links to the saved data and procedures.
+paused studies. These questions are for future work. No new trials are running.
 
-| Work in progress                          | What would count as new evidence?                                                                                                                                                                                                                           |
+| Question                                  | What would count as new evidence?                                                                                                                                                                                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Completion and stopping                   | Repeat the writing comparison on reserved articles and books. Check whether longer replies remain coherent after the first error, with copied passages and repetitions counted separately.                                                                  |
-| Recursion                                 | [Follow a proposed change](reciprocity/README.md) through further changes. Compare with one pass and with partial matches given the same opportunities.                                                                                                     |
+| Completion and stopping                   | Test whether the article findings transfer to books. Check whether longer replies remain coherent after the first error, with copied passages and repetitions counted separately.                                                                           |
+| Recursion                                 | Determine which [second changes](reciprocity/README.md) can be recognized before writing, and when another pass starts to erase evidence.                                                                                                                   |
 | Preserving facts across different wording | Compare [article revisions](revisions/README.md), [English editions](editions/discover/README.md), [simpler accounts](simple/README.md) and [short descriptions](descriptions/README.md). Try writing in both directions and check for a changed assertion. |
 | Questions and names                       | Find the relevant passage and the boundaries of its answer without supplied choices. Change names, reverse the participants or remove the answer and test whether the writer follows.                                                                       |
 | Corpus size                               | Train on increasing sets of whole articles. Count what new positions contribute separately from additional copies of the same passage.                                                                                                                      |

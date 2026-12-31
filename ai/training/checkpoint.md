@@ -11,7 +11,24 @@ A later result linked here takes precedence over an earlier "unopened" or
 "pending" line. The time slots in those snapshots were for sharing one machine.
 They have expired. No experiment needs to wait for them.
 
-## The most informative comparisons so far
+## Completed after the pause
+
+The large group of agents stopped. We retained their working files and used the
+existing plans, inventories, issued replies and completed readings for the
+following comparisons. The other studies in the table below remain at their
+documented stages.
+
+| Recovered work                                                       | Result and evidence                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Revision Meaning](revisions/meaning/CHECKPOINT.md)                  | [All five blinded panels and the exact writing tests](revisions/meaning/test.md) are scored. [All 2,220 judgments](revisions/meaning/STATUS.md) were accounted for.                                                                                          |
+| [Movement](revisions/movement/CHECKPOINT.md)                         | [Ten sealed forecasts](revisions/movement/STATUS.md) cover first paragraphs, matched passages, movement of whole paragraphs, word neighbors and phrase widths. See [results](revisions/movement/README.md). No reader ratings were collected for this study. |
+| [Rejoining an earlier version](revisions/continuation/CHECKPOINT.md) | [Reserved continuations](revisions/continuation/test.md) include the checks for available text in other sources.                                                                                                                                             |
+| [Repeated expressions](prose/returns/shorter/CHECKPOINT.md)          | [Both comparisons](prose/returns/README.md) and [the shorter-origin follow-up](prose/returns/shorter/results.md) include reserved results and failures over longer runs.                                                                                     |
+| [Combined writer](prose/combined/checks/CHECKPOINT.md)               | [The two main decisions and the separate agreement trial](prose/combined/README.md) are scored. [Independent checks](prose/combined/checks/README.md) cover the primary decisions and what could be constructed.                                             |
+| [Chained decisions](prose/combined/chains/CHECKPOINT.md)             | [Original comparisons](prose/combined/chains/test.md) include repeated decisions, stopping and upper bounds. The expanded supplementary run remains separate.                                                                                                |
+| [Writing after errors](prose/free/CHECKPOINT.md)                     | [Random and selected continuations](prose/free/README.md) include all three reserved panels, trace checks and repetition controls. Additional blind readings, source searches and the natural-repeat comparison are incomplete.                              |
+
+## The most informative comparisons
 
 - **Find where to resume.** Given a complete older paragraph and the first
   visible change in a newer one, the
@@ -23,11 +40,10 @@ They have expired. No experiment needs to wait for them.
   identical wording allowed perfect retrieval. A change of wording reduced open
   retrieval to zero. Giving the candidate locations separately changed the task.
   Keep the two scores separate.
-- **Write outside the source.** Of 2,035,155 exact six-position answers on
-  [development](prose/combined/checks/README.md), 7,735 occurred in neither
-  training nor the supplied part of the article. An exact answer is usually a
-  familiar sequence. Check the denominator that includes all opportunities for a
-  previously unseen answer.
+- **Write outside the source.** Of 2,072,900 exact six-position answers on
+  [reserved articles](prose/combined/checks/README.md), 7,196 occurred in
+  neither training nor the supplied part of the article. They came from
+  23,812,909 opportunities for a previously unseen answer.
 - **Reconsider the origin.** In
   [the older editions pilot](editions/unpaired/pilot.md) a second pass gave
   5,522 exact sixes against 5,377 for the first pass. The matched-size
@@ -40,15 +56,15 @@ They have expired. No experiment needs to wait for them.
 
 ## Status of each line of work
 
-| Study                                                                     | Saved evidence and remaining work                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Revisions](revisions/README.md)                                          | [Paired data](corpus/revisions/CHECKPOINT.md) and [continuation](revisions/continuation/CHECKPOINT.md) have issued records. [Movement](revisions/movement/CHECKPOINT.md) has eight forecast files. [Meaning](revisions/meaning/CHECKPOINT.md) has 2,220 blind judgments not yet joined to a complete forecast. [Spelling](revisions/spell/CHECKPOINT.md) and [reuse](revisions/reuse/CHECKPOINT.md) have development or reserve checks. |
-| [Simple and ordinary English](simple/CHECKPOINT.md)                       | Calibration and development comparisons cover word and passage alignment, mobility, transfer between accounts, changes of length, writing and reading. Keep the reserved comparisons distinct.                                                                                                                                                                                                                                          |
-| [Short descriptions and paragraphs](descriptions/CHECKPOINT.md)           | The data, word order, proposals, learned exchanges and checks have separate ledgers. [Expansion](descriptions/expand/CHECKPOINT.md) records what to verify before the hidden descriptions are used.                                                                                                                                                                                                                                     |
-| [Different English editions](editions/unpaired/CHECKPOINT.md)             | Alignment, its independent check, expression changes and rewriting reached different stages on the old pilot. New editions were set aside.                                                                                                                                                                                                                                                                                              |
-| [Questions with and without answers](inquiries/CHECKPOINT.md)             | Eight branches share a passage and question format. Development decisions and partial blind readings survive. The lexical comparison is missing six second-reader packets. No aggregate judgment from those incomplete readings is used.                                                                                                                                                                                                |
-| [Ordinary prose and controlled prompts](prose/prompts/README.md)          | Fresh prompt evaluation complete. The [writer](prose/live/README.md) also accepts a local text. The separate reserved article run uses the frozen [combined](prose/combined/plan.md) and [free writing](prose/free/plan.md) comparisons.                                                                                                                                                                                                |
-| [Scale](prose/scale/CHECKPOINT.md) and [books](prose/books/CHECKPOINT.md) | The nested training sizes, copy controls and book transfer have pilot or preparation records. Their full comparisons are open.                                                                                                                                                                                                                                                                                                          |
+| Study                                                                     | Saved evidence and remaining work                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Revisions](revisions/README.md)                                          | [Paired data](corpus/revisions/CHECKPOINT.md) and [continuation](revisions/continuation/CHECKPOINT.md) have issued records. [Movement](revisions/movement/README.md) and [Meaning](revisions/meaning/test.md) have reserved results. [Spelling](revisions/spell/CHECKPOINT.md) and [reuse](revisions/reuse/CHECKPOINT.md) have development or reserve checks. |
+| [Simple and ordinary English](simple/CHECKPOINT.md)                       | Calibration and development comparisons cover word and passage alignment, mobility, transfer between accounts, changes of length, writing and reading. Keep the reserved comparisons distinct.                                                                                                                                                                |
+| [Short descriptions and paragraphs](descriptions/CHECKPOINT.md)           | The data, word order, proposals, learned exchanges and checks have separate ledgers. [Expansion](descriptions/expand/CHECKPOINT.md) records what to verify before the hidden descriptions are used.                                                                                                                                                           |
+| [Different English editions](editions/unpaired/CHECKPOINT.md)             | Alignment, its independent check, expression changes and rewriting reached different stages on the old pilot. New editions were set aside.                                                                                                                                                                                                                    |
+| [Questions with and without answers](inquiries/CHECKPOINT.md)             | Eight branches share a passage and question format. Development decisions and partial blind readings survive. The lexical comparison is missing six second-reader packets. No aggregate judgment from those incomplete readings is used.                                                                                                                      |
+| [Ordinary prose and controlled prompts](prose/prompts/README.md)          | Fresh prompt evaluation complete. The [writer](prose/live/README.md) also accepts a local text. [Combined](prose/combined/README.md) and [free writing](prose/free/README.md) have reserved results.                                                                                                                                                          |
+| [Scale](prose/scale/CHECKPOINT.md) and [books](prose/books/CHECKPOINT.md) | The nested training sizes, copy controls and book transfer have pilot or preparation records. Their full comparisons are open.                                                                                                                                                                                                                                |
 
 ## Prose dependencies
 
@@ -127,3 +143,30 @@ before using it. The
 [earlier display change](prose/opening/reference/publication.diff) and
 [updated dependency](prose/opening/interior/meaning/dependency.md) explain the
 two historical source digests that differ from the current tree.
+
+Three original plan links point to headings whose numbers are missing in the
+link fragments. The [interior plan](recurrence/interior/plan.md) refers to
+[Changing the Origin](../symbols.md#3-changing-the-origin). The
+[return plan](recurrence/interior/returns/plan.md) and the
+[natural repetition plan](prose/free/echo/natural/plan.md) refer to
+[Combining the Matrices](../symbols.md#4-combining-the-matrices). Those plans
+retain their original text and digests.
+
+The complete training suite passed 2,826 tests with DuckDB 1.4.4 available. To
+repeat it from the repository root, use
+
+```sh
+uv run --no-project --with duckdb==1.4.4 python -m unittest $(find ai/training -name 'test*.py' | sort)
+python3 -m doctest ai/training/letters/run.py
+python3 -m ai.training.parallel.test_align
+for split in dev test
+do
+  python3 -m ai.training.prose.verify_tables "$split"
+  python3 -m ai.training.prose.returns.shorter.verify "$split"
+  python3 -m ai.training.prose.combined.checks.accounting "$split"
+done
+```
+
+These checks cover programs and consistency of published counts. Repeating the
+corpus experiments requires the [source data](corpus/README.md) and each study's
+preparation steps.

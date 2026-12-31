@@ -1,5 +1,11 @@
 # What did the combined writer have to assemble?
 
+**Reserved result.** Of 23,812,909 opportunities to write a six missing from
+training and the visible article, the writer recovered 7,196. The
+[reserved audit](#what-repeated-on-reserved-articles) shows that even the
+relaxed exchange search reached only 0.54% of these targets. See the
+[main comparison](../README.md) for all openings.
+
 On development the [combined writer](../plan.md) correctly completed
 **2,035,155** six-position openings. Almost all of those sixes had already
 appeared in training. A further **53,086** occurred in the visible article
@@ -158,6 +164,119 @@ already limits its answers to at most three observed pieces and two new joins.
 It can never recover a six requiring four pieces or containing a completely
 unavailable Mass. [A stronger check](bound.md) asks when the needed pieces can
 share the actual geometry of an exchange.
+
+## Could different votes alone recover the missing text?
+
+Use the author's six positions for a [retrospective search](bound.md). The
+writer did not see them. We can let the search ignore voting, support and tie
+rules, and see how many answers **could** be made by a return or a single slot
+change. These operations account for every successful fresh six on development.
+
+| Requirement on development                                                         | Six-position targets left |
+| ---------------------------------------------------------------------------------- | ------------------------: |
+| Absent from training paragraphs, earlier paragraphs and the visible opening        |                23,850,686 |
+| Every individual Mass available                                                    |                23,525,075 |
+| Can be assembled from two or three available pieces                                |                23,054,314 |
+| Has a visible piece X in the article and separate training remainders              |                18,030,144 |
+| The last three supplied positions and the left remainder occur together            |                 7,383,208 |
+| The recipient of the return or single-slot exchange satisfies the loose conditions |                 1,739,580 |
+| One actual donor supports the required exchange or the slot can be filled          |                   130,894 |
+| The writer actually chose it                                                       |                     7,735 |
+
+The [counts](results/dev/bound.tsv) explain two very different difficulties.
+Even a perfect choice among just those exchanges could cover **at most 0.55%**
+of the fresh targets. Given an eligible exchange, the writer recovered 5.91%.
+The gap between 23 million possible covers and 131 thousand possible exchanges
+is a consequence of which positions must come from the same row and how the
+change must be witnessed. It does not bound other constructions based on the
+paper. Of 41,573 targets requiring a width change in this search, the writer
+recovered 248. All 7,735 hits passed the independent check of placements and
+widths.
+
+**When to realign matters.** Among the 89,443 fresh proposals, 75,976 openings
+had twelve more real positions. On [the same proposals](results/dev/chains.tsv)
+asking the writer again at six gave 1,643 exact twelves. Finishing just the
+exchanged Collection before asking again gave 1,649. Keeping the first following
+position too gave 1,865. Staying with the same shifted donor through twelve gave
+2,523, with 1,103 gains and 223 losses over asking again at six. The comparison
+includes the wrong initial proposals and uses the author only to score. It is
+[conditional on proposing a fresh six](chains.md) and gives no estimate for all
+openings or for the quality of prose after an error.
+
+## What repeated on reserved articles?
+
+The [independent decision counts](results/test/consistency.log) agree on all
+68,925,656 source choices and 346 score counts across the two ballots. The
+[second implementation](results/test/replay.sha256) reproduced both sets of
+replies byte for byte. The independent check starts with the same component
+forecasts. It checks how they were combined. Both implementations could inherit
+an error from a component.
+
+| Opportunity on the whole ballot                         | Development |   Reserved |
+| ------------------------------------------------------- | ----------: | ---------: |
+| Six real positions remain                               |  31,573,483 | 31,567,164 |
+| Author's six absent as a unit from every visible source |  23,850,686 | 23,812,909 |
+| Each Mass available individually                        |  23,525,075 | 23,487,146 |
+| Two or three observed pieces cover the answer           |  23,054,314 | 23,014,451 |
+| Some return or single slot survives the relaxed search  |     130,894 |    128,778 |
+| A change of width is necessary in that search           |      41,573 |     41,243 |
+| Correct where a change of width is necessary            |         248 |        201 |
+| Correct among all missing sixes                         |       7,735 |      7,196 |
+
+The [reserved bound](results/test/bound.tsv) uses the author's words to search,
+relaxing the votes, the final support requirements and tie handling. It still
+requires the positions and evidence in the [one-exchange plan](bound.md). That
+leaves at most **0.54%** of missing targets reachable. The actual writer
+recovered 5.59% of that smaller set. Where it had to change the width, it got
+201 of 41,243. All [7,196 successful exchanges](results/test/bound_verified.log)
+passed the placement and width check. A different way of constructing a reply
+could have a different limit.
+
+### Why the denominator matters
+
+- Among [all exact sixes](results/test/exposure.tsv), 2,017,239 occurred in
+  training, 48,465 others in the visible article and 7,196 in neither.
+- Among [all 88,847 fresh replies](results/test/new.tsv), 7,196 matched the
+  author. The writer could not know that 4,836 of its proposals would run past
+  the end. The successes occurred on 2,039 pages and included 2,482 disjoint
+  answer intervals. Confirmed returns supplied 6,416, opening Collections 615
+  and changes at an article position 165.
+- Among **all 23,812,909 missing targets**, the 7,196 hits amount to **0.030%**.
+  Of those hits 5,376 used only familiar internal adjacent pairs, 1,419 had one
+  new pair and 401 had two. Just 194 also began with a new adjacency to the
+  supplied opening. On the separate next-position ballot, the writer recovered
+  [10,682 of 1,089,378](results/test/exposure.tsv) previously absent adjacent
+  pairs. Neither ballot could supply a completely unavailable spelling.
+
+### When to leave the donor
+
+Restrict the [continuation check](results/test/chains.tsv) to the 75,801 fresh
+proposals with twelve real positions remaining. Reopening the choice at six
+recovered 1,616 complete twelves. Finishing the exchanged Collection gave 1,613.
+Taking one more position after it when necessary gave 1,818. Staying with the
+same shifted passage through twelve gave **2,458** with 1,062 gains and 220
+losses. Both halves start with the same first proposal. The
+[first comparison on all openings](../chains/test.md) has a different
+denominator.
+
+### Do the two spellings ever share a referent?
+
+After excluding all 52,115 training articles used as donors, 57,571 of 88,847
+proposed exchanges had [editorial links](results/test/titles.tsv) elsewhere for
+both expressions. In 5,146 of the 88,847 the expressions shared a destination
+somewhere, and in 1,829 each appeared with the same destination in both halves
+of the training articles defined by parity.
+
+The [control](references.md) exchanges donors between comparable requests,
+preserving individual spellings and their separate destination frequencies. In
+[33,998 comparisons](results/test/titles_controls.tsv), the actual pairs shared
+a destination 1,960 times against 409 after swapping. Reversing the selection
+order gave 1,959 against 433 of 34,008. Requiring replication for both
+expressions gave 663 against 67 in the first order. The same direction held in
+[development](results/dev/titles_controls.tsv). This is evidence that the
+exchanges often relate the two expressions in a way that survives other uses. It
+cannot determine whether the particular sentence preserved a fact. See the
+[separate substitution readings](../../../revisions/meaning/test.md).
 
 ## Reproduction
 

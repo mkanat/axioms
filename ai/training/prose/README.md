@@ -2,7 +2,8 @@
 
 [Summary of all studies](../README.md) · [Try your own prompt](live/README.md) ·
 [Inputs and file formats](files.md) ·
-[Freshly written prompts](prompts/README.md)
+[Freshly written prompts](prompts/README.md) ·
+[Reserved comparison](combined/README.md) · [Free continuations](free/README.md)
 
 We give a writer a prefix. It sees no hidden words, number of words to go,
 title, link target, subject label or heading. In some trials it can also read
@@ -20,6 +21,13 @@ Two comparisons answer different questions.
   continue through 36 positions. A separate
   [controlled study](prompts/README.md) tests usage outside the encyclopedic
   source.
+
+On reserved articles the combined writer gained **120,678 exact sixes** over the
+strong literal answer. After removing long training matches it still gained
+107,566. The [longer comparison](combined/chains/test.md) found an advantage
+over direct article evidence at twelve positions. On that same overlap screen it
+lost at 36. [The independent drafts](free/README.md) include the words written
+after an error.
 
 ## How each decision is made
 

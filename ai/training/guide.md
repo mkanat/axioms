@@ -24,6 +24,12 @@ the same positions.
 | Open continuation                    | [Next words](completion/README.md), [new endings](completion/exchange.md), [two more sentences](beyond/README.md)                                            |
 | Factual answers with sources         | [A description](definitions/README.md), [a named subject](subjects/README.md), [examples in a prompt](relations/README.md), [two articles](chains/README.md) |
 
+For the largest reserved comparisons, start with
+[which edits preserve a claim](revisions/meaning/test.md),
+[when to move a Collection](revisions/movement/README.md),
+[writing at every position](prose/combined/README.md) and
+[continuing from the writer's own words](prose/free/README.md).
+
 ## Try it
 
 From the repository root with Python 3.12 or later, the first three commands
@@ -287,6 +293,42 @@ show how the choice of what to hold fixed can reverse the result.
   wrong and four ties** in 297 choices with spelling controls. Training used
   English text alone. [An independent check on Meaning](linked/README.md)
 
+### What can a second version of the same text teach us?
+
+An editor changed _before_ to _after_ in one setting and _before_ to _in front
+of_ in another. In both, the outside positions agreed. We found
+[2,447,347 word or phrase exchanges](revisions/meaning/README.md) on training
+pages of English Wikipedia. We could ask four different questions on reserved
+articles.
+
+- **Same reference?** Among pairs with known destinations, how often did a
+  recurring exchange favor another display of the same page? Averaging within
+  each of 736 starting expressions first gave 71.90%, against 48.87% for
+  agreement on ordinary nearby positions. Ties receive half credit.
+- **Same claim?** Both blinded readers judged 32 of 128 preferred exchanges
+  equivalent in a new passage. A rival with stronger agreement in ordinary
+  positions got 21. The rival more often gave fluent English.
+- **Actual edit?** With the old expression and the changed interval identified,
+  consulting the surrounding positions on a single occasion recovered 10,236
+  exact replacements in 24,598 trials. Choosing by page count gave 9,394.
+- **New position?** When the originals lacked the required outer positions in
+  our retained sample, the most frequent exchange partner resolved some ties
+  correctly. Over 5,424 paired assignments this scored 52.17% against 52.14% for
+  transferring from a partner found using ordinary positions alone.
+
+The [comparisons and controls](revisions/meaning/test.md) suggest keeping track
+of which relationship was observed. A shared destination is useful evidence for
+a reference. It is a weak reason by itself to rewrite the surrounding claim.
+
+[The movement study](revisions/movement/README.md) asked the writer to decide on
+an edit **without** being told that anything had changed. Movement brought `a`
+and `an` into comparison. The new neighbor was useful for realizing a proposed
+order. But the new order itself was often wrong. A boundary test made the
+distinction sharper. Taking a longer expression improved exact ends of linked
+text from 259 to 410 of 526 in one sample and reduced correct moves from 76 to
+43 of 978 in another. Different uses of a Collection can call for different
+extents.
+
 ## From single words to documents
 
 The unit can change at every step. Letters arranged into words gave
@@ -406,6 +448,35 @@ After `shrugged his Imperial` this recovered `shoulders` despite no earlier
 gains on 15.59 million openings with a known last word, then 4,237 on 13.13
 million more. Remove just `nor`, `and` and `to` from the gains and losses for
 **new** adjacencies, and those net changes are +3 and −1.
+
+### What if the writer has to continue from its own choices?
+
+On [34,462,828 reserved openings](prose/combined/README.md), a fresh true
+opening each time gave 34.28% correct next decisions including End. Asking for a
+whole Collection gave 6.57% exact sixes where six positions remained. The
+[article-wide audit](prose/combined/checks/README.md) separates familiar phrases
+from new ones. In only 7,196 cases did the writer match a six missing as a unit
+from the available sources, out of 23,812,909 such targets. Even an examiner who
+could see the target and ignore the voting requirements found only
+[128,778 possible placements](prose/combined/checks/README.md#what-repeated-on-reserved-articles)
+using the two single-exchange constructions. An improvement in selection cannot
+fix most of the remaining failures.
+
+Take six and ask again. At [twelve positions](prose/combined/chains/test.md)
+this beat direct article alignment by 27,921. Among successes missing as a unit,
+1,543 required a different decision from direct alignment on **both** turns. By
+36 the overall advantage was 2,697. Excluding paragraphs with long training
+matches turned that into a loss of 731. Those figures weight every opening, so
+one long copied passage can account for many of them.
+
+On a [separate draw of one opening per selected article](prose/free/README.md),
+let the writer see its own words even when mistaken. Requiring a repeated six to
+have occurred twice at the proposed distance, when an alternative was available,
+reduced the number of drafts with repetitions from 83 to 38 of 8,990. Simply
+declining every avoidable repetition gave 36. Every change came after the writer
+diverged from the author. To decide if a change helped, we would have to read
+the result. The [fresh prompts](prose/prompts/README.md) already show how strict
+that test can be.
 
 ### One changed word can call for another
 
@@ -624,7 +695,7 @@ commands. Follow the links for the full denominators and the failures.
 | An unknown name                        | [First infer the available headings](inferred/README.md), [complete a name](name_endings/README.md), [write past its boundary](name_endings/continuing.md)                                                     |
 | A known speaker                        | [Speech transcripts](speakers/README.md) and [open dialogue](dialogue/README.md)                                                                                                                               |
 | Paired English texts                   | [English editions](editions/README.md), [article revisions](revisions/README.md), [simpler wording](simple/README.md) and [short descriptions](descriptions/README.md)                                         |
-| Positions in an article                | [Whole paragraph openings](prose/README.md), [free writing](prose/free/plan.md), [fresh prompts](prose/prompts/README.md) and [revising an earlier version](revisions/continuation/test.md)                    |
+| Positions in an article                | [Whole paragraph openings](prose/README.md), [free writing](prose/free/README.md), [fresh prompts](prose/prompts/README.md) and [revising an earlier version](revisions/continuation/test.md)                  |
 | Two ways to say the same thing         | [Control for wording](names/README.md), [change both wording and the requested fact](phrasing/README.md)                                                                                                       |
 
 ## Evidence and reproduction
