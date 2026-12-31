@@ -1,0 +1,50 @@
+reverse 1231
+near 1196
+far 22
+caps 1183
+of 1219
+keep 1222
+both 1186
+global 1196
+case 1227
+reversed 965
+four 1222
+exact 1226
+single 1226
+spellings 1224
+use-near 1226
+use-far 1204
+use-caps 1225
+use-keep 1225
+use-both 1224
+use-of 1227
+once 1225
+cross 1225
+later 1225
+previous 1225
+fresh 1226
+forward 1226
+01 1227
+23 1225
+keep01 1221
+both01 1185
+otherS 1225
+otherS01 1224
+title losses to of [('marked', 38), ('unmarked', 1)] initial words [('Order', 38), ('Purdue', 1)]
+different names 4 most repetitions 34
+word retained omitted mark
+Order 167 11044 True
+of 18563 202999 True
+Office 551 32 False
+and 4384 82983 True
+Aeronautics 251 0 False
+page row column short agreed_start agreed_letters previous later
+18151475 398943 19 NASA 5 5689 5689 5689
+5637457 70811 18 GPL 6 789 789 789
+63327993 1217025 14 TOCOG 1 12369 12349 12369
+246833 1408340 42 OAR 6 689 789 789
+3463 881 215 ICTY 3 3459 3479 3459
+67134870 1271136 36 NICHD ? 23569 23589 23569
+2929969 1628079 84 LOCOG 0 01256 01239 01259
+39719095 862707 61 ANZAC 4 46789 46789 46789
+agreed name minus initial [(-4, 3), (-3, 5), (-2, 16), (-1, 36), (0, 2299), (7, 1)]

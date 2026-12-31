@@ -1,0 +1,19 @@
+total 344107 different rows 1560 starts 355 word memberships 3520
+pages 1470 short spellings 315 top [('ICTY', 334), ('IFRCS', 183), ('CMS', 76), ('NICHD', 70), ('PLM', 58), ('LOCOG', 36)]
+trace ICTY positions ('sUUUsssU', 'sUUUsslU', ('1100101', '1110001')) frequency 154
+unique 344107 responses verified
+source 01 suffix sUUUsssU votes [0, 14] choice 1110001
+source 23 suffix lU votes [3, 3] choice 1100101
+7 to 8 344107 responses verified
+source 01 suffix sUUUsssU votes [171, 15] choice 1100101
+source 23 suffix sUUUsslU votes [0, 144] choice 1110001
+8 to 7 344107 responses verified
+source 01 suffix sUUUsssU votes [0, 186] choice 1110001
+source 23 suffix sUUUsslU votes [144, 0] choice 1100101
+A7B8 344107 responses verified
+source 01 suffix sUUUsssU votes [171, 15] choice 1100101
+source 23 suffix sUUUsslU votes [144, 0] choice 1100101
+A8B7 344107 responses verified
+source 01 suffix sUUUsssU votes [0, 186] choice 1110001
+source 23 suffix sUUUsslU votes [0, 144] choice 1110001
+reading [('different', 14), ('letters', 2375), ('letters_A7B8', 2350), ('letters_A8B7', 2351), ('letters_changed', 5), ('queries', 3659), ('reverse', 1231), ('reverse_A7B8', 1225), ('reverse_A8B7', 1225), ('reverse_changed', 0), ('starts', 4)]

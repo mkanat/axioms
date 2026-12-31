@@ -17,6 +17,11 @@ to propose initials in the first place was often wrong. In only 217 of those 860
 places did the next two positions actually contain two to seven capitals in one
 token and a closing parenthesis.
 
+The letters can be right for the wrong reason. In
+`Office of Scientific Research and Development`, O could come from either of the
+first two words. [Check which words supplied the letters](realign/README.md) and
+[write the two forms in the opposite order](realign/transfer/README.md).
+
 ## Learning from letter positions
 
 Try a column of letters from each word in a Collection, in either direction, on

@@ -1,0 +1,66 @@
+page row column changed_words 4079196 4306 25 Aeronautics
+literal continuation Choice(total=618, support=593, text='NASA )')
+old and new proposals, open outputs, reference NSA NASA 'NASA )' 'NASA )' 'NASA )'
+near .ssUssUU 10011 241 2683 prefer 0
+cross .ssUUsUU 11011 2912 8749 prefer 0
+page row column changed_words 4714713 33953 62 Archives
+literal continuation Choice(total=1738, support=57, text='PARC )')
+old and new proposals, open outputs, reference ARC AARC 'ARC )' 'AARC )' 'AARC )'
+near .ssUssUU 10011 241 2683 prefer 1
+cross .ssUsUUU 10111 823 3181 prefer 1
+page row column changed_words 4913016 42624 184
+literal continuation Choice(total=22, support=13, text='LWO )')
+old and new proposals, open outputs, reference BBWO BBWO 'LWO )' 'BBWO )' 'LWO )'
+near lUUssUUs 1100011 57 120 prefer 0
+cross lUUssUUs 1100011 57 79 prefer 1
+page row column changed_words 5352046 60882 3
+literal continuation Choice(total=1738, support=57, text='PARC )')
+old and new proposals, open outputs, reference IRC IRC 'PARC )' 'IRC )' 'IRC )'
+near _____UUU 111 47308 1451249 prefer 0
+cross _____UUU 111 48238 1455989 prefer 1
+page row column changed_words 73649911 1363585 9 Crescent
+literal continuation Choice(total=63, support=8, text='SRCS )')
+old and new proposals, open outputs, reference MRCS MRS 'MRCS )' 'MRS )' 'MRCS )'
+near slssUUUU 1111 20222 40234 prefer 1
+cross slssUUsU 1101 5945 22130 prefer 1
+mode changed_sign changed wins losses
+given False 185 22 10
+given True 183 62 15
+prefer False 795 11 15
+prefer True 350 19 11
+mode word changed_including_word gains losses
+given Addressing 1 0 1
+given Aeronautics 7 6 0
+given Alabama 4 3 0
+given Archives 4 2 0
+given Authors 3 0 1
+given Crescent 7 0 3
+given Foundation 39 27 2
+given Front 16 7 0
+given Fund 22 4 1
+given IV 2 0 1
+given Medicaid 1 1 0
+given Medicare 5 4 1
+given Melaka 5 0 1
+given Opposition 3 2 0
+given Ordination 2 1 0
+given Tribunal 3 2 0
+given al 1 1 0
+given all 4 1 0
+given changed 2 0 1
+given démocratique 2 1 0
+given into 10 2 0
+given over 12 1 2
+given since 3 0 1
+prefer Archives 5 1 0
+prefer Crescent 2 0 1
+prefer Foundation 29 9 2
+prefer Front 7 1 1
+prefer Fund 11 3 0
+prefer IV 7 0 1
+prefer Medicare 2 1 0
+prefer about 27 0 1
+prefer into 66 3 3
+prefer offers 6 1 1
+prefer over 29 1 1
+prefer published 59 0 1

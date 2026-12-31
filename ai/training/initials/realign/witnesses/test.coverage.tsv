@@ -1,0 +1,13 @@
+source	channel	eligible	conflict	unique	pairs	clean	unseen	all_unseen
+train	agree	3377	3	919	523	837	0	0
+train	article	3377	0	301	194	275	0	0
+train	body	3377	54	1501	999	1337	0	0
+train	fold_reverse	3377	36	1310	802	1188	5	5
+train	fold_start	3377	122	1742	1206	1560	0	0
+train	part23_reverse	3377	34	959	552	873	1	1
+train	part23_start	3377	49	1268	813	1125	0	0
+train	reverse	3377	34	1231	739	1120	3	3
+train	start	3377	58	1558	1055	1390	0	0
+dev	agree	3377	0	7	2	6	0	0
+dev	reverse	3377	0	53	30	49	1	1
+dev	start	3377	0	137	65	115	1	1

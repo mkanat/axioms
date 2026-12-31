@@ -1,0 +1,153 @@
+position n near keep cross
+z.literal 400530 90360 90362 90366
+pair.literal 400530 74225 74221 74224
+condition n near-near near-keep near-cross keep-near keep-keep keep-cross cross-near cross-keep cross-cross keep-old cross-old
+given 27113 12276 12298 12300 12278 12303 12311 12278 12303 12309 12303 12309
+z.revised 400530 91236 91273 91271 91237 91273 91270 91237 91273 91270 91267 91259
+z.revised.used 400530 17237 17167 17172 17470 17480 17486 17473 17484 17497 17506 17524
+z.prefer 400530 91442 91453 91455 91450 91464 91466 91450 91464 91466 91462 91460
+z.prefer.used 400530 6555 6593 6596 6651 6720 6721 6650 6720 6723 6720 6723
+pair.revised 400530 75284 75305 75307 75281 75302 75302 75281 75302 75303 75304 75306
+pair.revised.used 400530 24333 24225 24216 24602 24589 24572 24608 24598 24586 24660 24640
+pair.prefer 400530 75426 75432 75437 75432 75441 75446 75432 75441 75446 75445 75447
+pair.prefer.used 400530 8222 8245 8254 8322 8392 8396 8321 8393 8400 8392 8400
+form 27113 14814 14828 14829 14824 14841 14842 14824 14841 14842 14841 14841
+body 356133 66929 66933 66935 66933 66940 66942 66933 66940 66942 66944 66944
+start 50507 9541 9543 9547 9543 9545 9549 9543 9545 9549 9547 9549
+clear 352290 47565 47572 47577 47573 47583 47588 47573 47583 47588 47587 47589
+pair.fixed 400530 75426 75428 75428 75432 75436 75436 75432 75436 75436 75436 75436
+ordinary 373417 60612 60604 60608 60608 60600 60604 60608 60600 60604 60604 60606
+folded 399 63 64 64 64 65 65 64 65 65 65 65
+fresh 374 61 62 62 62 63 63 62 63 63 63 63
+pair.prefer.absent.proposed 400530 780 791 789 815 837 835 814 838 836 837 836
+pair.prefer.absent.correct 400530 63 64 64 64 65 65 64 65 65 65 65
+condition new old changed gain loss net pages+ tied_changed_pages pages- min_without_one max_without_one
+given cross-cross cross-near 450 58 27 31 55 203 25 29 32
+given keep-keep keep-near 530 71 46 25 63 230 40 22 27
+given cross-cross keep-keep 356 34 28 6 33 179 26 4 9
+given keep-keep near-near 546 76 49 27 70 290 46 24 29
+given cross-cross near-near 502 64 31 33 60 280 29 31 34
+given cross-old cross-near 450 58 27 31 55 203 25 29 32
+given keep-old keep-near 530 71 46 25 63 230 40 22 27
+given cross-cross cross-old 0 0 0 0 0 0 0 0 0
+given keep-keep keep-old 0 0 0 0 0 0 0 0 0
+given near-cross near-near 362 60 36 24 56 199 33 22 26
+given near-keep near-near 406 73 51 22 67 225 47 19 24
+z.revised cross-cross cross-near 1690 77 44 33 73 1343 42 31 34
+z.revised keep-keep keep-near 1956 85 49 36 82 1551 49 34 37
+z.revised cross-cross keep-keep 1366 39 42 -3 38 1107 42 -5 -2
+z.revised keep-keep near-near 2181 96 59 37 93 1704 58 35 39
+z.revised cross-cross near-near 1921 89 55 34 85 1499 52 32 36
+z.revised cross-old cross-near 922 55 33 22 53 753 32 20 23
+z.revised keep-old keep-near 1141 66 36 30 65 931 36 28 31
+z.revised cross-cross cross-old 855 25 14 11 24 711 14 9 12
+z.revised keep-keep keep-old 931 19 13 6 18 787 13 4 7
+z.revised near-cross near-near 1676 79 44 35 75 1334 42 33 36
+z.revised near-keep near-near 1952 85 48 37 82 1552 48 35 38
+z.prefer cross-cross cross-near 1144 49 33 16 46 920 31 14 17
+z.prefer keep-keep keep-near 1276 47 33 14 46 1043 33 12 15
+z.prefer cross-cross keep-keep 1002 29 27 2 29 828 27 1 3
+z.prefer keep-keep near-near 1362 57 35 22 56 1107 35 20 23
+z.prefer cross-cross near-near 1231 59 35 24 56 985 33 22 25
+z.prefer cross-old cross-near 194 24 14 10 23 151 13 9 11
+z.prefer keep-old keep-near 244 27 15 12 27 193 15 11 13
+z.prefer cross-cross cross-old 950 25 19 6 24 785 19 4 7
+z.prefer keep-keep keep-old 1032 20 18 2 19 862 18 0 3
+z.prefer near-cross near-near 1136 48 35 13 45 913 33 11 14
+z.prefer near-keep near-near 1275 46 35 11 45 1042 35 9 12
+pair.revised cross-cross cross-near 1870 46 24 22 45 1525 22 21 24
+pair.revised keep-keep keep-near 2232 54 33 21 54 1824 32 20 23
+pair.revised cross-cross keep-keep 1428 22 21 1 22 1204 21 0 2
+pair.revised keep-keep near-near 2499 63 45 18 63 2002 44 17 20
+pair.revised cross-cross near-near 2129 55 36 19 54 1709 34 18 21
+pair.revised cross-old cross-near 1156 45 20 25 44 989 19 24 26
+pair.revised keep-old keep-near 1464 50 27 23 50 1247 27 22 24
+pair.revised cross-cross cross-old 842 1 4 -3 1 703 3 -4 -1
+pair.revised keep-keep keep-old 968 5 7 -2 5 825 6 -3 0
+pair.revised near-cross near-near 1843 45 22 23 44 1512 20 22 25
+pair.revised near-keep near-near 2222 53 32 21 53 1826 31 20 23
+pair.prefer cross-cross cross-near 1217 28 14 14 27 994 12 13 16
+pair.prefer keep-keep keep-near 1401 32 23 9 32 1159 22 8 11
+pair.prefer cross-cross keep-keep 998 14 9 5 14 865 9 4 6
+pair.prefer keep-keep near-near 1493 42 27 15 42 1222 26 14 17
+pair.prefer cross-cross near-near 1310 38 18 20 37 1060 16 19 22
+pair.prefer cross-old cross-near 247 26 11 15 25 204 10 14 16
+pair.prefer keep-old keep-near 321 30 17 13 30 263 17 12 14
+pair.prefer cross-cross cross-old 970 2 3 -1 2 806 2 -2 1
+pair.prefer keep-keep keep-old 1080 2 6 -4 2 917 5 -5 -2
+pair.prefer near-cross near-near 1206 27 16 11 26 984 14 10 13
+pair.prefer near-keep near-near 1397 31 25 6 31 1156 24 5 8
+form cross-cross cross-near 94 26 8 18 25 53 7 17 19
+body cross-cross cross-near 1119 19 10 9 19 916 9 8 11
+start cross-cross cross-near 94 9 3 6 9 82 3 5 7
+clear cross-cross cross-near 1173 28 13 15 27 959 11 14 17
+pair.fixed cross-cross cross-near 42 5 1 4 5 36 1 3 5
+pair.fixed keep-keep keep-near 59 5 1 4 5 53 1 3 5
+pair.fixed cross-cross keep-keep 33 1 1 0 1 30 1 -1 1
+pair.fixed keep-keep near-near 161 17 7 10 17 130 7 9 11
+pair.fixed cross-cross near-near 145 17 7 10 17 116 7 9 11
+pair.fixed cross-old cross-near 42 5 1 4 5 36 1 3 5
+pair.fixed keep-old keep-near 59 5 1 4 5 53 1 3 5
+pair.fixed cross-cross cross-old 0 0 0 0 0 0 0 0 0
+pair.fixed keep-keep keep-old 0 0 0 0 0 0 0 0 0
+pair.fixed near-cross near-near 49 5 3 2 5 41 3 1 3
+pair.fixed near-keep near-near 65 5 3 2 5 57 3 1 3
+ordinary cross-cross cross-near 1123 2 6 -4 2 948 5 -5 -2
+folded cross-cross cross-near 7 2 1 1 2 4 1 0 2
+fresh cross-cross cross-near 7 2 1 1 2 4 1 0 2
+pair.prefer.initials cross-cross cross-near 25 3 1 2 3 21 1 1 3
+pair.prefer.literal cross-cross cross-near 970 2 3 -1 2 806 2 -2 1
+pair.prefer.on cross-cross cross-near 149 20 4 16 20 123 4 15 17
+pair.prefer.off cross-cross cross-near 73 3 6 -3 3 64 6 -4 -2
+Unique alignments 11377
+group n words omissions rule correct marked true_omissions
+all 20993 4364 5106 near 20067 4906 4543
+all 20993 4364 5106 keep 20086 4897 4548
+all 20993 4364 5106 cross 20088 4895 4548
+all 20993 4364 5106 single 20079 4890 4541
+all 20993 4364 5106 lower 18581 6324 4509
+once 14098 4364 3080 near 13373 2931 2643
+once 14098 4364 3080 keep 13388 2922 2646
+once 14098 4364 3080 cross 13390 2920 2646
+once 14098 4364 3080 single 13382 2914 2639
+once 14098 4364 3080 lower 12323 4139 2722
+clear 18690 4144 4516 near 17834 4326 3993
+clear 18690 4144 4516 keep 17849 4315 3995
+clear 18690 4144 4516 cross 17851 4313 3995
+clear 18690 4144 4516 single 17842 4310 3989
+clear 18690 4144 4516 lower 16491 5647 3982
+removed 18 9 1 near 1 18 1
+removed 18 9 1 keep 15 2 0
+removed 18 9 1 cross 17 0 0
+removed 18 9 1 single 15 2 0
+removed 18 9 1 lower 16 3 1
+added 7 4 6 near 1 0 0
+added 7 4 6 keep 5 6 5
+added 7 4 6 cross 6 7 6
+added 7 4 6 single 3 4 3
+added 7 4 6 lower 4 3 3
+group unit changed gain loss net units+ tied_units units- min_without_one max_without_one
+all page 25 23 2 21 23 5728 2 20 22
+all word 25 23 2 21 12 4352 0 16 21
+once page 21 19 2 17 19 4139 2 16 18
+once word 21 19 2 17 11 4353 0 14 17
+clear page 21 19 2 17 19 5311 2 16 18
+clear word 21 19 2 17 11 4132 1 12 18
+removed page 18 17 1 16 17 0 1 15 17
+removed word 18 17 1 16 8 1 0 11 16
+added page 7 6 1 5 6 0 1 4 6
+added word 7 6 1 5 4 0 0 3 4
+changed_word now_marked omitted retained
+Aeronautics 0 0 5
+Alabama 0 0 2
+Archiving 0 0 2
+Crescent 1 3 1
+Foundation 0 0 1
+Front 0 0 3
+IT 0 0 1
+Opposition 0 0 1
+about 0 0 1
+currently 1 1 0
+having 1 1 0
+oxidation 0 1 1
+since 1 1 0

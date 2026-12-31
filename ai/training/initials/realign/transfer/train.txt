@@ -1,0 +1,9 @@
+unique 0 284386 omissions 138
+unique 1 284200 omissions 135
+unique 2 285267 omissions 136
+unique 3 284015 omissions 136
+ineligible source,short 83527
+01 counts 59751 59750 59745 59749 59751 59751 59751 87293 59751
+01 preserved rotations 11
+23 counts 59516 59516 59512 59516 59515 59516 59516 86708 59516
+23 preserved rotations 4

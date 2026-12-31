@@ -1,0 +1,11 @@
+left	right	eligible	left_only	right_only	same	conflict	neither
+reverse	start	3377	309	636	919	3	1510
+reverse	article	3377	1061	131	167	3	2015
+reverse	body	3377	319	589	910	2	1557
+article	body	3377	64	1264	233	4	1812
+reverse	title	3377	446	925	784	1	1221
+start	title	3377	480	632	1068	10	1187
+agree	title	3377	319	1110	599	1	1348
+reverse	dev_reverse	3377	1183	5	48	0	2141
+start	dev_start	3377	1463	42	94	1	1777
+agree	dev_agree	3377	912	0	7	0	2458

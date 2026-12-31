@@ -1,0 +1,8 @@
+left	right	eligible	left_only	right_only	same	conflict	neither
+reverse	start	3153	259	605	802	1	1486
+reverse	article	3153	901	116	156	5	1975
+reverse	body	3153	262	554	799	1	1537
+article	body	3153	62	1139	210	5	1737
+reverse	title	3153	413	884	648	1	1207
+start	title	3153	479	604	913	16	1141
+agree	title	3153	295	1026	506	1	1325

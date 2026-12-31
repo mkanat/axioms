@@ -1,0 +1,33 @@
+query spellings by direction 16666 all leading names verified
+distinct source passages 16834
+raw paragraphs [('new pair', 3306), ('old pair', 1087), ('proposals', 28101)] full 2383 distinct pairs 2081
+name lengths [(3, 196), (4, 862), (5, 638), (6, 339), (7, 215), (8, 80), (9, 39), (10, 14)]
+cross vs head changed gained lost net labels+ labels0 labels- omit_min omit_max
+cross keep full 45 1 1 0 1 16366 1 -1 1
+cross keep pair 45 1 1 0 1 16366 1 -1 1
+cross keep z 40 1 1 0 1 16366 1 -1 1
+cross lower full 40 0 1 -1 0 16367 1 -1 0
+cross lower pair 40 0 1 -1 0 16367 1 -1 0
+cross lower z 35 0 1 -1 0 16367 1 -1 0
+cross near full 227 18 0 18 16 16352 0 16 18
+cross near pair 226 29 1 28 23 16344 1 25 29
+cross near z 221 36 2 34 29 16337 2 31 35
+cross of full 124 9 0 9 9 16359 0 8 9
+cross of pair 123 13 1 12 11 16356 1 10 13
+cross of z 118 19 1 18 16 16351 1 16 19
+case short page row col source_page source_row source_col
+lost DPCM 2322 87747 55 20071256 42323264 75
+lost CHAB 4084808 431137 1 22795875 48021651 24
+lost JAH 4087133 440969 1 12746779 26663411 47
+extended WAGBI 4100225 497030 13 13036399 27470834 11
+lost SXL 4102721 506148 1 68674556 126242257 6
+lost MHDI 4114612 576065 1 6342737 9474731 5
+extended ETAN 4243540 1204226 1 4243636 1204672 6
+extended FECCA 4352200 1676577 1 31023763 64055345 22
+extended IAESTE 4539862 2514283 1 31430357 68606564 10
+extended ATMAE 4580942 2684732 104 7796225 13754000 11
+realigned ANZTLA 8475537 15599709 51 66256642 122562027 14
+realigned OEAS 12308344 25352193 67 65213 65574223 49
+realigned OPMG 12361276 25491447 23 27196816 57232738 24
+realigned IICSA 18458780 38835245 16 5316168 5468825 14
+realigned ODPM 23316659 49072398 24 4612618 2834047 78

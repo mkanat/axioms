@@ -35,6 +35,15 @@ optional indices and 20 GiB of temporary space. The article totals **include**
 the leads. Use [the overlap checks](articles/positions.md) when testing a
 continuation, since entire paragraphs sometimes recur on another page.
 
+For [2026 prose and links](links/README.md), keep the same Structured Wikipedia
+page assignments, download all sections and use their 3.39 billion training
+positions. The separate references are for evaluation. Allow 35 GiB for the
+source and 25 GiB for the prepared files, plus temporary space.
+
+For conversations see [short utterances](tatoeba.md) and
+[parliamentary speech](speech/README.md). Speech retains the original debate and
+turn order.
+
 ## Prepared text
 
 Tokens include punctuation. Removed counts are rows for the first three corpora

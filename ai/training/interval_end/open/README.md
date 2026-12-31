@@ -20,6 +20,9 @@ from its own mistake. This distinction matters in an open completion. We can use
 an earlier Collection even after supplying the closing word, but we must still
 decide every intervening Mass.
 
+[Following the writer further](cycles/README.md) shows why an apparently
+harmless four-word continuation often leads to endless repetition.
+
 ## A single writer
 
 The [paper](../../../symbols.md) asks how to use positions relative to several

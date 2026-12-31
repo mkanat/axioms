@@ -1,0 +1,15 @@
+original proposals 860 selected articles 716
+method still_projected same_spelling same_assignment
+near 716 716 716
+far 647 643 643
+caps 716 716 716
+keep 716 716 716
+both 716 716 716
+of 716 716 716
+single 632 630 630
+once 716 716 716
+cross 716 716 716
+previous 716 716 716
+later 716 716 716
+fresh 700 700 700
+forward 700 700 700

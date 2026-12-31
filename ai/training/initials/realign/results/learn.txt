@@ -1,0 +1,19 @@
+single 38373 1137868
+case 18553 1137868
+spellings 38373 575227
+write-single 39799 1137868
+01 26776 568586
+23 26980 569282
+once 344107 32764 not nearest
+pass 1 changed 32417 not nearest 32417
+pass 2 changed 2281 not nearest 32370
+pass 3 changed 1638 not nearest 32380
+pass 4 changed 1569 not nearest 32380
+pass 5 changed 1561 not nearest 32379
+pass 6 changed 1561 not nearest 32379
+pass 7 changed 1560 not nearest 32378
+pass 8 changed 1560 not nearest 32379
+repeats 6 period 2
+next part 1 ambiguous 86271 reassigned 0
+next part 2 ambiguous 86149 reassigned 215
+next part 3 ambiguous 85673 reassigned 327

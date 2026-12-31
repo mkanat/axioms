@@ -1,0 +1,40 @@
+lowercase frequent of and the for all 220
+method right compared_with_single changed single_wins control_wins
+two 2306 68 55 12
+four 2334 40 27 12
+lower 2353 24 9 13
+writer n candidate same spelling other project exact alias literal
+near 2375 2366 1921 1934 13 411 351 0 1404
+far 2375 2366 1893 1907 14 316 264 0 1443
+caps 2375 2366 1921 1927 6 421 357 0 1402
+keep 2375 2366 1932 1936 4 422 358 0 1402
+both 2375 2366 1926 1931 5 421 357 0 1402
+of 2375 2366 1925 1935 10 414 352 0 1403
+single 2375 2362 1906 1908 2 309 262 0 1445
+once 2375 2366 1932 1935 3 422 358 0 1402
+cross 2375 2366 1931 1934 3 422 358 0 1402
+previous 2375 2366 1931 1934 3 422 358 0 1402
+later 2375 2366 1930 1933 3 422 358 0 1402
+fresh 2375 2366 1920 1924 4 389 329 0 1413
+forward 2375 2366 1920 1924 4 389 329 0 1413
+A7B8 2375 2366 1930 1934 4 422 358 0 1402
+A8B7 2375 2366 1932 1935 3 422 358 0 1402
+openings 406365
+writer against condition changed gained lost net
+A7B8-A8B7 form 41 1 4 -3
+cross-near different spelling 9 0 0 0
+cross-near form 244 21 12 9
+cross-near off 2 0 0 0
+cross-near on 109 13 11 2
+cross-near overall 120 13 11 2
+later-previous form 7 1 1 0
+dev reverse cases 234 original expanded changed gained lost net
+z.literal 6 42 234 42 6 36
+z.prefer 6 42 234 42 6 36
+pair.literal 4 35 234 35 4 31
+pair.prefer 4 35 234 35 4 31
+test reverse cases 174 original expanded changed gained lost net
+z.literal 8 28 174 28 8 20
+z.prefer 8 28 174 28 8 20
+pair.literal 4 27 174 27 4 23
+pair.prefer 4 27 174 27 4 23

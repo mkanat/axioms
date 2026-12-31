@@ -1,0 +1,30 @@
+Order labels 316
+OBE Order of the British Empire loss 49
+OBE Order of the British Empire gain 11
+alternative loss 20 of the Order of the British Empire
+alternative loss 19 officer of the Order of the British Empire
+alternative gain 11 of the British Empire
+alternative loss 2 of the Most Excellent Order of the British Empire
+alternative loss 2 officer in the Order of the British Empire
+alternative loss 1 of an Order of the British Empire
+alternative loss 1 of the Most excellent Order of the British Empire
+alternative loss 1 of the said Most Excellent Order of the British Empire
+alternative loss 1 of Australia ; awarded Order of the British Empire
+alternative loss 1 on 12 June received the Order of the British Empire
+alternative loss 1 Ohara was awarded an honorary Order of the British Empire
+0 284386 138 20610
+01 568586 218 30304
+01a 285017 145 20963
+01b 283569 128 19620
+1 284200 135 20865
+2 285267 136 21060
+23 569282 210 30766
+23a 286199 158 21032
+23b 283083 125 19821
+3 284015 136 20405
+example 4388680 1854894 16 OBE source 01 masks 1011 10011 1000011 10000011
+merged lsssssUU lsssssUU [1, 17, 1, 2] 10011
+case lllUllUU lllUllUU [1, 1372, 1, 8] 10011
+separate lssSssUU lssSssUU [0, 0, 0, 2] 10000011
+lower lssUssUU lssUssUU [1, 447, 0, 4] 10011
+upper lllSllUU lllSllUU [0, 2, 1, 6] 10000011

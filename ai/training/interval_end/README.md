@@ -23,6 +23,10 @@ did, at 17/30. At another book's `to his imperial` the next word was `patron`.
 concentrated in very few prompts and frequent closing words. Writing the next
 two tokens improved. Getting the entire next six right remained rare.
 
+Follow the same Collection [past its closing word](after/README.md),
+[write six positions without corrections](open/README.md) or
+[trace the cycles that result on longer runs](open/cycles/README.md).
+
 ## What counted as evidence?
 
 We used the [paper's](../../symbols.md) positions of one Mass relative to

@@ -1,0 +1,677 @@
+coverage n
+joint.same_start.False 61
+joint.same_start.True 2299
+letters.- 24
+letters.? 22
+letters.both 2375
+letters.flags 1
+letters.only_a 8
+letters.only_b 4
+letters.reverse.False 1
+letters.reverse.True 604
+letters.title.False 8
+letters.title.True 1050
+letters.unavailable 7
+name.- 3
+name.? 3
+name.both 2411
+name.disagree 14
+name.only_a 2
+name.only_b 1
+name.reverse.False 9
+name.reverse.True 594
+name.title.False 18
+name.title.True 1038
+name.unavailable 74
+titles.0 1663
+titles.1 1710
+titles.2 4
+task n near far caps of keep both global case reversed four exact single spellings use-near use-far use-caps use-keep use-both use-of once cross later previous fresh forward 01 23 keep01 both01 otherS otherS01
+title 1710 1632 32 1659 1686 1650 1620 1632 1655 1314 1646 1657 1658 1661 1656 1641 1660 1657 1657 1660 1658 1658 1658 1658 1658 1658 1659 1658 1651 1620 1657 1657
+title.other 1603 1580 19 1553 1580 1584 1551 1580 1586 1260 1579 1590 1590 1590 1589 1574 1590 1590 1590 1589 1590 1590 1590 1590 1590 1590 1591 1590 1585 1552 1589 1590
+title.outside 1620 1597 19 1570 1597 1601 1568 1597 1603 1276 1596 1607 1607 1607 1606 1591 1606 1607 1606 1606 1607 1607 1607 1607 1607 1607 1608 1607 1602 1569 1606 1607
+title.different 1710 1632 32 1659 1686 1650 1620 1632 1655 1314 1646 1657 1658 1661 1656 1641 1660 1657 1657 1660 1658 1658 1658 1658 1658 1658 1659 1658 1651 1620 1657 1657
+title.clear 1527 1461 29 1483 1506 1476 1450 1461 1480 1170 1473 1483 1484 1487 1483 1471 1486 1483 1483 1487 1484 1484 1484 1484 1484 1484 1485 1484 1477 1451 1483 1483
+title.elsewhere 1671 1595 30 1622 1648 1613 1584 1595 1617 1287 1608 1619 1620 1623 1618 1603 1622 1619 1619 1622 1620 1620 1620 1620 1620 1620 1621 1620 1614 1584 1619 1619
+title.first 1233 1196 28 1196 1213 1212 1192 1196 1215 973 1206 1217 1218 1218 1216 1210 1217 1217 1217 1217 1218 1218 1218 1218 1218 1218 1219 1218 1213 1192 1217 1218
+title.own 39 37 2 37 38 37 36 37 38 27 38 38 38 38 38 38 38 38 38 38 38 38 38 38 38 38 38 38 37 36 38 38
+title.O 107 52 13 106 106 66 69 52 69 54 67 67 68 71 67 67 70 67 67 71 68 68 68 68 68 68 68 68 66 68 68 67
+title.of 90 35 13 89 89 49 52 35 52 38 50 50 51 54 50 50 54 50 51 54 51 51 51 51 51 51 51 51 49 51 51 50
+title.novel 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+title.folded 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+title.fresh 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+name.a 2427 2253 243 2246 2287 2305 2246 2251 2314 1898 2289 2312 2312 2314 2311 2293 2311 2310 2309 2313 2312 2314 2314 2314 2315 2315 2314 2313 2305 2246 2313 2312
+name.b 2426 2255 242 2245 2286 2304 2245 2253 2313 1901 2290 2311 2311 2313 2310 2292 2310 2309 2308 2312 2311 2313 2313 2313 2314 2314 2313 2312 2304 2245 2312 2311
+name 2411 2248 239 2238 2279 2297 2238 2246 2306 1893 2283 2304 2304 2306 2303 2285 2303 2302 2301 2305 2304 2306 2306 2306 2307 2307 2306 2305 2297 2238 2305 2304
+name.other 2305 2181 215 2139 2180 2198 2137 2179 2204 1826 2188 2205 2204 2205 2204 2185 2203 2203 2201 2204 2204 2206 2206 2206 2206 2206 2205 2205 2198 2138 2205 2205
+name.outside 2327 2201 217 2160 2201 2220 2158 2199 2226 1847 2209 2227 2226 2227 2226 2207 2224 2225 2222 2226 2226 2228 2228 2228 2228 2228 2227 2227 2220 2159 2227 2227
+name.different 2221 2077 68 2067 2108 2126 2067 2075 2135 1722 2112 2133 2133 2135 2132 2114 2132 2131 2130 2134 2133 2135 2135 2135 2136 2136 2135 2134 2126 2067 2134 2133
+name.clear 2210 2065 212 2058 2091 2105 2056 2064 2112 1724 2092 2113 2113 2114 2113 2101 2113 2111 2111 2115 2113 2114 2114 2114 2115 2115 2114 2114 2105 2057 2113 2112
+name.neither 1136 1026 210 1022 1039 1054 1021 1024 1057 889 1044 1056 1055 1056 1056 1048 1055 1054 1053 1056 1055 1057 1057 1057 1057 1057 1055 1056 1053 1021 1058 1055
+letters.a 2383 2172 154 2281 2227 2343 2289 2237 2353 1841 2330 2350 2353 2356 2335 2327 2350 2349 2350 2340 2353 2353 2356 2353 2356 2357 2355 2354 2343 2289 2355 2354
+letters.b 2379 2172 151 2282 2227 2343 2290 2235 2352 1839 2328 2349 2352 2354 2335 2326 2351 2349 2350 2340 2352 2352 2355 2352 2354 2355 2354 2353 2343 2290 2354 2352
+letters 2375 2169 151 2279 2224 2340 2287 2233 2349 1838 2326 2346 2349 2351 2332 2324 2348 2346 2347 2337 2349 2349 2352 2349 2352 2353 2351 2350 2340 2287 2352 2349
+letters.other 2267 2101 123 2174 2119 2236 2180 2165 2241 1770 2227 2242 2244 2245 2228 2219 2243 2242 2242 2231 2244 2244 2247 2244 2246 2247 2245 2245 2236 2181 2247 2245
+letters.outside 2289 2121 125 2195 2140 2258 2201 2185 2263 1790 2248 2264 2266 2267 2250 2241 2264 2264 2263 2253 2266 2266 2269 2266 2268 2269 2267 2267 2258 2202 2269 2267
+letters.different 2202 2109 49 2116 2148 2181 2120 2120 2189 1743 2165 2187 2187 2189 2184 2167 2185 2185 2184 2186 2187 2189 2189 2189 2190 2190 2189 2189 2181 2120 2187 2186
+letters.clear 2181 1996 133 2101 2046 2149 2106 2056 2156 1675 2136 2157 2159 2160 2145 2141 2159 2156 2158 2150 2159 2158 2161 2158 2161 2162 2160 2160 2149 2107 2161 2158
+initial 2375 2303 227 2295 2339 2356 2295 2302 2366 1932 2341 2362 2362 2364 2360 2343 2360 2360 2359 2362 2362 2364 2364 2364 2365 2365 2364 2364 2356 2295 2363 2362
+letters.neither 1096 929 127 1040 962 1071 1046 992 1074 826 1063 1072 1074 1075 1059 1061 1074 1072 1073 1062 1074 1074 1077 1074 1076 1077 1074 1075 1070 1046 1079 1075
+name.novel 52 48 13 48 48 48 48 48 48 48 48 48 48 48 47 48 48 48 48 47 48 48 48 48 48 48 48 48 48 48 48 48
+name.folded 43 39 11 39 39 39 39 39 39 39 39 39 39 39 38 39 39 39 39 38 39 39 39 39 39 39 39 39 39 39 39 39
+name.fresh 39 35 11 35 35 35 35 35 35 35 35 35 35 35 34 35 35 35 35 34 35 35 35 35 35 35 35 35 35 35 35 35
+letters.novel 50 41 8 50 41 50 50 45 49 40 48 50 50 50 48 50 50 50 50 48 50 50 50 50 50 50 49 50 50 50 49 49
+letters.folded 42 34 7 42 34 42 42 37 41 33 40 42 42 42 40 42 42 42 42 40 42 42 42 42 42 42 41 42 42 42 41 41
+letters.fresh 38 30 7 38 30 38 38 33 37 29 36 38 38 38 36 38 38 38 38 36 38 38 38 38 38 38 37 38 38 38 37 37
+name.same 190 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171 171
+letters.same 173 60 102 163 76 159 167 113 160 95 161 159 162 162 148 157 163 161 163 151 162 160 163 160 162 163 162 161 159 167 165 163
+name.O 106 67 24 99 99 99 101 67 102 67 95 99 100 101 99 100 100 99 100 101 100 100 100 100 101 101 101 100 99 100 100 99
+letters.O 108 68 28 105 105 104 107 68 108 68 99 104 105 106 104 105 105 104 105 106 105 105 105 105 106 106 106 105 104 106 105 104
+letters.of 86 48 26 84 84 82 86 48 86 48 78 82 83 84 82 83 84 82 84 84 83 83 83 83 84 84 84 83 82 85 83 82
+name.of 84 47 22 78 78 77 80 47 80 46 74 77 78 79 77 78 79 77 79 79 78 78 78 78 79 79 79 78 77 79 78 77
+task method versus changed won lost net pages+ pages0_changed pages- omit_min omit_max
+initial cross single 2 2 0 2 2 0 0 1 1
+initial cross use-keep 4 4 0 4 4 0 0 3 3
+initial cross use-near 4 4 0 4 4 0 0 3 3
+initial otherS near 66 63 3 60 62 0 3 58 61
+initial single both 79 73 6 67 70 0 6 65 68
+initial single caps 79 73 6 67 70 0 6 65 68
+initial single case 10 3 7 -4 3 0 7 -5 -3
+initial single exact 2 1 1 0 1 0 1 -1 1
+initial single far 2155 2144 9 2135 1720 5 5 2126 2136
+initial single four 28 24 3 21 24 1 3 20 22
+initial single global 66 63 3 60 62 0 3 58 61
+initial single keep 12 9 3 6 9 0 3 5 7
+initial single near 65 62 3 59 61 0 3 57 60
+initial single of 35 29 6 23 29 0 6 22 24
+initial single otherS 5 2 3 -1 2 0 3 -2 0
+initial single reversed 440 435 5 430 413 0 5 427 431
+initial single spellings 2 0 2 -2 0 0 2 -1 -1
+letters cross single 5 2 2 0 2 1 2 -1 1
+letters cross use-keep 13 7 4 3 7 2 4 2 4
+letters cross use-near 21 18 1 17 18 2 1 16 18
+letters forward fresh 1 1 0 1 1 0 0 0 0
+letters later cross 4 3 0 3 3 1 0 2 3
+letters later previous 4 3 0 3 3 1 0 2 3
+letters otherS near 194 187 4 183 178 4 3 180 184
+letters single both 89 75 13 62 72 1 13 60 63
+letters single caps 96 82 12 70 79 2 12 68 71
+letters single case 20 9 9 0 9 2 9 -1 1
+letters single exact 10 6 3 3 6 1 3 2 4
+letters single far 2231 2209 11 2198 1760 10 6 2188 2199
+letters single four 35 28 5 23 28 2 5 22 24
+letters single global 130 122 6 116 115 2 6 113 117
+letters single keep 27 17 8 9 17 2 8 8 10
+letters single near 192 185 5 180 175 3 4 177 181
+letters single of 146 135 10 125 129 2 9 122 126
+letters single otherS 10 3 6 -3 3 1 6 -4 -2
+letters single reversed 527 517 6 511 479 3 5 508 512
+letters single spellings 2 0 2 -2 0 0 2 -1 -1
+letters.O cross use-keep 1 1 0 1 1 0 0 0 0
+letters.O cross use-near 1 1 0 1 1 0 0 0 0
+letters.O otherS near 37 37 0 37 36 0 0 35 36
+letters.O single both 4 1 3 -2 1 0 3 -3 -1
+letters.O single caps 6 3 3 0 3 0 3 -1 1
+letters.O single case 3 0 3 -3 0 0 3 -2 -2
+letters.O single exact 1 1 0 1 1 0 0 0 0
+letters.O single far 82 79 2 77 77 1 2 75 78
+letters.O single four 9 7 1 6 7 1 1 5 7
+letters.O single global 37 37 0 37 36 0 0 35 36
+letters.O single keep 1 1 0 1 1 0 0 0 0
+letters.O single near 37 37 0 37 36 0 0 35 36
+letters.O single of 6 3 3 0 3 0 3 -1 1
+letters.O single reversed 39 38 1 37 38 0 1 36 38
+letters.O single spellings 1 0 1 -1 0 0 1 0 0
+letters.a cross single 5 2 2 0 2 1 2 -1 1
+letters.a cross use-keep 14 8 4 4 8 2 4 3 5
+letters.a cross use-near 22 19 1 18 19 2 1 17 19
+letters.a forward fresh 1 1 0 1 1 0 0 0 0
+letters.a later cross 4 3 0 3 3 1 0 2 3
+letters.a later previous 4 3 0 3 3 1 0 2 3
+letters.a otherS near 196 188 5 183 179 4 4 180 184
+letters.a single both 93 78 14 64 75 1 13 62 66
+letters.a single caps 100 85 13 72 82 2 12 70 74
+letters.a single case 22 10 10 0 10 2 10 -1 1
+letters.a single exact 10 6 3 3 6 1 3 2 4
+letters.a single far 2236 2211 12 2199 1762 11 7 2189 2200
+letters.a single four 37 29 6 23 29 2 6 22 24
+letters.a single global 133 123 7 116 116 3 6 113 118
+letters.a single keep 30 19 9 10 19 2 8 9 12
+letters.a single near 195 187 6 181 177 3 4 178 183
+letters.a single of 149 137 11 126 131 2 9 123 128
+letters.a single otherS 11 4 6 -2 4 1 6 -3 -1
+letters.a single reversed 529 518 6 512 480 4 5 509 513
+letters.a single spellings 3 0 3 -3 0 0 3 -2 -2
+letters.b cross single 5 2 2 0 2 1 2 -1 1
+letters.b cross use-keep 13 7 4 3 7 2 4 2 4
+letters.b cross use-near 21 18 1 17 18 2 1 16 18
+letters.b forward fresh 1 1 0 1 1 0 0 0 0
+letters.b later cross 4 3 0 3 3 1 0 2 3
+letters.b later previous 4 3 0 3 3 1 0 2 3
+letters.b otherS near 195 187 5 182 178 4 4 179 183
+letters.b single both 89 75 13 62 72 1 13 60 63
+letters.b single caps 96 82 12 70 79 2 12 68 71
+letters.b single case 20 9 9 0 9 2 9 -1 1
+letters.b single exact 10 6 3 3 6 1 3 2 4
+letters.b single far 2235 2212 11 2201 1761 10 6 2191 2202
+letters.b single four 36 29 5 24 29 2 5 23 25
+letters.b single global 131 123 6 117 116 2 6 114 118
+letters.b single keep 27 17 8 9 17 2 8 8 10
+letters.b single near 192 185 5 180 175 3 4 177 181
+letters.b single of 146 135 10 125 129 2 9 122 126
+letters.b single otherS 11 4 6 -2 4 1 6 -3 -1
+letters.b single reversed 529 519 6 513 481 3 5 510 514
+letters.b single spellings 2 0 2 -2 0 0 2 -1 -1
+letters.clear cross single 4 1 2 -1 1 1 2 -2 0
+letters.clear cross use-keep 10 5 3 2 5 2 3 1 3
+letters.clear cross use-near 17 14 1 13 14 2 1 12 14
+letters.clear forward fresh 1 1 0 1 1 0 0 0 0
+letters.clear later cross 4 3 0 3 3 1 0 2 3
+letters.clear later previous 4 3 0 3 3 1 0 2 3
+letters.clear otherS near 176 169 4 165 161 4 3 162 166
+letters.clear single both 74 63 10 53 61 1 10 51 54
+letters.clear single caps 78 67 9 58 65 2 9 56 59
+letters.clear single case 15 8 5 3 8 2 5 2 4
+letters.clear single exact 9 5 3 2 5 1 3 1 3
+letters.clear single far 2054 2036 10 2026 1641 7 6 2016 2027
+letters.clear single four 32 27 4 23 27 1 4 22 24
+letters.clear single global 115 108 5 103 102 2 5 100 104
+letters.clear single keep 24 16 6 10 16 2 6 9 11
+letters.clear single near 173 167 4 163 158 3 3 160 164
+letters.clear single of 130 121 8 113 115 2 7 110 114
+letters.clear single otherS 9 3 5 -2 3 1 5 -3 -1
+letters.clear single reversed 494 487 3 484 452 3 3 481 485
+letters.clear single spellings 1 0 1 -1 0 0 1 0 0
+letters.different cross single 2 2 0 2 2 0 0 1 1
+letters.different cross use-keep 4 4 0 4 4 0 0 3 3
+letters.different cross use-near 5 5 0 5 5 0 0 4 4
+letters.different otherS near 85 81 3 78 80 1 3 76 79
+letters.different single both 80 73 6 67 70 1 6 65 68
+letters.different single caps 84 77 6 71 74 1 6 69 72
+letters.different single case 11 4 6 -2 4 1 6 -3 -1
+letters.different single exact 2 1 1 0 1 0 1 -1 1
+letters.different single far 2158 2144 6 2138 1720 9 3 2129 2139
+letters.different single four 29 25 3 22 25 1 3 21 23
+letters.different single global 73 70 3 67 69 0 3 65 68
+letters.different single keep 13 9 3 6 9 1 3 5 7
+letters.different single near 84 81 3 78 80 0 3 76 79
+letters.different single of 51 45 6 39 45 0 6 38 40
+letters.different single otherS 5 2 2 0 2 1 2 -1 1
+letters.different single reversed 452 447 3 444 423 2 3 441 445
+letters.different single spellings 2 0 2 -2 0 0 2 -1 -1
+letters.folded cross use-near 2 2 0 2 2 0 0 1 1
+letters.folded otherS near 7 7 0 7 6 0 0 5 6
+letters.folded single case 1 1 0 1 1 0 0 0 0
+letters.folded single far 35 35 0 35 33 0 0 32 34
+letters.folded single four 2 2 0 2 2 0 0 1 1
+letters.folded single global 5 5 0 5 5 0 0 4 4
+letters.folded single near 8 8 0 8 7 0 0 6 7
+letters.folded single of 8 8 0 8 7 0 0 6 7
+letters.folded single otherS 1 1 0 1 1 0 0 0 0
+letters.folded single reversed 9 9 0 9 8 0 0 7 8
+letters.fresh cross use-near 2 2 0 2 2 0 0 1 1
+letters.fresh otherS near 7 7 0 7 6 0 0 5 6
+letters.fresh single case 1 1 0 1 1 0 0 0 0
+letters.fresh single far 31 31 0 31 29 0 0 28 30
+letters.fresh single four 2 2 0 2 2 0 0 1 1
+letters.fresh single global 5 5 0 5 5 0 0 4 4
+letters.fresh single near 8 8 0 8 7 0 0 6 7
+letters.fresh single of 8 8 0 8 7 0 0 6 7
+letters.fresh single otherS 1 1 0 1 1 0 0 0 0
+letters.fresh single reversed 9 9 0 9 8 0 0 7 8
+letters.neither cross single 5 2 2 0 2 1 2 -1 1
+letters.neither cross use-keep 12 6 4 2 6 2 4 1 3
+letters.neither cross use-near 19 16 1 15 16 2 1 14 16
+letters.neither forward fresh 1 1 0 1 1 0 0 0 0
+letters.neither later cross 4 3 0 3 3 1 0 2 3
+letters.neither later previous 4 3 0 3 3 1 0 2 3
+letters.neither otherS near 155 151 1 150 144 4 0 147 150
+letters.neither single both 49 38 10 28 37 1 10 26 29
+letters.neither single caps 54 43 9 34 42 2 9 32 35
+letters.neither single case 16 7 7 0 7 2 7 -1 1
+letters.neither single exact 9 5 3 2 5 1 3 1 3
+letters.neither single far 974 956 9 947 810 8 7 939 948
+letters.neither single four 20 15 4 11 15 1 4 10 12
+letters.neither single global 94 87 5 82 82 2 5 79 83
+letters.neither single keep 19 10 7 3 10 2 7 2 4
+letters.neither single near 155 149 4 145 141 3 3 142 146
+letters.neither single of 127 119 7 112 113 2 6 109 113
+letters.neither single otherS 8 1 6 -5 1 1 6 -6 -4
+letters.neither single reversed 260 252 4 248 237 4 3 245 249
+letters.neither single spellings 1 0 1 -1 0 0 1 0 0
+letters.novel cross use-near 2 2 0 2 2 0 0 1 1
+letters.novel otherS near 8 8 0 8 6 0 0 5 7
+letters.novel single case 1 1 0 1 1 0 0 0 0
+letters.novel single far 42 42 0 42 40 0 0 39 41
+letters.novel single four 2 2 0 2 2 0 0 1 1
+letters.novel single global 5 5 0 5 5 0 0 4 4
+letters.novel single near 9 9 0 9 7 0 0 6 8
+letters.novel single of 9 9 0 9 7 0 0 6 8
+letters.novel single otherS 1 1 0 1 1 0 0 0 0
+letters.novel single reversed 10 10 0 10 8 0 0 7 9
+letters.of cross use-keep 1 1 0 1 1 0 0 0 0
+letters.of cross use-near 1 1 0 1 1 0 0 0 0
+letters.of otherS near 35 35 0 35 34 0 0 33 34
+letters.of single both 3 0 3 -3 0 0 3 -2 -2
+letters.of single caps 5 2 3 -1 2 0 3 -2 0
+letters.of single case 3 0 3 -3 0 0 3 -2 -2
+letters.of single exact 1 1 0 1 1 0 0 0 0
+letters.of single far 62 59 2 57 57 1 2 55 58
+letters.of single four 8 6 1 5 6 1 1 4 6
+letters.of single global 35 35 0 35 34 0 0 33 34
+letters.of single keep 1 1 0 1 1 0 0 0 0
+letters.of single near 35 35 0 35 34 0 0 33 34
+letters.of single of 5 2 3 -1 2 0 3 -2 0
+letters.of single reversed 37 36 1 35 36 0 1 34 36
+letters.of single spellings 1 0 1 -1 0 0 1 0 0
+letters.other cross single 5 2 2 0 2 1 2 -1 1
+letters.other cross use-keep 12 6 4 2 6 2 4 1 3
+letters.other cross use-near 20 17 1 16 17 2 1 15 17
+letters.other forward fresh 1 1 0 1 1 0 0 0 0
+letters.other later cross 4 3 0 3 3 1 0 2 3
+letters.other later previous 4 3 0 3 3 1 0 2 3
+letters.other otherS near 157 150 4 146 143 4 3 143 147
+letters.other single both 85 74 10 64 71 1 10 62 65
+letters.other single caps 90 79 9 70 76 2 9 68 71
+letters.other single case 17 9 6 3 9 2 6 2 4
+letters.other single exact 9 5 3 2 5 1 3 1 3
+letters.other single far 2149 2130 9 2121 1711 9 4 2111 2122
+letters.other single four 26 21 4 17 21 1 4 16 18
+letters.other single global 93 85 6 79 81 2 6 76 80
+letters.other single keep 26 16 8 8 16 2 8 7 9
+letters.other single near 155 148 5 143 140 3 4 140 144
+letters.other single of 140 132 7 125 126 2 6 122 126
+letters.other single otherS 10 3 6 -3 3 1 6 -4 -2
+letters.other single reversed 488 479 5 474 448 3 4 471 475
+letters.other single spellings 1 0 1 -1 0 0 1 0 0
+letters.outside cross single 5 2 2 0 2 1 2 -1 1
+letters.outside cross use-keep 12 6 4 2 6 2 4 1 3
+letters.outside cross use-near 20 17 1 16 17 2 1 15 17
+letters.outside forward fresh 1 1 0 1 1 0 0 0 0
+letters.outside later cross 4 3 0 3 3 1 0 2 3
+letters.outside later previous 4 3 0 3 3 1 0 2 3
+letters.outside otherS near 159 152 4 148 145 4 3 145 149
+letters.outside single both 86 75 10 65 72 1 10 63 66
+letters.outside single caps 91 80 9 71 77 2 9 69 72
+letters.outside single case 17 9 6 3 9 2 6 2 4
+letters.outside single exact 9 5 3 2 5 1 3 1 3
+letters.outside single far 2169 2150 9 2141 1723 9 4 2131 2142
+letters.outside single four 27 22 4 18 22 1 4 17 19
+letters.outside single global 95 87 6 81 83 2 6 78 82
+letters.outside single keep 26 16 8 8 16 2 8 7 9
+letters.outside single near 157 150 5 145 142 3 4 142 146
+letters.outside single of 141 133 7 126 127 2 6 123 127
+letters.outside single otherS 10 3 6 -3 3 1 6 -4 -2
+letters.outside single reversed 490 481 5 476 450 3 4 473 477
+letters.outside single spellings 1 0 1 -1 0 0 1 0 0
+letters.same cross single 3 0 2 -2 0 1 2 -2 -1
+letters.same cross use-keep 9 3 4 -1 3 2 4 -2 0
+letters.same cross use-near 16 13 1 12 13 2 1 11 13
+letters.same forward fresh 1 1 0 1 1 0 0 0 0
+letters.same later cross 4 3 0 3 3 1 0 2 3
+letters.same later previous 4 3 0 3 3 1 0 2 3
+letters.same otherS near 109 106 1 105 101 3 0 102 105
+letters.same single both 9 2 7 -5 2 0 7 -6 -4
+letters.same single caps 12 5 6 -1 5 1 6 -2 0
+letters.same single case 9 5 3 2 5 1 3 1 3
+letters.same single exact 8 5 2 3 5 1 2 2 4
+letters.same single far 73 65 5 60 59 4 4 58 61
+letters.same single four 6 3 2 1 3 1 2 0 2
+letters.same single global 57 52 3 49 50 2 3 47 50
+letters.same single keep 14 8 5 3 8 1 5 2 4
+letters.same single near 108 104 2 102 98 3 1 99 103
+letters.same single of 95 90 4 86 85 2 3 83 87
+letters.same single otherS 5 1 4 -3 1 0 4 -4 -2
+letters.same single reversed 75 70 3 67 65 2 3 64 68
+name cross single 5 2 0 2 2 3 0 1 2
+name cross use-keep 8 4 0 4 4 4 0 3 4
+name cross use-near 5 4 1 3 4 0 1 2 4
+name forward fresh 1 0 0 0 0 1 0 0 0
+name later cross 2 0 0 0 0 2 0 0 0
+name later previous 2 0 0 0 0 2 0 0 0
+name once single 2 0 0 0 0 2 0 0 0
+name otherS near 69 60 3 57 60 5 3 56 58
+name single both 87 73 7 66 70 6 7 64 67
+name single caps 84 73 7 66 70 4 7 64 67
+name single case 16 4 6 -2 4 6 6 -3 -1
+name single exact 6 1 1 0 1 4 1 -1 1
+name single far 2171 2090 25 2065 1690 38 18 2057 2066
+name single four 33 23 2 21 23 8 2 20 22
+name single global 71 61 3 58 61 6 3 57 59
+name single keep 21 10 3 7 10 8 3 6 8
+name single near 68 59 3 56 59 5 3 55 57
+name single of 42 30 5 25 30 7 5 24 26
+name single otherS 9 2 3 -1 2 4 3 -2 0
+name single reversed 444 423 12 411 403 8 11 408 412
+name single spellings 2 0 2 -2 0 0 2 -1 -1
+name.O cross use-keep 1 1 0 1 1 0 0 0 0
+name.O cross use-near 1 1 0 1 1 0 0 0 0
+name.O otherS near 35 33 0 33 33 1 0 32 33
+name.O single both 4 1 2 -1 1 1 2 -2 0
+name.O single caps 6 3 2 1 3 1 2 0 2
+name.O single case 4 0 2 -2 0 2 2 -2 -1
+name.O single exact 1 1 0 1 1 0 0 0 0
+name.O single far 82 77 1 76 75 4 1 74 77
+name.O single four 7 5 0 5 5 2 0 4 5
+name.O single global 34 33 0 33 33 0 0 32 32
+name.O single keep 1 1 0 1 1 0 0 0 0
+name.O single near 34 33 0 33 33 0 0 32 32
+name.O single of 7 3 2 1 3 2 2 0 2
+name.O single otherS 1 0 0 0 0 1 0 0 0
+name.O single reversed 37 34 1 33 34 2 1 32 34
+name.O single spellings 1 0 1 -1 0 0 1 0 0
+name.a cross single 5 2 0 2 2 3 0 1 2
+name.a cross use-keep 8 4 0 4 4 4 0 3 4
+name.a cross use-near 5 4 1 3 4 0 1 2 4
+name.a forward fresh 1 0 0 0 0 1 0 0 0
+name.a later cross 2 0 0 0 0 2 0 0 0
+name.a later previous 2 0 0 0 0 2 0 0 0
+name.a once single 2 0 0 0 0 2 0 0 0
+name.a otherS near 72 63 3 60 63 5 3 59 61
+name.a single both 88 73 7 66 70 7 7 64 67
+name.a single caps 85 73 7 66 70 5 7 64 67
+name.a single case 17 4 6 -2 4 7 6 -3 -1
+name.a single exact 6 1 1 0 1 4 1 -1 1
+name.a single far 2182 2095 26 2069 1694 41 19 2061 2070
+name.a single four 35 25 2 23 25 8 2 22 24
+name.a single global 75 64 3 61 64 7 3 60 62
+name.a single keep 22 10 3 7 10 9 3 6 8
+name.a single near 72 62 3 59 62 6 3 58 60
+name.a single of 43 30 5 25 30 8 5 24 26
+name.a single otherS 10 2 3 -1 2 5 3 -2 0
+name.a single reversed 447 426 12 414 406 8 11 411 415
+name.a single spellings 2 0 2 -2 0 0 2 -1 -1
+name.b cross single 5 2 0 2 2 3 0 1 2
+name.b cross use-keep 8 4 0 4 4 4 0 3 4
+name.b cross use-near 5 4 1 3 4 0 1 2 4
+name.b forward fresh 1 0 0 0 0 1 0 0 0
+name.b later cross 2 0 0 0 0 2 0 0 0
+name.b later previous 2 0 0 0 0 2 0 0 0
+name.b once single 2 0 0 0 0 2 0 0 0
+name.b otherS near 72 60 3 57 60 8 3 56 58
+name.b single both 87 73 7 66 70 6 7 64 67
+name.b single caps 84 73 7 66 70 4 7 64 67
+name.b single case 16 4 6 -2 4 6 6 -3 -1
+name.b single exact 6 1 1 0 1 4 1 -1 1
+name.b single far 2182 2096 27 2069 1694 41 18 2061 2070
+name.b single four 35 23 2 21 23 10 2 20 22
+name.b single global 74 61 3 58 61 9 3 57 59
+name.b single keep 21 10 3 7 10 8 3 6 8
+name.b single near 71 59 3 56 59 8 3 55 57
+name.b single of 42 30 5 25 30 7 5 24 26
+name.b single otherS 9 2 3 -1 2 4 3 -2 0
+name.b single reversed 446 423 13 410 403 9 12 407 411
+name.b single spellings 2 0 2 -2 0 0 2 -1 -1
+name.clear cross single 4 1 0 1 1 3 0 0 1
+name.clear cross use-keep 6 3 0 3 3 3 0 2 3
+name.clear cross use-near 3 2 1 1 2 0 1 0 2
+name.clear forward fresh 1 0 0 0 0 1 0 0 0
+name.clear later cross 2 0 0 0 0 2 0 0 0
+name.clear later previous 2 0 0 0 0 2 0 0 0
+name.clear once single 2 0 0 0 0 2 0 0 0
+name.clear otherS near 60 51 3 48 51 6 3 47 49
+name.clear single both 73 62 5 57 60 5 5 55 58
+name.clear single caps 69 60 5 55 58 4 5 53 56
+name.clear single case 13 4 3 1 4 6 3 0 2
+name.clear single exact 6 1 1 0 1 4 1 -1 1
+name.clear single far 1997 1923 22 1901 1573 35 17 1893 1902
+name.clear single four 30 22 1 21 22 7 1 20 22
+name.clear single global 60 51 2 49 51 7 2 48 50
+name.clear single keep 19 10 2 8 10 7 2 7 9
+name.clear single near 58 50 2 48 50 6 2 47 49
+name.clear single of 35 25 3 22 25 7 3 21 23
+name.clear single otherS 8 2 2 0 2 4 2 -1 1
+name.clear single reversed 416 398 9 389 380 8 8 386 390
+name.clear single spellings 1 0 1 -1 0 0 1 0 0
+name.different cross single 5 2 0 2 2 3 0 1 2
+name.different cross use-keep 8 4 0 4 4 4 0 3 4
+name.different cross use-near 5 4 1 3 4 0 1 2 4
+name.different forward fresh 1 0 0 0 0 1 0 0 0
+name.different later cross 2 0 0 0 0 2 0 0 0
+name.different later previous 2 0 0 0 0 2 0 0 0
+name.different once single 2 0 0 0 0 2 0 0 0
+name.different otherS near 69 60 3 57 60 5 3 56 58
+name.different single both 87 73 7 66 70 6 7 64 67
+name.different single caps 84 73 7 66 70 4 7 64 67
+name.different single case 16 4 6 -2 4 6 6 -3 -1
+name.different single exact 6 1 1 0 1 4 1 -1 1
+name.different single far 2171 2090 25 2065 1690 38 18 2057 2066
+name.different single four 33 23 2 21 23 8 2 20 22
+name.different single global 71 61 3 58 61 6 3 57 59
+name.different single keep 21 10 3 7 10 8 3 6 8
+name.different single near 68 59 3 56 59 5 3 55 57
+name.different single of 42 30 5 25 30 7 5 24 26
+name.different single otherS 9 2 3 -1 2 4 3 -2 0
+name.different single reversed 444 423 12 411 403 8 11 408 412
+name.different single spellings 2 0 2 -2 0 0 2 -1 -1
+name.folded cross use-near 1 1 0 1 1 0 0 0 0
+name.folded single far 32 28 0 28 27 3 0 26 28
+name.fresh cross use-near 1 1 0 1 1 0 0 0 0
+name.fresh single far 28 24 0 24 23 3 0 22 24
+name.neither cross single 5 2 0 2 2 3 0 1 2
+name.neither cross use-keep 7 3 0 3 3 4 0 2 3
+name.neither cross use-near 3 2 1 1 2 0 1 0 2
+name.neither forward fresh 1 0 0 0 0 1 0 0 0
+name.neither later cross 2 0 0 0 0 2 0 0 0
+name.neither later previous 2 0 0 0 0 2 0 0 0
+name.neither once single 2 0 0 0 0 2 0 0 0
+name.neither otherS near 38 32 0 32 32 6 0 31 32
+name.neither single both 47 37 3 34 36 7 3 32 35
+name.neither single caps 43 36 3 33 35 4 3 31 34
+name.neither single case 12 2 4 -2 2 6 4 -3 -1
+name.neither single exact 5 0 1 -1 0 4 1 -1 0
+name.neither single far 916 861 16 845 745 30 15 839 846
+name.neither single four 20 12 1 11 12 7 1 10 12
+name.neither single global 42 33 2 31 33 7 2 30 32
+name.neither single keep 13 3 2 1 3 8 2 0 2
+name.neither single near 39 31 2 29 31 6 2 28 30
+name.neither single of 27 18 2 16 18 7 2 15 17
+name.neither single otherS 7 0 3 -3 0 4 3 -3 -2
+name.neither single reversed 183 171 5 166 167 6 5 164 167
+name.neither single spellings 1 0 1 -1 0 0 1 0 0
+name.novel cross use-near 1 1 0 1 1 0 0 0 0
+name.novel single far 39 35 0 35 34 3 0 33 35
+name.of cross use-keep 1 1 0 1 1 0 0 0 0
+name.of cross use-near 1 1 0 1 1 0 0 0 0
+name.of otherS near 33 31 0 31 31 1 0 30 31
+name.of single both 3 0 2 -2 0 1 2 -2 -1
+name.of single caps 5 2 2 0 2 1 2 -1 1
+name.of single case 4 0 2 -2 0 2 2 -2 -1
+name.of single exact 1 1 0 1 1 0 0 0 0
+name.of single far 62 57 1 56 55 4 1 54 57
+name.of single four 6 4 0 4 4 2 0 3 4
+name.of single global 32 31 0 31 31 0 0 30 30
+name.of single keep 1 1 0 1 1 0 0 0 0
+name.of single near 32 31 0 31 31 0 0 30 30
+name.of single of 6 2 2 0 2 2 2 -1 1
+name.of single otherS 1 0 0 0 0 1 0 0 0
+name.of single reversed 36 33 1 32 33 2 1 31 33
+name.of single spellings 1 0 1 -1 0 0 1 0 0
+name.other cross single 5 2 0 2 2 3 0 1 2
+name.other cross use-keep 7 3 0 3 3 4 0 2 3
+name.other cross use-near 4 3 1 2 3 0 1 1 3
+name.other forward fresh 1 0 0 0 0 1 0 0 0
+name.other later cross 2 0 0 0 0 2 0 0 0
+name.other later previous 2 0 0 0 0 2 0 0 0
+name.other once single 2 0 0 0 0 2 0 0 0
+name.other otherS near 34 27 3 24 27 4 3 23 25
+name.other single both 83 72 5 67 69 5 5 65 68
+name.other single caps 78 70 5 65 67 3 5 63 66
+name.other single case 12 4 4 0 4 4 4 -1 1
+name.other single exact 5 0 1 -1 0 4 1 -1 0
+name.other single far 2089 2013 24 1989 1642 35 17 1981 1990
+name.other single four 26 18 2 16 18 6 2 15 17
+name.other single global 37 28 3 25 28 6 3 24 26
+name.other single keep 20 9 3 6 9 8 3 5 7
+name.other single near 34 26 3 23 26 5 3 22 24
+name.other single of 35 27 3 24 27 5 3 23 25
+name.other single otherS 8 2 3 -1 2 3 3 -2 0
+name.other single reversed 407 389 11 378 374 8 10 376 379
+name.other single spellings 1 0 1 -1 0 0 1 0 0
+name.outside cross single 5 2 0 2 2 3 0 1 2
+name.outside cross use-keep 7 3 0 3 3 4 0 2 3
+name.outside cross use-near 4 3 1 2 3 0 1 1 3
+name.outside forward fresh 1 0 0 0 0 1 0 0 0
+name.outside later cross 2 0 0 0 0 2 0 0 0
+name.outside later previous 2 0 0 0 0 2 0 0 0
+name.outside once single 2 0 0 0 0 2 0 0 0
+name.outside otherS near 36 29 3 26 29 4 3 25 27
+name.outside single both 84 73 5 68 70 5 5 66 69
+name.outside single caps 79 71 5 66 68 3 5 64 67
+name.outside single case 12 4 4 0 4 4 4 -1 1
+name.outside single exact 5 0 1 -1 0 4 1 -1 0
+name.outside single far 2109 2033 24 2009 1654 35 17 2001 2010
+name.outside single four 27 19 2 17 19 6 2 16 18
+name.outside single global 39 30 3 27 30 6 3 26 28
+name.outside single keep 20 9 3 6 9 8 3 5 7
+name.outside single near 36 28 3 25 28 5 3 24 26
+name.outside single of 36 28 3 25 28 5 3 24 26
+name.outside single otherS 8 2 3 -1 2 3 3 -2 0
+name.outside single reversed 408 390 11 379 375 8 10 377 380
+name.outside single spellings 1 0 1 -1 0 0 1 0 0
+title cross use-keep 1 1 0 1 1 0 0 0 0
+title cross use-near 2 2 0 2 2 0 0 1 1
+title otherS near 66 27 2 25 25 32 2 23 26
+title single both 44 41 3 38 39 0 3 36 39
+title single caps 79 39 40 -1 37 0 35 -3 5
+title single case 5 4 1 3 4 0 1 2 4
+title single exact 1 1 0 1 1 0 0 0 0
+title single far 1655 1638 12 1626 1384 6 9 1618 1627
+title single four 21 16 4 12 15 1 4 10 13
+title single global 65 27 1 26 25 32 1 24 27
+title single keep 10 9 1 8 9 0 1 7 9
+title single near 65 27 1 26 25 32 1 24 27
+title single of 50 11 39 -28 9 0 34 -30 -22
+title single otherS 1 1 0 1 1 0 0 0 0
+title single reversed 364 354 10 344 336 1 9 341 345
+title single spellings 3 0 3 -3 0 0 3 -2 -2
+title.O cross use-keep 1 1 0 1 1 0 0 0 0
+title.O cross use-near 1 1 0 1 1 0 0 0 0
+title.O otherS near 53 16 0 16 16 32 0 15 16
+title.O single both 1 0 1 -1 0 0 1 0 0
+title.O single caps 38 0 38 -38 0 0 33 -37 -32
+title.O single case 1 0 1 -1 0 0 1 0 0
+title.O single exact 1 1 0 1 1 0 0 0 0
+title.O single far 60 56 1 55 50 3 1 52 56
+title.O single four 8 4 3 1 4 1 3 0 2
+title.O single global 53 16 0 16 16 32 0 15 16
+title.O single keep 2 2 0 2 2 0 0 1 1
+title.O single near 53 16 0 16 16 32 0 15 16
+title.O single of 38 0 38 -38 0 0 33 -37 -32
+title.O single reversed 22 18 4 14 16 0 4 12 15
+title.O single spellings 3 0 3 -3 0 0 3 -2 -2
+title.clear cross use-keep 1 1 0 1 1 0 0 0 0
+title.clear cross use-near 1 1 0 1 1 0 0 0 0
+title.clear otherS near 56 24 2 22 22 30 2 20 23
+title.clear single both 38 36 2 34 34 0 2 32 35
+title.clear single caps 65 33 32 1 31 0 32 -1 2
+title.clear single case 4 4 0 4 4 0 0 3 3
+title.clear single exact 1 1 0 1 1 0 0 0 0
+title.clear single far 1481 1466 11 1455 1245 5 8 1448 1456
+title.clear single four 19 15 4 11 14 0 4 9 12
+title.clear single global 55 24 1 23 22 30 1 21 24
+title.clear single keep 10 9 1 8 9 0 1 7 9
+title.clear single near 55 24 1 23 22 30 1 21 24
+title.clear single of 40 9 31 -22 7 0 31 -24 -21
+title.clear single otherS 1 1 0 1 1 0 0 0 0
+title.clear single reversed 330 322 8 314 308 1 7 312 315
+title.clear single spellings 3 0 3 -3 0 0 3 -2 -2
+title.different cross use-keep 1 1 0 1 1 0 0 0 0
+title.different cross use-near 2 2 0 2 2 0 0 1 1
+title.different otherS near 66 27 2 25 25 32 2 23 26
+title.different single both 44 41 3 38 39 0 3 36 39
+title.different single caps 79 39 40 -1 37 0 35 -3 5
+title.different single case 5 4 1 3 4 0 1 2 4
+title.different single exact 1 1 0 1 1 0 0 0 0
+title.different single far 1655 1638 12 1626 1384 6 9 1618 1627
+title.different single four 21 16 4 12 15 1 4 10 13
+title.different single global 65 27 1 26 25 32 1 24 27
+title.different single keep 10 9 1 8 9 0 1 7 9
+title.different single near 65 27 1 26 25 32 1 24 27
+title.different single of 50 11 39 -28 9 0 34 -30 -22
+title.different single otherS 1 1 0 1 1 0 0 0 0
+title.different single reversed 364 354 10 344 336 1 9 341 345
+title.different single spellings 3 0 3 -3 0 0 3 -2 -2
+title.elsewhere cross use-keep 1 1 0 1 1 0 0 0 0
+title.elsewhere cross use-near 2 2 0 2 2 0 0 1 1
+title.elsewhere otherS near 65 26 2 24 24 32 2 22 25
+title.elsewhere single both 40 38 2 36 36 0 2 34 37
+title.elsewhere single caps 76 37 39 -2 35 0 34 -4 4
+title.elsewhere single case 5 4 1 3 4 0 1 2 4
+title.elsewhere single exact 1 1 0 1 1 0 0 0 0
+title.elsewhere single far 1617 1601 11 1590 1354 6 8 1583 1591
+title.elsewhere single four 21 16 4 12 15 1 4 10 13
+title.elsewhere single global 64 26 1 25 24 32 1 23 26
+title.elsewhere single keep 9 8 1 7 8 0 1 6 8
+title.elsewhere single near 64 26 1 25 24 32 1 23 26
+title.elsewhere single of 50 11 39 -28 9 0 34 -30 -22
+title.elsewhere single otherS 1 1 0 1 1 0 0 0 0
+title.elsewhere single reversed 353 343 10 333 325 1 9 330 334
+title.elsewhere single spellings 3 0 3 -3 0 0 3 -2 -2
+title.first cross use-keep 1 1 0 1 1 0 0 0 0
+title.first cross use-near 2 2 0 2 2 0 0 1 1
+title.first otherS near 27 23 2 21 23 2 2 20 22
+title.first single both 32 29 3 26 29 0 3 25 27
+title.first single caps 32 27 5 22 27 0 5 21 23
+title.first single case 5 4 1 3 4 0 1 2 4
+title.first single exact 1 1 0 1 1 0 0 0 0
+title.first single far 1213 1200 10 1190 1057 5 7 1186 1191
+title.first single four 15 13 1 12 13 1 1 11 13
+title.first single global 26 23 1 22 23 2 1 21 23
+title.first single keep 8 7 1 6 7 0 1 5 7
+title.first single near 26 23 1 22 23 2 1 21 23
+title.first single of 13 9 4 5 9 0 4 4 6
+title.first single otherS 1 1 0 1 1 0 0 0 0
+title.first single reversed 259 252 7 245 243 1 6 243 246
+title.folded single far 1 1 0 1 1 0 0 0 0
+title.fresh single far 1 1 0 1 1 0 0 0 0
+title.novel single far 1 1 0 1 1 0 0 0 0
+title.of cross use-keep 1 1 0 1 1 0 0 0 0
+title.of cross use-near 1 1 0 1 1 0 0 0 0
+title.of otherS near 53 16 0 16 16 32 0 15 16
+title.of single both 1 0 1 -1 0 0 1 0 0
+title.of single caps 38 0 38 -38 0 0 33 -37 -32
+title.of single case 1 0 1 -1 0 0 1 0 0
+title.of single exact 1 1 0 1 1 0 0 0 0
+title.of single far 43 39 1 38 33 3 1 35 39
+title.of single four 8 4 3 1 4 1 3 0 2
+title.of single global 53 16 0 16 16 32 0 15 16
+title.of single keep 2 2 0 2 2 0 0 1 1
+title.of single near 53 16 0 16 16 32 0 15 16
+title.of single of 38 0 38 -38 0 0 33 -37 -32
+title.of single reversed 21 17 4 13 15 0 4 11 14
+title.of single spellings 3 0 3 -3 0 0 3 -2 -2
+title.other cross use-near 1 1 0 1 1 0 0 0 0
+title.other otherS near 13 11 2 9 9 0 2 7 10
+title.other single both 43 41 2 39 39 0 2 37 40
+title.other single caps 41 39 2 37 37 0 2 35 38
+title.other single case 4 4 0 4 4 0 0 3 3
+title.other single far 1595 1582 11 1571 1346 3 8 1563 1572
+title.other single four 13 12 1 11 11 0 1 9 12
+title.other single global 12 11 1 10 9 0 1 8 11
+title.other single keep 8 7 1 6 7 0 1 5 7
+title.other single near 12 11 1 10 9 0 1 8 11
+title.other single of 12 11 1 10 9 0 1 8 11
+title.other single otherS 1 1 0 1 1 0 0 0 0
+title.other single reversed 342 336 6 330 320 1 5 327 331
+title.outside cross use-near 1 1 0 1 1 0 0 0 0
+title.outside otherS near 13 11 2 9 9 0 2 7 10
+title.outside single both 43 41 2 39 39 0 2 37 40
+title.outside single caps 41 39 2 37 37 0 2 35 38
+title.outside single case 4 4 0 4 4 0 0 3 3
+title.outside single far 1612 1599 11 1588 1360 3 8 1580 1589
+title.outside single four 13 12 1 11 11 0 1 9 12
+title.outside single global 12 11 1 10 9 0 1 8 11
+title.outside single keep 8 7 1 6 7 0 1 5 7
+title.outside single near 12 11 1 10 9 0 1 8 11
+title.outside single of 12 11 1 10 9 0 1 8 11
+title.outside single otherS 1 1 0 1 1 0 0 0 0
+title.outside single reversed 343 337 6 331 321 1 5 328 332
+title.own otherS near 1 1 0 1 1 0 0 0 0
+title.own single both 4 3 1 2 3 0 1 1 3
+title.own single caps 3 2 1 1 2 0 1 0 2
+title.own single far 38 37 1 36 35 0 1 34 37
+title.own single global 1 1 0 1 1 0 0 0 0
+title.own single keep 1 1 0 1 1 0 0 0 0
+title.own single near 1 1 0 1 1 0 0 0 0
+title.own single reversed 11 11 0 11 11 0 0 10 10

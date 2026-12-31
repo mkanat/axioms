@@ -1,0 +1,63 @@
+all 2434
+eligible 2368
+no definite agreement 59
+other ending 7
+group n words omissions rule correct marked true_omissions
+all 4615 1802 1072 near 4457 1124 1019
+all 4615 1802 1072 keep 4478 1103 1019
+all 4615 1802 1072 cross 4480 1105 1021
+all 4615 1802 1072 single 4476 1101 1017
+all 4615 1802 1072 lower 4143 1444 1022
+once 4583 1802 1040 near 4426 1093 988
+once 4583 1802 1040 keep 4447 1072 988
+once 4583 1802 1040 cross 4449 1074 990
+once 4583 1802 1040 single 4445 1070 986
+once 4583 1802 1040 lower 4111 1412 990
+clear 4223 1693 967 near 4076 1018 919
+clear 4223 1693 967 keep 4096 998 919
+clear 4223 1693 967 cross 4097 999 920
+clear 4223 1693 967 single 4095 997 918
+clear 4223 1693 967 lower 3791 1309 922
+removed 22 11 0 near 0 22 0
+removed 22 11 0 keep 22 0 0
+removed 22 11 0 cross 22 0 0
+removed 22 11 0 single 22 0 0
+removed 22 11 0 lower 20 2 0
+contested 965 491 285 near 912 310 271
+contested 965 491 285 keep 933 289 271
+contested 965 491 285 cross 935 291 273
+contested 965 491 285 single 933 289 271
+contested 965 491 285 lower 867 361 274
+added 3 3 2 near 1 0 0
+added 3 3 2 keep 0 1 0
+added 3 3 2 cross 2 3 2
+added 3 3 2 single 0 1 0
+added 3 3 2 lower 1 2 1
+group unit changed gain loss net units+ tied_units units- min_without_one max_without_one
+all page 25 24 1 23 24 1768 1 22 24
+all word 25 24 1 23 13 1788 1 16 24
+once page 25 24 1 23 24 1768 1 22 24
+once word 25 24 1 23 13 1788 1 16 24
+clear page 23 22 1 21 22 1646 1 20 22
+clear word 23 22 1 21 12 1680 1 14 22
+removed page 22 22 0 22 22 0 0 21 21
+removed word 22 22 0 22 11 0 0 15 21
+contested page 23 23 0 23 23 601 0 22 23
+contested word 23 23 0 23 13 478 0 17 23
+added page 3 2 1 1 2 0 1 0 2
+added word 3 2 1 1 2 0 1 0 2
+changed_word now_marked omitted retained
+Aeronautics 0 0 2
+Alabama 0 0 1
+Allergy 0 0 1
+Archives 0 0 2
+Authors 0 0 1
+Foundation 0 0 7
+Front 0 0 1
+Fund 0 0 3
+Melaka 1 1 0
+Ordination 0 0 1
+Tribunal 0 0 1
+al 1 1 0
+démocratique 0 0 2
+over 1 0 1

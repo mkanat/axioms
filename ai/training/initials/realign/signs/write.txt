@@ -1,0 +1,13 @@
+group n merged case separate lower upper
+attempts 740828 28101 28101 28101 28101 28101
+full 740828 2401 2401 2401 2401 2401
+pair 740828 112125 112125 112125 112125 112125
+group method against changed won lost net labels+ labels0_changed labels- omit_min omit_max
+full case merged 35 0 0 0 0 20 0 0 0
+full lower merged 13 0 0 0 0 8 0 0 0
+full separate merged 7 0 0 0 0 5 0 0 0
+full upper merged 29 0 0 0 0 17 0 0 0
+pair case merged 35 0 0 0 0 20 0 0 0
+pair lower merged 13 0 0 0 0 8 0 0 0
+pair separate merged 7 0 0 0 0 5 0 0 0
+pair upper merged 29 0 0 0 0 17 0 0 0
