@@ -1,0 +1,10 @@
+direction	role	method	total	same	form_a	form_b	both_form	accept_a	accept_b	both_accept	base_only	other_only
+tell	confirm	base	37	37	23	23	23	23	23	23	0	0
+tell	confirm	swap	37	37	27	27	27	27	27	27	0	4
+tell	confirm	origin	37	37	0	0	0	0	0	0	23	0
+tell	natural	base	36	35	33	34	33	32	33	32	0	0
+tell	natural	swap	36	35	35	36	35	35	36	35	0	3
+tell	natural	origin	36	36	0	0	0	0	0	0	32	0
+tell	separate	base	138	137	117	116	116	117	116	116	0	0
+tell	separate	swap	138	136	127	125	125	126	125	125	0	9
+tell	separate	origin	138	138	0	0	0	0	0	0	116	0

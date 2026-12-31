@@ -1,0 +1,46 @@
+left	right	ending	witnesses
+happen	snow		1
+happen	snow	ed	1
+happen	snow	ing	1
+hunt	work		1
+hunt	work	er	1
+hunt	work	ing	1
+i	we		10
+i	we	've	1
+i	we	ll	3
+learn	recover		1
+learn	recover	ed	1
+learn	recover	ing	1
+no	any		39
+no	any	body	1
+no	any	thing	15
+no	some		1
+no	some	thing	11
+no	some	where	2
+play	rest		1
+play	rest	ed	1
+play	rest	ing	1
+play	work		1
+play	work	er	1
+play	work	ing	1
+sing	kiss		1
+sing	kiss	er	2
+sing	kiss	ing	1
+sing	work		1
+sing	work	er	1
+sing	work	ing	4
+some	any		5
+some	any	one	2
+some	any	thing	8
+teach	sing		3
+teach	sing	er	3
+teach	sing	ers	1
+wait	join		2
+wait	join	er	1
+wait	join	ing	1
+wait	stay		10
+wait	stay	ed	1
+wait	stay	ing	3
+we	you		7
+we	you	're	2
+we	you	've	2

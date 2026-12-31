@@ -1,0 +1,1389 @@
+word	head	side	count
+absolutely		left	180
+absolutely		right	28
+absolutely		start	75
+absolutely	am	left	7
+absolutely	are	left	10
+absolutely	can	left	1
+absolutely	can't	right	1
+absolutely	doesn't	right	2
+absolutely	don't	right	2
+absolutely	has	left	15
+absolutely	has	right	1
+absolutely	have	left	41
+absolutely	have	right	8
+absolutely	is	left	42
+absolutely	may	right	2
+absolutely	must	left	2
+absolutely	must	right	10
+absolutely	should	left	1
+absolutely	shouldn't	right	1
+absolutely	was	left	55
+absolutely	wasn't	right	1
+absolutely	were	left	5
+absolutely	would	left	1
+actually		left	329
+actually		right	80
+actually		start	278
+actually	am	left	4
+actually	are	left	6
+actually	aren't	left	1
+actually	can	left	2
+actually	can't	left	2
+actually	could	left	7
+actually	didn't	left	53
+actually	didn't	right	19
+actually	doesn't	left	16
+actually	doesn't	right	2
+actually	don't	left	27
+actually	don't	right	18
+actually	has	left	8
+actually	has	right	22
+actually	hasn't	left	17
+actually	have	left	1
+actually	have	right	8
+actually	haven't	left	19
+actually	haven't	right	4
+actually	is	left	82
+actually	is	right	2
+actually	isn't	left	7
+actually	isn't	right	1
+actually	may	left	8
+actually	might	left	4
+actually	should	left	1
+actually	was	left	50
+actually	was	right	3
+actually	wasn't	left	7
+actually	wasn't	right	1
+actually	were	left	1
+actually	weren't	left	1
+actually	will	left	1
+actually	won't	left	3
+actually	wouldn't	left	1
+all		left	880
+all		right	128
+all		start	1119
+all	am	left	6
+all	are	left	166
+all	are	right	11
+all	aren't	left	5
+all	aren't	right	1
+all	can	left	13
+all	can	right	3
+all	can't	left	10
+all	can't	right	1
+all	could	left	9
+all	didn't	right	3
+all	don't	right	1
+all	has	left	26
+all	have	left	44
+all	have	right	88
+all	haven't	left	1
+all	haven't	right	1
+all	is	left	179
+all	isn't	left	30
+all	may	left	10
+all	might	left	1
+all	might	right	1
+all	must	left	7
+all	must	right	6
+all	shall	left	1
+all	shall	right	1
+all	should	left	26
+all	should	right	5
+all	was	left	139
+all	wasn't	left	13
+all	were	left	179
+all	were	right	2
+all	weren't	left	2
+all	will	left	11
+all	will	right	2
+all	won't	left	2
+all	would	right	2
+almost		left	323
+almost		right	49
+almost		start	942
+almost	am	left	4
+almost	are	left	21
+almost	can	left	6
+almost	could	left	2
+almost	couldn't	right	2
+almost	didn't	right	40
+almost	doesn't	right	1
+almost	don't	right	1
+almost	has	left	24
+almost	have	left	15
+almost	have	right	2
+almost	is	left	108
+almost	isn't	right	1
+almost	was	left	124
+almost	wasn't	right	1
+almost	were	left	15
+almost	weren't	right	1
+almost	will	left	4
+alone		left	117
+alone		right	15
+alone		start	19
+alone	are	left	2
+alone	are	right	3
+alone	aren't	left	1
+alone	can	right	3
+alone	can't	right	1
+alone	could	right	1
+alone	is	left	28
+alone	is	right	3
+alone	isn't	left	9
+alone	isn't	right	1
+alone	was	left	61
+alone	wasn't	left	6
+alone	were	left	9
+alone	weren't	left	1
+alone	will	right	1
+alone	would	right	1
+alone	wouldn't	right	1
+already		left	1184
+already		right	86
+already		start	695
+already	am	left	16
+already	are	left	23
+already	can	left	18
+already	can	right	1
+already	can't	right	3
+already	could	left	2
+already	don't	left	1
+already	don't	right	2
+already	has	left	632
+already	has	right	36
+already	have	left	130
+already	have	right	44
+already	haven't	left	1
+already	is	left	184
+already	may	left	21
+already	might	left	4
+already	must	left	5
+already	should	left	11
+already	was	left	123
+already	were	left	7
+already	will	left	5
+already	would	left	1
+also		left	347
+also		right	84
+also		start	392
+also	am	left	16
+also	are	left	35
+also	are	right	1
+also	can	left	36
+also	could	left	7
+also	didn't	right	3
+also	don't	right	24
+also	has	left	22
+also	has	right	26
+also	have	left	1
+also	have	right	23
+also	is	left	114
+also	is	right	1
+also	may	left	7
+also	might	left	1
+also	must	left	3
+also	should	left	9
+also	was	left	60
+also	was	right	6
+also	were	left	12
+also	will	left	16
+also	would	left	8
+always		left	1760
+always		right	151
+always		start	2711
+always	am	left	16
+always	are	left	120
+always	aren't	left	9
+always	can	left	92
+always	can't	left	25
+always	could	left	17
+always	didn't	left	3
+always	doesn't	left	37
+always	don't	left	68
+always	has	left	246
+always	has	right	63
+always	hasn't	left	6
+always	have	left	67
+always	have	right	75
+always	haven't	left	6
+always	is	left	570
+always	isn't	left	41
+always	may	right	1
+always	must	left	18
+always	shall	left	1
+always	should	left	58
+always	shouldn't	left	3
+always	was	left	196
+always	was	right	6
+always	wasn't	left	22
+always	were	left	33
+always	were	right	6
+always	weren't	left	2
+always	will	left	75
+always	won't	left	7
+always	would	left	22
+any		left	176
+any	aren't	left	45
+any	has	left	1
+any	hasn't	left	1
+any	haven't	left	2
+any	isn't	left	71
+any	wasn't	left	27
+any	weren't	left	29
+at		left	977
+at		start	14
+at	am	left	26
+at	are	left	48
+at	aren't	left	8
+at	can	left	5
+at	can't	left	1
+at	could	left	26
+at	didn't	left	1
+at	has	left	23
+at	have	left	6
+at	is	left	213
+at	isn't	left	58
+at	might	left	2
+at	should	left	31
+at	was	left	346
+at	wasn't	left	106
+at	were	left	60
+at	weren't	left	17
+bad		left	98
+bad		right	10
+bad		start	26
+bad	are	left	2
+bad	aren't	left	1
+bad	has	left	21
+bad	has	right	1
+bad	have	left	17
+bad	is	left	42
+bad	is	right	5
+bad	isn't	left	3
+bad	may	right	2
+bad	might	right	1
+bad	was	left	5
+bad	was	right	1
+bad	wasn't	left	2
+bad	were	left	5
+badly		left	41
+badly		start	6
+badly	am	left	1
+badly	are	left	1
+badly	is	left	7
+badly	isn't	left	1
+badly	was	left	20
+badly	wasn't	left	6
+badly	were	left	4
+badly	will	left	1
+bag		right	17
+bag		start	23
+bag	doesn't	right	3
+bag	is	right	11
+bag	isn't	right	1
+bag	was	right	1
+bag	won't	right	1
+blue		left	18
+blue		start	13
+blue	are	left	2
+blue	has	left	9
+blue	have	left	4
+blue	is	left	1
+blue	was	left	2
+book		left	1
+book		right	392
+book		start	491
+book	can	left	1
+book	can	right	3
+book	can't	right	1
+book	could	right	1
+book	didn't	right	1
+book	doesn't	right	5
+book	has	right	25
+book	hasn't	right	3
+book	is	right	265
+book	isn't	right	22
+book	may	right	3
+book	might	right	2
+book	should	right	1
+book	was	right	41
+book	wasn't	right	2
+book	will	right	16
+book	won't	right	1
+books		left	10
+books		right	36
+books		start	44
+books	are	left	7
+books	are	right	24
+books	aren't	right	5
+books	can	right	2
+books	don't	right	1
+books	has	left	1
+books	were	left	2
+books	were	right	3
+books	will	right	1
+both		left	553
+both		right	118
+both		start	844
+both	am	left	1
+both	are	left	241
+both	are	right	10
+both	can	left	22
+both	can	right	6
+both	can't	left	6
+both	can't	right	3
+both	could	left	2
+both	couldn't	right	1
+both	didn't	right	2
+both	don't	right	8
+both	has	left	8
+both	have	left	64
+both	have	right	71
+both	is	left	32
+both	may	left	1
+both	should	left	8
+both	should	right	6
+both	was	left	4
+both	were	left	154
+both	were	right	7
+both	will	left	7
+both	will	right	4
+both	would	left	3
+boy		right	59
+boy		start	102
+boy	could	right	1
+boy	doesn't	right	4
+boy	has	right	10
+boy	is	right	41
+boy	was	right	2
+boy	won't	right	1
+car		left	2
+car		right	151
+car		start	207
+car	can	right	4
+car	could	right	1
+car	didn't	right	2
+car	doesn't	right	1
+car	has	left	1
+car	has	right	17
+car	is	right	103
+car	isn't	right	4
+car	must	right	3
+car	was	left	1
+car	was	right	13
+car	will	right	2
+car	won't	right	1
+clock		right	15
+clock		start	20
+clock	has	right	1
+clock	is	right	10
+clock	isn't	right	2
+clock	must	right	1
+clock	was	right	1
+coat		right	23
+coat		start	36
+coat	doesn't	right	2
+coat	hasn't	right	1
+coat	is	right	15
+coat	may	right	1
+coat	might	right	2
+coat	was	right	1
+coat	will	right	1
+color		left	2
+color		right	11
+color		start	16
+color	doesn't	right	2
+color	don't	left	1
+color	has	left	1
+color	is	right	8
+color	isn't	right	1
+completely		left	262
+completely		start	99
+completely	am	left	9
+completely	are	left	13
+completely	couldn't	left	5
+completely	didn't	left	1
+completely	don't	left	7
+completely	has	left	10
+completely	hasn't	left	2
+completely	have	left	6
+completely	haven't	left	2
+completely	is	left	68
+completely	isn't	left	7
+completely	was	left	110
+completely	wasn't	left	10
+completely	were	left	12
+cup		right	8
+cup		start	11
+cup	has	right	1
+cup	is	right	6
+cup	will	right	1
+currently		left	86
+currently		right	7
+currently		start	31
+currently	am	left	4
+currently	are	left	13
+currently	doesn't	right	3
+currently	don't	right	1
+currently	has	right	1
+currently	have	right	2
+currently	is	left	65
+currently	isn't	left	4
+data		right	13
+data		start	16
+data	doesn't	right	1
+data	is	right	9
+data	isn't	right	1
+data	may	right	1
+data	was	right	1
+diamond		right	7
+diamond		start	9
+diamond	is	right	6
+diamond	isn't	right	1
+dog		left	1
+dog		right	69
+dog		start	104
+dog	are	left	1
+dog	can	right	1
+dog	doesn't	right	5
+dog	has	right	4
+dog	is	right	53
+dog	might	right	1
+dog	must	right	1
+dog	was	right	3
+dog	will	right	1
+dress		left	15
+dress		right	31
+dress		start	69
+dress	can	left	2
+dress	can't	left	4
+dress	didn't	left	1
+dress	doesn't	left	3
+dress	don't	left	2
+dress	has	right	1
+dress	is	right	24
+dress	isn't	right	1
+dress	should	left	3
+dress	was	right	2
+dress	will	right	2
+dress	would	right	1
+else		right	9
+else		start	15
+else	could	right	1
+else	has	right	1
+else	is	right	4
+else	must	right	1
+else	was	right	1
+else	will	right	1
+even		left	1516
+even		right	7
+even		start	84
+even	are	left	2
+even	aren't	left	2
+even	can	left	6
+even	can't	left	119
+even	could	left	1
+even	couldn't	left	36
+even	didn't	left	618
+even	doesn't	left	185
+even	don't	left	268
+even	has	left	6
+even	has	right	1
+even	hasn't	left	20
+even	have	right	6
+even	haven't	left	26
+even	is	left	22
+even	isn't	left	32
+even	may	left	10
+even	might	left	8
+even	shouldn't	left	17
+even	was	left	8
+even	wasn't	left	51
+even	were	left	1
+even	weren't	left	8
+even	won't	left	28
+even	would	left	2
+even	wouldn't	left	40
+ever		left	251
+ever	are	left	1
+ever	can't	left	14
+ever	didn't	left	2
+ever	doesn't	left	29
+ever	don't	left	50
+ever	hasn't	left	17
+ever	haven't	left	7
+ever	isn't	left	5
+ever	shouldn't	left	9
+ever	wasn't	left	3
+ever	won't	left	103
+ever	wouldn't	left	11
+feeling		left	187
+feeling		right	7
+feeling		start	13
+feeling	am	left	13
+feeling	are	left	6
+feeling	aren't	left	1
+feeling	has	right	1
+feeling	have	left	1
+feeling	is	left	50
+feeling	is	right	5
+feeling	isn't	left	7
+feeling	was	left	92
+feeling	wasn't	left	14
+feeling	were	left	2
+feeling	weren't	left	1
+feeling	won't	right	1
+finally		left	220
+finally		right	11
+finally		start	582
+finally	are	left	7
+finally	can	left	14
+finally	could	left	1
+finally	could	right	1
+finally	couldn't	right	1
+finally	has	left	106
+finally	have	left	20
+finally	have	right	5
+finally	is	left	26
+finally	must	left	1
+finally	should	left	1
+finally	was	left	33
+finally	was	right	4
+finally	were	left	8
+finally	will	left	3
+flowers		left	7
+flowers		right	22
+flowers		start	41
+flowers	are	left	4
+flowers	are	right	11
+flowers	aren't	right	2
+flowers	can	right	1
+flowers	can't	right	1
+flowers	has	left	2
+flowers	have	right	2
+flowers	should	right	2
+flowers	were	left	1
+flowers	were	right	3
+gift		left	1
+gift		right	8
+gift		start	9
+gift	is	right	7
+gift	isn't	right	1
+gift	will	left	1
+guy		right	61
+guy		start	111
+guy	doesn't	right	2
+guy	has	right	4
+guy	is	right	50
+guy	isn't	right	1
+guy	might	right	1
+guy	must	right	1
+guy	was	right	2
+guys		right	163
+guys		start	229
+guys	are	right	86
+guys	aren't	right	9
+guys	can	right	5
+guys	can't	right	5
+guys	couldn't	right	1
+guys	didn't	right	4
+guys	don't	right	7
+guys	have	right	14
+guys	haven't	right	1
+guys	must	right	2
+guys	should	right	7
+guys	were	right	15
+guys	will	right	4
+guys	won't	right	1
+guys	would	right	2
+hat		right	24
+hat		start	45
+hat	doesn't	right	5
+hat	is	right	14
+hat	isn't	right	1
+hat	was	right	3
+hat	wasn't	right	1
+here		left	410
+here		right	25
+here		start	29
+here	am	left	18
+here	are	left	38
+here	aren't	left	7
+here	can	right	1
+here	didn't	right	1
+here	doesn't	right	2
+here	don't	right	1
+here	has	right	1
+here	have	left	2
+here	is	left	140
+here	is	right	15
+here	isn't	left	30
+here	isn't	right	3
+here	was	left	120
+here	wasn't	left	38
+here	were	left	13
+here	weren't	left	4
+here	will	right	1
+honestly		left	6
+honestly		right	31
+honestly		start	39
+honestly	am	left	1
+honestly	can	left	3
+honestly	can't	left	1
+honestly	can't	right	2
+honestly	couldn't	right	1
+honestly	didn't	right	8
+honestly	doesn't	right	1
+honestly	don't	left	1
+honestly	don't	right	17
+honestly	have	right	2
+house		left	2
+house		right	174
+house		start	215
+house	are	left	1
+house	could	right	1
+house	doesn't	right	4
+house	has	right	28
+house	is	right	110
+house	isn't	right	11
+house	must	right	1
+house	was	right	12
+house	wasn't	right	1
+house	will	right	6
+house	would	left	1
+immediately		left	28
+immediately		start	198
+immediately	didn't	left	6
+immediately	was	left	19
+immediately	wasn't	left	2
+immediately	were	left	1
+information		left	14
+information		right	17
+information		start	20
+information	has	left	3
+information	hasn't	right	1
+information	have	left	10
+information	is	left	1
+information	is	right	10
+information	isn't	right	3
+information	may	right	2
+information	was	right	1
+jackson		right	156
+jackson		start	197
+jackson	didn't	right	2
+jackson	doesn't	right	2
+jackson	has	right	13
+jackson	have	right	1
+jackson	is	right	91
+jackson	must	right	1
+jackson	was	right	36
+jackson	wasn't	right	5
+jackson	will	right	5
+just		left	2401
+just		right	732
+just		start	4389
+just	am	left	23
+just	are	left	80
+just	are	right	1
+just	aren't	left	3
+just	aren't	right	2
+just	can	left	20
+just	can	right	2
+just	can't	left	178
+just	can't	right	159
+just	could	left	13
+just	could	right	1
+just	couldn't	left	11
+just	couldn't	right	58
+just	didn't	left	3
+just	didn't	right	67
+just	doesn't	left	4
+just	doesn't	right	49
+just	don't	left	1
+just	don't	right	206
+just	has	left	371
+just	has	right	5
+just	have	left	112
+just	have	right	108
+just	haven't	right	7
+just	is	left	542
+just	isn't	left	25
+just	isn't	right	4
+just	may	left	7
+just	might	left	12
+just	might	right	17
+just	must	left	2
+just	should	left	50
+just	shouldn't	left	2
+just	was	left	781
+just	was	right	1
+just	wasn't	left	16
+just	wasn't	right	21
+just	were	left	122
+just	weren't	right	1
+just	will	left	9
+just	won't	left	1
+just	won't	right	8
+just	would	left	12
+just	would	right	1
+just	wouldn't	left	1
+just	wouldn't	right	14
+kids		left	10
+kids		right	10
+kids		start	12
+kids	are	right	8
+kids	aren't	left	4
+kids	has	left	2
+kids	have	left	1
+kids	must	right	2
+kids	were	left	3
+ladies		right	1
+ladies		start	1
+ladies	are	right	1
+lot		left	5
+lot		right	3
+lot		start	5
+lot	are	left	2
+lot	are	right	1
+lot	have	left	1
+lot	have	right	1
+lot	is	left	2
+lot	won't	right	1
+machine		right	38
+machine		start	50
+machine	can	right	2
+machine	doesn't	right	2
+machine	has	right	2
+machine	is	right	22
+machine	isn't	right	1
+machine	should	right	1
+machine	was	right	3
+machine	will	right	3
+machine	won't	right	1
+machine	wouldn't	right	1
+money		left	14
+money		right	16
+money		start	20
+money	has	left	5
+money	have	left	4
+money	is	left	2
+money	is	right	7
+money	isn't	left	1
+money	isn't	right	4
+money	was	left	2
+money	was	right	1
+money	will	right	3
+money	would	right	1
+movie		right	109
+movie		start	126
+movie	didn't	right	1
+movie	has	right	7
+movie	is	right	57
+movie	isn't	right	3
+movie	was	right	27
+movie	wasn't	right	11
+movie	will	right	2
+movie	would	right	1
+name		left	14
+name		right	5
+name		start	12
+name	can	left	3
+name	could	left	1
+name	couldn't	left	1
+name	didn't	left	5
+name	doesn't	right	3
+name	is	right	2
+name	will	left	2
+name	won't	left	2
+nearly		left	53
+nearly		start	101
+nearly	am	left	2
+nearly	are	left	1
+nearly	has	left	1
+nearly	have	left	1
+nearly	is	left	12
+nearly	isn't	left	4
+nearly	was	left	31
+nearly	were	left	1
+never		left	2846
+never		right	248
+never		start	5440
+never	am	left	8
+never	are	left	33
+never	can	left	93
+never	can	right	12
+never	could	left	91
+never	could	right	23
+never	has	left	722
+never	has	right	10
+never	have	left	291
+never	have	right	21
+never	is	left	181
+never	may	left	39
+never	might	left	25
+never	must	left	19
+never	shall	left	13
+never	should	left	189
+never	should	right	76
+never	was	left	201
+never	was	right	62
+never	were	left	34
+never	were	right	1
+never	will	left	490
+never	will	right	1
+never	won't	left	1
+never	would	left	416
+never	would	right	42
+news		left	9
+news		right	12
+news		start	23
+news	can	right	1
+news	has	left	4
+news	has	right	1
+news	have	left	3
+news	is	left	2
+news	is	right	8
+news	was	right	1
+news	will	right	1
+now		left	396
+now		right	29
+now		start	202
+now	am	left	11
+now	are	left	53
+now	can	left	18
+now	could	left	1
+now	didn't	left	1
+now	has	left	6
+now	has	right	12
+now	have	left	1
+now	have	right	16
+now	is	left	286
+now	may	left	4
+now	should	left	1
+now	was	left	10
+now	was	right	1
+now	will	left	3
+now	would	left	1
+often		left	389
+often		right	59
+often		start	1515
+often	am	left	10
+often	are	left	7
+often	can	left	5
+often	didn't	left	3
+often	doesn't	left	62
+often	doesn't	right	9
+often	don't	left	120
+often	don't	right	9
+often	has	left	3
+often	has	right	13
+often	have	left	10
+often	have	right	28
+often	is	left	81
+often	isn't	left	8
+often	may	left	1
+often	was	left	19
+often	were	left	1
+often	will	left	5
+often	would	left	54
+one		left	921
+one		right	99
+one		start	123
+one	am	left	6
+one	are	left	13
+one	doesn't	right	7
+one	has	left	31
+one	has	right	1
+one	have	left	77
+one	is	left	615
+one	is	right	76
+one	isn't	left	12
+one	isn't	right	4
+one	may	left	1
+one	might	right	1
+one	must	right	1
+one	was	left	150
+one	was	right	1
+one	wasn't	left	14
+one	wasn't	right	1
+one	were	left	2
+one	will	right	4
+one	would	right	3
+only		left	1064
+only		right	187
+only		start	1321
+only	am	left	11
+only	are	left	85
+only	aren't	left	1
+only	can	left	140
+only	can	right	1
+only	could	left	36
+only	doesn't	left	2
+only	don't	left	2
+only	don't	right	1
+only	has	left	85
+only	has	right	35
+only	have	left	121
+only	have	right	150
+only	is	left	226
+only	isn't	left	1
+only	may	left	5
+only	should	left	16
+only	was	left	221
+only	wasn't	left	2
+only	were	left	58
+only	will	left	45
+only	would	left	7
+people		left	99
+people		right	42
+people		start	57
+people	are	left	87
+people	are	right	33
+people	can't	right	2
+people	don't	right	1
+people	have	left	5
+people	have	right	2
+people	should	right	2
+people	were	left	7
+people	were	right	1
+people	will	right	1
+perhaps		left	9
+perhaps	am	left	1
+perhaps	could	left	2
+perhaps	is	left	3
+perhaps	was	left	2
+perhaps	wasn't	left	1
+picture		left	17
+picture		right	37
+picture		start	54
+picture	can't	left	17
+picture	could	right	1
+picture	has	right	2
+picture	is	right	11
+picture	was	right	22
+picture	will	right	1
+plan		left	242
+plan		right	37
+plan		start	473
+plan	could	right	1
+plan	didn't	left	45
+plan	didn't	right	1
+plan	doesn't	left	55
+plan	don't	left	134
+plan	has	right	6
+plan	is	right	13
+plan	isn't	right	3
+plan	must	left	2
+plan	should	left	4
+plan	shouldn't	left	1
+plan	was	right	3
+plan	wasn't	right	2
+plan	will	left	1
+plan	will	right	7
+plan	won't	right	1
+quite		left	688
+quite		start	23
+quite	am	left	21
+quite	are	left	25
+quite	aren't	left	13
+quite	can't	left	20
+quite	couldn't	left	5
+quite	didn't	left	26
+quite	doesn't	left	10
+quite	don't	left	24
+quite	has	left	21
+quite	have	left	13
+quite	haven't	left	8
+quite	is	left	283
+quite	isn't	left	57
+quite	was	left	132
+quite	wasn't	left	14
+quite	were	left	12
+quite	will	left	4
+rather		left	191
+rather		start	5
+rather	am	left	1
+rather	are	left	1
+rather	have	left	1
+rather	is	left	38
+rather	should	left	2
+rather	was	left	20
+rather	would	left	128
+really		left	2562
+really		right	754
+really		start	2990
+really	am	left	13
+really	am	right	13
+really	are	left	66
+really	are	right	20
+really	aren't	left	12
+really	can	left	7
+really	can	right	2
+really	can't	left	85
+really	can't	right	30
+really	could	left	28
+really	could	right	3
+really	couldn't	left	5
+really	couldn't	right	4
+really	didn't	left	286
+really	didn't	right	57
+really	doesn't	left	199
+really	doesn't	right	54
+really	don't	left	479
+really	don't	right	213
+really	has	left	32
+really	has	right	14
+really	hasn't	left	10
+really	have	left	15
+really	have	right	52
+really	haven't	left	17
+really	haven't	right	4
+really	is	left	392
+really	is	right	74
+really	isn't	left	162
+really	isn't	right	16
+really	must	left	21
+really	must	right	10
+really	should	left	49
+really	should	right	125
+really	shouldn't	left	1
+really	shouldn't	right	20
+really	was	left	502
+really	was	right	17
+really	wasn't	left	97
+really	wasn't	right	12
+really	were	left	39
+really	weren't	left	4
+really	weren't	right	1
+really	will	left	8
+really	will	right	4
+really	won't	left	3
+really	won't	right	1
+really	would	left	24
+really	would	right	8
+really	wouldn't	left	6
+sentence		right	128
+sentence		start	179
+sentence	can	right	5
+sentence	doesn't	right	8
+sentence	has	right	21
+sentence	is	right	65
+sentence	isn't	right	8
+sentence	may	right	1
+sentence	must	right	1
+sentence	shall	right	1
+sentence	should	right	2
+sentence	was	right	7
+sentence	wasn't	right	1
+sentence	will	right	7
+sentence	wouldn't	right	1
+seriously		left	50
+seriously		right	2
+seriously		start	21
+seriously	am	left	2
+seriously	are	left	2
+seriously	can't	left	5
+seriously	could	left	1
+seriously	don't	right	1
+seriously	has	left	1
+seriously	has	right	1
+seriously	is	left	12
+seriously	isn't	left	2
+seriously	should	left	11
+seriously	was	left	9
+seriously	wasn't	left	4
+seriously	weren't	left	1
+shirt		right	41
+shirt		start	54
+shirt	doesn't	right	15
+shirt	has	right	3
+shirt	is	right	18
+shirt	isn't	right	2
+shirt	must	right	1
+shirt	should	right	1
+shirt	would	right	1
+shoes		right	54
+shoes		start	72
+shoes	are	right	34
+shoes	aren't	right	3
+shoes	didn't	right	1
+shoes	don't	right	5
+shoes	have	right	1
+shoes	must	right	1
+shoes	were	right	5
+shoes	will	right	2
+shoes	won't	right	2
+smell		left	46
+smell		right	2
+smell		start	78
+smell	can	left	19
+smell	can't	left	1
+smell	could	left	18
+smell	could	right	1
+smell	couldn't	left	2
+smell	didn't	left	2
+smell	doesn't	left	1
+smell	don't	left	2
+smell	is	left	1
+smell	is	right	1
+sometimes		left	32
+sometimes		right	19
+sometimes		start	357
+sometimes	am	left	1
+sometimes	can	left	2
+sometimes	can't	right	2
+sometimes	doesn't	right	1
+sometimes	don't	right	1
+sometimes	has	right	7
+sometimes	have	right	6
+sometimes	is	left	18
+sometimes	is	right	2
+sometimes	must	left	2
+sometimes	should	left	3
+sometimes	will	left	1
+sometimes	would	left	5
+still		left	1813
+still		right	1507
+still		start	2722
+still	am	left	36
+still	are	left	270
+still	are	right	1
+still	aren't	right	4
+still	can	left	105
+still	can	right	4
+still	can't	left	1
+still	can't	right	128
+still	could	left	36
+still	could	right	1
+still	couldn't	right	2
+still	didn't	right	13
+still	doesn't	left	4
+still	doesn't	right	117
+still	don't	left	1
+still	don't	right	239
+still	has	left	3
+still	has	right	157
+still	hasn't	right	210
+still	have	left	2
+still	have	right	347
+still	haven't	right	229
+still	is	left	932
+still	is	right	3
+still	isn't	left	20
+still	isn't	right	29
+still	may	left	20
+still	may	right	2
+still	might	left	15
+still	might	right	9
+still	must	left	11
+still	should	left	11
+still	shouldn't	left	1
+still	was	left	311
+still	wasn't	left	1
+still	wasn't	right	2
+still	were	left	21
+still	weren't	right	1
+still	will	left	3
+still	won't	right	3
+still	would	left	9
+still	would	right	5
+still	wouldn't	right	1
+story		right	75
+story		start	107
+story	can't	right	5
+story	doesn't	right	3
+story	has	right	8
+story	is	right	47
+story	isn't	right	1
+story	may	right	1
+story	was	right	8
+story	will	right	2
+suitcase		right	10
+suitcase		start	11
+suitcase	is	right	7
+suitcase	isn't	right	3
+suitcases		right	4
+suitcases		start	4
+suitcases	are	right	4
+table		right	38
+table		start	43
+table	doesn't	right	1
+table	has	right	2
+table	is	right	33
+table	isn't	right	2
+that		left	145
+that		right	9
+that		start	45
+that	am	left	2
+that	aren't	left	10
+that	didn't	left	2
+that	don't	left	2
+that	has	left	3
+that	has	right	1
+that	have	left	6
+that	is	left	7
+that	is	right	4
+that	isn't	left	61
+that	may	right	1
+that	was	left	13
+that	was	right	1
+that	wasn't	left	34
+that	weren't	left	5
+that	will	right	2
+thing		right	19
+thing		start	25
+thing	doesn't	right	1
+thing	has	right	1
+thing	is	right	12
+thing	isn't	right	3
+thing	was	right	1
+thing	won't	right	1
+three		left	562
+three		right	5
+three		start	16
+three	are	left	88
+three	are	right	4
+three	has	left	180
+three	have	left	181
+three	is	left	46
+three	was	left	36
+three	were	left	31
+three	will	right	1
+tie		left	28
+tie		right	7
+tie		start	23
+tie	can	left	2
+tie	can't	left	24
+tie	didn't	left	1
+tie	doesn't	right	3
+tie	has	right	1
+tie	is	right	2
+tie	isn't	right	1
+tie	won't	left	1
+too		left	1137
+too		right	16
+too		start	27
+too	am	left	18
+too	am	right	2
+too	are	left	99
+too	are	right	1
+too	aren't	left	6
+too	can	right	1
+too	has	left	23
+too	has	right	1
+too	have	left	31
+too	have	right	5
+too	is	left	441
+too	is	right	1
+too	isn't	left	52
+too	should	right	1
+too	was	left	398
+too	was	right	1
+too	wasn't	left	29
+too	were	left	40
+too	will	right	1
+too	would	right	2
+translation		right	16
+translation		start	19
+translation	hasn't	right	1
+translation	is	right	12
+translation	isn't	right	1
+translation	may	right	2
+truly		left	72
+truly		right	9
+truly		start	49
+truly	am	left	3
+truly	are	left	8
+truly	are	right	2
+truly	didn't	right	2
+truly	don't	right	1
+truly	has	left	2
+truly	have	left	2
+truly	is	left	33
+truly	is	right	2
+truly	was	left	22
+truly	was	right	1
+truly	were	left	1
+truly	would	left	1
+truly	wouldn't	right	1
+two		left	369
+two		right	39
+two		start	125
+two	am	left	1
+two	are	left	87
+two	are	right	21
+two	can	right	1
+two	can't	right	1
+two	don't	right	1
+two	has	left	99
+two	have	left	126
+two	have	right	4
+two	is	left	24
+two	may	right	1
+two	must	right	2
+two	should	right	4
+two	was	left	7
+two	were	left	25
+two	were	right	2
+two	would	right	2
+umbrella		right	8
+umbrella		start	18
+umbrella	is	right	6
+umbrella	isn't	right	1
+umbrella	must	right	1
+usually		left	309
+usually		right	107
+usually		start	917
+usually	am	left	4
+usually	are	left	8
+usually	aren't	left	2
+usually	aren't	right	1
+usually	can	left	6
+usually	doesn't	left	65
+usually	doesn't	right	43
+usually	don't	left	126
+usually	don't	right	25
+usually	has	right	12
+usually	have	right	22
+usually	is	left	90
+usually	isn't	left	8
+usually	isn't	right	1
+usually	was	right	1
+usually	won't	right	2
+very		left	3553
+very		start	119
+very	am	left	134
+very	are	left	233
+very	aren't	left	24
+very	can	left	1
+very	can't	left	2
+very	could	left	5
+very	doesn't	left	1
+very	don't	left	1
+very	has	left	74
+very	have	left	50
+very	is	left	1228
+very	isn't	left	243
+very	may	left	3
+very	might	left	1
+very	should	left	1
+very	was	left	1183
+very	wasn't	left	207
+very	were	left	133
+very	weren't	left	11
+very	will	left	10
+very	would	left	8
+working		left	412
+working		start	1
+working	am	left	18
+working	are	left	34
+working	aren't	left	7
+working	is	left	155
+working	isn't	left	23
+working	was	left	137
+working	wasn't	left	20
+working	were	left	17
+working	weren't	left	1

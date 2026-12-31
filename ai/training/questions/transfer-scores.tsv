@@ -1,0 +1,17 @@
+source	direction	method	all	output	agreed	tried	exact	primary_only	alternative_only	rejected	false_offer	a_writes	a_exact	b_writes	b_exact
+brown	ask	swap	93	93	87	87	22	34	1	6	6	87	22	87	22
+brown	ask	joint	93	93	87	87	55	0	0	6	6	87	55	87	55
+brown	ask	again	93	93	87	87	55	0	0	6	6	87	55	87	55
+brown	ask	combined	93	93	87	87	57	0	2	6	6	87	57	87	57
+brown	tell	swap	67	67	31	31	10	5	2	36	36	31	10	31	10
+brown	tell	joint	67	27	31	27	13	0	0	36	0	31	13	31	13
+brown	tell	again	67	27	31	27	13	0	0	36	0	31	13	31	13
+brown	tell	combined	67	27	31	27	16	4	7	36	0	31	16	31	16
+books	ask	swap	109	109	99	99	36	41	8	9	9	100	36	99	36
+books	ask	joint	109	109	99	99	67	2	0	9	9	100	67	99	67
+books	ask	again	109	109	99	99	69	0	0	9	9	100	69	99	69
+books	ask	combined	109	109	99	99	69	0	0	9	9	100	69	99	69
+books	tell	swap	51	51	22	22	15	2	1	29	29	22	15	22	15
+books	tell	joint	51	21	22	21	16	0	0	29	0	22	16	22	16
+books	tell	again	51	21	22	21	16	0	0	29	0	22	16	22	16
+books	tell	combined	51	21	22	21	16	1	1	29	0	22	16	22	16

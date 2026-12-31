@@ -1,0 +1,13 @@
+sample	direction	all	agreed	again	combined	gained	lost	both_decline	false_offer
+test	ask	240	228	183	189	6	0	11	11
+test	tell	240	126	112	112	1	1	112	1
+changes	ask	96	96	65	72	8	1	0	0
+changes	tell	96	96	42	70	28	0	0	0
+challenge	ask	320	313	181	262	81	0	7	7
+challenge	tell	160	154	145	145	0	0	4	4
+revision	ask	320	308	234	274	43	3	10	10
+revision	tell	160	151	82	112	33	3	6	6
+series	ask	96	96	43	75	32	0	0	0
+series	tell	96	96	4	78	74	0	0	0
+fresh	ask	240	227	189	209	20	0	12	12
+fresh	tell	240	224	145	195	52	2	10	10

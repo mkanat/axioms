@@ -201,8 +201,15 @@ Change the prefix to `The largest city in [X] is` and repeat discovery. For a
 paired comparison, both procedures build the second-pass table on the same text,
 excluding every paragraph containing either `capital` or `largest`. This
 explains small changes from the single-prompt figures above. We keep scoring
-against the **capital** labels under both prompts. We have no largest-city
-labels. Identical predictions can be correct under both prompts.
+against the **capital** labels under both prompts. This comparison had no
+largest-city labels. Identical predictions can be correct under both prompts.
+
+A [later test with both labels](contrast/README.md) uses 55 places whose two
+answers differ. In the 2026 abstracts, transfer gave both names correctly for
+one place and transfer with role evidence for 19. Holding the role cue fixed
+across both questions took that count to zero. A later
+[check on repetition](contrast/checks.md#is-it-enough-to-count-repetitions)
+counted all qualifying segments near the cue and recovered 37 pairs.
 
 | Country rule                           | Capital prompt hits / 100 | Largest-city prompt hits / 100 | Identical winners among 97 answered by both |
 | -------------------------------------- | ------------------------: | -----------------------------: | ------------------------------------------: |

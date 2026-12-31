@@ -1,0 +1,21 @@
+search	word	distinct	total	movers
+expansion	not	12	2232	are could did do does has have is should was were would
+expansion	never	9	247	are could has have is should was were would
+expansion	just	8	147	are do has have is should was were
+expansion	probably	8	128	are could has is should was were would
+expansion	really	7	316	are has is should was were would
+expansion	already	7	109	are has have is should was were
+expansion	almost	7	58	are could has have is was were
+expansion	finally	7	22	are could has have is was were
+expansion	still	6	210	are is should was were would
+expansion	always	6	82	are has is should was would
+insertion	really	11	645	are could did do does have is should was were would
+insertion	all	9	143	are could did do have is was were would
+insertion	not	9	109	are did do does has have is was were
+insertion	ever	8	160	are did do does has have were would
+insertion	actually	8	58	are did do does has have is was
+insertion	even	8	38	are did do does have is were would
+insertion	still	7	627	are did do does have is would
+insertion	guys	7	175	are could did do have were would
+insertion	already	7	120	are did do does has have is
+insertion	just	7	25	are could did is was were would

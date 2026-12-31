@@ -1,0 +1,13 @@
+movement	method	pairs	agreed	a	b	both	gained	lost
+movement	original	120	113	104	78	77	0	1
+movement	previous	120	113	112	78	78	0	0
+movement	every_head	120	113	112	99	99	23	2
+movement	first	120	113	110	97	97	22	3
+movement	all_openings	120	113	112	99	99	23	2
+movement	selected	120	113	112	99	99	23	2
+addition	original	120	117	0	64	0	0	64
+addition	previous	120	117	117	64	64	0	0
+addition	every_head	120	117	117	0	0	0	64
+addition	first	120	117	117	64	64	0	0
+addition	all_openings	120	117	117	64	64	0	0
+addition	selected	120	117	117	64	64	0	0

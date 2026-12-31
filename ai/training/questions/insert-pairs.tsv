@@ -1,0 +1,15 @@
+initial	method	pairs	both_agreed	one	two	both	gained	lost
+did	earlier	80	59	0	0	0	0	46
+did	any_word	80	59	54	46	46	0	0
+did	broad	80	59	54	54	54	8	0
+did	leading	80	59	0	0	0	0	46
+did	longest	80	59	54	54	54	8	0
+did	once	80	59	54	46	46	0	0
+did	repeated	80	59	54	54	54	8	0
+does	earlier	80	74	0	0	0	0	33
+does	any_word	80	74	72	33	33	0	0
+does	broad	80	74	72	72	72	39	0
+does	leading	80	74	72	72	72	39	0
+does	longest	80	74	72	72	72	39	0
+does	once	80	74	72	33	33	0	0
+does	repeated	80	74	72	72	72	39	0

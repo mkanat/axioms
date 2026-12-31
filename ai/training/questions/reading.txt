@@ -1,0 +1,7 @@
+Read each English source and judge three proposed rewrites independently. Each row contains an opaque ID, the source, then three proposals. Ignore capitalization and spacing before punctuation.
+The task changes a statement into an ordinary direct yes/no question or a yes/no question into its corresponding declarative statement. Keep the same proposition including participants, viewpoint, time, modality and explicit polarity. Treat normal yes/no requests as questions. A tag or an unmodified statement with a question mark is outside the requested form.
+Give one grade to each proposal in its displayed order.
+0  Malformed or fails to be the requested grammatical form.
+1  Grammatical form, but it changes the claim or the question substantially, or the source admits no such direct transformation.
+2  Grammatical form and preserves the proposition on a natural reading. Minor changes in expectation or conversational emphasis are acceptable when the central claim is the same.
+More than one proposal can be acceptable. Judge each as a complete sentence. No answer key or quotas. Write the ID, one tab, then three digits in order, for example 210. Exactly one output line per input in the supplied order, no header, no explanation. Check IDs and all codes. No inspecting other files, scripts, answers or other readers, no git. Report only completion and number of rows.

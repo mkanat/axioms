@@ -1,0 +1,7 @@
+direction	role	method	total	same	form_a	form_b	both_form	accept_a	accept_b	both_accept	base_only	other_only
+tell	dev	base	468	467	225	224	224	217	217	217	0	0
+tell	dev	swap	468	461	191	190	190	165	163	161	87	31
+tell	dev	origin	468	437	440	438	436	341	336	326	117	226
+tell	test	base	577	576	359	360	359	357	357	357	0	0
+tell	test	swap	577	569	331	334	330	295	299	295	96	34
+tell	test	origin	577	553	542	542	541	339	347	332	213	188
