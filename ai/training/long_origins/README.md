@@ -6,7 +6,8 @@ tokens. Counting matching positions across the full prompt recovered 12,325. The
 question here is whether the longer alignment still **permits the local
 choice**. Asking that question raised the count to **12,904**. The advantage
 survived a [passage overlap check](#how-much-depends-on-repeated-passages) on
-both PG-19 sets. Wiki's entire 17-hit advantage came from repeated passages.
+both PG-19 sets. With the original sampling limit, Wiki's entire 17-hit
+advantage came from prompts flagged by that check.
 
 ## A test of Mobility
 
@@ -227,6 +228,14 @@ flagged prompts whose shorter Collections can still have witnesses elsewhere.
 **Both PG-19 comparisons retained a small gain.** On Wiki the methods tied when
 we excluded the matching prompts and again when we withheld the matching
 sources. This limits the evidence for transfer across corpora.
+
+## What if we count every occurrence?
+
+We [removed the sampling limit](exhaustive/README.md) at all three local widths
+and recomputed every choice. Veto gained 180 hits over the local rule on Starts,
+144 on Interior and 24 on Wiki. After excluding flagged prompts the gains were
+105, 99 and 1. Always following the longest qualifying extension now trails veto
+by 141 hits on Starts but leads it by five on Interior and one on Wiki.
 
 ## Reproduce
 

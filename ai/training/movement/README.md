@@ -8,7 +8,11 @@ then use what we learn to rewrite a different sentence?
 **19 of the 20 leading single-word movers ended in `ly`.** This pattern emerged
 from position changes alone. Transferring movement by that ending produced 25
 acceptable rewrites preserving Meaning in a sample of 40, compared with three of
-40 controls according to two AI readers.
+40 controls according to two AI readers. [Fresh readings](recheck/README.md)
+with an ordering clue removed gave 19 and three. A further test held both words
+and the direction of movement fixed. Readers accepted 59 of 210 edits when both
+checks on the surrounding words passed. They accepted exactly as many when
+neither check passed.
 
 ## Three observed rows
 
@@ -155,6 +159,12 @@ allowed), `g` for acceptable with changed Meaning, scope or speech act, `x` for
 ungrammatical or incoherent, and `?` for unable to judge. The readers agreed on
 137/140. These are AI judgments with potentially shared biases. The effect of
 the ending can also be visible to the readers.
+
+We later noticed a second clue. We had used the same digest to order transfers
+for selection and to order the readings. The final 40 rows had 26 controls and
+no transfers. The [second reading](recheck/README.md) gives the same texts to
+fresh readers in independent orders. The counts below describe the first
+reading.
 
 | Method                   | Candidates | Read | Both `r` | Both `g` | Both `x` | Disagreed |
 | ------------------------ | ---------: | ---: | -------: | -------: | -------: | --------: |
