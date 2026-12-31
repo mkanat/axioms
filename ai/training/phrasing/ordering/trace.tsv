@@ -1,0 +1,121 @@
+i	subject	row	page	cue	first	second	direct	reverse	joint	ordered	answer_row	answer_page	word	left	offset	right	gap
+0	albert reynolds	2687329	146957	preceded	from	to	6	1	taoiseach	dick spring	5229763	264116	1992	18	1	16	3
+1	albert reynolds	2687329	146957	predecessor	from	to	57	9	taoiseach	dick spring	5229763	264116	1992	18	1	16	3
+2	albert reynolds	2687329	146957	succeeded	to	from	132	8	taoiseach	john bruton	5950311	208031	1994	20	1	13	1
+3	albert reynolds	2687329	146957	successor	to	from	89	21	taoiseach	john bruton	5950311	208031	1994	20	1	13	1
+4	andrew johnson	6938879	1624	preceded	from	to	6	1	abraham lincoln	abraham lincoln	6992582	3648857	1865	12	1	17	1
+5	andrew johnson	6938879	1624	predecessor	from	to	57	9	abraham lincoln	abraham lincoln	6992582	3648857	1865	12	1	17	1
+6	andrew johnson	6938879	1624	succeeded	to	from	132	8	abraham lincoln	ulysses s . grant	7005466	31752	1869	14	1	14	1
+7	andrew johnson	6938879	1624	successor	to	from	89	21	abraham lincoln	ulysses s . grant	7005466	31752	1869	14	1	14	1
+8	bertie ahern	6620913	3774806	preceded	from	to	6	1	taoiseach	ray burke	5887214	148009	1997	17	1	20	2
+9	bertie ahern	6620913	3774806	predecessor	from	to	57	9	taoiseach	ray burke	5887214	148009	1997	17	1	20	2
+10	bertie ahern	6620913	3774806	succeeded	to	from	132	8	taoiseach	martin cullen	4813672	556748	2008	19	1	19	1
+11	bertie ahern	6620913	3774806	successor	to	from	89	21	taoiseach	martin cullen	4813672	556748	2008	19	1	19	1
+12	bill english	6401525	351592	preceded	from	to	6	1	william english	john key	6537783	1075887	2016	20	1	22	1
+13	bill english	6401525	351592	predecessor	from	to	57	9	william english	john key	6537783	1075887	2016	20	1	22	1
+14	bill english	6401525	351592	succeeded	to	from	132	8	william english	jacinda ardern	6621083	20436507	2017	22	1	27	1
+15	bill english	6401525	351592	successor	to	from	89	21	william english	jacinda ardern	6621083	20436507	2017	22	1	27	1
+16	billy hughes	6887151	154955	preceded	from	to	6	1	australia	andrew fisher	5447815	70970	1915	16	1	28	1
+17	billy hughes	6887151	154955	predecessor	from	to	57	9	australia	andrew fisher	5447815	70970	1915	16	1	28	1
+18	billy hughes	6887151	154955	succeeded	to	from	132	8	andrew fisher	mary hughes	4591406	21511640	1923	18	1	17	3
+19	billy hughes	6887151	154955	successor	to	from	89	21	australia	mary hughes	4591406	21511640	1923	18	1	17	3
+20	brian cowen	6424402	287161	preceded	from	to	6	1	taoiseach	mary harney	6085470	264120	2008	17	1	33	1
+21	brian cowen	6424402	287161	predecessor	from	to	57	9	taoiseach	mary harney	6085470	264120	2008	17	1	33	1
+22	brian cowen	6424402	287161	succeeded	to	from	132	8	taoiseach	enda kenny	6416064	261047	2011	19	1	13	1
+23	brian cowen	6424402	287161	successor	to	from	89	21	bertie ahern	enda kenny	6416064	261047	2011	19	1	13	1
+24	chester a . arthur	1945274	5923530	preceded	from	to	6	1	grover cleveland		-	-	-	-	-	-	-
+25	chester a . arthur	1945274	5923530	predecessor	from	to	57	9	american		-	-	-	-	-	-	-
+26	chester a . arthur	1945274	5923530	succeeded	to	from	132	8	grover cleveland		-	-	-	-	-	-	-
+27	chester a . arthur	1945274	5923530	successor	to	from	89	21	american		-	-	-	-	-	-	-
+28	chris hipkins	6759524	20183669	preceded	from	to	6	1	jacinda ardern	jacinda ardern	6621083	20436507	2023	40	4	29	1
+29	chris hipkins	6759524	20183669	predecessor	from	to	57	9	jacinda ardern	jacinda ardern	6621083	20436507	2023	40	4	29	1
+30	chris hipkins	6759524	20183669	succeeded	to	from	132	8	jacinda ardern	jacinda ardern	6621083	20436507	2023	42	2	27	3
+31	chris hipkins	6759524	20183669	successor	to	from	89	21	jacinda ardern	jacinda ardern	6621083	20436507	2023	42	2	27	3
+32	chris watson	2598902	155375	preceded	from	to	6	1	alfred deakin	alfred deakin	5618551	154954	1904	16	4	17	1
+33	chris watson	2598902	155375	predecessor	from	to	57	9	alfred deakin	alfred deakin	5618551	154954	1904	16	4	17	1
+34	chris watson	2598902	155375	succeeded	to	from	132	8	alfred deakin	george reid	4703245	239440	1904	18	2	23	1
+35	chris watson	2598902	155375	successor	to	from	89	21	alfred deakin	george reid	4703245	239440	1904	18	2	23	1
+36	david lange	5469967	308825	preceded	from	to	6	1	minister of finance	robert muldoon	7008241	308842	1984	18	1	22	1
+37	david lange	5469967	308825	predecessor	from	to	57	9	roger douglas	robert muldoon	7008241	308842	1984	18	1	22	1
+38	david lange	5469967	308825	succeeded	to	from	132	8	minister of finance	geoffrey palmer	6305459	356969	1989	20	1	33	2
+39	david lange	5469967	308825	successor	to	from	89	21	roger douglas	geoffrey palmer	6305459	356969	1989	20	1	33	2
+40	geoffrey palmer	6305459	356969	preceded	from	to	6	1	david lange	david lange	5469967	308825	1989	33	2	20	1
+41	geoffrey palmer	6305459	356969	predecessor	from	to	57	9	david lange	david lange	5469967	308825	1989	33	2	20	1
+42	geoffrey palmer	6305459	356969	succeeded	to	from	132	8	david lange	jim bolger	5915261	362227	1990	46	1	23	1
+43	geoffrey palmer	6305459	356969	successor	to	from	89	21	david lange	jim bolger	5915261	362227	1990	46	1	23	1
+44	george reid	4703245	239440	preceded	from	to	6	1	alfred deakin	alfred deakin	5618551	154954	1904	23	1	17	1
+45	george reid	4703245	239440	predecessor	from	to	57	9	australia	alfred deakin	5618551	154954	1904	23	1	17	1
+46	george reid	4703245	239440	succeeded	to	from	132	8	alfred deakin	alfred deakin	5618551	154954	1905	25	1	15	5
+47	george reid	4703245	239440	successor	to	from	89	21	australia	alfred deakin	5618551	154954	1905	25	1	15	5
+48	gerald ford	6959717	5030380	preceded	from	to	6	1	richard nixon	nixon	6233212	171149	1974	15	1	17	1
+49	gerald ford	6959717	5030380	predecessor	from	to	57	9	richard nixon	nixon	6233212	171149	1974	15	1	17	1
+50	gerald ford	6959717	5030380	succeeded	to	from	132	8	richard nixon	jimmy carter	6735628	15992	1977	17	1	21	1
+51	gerald ford	6959717	5030380	successor	to	from	89	21	richard nixon	jimmy carter	6735628	15992	1977	17	1	21	1
+52	helen clark	6575405	22838615	preceded	from	to	6	1	jacinda ardern	jenny shipley	6576705	338535	1999	18	1	22	1
+53	helen clark	6575405	22838615	predecessor	from	to	57	9	jacinda ardern	jenny shipley	6576705	338535	1999	18	1	22	1
+54	helen clark	6575405	22838615	succeeded	to	from	132	8	jacinda ardern	john key	6537783	1075887	2008	20	1	20	1
+55	helen clark	6575405	22838615	successor	to	from	89	21	jacinda ardern	john key	6537783	1075887	2008	20	1	20	1
+56	jacinda ardern	6621083	20436507	preceded	from	to	6	1	helen clark	bill english	6401525	351592	2017	27	1	22	1
+57	jacinda ardern	6621083	20436507	predecessor	from	to	57	9	helen clark	bill english	6401525	351592	2017	27	1	22	1
+58	jacinda ardern	6621083	20436507	succeeded	to	from	132	8	helen clark	judith collins	7010455	1063291	2023	29	1	17	3
+59	jacinda ardern	6621083	20436507	successor	to	from	89	21	helen clark	judith collins	7010455	1063291	2023	29	1	17	3
+60	james a . garfield	5560557	3497312	preceded	from	to	6	1	united states		-	-	-	-	-	-	-
+61	james a . garfield	5560557	3497312	predecessor	from	to	57	9	gardiner		-	-	-	-	-	-	-
+62	james a . garfield	5560557	3497312	succeeded	to	from	132	8	united states		-	-	-	-	-	-	-
+63	james a . garfield	5560557	3497312	successor	to	from	89	21	gardiner		-	-	-	-	-	-	-
+64	james scullin	5880746	172019	preceded	from	to	6	1	ben chifley	stanley bruce	6577962	167807	1929	19	1	28	1
+65	james scullin	5880746	172019	predecessor	from	to	57	9	ben chifley	stanley bruce	6577962	167807	1929	19	1	28	1
+66	james scullin	5880746	172019	succeeded	to	from	132	8	ben chifley	joseph lyons	5849231	52666	1932	21	1	17	1
+67	james scullin	5880746	172019	successor	to	from	89	21	ben chifley	joseph lyons	5849231	52666	1932	21	1	17	1
+68	jean chrétien	5999227	75626	preceded	from	to	6	1	pierre trudeau	brian mulroney	6816174	63403	1993	20	1	23	1
+69	jean chrétien	5999227	75626	predecessor	from	to	57	9	pierre trudeau	brian mulroney	6816174	63403	1993	20	1	23	1
+70	jean chrétien	5999227	75626	succeeded	to	from	132	8	pierre trudeau	paul martin	6627166	129205	2003	22	1	38	1
+71	jean chrétien	5999227	75626	successor	to	from	89	21	pierre trudeau	paul martin	6627166	129205	2003	22	1	38	1
+72	jenny shipley	6576705	338535	preceded	from	to	6	1	jacinda ardern	jim bolger	1697333	37628530	1997	20	1	16	1
+73	jenny shipley	6576705	338535	predecessor	from	to	57	9	bill english	jim bolger	1697333	37628530	1997	20	1	16	1
+74	jenny shipley	6576705	338535	succeeded	to	from	132	8	jacinda ardern	helen clark	6575405	22838615	1999	22	1	18	1
+75	jenny shipley	6576705	338535	successor	to	from	89	21	bill english	helen clark	6575405	22838615	1999	22	1	18	1
+76	jim bolger	5915261	362227	preceded	from	to	6	1	jenny shipley	peter kennedy	6021304	68285778	bolger	23	5	21	4
+77	jim bolger	5915261	362227	predecessor	from	to	57	9	national party	peter kennedy	6021304	68285778	bolger	23	5	21	4
+78	jim bolger	5915261	362227	succeeded	to	from	132	8	jenny shipley	jenny shipley	6576705	338535	1997	25	1	20	1
+79	jim bolger	5915261	362227	successor	to	from	89	21	national party	jenny shipley	6576705	338535	1997	25	1	20	1
+80	john bruton	5950311	208031	preceded	from	to	6	1	alan dukes	albert reynolds	2687329	146957	1994	13	1	20	1
+81	john bruton	5950311	208031	predecessor	from	to	57	9	eu	albert reynolds	2687329	146957	1994	13	1	20	1
+82	john bruton	5950311	208031	succeeded	to	from	132	8	alan dukes	michael noonan	4808457	263481	leader	15	3	15	5
+83	john bruton	5950311	208031	successor	to	from	89	21	eu	michael noonan	4808457	263481	leader	15	3	15	5
+84	new zealand	5696373	342835	prime	a	by	1	0	robert muldoon	støre cabinet	6636558	68977935	party	13	4	14	2
+85	john key	6537783	1075887	predecessor	from	to	57	9	bill english	helen clark	6575405	22838615	2008	20	1	20	1
+86	new zealand	5696373	342835	prime	a	by	1	0	robert muldoon	støre cabinet	6636558	68977935	party	13	4	14	2
+87	john key	6537783	1075887	successor	to	from	89	21	bill english	bill english	6401525	351592	2016	22	1	20	1
+88	lester b . pearson	5168006	4630945	preceded	from	to	6	1	john diefenbaker		-	-	-	-	-	-	-
+89	lester b . pearson	5168006	4630945	predecessor	from	to	57	9	john diefenbaker		-	-	-	-	-	-	-
+90	lester b . pearson	5168006	4630945	succeeded	to	from	132	8	prime minister of canada		-	-	-	-	-	-	-
+91	lester b . pearson	5168006	4630945	successor	to	from	89	21	john diefenbaker		-	-	-	-	-	-	-
+92	manmohan singh	6625992	606490	preceded	from	to	6	1	nehru	atal bihari vajpayee	6787386	101730	2004	20	1	21	1
+93	manmohan singh	6625992	606490	predecessor	from	to	57	9	nehru	atal bihari vajpayee	6787386	101730	2004	20	1	21	1
+94	manmohan singh	6625992	606490	succeeded	to	from	132	8	nehru	montek singh ahluwalia	5651960	663536	2014	22	1	35	5
+95	manmohan singh	6625992	606490	successor	to	from	89	21	nehru	montek singh ahluwalia	5651960	663536	2014	22	1	35	5
+96	millard fillmore	6927566	19729548	preceded	from	to	6	1	zachary taylor	zachary taylor	4933412	26931076	1850	12	1	17	1
+97	millard fillmore	6927566	19729548	predecessor	from	to	57	9	zachary taylor	zachary taylor	4933412	26931076	1850	12	1	17	1
+98	millard fillmore	6927566	19729548	succeeded	to	from	132	8	zachary taylor	franklin pierce	6879467	19729467	1853	14	1	12	1
+99	millard fillmore	6927566	19729548	successor	to	from	89	21	zachary taylor	franklin pierce	6879467	19729467	1853	14	1	12	1
+100	morarji desai	6880457	334672	preceded	from	to	6	1	lal bahadur shastri		-	-	-	-	-	-	-
+101	morarji desai	6880457	334672	predecessor	from	to	57	9	lal bahadur shastri		-	-	-	-	-	-	-
+102	morarji desai	6880457	334672	succeeded	to	from	132	8	lal bahadur shastri		-	-	-	-	-	-	-
+103	morarji desai	6880457	334672	successor	to	from	89	21	lal bahadur shastri		-	-	-	-	-	-	-
+104	robert borden	6072715	25776	preceded	from	to	6	1	wilfrid laurier	wilfrid laurier	6978338	33433	1911	19	1	14	1
+105	robert borden	6072715	25776	predecessor	from	to	57	9	wilfrid laurier	wilfrid laurier	6978338	33433	1911	19	1	14	1
+106	robert borden	6072715	25776	succeeded	to	from	132	8	wilfrid laurier	arthur meighen	6867145	14684670	1920	21	1	17	1
+107	robert borden	6072715	25776	successor	to	from	89	21	wilfrid laurier	arthur meighen	6867145	14684670	1920	21	1	17	1
+108	stanley bruce	6577962	167807	preceded	from	to	6	1	billy hughes	national party	5278835	45085801	1923	26	1	13	1
+109	stanley bruce	6577962	167807	predecessor	from	to	57	9	billy hughes	national party	5278835	45085801	1923	26	1	13	1
+110	stanley bruce	6577962	167807	succeeded	to	from	132	8	billy hughes	james scullin	5880746	172019	1929	28	1	19	1
+111	stanley bruce	6577962	167807	successor	to	from	89	21	billy hughes	james scullin	5880746	172019	1929	28	1	19	1
+112	wilfrid laurier	6978338	33433	preceded	from	to	6	1	french canadian	charles tupper	6822511	5981	1896	12	1	25	4
+113	wilfrid laurier	6978338	33433	predecessor	from	to	57	9	french canadian	charles tupper	6822511	5981	1896	12	1	25	4
+114	wilfrid laurier	6978338	33433	succeeded	to	from	132	8	french canadian	robert borden	6072715	25776	1911	14	1	19	1
+115	wilfrid laurier	6978338	33433	successor	to	from	89	21	french canadian	robert borden	6072715	25776	1911	14	1	19	1
+116	william mcmahon	6226821	52641	preceded	from	to	6	1	harold holt	john gorton	4662279	52452	1971	16	1	23	1
+117	william mcmahon	6226821	52641	predecessor	from	to	57	9	robert menzies	john gorton	4662279	52452	1971	16	1	23	1
+118	william mcmahon	6226821	52641	succeeded	to	from	132	8	harold holt	gough whitlam	6949880	12454	1972	18	1	12	2
+119	william mcmahon	6226821	52641	successor	to	from	89	21	robert menzies	gough whitlam	6949880	12454	1972	18	1	12	2
