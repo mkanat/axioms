@@ -1,0 +1,347 @@
+sample	panel	a	b	shared	union	aligned_shared	aligned_union	pages_a	pages_b	common_pages	new	literal_pair
+eva	s0	ain	air	23	176	22	173	8	6	4		1
+eva	s0	alain	keeedy	2	8	2	8	0	1	0		1
+eva	s0	chain	oiiin	4	43	5	42	2	1	0		1
+eva	s0	chdar	lkar	8	58	9	57	2	2	1		1
+eva	s0	ched	okees	4	37	4	37	1	1	0		1
+eva	s0	chedain	sair	5	54	6	53	0	4	0		1
+eva	s0	chedar	olaiin	15	87	14	85	3	7	2	-1ol	1
+eva	s0	chedy	shedy	141	651	135	630	7	7	7	+1dchol,+1qoteey,-1ar,-1lchy,-1qokol,-1ykeey	1
+eva	s0	cheeky	sheckhy	7	59	7	59	5	3	3	+1okain,-1qokal	1
+eva	s0	cheky	qockhy	9	106	10	102	6	2	0		0
+eva	s0	chey	shey	96	534	92	517	13	13	10	-1kaiin	0
+eva	s0	chodaiin	okchy	5	94	6	93	3	3	0		0
+eva	s0	chol	ol	125	706	125	688	13	14	10	+1ckhol,+1oraiin,-1olkar	1
+eva	s0	chotor	dan	2	23	2	23	0	0	0		1
+eva	s0	chr	oees	3	16	3	16	2	2	0		1
+eva	s0	chty	tchey	2	45	4	43	1	2	1		0
+eva	s0	cthedy	qokshedy	3	31	5	28	0	1	0		1
+eva	s0	dalkedy	lsheedy	2	13	2	13	0	0	0		1
+eva	s0	dchedy	dshedy	5	41	5	41	4	6	4	-1qokal	1
+eva	s0	dol	qokal	40	262	41	256	9	7	5	-1checthy	1
+eva	s0	dom	yky	2	20	2	20	1	2	0		1
+eva	s0	dshor	ytal	2	25	2	25	2	3	2		1
+eva	s0	eees	tchdy	2	21	2	21	2	2	1		1
+eva	s0	kaiin	kor	12	110	13	106	6	4	2		0
+eva	s0	kcheey	kcho	3	16	3	16	0	0	0		1
+eva	s0	kedy	ky	13	96	13	96	3	2	0		1
+eva	s0	keeo	pchor	2	26	3	25	2	1	0		0
+eva	s0	koiin	t	1	15	2	14	0	1	0		0
+eva	s0	kshy	ty	3	34	3	34	1	2	0		1
+eva	s0	lchedy	qokey	37	226	35	217	4	6	3		1
+eva	s0	lcho	qoteo	3	15	3	15	1	0	0		1
+eva	s0	ldy	lshey	4	46	4	44	2	0	0		0
+eva	s0	lkain	rain	12	74	12	74	1	3	0		1
+eva	s0	lkeedy	qokaly	7	78	9	76	1	1	1		0
+eva	s0	odar	yteey	4	49	4	48	2	2	1		1
+eva	s0	okeody	qokaldy	3	48	3	48	5	0	0		1
+eva	s0	ot	tal	3	39	4	38	2	2	1		0
+eva	s0	qoain	qokl	2	16	2	16	2	1	0		1
+eva	s0	qoeees	tor	2	23	2	23	0	3	0		1
+eva	s0	qokaiin	qokain	73	430	75	415	8	5	5	-1shecthy	1
+eva	s0	qokeed	ytain	3	38	4	35	1	1	0		0
+eva	s0	qokeedy	qokeey	83	487	78	468	5	8	5		1
+eva	s0	qopchey	shedaiin	1	23	2	22	1	3	1		0
+eva	s0	qor	sor	6	64	7	63	2	9	1		1
+eva	s0	tair	teol	3	35	3	35	1	2	0		1
+eva	s0	ychy	yty	2	27	2	27	1	3	1		1
+eva	s0	ykeeo	ykor	2	10	2	10	1	2	0		1
+joined	j0	chaiin	chain	5	79	7	77	4	2	1		0
+joined	j0	chckhy	okar	31	273	33	261	6	8	5		0
+joined	j0	chdal	oleeedy	1	26	2	25	2	0	0		0
+joined	j0	cheal	qotain	7	104	9	100	2	3	0		0
+joined	j0	chear	shear	9	88	9	87	3	2	1		1
+joined	j0	checkhy	shckhy	14	131	16	127	5	6	5		1
+joined	j0	ched	qokalol	1	19	2	18	1	0	0		0
+joined	j0	chedy	shedy	120	629	112	606	7	7	7	+1dchol,+1qoteey,-1qokol,-1ykeey	1
+joined	j0	cheedy	sheedy	20	154	20	151	3	5	3		1
+joined	j0	cheeo	qoteo	2	28	2	28	0	0	0		1
+joined	j0	cheeor	ral	2	34	3	33	3	3	1		0
+joined	j0	cheodain	qokaly	2	32	2	32	1	1	0		1
+joined	j0	cheokain	qokeeo	2	24	2	24	0	1	0		1
+joined	j0	cheos	sheor	8	107	9	104	3	3	0		0
+joined	j0	chol	ol	86	609	87	593	13	13	9	+1ckhol,-1olkar	0
+joined	j0	chos	oees	3	54	4	53	3	2	0		0
+joined	j0	cthor	d	5	74	6	71	6	0	0		0
+joined	j0	dshedy	tchedy	4	43	4	43	6	6	4		1
+joined	j0	laiin	okchdy	1	37	4	34	1	2	0		0
+joined	j0	lchedy	qokey	31	228	29	221	4	6	3		1
+joined	j0	lkain	raiin	13	130	14	128	1	4	0		1
+joined	j0	lkedy	sheckhy	6	66	8	63	2	3	1	-1qokal	1
+joined	j0	lsheedy	qokchdy	5	70	6	68	0	4	0		0
+joined	j0	odar	olkeol	2	30	2	30	2	2	0		1
+joined	j0	okaiin	otain	47	320	48	308	12	4	4		0
+joined	j0	okair	qokedar	2	36	3	35	2	1	1		0
+joined	j0	okear	oteos	2	15	2	15	0	1	0		1
+joined	j0	okeeor	qoar	4	23	4	22	1	3	0		1
+joined	j0	olkedy	oly	8	83	8	78	3	6	3	+1qokar	1
+joined	j0	olshedy	qo	5	71	7	68	4	2	0		0
+joined	j0	oteeey	qolchey	2	30	3	29	0	1	0		0
+joined	j0	pcheor	qor	2	23	2	23	0	2	0		1
+joined	j0	qoain	qokl	2	18	2	18	2	1	0		1
+joined	j0	qokaiin	qokain	77	457	74	445	8	5	5	-1shecthy	1
+joined	j0	qokchedy	qotal	12	116	13	112	2	5	2		1
+joined	j0	qokeedy	qokeey	81	514	79	496	5	8	5		0
+joined	j0	qotedy	qoteedy	25	188	23	181	5	4	4		1
+joined	j0	sheety	solkeedy	2	17	2	16	0	0	0		1
+eva	s1	aiiin	cheor	12	140	14	136	5	13	4		0
+eva	s1	ain	oiin	12	119	13	116	8	3	2		0
+eva	s1	airody	eeedy	2	14	2	14	0	0	0		1
+eva	s1	alain	keeedy	2	10	2	10	0	1	0		1
+eva	s1	alchey	araiin	1	20	2	19	1	0	0		0
+eva	s1	ald	cham	1	27	2	26	0	1	0		0
+eva	s1	aldy	aly	3	27	3	27	1	4	0		1
+eva	s1	alkar	opchy	1	22	2	21	0	3	0		0
+eva	s1	arain	lr	2	13	2	13	1	1	0		1
+eva	s1	ary	om	3	25	3	25	4	4	2	+1air	1
+eva	s1	chain	oiiin	3	35	4	34	4	3	1		0
+eva	s1	chear	olkain	11	100	12	96	7	1	1		0
+eva	s1	checthy	shecthy	8	56	7	54	4	1	1	+1chedy	1
+eva	s1	chedy	shedy	131	633	127	612	8	6	6	+1shey	1
+eva	s1	cheeey	shee	2	24	2	24	2	2	0		1
+eva	s1	cheeky	cheky	11	108	11	108	2	6	1		1
+eva	s1	cheom	odam	2	16	2	16	2	0	0		1
+eva	s1	chokor	cthody	2	20	2	20	1	4	0		1
+eva	s1	dalkedy	qopchedy	2	39	3	38	0	4	0		0
+eva	s1	dshedy	tchedy	6	46	6	46	3	5	3		1
+eva	s1	eedy	sheckhedy	1	13	2	12	0	0	0		0
+eva	s1	kal	ky	7	63	8	62	2	7	2		0
+eva	s1	kam	ockhy	2	19	2	19	0	1	0		1
+eva	s1	kcho	qofchedy	1	21	2	20	2	3	0		0
+eva	s1	keed	ychedy	1	15	2	14	0	1	0		0
+eva	s1	lchedy	qokey	33	203	33	195	5	8	3		0
+eva	s1	lkar	lor	8	69	9	67	5	5	3		1
+eva	s1	lkchey	lkedy	5	44	5	43	1	3	1		1
+eva	s1	lkeedy	lkeey	11	99	11	96	4	4	3		1
+eva	s1	lshey	ror	3	27	3	27	2	3	1		1
+eva	s1	okeeol	okeody	2	50	3	49	2	3	0		1
+eva	s1	olchy	qody	2	27	2	27	2	3	0		1
+eva	s1	qokaiin	qokain	83	425	82	410	10	6	6		0
+eva	s1	qokaly	yky	3	39	3	39	0	1	0		1
+eva	s1	qokedy	qokeedy	74	454	73	438	8	7	7	+1lchey	0
+eva	s1	sheedy	sheol	29	195	26	190	6	8	5	+1sar,-1qokchedy,-1qokchy	1
+eva	s1	tair	teol	2	38	3	37	1	2	0		0
+eva	s1	ychy	yty	2	28	2	28	1	3	0		1
+joined	j1	aiiin	ain	10	99	10	99	5	5	2	-1okaiin	1
+joined	j1	araiin	okeeol	2	44	3	43	0	2	0		0
+joined	j1	cham	pchdy	2	28	2	27	1	2	0		1
+joined	j1	chckhal	chl	2	30	2	30	0	4	0		1
+joined	j1	chear	olkain	9	102	10	100	7	1	1		1
+joined	j1	chedaiin	olkar	7	68	7	66	4	0	0		1
+joined	j1	chedy	shedy	116	616	111	601	8	6	6	+1shey,-1qoty	1
+joined	j1	chey	ol	85	563	88	546	16	14	10	+1dair	1
+joined	j1	daiir	ycheey	1	33	2	32	2	4	0		0
+joined	j1	dchy	okchey	4	66	4	66	5	4	1		1
+joined	j1	lchedy	qokey	27	197	27	191	5	8	3		1
+joined	j1	lokeey	sair	3	23	3	23	0	5	0		1
+joined	j1	lor	sain	9	87	9	84	5	7	2		1
+joined	j1	ls	okair	2	33	2	33	1	2	1		1
+joined	j1	odaiin	oky	15	169	15	168	5	8	4		1
+joined	j1	olchedy	shckhy	10	115	11	111	3	4	3		0
+joined	j1	qokaiin	qokain	82	454	82	440	10	6	6		1
+joined	j1	qokedy	qokeedy	73	470	71	462	8	7	7		1
+eva	s2	ain	air	24	180	24	177	7	3	3		1
+eva	s2	als	eees	2	13	2	13	0	0	0		1
+eva	s2	cham	pchdy	1	33	2	32	3	1	0		0
+eva	s2	checkhy	olkar	7	85	10	79	5	2	1		0
+eva	s2	chedar	lkeey	10	101	12	96	2	4	1		0
+eva	s2	chedy	shedy	132	597	129	575	9	9	9	+1chedaiin,-1dalshdy,-1olor,-1ykedy	1
+eva	s2	cheky	ckhey	9	109	11	104	7	1	1		0
+eva	s2	chol	ol	121	712	122	692	8	11	7	+1chkain,+1okeol	1
+eva	s2	cthedy	olshedy	3	32	4	31	2	4	1		1
+eva	s2	dain	dar	64	437	63	425	9	11	8	-1oteey	1
+eva	s2	kaiin	raiin	21	170	22	166	6	5	3	+1qol	1
+eva	s2	kar	otain	23	158	25	151	6	5	5		1
+eva	s2	kcho	kshy	2	20	3	19	1	0	0		1
+eva	s2	keeo	lchdaiin	2	18	2	18	1	0	0		1
+eva	s2	keeody	ky	5	50	6	49	1	3	1		0
+eva	s2	lkar	okor	7	79	8	78	3	1	0		0
+eva	s2	lkedy	sheckhy	6	72	7	70	2	3	1		0
+eva	s2	okchy	ykchy	3	62	4	60	3	0	0		0
+eva	s2	otedar	ytedy	3	37	3	36	0	3	0		1
+eva	s2	qo	tedy	10	113	12	107	4	5	3	+1chckhey	0
+eva	s2	qokain	qokal	60	341	59	329	6	7	6	+1checkhy,+1lkeey,-1otedy,-1sheedy	1
+eva	s2	qokcho	qopchy	3	36	3	36	1	0	0		1
+eva	s2	qokeeo	qokeody	6	82	7	80	0	0	0		0
+eva	s2	qotched	ytol	2	27	2	27	0	2	0		1
+eva	s2	t	tor	2	29	3	28	1	3	0		0
+eva	s2	tchy	ty	6	59	7	57	1	2	0		0
+joined	j2	alor	ky	2	28	2	28	1	1	0		1
+joined	j2	arain	os	2	34	3	33	0	2	0		0
+joined	j2	chaiin	char	13	152	15	147	2	2	0		0
+joined	j2	chain	olkeeo	2	32	2	32	2	0	0		1
+joined	j2	chdal	qokees	2	34	3	32	1	2	0		0
+joined	j2	chdar	olkain	4	63	5	62	1	4	1		0
+joined	j2	checkhy	olkar	6	86	9	82	5	2	1	-1or	0
+joined	j2	chedy	shedy	116	573	111	552	9	9	9	+1chedaiin,+1saiin,-1ykedy	1
+joined	j2	cheedy	sheedy	14	145	16	141	5	5	3	-1cheey	1
+joined	j2	cheky	ckhey	9	108	11	105	7	1	1		1
+joined	j2	chey	ol	80	564	81	544	9	9	7	-1oteedy	1
+joined	j2	choiin	tchol	3	31	3	31	2	0	0		1
+joined	j2	chol	daiin	133	944	135	927	8	12	8		1
+joined	j2	chos	tor	3	66	4	65	3	2	1		0
+joined	j2	daiir	qotody	1	32	2	31	0	0	0		0
+joined	j2	dchedy	dshedy	3	47	4	46	3	5	2		0
+joined	j2	dcheey	ycheol	2	22	2	22	0	1	0		1
+joined	j2	eees	sheeol	2	24	2	23	0	3	0		1
+joined	j2	kchol	qoka	1	28	2	27	2	0	0		0
+joined	j2	kedy	sair	4	63	6	61	2	1	0		0
+joined	j2	keedy	tedy	7	84	8	81	3	5	2	+1ol,-1qokedy	1
+joined	j2	keeody	odain	2	32	2	32	1	2	0		1
+joined	j2	lchdy	lshedy	3	60	6	57	3	4	3		0
+joined	j2	lchedy	qoteedy	21	167	22	159	7	7	6		1
+joined	j2	lkaiin	qokchey	6	103	11	98	3	2	0		0
+joined	j2	lkain	raiin	12	120	14	118	3	6	2	+1ol	1
+joined	j2	lky	olkey	2	46	3	45	1	2	1		0
+joined	j2	lokeey	rsheedy	1	5	2	4	0	1	0		0
+joined	j2	lor	qol	14	121	14	117	3	5	3		0
+joined	j2	okaiin	okain	53	332	50	320	10	7	6	-1oly	1
+joined	j2	okeeey	qockhey	5	61	5	60	3	0	0		1
+joined	j2	okeeos	rar	2	17	2	16	1	2	0		1
+joined	j2	okolor	shee	2	18	2	18	0	1	0		1
+joined	j2	olchey	olshedy	5	55	5	54	5	5	4	-1qokain	1
+joined	j2	olkchedy	otees	2	14	2	14	0	0	0		1
+joined	j2	olr	ytedy	2	24	2	24	1	3	1		1
+joined	j2	qokain	qokal	57	351	54	341	6	7	6	+1checkhy,-1otedy,-1sheedy	1
+joined	j2	qokcho	qopchy	3	31	3	31	1	0	0		1
+joined	j2	qotched	ytol	2	28	2	28	0	2	0		1
+joined	j2	ycheey	ykeey	6	74	6	72	3	5	2		1
+eva	s3	aiiin	aiir	7	81	7	81	5	0	0		1
+eva	s3	aim	aly	2	23	2	23	1	3	1	+1ar	1
+eva	s3	air	odar	7	86	9	83	9	4	2	+1ain	1
+eva	s3	chdal	shear	2	53	5	50	4	6	1	-1aiin	0
+eva	s3	chedal	qokechdy	2	27	2	26	4	1	0		1
+eva	s3	chedy	shedy	128	589	123	563	11	11	9	+1dair,+1oteey,+1sheol,+1tedain,+1tol	1
+eva	s3	chol	daiin	127	808	127	782	22	27	22	+1lkeey,+1qotor,-1chl,-1kol,-1sol	1
+eva	s3	dchedy	dshedy	5	47	6	46	5	4	3		1
+eva	s3	doiin	otchor	4	30	5	29	1	2	0		1
+eva	s3	kedy	lshedy	12	94	13	92	8	4	3	+1shey	1
+eva	s3	keeody	keeol	2	34	3	33	1	3	0	+1l	0
+eva	s3	koldy	ot	2	23	2	23	1	1	0		1
+eva	s3	ldy	lshey	4	36	4	34	4	2	1		1
+eva	s3	lkar	okor	5	66	6	64	4	4	1	-1aiin	0
+eva	s3	lol	qo	9	77	10	74	6	9	4	+1cheol	1
+eva	s3	oeedy	shee	1	23	2	22	1	3	0		0
+eva	s3	ol	or	120	668	118	653	20	21	18		1
+eva	s3	olkar	sain	9	71	9	70	3	7	3		1
+eva	s3	ols	otchdy	4	46	5	45	3	5	2		1
+eva	s3	opches	ror	2	17	2	17	0	3	0		1
+eva	s3	pchdy	rol	3	34	3	33	3	2	1		1
+eva	s3	qokain	qokal	66	324	64	315	9	9	7	+1olkeedy,-1cheody	1
+eva	s3	qokedy	qokeedy	63	379	63	369	9	8	7	+1chody,+1okeody,+1oteey,+1qokchedy,+1shed,-1chody	0
+eva	s3	qokees	ycheey	2	23	2	23	0	5	0		1
+eva	s3	tair	teol	3	25	3	25	6	5	1		1
+joined	j3	aiiin	aiir	4	57	5	56	4	0	0		0
+joined	j3	am	chear	7	71	7	71	8	7	4	+1qokain,-1shey	1
+joined	j3	aral	chan	1	26	2	25	6	3	0	+1al	0
+joined	j3	arar	oiiin	2	18	2	18	1	1	0		1
+joined	j3	chckhey	sheckhy	8	72	8	71	5	4	3		1
+joined	j3	checkhy	olkar	7	77	9	74	7	3	2		0
+joined	j3	checthy	oly	7	71	7	69	4	7	1		1
+joined	j3	chedy	shedy	109	559	104	538	11	11	9	+1al,+1cheol,+1dair,+1oteey,+1sheol,+1tedain,+1tol,-1qokeed	1
+joined	j3	cheeol	qokees	1	19	2	18	3	0	0		0
+joined	j3	cheey	cheol	31	273	31	267	14	13	11	+1cheol,-1lol	1
+joined	j3	chety	ytedy	6	51	6	51	4	2	1		1
+joined	j3	chol	daiin	109	778	109	762	20	27	20	+1lkeey,+1qotor,+1tchol,+1tchy,-1kol	1
+joined	j3	dalshedy	qokshey	2	20	3	19	0	1	0		0
+joined	j3	dar	ol	72	547	73	530	20	16	14	-1okeedy	0
+joined	j3	dchedy	dshedy	3	44	5	42	4	3	1		0
+joined	j3	kedy	lshedy	8	78	8	77	6	3	2		0
+joined	j3	keey	lkeey	5	57	6	56	10	6	5		1
+joined	j3	lor	tedy	7	73	8	70	6	6	3		0
+joined	j3	lsheedy	qoeey	2	17	2	17	2	4	1		1
+joined	j3	oeedy	shee	1	22	2	21	1	2	0		0
+joined	j3	olkain	raiin	7	118	10	114	4	5	3	+1chol	0
+joined	j3	os	sar	3	78	5	76	1	9	1		0
+joined	j3	otal	otar	23	199	23	195	13	11	7	-1otar	1
+joined	j3	qockhy	qopchy	2	39	3	38	4	2	0		0
+joined	j3	qokan	rol	1	39	4	36	1	1	0		0
+joined	j3	qoked	ykeedy	3	35	4	34	2	5	1		0
+joined	j3	qokedy	qokeedy	61	398	63	383	9	8	7	+1okeody,+1oteey,+1qokchedy,+1shed,+1solkeedy,-1chody	0
+joined	j3	qokshedy	qolkeedy	2	21	2	20	2	1	1		0
+joined	j3	sair	tar	4	53	5	52	5	7	5		1
+joined	j3	salchedy	shedal	2	9	2	9	1	2	1		1
+joined	j3	shckhy	shecthy	11	94	11	90	5	2	2		1
+joined	j3	sheety	solchedy	2	14	2	14	0	2	0		1
+eva	s4	aiiin	am	13	110	13	108	4	9	1		1
+eva	s4	alain	keeedy	2	12	2	12	0	0	0		1
+eva	s4	alor	keeos	1	19	2	18	0	0	0		0
+eva	s4	als	eees	2	12	2	12	0	1	0		1
+eva	s4	arain	lr	2	16	2	16	0	1	0		1
+eva	s4	chaiin	dchor	7	84	8	83	6	3	1		0
+eva	s4	chedar	dair	16	132	17	126	1	14	1		0
+eva	s4	chedy	shedy	143	653	135	630	7	6	6	+1ydaiin	1
+eva	s4	cheedy	sheedy	23	160	21	155	3	4	2		1
+eva	s4	cheeky	olkar	5	60	7	58	4	0	0		0
+eva	s4	chol	ol	124	677	122	658	19	15	12	+1dcheey,+1oky,-1ckhol,-1okain	1
+eva	s4	ckhy	odaiin	9	98	9	97	9	11	6	-1chol	1
+eva	s4	cthol	cthy	15	132	16	130	11	14	9	-1d	1
+eva	s4	dain	okaiin	60	384	60	372	12	14	5	-1s	0
+eva	s4	dalkedy	qopchedy	3	49	3	48	0	1	0		0
+eva	s4	dchedy	dshedy	5	49	6	48	3	2	1		1
+eva	s4	kar	sain	15	132	16	129	8	3	1		0
+eva	s4	kcheey	kcho	3	13	3	13	0	2	0		1
+eva	s4	kchol	keol	6	58	7	56	4	2	0		0
+eva	s4	kedy	lshedy	11	102	14	98	7	2	2		0
+eva	s4	keear	keeey	2	20	2	20	0	1	0		1
+eva	s4	kshy	tchor	2	26	2	26	2	4	0		1
+eva	s4	ky	tchy	8	69	8	69	3	3	0		1
+eva	s4	lchey	lkeedy	14	113	14	112	4	3	1		1
+eva	s4	lcho	qoteo	3	15	3	15	0	0	0		1
+eva	s4	lkaiin	lkain	14	123	15	121	0	1	0		0
+eva	s4	oees	olar	2	21	2	21	2	2	0		1
+eva	s4	okair	os	3	47	4	46	2	6	1		0
+eva	s4	okar	otal	40	271	42	263	5	10	4		1
+eva	s4	olchedy	shckhey	5	62	6	60	2	1	0		0
+eva	s4	olor	sheor	7	90	9	87	3	6	2		0
+eva	s4	olr	rar	3	24	3	24	0	2	0		1
+eva	s4	olshedy	pchedy	5	66	7	64	1	3	1		1
+eva	s4	otol	shor	14	180	16	176	12	12	7		0
+eva	s4	qockhy	qotshedy	1	24	2	23	5	0	0		0
+eva	s4	qody	qokeeo	2	45	3	44	3	2	0		0
+eva	s4	qokaiin	qokain	87	479	86	463	5	3	2		1
+eva	s4	qokedy	qokeedy	78	477	73	461	6	5	5		0
+eva	s4	qokees	shee	2	18	2	18	3	2	0		1
+eva	s4	rsheedy	sheed	2	12	2	12	0	0	0		1
+eva	s4	sair	tar	7	71	7	71	4	6	1		1
+eva	s4	shear	yteey	6	66	7	65	3	4	1		1
+joined	j4	aiiin	am	11	82	12	81	2	6	0		1
+joined	j4	chckhy	okar	35	266	38	253	12	5	5		0
+joined	j4	chear	ches	8	90	9	89	6	3	2		0
+joined	j4	checkhy	shckhy	16	136	17	133	3	1	1		1
+joined	j4	ched	yteey	3	51	5	49	1	4	1		0
+joined	j4	chedaiin	olkar	8	74	8	73	1	0	0		1
+joined	j4	chedain	opchdy	2	45	3	44	2	1	0		0
+joined	j4	chedy	shedy	124	625	116	607	7	6	6	+1ydaiin,-1dain,-1oty	1
+joined	j4	cheedy	sheedy	21	152	20	149	3	4	2		1
+joined	j4	cheokain	qokeeo	2	24	2	24	0	2	0		1
+joined	j4	chey	ol	84	588	86	567	15	15	12		1
+joined	j4	chty	ckhey	3	39	3	38	2	4	0		1
+joined	j4	cthedy	dalkedy	2	17	2	17	2	0	0		1
+joined	j4	cthol	cthy	14	128	15	127	10	13	9		1
+joined	j4	d	qokees	2	21	2	21	4	3	0		1
+joined	j4	doiin	kchedy	2	32	2	32	1	2	0		1
+joined	j4	eees	ysheor	2	9	2	9	1	1	0		1
+joined	j4	kar	ykaiin	9	114	11	111	4	4	0		0
+joined	j4	lain	lr	2	14	2	14	1	0	0		1
+joined	j4	lchedy	qokey	32	224	31	215	2	5	1		1
+joined	j4	lchey	ykeedy	7	87	7	84	3	2	1		0
+joined	j4	ldy	ror	3	32	3	31	3	1	0		1
+joined	j4	lkain	raiin	12	131	14	127	1	3	1		0
+joined	j4	lkedy	lkeedy	8	96	12	92	0	3	0		0
+joined	j4	lokeey	rsheedy	1	7	2	6	0	0	0		0
+joined	j4	lor	qol	16	142	17	136	4	4	1		1
+joined	j4	ls	okair	2	35	2	35	0	2	0		1
+joined	j4	okaiin	otain	50	323	49	316	14	4	3		1
+joined	j4	okchdy	olshedy	4	59	5	58	4	1	1		0
+joined	j4	okchedy	pchedy	3	69	5	66	1	2	0		0
+joined	j4	okear	oteos	2	13	2	13	1	1	0		1
+joined	j4	okeeor	sol	5	59	6	55	3	3	1		0
+joined	j4	olr	ytor	2	20	2	20	0	0	0		1
+joined	j4	oteeos	rar	2	21	2	20	1	2	0		1
+joined	j4	pcheor	qor	2	26	2	26	0	1	0		1
+joined	j4	qokaiin	qokain	85	514	84	495	5	3	2		1
+joined	j4	qokchdy	qotar	11	129	12	127	5	5	2		0
+joined	j4	qokchedy	shdy	8	104	9	99	4	5	3		0
+joined	j4	qokedy	qokeedy	79	494	75	479	6	5	5		0
+joined	j4	tair	ycheol	2	24	2	24	0	3	0		1

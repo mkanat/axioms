@@ -127,6 +127,9 @@ also share most boundaries. We have evidence of a relationship across a
 transcribed gap. This cannot establish what kind of boundary it is, whether the
 words have the same function, or what they mean.
 
+The [alignment follow-up](../similarity.md) uses these contrasts to look for
+relationships between the words occupying a shared position.
+
 ## Reproduction
 
 Use the [same prepared inputs](README.md#reproduction) and the original
