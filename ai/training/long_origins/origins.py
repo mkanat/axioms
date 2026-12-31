@@ -137,11 +137,22 @@ def veto(local: Decision, result: tuple[Decision | None, list[Evidence]]) -> Dec
     return proposed
 
 
-def predict(index: Index, ends: list[int], prefix: list[int]) -> dict[str, Decision]:
-    """Keep sampled witnesses identical for the local rule and all extensions."""
+def witnesses(index: Index, prefix: list[int]) -> list[Evidence]:
+    """Draw the shared local witnesses, abstaining for unknown final Masses."""
     if not prefix or prefix[-1] <= 0:
-        return {}
-    rows = list(aligned_rows(index, prefix[-3:], set()))
+        return []
+    return list(aligned_rows(index, prefix[-3:], set()))
+
+
+def predict(index: Index, ends: list[int], prefix: list[int]) -> dict[str, Decision]:
+    """Use all sampled training evidence for each comparison."""
+    return select(index, ends, prefix, witnesses(index, prefix))
+
+
+def select(
+    index: Index, ends: list[int], prefix: list[int], rows: list[Evidence]
+) -> dict[str, Decision]:
+    """Keep sampled witnesses identical for the local rule and all extensions."""
     nearest = choose(rows, set(), "paired")
     if not nearest:
         return {}

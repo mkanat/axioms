@@ -75,7 +75,7 @@ class Exposure:
     uses: Counter[str]
     books: Counter[str] | None = None
     extra: dict[Pair, tuple[int, ...]] | None = None
-    literal: bool = False
+    rank: Counter[Pair] | None = None
 
 
 def matched(
@@ -113,11 +113,11 @@ def matched(
         p: chosen[g] / total[g] for p, g in groups.items() if 0 < chosen[g] < total[g]
     }
     sample = selected & weights.keys()
-    if counts.literal:
-        # Keep each quota. Prefer pairs sharing the most distinct signed origins.
+    if counts.rank is not None:
+        # Keep each quota. Share the remaining places equally at the cutoff.
         ranks: defaultdict[tuple[int, ...], dict[int, list[Pair]]] = defaultdict(dict)
         for p in weights:
-            ranks[groups[p]].setdefault(sum(train.common(*p)), []).append(p)
+            ranks[groups[p]].setdefault(counts.rank[p], []).append(p)
         for g, levels in ranks.items():
             remaining = chosen[g]
             for n in sorted(levels, reverse=True):

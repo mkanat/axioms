@@ -4,7 +4,9 @@ On 48,351 unseen PG-19 paragraph openings, the strongest local rule in the
 [earlier experiment](../completion/positions.py) recovered 12,746 actual next
 tokens. Counting matching positions across the full prompt recovered 12,325. The
 question here is whether the longer alignment still **permits the local
-choice**. Asking that question raised the count to **12,904**.
+choice**. Asking that question raised the count to **12,904**. The advantage
+survived a [passage overlap check](#how-much-depends-on-repeated-passages) on
+both PG-19 sets. Wiki's entire 17-hit advantage came from repeated passages.
 
 ## A test of Mobility
 
@@ -115,7 +117,8 @@ Giving every document equal weight yields gains of 0.187, 0.443 and 0.308
 percentage points respectively. Removing any single document leaves a positive
 pooled difference on each test. The Wiki result rests on just 61 changes for
 which one proposal was right. The observed gain is small and exact recovery
-penalizes valid alternatives.
+penalizes valid alternatives. Passage overlap changes the interpretation of the
+Wiki comparison below.
 
 ### Why keep the local answer?
 
@@ -152,6 +155,79 @@ was unseen, every successful switch reused a shorter phrase. This shows how
 evidence of Mobility can narrow the choice of a Mass. It leaves open the
 separate problem of inferring Meaning.
 
+## How much depends on repeated passages?
+
+An unseen prompt can still end in a familiar passage. After the initial
+comparison we [screened every prompt](passages.py), including ones where the two
+methods agreed. This diagnostic uses hidden text to the right. It cannot be used
+to predict a continuation.
+
+Mask the answer. Look anywhere within a training paragraph for at least four
+tokens from the end of the prompt, then any one token, then at least one
+matching token immediately after the answer. Require at least **eight** matching
+tokens in total **outside** the mask, taking up to sixteen on the right. These
+are case-folded tokens, including punctuation. The scan has no sampling cap. It
+can flag ordinary expressions as well as repeated prose.
+
+| Sample   | Match | Prompts | Switches | Wins | Losses | Gain | Alphabetic gain |
+| -------- | ----- | ------: | -------: | ---: | -----: | ---: | --------------: |
+| Starts   | Yes   |   1,998 |      242 |   70 |     11 |  +59 |             +55 |
+| Starts   | No    |  46,353 |    2,489 |  356 |    257 |  +99 |             +73 |
+| Interior | Yes   |     664 |      116 |   40 |      2 |  +38 |             +34 |
+| Interior | No    |  25,063 |    1,463 |  177 |    110 |  +67 |             +54 |
+| Wiki     | Yes   |     346 |       34 |   17 |      0 |  +17 |             +12 |
+| Wiki     | No    |   8,614 |      215 |   22 |     22 |    0 |               0 |
+
+Outside the matches the net gains were **99, 67 and 0** respectively. Some
+prompts leave too little right context to detect a repetition. Requiring at
+least four available right tokens as well leaves gains of 65, 47 and 0. Every
+Wiki win in the flagged set had a training match with the same middle token too.
+Eight of those wins had at least sixteen matching surrounding tokens. The
+[sensitivity table](passages.tsv) includes the stricter cutoffs and a check
+requiring four matches on each side. The exact result depends on the cutoff.
+Counting only passages with at least sixteen matching tokens leaves Wiki ahead
+by nine on the rest. The table labels the main screen `match8` and its
+complement `clear8`. The `_with4` restriction requires four available right
+tokens. Only the diagnostic `identical8` also checks the masked answer. This
+check never determines which training paragraphs we withdraw.
+
+For example, in Wiki article `test00007`, veto changed **was** to **in**. The
+16-token prompt was unseen. Training paragraph 380205 in article `train12574`,
+one of the two supporting witnesses, already contained its last 15 tokens, the
+answer **in** and all 16 following tokens we checked.
+
+### Withholding the sources
+
+We also kept **all** test prompts and removed whole training paragraphs. Any
+match of at least eight surrounding tokens qualified a paragraph for withdrawal,
+even if the middle token differed or the two initial guesses agreed. We used one
+fixed list for both PG-19 sets (39,577 of 37,304,246 training paragraphs) and
+another for Wiki (1,752 of 860,942). Both methods drew from the original
+witnesses with those paragraphs removed. We left the original sampling cap in
+place and added no replacement witnesses. This measures withdrawal from a fixed
+index. Rebuilding the index after removing those paragraphs could change the
+sample.
+
+A control removes the same amount of evidence at other locations. For each
+prompt, group the sampled paragraphs by the list of their local alignment
+scores, sorted to preserve repeated occurrences. Within each group, in order of
+first retrieval, shift the removal marks halfway around the list, rounding down.
+This preserves the number of paragraphs and matching positions removed for that
+prompt. Some marks can still fall on the original paragraphs.
+
+| Sample   | Withheld matches, local → veto | Wins / losses | Net gain | Shifted removal, local → veto | Net gain |
+| -------- | ------------------------------ | ------------: | -------: | ----------------------------- | -------: |
+| Starts   | 12,714 → 12,837                |     394 / 271 |     +123 | 12,746 → 12,905               |     +159 |
+| Interior | 6,226 → 6,320                  |     212 / 118 |      +94 | 6,225 → 6,332                 |     +107 |
+| Wiki     | 2,118 → 2,118                  |       24 / 24 |        0 | 2,137 → 2,156                 |      +19 |
+
+The two removals left the same number of answers on each set. Withholding the
+matching sources left alphabetic gains of 99, 77 and −1. This replay includes
+flagged prompts whose shorter Collections can still have witnesses elsewhere.
+**Both PG-19 comparisons retained a small gain.** On Wiki the methods tied when
+we excluded the matching prompts and again when we withheld the matching
+sources. This limits the evidence for transfer across corpora.
+
 ## Reproduce
 
 [Prepare PG-19 and WikiText-103](../corpus/README.md) and build the
@@ -164,12 +240,14 @@ for sample in dev starts interior wiki; do
   python3 -m ai.training.long_origins.study "$sample"
 done
 python3 -m ai.training.long_origins.audit
+python3 -m ai.training.long_origins.passages
 ```
 
 The study writes detailed counts and case traces under
 `tmp/symbols/long_origins/`. Read the last two pipe-separated fields in a
 decision as the extra distances from zero and up to two example paragraph
-numbers. The audit reproduces the checked-in tables. In
-[results.tsv](results.tsv), `docs` adds the two-document requirement only at
-width three, `block` requires at least two additional consecutive positions, and
-`both` applies `block` and `veto` together.
+numbers. The audit writes the main totals and document counts. The passage check
+writes the sensitivity table. In [results.tsv](results.tsv), `docs` adds the
+two-document requirement only at width three, `block` requires at least two
+additional consecutive positions, and `both` applies `block` and `veto`
+together.

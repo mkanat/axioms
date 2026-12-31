@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from .align import Matrix, derive, narrow
 from .confirm import Exposure, matched
-from .scale import evidence, opportunities, scan
+from .scale import boundaries, evidence, opportunities, scan
 
 
 class ScaleTests(unittest.TestCase):
@@ -49,8 +49,9 @@ class ScaleTests(unittest.TestCase):
         train = Matrix(rows)
         pool = narrow(train, guarded=False)[0]
         chosen = {("w", "x"), ("w", "y")}
+        literal = Counter({p: sum(train.common(*p)) for p in pool})
         sample, weights = matched(
-            train, pool, set(pool), chosen, Exposure(train.uses, literal=True)
+            train, pool, set(pool), chosen, Exposure(train.uses, rank=literal)
         )
         self.assertEqual(sample, chosen)
         self.assertEqual(weights[("x", "y")], 1)
@@ -80,9 +81,44 @@ class ScaleTests(unittest.TestCase):
         )
         pool, left, right = narrow(train, guarded=False)
         first, second = derive(pool, left, right)
-        controls = opportunities(pool, (left, right), first)
+        fixed, controls = opportunities(pool, (left, right), first)
+        self.assertEqual(fixed[("p", "q")], 1)
         self.assertEqual(set(second), {("p", "r")})
         self.assertEqual(controls[("p", "q")], controls[("p", "r")])
+
+    def test_unlinked_origins(self) -> None:
+        """The same unchanged origin counts once per direction without links."""
+        train = Matrix(
+            [
+                "a p b",
+                "a q b",
+                "a p u",
+                "a q v",
+                "c p h",
+                "c p z",
+                "c q y",
+                "j p c",
+                "k q c",
+            ]
+        )
+        pool, left, right = narrow(train, guarded=False)
+        self.assertEqual(list(derive(pool, left, right)), [])
+        fixed, controls = opportunities(pool, (left, right), {})
+        self.assertEqual(fixed[("p", "q")], 2)
+        self.assertEqual(controls, {})
+
+    def test_boundaries(self) -> None:
+        """Exclude sentinels from token counts and combine consecutive article rows."""
+        with TemporaryDirectory() as name:
+            for source in ("wiki", "tatoeba"):
+                root = Path(name) / source
+                (root / "index").mkdir(parents=True)
+                (root / "index/starts").write_bytes(
+                    array("I", [2, 6, 10, 13]).tobytes()
+                )
+                if source == "wiki":
+                    (root / "train.ids").write_text("x\nx\ny\n", encoding="ascii")
+                self.assertEqual(boundaries(root), [6, 8] if source == "wiki" else [8])
 
     @unittest.skipUnless(shutil.which("g++"), "needs the optional PG-19 C++ scanner")
     def test_retirement(self) -> None:

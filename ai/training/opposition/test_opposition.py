@@ -9,9 +9,10 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from ai.training.opposition.construct import discover, proposals, triples
+from ai.training.opposition.matched import GROUPS, Swap, band, match, sample
 from ai.training.opposition.partners import additions, predictions
 from ai.training.opposition.run import Evidence, outcomes
-from ai.training.opposition.swaps import panel
+from ai.training.opposition.swaps import exchange, panel
 
 
 class TestReversal(TestCase):
@@ -77,3 +78,35 @@ class TestReversal(TestCase):
         with patch("ai.training.opposition.swaps.rows", return_value=iter(rows)):
             sheet = panel({("x", "m", "y"): "same"})
         self.assertEqual(list(sheet.values()), [("same", "a x m y c .", "a y m x c .")])
+
+    def test_matching(self) -> None:
+        """Match both signed endpoints and the midpoint, keeping distinct articles."""
+        self.assertEqual([band(n) for n in (1, 3, 4, 15, 16)], [0, 0, 1, 1, 2])
+        freq = Counter({"left": 1, "right": 4})
+        items = [
+            Swap(g, ("left", "m", "right"), g, g, "before", "after") for g in GROUPS
+        ]
+        self.assertCountEqual(match([*items, *items], freq), items)
+        for key in [("right", "m", "left"), ("left", "other", "right")]:
+            other = Swap("new", key, "both", "extra", "before", "after")
+            self.assertFalse(match([*items[:2], other], freq))
+
+    def test_fresh_articles(self) -> None:
+        """Dropping an old article excludes its other eligible phrases too."""
+        old = ("aaa", "m", "bbb")
+        rows: list[tuple[str, list[str]]] = [
+            ("train02", ["a", "aaa", "m", "bbb", "z", "."]),
+            ("train02", ["a", "ccc", "m", "ddd", "z", "."]),
+            ("train04", ["a", "eee", "m", "fff", "z", "."]),
+            ("train06", ["a", "ggg", "m", "hhh", "z", "."]),
+        ]
+        targets = {
+            old: "both",
+            ("ccc", "m", "ddd"): "both",
+            ("eee", "m", "fff"): "same",
+            ("ggg", "m", "hhh"): "reverse",
+        }
+        with patch("ai.training.opposition.swaps.rows", return_value=rows):
+            self.assertEqual(len(sample(targets, set())), 3)
+            tag, _, _ = exchange(old, rows[0][1], 1)
+            self.assertEqual(sample(targets, {tag}), [])

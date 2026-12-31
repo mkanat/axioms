@@ -5,19 +5,25 @@ from __future__ import annotations
 
 import unittest
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from ai.training.recursion.run import (
     Results,
     align,
     direct,
     observe,
+    quota_credit,
     rank,
     regroup,
+    selection_scores,
     unique,
+    witness_pairs,
 )
 from ai.training.recursion.stability import possible, project, select
+from ai.training.recursion.transfer import paragraphs
 
 
 class TestRecursion(unittest.TestCase):
@@ -35,6 +41,59 @@ class TestRecursion(unittest.TestCase):
         self.assertEqual(regroup(data, first), {})
         self.assertEqual(project(select(data, peaks=True), first), first)
         self.assertEqual(possible(data.rows, first), 4)
+
+    def test_column_shares(self) -> None:
+        """Include punctuation and competitors outside the intersection in totals."""
+        training = ["l x"] * 6 + ["l y"] * 3 + ["l .", "x r"] + ["y r"] * 3
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "training"
+            path.write_text("\n".join(training), encoding="utf-8")
+            data = observe(path)
+        pair = ("l", "r")
+        counts = direct(data, pair)
+        self.assertEqual(counts, {"x": 7, "y": 6})
+        self.assertEqual(witness_pairs(data, pair, counts), {"x": 6, "y": 9})
+        support = selection_scores(data, pair, "x", counts)
+        self.assertEqual(support["gap"], 1)
+        self.assertEqual(support["smaller_share"], Fraction(1, 4))
+        self.assertEqual(support["share_product"], Fraction(3, 20))
+
+    def test_quota(self) -> None:
+        """Fill the last place uniformly across all tied attempts for that word."""
+        attempts = [
+            (Fraction(1, 4), True),
+            (Fraction(1, 5), True),
+            (Fraction(2, 10), False),
+            (Fraction(1, 8), True),
+        ]
+        self.assertEqual(quota_credit(attempts, 2), Fraction(3, 2))
+        self.assertEqual(quota_credit(attempts, 4), 3)
+
+    def test_transfer(self) -> None:
+        """Filter screened books and repeated paragraphs, retaining source ordinals."""
+        blocked = "the first six words were seen"
+        kept = "the next six words were new"
+        rows = [
+            "short",
+            blocked.upper(),
+            kept,
+            kept.upper(),
+            "a final short group of words",
+        ]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "brown").mkdir()
+            (root / "pg19").mkdir()
+            (root / "brown/train.txt").write_text(blocked, encoding="utf-8")
+            (root / "pg19/test.txt").write_text("\n".join(rows), encoding="utf-8")
+            (root / "pg19/test.ids").write_text("a\n" * 4 + "b\n", encoding="utf-8")
+            with (
+                patch("ai.training.recursion.transfer.ROOT", root),
+                patch("ai.training.recursion.transfer.excluded", return_value={"b"}),
+            ):
+                (case,) = paragraphs()
+        self.assertEqual((case.doc, case.index), ("a", "2"))
+        self.assertEqual((case.pair, case.answer), (("words", "new"), "were"))
 
     def test_distinct_triples(self) -> None:
         """Count all substitutions once even if several rows support them."""

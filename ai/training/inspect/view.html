@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"
+    >
+    <title>Mobility · Similarity from Symbols</title>
+    <style>
+    /* styles.css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke-width="4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              stroke="currentColor"
+              d="M4 6h8m10 0h3M8 16h4m10 0h6M2 26h10m10 0h4"
+            />
+            <path stroke="#ce8621" d="M17 6v20" />
+          </svg>
+          Similarity from Symbols
+        </div>
+        <div id="source"></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="top">
+        <h1>Which words fit?</h1>
+        <div class="actions">
+          <select id="examples" aria-label="Load an example"></select>
+          <button id="edit">Edit prompt</button>
+        </div>
+      </div>
+      <section class="query">
+        <div class="bar">
+          <div>
+            <strong>Choose origins</strong> <span class="tip"
+            >Click any word or boundary. Read the distance from it to the
+              blank.</span>
+          </div>
+          <button class="link" id="reset">Reset example</button>
+        </div>
+        <div id="chips" aria-label="Origins"></div>
+        <div class="bar">
+          <div class="actions">
+            <button id="adjacent">Neighbors</button>
+            <button id="visible">All visible</button>
+            <button id="restore" hidden></button>
+          </div>
+          <div class="actions">
+            <label><input type="checkbox" id="limit">Paper’s four
+              choices</label>
+            <label><input type="checkbox" id="exact">Match case</label>
+          </div>
+        </div>
+        <div id="held" hidden>
+          <button id="reveal" class="link">Reveal original</button>
+          <span id="original" hidden></span>
+        </div>
+      </section>
+      <div class="pair">
+        <section>
+          <div class="bar">
+            <h2>Candidates</h2>
+            <input
+              type="search"
+              id="search"
+              aria-label="Find candidate"
+              placeholder="Find a word"
+            >
+          </div>
+          <p id="summary" aria-live="polite"></p>
+          <div class="scroll" tabindex="0" aria-label="Observation counts">
+            <table id="candidates"></table>
+          </div>
+          <button id="more" class="link" hidden>Show more</button>
+          <p class="note">
+            Select a word to see its evidence. A zero means that no occurrence
+            supplied that position.
+          </p>
+        </section>
+        <section>
+          <h2 id="current"></h2>
+          <p id="diagnosis"></p>
+          <div id="witnesses"></div>
+        </section>
+      </div>
+      <section>
+        <div class="bar">
+          <h2>Aligned observations</h2>
+          <div class="actions">
+            <label>Origin <select id="axis"></select></label>
+            <label><input type="checkbox" id="only">Selected word only</label>
+          </div>
+        </div>
+        <p id="legend"></p>
+        <div class="scroll" tabindex="0" aria-label="Training rows">
+          <table id="matrix"></table>
+        </div>
+        <p class="note" id="sample"></p>
+      </section>
+      <footer>
+        <strong>How to read the counts</strong>
+        Each column counts occurrences of a word at the requested signed
+        distance. Together counts occurrences that satisfy every chosen origin
+        at once. Two origins can have different witnesses, even in one row. A
+        missing observation leaves open what a word can mean or where it can go.
+      </footer>
+    </main>
+    <dialog id="editor">
+      <form id="form">
+        <h2>Try another prompt</h2>
+        <p>
+          Separate Masses with spaces, including punctuation. Mark any position
+          with ___ or end a prefix with ___.
+        </p>
+        <label>Prompt<input type="text" id="question" required></label>
+        <label>Training rows<select id="corpus"></select></label>
+        <label id="custom" hidden>One row per line<textarea
+            id="text"
+            rows="7"
+          ></textarea></label>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button>
+          <button class="primary" type="submit">Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="application/json" id="data">
+    DATA_HERE
+    </script>
+    <script>
+    /* model.js */
+    </script>
+    <script>
+    /* view.js */
+    </script>
+  </body>
+</html>

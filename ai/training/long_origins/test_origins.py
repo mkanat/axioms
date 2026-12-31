@@ -11,8 +11,10 @@ from typing import TYPE_CHECKING
 
 from ai.training.completion.index import END, Index, build
 from ai.training.completion.positions import next_mass
+from ai.training.completion.run import Evidence
 from ai.training.long_origins.audit import present
 from ai.training.long_origins.origins import controls, predict
+from ai.training.long_origins.passages import find, shifted, withdrawal
 from ai.training.long_origins.study import OUT
 
 if TYPE_CHECKING:
@@ -112,6 +114,57 @@ class TestOrigins(unittest.TestCase):
         self.assertEqual(guesses["run"], guesses["nearest"])
         _, split = self.example(f"hole {NEAR} far", f"gold one {NEAR} far")
         self.assertEqual(split["skip"], split["nearest"])
+
+    def test_masked_span(self) -> None:
+        """Check both choices of the search triple and either side of the gap."""
+        for decoy in ("t u v other", "other u v w"):
+            table, _ = self.example(
+                "t u v w x one two three four",
+                "q r s t u v w y one",
+                "t u v w x one two three",
+                "u v w z one two three four five",
+                "t u v w",
+                "one two three four",
+                "q r s t u v w y one two three four five",
+                decoy,
+                decoy,
+            )
+            left = table.encode(["q", "r", "s", "t", "u", "v", "w"])
+            right = table.encode(["one", "two", "three", "four", "five"])
+            hit = find(table, left, right)
+            self.assertEqual(hit.rows, {3, 4, 9})
+            self.assertEqual(hit.centers, {table.ids["x"], table.ids["y"]})
+            self.assertEqual(hit.longest, 12)
+            self.assertTrue(hit.balanced)
+            one = find(table, left, right[:1])
+            self.assertEqual(one.rows, {4, 9})
+            self.assertFalse(one.balanced)
+            self.assertFalse(find(table, left, []).rows)
+            self.assertFalse(find(table, left[-3:], right).rows)
+
+    def test_shift(self) -> None:
+        """Match repetitions and local alignment counts, including singletons."""
+        rows = [
+            Evidence(word=1, row=row, pos=i, aligned=score, shared=0)
+            for i, (row, score) in enumerate(
+                ((3, 3), (2, 2), (4, 1), (3, 1), (4, 3), (7, 1))
+            )
+        ]
+        self.assertEqual(shifted(rows, {3, 2}), {4, 2})
+
+    def test_withdraw(self) -> None:
+        """Removing a source row removes its evidence from both decisions."""
+        row = f"hole {NEAR} far"
+        table, original = self.example(row, row)
+        ends = list(range(1, 6))
+        prompt = table.encode(PROMPT.split())
+        first, other = withdrawal(table, ends, prompt, {3})
+        self.assertEqual(original["veto"].word, table.ids["far"])
+        self.assertEqual(first, ("withdrawn", "local", "local"))
+        self.assertEqual(other, ("shifted", "local", "far"))
+        for _, local, vote in withdrawal(table, ends, prompt, set(range(5))):
+            self.assertIsNone(local)
+            self.assertIsNone(vote)
 
     def test_presence(self) -> None:
         """The full-index audit also distinguishes row endings from words."""

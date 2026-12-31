@@ -99,6 +99,55 @@ for a natural edit changing it, `-` for newly awkward or incoherent text, and
 run regenerates the comparison sheet locally at
 `tmp/symbols/opposition/rewrites.tsv`.
 
+### A second reading with closer controls
+
+The first sheet has two weaknesses. Fifteen of the 32 original-order controls
+had an endpoint shorter than three letters. Seven edits created an adjacent
+repetition. Neither happened in the other group. Also, the selection hash
+determined the reading order. The eligible pools had different sizes, so
+selecting the lowest 16 hashes per group left a clue. The first 11 rows were all
+controls and the last 13 all exchanges supported in both orders. We cannot tell
+whether the readers used that clue.
+
+The [second panel](matched.py) adds the missing comparison. If we have already
+seen the proposed order around `k`, does seeing the original order there too
+help? We fixed the following procedure before two new assistants read any of
+these edits.
+
+- Retain the restrictions above, including absence of the proposed phrase from
+  both halves. Exclude the first panel's source articles, endpoints shorter than
+  three letters and edits producing an immediate repetition at either end.
+- Count occurrences of each endpoint in the even articles. Match on midpoint `m`
+  and the frequency band of **each endpoint separately**, in its original
+  position. The bands are 1–3, 4–15, 16–63 and so on.
+- In a fixed hash order keep one example per article. Within each combination of
+  midpoint and bands, take equal numbers from all three groups, up to the size
+  of the smallest group. This left **276 edits in 276 articles**.
+- Use a different hash order for each reader, separate from selection. Each saw
+  only a row number and the two versions of the sentence. They used the same
+  four labels as before, ignoring shared tokenization artifacts. The main
+  comparison counts edits both found natural and preserving the assertion.
+
+| Two observations around `k` | Both accepted / 92 | Both unnatural | Both changed assertion | Both uncertain | Disagreed |
+| --------------------------- | -----------------: | -------------: | ---------------------: | -------------: | --------: |
+| Twice in original order     |                 51 |             27 |                     12 |              1 |         1 |
+| Twice in proposed order     |                 76 |              8 |                      7 |              0 |         1 |
+| Once in each order          |                 76 |             11 |                      5 |              0 |         0 |
+
+The [readers](matched.tsv) agreed on 274 of 276 judgments. In table order they
+both accepted 7, 10 and 12 out of 13 `and` edits and 44, 66 and 64 out of 79
+`or` edits. Seeing the **proposed order** elsewhere distinguished a group with
+more acceptable edits. Evidence for both orders yielded no additional
+acceptances overall. The first panel's much larger separation shrank on this
+sample. The readers, restrictions and order all changed, so we cannot isolate
+which change mattered.
+
+Even two-way support can put words from different Collections together. Both
+readers judged that exchanging `Cameron` and `Angela` in
+`David Cameron or Angela Merkel` changed the assertion. The experiment still
+uses the same corpus, coarse frequency bands and AI readers with a shared
+background. Agreement between them gives no independent human assessment.
+
 ## Can we tell which end of a contrast a word belongs to?
 
 For each word `x`, let `F(x)` be its set of immediately flanking pairs,
@@ -231,5 +280,13 @@ check. The sets used for letter alignment already ignore repetition.
 ```sh
 python3 -m ai.training.opposition.run
 python3 -m ai.training.opposition.construct
+python3 -m ai.training.opposition.matched
 python3 -m unittest ai.training.opposition.test_opposition
 ```
+
+The third command reconstructs and scores the second reading. Its
+[rating file](matched.tsv) identifies the exact pair of sentences by the first
+16 hexadecimal digits of SHA-256 of the original, one tab and the edit, encoded
+in UTF-8. The next two fields give the two decisions. To regenerate the reading
+sheets locally under `tmp/symbols/opposition/`, run
+`python3 -m ai.training.opposition.matched --sheets`.

@@ -18,6 +18,8 @@ from ai.training.parallel.align import (
     tokenize,
     whole,
 )
+from ai.training.parallel.compose import compose, mixed
+from ai.training.parallel.controls import contiguous, edit, fresh
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -84,6 +86,7 @@ class Results:
         has_word = any(word.isalpha() for word in actual)
         first_word = bool(actual) and actual[0].isalpha()
         possible = set(actual).issubset(set(prefix).union(*history))
+        new_words = fresh(history, prefix, actual)
         self.totals.update(
             rows=1,
             alpha=first_word,
@@ -91,6 +94,7 @@ class Results:
             word=has_word,
             visible=possible,
             visible_word=has_word and possible,
+            fresh=new_words,
         )
         for name, answers in outputs.items():
             credit = self.credit[name]
@@ -108,11 +112,22 @@ class Results:
                     and has_word
                     and not any(row[-len(actual) :] == actual for row in history)
                 )
+                credit["fresh"] += inc * (answer == actual and new_words)
 
     def show(self, label: str) -> None:
         """Print counts, including denominators for each subset."""
         print(label, dict(self.totals))
-        fields = ["covered", "ties", "one", "alpha", "three", "full", "word", "new"]
+        fields = [
+            "covered",
+            "ties",
+            "one",
+            "alpha",
+            "three",
+            "full",
+            "word",
+            "new",
+            "fresh",
+        ]
         print("method", *fields)
         for method, counts in self.credit.items():
             print(method, *(round(float(counts[k]), 2) for k in fields))
@@ -126,14 +141,17 @@ def corpus_test(corpus: str, split: str) -> None:
             matrix = Matrix(tuple(line.casefold().split()) for line in lines)
     overall = Results()
     strong = Results()
+    by_width: dict[int, Results] = defaultdict(Results)
     by_doc: dict[str, Fraction] = defaultdict(Fraction)
     levels: dict[int, dict[str, Fraction]] = defaultdict(lambda: defaultdict(Fraction))
     for doc, history, prefix, actual in rows(corpus, split):
         support, unordered, outputs = complete(history, prefix)
+        width, outputs["copy"] = contiguous(history, prefix)
         if matrix:
             outputs["corpus"] = replay(matrix, prefix)
             outputs["corpus+bag"] = outputs["bag" if unordered >= 3 else "corpus"]
             outputs["corpus+pair"] = outputs["pair" if support >= 3 else "corpus"]
+            outputs["corpus+copy"] = outputs["copy" if width >= 2 else "corpus"]
             levels[support]["trials"] += 1
             for mode, sign in (("pair", 1), ("corpus", -1)):
                 answers = outputs[mode]
@@ -143,11 +161,17 @@ def corpus_test(corpus: str, split: str) -> None:
                 if support >= 3:
                     by_doc[doc] += sign * credit
         overall.totals["bag_eligible"] += unordered >= 3
+        overall.totals["copy_eligible"] += width >= 2
         overall.add(history, prefix, actual, outputs)
         if support >= 3:
             strong.add(history, prefix, actual, outputs)
+            by_width[min(3, width)].add(history, prefix, actual, outputs)
     overall.show(f"{corpus} {split} all")
     strong.show(f"{corpus} {split} strong")
+    for width, group in sorted(by_width.items()):
+        group.show(
+            f"{corpus} {split} strong, contiguous width {width}{'+' if width == 3 else ''}"
+        )
     if by_doc:
         print("signed matches, trials, next token local, next token corpus")
         for matches, group in sorted(levels.items()):
@@ -168,16 +192,19 @@ def corpus_test(corpus: str, split: str) -> None:
 def prompt(history: list[Row], prefix: Row) -> tuple[int, int, dict[str, list[Row]]]:
     """Also try the follow-up experiments for short parallel prompts."""
     support, unordered, outputs = complete(history, prefix)
+    outputs["copy"] = contiguous(history, prefix)[1]
     outputs["whole"] = whole(history, prefix, outputs["pair"])
     outputs["letters"] = spell(history, prefix, outputs["whole"])
     outputs["rotated"] = spell(history, prefix, outputs["whole"], rotate=True)
+    outputs["edit"] = edit(history, prefix)
+    outputs["edit+repeat"] = edit(history, prefix, repeat=True)
     return support, unordered, outputs
 
 
 def authored(panel: Path, *, examples: bool) -> None:
     """Run independently authored continuations and matched scrambled controls."""
     groups: dict[str, Results] = defaultdict(Results)
-    for row in panel.read_text(encoding="utf-8").splitlines():
+    for index, row in enumerate(panel.read_text(encoding="utf-8").splitlines(), 1):
         kind, text, expected = row.split("\t")
         history, prefix = parse(text, BROWN)
         _, _, outputs = prompt(history, prefix)
@@ -186,15 +213,24 @@ def authored(panel: Path, *, examples: bool) -> None:
             groups[key].add(history, prefix, tokenize(expected), outputs)
         if examples:
             print(
+                panel.stem,
+                index,
                 kind,
                 text,
+                "reuse",
+                outputs["reuse"],
+                "pair",
                 outputs["pair"],
                 "whole",
                 outputs["whole"],
                 "letters",
                 outputs["letters"],
+                "edit",
+                outputs["edit"],
                 "expected",
                 expected,
+                "fresh",
+                fresh(history, prefix, tokenize(expected)),
             )
     for key, results in groups.items():
         results.show(key)
@@ -258,6 +294,8 @@ def main() -> None:
     if args.prompt:
         history, prefix = parse(args.prompt, BROWN)
         support, unordered, outputs = prompt(history, prefix)
+        outputs.update(compose(history, prefix, controls=True))
+        outputs.update(mixed(history, prefix))
         print("signed matches", support, "unordered matches", unordered)
         for mode, answers in outputs.items():
             print(

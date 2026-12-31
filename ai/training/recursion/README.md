@@ -8,7 +8,8 @@ blanks. It uses no initial relationships of Meaning.
 exact row check backed by separate observations of the two positions
 outperformed even three passes of whole-row alignment on first guesses.
 Agreement between the two approaches identified a smaller set of more reliable
-guesses. Recomputing the most frequent origins can cycle forever.
+guesses. A later comparison using just the original columns did even better at
+the same coverage. Recomputing the most frequent origins can cycle forever.
 
 ## What changes on a pass?
 
@@ -43,9 +44,10 @@ Given `L ___ R`, every alphabetic training Mass can compete. Case is folded.
 Punctuation occupies positions. Only within-sentence observations count.
 
 - **Row** counts training occurrences of `L w R` for each proposed `w`. Break
-  ties first by the number of rows where exactly one origin changes to a member
-  of its group and then by rows where both change. Each row counts once. A word
-  with only transferred evidence can still compete.
+  ties first by the number of occurrences where one origin changes to a member
+  of its group and then by occurrences where both change. Each occurrence counts
+  once, including repeats within one sentence. A word with only transferred
+  evidence can still compete.
 - **Combined** inserts a check immediately after the exact row count. If
   `+1 ∈ M(w,L)` and `−1 ∈ M(w,R)`, give `w` the sum of those two position
   counts. Otherwise give it zero for this check. These observations may come
@@ -101,15 +103,6 @@ training evidence. Agreement selects easier cases and makes far fewer guesses.
 | Brown  |       2,103 |            296 / 1,452 (20.4%) |          107 / 304 (35.2%) |                   30.2–33.6% |
 | Books  |       1,088 |              194 / 820 (23.7%) |           83 / 170 (48.8%) |                   35.8–44.4% |
 
-The guesses concentrate on common Masses. In an exploratory check after scoring,
-I matched the number of times each word was proposed. For example, agreement
-proposed `the` 118 times on Brown and 52 on Books. Among unique direct guesses
-of each word, keep that many either uniformly or by the largest lead in position
-counts over the runner-up (zero for an absent runner-up). Split ties at the
-cutoff. Uniform selection would recover 77.11 and 56.44 originals in
-expectation. Selecting by lead earned 89.50 and 79.00. Agreement recovered 107
-and 83. Its advantage at this coverage was smaller on Books.
-
 There were 88 Brown blanks and 37 Books blanks where both origins had to change
 to find any aligned row in pass two. On these same blanks Row earned 11.04 and
 6.53 first choices, direct positions 14.83 and 8.00. On the 61 and 18 blanks
@@ -117,6 +110,114 @@ with **any** aligned row but no direct candidate, Row earned 6.14 and 2.00.
 Simply permitting either direct position earned 6.75 and 4.00. Replacing origins
 can work, but these small samples give little reason to prefer it to relaxing
 the direct requirements.
+
+### Can the original columns select equally good guesses?
+
+Agreement proposed `the` 118 times on Brown and 52 on Books. To check whether it
+just favors common Masses, keep **the same number of guesses of each word** from
+all the unique direct guesses above. Change only which blanks receive those
+guesses. Split ties at the cutoff. This uses the proposal counts of agreement to
+set quotas, without using the answers.
+
+We first tried selecting uniformly and by the lead in position counts over the
+runner-up (zero for an absent runner-up). A later review tried several other
+ways to compare support in the two columns. For `L ___ R` and guess `w`, let `a`
+count occurrences of `w` immediately after `L` and `b` those immediately before
+`R`. Let `A` and `B` count **all** observations in the respective positions,
+including punctuation and words outside the intersection. Compare the two shares
+`a/A` and `b/B`. Ten witnesses in a column of twelve are different evidence from
+ten in a column of thousands.
+
+| Which attempts to keep | Brown, correct / 304 | Books, correct / 170 |
+| ---------------------- | -------------------: | -------------------: |
+| Uniformly              |                77.11 |                56.44 |
+| Largest lead           |                89.50 |                79.00 |
+| Largest sum of counts  |                81.00 |                70.09 |
+| Largest `min(a,b)`     |               105.06 |                77.45 |
+| Pass-two agreement     |                  107 |                   83 |
+| Larger share           |               113.67 |                76.83 |
+| Smaller share          |                  138 |                83.33 |
+| Sum of shares          |                  124 |                   79 |
+| Product of shares      |                  139 |                   90 |
+
+For the last four rows, keep the largest values of the stated quantity. The
+product selects more correct guesses than agreement on both tests. It also does
+so on development, 150 versus 130 of 324 on Brown and 120 versus 102 of 252 on
+Books. The advantage over selection by lead therefore gives little reason to
+require agreement when deciding whether to answer.
+
+The same calculation can change the proposed word. **Within a blank** the
+denominators are constant. Comparing products of shares amounts to counting all
+`a × b` pairs of witnesses, including combinations drawn from different
+sentences. Those pairs reuse observations. In Combined, keep the exact row count
+first and replace only the sum of the two column counts with this product.
+First-choice credit changes as follows.
+
+| Test and pass |    Sum | Product |
+| ------------- | -----: | ------: |
+| Brown 0       | 832.67 |  850.33 |
+| Brown 2       | 838.48 |  857.48 |
+| Books 0       | 842.00 |  849.00 |
+| Books 2       | 844.00 |  850.50 |
+
+Changing how we compare two observed positions helped more here than realigning
+twice. The latter still added about 7 and 1.5 credits with the product. Both
+checks are exploratory. We inspected test results for several rankings,
+including comparisons by the weaker count and by the two shares.
+
+### Does the comparison travel to different writing?
+
+We fixed the two product comparisons before [transferring](transfer.py) the same
+Brown training observations and groups to two other corpora. Both had been used
+by other experiments. These particular comparisons were new.
+
+- **Wiki** uses all 1,952 [shared masks](../corpus/README.md) in 59 WikiText
+  test articles.
+- **PG-19** uses 43,913 short paragraphs in the 59 test books left by the
+  [broad passage screen](../corpus/overlap.md). Apply the Brown mask to
+  paragraphs of 6–40 tokens, using the book ID and zero-based paragraph number
+  within the book. Skip case-folded duplicates of Brown training rows and keep
+  only the first copy of each eligible paragraph. Familiar fragments can remain.
+
+Here is first-choice credit for **all** blanks. The product helped more than the
+two realignments on both sets. Most originals newly reachable after realignment
+still fell below first place. On PG-19 the product recovered 23.45 credits from
+2,224 newly reachable answers.
+
+| Corpus | Pass 0, sum | Pass 0, product | Pass 2, sum | Pass 2, product |
+| ------ | ----------: | --------------: | ----------: | --------------: |
+| Wiki   |      246.50 |          251.50 |      249.50 |          254.50 |
+| PG-19  |    5,662.00 |        5,741.67 |    5,686.78 |        5,765.12 |
+
+Next consider only blanks where no training row had an alphabetic word between
+these two origins. There were 1,090 on Wiki and 20,481 on PG-19. Direct counts
+gave a unique answer on 507 and 9,216 respectively. Again keep those answers
+fixed and change which attempts to keep, matching the number of proposals of
+each word.
+
+| Corpus |  Keep | Agreement |   Lead | Smaller share | Product of shares |
+| ------ | ----: | --------: | -----: | ------------: | ----------------: |
+| Wiki   |   109 |        56 |     41 |         53.50 |                57 |
+| PG-19  | 1,931 |       765 | 625.67 |        841.43 |            908.33 |
+
+As a stricter check, match the number of guesses of each word **within each
+document**. This can force identical choices. For example, if there is just one
+direct guess of `the` and agreement kept it, both methods must keep it. Compare
+the product of shares against agreement in documents with at least one
+agreement. “Forced” counts attempts where the quota exhausts all choices for
+that word in that document.
+
+| Test  |      Forced | Agreement | Product of shares | Documents better / tied / worse for product |
+| ----- | ----------: | --------: | ----------------: | ------------------------------------------: |
+| Brown |    69 / 304 |       107 |               129 |                                 20 / 28 / 4 |
+| Books |     5 / 170 |        83 |                90 |                                   2 / 0 / 0 |
+| Wiki  |    48 / 109 |        56 |                54 |                                  3 / 32 / 5 |
+| PG-19 | 125 / 1,931 |       765 |            876.33 |                                 32 / 18 / 8 |
+
+On Wiki the small difference changes direction under the stricter check. On
+PG-19 much of the advantage survives. These comparisons use agreement to set how
+often to guess each word. A system deciding on a single new blank would still
+need a rule for when to abstain.
 
 ### What a substitution actually did
 
@@ -191,7 +292,9 @@ uses training alone unless given `--dev`.
 python3 -m unittest ai.training.recursion.test_run
 python3 -m ai.training.recursion.run brown dev
 python3 -m ai.training.recursion.run brown test
+python3 -m ai.training.recursion.run books dev
 python3 -m ai.training.recursion.run books test
+python3 -m ai.training.recursion.transfer
 python3 -m ai.training.recursion.run brown test --trace 3487
 python3 -m ai.training.recursion.stability brown --dev
 python3 -m ai.training.recursion.stability books --dev

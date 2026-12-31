@@ -115,7 +115,8 @@ void partition(const Path& source, const Path& root, const std::set<Id>& words,
                     counts << total << " " << book + 1 << " " << words.size() << "\n";
                     for (Id w : words)
                         counts << w << " " << freq[w].uses << " " << freq[w].books << "\n";
-                    std::cout << total << " tokens, " << book + 1 << " books" << std::endl;
+                    std::cout << total << " tokens, " << book + 1
+                              << (book ? " documents" : " document") << std::endl;
                     ++stage;
                 }
                 if (stage == limits.size()) break;

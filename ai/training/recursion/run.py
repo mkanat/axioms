@@ -6,6 +6,7 @@ import argparse
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from fractions import Fraction
 from itertools import pairwise
 from pathlib import Path
 
@@ -106,6 +107,12 @@ def direct(data: Matrix, pair: Pair, *, either: bool = False) -> Counter[str]:
     return Counter({w: after[w] + before[w] for w in candidates if w.isalpha()})
 
 
+def witness_pairs(data: Matrix, pair: Pair, candidates: Counter[str]) -> Counter[str]:
+    """Count all combinations of left and right observations for each candidate."""
+    left, right = pair
+    return Counter({w: data.after[left][w] * data.before[right][w] for w in candidates})
+
+
 def rank(*stages: Counter[str]) -> Ranking:
     """Prefer earlier evidence. Later stages can resolve ties or add candidates."""
     words = {word for stage in stages for word in stage}
@@ -126,16 +133,17 @@ class Case:
     index: str
     pair: Pair
     answer: str
+    doc: str = ""
 
 
 def questions(path: Path) -> list[Case]:
     """Read internal alphabetic blanks with their two visible origins."""
     cases: list[Case] = []
     for line in path.read_text(encoding="utf-8").splitlines():
-        _, index, position, sentence = line.split("\t")
+        doc, index, position, sentence = line.split("\t")
         words = sentence.casefold().split()
         i = int(position)
-        cases.append(Case(index, (words[i - 1], words[i + 1]), words[i]))
+        cases.append(Case(index, (words[i - 1], words[i + 1]), words[i], doc))
     return cases
 
 
@@ -231,34 +239,89 @@ def explain_groups(data: Matrix, pair: Pair, previous: Groups, groups: Groups) -
             )
 
 
-def compare_selection(data: Matrix, cases: list[Case], selected: Counter[str]) -> None:
+def selection_scores(
+    data: Matrix, pair: Pair, word: str, counts: Counter[str]
+) -> dict[str, Fraction]:
+    """Rank already chosen proposals by support in their two original columns."""
+    left, right = data.after[pair[0]], data.before[pair[1]]
+    a, b = left[word], right[word]
+    x, y = Fraction(a, left.total()), Fraction(b, right.total())
+    runner = max((n for w, n in counts.items() if w != word), default=0)
+    return {
+        "uniform": Fraction(),
+        "gap": Fraction(counts[word] - runner),
+        "sum": Fraction(a + b),
+        "minimum": Fraction(min(a, b)),
+        "larger_share": max(x, y),
+        "smaller_share": min(x, y),
+        "share_sum": x + y,
+        "share_product": x * y,
+    }
+
+
+def quota_credit(attempts: list[tuple[Fraction, bool]], quota: int) -> Fraction:
+    """Fill one word's quota and split credit exactly at the cutoff."""
+    cutoff = sorted(score for score, _ in attempts)[-quota]
+    ahead = sum(score > cutoff for score, _ in attempts)
+    tied = sum(score == cutoff for score, _ in attempts)
+    certain = sum(score > cutoff and hit for score, hit in attempts)
+    shared = sum(score == cutoff and hit for score, hit in attempts)
+    return certain + Fraction(shared * (quota - ahead), tied)
+
+
+def compare_documents(
+    selected: list[tuple[Case, str]], attempts: dict[Pair, list[tuple[Fraction, bool]]]
+) -> None:
+    """Keep the same number of guesses per word inside each document too."""
+    quotas = Counter((case.doc, word) for case, word in selected)
+    hits = Counter(case.doc for case, word in selected if word == case.answer)
+    totals: dict[str, Fraction] = defaultdict(Fraction)
+    for key, quota in quotas.items():
+        totals[key[0]] += quota_credit(attempts[key], quota)
+    print(
+        "word and document quotas, agreement, share product, documents better/tied/worse",
+        hits.total(),
+        f"{float(sum(totals.values())):.2f}",
+        sum(n > hits[doc] for doc, n in totals.items()),
+        sum(n == hits[doc] for doc, n in totals.items()),
+        sum(n < hits[doc] for doc, n in totals.items()),
+    )
+    print(
+        "guesses forced by word and document quotas",
+        sum(q for k, q in quotas.items() if q == len(attempts[k])),
+    )
+
+
+def compare_selection(
+    data: Matrix, cases: list[Case], selected: list[tuple[Case, str]]
+) -> None:
     """Match the exact mix of guesses made on agreement using direct evidence."""
-    choices: dict[str, list[tuple[int, bool]]] = defaultdict(list)
+    choices: dict[Pair, list[tuple[Fraction, bool]]] = defaultdict(list)
+    by_doc: dict[Pair, list[tuple[Fraction, bool]]] = defaultdict(list)
+    quotas = Counter(word for _, word in selected)
     for case in cases:
         if case.pair in data.rows:
             continue
         counts = direct(data, case.pair)
         if winner := unique(rank(counts)):
             word = next(iter(winner))
-            best = counts.pop(word)
-            gap = best - max(counts.values(), default=0)
-            choices[word].append((gap, word == case.answer))
+            if word in quotas:
+                scores = selection_scores(data, case.pair, word, counts)
+                by_doc[(case.doc, word)].append(
+                    (scores["share_product"], word == case.answer)
+                )
+                for method, score in scores.items():
+                    choices[(method, word)].append((score, word == case.answer))
 
-    uniform = by_gap = 0.0
-    for word, quota in selected.items():
-        attempts = choices[word]
-        uniform += quota * sum(hit for _, hit in attempts) / len(attempts)
-        cutoff = sorted(gap for gap, _ in attempts)[-quota]
-        ahead = sum(gap > cutoff for gap, _ in attempts)
-        tied = sum(gap == cutoff for gap, _ in attempts)
-        for gap, hit in attempts:
-            if hit and gap >= cutoff:
-                by_gap += 1 if gap > cutoff else (quota - ahead) / tied
+    totals: dict[str, Fraction] = defaultdict(Fraction)
+    for (method, word), attempts in choices.items():
+        totals[method] += quota_credit(attempts, quotas[word])
     print(
         "matched guesses",
-        selected.most_common(3),
-        f"uniform {uniform:.2f} gap {by_gap:.2f}",
+        quotas.most_common(3),
+        *(f"{name} {float(total):.2f}" for name, total in totals.items()),
     )
+    compare_documents(selected, by_doc)
 
 
 def evaluate(
@@ -270,7 +333,7 @@ def evaluate(
     right_rows = align(data.rows, pairs, {}, groups)
     both = align(data.rows, pairs, groups, groups)
     results: dict[str, Results] = defaultdict(Results)
-    selected: Counter[str] = Counter()
+    selected: list[tuple[Case, str]] = []
     for case in cases:
         pair = case.pair
         exact = data.rows.get(pair, Counter())
@@ -282,6 +345,10 @@ def evaluate(
             "row": rank(exact, one, two),
             "combined": rank(exact, independent, one, two),
         }
+        if label in {"0", "2"}:
+            # Post hoc comparison. Count all pairs of position witnesses.
+            product = witness_pairs(data, pair, independent)
+            methods["combined_product"] = rank(exact, product, one, two)
         if not exact:
             # On unseen rows, try abstaining unless both accounts agree.
             proposal = unique(rank(independent))
@@ -289,7 +356,7 @@ def evaluate(
                 methods["direct_unique"] = proposal
             elif proposal.keys() == unique(methods["row"]).keys():
                 methods["agree"] = proposal
-                selected.update(proposal.keys())
+                selected.extend((case, word) for word in proposal)
             else:
                 methods["agree"] = {}
         if label == "2" and not exact and (one or two):

@@ -1,11 +1,12 @@
-"""Check Brown's proposed alignments against successively larger PG-19 prefixes."""
+"""Check Brown's proposed alignments against new literal positions in other texts."""
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
-from itertools import accumulate, chain, product
+from itertools import accumulate, chain, pairwise, product
 from math import fsum
 from pathlib import Path
 from struct import Struct
@@ -35,19 +36,38 @@ class Prefix:
     separate: Counter[Pair] = field(default_factory=Counter)
 
 
-def prepare(train: Matrix, pairs: list[Pair], directory: Path) -> dict[int, str]:
-    """Assign PG's integer Masses to the Brown vocabulary and prepare the scan."""
-    with (PG / "index/words").open(encoding="utf-8") as words:
+def boundaries(source: Path) -> list[int]:
+    """Use book or article ends. Tatoeba only has sentence boundaries."""
+    if source == PG:
+        with (source / "books.tsv").open(encoding="utf-8") as ledger:
+            return list(
+                accumulate(
+                    int(r.split("\t")[3]) for r in ledger if r.startswith("train\t")
+                )
+            )
+    # The stream begins with two sentinels and adds one after every row.
+    starts = memoryview((source / "index/starts").read_bytes()).cast("I")
+    ends = []
+    if source.name == "wiki":
+        with (source / "train.ids").open(encoding="utf-8") as articles:
+            for i, (prev, doc) in enumerate(pairwise(articles), start=1):
+                if prev != doc:
+                    ends.append(starts[i] - i - 2)
+    return [*ends, starts[-1] - len(starts) - 1]
+
+
+def prepare(
+    train: Matrix, pairs: list[Pair], directory: Path, source: Path = PG
+) -> dict[int, str]:
+    """Assign integer Masses to the Brown vocabulary and prepare the scan."""
+    with (source / "index/words").open(encoding="utf-8") as words:
         codes = {
             w: i
             for i, line in enumerate(words)
             if (w := line.rstrip("\n")) in train.uses
         }
-    with (PG / "books.tsv").open(encoding="utf-8") as ledger:
-        ends = list(
-            accumulate(int(r.split("\t")[3]) for r in ledger if r.startswith("train\t"))
-        )
-    limits = (10**6, 10**7, 10**8, 10**9, ends[-1])
+    ends = boundaries(source)
+    limits = (10**6, 10**7, 10**8, 10**9, ends[-1]) if source == PG else (ends[-1],)
     with (directory / "input").open("w", encoding="ascii") as manifest:
         print(len(limits), len(ends), file=manifest)
         print(*limits, file=manifest)
@@ -108,9 +128,11 @@ def evidence(
 
 def opportunities(
     pool: Shared, indexes: tuple[Index, Index], direct: Proofs
-) -> dict[Pair, tuple[int, ...]]:
-    """Count partial alignments allowing any two active origins to align."""
+) -> tuple[Counter[Pair], dict[Pair, tuple[int, ...]]]:
+    """Count fixed origins first for any change, then for two active endpoints."""
     degree = Counter(chain.from_iterable(direct))
+    active = set(degree)
+    unrestricted: Counter[Pair] = Counter()
     anchors: Counter[Pair] = Counter()
     choices: Counter[Pair] = Counter()
     partners: Counter[Pair] = Counter()
@@ -119,29 +141,46 @@ def opportunities(
         places: defaultdict[str, dict[str, set[str]]] = defaultdict(dict)
         for anchor, frames in index.items():
             for endpoint, row in frames.items():
-                if endpoint in degree:
-                    for word in row:
-                        places[word].setdefault(anchor, set()).add(endpoint)
+                for word in row:
+                    places[word].setdefault(anchor, set()).add(endpoint)
         for pair in pool.keys() - direct.keys():
             a, b = places[pair[0]], places[pair[1]]
             for origin in a.keys() & b.keys():
                 swaps: set[Pair] = set()
+                possible = False
                 for first in pool[pair]:
-                    if origin not in first:
-                        swaps.update(
-                            product(
-                                a[origin].difference(first), b[origin].difference(first)
-                            )
-                        )
+                    if origin in first:
+                        continue
+                    x = a[origin].difference(first)
+                    y = b[origin].difference(first)
+                    if x and y:
+                        possible = True
+                        swaps.update(product(x & active, y & active))
+                if possible:
+                    unrestricted[pair] += 1
                 if swaps:
                     # Equal changed endpoints would already give a direct link.
                     anchors[pair] += 1
                     choices[pair] += len(swaps)
                     partners[pair] += sum(degree[x] * degree[y] for x, y in swaps)
-    return {
+    return unrestricted, {
         p: tuple(n[p].bit_length() for n in (anchors, choices, partners))
         for p in anchors
     }
+
+
+def outcomes(
+    prefix: Prefix, sample: set[Pair], weights: dict[Pair, float], *, documents: bool
+) -> list[str]:
+    """Report the different-document check only when there are multiple documents."""
+    results = []
+    checks = [prefix.hits]
+    if documents:
+        checks.append(prefix.separate)
+    for hits in checks:
+        expected = fsum(weights.get(p, 0) for p in hits)
+        results.append(f"{len(sample & hits.keys())} vs {expected:.2f}")
+    return results
 
 
 def compare(
@@ -154,57 +193,60 @@ def compare(
     """Compare rolling and fixed groups, then isolate the choice of aligned origin."""
     remaining = pool.keys() - layers[0].keys()
     full = prefixes[-1]
+    fixed, controls = opportunities(pool, indexes, layers[0])
+    literal = Counter({p: sum(train.common(*p)) for p in remaining})
+    books = full.books if full.count > 1 else None
     for label, added in (
         ("second", set(layers[1])),
         ("later", set().union(*layers[2:])),
     ):
         print(label, len(added), "links", flush=True)
-        comparisons = [("current", Exposure(p.uses), [p]) for p in prefixes]
-        comparisons.extend(
-            [
-                ("fixed", Exposure(full.uses), prefixes),
-                ("fixed-books", Exposure(full.uses, full.books), prefixes),
-            ]
-        )
+        comparisons = [
+            ("fixed-books" if books else "fixed", Exposure(full.uses, books), prefixes)
+        ]
         if label == "second":
-            controls = opportunities(pool, indexes, layers[0])
             if not added <= controls.keys():
                 raise ValueError("A pass-2 link has no alignment")
             counts = {p: v[:1] for p, v in controls.items()}
             comparisons.extend(
                 [
-                    ("partial", Exposure(full.uses, full.books, counts), prefixes),
-                    ("strict", Exposure(full.uses, full.books, controls), prefixes),
+                    ("partial", Exposure(full.uses, books, counts), prefixes),
+                    ("strict", Exposure(full.uses, books, controls), prefixes),
                 ]
             )
         comparisons += [
-            (f"{mode}-literal", replace(exposure, literal=True), rows)
+            (f"{mode}-{name}", replace(exposure, rank=rank), rows)
             for mode, exposure, rows in comparisons
-            if exposure.books is not None
+            for name, rank in (("literal", literal), ("anchor", fixed))
         ]
+        if len(prefixes) > 1:
+            comparisons = [
+                *(("current", Exposure(p.uses), [p]) for p in prefixes),
+                ("fixed", Exposure(full.uses), prefixes),
+                *comparisons,
+            ]
         for mode, exposure, rows in comparisons:
             available = remaining if exposure.extra is None else exposure.extra.keys()
             eligible = {p for p in available if all(exposure.uses[w] for w in p)}
             selected = eligible & added
             sample, weights = matched(train, pool, eligible, selected, exposure)
+            if exposure.rank is not None and exposure.extra is None:
+                changed = fsum(1 - weights[p] for p in sample)
+                print(mode, "replaces", f"{changed:.2f}", "of", len(sample))
             for prefix in rows:
-                outcomes = []
-                for hits in (prefix.hits, prefix.separate):
-                    expected = fsum(weights.get(p, 0) for p in hits)
-                    outcomes.append(f"{len(sample & hits.keys())} vs {expected:.2f}")
                 print(
                     mode,
                     prefix.tokens,
                     prefix.count,
                     len(selected),
                     len(sample),
-                    *outcomes,
+                    *outcomes(prefix, sample, weights, documents=books is not None),
                     flush=True,
                 )
         remaining -= added
 
 
-def main() -> None:
+def main(source: Path = PG) -> None:
     """Derive proposals on Brown only. Other corpora never enter the rule."""
     with (ROOT / "brown/train.txt").open(encoding="utf-8") as lines:
         train = Matrix(lines)
@@ -215,10 +257,11 @@ def main() -> None:
     target.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=target) as name:
         work = Path(name)
-        codes = prepare(train, pairs, work)
-        scan(work)
+        codes = prepare(train, pairs, work, source)
+        scan(work, source / "index/text")
         prefixes = evidence(train, pool, pairs, codes, work)
-    print("mode tokens books selected comparable any-frame different-books")
+    heading = "mode tokens documents selected comparable any-frame"
+    print(heading if source.name == "tatoeba" else heading + " different-documents")
     print("Unrestricted")
     compare(train, pool, (left, right), layers, prefixes)
     print("Overlap required")
@@ -227,4 +270,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "source", nargs="?", choices=("pg19", "wiki", "tatoeba"), default="pg19"
+    )
+    main(ROOT / parser.parse_args().source)

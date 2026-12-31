@@ -1,0 +1,386 @@
+:root {
+  --ink: #172d32;
+  --muted: #506568;
+  --rule: #d8e1df;
+  --green: #09645c;
+  --wash: #e2f4ee;
+  --gold: #864804;
+  --amber: #fff0cc;
+  font: 15px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f4f6f5;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body, h1, h2, p {
+  margin: 0;
+}
+.wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 3vw, 38px);
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--rule);
+}
+header .wrap, .bar, .top, .actions, .brand, label, .case {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+header .wrap, .top, .bar {
+  justify-content: space-between;
+}
+header .wrap {
+  padding-block: 15px;
+}
+.brand {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+svg {
+  width: 25px;
+  height: 25px;
+  color: var(--green);
+}
+#source, .tip, .note, footer, #held {
+  color: var(--muted);
+  font-size: 13px;
+}
+#source {
+  font-variant-numeric: tabular-nums;
+}
+.top {
+  margin-block: 22px 17px;
+}
+h1 {
+  font: 500 clamp(33px, 4vw, 44px)/1.1 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-block: 7px 14px;
+}
+p strong {
+  color: var(--ink);
+}
+button, select, input:not([type="checkbox"]), textarea {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  padding: 8px 11px;
+  color: var(--ink);
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #bfceca;
+  max-width: 100%;
+}
+button, select, input[type="checkbox"], label {
+  cursor: pointer;
+}
+button:hover, select:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+button.primary, #chips button[aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid #aa6b14;
+  outline-offset: 2px;
+}
+button.link {
+  border: none;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  padding: 3px 0;
+}
+.link:hover {
+  text-decoration: underline;
+}
+#more {
+  margin-top: 10px;
+}
+label {
+  font-size: 14px;
+  gap: 6px;
+}
+label + label {
+  margin-left: 7px;
+}
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green);
+}
+input[type="search"] {
+  width: 136px;
+}
+section, dialog {
+  min-width: 0;
+  color: var(--ink);
+  background: white;
+  border-radius: 12px;
+  padding: 19px 22px;
+  border: 1px solid var(--rule);
+}
+.tip {
+  margin-left: 6px;
+}
+#chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-block: 18px;
+}
+#chips button, #chips .gap {
+  min-width: 56px;
+  flex-grow: 1;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  font-size: 18px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  padding: 10px 9px;
+  line-height: 1.2;
+}
+#chips .gap {
+  background: var(--amber);
+  color: var(--gold);
+  border: 1px dashed #bd7d24;
+}
+#chips .edge {
+  font-size: 13px;
+  border-style: dashed;
+}
+#chips small, .coord {
+  font: 13px/1.1 ui-monospace, monospace;
+}
+#chips :is(button, .gap) small {
+  opacity: 0.84;
+}
+#held {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+#original {
+  margin-left: 10px;
+  color: var(--ink);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 15px;
+  margin-block: 15px;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-spacing: 0;
+  font-size: 14px;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #e3e8e6;
+}
+th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+thead th {
+  background: #f5f7f6;
+}
+#candidates th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: white;
+}
+#candidates button, #matrix button {
+  padding: 0;
+  font-weight: 600;
+  background: transparent;
+  font-size: 14px;
+  border: none;
+  text-align: left;
+  width: 100%;
+}
+#candidates button {
+  color: var(--green);
+}
+#candidates tbody tr {
+  cursor: pointer;
+}
+#candidates tbody tr:hover > *, #candidates tr.selected > * {
+  background: var(--wash);
+}
+.selected th {
+  box-shadow: inset 3px 0 var(--green);
+}
+.missing {
+  color: #9a918b;
+}
+.agree {
+  color: var(--green);
+  font-weight: 650;
+}
+#candidates .coord {
+  display: block;
+  margin-top: 3px;
+}
+#current strong {
+  color: var(--gold);
+}
+.case {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+.snippet {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font: 17px/1.5 Georgia, serif;
+}
+.record {
+  border-top: 1px solid var(--rule);
+  padding-block: 10px;
+}
+.record:last-child {
+  padding-bottom: 0;
+}
+#matrix tbody th {
+  text-align: left;
+}
+#matrix button {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 12px;
+}
+#matrix button:hover {
+  text-decoration: underline;
+  color: #9a3a15;
+}
+.origin, .blank {
+  font-weight: 650;
+}
+.origin {
+  background: var(--wash);
+  color: var(--green);
+}
+.blank {
+  background: var(--amber);
+  color: var(--gold);
+}
+mark {
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.edge {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 12px;
+}
+.note {
+  margin: 12px 0 0;
+}
+footer {
+  margin-block: 22px 40px;
+  max-width: 81ch;
+}
+footer strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+dialog {
+  width: min(540px, 92vw);
+}
+dialog::backdrop {
+  background: #1d343779;
+}
+dialog label {
+  display: grid;
+  margin: 14px 0 !important;
+  font-weight: 600;
+}
+dialog :is(select, input, textarea) {
+  font-weight: normal;
+  width: 100%;
+}
+dialog textarea {
+  resize: vertical;
+}
+dialog .actions {
+  justify-content: flex-end;
+}
+#error {
+  color: #a12614;
+}
+@media (max-width: 840px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tip {
+    display: block;
+    margin-left: 0;
+  }
+  section {
+    padding: 15px;
+  }
+  .top {
+    gap: 13px;
+  }
+}
+@media (max-width: 520px) {
+  #chips button, #chips .gap {
+    font-size: 16px;
+    padding: 9px;
+  }
+  header .wrap {
+    gap: 5px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  label + label {
+    margin-left: 0;
+  }
+  .bar {
+    align-items: flex-start;
+  }
+  #search {
+    width: 112px;
+  }
+  #examples {
+    max-width: 60vw;
+  }
+  .tip {
+    margin-top: 4px;
+  }
+}

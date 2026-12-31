@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, lru_cache
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -77,6 +77,7 @@ def parse(text: str, train: Path) -> tuple[list[Row], Row]:
     return split_rows(words, leaders) if len(leaders) == 1 else ([], words)
 
 
+@lru_cache(maxsize=2048)
 def anchors(old: Row, new: Row) -> Positions:
     """Match as many identical Masses as possible without crossing."""
     previous: list[Positions] = [()] * (len(new) + 1)

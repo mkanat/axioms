@@ -2,11 +2,11 @@
 
 [Similarity from Symbols](../../symbols.md) proposes a loop from Mass to
 Mobility to Meaning and back to Mobility. Pairs found on the first recursive
-pass gained more literal evidence of shared positions than matched alternatives.
-In a [larger check on 2.38 billion tokens](scale.md), counting shared positions
-directly recovered about half of this advantage and most of it for later passes.
-Much of the small gain in sentence completion also appeared when we simply added
-more pairs with similar amounts of evidence.
+pass gained more literal evidence of shared positions than matched random draws.
+A [larger check on three corpora](scale.md) found that counting partial
+alignments without consulting links between the changed origins did about as
+well. Much of the small gain in sentence completion also appeared when we simply
+added more pairs with similar amounts of evidence.
 
 ## One example from Brown
 

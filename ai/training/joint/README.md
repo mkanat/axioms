@@ -174,10 +174,43 @@ credit on each subset.
 Aligned still improved over Rows on new windows in all four sets. Yet on Brown
 1, 87 of its 135 exact hits came from just 258 repeated windows. Every
 successful update uses an observed pair at the required distance, so iteration
-alone cannot propose a new pair. Only a fallback can supply one. These results
-show some recombination of familiar placements. They leave the problem of
-inferring genuinely new placements open. Exact source recovery also cannot tell
-us which other completions have suitable Meaning.
+alone cannot propose a new pair. Only a fallback can supply one.
+
+### How much of a new window had appeared before?
+
+We [checked the saved test predictions](overlap.py) after seeing the results.
+Drop either outer token from the original window. For example, training could
+contain both `the red fox` and `red fox ran` in separate rows without ever
+containing `the red fox ran`. Each shorter span includes **both** answers. At
+distance 2 the spans are `L x C y` and `x C y R`.
+
+Each cell gives the number of new windows and, in parentheses, exact pair credit
+for Rows → Aligned. The three groups partition the new windows above.
+
+| Set     | Neither span seen |    One span seen | Both spans seen |
+| ------- | ----------------: | ---------------: | --------------: |
+| Brown 1 |     3,103 (1 → 0) | 1,144 (6.33 → 7) | 218 (32.5 → 41) |
+| Brown 2 |   4,306 (51 → 53) |    289 (44 → 59) |     23 (9 → 14) |
+| Books 1 |     1,824 (1 → 0) |    1,126 (6 → 5) |   358 (14 → 39) |
+| Books 2 |   3,032 (51 → 51) |    503 (60 → 86) |    58 (19 → 33) |
+
+For adjacent blanks, the net gain was concentrated where both spans had
+occurred. Aligned requires at least one such span, except when it falls back to
+Rows. Across a middle Mass, Aligned can also use witnesses such as `L x _ y`
+with a different middle. Yet when **`x C y` itself was new**, Rows → Aligned
+fell from 18.5 to 4 on 3,695 Brown cases and from 15 to 7 on 2,381 Books cases.
+Even among the cases where the original pair still met the Witnessed
+requirements, credit fell from 11.5 to 3 on 126 Brown cases and from 11 to 7 on
+187 Books cases. Ranking alone can lose an answer that remains eligible.
+
+These overlap checks use the hidden answers for analysis. We also checked a
+condition observable from the prompt alone. Had any training row contained the
+visible origins in place with **any** two alphabetic fillers? Where none had,
+Rows → Aligned still rose from 38.83 to 45 on 2,079 Brown 1 cases, 88 to 116 on
+3,943 Brown 2 cases, 20 to 43 on 1,095 Books 1 cases and 120 to 158 on 2,715
+Books 2 cases. Thus the method can complete an unfamiliar frame by reusing
+familiar fragments. Exact recovery leaves open which other completions have
+suitable Meaning.
 
 ## Reproduction
 
@@ -188,12 +221,15 @@ python3 -m unittest ai.training.joint.test_run
 python3 -m ai.training.joint.run brown dev
 python3 -m ai.training.joint.run brown test
 python3 -m ai.training.joint.run books test
+python3 -m ai.training.joint.overlap
 ```
 
-Each run writes one JSON line per trial in
+Each prediction run writes one JSON line per trial in
 `tmp/symbols/joint/{corpus}-{split}-{distance}.jsonl`, including every tied
 choice, the zero-based sentence and first blank indices, and whether the answer
-pair and full four- or five-token window occurred in training.
+pair and full four- or five-token window occurred in training. The final command
+checks the saved test trials against the shared masks and prints the overlap
+breakdown for Rows, Update, Fixed and Aligned.
 
 To try a case, pass the nearest visible Masses in casefolded form. Use an empty
 middle string for adjacent blanks.

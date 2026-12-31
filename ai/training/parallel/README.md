@@ -17,11 +17,25 @@ This uses Mass, signed positions and the alignment of Collections from
 row is our hypothesis. Nothing in the observations guarantees that a label
 reports the contents. The same inference could put the wrong label on a box.
 
-Transferring changes between rows raised exact continuation credit from **18 to
-30 out of 60** designed prompts. In ordinary prose, earlier rows helped most
-with the next few words. A complete ending often required Masses absent from the
-prompt. A separate test of spelling shows how a second alignment inside a word
-can supply a new Mass, and why it also writes `tooths` for `teeth`.
+The first 60 designed prompts gave 18 exact completions by copying after
+alignment, 28 by reusing changes from the prefix, and 30 by transferring
+additional changes from other rows. Both extra endings already occurred in the
+prompt. On Brown and Books, switching from corpus evidence to a simple copy rule
+gave the best next-token result among the switches we tried.
+
+[Can the program combine facts from separate records?](composition.md) We tested
+112 further prompts requiring an unseen sequence of words. On the 72 requiring
+material from multiple earlier records, the original transfer rule earned 16.5
+exact completions and a new alignment rule earned 25.5. Exceptions often broke
+both. On
+[48 more structured prompts](composition.md#a-new-name-and-old-facts-in-the-same-answer)
+mixing a new name or phrase with old facts, the latter earned 47.5. Here the
+prompt often demonstrated how to construct an alternative ending. Even getting
+two new words in sequence proved much harder on ordinary prose. In a
+[scan of 41,758 possible cuts](composition.md#moving-the-cut-reveals-one-clear-transfer-in-ordinary-text),
+only one of 264 eligible endings requiring words from separate earlier rows was
+recovered. Completing `an invitation for the` in Carroll required **three**
+specific earlier records.
 
 ## Try it
 
@@ -33,6 +47,8 @@ python3 -m ai.training.parallel.run --prompt 'Box A holds wool.|Label A reads wo
 python3 -m ai.training.parallel.run --prompt 'In went the spoon. Out came the spoon.|In went the cup and the fork. Out came the'
 python3 -m ai.training.parallel.run --prompt 'One fox, two foxes.|One box, two boxes.|One brush, two'
 python3 -m ai.training.parallel.test_align
+python3 -m ai.training.parallel.probe
+python3 -m ai.training.parallel.probe --mixed
 ```
 
 After [preparing the corpora](../corpus/README.md), omit `--prompt` to run the
@@ -66,6 +82,9 @@ two or more rows extend past the prefix width and all such rows agree on the
 next Mass.
 
 - **mass** takes every ending after the last visible Mass wherever it occurs.
+- **copy** takes the longest uninterrupted match to the end of the visible
+  prefix. Each occurrence votes for the continuation through its row's End. We
+  added this [control](controls.py) after reviewing the initial results.
 - **bag** prefers a matching last Mass, then the most shared Masses including
   multiplicity, then the closest prefix length. It removes the internal order
   requirement while preserving the anchor.
@@ -114,7 +133,15 @@ other five from four successes to zero. In the second panel, 32 prompts ask for
 ordinary retrieval. On the eight parallel constructions alone, **order** got one
 and **reuse** got seven. Within the first and second panels respectively, 10 and
 6 of the exact **pair** answers had never appeared as an ending of an earlier
-prompt row.
+prompt row. That is the `new` column.
+
+The stricter `fresh` check retains only alphabetic tokens, folds case and
+requires their sequence to be absent as a contiguous span from every prior row
+and the visible prefix. Only two of those ten first-panel successes qualified,
+**the same** `green tent.` prompt with two orders of demonstration rows (5 and
+45). Both came from **reuse**. The two extra successes unique to **pair** were
+`silk.` and `a cup.` (7 and 33), both verbatim prior endings. None of the six
+second-panel successes qualified. These checks concern the visible prompt only.
 
 Repetition can be misleading. After
 `Every coat was blue except Sam's red coat. June wore blue. Ben wore blue. Sam wore`
@@ -165,6 +192,17 @@ has the same demonstrations and changes only the query. **letters** recovered
 counterexamples. Rotating the input words among the demonstration outputs gave
 0/40. The unmodified word-level rules also gave 0/40.
 
+A simpler explanation fits every single answer. In each demonstrated pair,
+remove the longest shared initial string of letters. If all remaining
+source/target endings agree across examples, apply that edit to the query when
+its ending matches. This **edit** control gave exactly the same 36 unique
+answers including all 19 errors and abstained on all four ties. In a further
+check, when each demonstration repeats its last source letter before a shared
+ending, apply that repetition too if the first rule fails. **edit+repeat**
+recovered `skipped` and `hotter`, giving 19/20 regular and 0/20 exceptions. The
+panel gives no advantage to recursive letter alignment over simple suffix
+replacement.
+
 Can training text catch errors like `tooths`, `gooder` and `fastly`? The
 following exploratory filters retain some of the 36 unique proposals. Four other
 prompts yielded tied alternatives. Each cell gives correct / incorrect retained.
@@ -191,7 +229,7 @@ original preceding rows** from the same held-out document. A previous target
 therefore becomes visible later. Generated text is never fed into a subsequent
 trial. Brown and Books use the supplied rows. WikiText uses the Brown terminal
 Masses above and paragraph breaks. All three fold case and retain punctuation.
-We tested the rules through **pair** here.
+We tested the original rules through **pair** here, then added **copy**.
 
 On both development sets, the local continuation beat the
 [training-only method](../continuation/README.md) on the next token when the
@@ -202,12 +240,13 @@ fixed the three-match threshold before testing. The corpus method takes its
 for each first choice. Replay uses the first training witness on a tie.
 **Corpus + pair** switches to local answers at the threshold. **Corpus + bag**
 uses three shared Masses, including the final anchor, allowing the other two to
-move.
+move. **Corpus + copy** switches when at least the final two visible Masses
+occur together in order. Only the prompt determines whether to switch.
 
-| Test, first token or End | Trials | Corpus | Local pair only | Corpus + bag | Corpus + pair |
-| ------------------------ | -----: | -----: | --------------: | -----------: | ------------: |
-| Brown                    |  5,480 | 946.96 |          406.13 |       969.29 |        981.96 |
-| Books                    |  5,080 | 960.55 |          489.97 |     1,003.99 |      1,012.22 |
+| Test, first token or End | Trials | Corpus | Local pair only | Corpus + bag | Corpus + pair | Corpus + copy |
+| ------------------------ | -----: | -----: | --------------: | -----------: | ------------: | ------------: |
+| Brown                    |  5,480 | 946.96 |          406.13 |       969.29 |        981.96 |        994.96 |
+| Books                    |  5,080 | 960.55 |          489.97 |     1,003.99 |      1,012.22 |      1,013.34 |
 
 The signed rule chose local evidence on just 211 Brown and 195 Books prompts.
 There, next token credit rose from 65 to 151.67 out of 406. Restricting the next
@@ -216,6 +255,15 @@ token to alphabetic Masses raised it from 30.83 to 96.5 out of 309. Across all
 Brown came from 16 documents, with 21 tied and eight worse among those affected.
 Both Books test works improved. Copying an aligned ending alone gave the same
 next-token score on those prompts.
+
+How much of this came from repetition of a contiguous phrase? Of those 406
+prefixes, 262 already matched the last three or more tokens in a row. They
+account for **80.67 of the 86.67 extra next-token credits**. The other 144
+account for six. Switching on two consecutive tokens alone selected 508 Brown
+and 494 Books trials and gained 48 and 52.78 credits, respectively. On
+development the corresponding gains were 42.08 and 71.18. These checks were
+added after seeing test results. They give little reason to prefer the more
+elaborate alignment rule here.
 
 | Matching signed positions, including the last | Trials | Local pair | Corpus |
 | --------------------------------------------- | -----: | ---------: | -----: |
@@ -228,8 +276,8 @@ Partial matches account for 44 of the 86.67 additional correct next tokens. The
 threshold is imperfect. At exactly two matches the local rule lost on Brown but
 won on Books, reversing the Books development result.
 
-The main use of direction and distance was deciding **when to trust the
-prompt**. On the 406 prompts selected by signed positions, even the unordered
+Choosing **when to trust the prompt** mattered more than ranking the candidate
+rows. On the 406 prompts selected by signed positions, even the unordered
 ranking got 149.17 next tokens. Letting the unordered rule also select the
 prompts added 1,520 trials. On those extra trials it lost 18.4 next-token
 credits against corpus replay, but gained 17 exact three-token prefixes.
@@ -255,5 +303,6 @@ In WikiText the local **pair** method alone got 899.45 first tokens out of 9,422
 endings with a word used only visible Masses. Exact credit on those 9,250 was
 10.83. Only 0.5 credit came from an ending absent as a suffix of prior prompt
 rows. It was a repeated number in a list, with a second competing continuation.
-The `new` column measures this local novelty and says nothing about occurrence
-elsewhere in the corpus.
+Across all three test corpora, **pair** earned zero exact endings that passed
+the stricter `fresh` check. The [follow-up](composition.md) also checks the
+first two words of each generated ending.
