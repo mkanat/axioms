@@ -162,6 +162,12 @@ See the [Fern prompts](fern.tsv) and [answers](fern-key.txt), the
 [both readings](judgments.tsv). Two other agent sessions wrote these probes. We
 recorded the predictions before opening the answers.
 
+## Can we supply more than two words?
+
+The [experiment with longer Collections](../longer/README.md) lifts this limit.
+It also stops at the first changed word wherever it falls, and measures what
+happens when we supply two more words in their original or reversed order.
+
 ## Try it
 
 After [preparation and verification](comparisons.md#reproduce), run from the
