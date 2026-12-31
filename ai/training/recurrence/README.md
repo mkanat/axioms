@@ -17,8 +17,12 @@ different articles.
 Over all 2,774,261 openings with six further tokens, using that relationship
 selectively raised exact agreement from **166,978 to 169,055** (6.019% to
 6.094%). Matching the two ends of the intervening passage more closely raised it
-to **172,067** (6.202%) in a follow-up. The larger effects are confined to
-particular kinds of openings. Here is how to [try this yourself](reproduce.md).
+to **172,067** (6.202%) in a follow-up. Those comparisons require three
+supporting pages for the longest literal ending of the prompt. A
+[stronger literal control](single/README.md) allows **one** very long match.
+That change alone gives 196,881. Choosing between a continuous match and two
+aligned ends, with a preference for a returning phrase, gives **200,425**
+(7.224%). Here is how to [try the original writer](reproduce.md).
 
 ## What the writer found
 
@@ -231,8 +235,20 @@ expressions around X referred to **different but related** things, as in a town
 and its district. The readings use separate sessions of the same model and
 cannot settle factual accuracy.
 
-[Writing past X](after/README.md) tests using the returned phrase as a new
-origin. [Repeating calls](reopen/plan.md) tests what happens at twelve or more
-positions when the writer keeps its own words. The
-[reproduction guide](reproduce.md) gives the commands, table layout and
+## Where the next positions come from
+
+- [The continuous ending alone](suffix/returns/README.md) can sometimes suggest
+  a return without requiring the other origin.
+  [Removing the usual eligibility screen](suffix/open/README.md) tests this on
+  much shorter openings too.
+- [Writing past X](after/README.md) uses the returned phrase as a new origin. An
+  observed return helps, but an early mistake often persists when the writer
+  supplies that return itself.
+- [Repeating calls](reopen/README.md) recovered 57,044 complete twelve-token
+  continuations against 56,127 with Three. A
+  [masked reading](reopen/reading/README.md) found little difference on long
+  continuations across a broad sample. These runs used the original three-page
+  control.
+
+The [reproduction guide](reproduce.md) gives the commands, table layout and
 checksums.
