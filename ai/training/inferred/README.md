@@ -31,9 +31,9 @@ alphanumeric Masses after folding case and stripping a final parenthesized
 qualifier. A proposal can have several words without being given a length. The
 available answers are still restricted to eligible headings.
 
-- Definitions takes four relatively rare origins from the question. It counts
-  shared Masses, their placement near Start and corroboration in leads reached
-  from names in the question. We use its `combined` choice.
+- Definitions takes up to four relatively rare origins from the question. It
+  counts shared Masses, their placement near Start and corroboration in leads
+  reached from names in the question. We use its `combined` choice.
 - Subjects uses the same answer unless a capitalized subject and a possible name
   in its first 160 positions meet the original tests, including a witness after
   at least the final two prompt Masses. We use `primary`.
