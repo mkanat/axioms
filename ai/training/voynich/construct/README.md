@@ -11,9 +11,10 @@
 [Uncertain spaces and possible mistakes](uncertainty.md)
 
 **We can learn how to assemble some new spellings, and use them to divide
-previously unseen lines into words.** We can often tell which way two words went
-together. We have very little ability to choose which words to write next. We
-have no verified Meanings for the symbols.
+previously unseen lines into words.** Ordinary letter chains
+[do both better](#ordinary-methods-do-better) on this manuscript. We can often
+tell which way two words went together. We have very little ability to choose
+which words to write next. We have no verified Meanings for the symbols.
 
 The manuscript observations come from one [EVA transcription](../README.md). We
 used the 4,130 running-text loci, with 35,069 word occurrences and 7,226
@@ -42,23 +43,16 @@ certainty. A missing witness alone gives no reason to correct the manuscript.
 Each question below used training observations from other folios. The five
 held-out groups together cover the running text once.
 
-| What we supplied at test time                      | What we asked for                           | What came back                                                                                                                                        |
-| -------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No part of the target                              | New spellings                               | Of 1,000 proposals per group, 537 of 5,000 were confirmed. An [ordinary letter chain](writing.md#does-an-ordinary-letter-chain-do-as-well) found 693. |
-| No part of the target                              | Three words in a row                        | Joining two observed pairs gave 127 confirmations in 5,000 proposals. Allowing exactly one proposed pair gave 45 in a separate 5,000.                 |
-| No part of the target                              | A new complete line of at least three words | No hits within the first 10,000 per rule and group. The full word matrix admitted two lines deeper in the search.                                     |
-| Letters of a word in a bag                         | Its spelling                                | The original Collection solver found 1,340 sole correct answers among 3,428 unseen spellings whose letter bags were also new.                         |
-| Letters of a line in order, with all spaces erased | All its word divisions                      | With training boundaries available, the system uniquely recovered 437 complete lines. In 52 of those it needed at least two different new spellings.  |
-| Two words, neither order seen                      | Which goes first                            | The two-sign comparison was right 60.5% of the time on 14,897 placements of known words, giving a tie half credit.                                    |
-| All words of a line, unordered                     | Their full order                            | The same comparison found 59 sole correct answers among 1,616 eligible bags of four to eight words.                                                   |
-| First five words                                   | The rest of the line                        | On the 3,348 lines that continued, the original continuation engine recovered a complete ending once. It was one word.                                |
-
-**Exchanging parts is not the best way to find new Voynich spellings.** Counting
-which sign follows the previous three did better in every group. On English
-samples of the same size the exchange did better, 207–224 against 108–135.
-Ranking the exchange's own proposals by the letter chain found 741 in Voynich,
-the most of any method we tried.
-[The comparison](writing.md#does-an-ordinary-letter-chain-do-as-well)
+| What we supplied at test time                      | What we asked for                           | What came back                                                                                                                                                                                                                       |
+| -------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No part of the target                              | New spellings                               | Of 1,000 proposals per group, 537 of 5,000 were confirmed. An [ordinary letter chain](writing.md#does-an-ordinary-letter-chain-do-as-well) found 693.                                                                                |
+| No part of the target                              | Three words in a row                        | Joining two observed pairs gave 127 confirmations in 5,000 proposals. Allowing exactly one proposed pair gave 45 in a separate 5,000.                                                                                                |
+| No part of the target                              | A new complete line of at least three words | No hits within the first 10,000 per rule and group. The full word matrix admitted two lines deeper in the search.                                                                                                                    |
+| Letters of a word in a bag                         | Its spelling                                | The original Collection solver found 1,340 sole correct answers among 3,428 unseen spellings whose letter bags were also new.                                                                                                        |
+| Letters of a line in order, with all spaces erased | All its word divisions                      | With training boundaries available, the system uniquely recovered 437 complete lines. In 52 of those it needed at least two different new spellings. An [ordinary sign chain](spaces.md#ordinary-methods-do-better) recovered 1,205. |
+| Two words, neither order seen                      | Which goes first                            | The two-sign comparison was right 60.5% of the time on 14,897 placements of known words, giving a tie half credit.                                                                                                                   |
+| All words of a line, unordered                     | Their full order                            | The same comparison found 59 sole correct answers among 1,616 eligible bags of four to eight words.                                                                                                                                  |
+| First five words                                   | The rest of the line                        | On the 3,348 lines that continued, the original continuation engine recovered a complete ending once. It was one word.                                                                                                               |
 
 The numbers have different denominators and different hints. In particular,
 recognizing a line, dividing an existing stream and selecting that line without
@@ -72,6 +66,25 @@ choices within that rule would miss every one. On the next word alone, repeated
 alignment earned 1.68% against 2.45% from always proposing the most frequent
 training word.
 [Which endings were possible?](size.md#could-the-engine-have-made-the-right-choice)
+
+### Ordinary methods do better
+
+**Exchanging parts is not the best way to find new Voynich spellings.** Counting
+which sign follows the previous three did better in every group. On English
+samples of the same size the exchange did better, 207–224 against 108–135.
+Ranking the exchange's own proposals by the letter chain found 741 in Voynich,
+the most of any method we tried.
+[The comparison](writing.md#does-an-ordinary-letter-chain-do-as-well)
+
+**Comparing divisions by their weakest boundary is not the best way to restore
+the spaces.** Treat the space as one more sign, and count which sign follows the
+previous three. This recovers 1,205 of the 4,130 complete lines, against
+our 437. It needs no list of words. On English a chain like this recovers
+2,441–2,563 lines, against our 929–1,044.
+[The comparison](spaces.md#ordinary-methods-do-better)
+
+So these results tell us what the signs reveal about spellings and spaces. They
+are not evidence that our methods are the best way to find it.
 
 ## An actual construction
 
@@ -329,8 +342,8 @@ Others have already shown that the signs predict the spaces.
 - An unreviewed [web project](https://voynich.rfox.eu/site/d/docs/FACTS.html)
   (2026, entry I372) restores spaces from two signs on each side, learning from
   half of the pages at a time. It recovers 74.4% of whole words. That is more
-  than our 55%, though we require each word to come from a list of known or
-  proposed spellings.
+  than the 55% from our own divider, and close to the 77% from the
+  [ordinary sign chain](spaces.md#ordinary-methods-do-better) we compared it to.
 
 None of these reports how many complete lines come out right. We did not find an
 earlier attempt to recover the complete division of a Voynich line, or a count

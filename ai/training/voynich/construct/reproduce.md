@@ -128,6 +128,12 @@ a minute.
 python3 -m ai.training.voynich.construct.chains --jobs 4
 ```
 
+The [divider comparison](dividers_plan.md) took under two minutes with 30 jobs.
+
+```sh
+python3 -m ai.training.voynich.construct.dividers --jobs 4
+```
+
 ## Spacing and possible mistakes
 
 Use both sources above for the [sensitivity study](uncertainty.md). These
@@ -154,7 +160,8 @@ python3 -m unittest \
   ai.training.voynich.construct.english.test_samples \
   ai.training.voynich.construct.test_comparison \
   ai.training.voynich.construct.test_uncertainty \
-  ai.training.voynich.construct.test_chains
+  ai.training.voynich.construct.test_chains \
+  ai.training.voynich.construct.test_dividers
 ```
 
 The tests include literal enumeration on small inputs, equality to the original

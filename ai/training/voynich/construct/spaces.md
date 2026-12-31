@@ -10,6 +10,46 @@ units emerge. We tried both. In either case, the order of the signs and both
 ends of each line are supplied. A success agrees with an EVA transcription
 choice.
 
+## Ordinary methods do better
+
+**An ordinary sign chain recovers almost three times as many lines as our
+divider.** We [planned this comparison](dividers_plan.md) before running it,
+after the rest of this page was written.
+
+- **Word probabilities** choose the most probable words, and ignore which ones
+  are neighbors. A letter chain supplies the probability of an unseen word.
+- **A chain with spaces** treats the space as one more sign, and puts spaces
+  wherever they make the whole line most probable. It has no list of words. We
+  chose how many previous signs to look at inside the training folios. That was
+  always three on Voynich, and five or six on English.
+
+| Method                              | Voynich lines of 4,130 | Voynich word F1 |   English lines | English word F1 |
+| ----------------------------------- | ---------------------: | --------------: | --------------: | --------------: |
+| Ours with training words alone      |                    359 |           55.3% |         882–999 |      39.2–48.6% |
+| Ours with 10,000 exchange proposals |                    437 |           57.3% |       929–1,044 |      56.0–62.2% |
+| Ours with 10,000 chain proposals    |                    406 |           56.6% |     1,017–1,132 |      46.3–54.7% |
+| Word probabilities                  |                    874 |           70.4% |     1,189–1,321 |      50.8–58.5% |
+| Chain with spaces                   |              **1,205** |       **77.3%** | **2,441–2,563** |  **89.3–90.1%** |
+
+The chain with spaces won in all five Voynich groups. It won 1,269 to 562 on the
+joined reading, 263 to 111 on quire M and 260 to 105 on T. On the 2,680 lines of
+eight or more words it recovered 584 against 150. It gained 878 lines and lost
+110 that our divider had right.
+
+**Better proposals did not help our divider on Voynich.** The
+[letter chain](writing.md#does-an-ordinary-letter-chain-do-as-well) finds more
+real Voynich spellings than the exchange, yet its words gave fewer complete
+lines, 406 against 437. On English its words helped in every sample but still
+left our divider far behind. The larger limit was how we chose among the
+divisions. Our divider decides by the two signs on each side of its weakest
+space. It never asks how often a word occurs, or whether a space should have
+gone somewhere else.
+
+Voynich lines are still recovered about half as often as English ones, as they
+were with our divider. The rest of this page is about our divider and the
+ambiguity it faces. [All methods](results/dividers.tsv) ·
+[Chain lengths](results/dividers-widths.tsv) · [Program](dividers.py)
+
 ## Other folios have spaces
 
 The experiment uses all 35,069 words on the split reading. Keep each extended

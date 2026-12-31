@@ -180,9 +180,12 @@ on complete English lines and recover fewer individual words.
 [Effect of short words](spaces.md#how-many-alternatives-were-there)
 
 Adding 10,000 strict spelling proposals raises Voynich to 437 complete lines,
-English to 929–1,044. At the same budget the frequency proposals give 413 and
-604–690. When scoring individual word intervals, the strict inventory gives
-57.35% word F1 on Voynich and 56.04–62.20% on English.
+English to 929–1,044. An
+[ordinary sign chain](spaces.md#ordinary-methods-do-better) recovers 1,205 and
+2,441–2,563, so these figures describe our divider and not the limit of what the
+signs reveal. At the same budget the frequency proposals give 413 and 604–690.
+When scoring individual word intervals, the strict inventory gives 57.35% word
+F1 on Voynich and 56.04–62.20% on English.
 [English divisions](results/matched-division.tsv) ·
 [Voynich divisions](results/benefit.tsv)
 
