@@ -134,6 +134,10 @@ difficult set of 227 joined openings, the complete question letters went from 28
 correct with Nested to 203. Only 97 had all the right spaces. Most of the gain
 came from recognizing frequent shorter forms.
 
+A [further experiment](compete/README.md) used positions after the mover to
+revise the next Mass. For example, separating `a` from `heart` could change the
+opening of the question as well. This effect concentrated on `has` and `have`.
+
 - [Writing tests, including new readings where the methods differ](writing.md)
 - [Shorter forms, new writing requests and independent links](shorter/checks.md)
 - [Test design before scoring the test rows](plan.md)

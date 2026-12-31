@@ -146,6 +146,10 @@ cases Guard retained, where positional evidence switched the most frequent H to
 were heavily concentrated on `better` and `been`. Most of the 128,453 available
 inputs gave this rule no occasion to act.
 
+What if we also reconsider where the next word begins or ends?
+[Using positions after H](../compete/README.md) let the writer revise its
+reading of `aflat`. Changing H itself this way turned out to be rare.
+
 See [the comparisons, coverage and limits](checks.md),
 [the plan before scoring](plan.md), and [the replay commands](replay.md). All
 linked Tatoeba examples are from the credited authors under
