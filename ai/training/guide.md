@@ -1,7 +1,7 @@
 # From letters to documents
 
 [Experiment tracker](README.md) · [English sources](corpus/README.md) ·
-[Complete your own prompt](completion/README.md)
+[Complete your own prompt](prose/live/README.md) · [Study status](checkpoint.md)
 
 What can we write if we begin with English letters, the order of words and the
 rows in which we found them? We tried the alignments in
@@ -580,8 +580,8 @@ commands. Follow the links for the full denominators and the failures.
 | A fresh story opening                  | [Change the interior](interiors/README.md), [insert a Collection](insertion/README.md)                                                                                                                         |
 | An unknown name                        | [First infer the available headings](inferred/README.md), [complete a name](name_endings/README.md), [write past its boundary](name_endings/continuing.md)                                                     |
 | A known speaker                        | [Speech transcripts](speakers/README.md) and [open dialogue](dialogue/README.md)                                                                                                                               |
-| Paired English texts                   | [English editions](editions/discover/README.md), [article revisions](revisions/README.md), [simpler wording](corpus/simple/README.md) and [short descriptions](README.md#open-questions)                       |
-| Positions in an article                | [Whole paragraph openings](prose/combined/plan.md), [free writing and fresh prompts](README.md#can-we-continue-an-arbitrary-prompt)                                                                            |
+| Paired English texts                   | [English editions](editions/README.md), [article revisions](revisions/README.md), [simpler wording](simple/README.md) and [short descriptions](descriptions/README.md)                                         |
+| Positions in an article                | [Whole paragraph openings](prose/combined/plan.md), [free writing](prose/free/plan.md), [fresh prompts](prose/prompts/README.md) and [revising an earlier version](revisions/continuation/test.md)             |
 | Two ways to say the same thing         | [Control for wording](names/README.md), [change both wording and the requested fact](phrasing/README.md)                                                                                                       |
 
 ## Evidence and reproduction

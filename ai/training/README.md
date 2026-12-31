@@ -2,7 +2,9 @@
 
 [Full guide and experiment index](guide.md) ·
 [English corpora](corpus/README.md) · [The paper](../symbols.md) ·
-[Open questions](#open-questions)
+[Open questions](#open-questions) ·
+[What was saved and what remains](checkpoint.md) ·
+[Try a prompt](prose/live/README.md)
 
 **What we have learned so far, December 31, 2026.** The best evidence is for
 learning where things go. We can find words without spaces, discover exchanges
@@ -85,11 +87,10 @@ writer never gets that length. Different openings within an article overlap.
 Exact agreement rewards copying and can miss good alternatives.
 
 **Fresh writing exposed a larger problem.** On
-[96 newly written openings](prose/prompts/tables/readings.tsv), two blinded
-agent readers both accepted the join, grammar and fit of the combined reply 14
-times through six positions or an earlier stop. Six of those reached six
-positions. On 72 long requests, no full 36-position reply passed all three
-checks with both readers.
+[96 newly written openings](prose/prompts/README.md), two blinded agent readers
+both accepted the join, grammar and fit of the combined reply 14 times through
+six positions or an earlier stop. Six of those reached six positions. On 72 long
+requests, no full 36-position reply passed all three checks with both readers.
 
 In [72 invented sets of records](prose/prompts/tables/roles.tsv), we varied
 names, their order and their location. Repeating the wording retrieved the right
@@ -98,15 +99,26 @@ well. **Rewording the request gave zero complete names** with the combined
 writer. These are controlled variations of the same records, so the counts do
 not measure how often this will happen in everyday English.
 
+**Giving the writer an earlier version changes the problem.** On the
+[reserved revision test](revisions/continuation/test.md), we supplied a full
+older paragraph and the new opening through the first visible difference. The
+writer inferred where to resume the old text. It recovered 1,623 of 16,200
+continuations through 36 positions, compared with 671 for the baseline. Using
+that inference just once gave 1,617. Much of the benefit came from finding the
+right place to rejoin the source.
+
 ## Open questions
 
-| Work in progress                          | What would count as new evidence?                                                                                                                                                                                                        |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Completion and stopping                   | Repeat the writing comparison on reserved articles and books. Check whether longer replies remain coherent after the first error, with copied passages and repetitions counted separately.                                               |
-| Recursion                                 | [Follow a proposed change](reciprocity/README.md) through further changes. Compare with one pass and with partial matches given the same opportunities.                                                                                  |
-| Preserving facts across different wording | Compare [article revisions](revisions/README.md), [English editions](editions/discover/README.md), [simpler accounts](corpus/simple/README.md) and short descriptions. Try writing in both directions and check for a changed assertion. |
-| Questions and names                       | Find the relevant passage and the boundaries of its answer without supplied choices. Change names, reverse the participants or remove the answer and test whether the writer follows.                                                    |
-| Corpus size                               | Train on increasing sets of whole articles. Count what new positions contribute separately from additional copies of the same passage.                                                                                                   |
+The [study record](checkpoint.md) distinguishes completed comparisons from
+paused studies, with links to the saved data and procedures.
+
+| Work in progress                          | What would count as new evidence?                                                                                                                                                                                                                           |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Completion and stopping                   | Repeat the writing comparison on reserved articles and books. Check whether longer replies remain coherent after the first error, with copied passages and repetitions counted separately.                                                                  |
+| Recursion                                 | [Follow a proposed change](reciprocity/README.md) through further changes. Compare with one pass and with partial matches given the same opportunities.                                                                                                     |
+| Preserving facts across different wording | Compare [article revisions](revisions/README.md), [English editions](editions/discover/README.md), [simpler accounts](simple/README.md) and [short descriptions](descriptions/README.md). Try writing in both directions and check for a changed assertion. |
+| Questions and names                       | Find the relevant passage and the boundaries of its answer without supplied choices. Change names, reverse the participants or remove the answer and test whether the writer follows.                                                                       |
+| Corpus size                               | Train on increasing sets of whole articles. Count what new positions contribute separately from additional copies of the same passage.                                                                                                                      |
 
 ## Try it and check the evidence
 
