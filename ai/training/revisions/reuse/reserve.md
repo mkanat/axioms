@@ -4,8 +4,9 @@ We set aside one fifth of the shared training pages by a
 [separate page hash](plan.md). This is an extra comparison for this study. Other
 experiments could have used these pages. Our own writer learned nothing from
 other pages in the reserve. The same rules and cutoffs apply here and on the
-shared test. We kept the results separate. The 4,916,786 remaining shared
-training introductions supplied the unrelated-page comparison.
+shared test for the main comparisons. We kept the results separate. The
+4,916,786 remaining shared training introductions supplied the unrelated-page
+comparison.
 
 ## Where the gains came from
 
@@ -42,7 +43,7 @@ Signed improved 1,247 pages and hurt 726. Even
 left +535 exact matches. But the only distinct change in **330** of the 1,361
 wins was `Draft` to `draft`. That same change had 21 losses. For `Entry Draft`
 to `entry draft` the counts were 79 and 5. The combined margin of +383 is two
-thirds of the total. One form can recur across many independent page IDs.
+thirds of the total. One form can recur across many distinct page IDs.
 
 Keep just the first changed paragraph per page, giving 1,208 wins and 702
 losses. The [recurrence screen](templates.md) removes every page whose
@@ -75,8 +76,9 @@ observed on other pages, all at the same site with the same flanks.
 | ----------------------: | -----: | -----: | -----: | ---------: |
 |                  47,255 | 27,832 |  1,646 |    194 |     17,583 |
 
-The same page gave much better evidence about **which replacement** than another
-page. The more frequent decision was still to retain the original.
+In these conflicts the same page gave better evidence about **which
+replacement** than another page. The more frequent decision was still to retain
+the original.
 
 ## Which of two uses?
 
@@ -149,7 +151,9 @@ Only one more paragraph matched exactly.
 A [development error](joint.md) raised a question about simultaneous changes. If
 two different earlier changes recur nearby, does their relative position tell us
 to write both? We selected the first qualifying pair independently under each
-condition. One page may qualify for several comparisons.
+condition. We measure displacement from the last position of the first interval
+to the first position of the second. One page may qualify for several
+comparisons.
 
 | [Earlier and current distance](results/reserve.blind/joint.tsv) | Pages | Neither changed | Left only | Right only | Both | Unresolved |
 | --------------------------------------------------------------- | ----: | --------------: | --------: | ---------: | ---: | ---------: |
@@ -165,7 +169,7 @@ that either occurrence will change.
 To [test the intervention](results/reserve.blind/joint_rows.tsv), take the 56
 pages where Signed would change just one of the two at matching distances. It
 recovered seven local passages. Retaining both old forms recovered twelve.
-Extending both recovered thirteen, but gained two and lost five complete
+Extending both recovered thirteen and gained two and lost five complete
 paragraphs. With different distances or order, Signed recovered 57 local
 passages on 131 pages, keeping both recovered 30 and extending both recovered
-nine. The movement of one neighbor does not in general require moving the other.
+nine. These results give little reason to extend every nearby change together.

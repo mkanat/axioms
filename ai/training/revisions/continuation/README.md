@@ -49,6 +49,14 @@ In the road example, a witness with another town can vote for resuming at
 `valley`. Pine Ridge then comes from the question. Try this constructed
 [example and actual cases](examples.md) or [run the writer](reproduce.md).
 
+## Reserved results
+
+At the first visible difference in a new paragraph,
+[transferring where to resume](test.md) recovered 6,205 of 28,088 six-position
+endings, against 2,852 for Base. Given enough text to continue through 36, the
+same comparison gave 1,623 against 671 of 16,200. Using the positional vote just
+once gave 1,617. The old version was supplied throughout.
+
 ## Study records
 
 Read the [plan](plan.md), [additional checks](checks.md) and

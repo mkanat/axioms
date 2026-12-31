@@ -35,6 +35,16 @@ The individual protocols say which files were already fixed before each
 development step. A checksum lets the reader detect a different version of a
 listed file. It cannot by itself establish when the file was written.
 
+A publication change before the test added the `essential_count` column to the
+[spelling study](../../revisions/spell/reproduce.md). Restoring its prior
+manifest entry
+`301d83020db8b5a96daa3593c64f49d1c3e560954bbb63cc7bcd7433b59b5d21` in the joint
+record recovers the initial digest
+`686e00f7b353eee07b0245d81ec3eb1ffcda831ddb3491e2803eb482d5bb3303`. Removing the
+new column restores the original dependency table byte for byte, including its
+empty fields. The [publication check](../../revisions/spell/publish.py) verifies
+the original digest. The inference and scoring procedures were unchanged.
+
 ## Decisions and tests
 
 [Pairing](plan.md), [review](rubric.md) and [coordinate](location-plan.md) rules

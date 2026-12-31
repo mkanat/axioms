@@ -44,7 +44,7 @@ position have disappeared.
 
 The earlier paragraph and all surviving later words supply a great deal of
 information. This tests construction given that information. In
-[continuation](../../continuation/design.md) only an initial part of the later
+[continuation](../../continuation/README.md) only an initial part of the later
 paragraph is visible.
 
 ## Construct a paragraph
