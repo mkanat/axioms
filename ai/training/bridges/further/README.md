@@ -156,6 +156,10 @@ These make different selections. Agreement looks useful as a way to recognize a
 promising alignment. It does not isolate a causal effect of adding one more
 origin.
 
+The [longer-row comparison](longer/README.md) keeps four more positions fixed
+around two changing words. When we could instead keep both immediate neighbors
+of the new word fixed, those direct matches supplied more confirmed placements.
+
 ## Reading the proposed Meanings
 
 Show one use in D of each word, keeping the eight original words and other three

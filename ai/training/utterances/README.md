@@ -30,7 +30,10 @@ origin again changed 279 endings in 94,693 trials. It recovered 14 and spoiled
 five. Of the 50,794 prompts whose source and target had different known owners
 and IDs at least 100 apart, the additional step recovered 11 and spoiled three.
 When we [removed all of CK's training rows](indirect.md), the extra step
-recovered only two more of CK's 28,434 test endings and spoiled none.
+recovered only two more of CK's 28,434 test endings and spoiled none. In a
+[follow-up by owner and training source](concentration.md), **all 14 gains and
+all five losses** in the full study involved just three owner IDs, CK, CF and
+CH. The gains came from 14 different training components.
 
 The bigger effect came from carrying **one opening change** forward. Keeping the
 same source rows, we recovered **7,048 whole endings** with the change and
