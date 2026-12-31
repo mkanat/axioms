@@ -1,0 +1,77 @@
+Spellings 11097978 once 5822349 twice 1547275
+jumped 20414
+jumped over 562
+jumped over the 250
+Next 129 distinct [('fence', 20), ('wall', 17), ('moon', 15), ('side', 13), ('top', 6)]
+Next from the paper 0 0 0 0
+Before fence and a period [('second', 1)]
+Paragraphs 19278
+Separate 3081 2252 1669 47 34 10 10
+Later the 3081 2098 1564 44 33 9 9
+At +2 3081 1282 883 29 20 4 4
+Together 3081 1282 98 1 1 0 0
+After four together [('second', 1)]
+After seven separately ['a', 'at', 'back', 'corner', 'first', 'from', 'high', 'next', 'one', 'the']
+cold 6 31 15 0
+water 237 697 46 0
+wooden 0 22 9 2
+into 31 1 256 0
+Mass jumped(+3) jumped(+4) the(+1) the(+2) .(-2) .(-1)
+low 3 2 8 3 28 5
+cold 6 3 20 6 15 9
+wooden 0 0 8 1 9 0
+wall 45 15 129 61 6 66
+water 237 24 513 31 46 228
+fence 55 13 122 87 4 49
+Joined via jumped _ the +3/-2 +3/-1 +4/-2 +4/-1
+low 0 0 0 0
+cold 2 0 0 0
+wooden 0 0 0 0
+wall 1 5 0 0
+water 0 30 0 2
+fence 0 4 0 1
+Distinct strings from jumped through the period
+low 0 0 0 0
+cold 1 0 0 0
+wooden 0 0 0 0
+wall 1 2 0 0
+water 0 4 0 1
+fence 0 1 0 1
+At periods 20279
+Separate 2990 1888 860 21 14 2 2
+Later the 2990 1713 791 21 14 2 2
+At +2 2990 1266 531 14 9 2 2
+Together 2990 1266 97 1 1 0 0
+After four together [('second', 1)]
+After seven separately ['back', 'high']
+cold 6 10 3 0
+water 237 365 5 0
+wooden 0 4 1 0
+into 31 0 60 0
+Mass jumped(+3) jumped(+4) the(+1) the(+2) .(-2) .(-1)
+low 3 2 3 1 3 0
+cold 6 3 9 3 3 1
+wooden 0 0 2 0 1 0
+wall 45 15 59 33 2 16
+water 237 24 328 11 5 74
+fence 55 13 87 38 0 24
+Joined via jumped _ the +3/-2 +3/-1 +4/-2 +4/-1
+low 0 0 0 0
+cold 2 0 0 0
+wooden 0 0 0 0
+wall 0 5 0 0
+water 0 30 0 2
+fence 0 4 0 1
+Distinct strings from jumped through the period
+low 0 0 0 0
+cold 1 0 0 0
+wooden 0 0 0 0
+wall 0 2 0 0
+water 0 4 0 1
+fence 0 1 0 1
+horse earlier 7 [('falls', 2), ('stricken', 1), ('ditch', 1), ('cannons', 1), ("meadow's", 1), ('karlstein', 1)]
+horse adjacent 0 []
+horse with the 0 []
+cow earlier 14 [('moon', 13), ('fence', 1)]
+cow adjacent 8 [('moon', 8)]
+cow with the 8 [('moon', 8)]

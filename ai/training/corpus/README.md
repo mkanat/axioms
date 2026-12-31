@@ -38,11 +38,28 @@ continuation, since entire paragraphs sometimes recur on another page.
 For [2026 prose and links](links/README.md), keep the same Structured Wikipedia
 page assignments, download all sections and use their 3.39 billion training
 positions. The separate references are for evaluation. Allow 35 GiB for the
-source and 25 GiB for the prepared files, plus temporary space.
+source and 25 GiB for the prepared files, plus temporary space. The optional
+[all-paragraph index](links/index/README.md) occupies another 25.78 GiB and uses
+unsigned four-byte positions. Its training-only
+[matrix comparison](links/index/sample.txt) repeats the six-word example in the
+paper on naturally occurring prose. The Structured and Prose rows below describe
+overlapping material.
 
 For conversations see [short utterances](tatoeba.md) and
 [parliamentary speech](speech/README.md). Speech retains the original debate and
-turn order.
+turn order. The unit counted as a document below is a parliamentary meeting. For
+Tatoeba, the grouping unit connects direct and shared-translation links. The
+complete splits of both sources are described beside their downloaders.
+
+For [six English renderings](editions/README.md), 22,875 training addresses have
+a row in each version, together **4,072,777 tokens**. Twelve whole books are
+reserved for development and 17 for test. Keep this material separate from PG-19
+when testing a new rendering. The corpus guide measures the overlap.
+
+The [English dictionary inventory](entries/README.md) and a
+[separate check of the source markup](entries/markup/README.md) supply external
+readings, word relationships and examples on 1,499,161 English entries. The
+writing studies calling for unlabelled training do not get a dictionary.
 
 ## Prepared text
 
@@ -73,6 +90,15 @@ splitting. Their counts exclude titles.
 | Structured   | train | 7,024,915 |   7,024,915 |   596,602,881 |         |        |
 | Structured   | dev   |    71,624 |      71,624 |     6,102,349 |         |        |
 | Structured   | test  |    71,432 |      71,432 |     6,074,924 |         |        |
+| Prose        | train | 7,024,915 |  48,642,388 | 3,391,170,214 |         |        |
+| Prose        | dev   |    71,624 |     494,077 |    34,488,176 |         |        |
+| Prose        | test  |    71,432 |     491,081 |    34,462,828 |         |        |
+| ParlaMint-GB | train |     1,740 |     536,113 |   108,720,991 |         |        |
+| ParlaMint-GB | dev   |       267 |      75,093 |    17,359,012 |         |        |
+| ParlaMint-GB | test  |       202 |      59,706 |    12,740,250 |         |        |
+| Tatoeba      | train | 1,362,442 |   1,635,630 |    14,632,040 |         |        |
+| Tatoeba      | dev   |   170,885 |     205,319 |     1,838,607 |         |        |
+| Tatoeba      | test  |   171,169 |     203,203 |     1,822,542 |         |        |
 
 ## Sources and boundaries
 
