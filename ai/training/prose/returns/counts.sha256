@@ -1,0 +1,6 @@
+83674175a8f71c9fb266b6b6e7699e1a748216e36f0c69450aff08f9379ee724  ai/training/prose/returns/controls.hpp
+c30761569824882c6ba4d3a1f4e1331ebcdf78002a60356686040c79f4d45376  ai/training/prose/returns/details.cpp
+9ecfe474d3a8226158a335e1bcd2f86ee33d477390b1515945bb02b8adc8935d  ai/training/prose/returns/emit.cpp
+c53cf18e5392597d5fce7b07553df7bdcd57f4c4acf9f4c973ccf5b093f1f723  ai/training/prose/returns/report.py
+cd841c48ccbc7454ac6650f0cc51e3f4475d0f400e7a83efaaddfbc9ceeca5c3  ai/training/prose/returns/test_controls.py
+8056ba28ed2549bf3aa29a11a382f0d1f28aef9e8fa22a982375b7c4dfc0878d  ai/training/prose/returns/before.sha256
