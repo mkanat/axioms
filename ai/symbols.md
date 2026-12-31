@@ -123,16 +123,15 @@ We could use that table to ask an interesting question: Is the Mobility of "dog"
 more similar to the Mobility of "truck" or "ran"? Without knowing anything about
 grammar, we can see obviously that "dog" is somehow more similar to "truck."
 
-## Part II: Determining Mobility
+## Part II: The Theory of Mobility Analysis
 
 Okay, so we have some idea that there are three types of Similarity we could
 have between symbols. Given a set of symbols, how might we figure out what the
 correct Similarity relationships are, without having to have humans just input a
 ton of data?
 
-Mobility is, I believe, the most interesting aspect of symbols to determine, and
-also the one that provides the most clarity to other forms of Similarity, so we
-will start with it first.
+Let's start off talking about Mobility, because that ends up getting us all the
+other information we need.
 
 ### The Geometry of a Sentence
 
@@ -329,8 +328,8 @@ any word by its Similarity to the Start or End.
 
 In our sentence the word "the" appears twice. This is mostly solved by assigning
 positions to the symbols, but could also be solved by a mechanism to infer the
-Meaning of the symbol, so that we know in advance that the two symbols are
-different.
+Meaning of the symbol, so that we know in advance whether the two symbols are
+actually different.
 
 ### Alignment by Mass
 
@@ -433,3 +432,203 @@ It is possible we could do this without any starting Meaning associations at all
 (that is, no starting dictionary necessary, just give us sentences and we
 determine the structure of the language through a form of recursive
 lexicography).
+
+## Part III: Matrixes of Mobility
+
+There are potentially multiple mathematical models that we could use to
+determine Mobility. First, let's talk about the fundamental structures that we
+might use to analyze it mathematically.
+
+### One Dimension vs N Dimensions
+
+Let's look at our Mass example again:
+
+| −4  | −3    | −2     | −1   | 0      | +1     | +2  | +3     | +4    |
+| --- | ----- | ------ | ---- | ------ | ------ | --- | ------ | ----- |
+| The | quick | brown  | fox  | jumped | over   | the | lazy   | dog   |
+|     |       | The    | cat  | jumped | onto   | the | table  |       |
+|     |       | A      | man  | jumped | into   | the | cold   | water |
+|     | The   | little | girl | jumped | across | the | stream |       |
+
+Look at the +3 column: lazy, table, cold, and stream are not all the same part
+of speech.
+
+So (obviously) a purely linear description of where to put one word in
+relationship to another word is not going to work to describe a language.
+
+What if instead we considered the relationship of those four words to multiple
+symbols that occur in their sentences?
+
+| Symbol | Relative to jumped | Relative to . |
+| ------ | -----------------: | ------------: |
+| lazy   |                 +3 |            −2 |
+| table  |                 +3 |            −1 |
+| cold   |                 +3 |            −2 |
+| stream |                 +3 |            −1 |
+
+That starts to give us a better distinction between lazy/cold and table/stream.
+Of course, to fully do that, we would need to see many, many more sentences.
+
+So far, we have described all our Similarity relationships for sentences as
+being one-dimensional relationships on a single line. However, it seems that
+there is more here.
+
+In fact, all the multi-sentence tables that we've written in this paper are
+_already_ matrixes that could represent N dimensional geometric relationships.
+
+Meaning is also N-dimensional on the Mass of the symbol, because a single Mass
+has multiple Meanings, and those Meanings have their own relationships to each
+other.
+
+### A Multi-Sentence Matrix
+
+Let's take six sentences and align them on jumped.
+
+| -4      | −3      | −2     | −1    | 0      | +1   | +2  | +3     | +4    | +5 | +6 |
+| ------- | ------- | ------ | ----- | ------ | ---- | --- | ------ | ----- | -- | -- |
+| (Start) | The     | brown  | fox   | jumped | over | the | low    | wall  | .  |    |
+|         | (Start) | The    | cat   | jumped | onto | the | wall   | .     |    |    |
+|         | (Start) | The    | boy   | jumped | into | the | cold   | water | .  |    |
+|         | (Start) | The    | frog  | jumped | into | the | water  | .     |    |    |
+|         | (Start) | A      | horse | jumped | over | the | wooden | fence | .  |    |
+| (Start) | The     | little | dog   | jumped | over | the | fence  | .     |    |    |
+
+There are several different things we could extract from this matrix.
+
+#### 1. Similarity by Column
+
+Looking down the columns, we have some immediate candidates for Mobility
+Similarity.
+
+| Position | Symbols                               |
+| -------- | ------------------------------------- |
+| −1       | fox, cat, boy, frog, horse, dog       |
+| +1       | over, onto, into                      |
+| +2       | the                                   |
+| +3       | low, wall, cold, water, wooden, fence |
+| +4       | wall, water, fence, .                 |
+
+We can already see that some columns provide better information than others.
+
+But here's where it gets interesting.
+
+#### 2. Similarity by Set of Positions
+
+Let's transform the matrix. Instead of having a row for every sentence, let's
+have a row for every symbol, and record how many times it occurs in each
+position.
+
+For simplicity, let's just look at the positive positions.
+
+| Symbol | +1 | +2 | +3 | +4 | +5 |
+| ------ | -: | -: | -: | -: | -: |
+| over   |  3 |  0 |  0 |  0 |  0 |
+| onto   |  1 |  0 |  0 |  0 |  0 |
+| into   |  2 |  0 |  0 |  0 |  0 |
+| the    |  0 |  6 |  0 |  0 |  0 |
+| low    |  0 |  0 |  1 |  0 |  0 |
+| cold   |  0 |  0 |  1 |  0 |  0 |
+| wooden |  0 |  0 |  1 |  0 |  0 |
+| wall   |  0 |  0 |  1 |  1 |  0 |
+| water  |  0 |  0 |  1 |  1 |  0 |
+| fence  |  0 |  0 |  1 |  1 |  0 |
+| .      |  0 |  0 |  0 |  3 |  3 |
+
+Look at what has happened.
+
+We have distinguished low, cold, and wooden from wall, water, and fence.
+
+We didn't need any information about Meaning or grammar to do that. We simply
+observed that one group of symbols occupied two different positions, and the
+other group occupied only one.
+
+We could now generate Similarity decisions, using the observed sets of positions
+as our criterion:
+
+- `low` is more similar to `cold` than to `wall`.
+- `wall` is more similar to `water` than to `wooden`.
+- `fence` is equally similar to `wall` and `water`.
+
+These are all decisions about observed Mobility relative to jumped.
+
+#### 3. Changing the Origin
+
+Now let's take exactly the same six sentences and align them on the period
+instead.
+
+| −5     | −4     | −3   | −2     | −1    | 0 |
+| ------ | ------ | ---- | ------ | ----- | - |
+| jumped | over   | the  | low    | wall  | . |
+| cat    | jumped | onto | the    | wall  | . |
+| jumped | into   | the  | cold   | water | . |
+| frog   | jumped | into | the    | water | . |
+| jumped | over   | the  | wooden | fence | . |
+| dog    | jumped | over | the    | fence | . |
+
+Now we discover something else.
+
+- Wall, water, and fence always occur at −1 in our observations.
+- Low, cold, and wooden always occur at −2.
+- The occurs at either −2 or −3.
+
+This gives us additional evidence for our previous Similarity decisions.
+
+#### 4. Combining the Matrices
+
+We could summarize everything we've learned about these six symbols in a single
+matrix.
+
+| Symbol | Relative to jumped | Relative to the (following jumped) | Relative to . |
+| ------ | ------------------ | ---------------------------------- | ------------- |
+| low    | {+3}               | {+1}                               | {−2}          |
+| cold   | {+3}               | {+1}                               | {−2}          |
+| wooden | {+3}               | {+1}                               | {−2}          |
+| wall   | {+3, +4}           | {+1, +2}                           | {−1}          |
+| water  | {+3, +4}           | {+1, +2}                           | {−1}          |
+| fence  | {+3, +4}           | {+1, +2}                           | {−1}          |
+
+Now imagine extending this matrix to every symbol in the vocabulary, both
+horizontally and vertically.
+
+Each cell would answer a very simple question:
+
+What positions has symbol A been observed to occupy relative to symbol B?
+
+Formally, we could define:
+
+$$
+M(A,B)=\{i-j \mid s_i=A,\ s_j=B
+\text{ in the same sentence}\}
+$$
+
+There are even some immediate mathematical properties:
+
+M(A,B)=-M(B,A)
+
+And each row gives us a description of a symbol's observed Mobility relative to
+all the other symbols.
+
+### Using Sentence Matrixes to Construct Sentences
+
+Suppose we now encounter an incomplete sentence:
+
+> The horse jumped over the ___ fence.
+
+Which of the following is most suitable to fill the blank?
+
+- cold
+- water
+- wooden
+- into
+
+The required position has three known properties:
+
+- +3 relative to `jumped`
+- +1 relative to `the`
+- −2 relative to `.`
+
+Our matrix gives us two candidates that satisfy all three observed positional
+requirements: cold and wooden.
+
+At that point, we might use Meaning or more specific observations about fence to
+choose between them.
