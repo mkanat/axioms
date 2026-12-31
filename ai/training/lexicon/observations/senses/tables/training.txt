@@ -1,0 +1,3 @@
+books 28600 retained tokens 2332867406
+alphabetic origins 2573457 uses 1897018719 rows 506535052 temporary parts 43
+books 28600 retained tokens 2332867406

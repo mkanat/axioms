@@ -1,0 +1,3 @@
+80 origins 2132 original positions verified
+93 requests 966221 sampled rows recounted
+3290 hidden prefixes verified and principal sense counts reproduced

@@ -1,0 +1,3 @@
+directed 149956 heads 9078
+methods [('Adjacent', 11757), ('Adjacent-k', 11584), ('Frame', 11859), ('Frame-k', 11569), ('books-0-1', 12178), ('books-0-2', 34044), ('books-0-3', 5558), ('books-0-4', 392), ('books-0-5', 22), ('books-0-6', 2), ('books-1-1', 4642), ('books-1-2', 7182), ('books-1-3', 862), ('books-1-4', 52), ('books-1-5', 6), ('books-1-6', 2), ('brown-0-1', 9538), ('brown-0-2', 32552), ('brown-0-3', 6676), ('brown-0-4', 532), ('brown-0-5', 42), ('brown-0-6', 2), ('brown-1-1', 2546), ('brown-1-2', 4360), ('brown-1-3', 556), ('brown-1-4', 22), ('brown-1-5', 2), ('half0', 2264), ('half1', 2172), ('quartet', 31134)]
+open 3881 11930

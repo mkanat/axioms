@@ -1,0 +1,7 @@
+first	second	targets	both	first_only	second_only
+Adjacent	Adjacent-k	3884	90	78	49
+Adjacent	Frame	3884	93	75	105
+Adjacent	Frame-k	3884	42	126	80
+Adjacent-k	Frame	3884	81	58	117
+Adjacent-k	Frame-k	3884	57	82	65
+Frame	Frame-k	3884	96	102	26

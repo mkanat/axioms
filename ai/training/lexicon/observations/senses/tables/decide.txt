@@ -1,0 +1,2 @@
+56513 requests 2728233343 aligned rows examined
+3290 prefixes answered

@@ -1,0 +1,18 @@
+4359 sources 3884 targets 3724 targets with entries
+2038 with any synonym among other eligible sources
+7014 directed opportunities
+Adjacent 168 targets 180 directed proposals supported
+Adjacent-k 139 targets 148 directed proposals supported
+Frame 198 targets 215 directed proposals supported
+Frame-k 122 targets 135 directed proposals supported
+3794 -1 1 angry synonyms mad https://en.wiktionary.org/wiki/angry#English
+27598 -1 2 ill synonyms sick https://en.wiktionary.org/wiki/ill#English
+27598 -1 9 ill synonyms sick https://en.wiktionary.org/wiki/ill#English
+15834 0 0 sick synonyms ill https://en.wiktionary.org/wiki/sick#English
+15834 1 0 sick synonyms ill https://en.wiktionary.org/wiki/sick#English
+19617 -1 5 allow synonyms permit https://en.wiktionary.org/wiki/allow#English
+19617 -1 9 allow synonyms permit https://en.wiktionary.org/wiki/allow#English
+19617 -1 16 allow synonyms permit https://en.wiktionary.org/wiki/allow#English
+8053 -1 0 tell antonyms ask https://en.wiktionary.org/wiki/tell#English
+3942 -1 0 mother antonyms father https://en.wiktionary.org/wiki/mother#English
+3942 -1 0 mother synonyms father https://en.wiktionary.org/wiki/mother#English

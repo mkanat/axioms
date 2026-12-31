@@ -1,0 +1,2 @@
+head {'proposed': 1407, 'book': 324, 'prior': 74, 'both': 58, 'kept': 1067, 'selected': 1025, 'spellings': 796}
+other {'proposed': 30261, 'book': 4978, 'prior': 1262, 'both': 889, 'kept': 24910, 'selected': 8713, 'spellings': 2401}

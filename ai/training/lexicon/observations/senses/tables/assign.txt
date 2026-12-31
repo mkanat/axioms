@@ -1,0 +1,8 @@
+example screen {'all': 11786, 'pg': 2835, 'earlier': 903, 'both': 628, 'kept': 8676, 'strict': 4412}
+quotation screen {'all': 18517, 'pg': 10785, 'earlier': 981, 'both': 912, 'kept': 7663, 'strict': 5137}
+example both 382 heads
+example continue 950 heads
+example discovered 120 heads
+quotation both 483 heads
+quotation continue 695 heads
+quotation discovered 81 heads

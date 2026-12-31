@@ -1,0 +1,7 @@
+mixed {'quotation': 183, 'example': 127, 'kept_example': 103, 'kept_quotation': 92}
+example both 382
+example discovered 120
+mixed both 47
+quotation both 483
+quotation discovered 81
+3980 anonymous queries

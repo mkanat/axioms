@@ -1,0 +1,3 @@
+phase 0 prefixes 16 methods 16 ranked words 55966
+phase 1 prefixes 16 methods 16 ranked words 37326
+phase 2 prefixes 16 methods 16 ranked words 37536

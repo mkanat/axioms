@@ -1,0 +1,8 @@
+part	category	pairs	A_same	A_opposed	B_pairs	B_same	B_opposed	B_strict
+chosen	ant	30	0	22	16	1	10	0
+chosen	both	1	0	1	1	0	1	0
+chosen	syn	121	87	0	61	23	0	7
+chosen	unmarked	668	117	35	322	42	9	14
+other	ant	8	0	4	6	0	4	0
+other	syn	23	14	0	10	5	0	2
+other	unmarked	1609	47	56	784	19	17	2

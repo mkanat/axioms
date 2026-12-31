@@ -1,0 +1,9 @@
+head origin nominated entry sense ordinal revision example_line definition template_line joint available
+basic indispensable - 43435 0 0 92967272 19 17 18 6 15
+basic spartan - 43435 0 0 92967272 19 23 24 4 15
+basic indispensable - 43435 1 0 92967272 25 17 18 3 10
+basic spartan - 43435 1 0 92967272 25 23 24 1 10
+cross opposed - 14006 1 0 92956330 798 796 797 17 28
+cross angry quartet 14006 1 0 92956330 798 806 807 9 28
+cross opposed - 14006 3 0 92956330 808 796 797 2 10
+cross angry quartet 14006 3 0 92956330 808 806 807 8 10
