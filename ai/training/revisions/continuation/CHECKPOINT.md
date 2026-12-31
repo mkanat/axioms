@@ -14,8 +14,9 @@ continuation 4,364. Most benefit comes from the initial placement.
 
 Score completed at 16:07 UTC. The independent audit, decision hashes and 23,938
 consistency checks passed. The [reserved results](test.md) and compact tables
-are saved. External must await prose release and literal and overlap tables.
-Masked readers never launched, see `reading.md` if resumed.
+are saved. The [external comparison](results/test/external.tsv) is complete with
+the shared prose and overlap data. Masked readers never launched, see
+`reading.md` if resumed.
 
 ```bash
 w=tmp/symbols/revisions/continuation

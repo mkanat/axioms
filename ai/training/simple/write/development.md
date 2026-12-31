@@ -73,9 +73,8 @@ produced `darkness is a science fiction book`. The
 [Simple author](https://simple.wikipedia.org/?curid=111973) wrote the same six.
 Only the final word differed from the independent decisions on that path. The
 spelling of the whole answer was new in this check. It was still a short,
-familiar construction. See the
-[other selected openings](results/dev/examples.tsv) and
-[corpus attribution](../../corpus/simple/).
+familiar construction. Other selected openings remain in the local working files
+because they include passages. See [corpus attribution](../../corpus/simple/).
 
 ## What did the pairs contribute?
 

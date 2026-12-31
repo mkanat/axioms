@@ -38,6 +38,19 @@ available gave 21,511. They need not all have backed the same reply. Choosing
 literal words first and transferring afterwards already gave 21,649. Much of the
 gain is available from finding the right source and using its positions.
 
+A [second source for literal continuations](results/test/external.tsv) supplies
+every paragraph of the larger training collection where the old text provides no
+match. This raised the baseline to 2,275,190. Allowing the paired vote gave
+2,288,340, a gain of 16,406 against 3,256 losses. Within the eligible
+comparisons there were 63,833 targets absent as a unit from the full 2026
+training prose, both training lead streams and the supplied texts. The
+positional vote reproduced 3,582 of those. The
+[stricter spelling check](letters.cpp) retains at least ten letters and excludes
+any remaining string that already occurred in those leads or supplied texts,
+even across spaces, punctuation or inside words. This left 637 recoveries out of
+45,217. The difference can include short spellings as well as changes in how the
+letters were grouped.
+
 ## Keep going after the first visible difference
 
 Start once per article at this cut. Write six positions at a time, adding each

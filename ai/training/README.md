@@ -68,9 +68,19 @@ cycle.
   [using this return selectively](recurrence/README.md) improved exact sixes
   from 196,881 to 200,425 against a strong literal comparison.
 
+**The clearest reserved test of Mobility** asked whether to repeat an earlier
+expression in a new place. On 31,567,164 eligible openings,
+[allowing the move whenever its vote won](prose/returns/README.md) lost 7,627
+exact sixes against literal continuation. Requiring evidence that different
+expressions had made that move, or that the surrounding text matched through a
+boundary, gained 7,499. This is about 0.024 percentage points overall. It
+changed just 87,703 replies in that comparison. After excluding paragraphs with
+long training matches, the unrestricted version gained 675 and the selective
+version gained 6,512.
+
 ## Can we continue an arbitrary prompt?
 
-The [2026 prose study](prose/files.md) uses 3.39 billion training tokens.
+The [2026 prose study](prose/README.md) uses 3.39 billion training tokens.
 **These results are from development.** Each row below asks a different
 question. The [combined writer](prose/combined/plan.md) can use earlier
 paragraphs, the current opening and changes seen between aligned rows. The
@@ -105,7 +115,10 @@ older paragraph and the new opening through the first visible difference. The
 writer inferred where to resume the old text. It recovered 1,623 of 16,200
 continuations through 36 positions, compared with 671 for the baseline. Using
 that inference just once gave 1,617. Much of the benefit came from finding the
-right place to rejoin the source.
+right place to rejoin the source. Even after excluding six-position targets
+found in the inputs, training prose or either training lead collection, the
+writer recovered 3,582 of 63,833 eligible targets. An additional check for
+previously seen letter strings left 637 of 45,217.
 
 ## Open questions
 

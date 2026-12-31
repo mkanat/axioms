@@ -93,10 +93,11 @@ In development we added the [joint](joint.md) and [template](templates.md)
 comparisons after inspecting the errors. Both use the same original output. The
 commands above repeat them for the designated splits.
 
-[Reading](reading.py) regenerates two question files in `$w/test.blind`. The
-[first](votes.a.txt) and [second](votes.b.txt) responses are fixed inputs to
-`score`. A new reader should see only the [rubric](rubric.md) and one question
-file, each card in full. The two orders and orientations differ.
+[Reading](reading.py) regenerates two question files in `$w/test.blind`. The two
+response files `votes.a.txt` and `votes.b.txt` are inputs to `score`. The
+[reading stage](CHECKPOINT.md) is pending. A new reader should see only the
+[rubric](rubric.md) and one question file, each card in full. The two orders and
+orientations differ.
 
 ## Comparing results
 

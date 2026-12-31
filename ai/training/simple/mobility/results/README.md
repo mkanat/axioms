@@ -24,13 +24,14 @@ file pools their outcomes.
   `reversed` exchanges the sides of the frame, and `opposite` exchanges sides
   and erases the corresponding frames. `covered` requires at least one available
   frame for every term. See the [common control](../shared.md).
-- [Words](words.tsv) counts every eligible link, including those with neither
-  headword available. Synonyms count in either direction. `direct` and `inverse`
-  show the two synonym directions and can overlap. `any_main` counts at least
-  one of the named relationships. `any_link` also accepts any other reported
-  relation. [Switched](switched.tsv) counts **two** links per question on each
-  side. More recorded links of a given kind wins the assignment. These files use
-  the [independent lexical check](../words.md).
+- The pending lexical tables have these fields. `words.tsv` counts every
+  eligible link, including those with neither headword available. Synonyms count
+  in either direction. `direct` and `inverse` show the two synonym directions
+  and can overlap. `any_main` counts at least one of the named relationships.
+  `any_link` also accepts any other reported relation. `switched.tsv` counts
+  **two** links per question on each side. More recorded links of a given kind
+  wins the assignment. These files use the
+  [independent lexical check](../words.md).
 
 ## Position questions
 

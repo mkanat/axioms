@@ -94,21 +94,22 @@ both inverse orders were tried.
 
 ## Reading votes
 
-The [assignment map](readings/mapping.tsv) retains each method once per case.
-`uid` identifies an anonymous wording, shared if multiple methods made the same
-proposal. `-` records no proposal. The [judgments](readings/votes.tsv) give each
-presented wording three rows. See the [rubric](readers.md).
+The reading stage is pending. Its assignment map `readings/mapping.tsv` retains
+each method once per case. `uid` identifies an anonymous wording, shared if
+multiple methods made the same proposal. `-` records no proposal. The judgments
+in `readings/votes.tsv` give each presented wording three rows. See the
+[rubric](readers.md).
 
 ```sh
 python3 -m ai.training.simple.shapes.readback score
 ```
 
-This recounts the archived votes without opening the corpus. In the resulting
-`scores.tsv`, `both` requires the same reader to have judged a proposal natural
-and preserving the claims. `strict` counts a positive judgment only if that
-reader also marked no assumption. Both columns count a majority of these
-combined judgments. The `strict1`, `strict2` and `strict3` columns keep the
-three independent assignments visible. `unanimous` counts three positive strict
-judgments. `any_strict` counts at least one. In `contrasts.tsv`, `won` and
-`lost` refer to the first method listed. `same` counts identical proposals,
-excluding abstentions.
+Once the packets are complete, this recounts the archived votes without opening
+the corpus. In the resulting `scores.tsv`, `both` requires the same reader to
+have judged a proposal natural and preserving the claims. `strict` counts a
+positive judgment only if that reader also marked no assumption. Both columns
+count a majority of these combined judgments. The `strict1`, `strict2` and
+`strict3` columns keep the three independent assignments visible. `unanimous`
+counts three positive strict judgments. `any_strict` counts at least one. In
+`contrasts.tsv`, `won` and `lost` refer to the first method listed. `same`
+counts identical proposals, excluding abstentions.
