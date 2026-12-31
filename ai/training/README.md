@@ -2,8 +2,8 @@
 
 [All-to-all relationships and recursive matrices](allpairs/README.md) ·
 [Full guide and experiment index](guide.md) ·
-[English corpora](corpus/README.md) · [The paper](../symbols.md) ·
-[Open questions](#open-questions) ·
+[English corpora](corpus/README.md) · [Voynich manuscript](voynich/README.md) ·
+[The paper](../symbols.md) · [Open questions](#open-questions) ·
 [What was saved and what remains](checkpoint.md) ·
 [Try a prompt](prose/live/README.md)
 
