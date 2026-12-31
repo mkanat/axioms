@@ -207,3 +207,234 @@ python3 -m ai.training.voynich.construct.show --prefix dchedar oteey lchey ykeee
 
 [Experimental design](plan.md) · [Run and audit everything](reproduce.md) ·
 [Earlier pilot](../grammar.md) · [Experiment tracker](../../README.md)
+
+## Related Works
+
+_This section was written by Claude Opus 5.6, based on its own search of the
+literature. "We did not find" means just that. It isn't proof that nobody has
+done it before. Several of the 2026 works are preprints that have not been peer
+reviewed._
+
+### The Shapes of Voynich Words
+
+Our counts for `q` and `n` confirm things that were already well known.
+[D'Imperio](https://archive.org/details/DTIC_ADA070618) (1978, Section 4.4.1)
+says that the symbol we call `q` is almost always followed by `o`, and rarely
+seen except at the beginning of words.
+[Stolfi](http://www.voynich.nu/hist/stolfi/prefix-midfix-suffix.html) wrote in
+1997 that "as we all know" `q` nearly always begins a word and `n` nearly always
+ends one.
+
+There are many earlier grammars of Voynich words.
+
+- [Stolfi's grammar](http://www.voynich.nu/hist/stolfi/grammar.html) (2000)
+  covers over 96.5% of the words in the text. Stolfi points out the weakness of
+  letting parts combine freely. `daiin`, `qokeedy` and `qokaiin` are all common,
+  while `deedy` hardly exists. Our exchange has the same weakness.
+- [Zattera](https://ceur-ws.org/Vol-3313/paper10.pdf) (2022, Table 2) compares
+  several grammars by how many of the spellings they generate are real. The best
+  balanced one generates 3,110 spellings, of which 1,113 occur. Those were
+  counted in the same text used to design the grammar. Our 537 of 5,000 counts
+  only new spellings found on withheld folios, so the two rates can't be
+  compared directly.
+- [Timm](https://arxiv.org/abs/1407.6639) (2014) predicts that particular
+  spellings should exist because similar ones do.
+- [Kummervold](https://arxiv.org/abs/2612.17262) (2026) tests a word grammar on
+  unseen pages. It accepts 98.3% of the recurring vocabulary there. This
+  measures which words are allowed, and does not propose new ones.
+
+### Which Word Follows Which
+
+The relationship between the end of one word and the beginning of the next is
+also an earlier discovery. [Currier](http://www.voynich.nu/extra/curr_main.html)
+reported in 1976 that, in one section of the manuscript, words ending in `y` are
+followed about four times as often by words beginning with `qo`. Currier also
+found a symbol that comes at the end of a line 85% of the time, and called the
+line "a functional entity".
+
+[Smith and Ponzi](https://doi.org/10.1080/01611194.2019.1596998) (2019) compared
+every such pair of signs to what we would expect if the words were in random
+order.
+[Feaster](https://griffonagedotcom.wordpress.com/2020/08/24/ruminations-on-the-voynich-manuscript/)
+(2020) did so for longer combinations. Their results go in the same direction as
+ours. The numbers differ in part because we rearrange words only within their
+own lines, and each of us treats uncertain spaces and short words differently.
+
+| Contact        | Source          | Observed | Expected | Ratio |
+| -------------- | --------------- | -------: | -------: | ----: |
+| `y` then `q`   | Smith and Ponzi |    3,479 |    1,964 |  177% |
+| `dy` then `qo` | Feaster         |    1,882 |          |  214% |
+| `dy` then `qo` | Ours            |    1,926 |    1,101 |  175% |
+| `n` then `q`   | Smith and Ponzi |      387 |      796 |   49% |
+| `in` then `qo` | Ours            |      375 |      688 |   55% |
+
+[Reddy and Knight](https://aclanthology.org/W11-1511/) (2011) tested both of our
+main observations about word order on withheld text. The end of one word helps
+to predict the beginning of the next. The whole word hardly helps at all.
+Knowing the previous word raised their next-word accuracy from 2.30% to 2.50% in
+the part of the manuscript known as Voynich B. For English it went from 4.72% to
+11.9%.
+
+[Rozanova and Temerev](https://arxiv.org/abs/2608.17096) (2026) is the closest
+work to ours that we found. They use the same transcription and compare it to
+other texts cut to the same number of words and the same line lengths. They find
+that the signs on either side of a space carry more information in Voynich than
+in any of their prose controls, while whole words carry less. Looking at two
+signs on each side added only about a fifth to what one sign told them. We also
+get most of our evidence from the nearest sign. One sign on each side picks the
+right order of two known words 57.8% of the time, and two signs 60.5%.
+[Both comparisons](results/orient.tsv)
+
+### What the Spaces Mean
+
+Others have already shown that the signs predict the spaces.
+
+- [Feaster](https://griffonagedotcom.wordpress.com/2020/08/24/ruminations-on-the-voynich-manuscript/)
+  gives rules based on the neighboring signs that restore the spaces with
+  slightly over 95% accuracy. Each gap is scored separately, on the text from
+  which the rules came.
+- Rozanova and Temerev predict spaces on withheld quires from just the two signs
+  around them. They also erase every space and find recurring units in what is
+  left. Those units cross 2.5% of the certain spaces and 20.3% of the uncertain
+  ones. We found the same kind of difference between
+  [certain and uncertain spaces](uncertainty.md).
+- [Zhang and Sheng](https://arxiv.org/abs/2610.34499) (2026) show that the
+  uncertain spaces fall where the surrounding signs leave the choice open.
+- An unreviewed [web project](https://voynich.rfox.eu/site/d/docs/FACTS.html)
+  (2026, entry I372) restores spaces from two signs on each side, learning from
+  half of the pages at a time. It recovers 74.4% of whole words. That is more
+  than our 55%, though we require each word to come from a list of known or
+  proposed spellings.
+
+None of these reports how many complete lines come out right. We did not find an
+earlier attempt to recover the complete division of a Voynich line, or a count
+of how many divisions are possible.
+
+### Constructing New Spellings
+
+**Our exchange rule is not new.** Draw a line from each left part to every right
+part it has been seen with. Our score for a new spelling is then the number of
+three-step paths between its two halves.
+[Kunegis](https://arxiv.org/abs/1412.6073) (2015, Section 6.2) uses exactly this
+count to predict missing links in networks. The idea that parts sharing one
+context may share others goes back to
+[Harris](https://doi.org/10.1080/00437956.1954.11659520) (1954). Harris also
+proposed testing it on data that had been set aside.
+[Clark and Eyraud](https://jmlr.org/papers/v8/clark07a.html) (2007) describe the
+languages in which a single shared context would be proof.
+
+Others have used similar exchanges to predict new words and phrases.
+
+- [Fam and Lepage](https://ceur-ws.org/Vol-1815/paper5.pdf) (2016) fill in the
+  gaps in tables of related words from the Gospel of Matthew, and look for the
+  results among the new words of Luke. They do this in 12 languages.
+- [Gosme and Lepage](https://aclanthology.org/2011.jeptalnrecital-long.25/)
+  (2011) show that most unseen sequences of three words can be rebuilt from
+  three sequences that were seen.
+- [Rasooli and coauthors](https://aclanthology.org/P14-1127/) (2014) recombine
+  parts of words, rank the results using groups of three letters, and check them
+  against withheld text in seven languages. This is the most similar complete
+  procedure.
+
+### Requiring a Witness for Every Position
+
+Riseman and Hanson
+[corrected spelling with a similar matrix](https://doi.org/10.1109/t-c.1974.223971)
+in 1974. For each pair of positions in a word, they recorded only whether each
+pair of letters had ever occurred there. They used absolute positions in words
+of a fixed length, where we use the distance between two signs.
+[Kukich](https://doi.org/10.1145/146370.146380) (1992) describes how the missing
+pairs show where an error is, and how the remaining positions suggest the
+correction. That is essentially our [substitution test](uncertainty.md).
+
+Their results were much better than ours. With three positions at a time, they
+detected 98.6% of errors in six-letter words and corrected 62.4%. We recovered
+almost none. They had a dictionary of complete words, while we worked on whole
+lines without spaces. So our failure tells us about this text and this setup. It
+does not show that the method can't correct errors.
+
+[Montanari](https://doi.org/10.1016/0020-0255(74)90008-5) (1974) explains why
+the matrix allows so many lines that nobody wrote. Checking a set of rows two
+positions at a time will always allow at least the original rows, and usually
+others.
+[Guthrie and coauthors](http://www.lrec-conf.org/proceedings/lrec2006/pdf/357_pdf.pdf)
+(2006) show that the opposite problem, real text that has no witness, persists
+in collections thousands of times larger than ours.
+
+### Dividing and Ordering
+
+Comparing two choices by their weakest link, then by the next weakest, is known
+in operations research as a _lexicographic bottleneck_ problem.
+[Della Croce, Paschos and Tsoukiàs](https://doi.org/10.1016/S0167-6377(99)00013-9)
+(1999) apply it to finding paths. We did not find it used to divide text into
+words or to put words in order.
+
+[Fourtassi and coauthors](https://aclanthology.org/W13-2601/) (2013) measure how
+many ways a known vocabulary can divide a sentence once the spaces are gone.
+They find English less ambiguous than Japanese, much as we found it less
+ambiguous than Voynich. [Goodman](https://aclanthology.org/P96-1024/) (1996)
+showed, for parsing, that the method which gets the most complete sentences
+right is not the one which gets the most individual parts right. We saw the same
+when we excluded one-sign words.
+
+Recovering a sentence from an unordered bag of its words was a test used by
+[Brown and coauthors](https://aclanthology.org/J90-2002/) (1990). They recovered
+24 of 38 short English sentences exactly, using a language model built from
+other text.
+
+[Hauer and Kondrak](https://aclanthology.org/Q16-1006/) (2016) solve anagrams in
+the Voynich manuscript, but for a different purpose. They look for words of a
+known language. We only try to recover the EVA spelling.
+[Alhashemy](https://doi.org/10.5281/zenodo.24640454) (2026) comes closer, by
+testing whether pairs of neighboring signs prefer a withheld word to random
+rearrangements of it. They usually do.
+
+### Other Undeciphered Writing
+
+The Indus script has been studied in the most similar way.
+[Rao and coauthors](https://doi.org/10.1073/pnas.0906237106) (2009) learned
+which signs follow which, and generated new inscriptions.
+[Yadav and coauthors](https://doi.org/10.1371/journal.pone.0009506) (2010)
+withheld a fifth of the texts at a time and restored signs that had been
+removed. Their 74% means that the right sign was in a list of likely candidates,
+so it should not be compared to our counts of sole correct answers. They note
+that some generated texts occur in the collection, without saying how many.
+
+An
+[earlier study](https://www.harappa.com/sites/default/files/pdf/indus-texts.pdf)
+by some of the same authors (2008) divided the longer Indus texts into smaller
+units. They left out signs that appear alone, because those might split up
+larger units. We ran into the same problem with one-sign words.
+
+Critics of that work give a good reason to be careful with ours.
+[Farmer, Sproat and Witzel](https://www.safarmer.com/fsw2.pdf) (2004) point out
+that regular sign positions appear in nearly all systems of symbols, including
+those that don't record speech.
+
+### Is There Meaning in the Manuscript?
+
+This is still disputed.
+[Montemurro and Zanette](https://doi.org/10.1371/journal.pone.0066344) (2013)
+find that words are distributed through the manuscript as they are in real
+languages. [Gaskell and Bowern](https://ceur-ws.org/Vol-3313/paper4.pdf) (2022)
+asked people to write gibberish, and found that the manuscript resembles it more
+than it resembles meaningful text.
+[Timm and Schinner](https://doi.org/10.1080/01611194.2019.1596999) (2020)
+propose that the writer kept copying and changing earlier words. Our results are
+compatible with either side.
+
+### What Appears to Be New
+
+We did not find these in any earlier work:
+
+- Proposing a ranked list of new Voynich spellings, and counting how many appear
+  on withheld folios. The same goes for pairs, triples and lines.
+- Recovering the complete division of Voynich lines from which every space has
+  been erased, along with exact counts of the possible divisions.
+- Recovering the full order of a Voynich line, or the spelling of an unseen
+  word, from an unordered bag.
+- Applying the same position matrix to signs and to whole words on the same
+  lines of the manuscript.
+
+The parts of the method are mostly known. What we have added is putting them
+together and testing them on text that was held back.
