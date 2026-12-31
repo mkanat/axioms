@@ -1,0 +1,8 @@
+split	kind	pairs	ids	reused_ids	bodies	reused_bodies	no_valid	one_valid	several_valid	exchanges	this_is	largest
+train	unique	2340	4657	4657	4657	4657	1	2339	0	429	0	369
+train	ambiguous	134	268	0	268	0	0	134	0	6	124	124
+train	other	10	20	0	20	0	0	10	0	5	0	6
+dev	unique	59	118	0	118	0	0	59	0	26	0	21
+dev	ambiguous	1	2	0	2	0	0	1	0	1	1	1
+test	unique	35	70	0	70	0	0	35	0	25	0	5
+test	ambiguous	1	2	0	2	0	0	1	0	1	1	1

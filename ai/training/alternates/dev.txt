@@ -1,0 +1,845 @@
+[references]
+dev 71603 distinct page IDs 25399 repeated rows
+dev 574453 mentions 500786 resolved 122073 spellings
+[discovery]
+unanimous 79210 36592
+opportunity 0 406281 7270 4642 1641 974
+opportunity 1 394778 1237 964 118 68
+window level rule minimum ties issued verified same targets verified2 same2 targets2
+near 0 adjacent 1 201092 62480 3192 11 8 959 3 2
+near 0 aligned 1 270387 123572 8317 103 66 2808 38 22
+near 0 aligned 2 73068 119057 8160 103 66 2761 38 22
+near 0 aligned 7 99 2324 101 10 5 31 0 0
+near 0 loose 1 261210 137100 7446 99 67 2360 38 25
+near 0 loose 2 165590 135828 7418 99 67 2353 38 25
+near 0 loose 7 264 4427 180 18 10 61 4 2
+near 0 mirror 1 321874 45123 1790 7 6 436 2 2
+near 0 narrow 1 289422 75475 4437 64 36 1393 25 13
+near 0 one_side 1 325094 43997 2442 59 32 824 18 10
+near 0 order 1 262119 135413 7829 108 68 2506 41 24
+near 0 straddle 1 291235 96047 6096 60 37 2083 22 14
+near 0 wider 1 254944 142137 10009 108 67 3477 38 23
+near 1 adjacent 1 187831 61363 3179 1 1 969 0 0
+near 1 aligned 1 267748 114115 7806 2 2 2652 0 0
+near 1 aligned 2 63798 109101 7629 2 2 2600 0 0
+near 1 aligned 7 63 1681 61 0 0 18 0 0
+near 1 loose 1 256407 130273 7132 2 1 2244 0 0
+near 1 loose 2 155625 128936 7100 2 1 2239 0 0
+near 1 loose 7 187 3338 115 0 0 38 0 0
+near 1 mirror 1 307031 45902 1852 0 0 435 0 0
+near 1 narrow 1 276127 72701 4319 2 2 1347 0 0
+near 1 one_side 1 315500 40364 2249 3 2 735 0 0
+near 1 order 1 257456 128394 7465 2 1 2424 0 0
+near 1 straddle 1 286099 88695 5697 0 0 1956 0 0
+near 1 wider 1 251074 134249 9614 2 2 3375 0 0
+complete 0 adjacent 1 162496 61895 3145 9 6 899 3 3
+complete 0 aligned 1 280192 105988 7430 68 45 2505 16 11
+complete 0 aligned 2 50903 98563 7161 68 45 2431 16 11
+complete 0 aligned 7 28 1068 38 2 1 14 0 0
+complete 0 loose 1 269455 123590 6774 70 45 2122 22 13
+complete 0 loose 2 137428 121661 6724 70 45 2100 22 13
+complete 0 loose 7 135 2277 80 7 4 31 2 1
+complete 0 mirror 1 287364 57400 2198 8 5 501 4 2
+complete 0 narrow 1 259986 81558 4773 41 24 1490 15 8
+complete 0 one_side 1 304677 42431 2325 45 25 758 10 6
+complete 0 order 1 271603 120263 7192 73 51 2302 24 15
+complete 0 straddle 1 295082 82398 5391 39 24 1818 11 8
+complete 0 wider 1 264674 126333 9065 73 47 3164 19 13
+complete 1 adjacent 1 150024 60999 3148 0 0 908 0 0
+complete 1 aligned 1 275961 97968 7005 1 1 2347 0 0
+complete 1 aligned 2 43975 89759 6703 1 1 2270 0 0
+complete 1 aligned 7 23 775 31 0 0 10 0 0
+complete 1 loose 1 263443 117994 6564 1 1 2033 0 0
+complete 1 loose 2 127379 115957 6511 1 1 2013 0 0
+complete 1 loose 7 98 1748 59 0 0 17 0 0
+complete 1 mirror 1 271872 58406 2264 0 0 505 0 0
+complete 1 narrow 1 244209 80448 4785 2 1 1458 0 0
+complete 1 one_side 1 293108 40473 2212 4 3 714 0 0
+complete 1 order 1 266342 113853 6928 1 1 2195 0 0
+complete 1 straddle 1 287790 76817 5140 0 0 1701 0 0
+complete 1 wider 1 259874 119369 8766 6 4 3078 2 1
+far 0 adjacent 1 221482 82810 3579 5 3 782 4 2
+far 0 aligned 1 338474 55086 2971 16 9 796 8 4
+far 0 aligned 2 10533 51466 2881 16 9 778 8 4
+far 0 aligned 7 3 78 12 2 1 6 2 1
+far 0 loose 1 282383 114659 5798 17 11 1497 11 6
+far 0 loose 2 88448 113947 5781 17 11 1495 11 6
+far 0 loose 7 8 169 19 2 1 10 2 1
+far 0 mirror 1 372336 15064 525 0 0 102 0 0
+far 0 narrow 1 294777 65318 2801 12 6 657 6 3
+far 0 one_side 1 369421 13768 609 5 3 171 3 2
+far 0 order 1 304527 92039 4955 22 13 1352 12 6
+far 0 straddle 1 339763 47365 2393 13 7 644 8 4
+far 0 wider 1 307251 88526 4666 20 11 1206 8 4
+far 1 adjacent 1 204128 84582 3660 0 0 825 0 0
+far 1 aligned 1 330910 50856 2706 0 0 735 0 0
+far 1 aligned 2 8979 46877 2598 0 0 712 0 0
+far 1 aligned 7 0 44 6 0 0 2 0 0
+far 1 loose 1 275848 109631 5561 0 0 1427 0 0
+far 1 loose 2 78993 108885 5540 0 0 1425 0 0
+far 1 loose 7 3 118 10 0 0 6 0 0
+far 1 mirror 1 359155 15942 556 0 0 105 0 0
+far 1 narrow 1 275863 68684 3006 0 0 697 0 0
+far 1 one_side 1 356470 14449 599 0 0 174 0 0
+far 1 order 1 298929 86051 4620 0 0 1259 0 0
+far 1 straddle 1 329291 45449 2240 0 0 599 0 0
+far 1 wider 1 301521 82622 4347 0 0 1124 0 0
+[review]
+level method group ties issued verified same targets verified2 same2 targets2
+0 aligned all 0 123572 8317 103 66 2808 38 22
+0 aligned different_pages 0 45745 2219 2 1 581 0 0
+0 aligned different_paragraphs 0 84302 4730 4 2 1348 0 0
+0 aligned independent 0 7810 7810 94 59 2431 33 18
+0 aligned isolated 0 63460 3262 6 3 881 2 1
+0 aligned multi 0 62871 5356 9 6 2034 2 2
+0 aligned mutual 0 56472 4026 74 37 1366 32 16
+0 aligned no_letter_pairs 0 70140 4581 9 7 1422 3 3
+0 aligned no_letters 0 4810 206 0 0 59 0 0
+0 aligned shared_origin 0 92055 5652 34 22 1761 12 7
+0 aligned single 0 60701 2961 94 60 774 36 20
+0 aligned single_pair 0 4515 157 0 0 47 0 0
+0 aligned survives 0 27002 2508 69 44 1000 26 15
+0 loose all 0 137100 7446 99 67 2360 38 25
+0 loose different_pages 0 51661 1829 2 1 419 0 0
+0 loose different_paragraphs 0 92123 3906 4 2 1023 0 0
+0 loose independent 0 6979 6979 89 60 2019 31 20
+0 loose isolated 0 69796 2670 6 3 662 2 1
+0 loose multi 0 76649 4633 7 6 1640 2 2
+0 loose mutual 0 48908 2842 64 32 982 26 13
+0 loose no_letter_pairs 0 80839 4285 9 7 1268 3 3
+0 loose no_letters 0 5653 191 0 0 48 0 0
+0 loose single 0 60451 2813 92 61 720 36 23
+1 aligned all 0 114115 7806 2 2 2652 0 0
+1 aligned different_pages 0 44765 2187 0 0 582 0 0
+1 aligned different_paragraphs 0 81614 4626 0 0 1340 0 0
+1 aligned independent 0 7352 7352 2 2 2311 0 0
+1 aligned isolated 0 61794 3215 0 0 886 0 0
+1 aligned multi 0 59929 5182 0 0 1992 0 0
+1 aligned mutual 0 52308 3772 0 0 1300 0 0
+1 aligned no_letter_pairs 0 72168 4743 1 1 1506 0 0
+1 aligned no_letters 0 3538 161 0 0 48 0 0
+1 aligned shared_origin 0 87771 5436 1 1 1727 0 0
+1 aligned single 0 54186 2624 2 2 660 0 0
+1 aligned single_pair 0 5014 177 0 0 52 0 0
+1 aligned survives 0 21330 2193 1 1 873 0 0
+1 loose all 0 130273 7132 2 1 2244 0 0
+1 loose different_pages 0 51905 1863 0 0 430 0 0
+1 loose different_paragraphs 0 91342 3932 0 0 1036 0 0
+1 loose independent 0 6719 6719 2 1 1944 0 0
+1 loose isolated 0 69712 2731 0 0 676 0 0
+1 loose multi 0 75528 4634 0 0 1651 0 0
+1 loose mutual 0 45338 2628 2 1 916 0 0
+1 loose no_letter_pairs 0 83712 4467 2 1 1350 0 0
+1 loose no_letters 0 4002 146 0 0 36 0 0
+1 loose single 0 54745 2498 2 1 593 0 0
+[contrast]
+dev 34268 choices 4442 with two origins 57595 pairs
+[shared]
+[judge]
+origins group method total wins ties losses targets raw balanced
+one all adjacent 19446 417 19010 19 1805 51.0233 50.8916
+one all aligned 19446 2722 16611 113 1805 56.7083 56.1598
+one all complete 19446 1862 17474 110 1805 54.5048 54.6111
+one all complete_loose 19446 3152 16079 215 1805 57.5517 57.0723
+one all far 19446 478 18910 58 1805 51.0799 50.7907
+one all far_loose 19446 970 18266 210 1805 51.9541 51.4908
+one all length 19446 11025 3144 5277 1805 64.7794 66.4401
+one all letter_pairs 19446 15066 3474 906 1805 86.4085 87.7748
+one all letters 19446 15276 2018 2152 1805 83.7447 84.6034
+one all loose 19446 3917 15293 236 1805 59.4647 58.8331
+one all mirror 19446 318 19084 44 1805 50.7045 50.5821
+one all narrow 19446 1351 18067 28 1805 53.4017 53.1671
+one all one_side 19446 1634 17747 65 1805 54.0342 53.8348
+one all order 19446 3469 15782 195 1805 58.4182 57.8478
+one all pages 19446 13393 7 6046 1805 68.8908 61.215
+one all paragraph 19446 17523 545 1378 1805 91.5124 91.4607
+one all straddle 19446 1561 17806 79 1805 53.8106 53.4629
+one all together 19446 17528 149 1769 1805 90.5199 90.0671
+one all tokens 19446 13144 3 6299 1805 67.6 59.8544
+one all wider 19446 3475 15790 181 1805 58.4696 57.6715
+one different_pages adjacent 34 1 33 0 8 51.4706 50.5682
+one different_pages aligned 34 1 33 0 8 51.4706 50.5682
+one different_pages complete 34 0 34 0 8 50.0 50.0
+one different_pages complete_loose 34 5 29 0 8 57.3529 56.25
+one different_pages far 34 0 34 0 8 50.0 50.0
+one different_pages far_loose 34 1 33 0 8 51.4706 56.25
+one different_pages length 34 12 8 14 8 47.0588 56.9223
+one different_pages letter_pairs 34 17 15 2 8 72.0588 77.4337
+one different_pages letters 34 15 8 11 8 55.8824 70.2652
+one different_pages loose 34 1 33 0 8 51.4706 50.5682
+one different_pages mirror 34 0 34 0 8 50.0 50.0
+one different_pages narrow 34 0 34 0 8 50.0 50.0
+one different_pages one_side 34 0 34 0 8 50.0 50.0
+one different_pages order 34 1 33 0 8 51.4706 50.5682
+one different_pages pages 34 10 0 24 8 29.4118 19.2424
+one different_pages paragraph 34 0 34 0 8 50.0 50.0
+one different_pages straddle 34 1 33 0 8 51.4706 50.5682
+one different_pages together 34 0 34 0 8 50.0 50.0
+one different_pages tokens 34 11 0 23 8 32.3529 22.3674
+one different_pages wider 34 1 33 0 8 51.4706 50.5682
+one different_paragraphs adjacent 212 1 211 0 47 50.2358 50.0226
+one different_paragraphs aligned 212 5 207 0 47 51.1792 51.0865
+one different_paragraphs complete 212 0 212 0 47 50.0 50.0
+one different_paragraphs complete_loose 212 17 195 0 47 54.0094 53.1915
+one different_paragraphs far 212 0 212 0 47 50.0 50.0
+one different_paragraphs far_loose 212 1 211 0 47 50.2358 51.0638
+one different_paragraphs length 212 105 37 70 47 58.2547 60.2718
+one different_paragraphs letter_pairs 212 69 99 44 47 55.8962 54.4732
+one different_paragraphs letters 212 95 36 81 47 53.3019 55.8289
+one different_paragraphs loose 212 12 199 1 47 52.5943 53.1915
+one different_paragraphs mirror 212 0 212 0 47 50.0 50.0
+one different_paragraphs narrow 212 0 212 0 47 50.0 50.0
+one different_paragraphs one_side 212 4 208 0 47 50.9434 51.0638
+one different_paragraphs order 212 12 199 1 47 52.5943 53.1915
+one different_paragraphs pages 212 90 0 122 47 42.4528 40.9838
+one different_paragraphs paragraph 212 0 212 0 47 50.0 50.0
+one different_paragraphs straddle 212 1 211 0 47 50.2358 50.0226
+one different_paragraphs together 212 111 41 60 47 62.0283 73.5289
+one different_paragraphs tokens 212 84 0 128 47 39.6226 38.3758
+one different_paragraphs wider 212 5 207 0 47 51.1792 51.0865
+one matched adjacent 387 2 385 0 144 50.2584 50.5208
+one matched aligned 387 35 348 4 144 54.0052 53.8376
+one matched complete 387 23 362 2 144 52.7132 52.4595
+one matched complete_loose 387 34 351 2 144 54.1344 53.3275
+one matched far 387 4 382 1 144 50.3876 50.2344
+one matched far_loose 387 7 374 6 144 50.1292 49.9361
+one matched length 387 173 95 119 144 56.9767 54.5019
+one matched letter_pairs 387 97 233 57 144 55.168 55.8999
+one matched letters 387 157 90 140 144 52.1964 57.7463
+one matched loose 387 45 338 4 144 55.2972 54.6098
+one matched mirror 387 3 384 0 144 50.3876 50.3906
+one matched narrow 387 19 366 2 144 52.1964 52.1933
+one matched one_side 387 27 357 3 144 53.1008 52.3214
+one matched order 387 43 340 4 144 55.0388 54.2688
+one matched pages 387 210 0 177 144 54.2636 56.2995
+one matched paragraph 387 285 40 62 144 78.8114 86.7459
+one matched straddle 387 12 374 1 144 51.4212 52.0718
+one matched together 387 301 10 76 144 79.0698 88.3903
+one matched tokens 387 198 0 189 144 51.1628 52.7865
+one matched wider 387 39 344 4 144 54.522 54.8677
+one no_letter_pairs adjacent 1980 3 1976 1 245 50.0505 50.1346
+one no_letter_pairs aligned 1980 156 1812 12 245 53.6364 52.9517
+one no_letter_pairs complete 1980 95 1871 14 245 52.0455 51.6917
+one no_letter_pairs complete_loose 1980 189 1756 35 245 53.8889 52.4177
+one no_letter_pairs far 1980 31 1936 13 245 50.4545 50.0957
+one no_letter_pairs far_loose 1980 66 1885 29 245 50.9343 50.412
+one no_letter_pairs length 1980 902 339 739 245 54.1162 56.2353
+one no_letter_pairs letter_pairs 1980 0 1980 0 245 50.0 50.0
+one no_letter_pairs letters 1980 650 515 815 245 45.8333 52.1269
+one no_letter_pairs loose 1980 267 1677 36 245 55.8333 53.8885
+one no_letter_pairs mirror 1980 33 1940 7 245 50.6566 50.4729
+one no_letter_pairs narrow 1980 103 1872 5 245 52.4747 51.9789
+one no_letter_pairs one_side 1980 114 1862 4 245 52.7778 51.583
+one no_letter_pairs order 1980 232 1717 31 245 55.0758 53.5128
+one no_letter_pairs pages 1980 1334 2 644 245 67.4242 64.0513
+one no_letter_pairs paragraph 1980 1544 99 337 245 80.4798 84.7936
+one no_letter_pairs straddle 1980 61 1909 10 245 51.2879 51.5685
+one no_letter_pairs together 1980 1559 25 396 245 79.3687 83.5956
+one no_letter_pairs tokens 1980 1314 1 665 245 66.3889 62.0612
+one no_letter_pairs wider 1980 217 1745 18 245 55.0253 53.6261
+one no_letters adjacent 32 0 32 0 13 50.0 50.0
+one no_letters aligned 32 3 28 1 13 53.125 50.3663
+one no_letters complete 32 0 31 1 13 48.4375 48.7179
+one no_letters complete_loose 32 0 29 3 13 45.3125 47.4359
+one no_letters far 32 0 32 0 13 50.0 50.0
+one no_letters far_loose 32 0 32 0 13 50.0 50.0
+one no_letters length 32 8 14 10 13 46.875 37.8205
+one no_letters letter_pairs 32 0 32 0 13 50.0 50.0
+one no_letters letters 32 0 32 0 13 50.0 50.0
+one no_letters loose 32 3 26 3 13 50.0 49.0842
+one no_letters mirror 32 0 31 1 13 48.4375 48.7179
+one no_letters narrow 32 3 28 1 13 53.125 50.3663
+one no_letters one_side 32 3 29 0 13 54.6875 51.6484
+one no_letters order 32 3 26 3 13 50.0 49.0842
+one no_letters pages 32 18 0 14 13 56.25 72.5275
+one no_letters paragraph 32 24 1 7 13 76.5625 82.8755
+one no_letters straddle 32 2 29 1 13 51.5625 49.8168
+one no_letters together 32 23 0 9 13 71.875 80.9524
+one no_letters tokens 32 17 0 15 13 53.125 68.6813
+one no_letters wider 32 3 28 1 13 53.125 50.3663
+one repeated adjacent 311 0 311 0 31 50.0 50.0
+one repeated aligned 311 37 274 0 31 55.9486 55.4531
+one repeated complete 311 17 294 0 31 52.7331 53.2258
+one repeated complete_loose 311 48 262 1 31 57.5563 53.7097
+one repeated far 311 0 309 2 31 49.6785 49.845
+one repeated far_loose 311 10 297 4 31 50.9646 51.84
+one repeated length 311 165 51 95 31 61.254 64.6573
+one repeated letter_pairs 311 87 185 39 31 57.717 53.0293
+one repeated letters 311 83 62 166 31 36.6559 45.8303
+one repeated loose 311 66 243 2 31 60.2894 55.6112
+one repeated mirror 311 0 311 0 31 50.0 50.0
+one repeated narrow 311 21 290 0 31 53.3762 53.2258
+one repeated one_side 311 29 282 0 31 54.6624 53.8402
+one repeated order 311 67 244 0 31 60.7717 55.9658
+one repeated pages 311 228 1 82 31 73.4727 62.8992
+one repeated paragraph 311 285 3 23 31 92.1222 92.7521
+one repeated straddle 311 14 297 0 31 52.2508 53.2258
+one repeated together 311 282 2 27 31 90.9968 83.8256
+one repeated tokens 311 223 0 88 31 71.7042 56.3721
+one repeated wider 311 76 235 0 31 62.2186 59.3932
+one strict adjacent 3758 31 3723 4 350 50.3592 50.2381
+one strict aligned 3758 457 3281 20 350 55.8143 53.0069
+one strict complete 3758 213 3525 20 350 52.5679 51.7292
+one strict complete_loose 3758 352 3363 43 350 54.1112 52.7056
+one strict far 3758 41 3696 21 350 50.2661 50.0737
+one strict far_loose 3758 83 3629 46 350 50.4923 50.2585
+one strict length 3758 1881 602 1275 350 58.0628 59.4557
+one strict letter_pairs 3758 870 2260 628 350 53.2198 51.623
+one strict letters 3758 1462 851 1445 350 50.2262 53.2173
+one strict loose 3758 600 3105 53 350 57.2778 53.8788
+one strict mirror 3758 40 3709 9 350 50.4125 50.2537
+one strict narrow 3758 149 3604 5 350 51.9159 51.5071
+one strict one_side 3758 236 3515 7 350 53.0468 51.7612
+one strict order 3758 557 3158 43 350 56.8387 53.5965
+one strict pages 3758 2526 3 1229 350 67.2565 62.4372
+one strict paragraph 3758 2922 264 572 350 81.2666 84.5634
+one strict straddle 3758 276 3467 15 350 53.4726 51.5156
+one strict together 3758 2962 76 720 350 79.8297 83.36
+one strict tokens 3758 2476 1 1281 350 65.8994 60.0126
+one strict wider 3758 555 3176 27 350 57.025 53.8848
+two all adjacent 2096 97 1994 5 1085 52.1947 52.3157
+two all aligned 2096 528 1527 41 1085 61.6174 62.7707
+two all complete 2096 416 1638 42 1085 58.9218 59.8548
+two all complete_loose 2096 662 1366 68 1085 64.1698 64.4589
+two all far 2096 116 1956 24 1085 52.1947 52.2939
+two all far_loose 2096 210 1810 76 1085 53.1966 53.4132
+two all length 2096 880 858 358 1085 62.4523 65.1669
+two all letter_pairs 2096 1954 111 31 1085 95.8731 97.4935
+two all letters 2096 1936 91 69 1085 94.5372 96.8397
+two all loose 2096 759 1283 54 1085 66.8177 67.1171
+two all mirror 2096 79 2003 14 1085 51.5506 51.5009
+two all narrow 2096 246 1834 16 1085 55.4866 56.8443
+two all one_side 2096 381 1689 26 1085 58.4685 58.8362
+two all order 2096 636 1399 61 1085 63.7166 65.3231
+two all pages 2096 0 2096 0 1085 50.0 50.0
+two all paragraph 2096 1892 14 190 1085 90.6011 95.8312
+two all straddle 2096 263 1797 36 1085 55.4151 56.8532
+two all together 2096 1875 5 216 1085 89.5754 94.9987
+two all tokens 2096 0 2096 0 1085 50.0 50.0
+two all wider 2096 674 1363 59 1085 64.6708 65.7768
+two different_pages adjacent 1 0 1 0 1 50.0 50.0
+two different_pages aligned 1 0 1 0 1 50.0 50.0
+two different_pages complete 1 0 1 0 1 50.0 50.0
+two different_pages complete_loose 1 1 0 0 1 100.0 100.0
+two different_pages far 1 0 1 0 1 50.0 50.0
+two different_pages far_loose 1 0 1 0 1 50.0 50.0
+two different_pages length 1 1 0 0 1 100.0 100.0
+two different_pages letter_pairs 1 1 0 0 1 100.0 100.0
+two different_pages letters 1 1 0 0 1 100.0 100.0
+two different_pages loose 1 0 1 0 1 50.0 50.0
+two different_pages mirror 1 0 1 0 1 50.0 50.0
+two different_pages narrow 1 0 1 0 1 50.0 50.0
+two different_pages one_side 1 0 1 0 1 50.0 50.0
+two different_pages order 1 0 1 0 1 50.0 50.0
+two different_pages pages 1 0 1 0 1 50.0 50.0
+two different_pages paragraph 1 0 1 0 1 50.0 50.0
+two different_pages straddle 1 0 1 0 1 50.0 50.0
+two different_pages together 1 0 1 0 1 50.0 50.0
+two different_pages tokens 1 0 1 0 1 50.0 50.0
+two different_pages wider 1 0 1 0 1 50.0 50.0
+two different_paragraphs adjacent 4 0 4 0 1 50.0 50.0
+two different_paragraphs aligned 4 0 4 0 1 50.0 50.0
+two different_paragraphs complete 4 0 4 0 1 50.0 50.0
+two different_paragraphs complete_loose 4 4 0 0 1 100.0 100.0
+two different_paragraphs far 4 0 4 0 1 50.0 50.0
+two different_paragraphs far_loose 4 0 4 0 1 50.0 50.0
+two different_paragraphs length 4 3 1 0 1 87.5 87.5
+two different_paragraphs letter_pairs 4 2 2 0 1 75.0 75.0
+two different_paragraphs letters 4 3 1 0 1 87.5 87.5
+two different_paragraphs loose 4 0 4 0 1 50.0 50.0
+two different_paragraphs mirror 4 0 4 0 1 50.0 50.0
+two different_paragraphs narrow 4 0 4 0 1 50.0 50.0
+two different_paragraphs one_side 4 0 4 0 1 50.0 50.0
+two different_paragraphs order 4 0 4 0 1 50.0 50.0
+two different_paragraphs pages 4 0 4 0 1 50.0 50.0
+two different_paragraphs paragraph 4 0 4 0 1 50.0 50.0
+two different_paragraphs straddle 4 0 4 0 1 50.0 50.0
+two different_paragraphs together 4 1 1 2 1 37.5 37.5
+two different_paragraphs tokens 4 0 4 0 1 50.0 50.0
+two different_paragraphs wider 4 0 4 0 1 50.0 50.0
+two matched adjacent 32 0 32 0 10 50.0 50.0
+two matched aligned 32 3 29 0 10 54.6875 60.0
+two matched complete 32 2 30 0 10 53.125 55.0
+two matched complete_loose 32 3 29 0 10 54.6875 60.0
+two matched far 32 0 32 0 10 50.0 50.0
+two matched far_loose 32 0 32 0 10 50.0 50.0
+two matched length 32 12 9 11 10 51.5625 57.2768
+two matched letter_pairs 32 25 6 1 10 87.5 81.4286
+two matched letters 32 17 8 7 10 65.625 76.25
+two matched loose 32 4 28 0 10 56.25 65.0
+two matched mirror 32 1 31 0 10 51.5625 52.5
+two matched narrow 32 1 31 0 10 51.5625 55.0
+two matched one_side 32 3 29 0 10 54.6875 60.0
+two matched order 32 4 28 0 10 56.25 65.0
+two matched pages 32 0 32 0 10 50.0 50.0
+two matched paragraph 32 25 0 7 10 78.125 93.2143
+two matched straddle 32 0 32 0 10 50.0 50.0
+two matched together 32 25 1 6 10 79.6875 83.3482
+two matched tokens 32 0 32 0 10 50.0 50.0
+two matched wider 32 3 29 0 10 54.6875 60.0
+two no_letter_pairs adjacent 71 0 71 0 14 50.0 50.0
+two no_letter_pairs aligned 71 15 53 3 14 58.4507 54.8387
+two no_letter_pairs complete 71 14 54 3 14 57.7465 51.2673
+two no_letter_pairs complete_loose 71 31 37 3 14 69.7183 57.0469
+two no_letter_pairs far 71 1 66 4 14 47.8873 52.2727
+two no_letter_pairs far_loose 71 2 65 4 14 48.5915 55.8442
+two no_letter_pairs length 71 10 38 23 14 40.8451 54.2452
+two no_letter_pairs letter_pairs 71 0 71 0 14 50.0 50.0
+two no_letter_pairs letters 71 30 12 29 14 50.7042 58.651
+two no_letter_pairs loose 71 32 36 3 14 70.4225 60.6183
+two no_letter_pairs mirror 71 17 54 0 14 61.9718 51.9585
+two no_letter_pairs narrow 71 1 67 3 14 48.5915 53.2258
+two no_letter_pairs one_side 71 15 53 3 14 58.4507 54.8387
+two no_letter_pairs order 71 18 50 3 14 60.5634 59.0054
+two no_letter_pairs pages 71 0 71 0 14 50.0 50.0
+two no_letter_pairs paragraph 71 34 1 36 14 48.5915 82.0084
+two no_letter_pairs straddle 71 0 68 3 14 47.8873 49.6544
+two no_letter_pairs together 71 27 0 44 14 38.0282 74.8656
+two no_letter_pairs tokens 71 0 71 0 14 50.0 50.0
+two no_letter_pairs wider 71 15 51 5 14 57.0423 54.2435
+two repeated adjacent 1 0 1 0 1 50.0 50.0
+two repeated aligned 1 0 1 0 1 50.0 50.0
+two repeated complete 1 0 1 0 1 50.0 50.0
+two repeated complete_loose 1 0 1 0 1 50.0 50.0
+two repeated far 1 0 1 0 1 50.0 50.0
+two repeated far_loose 1 0 1 0 1 50.0 50.0
+two repeated length 1 0 0 1 1 0.0 0.0
+two repeated letter_pairs 1 0 0 1 1 0.0 0.0
+two repeated letters 1 1 0 0 1 100.0 100.0
+two repeated loose 1 0 1 0 1 50.0 50.0
+two repeated mirror 1 0 1 0 1 50.0 50.0
+two repeated narrow 1 0 1 0 1 50.0 50.0
+two repeated one_side 1 0 1 0 1 50.0 50.0
+two repeated order 1 0 1 0 1 50.0 50.0
+two repeated pages 1 0 1 0 1 50.0 50.0
+two repeated paragraph 1 1 0 0 1 100.0 100.0
+two repeated straddle 1 0 1 0 1 50.0 50.0
+two repeated together 1 0 0 1 1 0.0 0.0
+two repeated tokens 1 0 1 0 1 50.0 50.0
+two repeated wider 1 0 1 0 1 50.0 50.0
+two strict adjacent 207 1 206 0 51 50.2415 50.9804
+two strict aligned 207 58 144 5 51 62.8019 62.6634
+two strict complete 207 54 149 4 51 62.0773 58.415
+two strict complete_loose 207 93 104 10 51 70.0483 62.9464
+two strict far 207 4 197 6 51 49.5169 53.6765
+two strict far_loose 207 6 194 7 51 49.7585 54.6569
+two strict length 207 70 80 57 51 53.1401 49.6192
+two strict letter_pairs 207 103 87 17 51 70.7729 63.2214
+two strict letters 207 120 39 48 51 67.3913 72.0532
+two strict loose 207 77 126 4 51 67.6329 65.4791
+two strict mirror 207 27 180 0 51 56.5217 52.0016
+two strict narrow 207 6 197 4 51 50.4831 55.8211
+two strict one_side 207 57 146 4 51 62.8019 61.3562
+two strict order 207 55 141 11 51 60.628 63.2937
+two strict pages 207 0 207 0 51 50.0 50.0
+two strict paragraph 207 126 8 73 51 62.8019 85.803
+two strict straddle 207 3 198 6 51 49.2754 52.2263
+two strict together 207 120 2 85 51 58.4541 77.2932
+two strict tokens 207 0 207 0 51 50.0 50.0
+two strict wider 207 58 142 7 51 62.3188 62.5233
+[isolation.evaluate]
+dev 33930 unordered sets 29099 with enough observations
+origins group method total wins ties losses targets raw balanced
+one all apart_pairs_aligned 25747 12289 8706 4752 2634 64.6367 63.4129
+one all apart_pairs_loose 25747 14763 4910 6074 2634 66.8738 65.0277
+one all apart_pairs_mirror 25747 3720 19283 2744 2634 51.8954 51.8627
+one all apart_restricted_aligned 25747 1553 24137 57 2634 52.9052 52.6549
+one all apart_restricted_loose 25747 2434 23170 143 2634 54.4491 54.2937
+one all apart_restricted_mirror 25747 228 25501 18 2634 50.4078 50.3439
+one all apart_single_aligned 25747 16688 3174 5885 2634 70.9791 70.9946
+one all apart_single_loose 25747 17267 2818 5662 2634 72.5366 72.3345
+one all apart_single_mirror 25747 12359 4889 8499 2634 57.496 58.1704
+one all original_pairs_aligned 25747 12457 8612 4678 2634 65.1066 63.6981
+one all original_pairs_loose 25747 15140 4749 5858 2634 68.0254 66.0516
+one all original_pairs_mirror 25747 3483 19561 2703 2634 51.5147 51.7021
+one all original_restricted_aligned 25747 1677 23998 72 2634 53.1169 52.9472
+one all original_restricted_loose 25747 2611 22973 163 2634 54.754 54.6598
+one all original_restricted_mirror 25747 167 25561 19 2634 50.2874 50.2647
+one all original_single_aligned 25747 17047 3047 5653 2634 72.1268 72.0158
+one all original_single_loose 25747 17719 2615 5413 2634 73.8979 74.0817
+one all original_single_mirror 25747 12526 4878 8343 2634 58.1233 58.581
+one matched apart_pairs_aligned 492 190 200 102 184 58.9431 63.0449
+one matched apart_pairs_loose 492 221 106 165 184 55.6911 58.4226
+one matched apart_pairs_mirror 492 57 389 46 184 51.1179 51.4558
+one matched apart_restricted_aligned 492 17 473 2 184 51.5244 51.1788
+one matched apart_restricted_loose 492 28 461 3 184 52.5407 52.1856
+one matched apart_restricted_mirror 492 2 490 0 184 50.2033 50.2847
+one matched apart_single_aligned 492 261 70 161 184 60.1626 61.3971
+one matched apart_single_loose 492 272 79 141 184 63.313 64.2369
+one matched apart_single_mirror 492 231 102 159 184 57.3171 59.2392
+one matched original_pairs_aligned 492 197 195 100 184 59.8577 63.1731
+one matched original_pairs_loose 492 216 111 165 184 55.1829 58.0644
+one matched original_pairs_mirror 492 54 396 42 184 51.2195 51.0916
+one matched original_restricted_aligned 492 21 469 2 184 51.9309 52.0122
+one matched original_restricted_loose 492 36 452 4 184 53.252 53.006
+one matched original_restricted_mirror 492 1 491 0 184 50.1016 50.2717
+one matched original_single_aligned 492 271 82 139 184 63.4146 63.2575
+one matched original_single_loose 492 285 67 140 184 64.7358 66.9873
+one matched original_single_mirror 492 224 102 166 184 55.8943 58.5542
+one no_letter_pairs apart_pairs_aligned 2291 922 877 492 283 59.3845 62.9445
+one no_letter_pairs apart_pairs_loose 2291 1110 453 728 283 58.337 62.0916
+one no_letter_pairs apart_pairs_mirror 2291 257 1778 256 283 50.0218 51.4767
+one no_letter_pairs apart_restricted_aligned 2291 61 2223 7 283 51.1785 51.265
+one no_letter_pairs apart_restricted_loose 2291 105 2172 14 283 51.986 51.6614
+one no_letter_pairs apart_restricted_mirror 2291 27 2264 0 283 50.5893 50.2159
+one no_letter_pairs apart_single_aligned 2291 1280 289 722 283 62.1781 64.2934
+one no_letter_pairs apart_single_loose 2291 1332 287 672 283 64.4042 65.0464
+one no_letter_pairs apart_single_mirror 2291 1048 446 797 283 55.478 57.3187
+one no_letter_pairs original_pairs_aligned 2291 947 859 485 283 60.0829 62.9441
+one no_letter_pairs original_pairs_loose 2291 1104 467 720 283 58.3806 61.2805
+one no_letter_pairs original_pairs_mirror 2291 249 1796 246 283 50.0655 52.1665
+one no_letter_pairs original_restricted_aligned 2291 78 2203 10 283 51.4841 51.2971
+one no_letter_pairs original_restricted_loose 2291 126 2148 17 283 52.3789 52.0328
+one no_letter_pairs original_restricted_mirror 2291 14 2277 0 283 50.3055 50.1671
+one no_letter_pairs original_single_aligned 2291 1262 298 731 283 61.5888 65.3452
+one no_letter_pairs original_single_loose 2291 1344 274 673 283 64.6443 65.6785
+one no_letter_pairs original_single_mirror 2291 1062 433 796 283 55.8053 58.0779
+one no_letters apart_pairs_aligned 33 17 8 8 12 63.6364 60.4167
+one no_letters apart_pairs_loose 33 17 8 8 12 63.6364 59.375
+one no_letters apart_pairs_mirror 33 4 23 6 12 46.9697 53.125
+one no_letters apart_restricted_aligned 33 0 33 0 12 50.0 50.0
+one no_letters apart_restricted_loose 33 0 33 0 12 50.0 50.0
+one no_letters apart_restricted_mirror 33 0 33 0 12 50.0 50.0
+one no_letters apart_single_aligned 33 15 7 11 12 56.0606 51.2153
+one no_letters apart_single_loose 33 22 6 5 12 75.7576 75.8681
+one no_letters apart_single_mirror 33 23 3 7 12 74.2424 79.6875
+one no_letters original_pairs_aligned 33 15 8 10 12 57.5758 52.6042
+one no_letters original_pairs_loose 33 17 7 9 12 62.1212 57.8125
+one no_letters original_pairs_mirror 33 4 23 6 12 46.9697 53.125
+one no_letters original_restricted_aligned 33 3 29 1 12 53.0303 50.1736
+one no_letters original_restricted_loose 33 3 29 1 12 53.0303 50.1736
+one no_letters original_restricted_mirror 33 0 33 0 12 50.0 50.0
+one no_letters original_single_aligned 33 17 6 10 12 60.6061 58.3333
+one no_letters original_single_loose 33 19 5 9 12 65.1515 62.8472
+one no_letters original_single_mirror 33 21 4 8 12 69.697 69.4444
+one strict apart_pairs_aligned 4333 1870 1601 862 423 61.6317 62.6954
+one strict apart_pairs_loose 4333 2284 830 1219 423 62.2894 61.3575
+one strict apart_pairs_mirror 4333 456 3432 445 423 50.1269 51.1872
+one strict apart_restricted_aligned 4333 304 4018 11 423 53.381 51.3069
+one strict apart_restricted_loose 4333 402 3912 19 423 54.4196 51.7755
+one strict apart_restricted_mirror 4333 33 4300 0 423 50.3808 50.1296
+one strict apart_single_aligned 4333 2526 539 1268 423 64.5165 65.0498
+one strict apart_single_loose 4333 2568 552 1213 423 65.6358 65.4274
+one strict apart_single_mirror 4333 1960 821 1552 423 54.7081 56.4256
+one strict original_pairs_aligned 4333 1923 1577 833 423 62.5779 63.3161
+one strict original_pairs_loose 4333 2293 852 1188 423 62.751 61.6472
+one strict original_pairs_mirror 4333 427 3470 436 423 49.8961 51.4532
+one strict original_restricted_aligned 4333 323 3996 14 423 53.5657 51.3344
+one strict original_restricted_loose 4333 432 3876 25 423 54.6965 52.0954
+one strict original_restricted_mirror 4333 18 4315 0 423 50.2077 50.1068
+one strict original_single_aligned 4333 2509 573 1251 423 64.5165 65.3589
+one strict original_single_loose 4333 2604 513 1216 423 66.0166 66.2813
+one strict original_single_mirror 4333 1984 828 1521 423 55.3427 56.5765
+two all apart_pairs_aligned 3580 2018 706 856 1881 66.2291 68.5803
+two all apart_pairs_loose 3580 2233 446 901 1881 68.6034 70.593
+two all apart_pairs_mirror 3580 828 2069 683 1881 52.0251 52.3956
+two all apart_restricted_aligned 3580 374 3177 29 1881 54.8184 56.0295
+two all apart_restricted_loose 3580 651 2871 58 1881 58.2821 59.0496
+two all apart_restricted_mirror 3580 67 3505 8 1881 50.824 50.5815
+two all apart_single_aligned 3580 2566 324 690 1881 76.2011 78.6444
+two all apart_single_loose 3580 2751 263 566 1881 80.5168 82.1307
+two all apart_single_mirror 3580 1821 525 1234 1881 58.1983 59.2081
+two all original_pairs_aligned 3580 2000 759 821 1881 66.4665 68.4669
+two all original_pairs_loose 3580 2248 469 863 1881 69.3436 71.6415
+two all original_pairs_mirror 3580 750 2167 663 1881 51.2151 51.3884
+two all original_restricted_aligned 3580 431 3103 46 1881 55.3771 56.6273
+two all original_restricted_loose 3580 722 2792 66 1881 59.162 59.7888
+two all original_restricted_mirror 3580 28 3548 4 1881 50.3352 50.3759
+two all original_single_aligned 3580 2560 293 727 1881 75.6006 78.2051
+two all original_single_loose 3580 2751 254 575 1881 80.3911 82.5012
+two all original_single_mirror 3580 1778 528 1274 1881 57.0391 57.3849
+two matched apart_pairs_aligned 53 20 17 16 14 53.7736 53.7946
+two matched apart_pairs_loose 53 12 7 34 14 29.2453 43.75
+two matched apart_pairs_mirror 53 9 38 6 14 52.8302 46.875
+two matched apart_restricted_aligned 53 0 50 3 14 47.1698 49.6652
+two matched apart_restricted_loose 53 3 47 3 14 50.0 56.808
+two matched apart_restricted_mirror 53 0 53 0 14 50.0 50.0
+two matched apart_single_aligned 53 35 4 14 14 69.8113 46.7634
+two matched apart_single_loose 53 24 9 20 14 53.7736 53.0134
+two matched apart_single_mirror 53 19 9 25 14 44.3396 53.4598
+two matched original_pairs_aligned 53 21 17 15 14 55.6604 67.9688
+two matched original_pairs_loose 53 9 8 36 14 24.5283 47.9911
+two matched original_pairs_mirror 53 6 41 6 14 50.0 43.0804
+two matched original_restricted_aligned 53 1 48 4 14 47.1698 53.125
+two matched original_restricted_loose 53 4 45 4 14 50.0 60.2679
+two matched original_restricted_mirror 53 0 53 0 14 50.0 50.0
+two matched original_single_aligned 53 32 7 14 14 66.9811 64.2857
+two matched original_single_loose 53 22 8 23 14 49.0566 52.4554
+two matched original_single_mirror 53 19 4 30 14 39.6226 54.6875
+two no_letter_pairs apart_pairs_aligned 94 19 28 47 19 35.1064 64.9779
+two no_letter_pairs apart_pairs_loose 94 25 11 58 19 32.4468 64.561
+two no_letter_pairs apart_pairs_mirror 94 31 45 18 19 56.9149 52.918
+two no_letter_pairs apart_restricted_aligned 94 1 90 3 19 48.9362 52.4768
+two no_letter_pairs apart_restricted_loose 94 19 72 3 19 58.5106 55.9856
+two no_letter_pairs apart_restricted_mirror 94 17 77 0 19 59.0426 50.8772
+two no_letter_pairs apart_single_aligned 94 43 7 44 19 49.4681 69.648
+two no_letter_pairs apart_single_loose 94 44 19 31 19 56.9149 69.4752
+two no_letter_pairs apart_single_mirror 94 37 11 46 19 45.2128 43.6326
+two no_letter_pairs original_pairs_aligned 94 21 28 45 19 37.234 66.862
+two no_letter_pairs original_pairs_loose 94 19 11 64 19 26.0638 58.3868
+two no_letter_pairs original_pairs_mirror 94 11 68 15 19 47.8723 49.7851
+two no_letter_pairs original_restricted_aligned 94 1 87 6 19 47.3404 52.322
+two no_letter_pairs original_restricted_loose 94 19 69 6 19 56.9149 55.8308
+two no_letter_pairs original_restricted_mirror 94 0 94 0 19 50.0 50.0
+two no_letter_pairs original_single_aligned 94 37 16 41 19 47.8723 65.8241
+two no_letter_pairs original_single_loose 94 45 16 33 19 56.383 67.319
+two no_letter_pairs original_single_mirror 94 28 13 53 19 36.7021 40.415
+two strict apart_pairs_aligned 256 95 59 102 60 48.6328 62.2255
+two strict apart_pairs_loose 256 93 40 123 60 44.1406 57.946
+two strict apart_pairs_mirror 256 81 131 44 60 57.2266 48.4879
+two strict apart_restricted_aligned 256 3 250 3 60 50.0 52.474
+two strict apart_restricted_loose 256 62 191 3 60 61.5234 59.0017
+two strict apart_restricted_mirror 256 26 230 0 60 55.0781 50.6944
+two strict apart_single_aligned 256 164 21 71 60 68.1641 70.2902
+two strict apart_single_loose 256 155 37 64 60 67.7734 64.2518
+two strict apart_single_mirror 256 94 39 123 60 44.3359 45.5589
+two strict original_pairs_aligned 256 99 57 100 60 49.8047 63.8058
+two strict original_pairs_loose 256 86 42 128 60 41.7969 57.5008
+two strict original_pairs_mirror 256 53 170 33 60 53.9062 47.8803
+two strict original_restricted_aligned 256 4 244 8 60 49.2188 53.2639
+two strict original_restricted_loose 256 62 186 8 60 60.5469 59.5139
+two strict original_restricted_mirror 256 0 256 0 60 50.0 50.0
+two strict original_single_aligned 256 156 31 69 60 66.9922 68.755
+two strict original_single_loose 256 143 40 73 60 63.6719 64.7975
+two strict original_single_mirror 256 79 35 142 60 37.6953 43.941
+[placement.outcomes]
+dev 71603 distinct page IDs 25399 repeated rows
+dev 778034 checks 97701 found
+[placement.tally]
+task group recipients issued found twice control found twice both
+bridge apart 17930 16280 28 0 13427 10 1 0
+bridge both_issue 81136 81136 115 0 81136 72 1 3
+bridge common_first 12989 12989 11 0 12989 7 0 0
+bridge different 80766 80766 112 0 80766 69 1 0
+bridge eligible 103178 96928 137 0 83921 75 1 3
+bridge fixed 16946 16946 17 0 16946 6 0 0
+bridge folded 75335 75335 93 0 75335 54 1 2
+bridge loose 52828 49947 75 0 49227 76 0 67
+bridge observed 88376 83777 137 0 73127 75 1 3
+bridge other_loose 7957 7329 9 0 6609 10 0 1
+bridge other_reference 7076 6984 13 0 6099 8 1 0
+bridge shared_origin 79277 75261 108 0 65295 59 1 3
+bridge shared_reference 2 2 0 0 2 0 0 0
+bridge single_pair 4358 2854 3 0 2207 2 0 0
+bridge strong 98820 94074 134 0 81714 73 1 3
+bridge supported 15372 15372 28 0 15372 21 0 2
+bridge survives 19543 18813 26 0 16419 14 0 0
+bridge unique 15264 15264 25 0 15264 22 0 1
+copied apart 17930 17380 4 0 17804 5 0 0
+copied both_issue 99473 99473 22 1 99473 11 0 0
+copied common_first 1088 1088 0 0 1088 1 0 0
+copied different 99382 99382 22 1 99382 11 0 0
+copied eligible 103178 100173 22 1 102425 11 0 0
+copied fixed 25270 25270 6 0 25270 0 0 0
+copied folded 88361 88361 20 1 88361 7 0 0
+copied loose 52828 51059 13 0 51074 10 0 9
+copied observed 88376 85761 22 1 87675 11 0 0
+copied other_loose 7957 7758 4 0 7773 1 0 0
+copied other_reference 7076 6958 3 0 6997 1 0 0
+copied shared_origin 79277 76893 13 0 78676 9 0 0
+copied shared_reference 2 2 0 0 2 0 0 0
+copied single_pair 4358 4235 0 0 4333 1 0 0
+copied strong 98820 95938 22 1 98092 10 0 0
+copied supported 67275 67275 10 0 67275 7 0 0
+copied survives 19543 19045 9 1 19416 1 0 0
+copied unique 51331 51331 7 0 51331 3 0 0
+word apart 17930 17380 28 1 17804 37 1 3
+word both_issue 99473 99473 190 3 99473 142 1 9
+word different 98294 98294 182 2 98294 134 0 1
+word eligible 103178 100173 192 3 102425 146 1 9
+word fixed 25104 25104 27 1 25104 13 0 1
+word folded 88361 88361 147 3 88361 114 1 7
+word loose 52828 51059 96 1 51074 96 1 77
+word observed 88376 85761 192 3 87675 146 1 9
+word other_loose 7957 7758 19 0 7773 19 0 0
+word other_reference 7076 6958 18 0 6997 11 0 0
+word shared_origin 79277 76893 146 2 78676 108 1 7
+word shared_reference 2 2 0 0 2 0 0 0
+word single_pair 4358 4235 6 0 4333 6 0 1
+word strong 98820 95938 186 3 98092 140 1 8
+word supported 67275 67275 128 2 67275 93 1 9
+word survives 19543 19045 40 1 19416 32 0 1
+word unique 51331 51331 93 2 51331 74 1 7
+[construction.evaluate]
+dev 71603 distinct page IDs 25399 repeated rows
+dev 102642 recipients 1852521 training prefixes 254346 observed prefixes
+group method prefixes issued first any
+against_loose_both both 36 36 0 0
+against_loose_both loose_both 36 36 0 0
+against_partner both 1794 1794 24 33
+against_partner partner 1794 1794 36 41
+against_recipient both 5046 5046 64 89
+against_recipient recipient 5046 5046 68 82
+against_reverse both 208 208 1 1
+against_reverse reverse 208 208 6 6
+against_swapped_both both 282 282 6 8
+against_swapped_both swapped_both 282 282 4 4
+all both 254346 10160 144 194
+all loose 254346 64362 720 938
+all loose_both 254346 4983 72 104
+all loose_reverse 254346 1486 31 37
+all partner 254346 141674 1591 2059
+all recipient 254346 156333 1811 2255
+all reverse 254346 3104 50 67
+all swapped 254346 96114 1232 1612
+all swapped_both 254346 3538 50 69
+all swapped_reverse 254346 2561 25 28
+issued both 10160 10160 144 194
+issued loose_both 10160 4429 60 89
+issued partner 10160 9109 144 184
+issued recipient 10160 7029 123 148
+issued reverse 10160 670 17 21
+issued swapped_both 10160 463 10 14
+several both 240600 10055 144 194
+several loose_both 240600 4926 72 104
+several partner 240600 140921 1581 2048
+several recipient 240600 150283 1791 2226
+several reverse 240600 3091 50 67
+several swapped_both 240600 3516 50 69
+3335 first continuations verified 392 case variants
+recipient 1811 1568
+partner 1591 1403
+both 144 124
+reverse 50 43
+swapped 1232 1096
+swapped_both 50 44
+swapped_reverse 25 22
+loose 720 652
+loose_both 72 61
+loose_reverse 31 30
+[layout.score]
+level method role group ties issued verified same targets verified2 same2 targets2
+0 literal 0 all 0 7603 615 142 141 158 53 53
+0 literal 0 five 0 3406 398 139 138 103 53 53
+0 literal 0 twice 0 5113 500 140 139 128 53 53
+0 literal 1 all 98 2699 297 119 119 72 46 46
+0 literal 1 five 14 2046 250 118 118 64 46 46
+0 literal 1 twice 40 2458 282 118 118 69 46 46
+0 opening 0 all 117797 208288 5369 195 155 1331 52 40
+0 opening 0 five 2866 86558 2029 155 128 594 45 38
+0 opening 0 twice 30454 176652 4789 192 153 1217 52 40
+0 opening 1 all 108951 146344 6867 239 168 1539 67 40
+0 opening 1 five 1248 34174 1707 154 116 483 54 38
+0 opening 1 twice 15136 86240 4689 224 159 1147 64 39
+0 position 0 all 83945 162442 6718 426 324 2003 147 101
+0 position 0 five 1129 41237 1829 310 263 564 113 92
+0 position 0 twice 14552 104255 4271 398 303 1328 138 95
+0 position 1 all 59557 110438 6334 397 274 1522 140 87
+0 position 1 five 679 22022 1312 260 210 419 103 78
+0 position 1 twice 6890 53646 3583 354 252 988 130 84
+0 reverse 0 all 3480 13083 497 0 0 91 0 0
+0 reverse 0 five 10 400 14 0 0 2 0 0
+0 reverse 0 twice 134 2131 68 0 0 6 0 0
+0 reverse 1 all 2902 12218 514 0 0 102 0 0
+0 reverse 1 five 4 168 9 0 0 2 0 0
+0 reverse 1 twice 92 1176 45 0 0 5 0 0
+0 spelling 0 all 0 157575 7309 142 141 1511 53 53
+0 spelling 1 all 3917 850 57 12 12 12 5 5
+0 transfer 0 all 84255 159749 6311 255 192 1902 70 48
+0 transfer 0 five 1116 38412 1449 162 129 460 52 39
+0 transfer 0 twice 14526 100940 3819 229 170 1204 63 42
+0 transfer 1 all 59600 109682 6132 242 165 1441 69 40
+0 transfer 1 five 710 21640 1174 145 107 365 53 35
+0 transfer 1 twice 6955 53028 3391 214 147 911 65 38
+1 opening 0 all 109932 189793 4618 100 75 1270 20 15
+1 opening 0 five 1873 71016 1525 76 58 501 20 15
+1 opening 0 twice 23111 151834 3779 99 74 1114 20 15
+1 opening 1 all 100216 132357 6342 119 83 1434 26 16
+1 opening 1 five 896 25078 1335 80 55 398 23 15
+1 opening 1 twice 12774 71710 4045 112 79 1008 25 16
+1 position 0 all 72294 140199 5604 139 101 1842 31 21
+1 position 0 five 747 28142 1014 79 56 350 22 14
+1 position 0 twice 11529 81511 3020 117 82 1051 25 15
+1 position 1 all 52336 94740 5497 123 84 1321 26 15
+1 position 1 five 420 14255 853 74 48 293 22 13
+1 position 1 twice 5562 41151 2803 106 72 783 24 14
+1 reverse 0 all 2168 8730 425 0 0 84 0 0
+1 reverse 0 five 7 256 10 0 0 1 0 0
+1 reverse 0 twice 63 1283 54 0 0 4 0 0
+1 reverse 1 all 1958 9256 394 0 0 83 0 0
+1 reverse 1 five 3 111 5 0 0 1 0 0
+1 reverse 1 twice 55 753 26 0 0 3 0 0
+1 transfer 0 all 72294 140199 5604 139 101 1842 31 21
+1 transfer 0 five 747 28142 1014 79 56 350 22 14
+1 transfer 0 lowercase 0 14666 1010 32 24 339 5 4
+1 transfer 0 no_letter_pairs 0 100434 3714 90 66 1169 21 14
+1 transfer 0 no_letters 0 5648 169 7 5 44 0 0
+1 transfer 0 twice 11529 81511 3020 117 82 1051 25 15
+1 transfer 0 unused 0 127399 5035 128 91 1590 30 20
+1 transfer 1 all 52336 94740 5497 123 84 1321 26 15
+1 transfer 1 five 420 14255 853 74 48 293 22 13
+1 transfer 1 lowercase 0 15893 929 28 22 273 4 3
+1 transfer 1 no_letter_pairs 0 68020 3788 80 57 885 18 11
+1 transfer 1 no_letters 0 4443 186 5 3 38 0 0
+1 transfer 1 twice 5562 41151 2803 106 72 783 24 14
+1 transfer 1 unused 0 86308 5010 115 78 1153 26 15
+[layout.orders]
+role group ties issued verified same targets verified2 same2 targets2
+0 all 0 140199 5604 139 101 1842 31 21
+0 both_top 0 2708 312 74 37 132 20 10
+0 distinct 0 1354 156 37 37 66 10 10
+0 distinct_five 0 517 49 23 23 23 8 8
+0 distinct_twice 0 1106 126 35 35 59 10 10
+0 exchanged 0 8763 707 97 60 296 25 15
+0 exchanged_10+ 0 3457 233 64 37 110 24 14
+0 exchanged_2 0 895 85 2 1 37 0 0
+0 exchanged_3-4 0 1979 170 9 8 53 0 0
+0 exchanged_5-9 0 2432 219 22 14 96 1 1
+0 lowercase 0 499 57 8 8 25 1 1
+0 no_letter_pairs 0 925 105 24 24 43 7 7
+0 no_letters 0 51 5 2 2 3 0 0
+0 one_way 0 131413 4896 42 41 1546 6 6
+0 one_way_1 0 57259 2467 19 18 747 6 6
+0 one_way_10+ 0 11748 317 7 7 81 0 0
+0 one_way_2 0 28479 1014 6 6 347 0 0
+0 one_way_3-4 0 21487 669 6 6 225 0 0
+0 one_way_5-9 0 12440 429 4 4 146 0 0
+0 same_events 0 17661 1447 96 69 472 23 15
+0 same_events_only 0 14189 1052 15 15 311 1 1
+0 separate_labels 0 124 124 34 34 44 8 8
+0 unused 0 1284 151 37 37 62 10 10
+1 all 0 94740 5497 123 84 1321 26 15
+1 both_top 0 3008 334 76 38 122 22 11
+1 distinct 0 1504 167 38 38 61 11 11
+1 distinct_five 0 529 52 26 26 25 9 9
+1 distinct_twice 0 1204 128 34 34 46 10 10
+1 exchanged 0 8401 697 99 61 275 25 14
+1 exchanged_10+ 0 3165 253 67 37 120 24 13
+1 exchanged_2 0 1023 75 1 1 28 0 0
+1 exchanged_3-4 0 1957 159 13 10 48 0 0
+1 exchanged_5-9 0 2256 210 18 13 79 1 1
+1 lowercase 0 434 40 6 6 14 1 1
+1 no_letter_pairs 0 1013 110 23 23 41 7 7
+1 no_letters 0 56 5 2 2 1 0 0
+1 one_way 0 86295 4799 24 24 1046 1 1
+1 one_way_1 0 51860 2568 11 11 490 1 1
+1 one_way_10+ 0 5755 248 4 4 60 0 0
+1 one_way_2 0 14694 1045 3 3 236 0 0
+1 one_way_3-4 0 8766 609 3 3 160 0 0
+1 one_way_5-9 0 5220 329 3 3 100 0 0
+1 same_events 0 17661 1447 96 69 472 23 15
+1 same_events_only 0 14189 1052 15 15 311 1 1
+1 separate_labels 0 136 136 33 33 42 9 9
+1 unused 0 1427 156 36 36 56 11 11
+[layout.move]
+dev 71603 distinct page IDs 25399 repeated rows
+276 training quartets 209 complete 73986 page uses
+metric quartets own partner swapped wins ties losses over_own ties below_own
+following 209 30.7223 16.6325 11.0704 139 25 45 11 3 195
+preceding 209 11.3591 11.1106 11.0874 85 33 91 82 29 98
+added 209 0.0 3.1758 2.1704 101 63 45 151 58 0
+both 209 11.2979 3.1259 1.1436 110 73 26 12 18 179
+complete 209 11.8755 4.6968 2.4182 96 68 45 31 26 152
+conditioned 209 7.7736 1.8913 0.4873 88 101 20 18 30 161
+issued 209 77.512 77.512 77.512 0 209 0 0 209 0
+conditional_issued 209 28.1693 19.0786 13.9365 136 11 62 49 4 156
+combined 209 11.8755 10.8283 9.8925 83 77 49 61 64 84
+combined_conditioned 209 7.7736 7.3758 7.5538 65 101 43 59 102 48
+supplement 209 11.8755 12.4014 12.3897 26 159 24 40 169 0
+supplement_conditioned 209 7.7736 8.3373 7.9257 71 122 16 79 130 0
+specific_first 209 13.7285 13.8439 13.8051 63 93 53 58 101 50
+combined_issued 209 77.512 88.0383 83.4928 43 140 26 99 77 33
+combined_conditioned_issued 209 28.1693 30.2983 30.1787 109 9 91 121 18 70
+supplement_issued 209 77.512 93.5407 94.9761 7 189 13 112 97 0
+supplement_conditioned_issued 209 28.1693 37.1269 35.3382 119 24 66 181 28 0
+specific_first_issued 209 82.2831 95.5078 96.4986 14 175 20 118 91 0
