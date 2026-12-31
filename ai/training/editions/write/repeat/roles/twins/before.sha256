@@ -1,0 +1,17 @@
+f45f8fab97d1b3df6b62c0d9423be3252ff714326cbfb27fa6cfa850929044bb  ai/training/editions/write/repeat/roles/before.sha256
+83d9c35eacdc606c093ec53a69014996a38e4b60074c33df43e366a01ea7f2db  ai/training/editions/write/repeat/roles/issued.sha256
+83d0a4756c09f8aee61a69447cf8dcc814f3dd21c5b6de65fbbcc2f89c0af891  ai/training/editions/write/repeat/roles/twins/columns.py
+b7f75db150c1eb11f8ed3282cc05228a36d12e78c9305578b323491a664435cd  ai/training/editions/write/repeat/roles/twins/read.py
+32d6ce7215b857ad1ed56f6c15bd1a328eff3f7238854f79a94510fcfc40332b  ai/training/editions/write/repeat/roles/twins/run.py
+9951aee51b9d252d6581f02e23ad445cc6d0ee53079ea14d7fc1d8fc9e88df44  ai/training/editions/write/repeat/roles/twins/score.py
+da0455f5165c1c6ff8d86184ff4e2bfeb7e61e97d6fa5be49bb384a6d251f2b5  ai/training/editions/write/repeat/roles/twins/test_columns.py
+587e961412dcb6435cb001a83fb493a18f951f3e30810ee9f17e14f54d2cc57a  ai/training/editions/write/repeat/roles/twins/verify.py
+829a23f9532ce1741bb7d115e05cf00e468dac45b550e19b0609c08ed070c907  ai/training/editions/write/repeat/roles/twins/plan.md
+fe19fe62fa97554b51f08b2a651d737e7eca3669d6fa4db302160e03badeca50  ai/training/editions/write/repeat/roles/twins/prompts.md
+6cb37997ca0713eed2d2fb8f678a9e32167183c0c12347d2fd5c179ffa7ce966  ai/training/editions/write/repeat/roles/twins/reading.md
+f8eb03d5b6967bd3e5c7300c25c74e9a7417cb95649a77b574bbbe842e50a087  ai/training/editions/write/repeat/roles/twins/prompts/coast.tsv
+3c6ca315e45ac8df195897fd370d001ed8e4475ad54b027a493ea18b2ace58dd  ai/training/editions/write/repeat/roles/twins/prompts/forest.tsv
+f7159bd21394cf68da7eb2fc6cdc928fd9f1d2f9d8476c9b8ee25c145f8fcfcc  ai/training/editions/write/repeat/roles/twins/prompts/march.tsv
+da6f538aff916666894bb4fe45b41ce331cdeb9f098eba8c5ea8e3fd13605eba  ai/training/editions/write/repeat/roles/twins/prompts/night.tsv
+5daac40099538608e52903718ea237d4b479fdf5a6b8f883d306b35f69429705  ai/training/editions/write/repeat/roles/twins/prompts/prism.tsv
+2b84370e6d03b6848d8a14536dd38df1b6baba544cdde62eed9023923b54aa2b  ai/training/editions/write/repeat/roles/twins/prompts/town.tsv

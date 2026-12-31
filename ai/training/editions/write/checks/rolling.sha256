@@ -1,0 +1,6 @@
+d2e78711a1b0a7e0e6b5a063bf493f2d6f499f0e96dae50c347072efea8326f1  ai/training/editions/write/checks/rolling_plan.md
+c9bbb444f84f6988b17c150e62a0d44095a8e980ec73ad8fc9c16de9a07e9152  ai/training/editions/write/checks/rolling.py
+45185f3d1d2bdb946ea1b297170a5f5ac3e0867349f15f3e51ef71d797a0fa93  ai/training/editions/write/checks/live.cpp
+d5c6157d3ff298d1c39c8822471958ac0b4a94fe947d6d97faf64b7ba33bb4a2  ai/training/editions/write/checks/live.py
+015c9a56a95f733309a20f5955ee937871485e6fe65b078e5ab8f8c50120f585  ai/training/editions/write/checks/replay.hpp
+ccd7f3ce1b68f322998eb1cd35dc6fd6e0e7983036f31283ac33af7b2b5a3700  ai/training/editions/write/checks/baselines.hpp

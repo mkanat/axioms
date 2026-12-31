@@ -1,0 +1,9 @@
+split cut method count exact same positions short long limit repeat added both
+dev 0 strong 3327 40 3327 89748 842 1998 0 0 0 0
+dev 0 each 3327 39 2064 73476 1663 1276 0 0 0 0
+dev 0 units 3327 39 2112 74066 1630 1303 0 0 0 0
+dev 0 reference 3327 3327 40 83999 0 0 0 0 0 0
+dev 6 strong 3326 105 3326 63060 1167 1633 0 0 0 0
+dev 6 each 3326 103 2310 52337 1721 1157 0 0 0 0
+dev 6 units 3326 103 2341 52703 1698 1174 0 0 0 0
+dev 6 reference 3326 3326 105 64038 0 0 0 0 0 0

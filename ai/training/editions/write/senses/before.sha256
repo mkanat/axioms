@@ -1,0 +1,5 @@
+d7dee34101b34726b2833a622a553319682fe83027e85b56805a6375737a25f3  ai/training/editions/write/before.sha256
+56b5650bf6682d9a6df2f3b17d1f5b8855ac6881dfccfee99047b20cf75e2313  ai/training/editions/write/issued.sha256
+3a14ca33de3ecf2925a189507a949aac48801938558a5a515eec1028f269785e  ai/training/editions/write/senses/examine.py
+0cfbee14a54a7423978cebeacc013d4002f007c6da55dda080e060447db7d976  ai/training/editions/write/senses/test_senses.py
+25cd6f3eff25e5109262cde18e9a9daac22166b2e95d925fd6211fc40091d0f6  ai/training/editions/write/senses/plan.md

@@ -1,0 +1,67 @@
+immediate groups by alphabetic source type 237 61 unresolved 282
+P immediate_group_0 immediate_group_1
+about 12 0
+for 187 141
+if 0 196
+in 58 0
+on 33 2
+to 316 0
+whether 1 4
+with 243 0
+E sequence_00 sequence_01 sequence_10 sequence_11
+my 34 26 20 3
+our 7 2 6 0
+the 149 222 117 37
+these 3 4 17 4
+those 21 4 6 0
+P and Q pairs 10 also specifying E 31
+about if 13
+about whether 12
+for if 8
+for whether 6
+on if 5
+on whether 6
+to if 5
+to whether 5
+with if 6
+with whether 6
+all requests 1728 reached and verified 1728
+rarer immediate group anywhere, shortcut right 1728
+chosen E l the 144
+chosen E s a 2
+chosen E s my 2
+chosen E s the 136
+chosen E s those 4
+
+glass01sa source you in the badge pickup line , check on the volunteers before you pick up a map and a lanyard .
+chosen P E distance group coverage on the 4 0 154
+after thou thou pickest up a map and a lanyard . [End]
+after ye ye pick up a map and a lanyard . [End]
+glass01sb source you in the badge pickup line , check whether the volunteers before you pick up a map and a lanyard .
+chosen P E distance group coverage whether the 4 1 154
+after thou thee pick up a map and a lanyard . [End]
+after ye you pick up a map and a lanyard . [End]
+glass01la source you in the badge pickup line , check on the volunteers in the green shirts before you pick up a map and a lanyard .
+chosen P E distance group coverage in the 5 0 154
+after thou thou pickest up a map and a lanyard . [End]
+after ye ye pick up a map and a lanyard . [End]
+glass01lb source you in the badge pickup line , check whether the volunteers in the green shirts before you pick up a map and a lanyard .
+chosen P E distance group coverage in the 5 0 154
+after thou thou pickest up a map and a lanyard . [End]
+after ye ye pick up a map and a lanyard . [End]
+dawn05sa source you warming up near the infield , check for the other sprinters before you step onto the track for practice .
+chosen P E distance group coverage for the 5 0 154
+after thou thou stepest upon the track for do . [End]
+after ye ye step upon the track for do . [End]
+dawn05sb source you warming up near the infield , check whether the other sprinters before you step onto the track for practice .
+chosen P E distance group coverage whether the 5 1 154
+after thou thee step upon the track for do . [End]
+after ye you step upon the track for do . [End]
+dawn05la source you warming up near the infield , check for the other sprinters wearing orange racing spikes before you step onto the track for practice .
+chosen P E distance group coverage for the 9 0 154
+after thou thou stepest upon the track for do . [End]
+after ye ye step upon the track for do . [End]
+dawn05lb source you warming up near the infield , check whether the other sprinters wearing orange racing spikes before you step onto the track for practice .
+chosen P E distance group coverage whether the 9 1 154
+after thou thee step upon the track for do . [End]
+after ye you step upon the track for do . [End]

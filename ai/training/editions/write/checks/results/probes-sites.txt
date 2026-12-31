@@ -1,0 +1,3 @@
+split direction all steps fallback end changes straddle clipped matches partial_matches changed repeated same_copy repeat_distinct later unmarked
+probes.start asv-bsb 192 3158 608 192 301 3 0 2 2 145 88 1 88 88 0
+probes.start bsb-asv 192 3043 599 192 391 2 0 1 1 158 108 0 108 108 0

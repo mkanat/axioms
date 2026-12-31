@@ -1,0 +1,63 @@
+march01 subject source you in the sound booth , save a copy of the current settings before you change the balance between the drums and the vocals .
+given thou in the sound booth , save a copy of the current settings before
+singular thou changest the balance between the drums and the vocals . [End]
+plural ye change the balance between the drums and the vocals . [End]
+choice thou positions 3 earlier 5 other 3
+GEN 28:14 thou -4 the -5 of +5 the
+EXO 23:16 thou -4 the -5 of +5 the
+LEV 23:40 ye -4 the -5 of +5 the
+DEU 11:27 ye +2 the -4 the +5 the
+DEU 11:28 ye +2 the -4 the +5 the
+DEU 32:18 thee -4 the -5 of +5 the
+OBA 1:7 thee +2 the -5 of +5 the
+MAT 25:34 you +2 the -4 the +5 the
+
+march01 object source you outside the dressing room , wait on the bench while the dancers in line before you change into their costumes for the opening number .
+given thou outside the dressing room , wait on the bench while the dancers in line before
+singular thee change into their costumes for the opening number . [End]
+plural you change into their costumes for the opening number . [End]
+choice thee positions 2 earlier 8 other 12
+2SA 12:14 thou +5 for +6 the
+1KI 8:48 thou +3 their +6 the
+2CH 6:38 thou +3 their +6 the
+PSA 6:8 ye +5 for +6 the
+ISA 25:4 thou +5 for +6 the
+ISA 58:12 thou -5 the +6 the
+EZK 13:14 ye -5 the +6 the
+1TI 6:12 thou -5 the +6 the
+GEN 26:24 thee +5 for +6 the
+1SA 7:3 you +5 for +6 the
+1CH 28:10 thee +5 for +6 the
+1CH 28:20 thee +5 for +6 the
+2CH 19:11 you -5 the +6 the
+ISA 7:14 you -5 the +6 the
+ISA 42:6 thee +5 for +6 the
+ISA 49:8 thee +5 for +6 the
+EZK 7:9 thee +5 for +6 the
+LUK 6:26 you +3 their +6 the
+LUK 11:47 you +5 for +6 the
+ACT 20:28 you -5 the +6 the
+
+prism12 subject source you at the new driving simulator , check the steering wheel layout for the make you choose from the list of electric cars .
+given thou at the new driving simulator , check the steering wheel layout for the make
+singular thee choose from the list of electric cars . [End]
+plural you choose from the list of electric cars . [End]
+choice thee positions 3 earlier 1 other 2
+NUM 35:8 ye +2 from +3 the +5 of
+NUM 1:5 you +2 from +3 the +5 of
+DEU 8:15 thee +2 from +3 the +5 of
+
+prism12 object source you in the planetarium lobby , ask for a paper ticket if the kiosks make you choose a seat in the front row .
+given thou in the planetarium lobby , ask for a paper ticket if the kiosks make
+singular thou choosest a seat in the forefront row . [End]
+plural ye choose a seat in the forefront row . [End]
+choice thou positions 3 earlier 3 other 0
+DEU 5:15 thou +2 a +4 in +5 the
+LAM 2:21 thou -3 the +4 in +5 the
+EZK 21:30 thou -3 the +4 in +5 the
+
+outside distinct 40 up 11 down 4
+joined distinct 40 up 16 down 5
+joined_left distinct 40 up 18 down 3
+joined_reverse distinct 40 up 12 down 9
+joined_reflect distinct 40 up 8 down 11

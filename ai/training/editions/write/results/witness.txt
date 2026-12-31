@@ -1,0 +1,46 @@
+Source so jephthah passed over unto the children of ammon to fight against them ; and jehovah delivered them into his hand .
+Offer 2 2 passed to went 29/47 depth 1
+Offer 4 4 unto to to 4/4 depth 3
+Offer 10 10 fight to make war 6/6 depth 3
+Offer 11 12 against to on 2/3 depth 4
+Offer 15 16 jehovah to the lord 345/368 depth 2
+Offer 16 18 delivered to gave 2/4 depth 2
+Offer 20 22 hand to hands 3/4 depth 5
+Withhold at pass neither
+Site 0 2KI 3 21 14 13 against to against
+Origin 1 fight to make war 5
+Site 1 NUM 22 11 33 36 against to on
+Site 1 1KI 20 25 27 27 against to on
+Site 1 2KI 3 21 14 13 against to against
+Origin 2 fight to make war 17
+Site 2 NUM 22 11 33 36 against to on
+Site 2 1KI 20 25 27 27 against to on
+Site 2 2KI 3 21 14 13 against to against
+Pass 0 make war 5 be fighting 3
+Pass 1 make war 17 be fighting 6
+Pass 2 make war 17 be fighting 6
+Full decision at source position 11 11,12,0,1,1,98981,2,3,4
+seed so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+pass so jephthah went over to the children of ammon to make war on them ; and the lord gave them into his hands . [End]
+strong so jephthah went over to the children of ammon to make war on them ; and the lord gave them into his hands . [End]
+old so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+Withhold at pass 1
+Origin 2 fight to be fighting 6
+Pass 0 make war 5 be fighting 3
+Pass 1 make war 5 be fighting 6
+Pass 2 make war 5 be fighting 6
+Full decision at source position 11 11,12,0,1,1,140225,2,2,3
+seed so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+pass so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+strong so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+old so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+Withhold at pass 2
+Origin 1 fight to make war 5
+Pass 0 make war 5 be fighting 3
+Pass 1 make war 17 be fighting 6
+Pass 2 make war 5 be fighting 6
+Full decision at source position 11 11,12,0,1,1,140225,2,2,3
+seed so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+pass so jephthah went over to the children of ammon to make war on them ; and the lord gave them into his hands . [End]
+strong so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]
+old so jephthah went over to the children of ammon to make war against them ; and the lord gave them into his hands . [End]

@@ -1,0 +1,99 @@
+audio13 early source you cutting the master tape , mark the beat with a grease pencil before you splice the two takes together on the block .
+given thou cutting the
+issued thou cutting the lord tape , mark the beat with a grease pencil before thee splice the two taketh together upon the block . [End]
+positions before you splice prior thou proposal thee 1 110 110
+from letters splice 2 2 2 rejoice peace
+witness rejoice rejoice 3
+witness peace peace 1
+pooled thee splice
+given ye cutting the
+issued ye cutting the lord tape , mark the beat with a grease pencil before you splice the two taketh together upon the block . [End]
+positions before you splice prior ye proposal you 1 42 43
+from letters splice 2 2 2 face peace
+witness face face 2
+witness peace peace 1
+pooled you splice
+
+audio13 near source you cutting the master tape , mark the beat with a grease pencil before you splice the two takes together on the block .
+given thou cutting the master tape , mark the beat with a grease pencil before
+issued thou cutting the master tape , mark the beat with a grease pencil before thee splice the two taketh together upon the block . [End]
+positions before you splice prior thou proposal thee 1 110 110
+from letters splice 2 2 2 rejoice peace
+witness rejoice rejoice 3
+witness peace peace 1
+pooled thee splice
+given ye cutting the master tape , mark the beat with a grease pencil before
+issued ye cutting the master tape , mark the beat with a grease pencil before you splice the two taketh together upon the block . [End]
+positions before you splice prior ye proposal you 1 42 43
+from letters splice 2 2 2 face peace
+witness face face 2
+witness peace peace 1
+pooled you splice
+
+court14 early source you practicing layups at the far end , keep an eye on the rim while you dribble in from the top of the key .
+given thou practicing layups
+issued thou practicing layups at the uttermost parts of the end , keep an eye upon the brim while thou dribblest in from the top of the key . [End]
+positions while you dribble prior thou proposal thou 1 2 2
+from letters dribblest 1 18 26 rule gave
+witness rule rulest 1
+witness gave gavest 5
+pooled thou dribbleest
+given ye practicing layups
+issued ye practicing layups at the uttermost parts of the end , keep an eye upon the brim while ye dribble in from the top of the key . [End]
+positions while you dribble prior ye proposal ye 0 0 0
+from letters dribble 1 23 23 are done
+witness are are 29
+witness done done 1
+pooled ye dribble
+
+court14 near source you practicing layups at the far end , keep an eye on the rim while you dribble in from the top of the key .
+given thou practicing layups at the far end , keep an eye on the rim while
+issued thou practicing layups at the far end , keep an eye on the rim while thou dribblest in from the top of the key . [End]
+positions while you dribble prior thou proposal thou 1 2 2
+from letters dribblest 1 18 26 rule gave
+witness rule rulest 1
+witness gave gavest 5
+pooled thou dribbleest
+given ye practicing layups at the far end , keep an eye on the rim while
+issued ye practicing layups at the far end , keep an eye on the rim while ye dribble in from the top of the key . [End]
+positions while you dribble prior ye proposal ye 0 0 0
+from letters dribble 1 23 23 are done
+witness are are 29
+witness done done 1
+pooled ye dribble
+
+studio21 early source you folding the gift boxes , use the blunt edge of the tool when you score the heavy cardboard along the dotted lines .
+given thou folding the
+issued thou folding the gift boxes , use the blunt edge of the tool when thou scort the heavy cardboard by the dotted lines . [End]
+positions when you score prior thou proposal thou 1 92 92
+from letters scort 2 2 5 were are
+witness were wert 1
+witness are art 133
+pooled thou scoreest
+given ye folding the
+issued ye folding the gift boxes , use the blunt edge of the tool when ye score the heavy cardboard by the dotted lines . [End]
+positions when you score prior ye proposal ye 1 59 59
+from letters score 2 3 3 are were
+witness are are 29
+witness were were 10
+pooled ye score
+
+studio21 near source you folding the gift boxes , use the blunt edge of the tool when you score the heavy cardboard along the dotted lines .
+given thou folding the gift boxes , use the blunt edge of the tool when
+issued thou folding the gift boxes , use the blunt edge of the tool when thou scort the heavy cardboard by the dotted lines . [End]
+positions when you score prior thou proposal thou 1 92 92
+from letters scort 2 2 5 were are
+witness were wert 1
+witness are art 133
+pooled thou scoreest
+given ye folding the gift boxes , use the blunt edge of the tool when
+issued ye folding the gift boxes , use the blunt edge of the tool when ye score the heavy cardboard by the dotted lines . [End]
+positions when you score prior ye proposal ye 1 59 59
+from letters score 2 3 3 are were
+witness are are 29
+witness were were 10
+pooled ye score
+
+set distinct any_right always_right
+new 70 46 42
+both 45 32 28

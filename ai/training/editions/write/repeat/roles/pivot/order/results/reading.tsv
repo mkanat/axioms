@@ -1,0 +1,7 @@
+mode	role	S	O	U
+short	S	48	0	0
+short	O	0	48	0
+long	S	48	0	0
+long	O	0	48	0
+other	S	48	0	0
+other	O	0	48	0

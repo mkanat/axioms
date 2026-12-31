@@ -1,0 +1,9 @@
+split cut method count exact same positions short long limit repeat added both
+test 0 strong 4480 15 4480 123814 1196 2770 0 0 0 0
+test 0 each 4480 14 2419 96240 2513 1582 0 1 1 0
+test 0 units 4480 14 2488 97772 2463 1630 0 1 1 0
+test 0 reference 4480 4480 15 115682 0 0 0 0 0 0
+test 6 strong 4466 102 4466 86384 1741 2091 0 0 0 0
+test 6 each 4466 100 2801 68258 2611 1357 0 1 1 0
+test 6 units 4466 101 2848 68832 2582 1379 0 1 1 0
+test 6 reference 4466 4466 102 88830 0 0 0 0 0 0

@@ -1,0 +1,31 @@
+cut	origin	anchorA	anchorB	evidence	forecast	query_omission
+0	0,0	-	-	-	the land will mourn , each	-
+1	2,1	1 the	0 the	Mass	land will mourn , each clan	-
+2	3,2	2 land	1 land	Mass	will mourn , each clan apart	-
+3	4,3	3 shall	2 will	2006	mourn , each clan apart ,	mourn , each clan apart ,
+4	5,4	4 mourn	3 mourn	Mass	, each clan apart , the	-
+5	6,5	5 ,	4 ,	Mass	each clan apart , the clan	-
+6	7,6	6 every	5 each	89	clan apart , the clan of	clan apart , the clan of
+7	8,7	7 family	6 clan	12	apart , the clan of the	apart , the clan of the
+8	9,8	8 apart	7 apart	Mass	, the clan of the house	-
+9	19,9	18 ,	8 ,	Mass	and their wives apart , the	-
+10	20,10	19 and	9 and	Mass	their wives apart , the clan	-
+11	21,11	20 their	10 their	Mass	wives apart , the clan of	-
+12	22,12	21 wives	11 wives	Mass	apart , the clan of the	-
+13	23,13	22 apart	12 apart	Mass	, the clan of the house	-
+14	33,14	32 ,	13 ,	Mass	and their wives apart , [End]	-
+15	34,15	33 and	14 and	Mass	their wives apart , [End]	-
+16	35,16	34 their	15 their	Mass	wives apart , [End]	-
+17	36,17	35 wives	16 wives	Mass	apart , [End]	-
+18	23,18	22 apart	17 apart	Mass	, the clan of the house	-
+19	33,19	32 ,	18 ,	Mass	and their wives apart , [End]	-
+20	34,20	33 and	19 and	Mass	their wives apart , [End]	-
+21	35,21	34 their	20 their	Mass	wives apart , [End]	-
+22	36,22	35 wives	21 wives	Mass	apart , [End]	-
+23	23,23	22 apart	22 apart	Mass	, the clan of the house	-
+24	33,24	32 ,	23 ,	Mass	and their wives apart , [End]	-
+25	34,25	33 and	24 and	Mass	their wives apart , [End]	-
+26	35,26	34 their	25 their	Mass	wives apart , [End]	-
+27	36,27	35 wives	26 wives	Mass	apart , [End]	-
+28	37,28	36 apart	27 apart	Mass	, [End]	-
+29	37,28	36 apart	27 apart	Mass	[End]	-

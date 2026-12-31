@@ -1,0 +1,11 @@
+split group n normal once each units back recover each_full units_full each_end units_end
+dev systematic 60 7 7 7 7 7 7 2 2 60 60
+example	178	1	to a hundred talents of silver	to a hundred measures of wheat	to a hundred measures of wheat	to a hundred measures of wheat	to a hundred talents of silver	to a hundred talents of silver
+example	296	22	and i set him a time	and when will you return ?	and when will you return ?	and when will you return ?	and when will you return ?	and when will you return ?
+example	1801	44	should they say among the peoples	should rule over them . why	should rule over them . why	should rule over them . why	should rule over them . why	should rule over them . why
+split group n normal once each units back recover
+dev disagreement 510 487 369 22 96 483 473
+split group n normal once each units back recover each_full units_full each_end units_end
+test systematic 80 7 7 7 7 7 7 0 0 80 80
+split group n normal once each units back recover
+test disagreement 1063 1027 789 36 172 1027 993

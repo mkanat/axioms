@@ -1,0 +1,67 @@
+left miss wood06 short
+left miss wood06 long
+left miss wood06 other
+glass01 short near
+modern you in the badge pickup line , check whether the volunteers before the guests arrive at the entrance , then check on the volunteers before you pick up a map and a lanyard .
+both indices 8 21 before check between whether on after the volunteers before
+left indices 8 21 before check between whether on after the volunteers before
+given thou both thou pickest up a map and a lanyard . [End]
+given ye both ye pick up a map and a lanyard . [End]
+modern you in the badge pickup line , check on the volunteers before the guests arrive at the entrance , then check whether the volunteers before you pick up a map and a lanyard .
+both indices 8 21 before check between on whether after the volunteers before
+left indices 8 21 before check between on whether after the volunteers before
+given thou both thee pick up a map and a lanyard . [End]
+given ye both you pick up a map and a lanyard . [End]
+
+glass01 long early
+modern you in the badge pickup line , check whether the volunteers in the green shirts before the guests arrive at the entrance , then check on the volunteers in the green shirts before you pick up a map and a lanyard .
+early thou in the badge pickup line , check whether the volunteers in the green shirts before the guests come at the door , and check upon the volunteers in the green shirts before thou pickest up a map and a lanyard . [End]
+modern you in the badge pickup line , check on the volunteers in the green shirts before the guests arrive at the entrance , then check whether the volunteers in the green shirts before you pick up a map and a lanyard .
+early thou in the badge pickup line , check upon the volunteers in the green shirts before the guests come at the door , and check whether the volunteers in the green shirts before thee pick up a map and a lanyard . [End]
+
+glass01 long near
+modern you in the badge pickup line , check whether the volunteers in the green shirts before the guests arrive at the entrance , then check on the volunteers in the green shirts before you pick up a map and a lanyard .
+both indices 8 25 before check between whether on after the volunteers in the green shirts before
+left indices 8 25 before check between whether on after the volunteers in the green shirts before
+given thou both thou pickest up a map and a lanyard . [End]
+given ye both ye pick up a map and a lanyard . [End]
+modern you in the badge pickup line , check on the volunteers in the green shirts before the guests arrive at the entrance , then check whether the volunteers in the green shirts before you pick up a map and a lanyard .
+both indices 8 25 before check between on whether after the volunteers in the green shirts before
+left indices 8 25 before check between on whether after the volunteers in the green shirts before
+given thou both thee pick up a map and a lanyard . [End]
+given ye both you pick up a map and a lanyard . [End]
+
+glass01 other near
+modern you in the badge pickup line , check whether our volunteers in the green shirts before the guests arrive at the entrance , then check on the volunteers in the green shirts before you pick up a map and a lanyard .
+both no match
+left indices 8 25 before check between whether on after
+given thou both thou pickest up a map and a lanyard . [End]
+given thou left thou pickest up a map and a lanyard . [End]
+given ye both ye pick up a map and a lanyard . [End]
+given ye left ye pick up a map and a lanyard . [End]
+modern you in the badge pickup line , check on our volunteers in the green shirts before the guests arrive at the entrance , then check whether the volunteers in the green shirts before you pick up a map and a lanyard .
+both no match
+left indices 8 25 before check between on whether after
+given thou both thou pickest up a map and a lanyard . [End]
+given thou left thee pick up a map and a lanyard . [End]
+given ye both ye pick up a map and a lanyard . [End]
+given ye left you pick up a map and a lanyard . [End]
+
+equal intervals 1 through 5 short 72 72 18 5 0
+equal intervals 1 through 5 long 72 72 18 5 0
+equal intervals 1 through 5 other 72 0 0 0 0
+split rule n selected decided right filled
+dev both 266 0 0 0 111
+dev former 266 0 0 0 111
+dev left 266 5 5 1 109
+dev right 266 29 27 13 110
+dev either 266 31 29 13 108
+dev last 266 161 150 76 108
+dev presence 266 0 266 163 163
+test both 516 0 0 0 195
+test former 516 0 0 0 195
+test left 516 15 14 7 197
+test right 516 74 69 32 194
+test either 516 81 75 34 193
+test last 516 326 294 151 202
+test presence 516 0 516 330 330

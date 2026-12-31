@@ -1,0 +1,209 @@
+reference	GAL 6 7	15	sows , he will reap in
+reference	EZR 1 3	9	his god be with him ,
+reference	EZR 1 3	17	he go to jerusalem in judah
+support    omission   pass   changed-A   changed-B   distinct rows
+answer     omission   reference  cut   x   y   text  first step
+sites    pass  id  reference  x  y  A  B
+site	0	425116	LUK 8 5	0	0	the sower	“ a farmer
+site	0	393712	MAT 13 37	6	3	he that soweth	“ the one who sows
+site	0	393048	MAT 13 3	12	11	behold , the sower	“ a farmer
+site	0	407814	MRK 4 3	0	0	hearken : behold , the sower	“ listen ! a farmer
+site	0	407985	MRK 4 14	1	1	sower soweth	farmer sows
+site	1	415057	MAT 13 3	15	13	sower	farmer
+site	1	430437	MRK 4 3	5	4	sower	farmer
+site	1	430620	MRK 4 14	1	1	sower soweth	farmer sows
+site	1	448521	LUK 8 5	1	2	sower	farmer
+site	1	415762	MAT 13 37	8	7	soweth	sows
+site	1	496282	2CO 9 6	7	4	soweth	sows sparingly will also reap
+site	2	4863	GEN 9 27	6	9	him	he
+site	2	125865	DEU 33 24	13	17	him	he
+site	2	144723	1SA 26 19	32	27	him	he
+site	2	172215	1KI 8 57	15	17	him	he
+site	2	246224	2CH 36 23	61	63	him	he
+site	2	253729	PSA 35 8	21	16	him	they
+site	2	334215	JER 20 16	18	15	him	he
+site	2	415822	MAT 13 3	15	13	sower	farmer
+site	2	431227	MRK 4 3	5	4	sower	farmer
+site	2	431411	MRK 4 14	1	1	sower	farmer
+site	2	449345	LUK 8 5	1	2	sower	farmer
+site	2	416527	MAT 13 37	8	7	soweth	sows
+site	2	431412	MRK 4 14	2	2	soweth	sows
+site	2	497166	2CO 9 6	7	4	soweth	sows sparingly will also reap
+support	0 - -	1	the	a	150
+support	0 - -	1	that	who	215
+support	0 - -	1	thy	your	1085
+support	0 - -	2	the	a	483
+support	0 - -	2	let	may	48
+support	0 - -	2	that	who	1035
+support	0 - -	2	thy	your	1919
+support	0 - -	2	sower	farmer	3
+rows	0 - -	0	let	may	39
+rows	0 - -	0	shall	may	41
+rows	0 - -	1	let	may	48
+rows	0 - -	1	shall	may	47
+seed	GAL 6 7	15	soweth , who will he also
+pass	GAL 6 7	15	soweth , who will he also
+answer	0 - -	GAL 6 7	15	13	15	sows , who will he also	13,15,0,1,1,416527,2,3,1
+seed	EZR 1 3	9	his god be with him ,
+pass	EZR 1 3	9	his god be with him ,
+answer	0 - -	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+seed	EZR 1 3	17	him go up to jerusalem ,
+pass	EZR 1 3	17	him go up to jerusalem ,
+answer	0 - -	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+support	1 the a	1	that	who	215
+support	1 the a	1	thy	your	1085
+support	1 the a	2	the	a	190
+support	1 the a	2	let	may	48
+support	1 the a	2	that	who	1035
+support	1 the a	2	thy	your	1919
+rows	1 the a	0	let	may	39
+rows	1 the a	0	shall	may	41
+rows	1 the a	1	let	may	48
+rows	1 the a	1	shall	may	47
+answer	1 the a	GAL 6 7	15	13	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+answer	1 the a	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+answer	1 the a	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+support	2 the a	1	the	a	150
+support	2 the a	1	that	who	215
+support	2 the a	1	thy	your	1085
+support	2 the a	2	let	may	48
+support	2 the a	2	that	who	1035
+support	2 the a	2	thy	your	1919
+support	2 the a	2	sower	farmer	3
+rows	2 the a	0	let	may	39
+rows	2 the a	0	shall	may	41
+rows	2 the a	1	let	may	48
+rows	2 the a	1	shall	may	47
+answer	2 the a	GAL 6 7	15	13	15	sows , who will he also	13,15,0,1,1,416145,2,3,1
+answer	2 the a	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4845,6,7,2
+answer	2 the a	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4845,6,7,2
+support	2 sower farmer	1	the	a	150
+support	2 sower farmer	1	that	who	215
+support	2 sower farmer	1	thy	your	1085
+support	2 sower farmer	2	the	a	483
+support	2 sower farmer	2	let	may	48
+support	2 sower farmer	2	that	who	1035
+support	2 sower farmer	2	thy	your	1919
+rows	2 sower farmer	0	let	may	39
+rows	2 sower farmer	0	shall	may	41
+rows	2 sower farmer	1	let	may	48
+rows	2 sower farmer	1	shall	may	47
+answer	2 sower farmer	GAL 6 7	15	13	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+answer	2 sower farmer	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+answer	2 sower farmer	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+support	1 that who	1	the	a	150
+support	1 that who	1	thy	your	1085
+support	1 that who	2	the	a	483
+support	1 that who	2	let	may	48
+support	1 that who	2	that	who	296
+support	1 that who	2	thy	your	1919
+support	1 that who	2	sower	farmer	3
+rows	1 that who	0	let	may	39
+rows	1 that who	0	shall	may	41
+rows	1 that who	1	let	may	48
+rows	1 that who	1	shall	may	47
+answer	1 that who	GAL 6 7	15	13	15	sows , who will he also	13,15,0,1,1,416408,2,3,1
+answer	1 that who	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+answer	1 that who	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+support	2 that who	1	the	a	150
+support	2 that who	1	that	who	215
+support	2 that who	1	thy	your	1085
+support	2 that who	2	the	a	483
+support	2 that who	2	let	may	48
+support	2 that who	2	thy	your	1919
+support	2 that who	2	sower	farmer	3
+rows	2 that who	0	let	may	39
+rows	2 that who	0	shall	may	41
+rows	2 that who	1	let	may	48
+rows	2 that who	1	shall	may	47
+answer	2 that who	GAL 6 7	15	13	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+answer	2 that who	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4862,6,7,2
+answer	2 that who	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4862,6,7,2
+support	1 thy your	1	the	a	150
+support	1 thy your	1	that	who	215
+support	1 thy your	2	the	a	483
+support	1 thy your	2	that	who	1035
+support	1 thy your	2	thy	your	1301
+support	1 thy your	2	sower	farmer	3
+rows	1 thy your	0	let	may	39
+rows	1 thy your	0	shall	may	41
+rows	1 thy your	1	let	may	43
+rows	1 thy your	1	shall	may	47
+answer	1 thy your	GAL 6 7	15	13	15	sows , who will he also	13,15,0,1,1,416416,2,3,1
+answer	1 thy your	EZR 1 3	9	10	8	his god be with him ,	10,8,1,1,2,260081,3,3,1
+answer	1 thy your	EZR 1 3	17	17	16	him go up to jerusalem ,	18,17,0,1,1,1118,2821,3096,1
+support	2 thy your	1	the	a	150
+support	2 thy your	1	that	who	215
+support	2 thy your	1	thy	your	1085
+support	2 thy your	2	the	a	483
+support	2 thy your	2	let	may	48
+support	2 thy your	2	that	who	1035
+support	2 thy your	2	sower	farmer	3
+rows	2 thy your	0	let	may	39
+rows	2 thy your	0	shall	may	41
+rows	2 thy your	1	let	may	48
+rows	2 thy your	1	shall	may	47
+answer	2 thy your	GAL 6 7	15	13	15	sows , who will he also	13,15,0,1,1,415503,2,3,1
+answer	2 thy your	EZR 1 3	9	18	9	he go up to jerusalem ,	18,9,0,1,1,4857,6,7,2
+answer	2 thy your	EZR 1 3	17	18	17	he go up to jerusalem ,	18,17,0,1,1,4857,6,7,2
+support	2 let may	1	the	a	150
+support	2 let may	1	that	who	215
+support	2 let may	1	thy	your	1085
+support	2 let may	2	the	a	483
+support	2 let may	2	that	who	1035
+support	2 let may	2	thy	your	1919
+support	2 let may	2	sower	farmer	3
+rows	2 let may	0	let	may	39
+rows	2 let may	0	shall	may	41
+rows	2 let may	1	let	may	48
+rows	2 let may	1	shall	may	47
+answer	2 let may	GAL 6 7	15	13	15	sows , who will he also	13,15,0,1,1,416472,2,3,1
+answer	2 let may	EZR 1 3	9	10	8	his god be with him ,	10,8,1,1,2,260114,3,3,1
+answer	2 let may	EZR 1 3	17	17	16	him go up to jerusalem ,	18,17,0,1,1,1118,2821,3095,1
+retained	MAT 13 3	2	let	may	48
+retained	MAT 13 3	2	sower	farmer	2
+exclude	MAT 13 3	GAL 6 7	15	sows , who will he also	13,15,0,1,1,416507,2,3,1
+exclude	MAT 13 3	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	MAT 13 3	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	MRK 4 3	2	let	may	48
+retained	MRK 4 3	2	sower	farmer	2
+exclude	MRK 4 3	GAL 6 7	15	sows , who will he also	13,15,0,1,1,416527,2,3,1
+exclude	MRK 4 3	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	MRK 4 3	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	LUK 8 5	2	let	may	48
+retained	LUK 8 5	2	sower	farmer	2
+exclude	LUK 8 5	GAL 6 7	15	sows , who will he also	13,15,0,1,1,416527,2,3,1
+exclude	LUK 8 5	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	LUK 8 5	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	LUK 8 5 + MRK 4 3	2	let	may	48
+exclude	LUK 8 5 + MRK 4 3	GAL 6 7	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+exclude	LUK 8 5 + MRK 4 3	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	LUK 8 5 + MRK 4 3	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	LUK 8 5 + MAT 13 3	2	let	may	48
+exclude	LUK 8 5 + MAT 13 3	GAL 6 7	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+exclude	LUK 8 5 + MAT 13 3	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	LUK 8 5 + MAT 13 3	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	MAT 13 3 + MRK 4 3	2	let	may	48
+exclude	MAT 13 3 + MRK 4 3	GAL 6 7	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+exclude	MAT 13 3 + MRK 4 3	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	MAT 13 3 + MRK 4 3	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	2CH 36 23	2	let	may	48
+retained	2CH 36 23	2	sower	farmer	3
+exclude	2CH 36 23	GAL 6 7	15	sows , who will he also	13,15,0,1,1,416478,2,3,1
+exclude	2CH 36 23	EZR 1 3	9	he will depart up to jerusalem	18,9,0,1,1,4863,5,6,2
+exclude	2CH 36 23	EZR 1 3	17	he will depart up to jerusalem	18,17,0,1,1,4863,5,6,2
+retained	MAT 13 37	2	let	may	48
+retained	MAT 13 37	2	sower	farmer	3
+exclude	MAT 13 37	GAL 6 7	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+exclude	MAT 13 37	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	MAT 13 37	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	MRK 4 14	2	let	may	48
+retained	MRK 4 14	2	sower	farmer	3
+exclude	MRK 4 14	GAL 6 7	15	soweth , who will he also	13,15,0,1,1,-1,0,0,0
+exclude	MRK 4 14	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	MRK 4 14	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
+retained	2CO 9 6	2	let	may	48
+retained	2CO 9 6	2	sower	farmer	3
+exclude	2CO 9 6	GAL 6 7	15	sows , who will he also	13,15,0,1,1,416527,2,2,1
+exclude	2CO 9 6	EZR 1 3	9	he go up to jerusalem ,	18,9,0,1,1,4863,6,7,2
+exclude	2CO 9 6	EZR 1 3	17	he go up to jerusalem ,	18,17,0,1,1,4863,6,7,2
