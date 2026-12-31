@@ -1,0 +1,10 @@
+page	row	rules
+51809820	151759	all,even,odd,both,keep
+64624365	208266	odd,keep
+9965993	262445	all,odd
+27848934	273237	both
+63843322	372623	all,odd
+both	0
+earlier	77
+eligible	34795
+present	5

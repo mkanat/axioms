@@ -4,9 +4,9 @@ At book scale, asking for more positions together usually made the **first**
 prediction worse. It also made the writer much less likely to get stuck
 repeating a pair of words. On the hardest check, an exact six-token continuation
 never seen together in training, **none of the nine rules scored once** in 5,686
-book openings. There were only 4,942 openings with six real tokens left. A
-separate [article protocol](articles/plan.md) asks the same question on tens of
-thousands of distinct sources.
+book openings. There were only 4,942 openings with six real tokens left. The
+[article replication](articles/README.md) finds a first-position gain and three
+exact new six-token completions for All.
 
 [Protocol](plan.md) · [Search](write.cpp) · [Book scores](test-pg19-pairs.tsv) ·
 [Trace totals](test-pg19-details.tsv) ·
