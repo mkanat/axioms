@@ -28,6 +28,8 @@ the same positions.
 
 For the mathematical properties of the representations, start with
 [what can go in a cell](allpairs/equivalence/README.md),
+[how separate columns and shared occurrences affect all three questions](allpairs/distinctions/README.md),
+[what a whole article adds](allpairs/distinctions/scope/README.md),
 [which English collections can be recovered from joint counts](allpairs/recover/README.md),
 [opening a Collection to arbitrary depth](allpairs/recursive/README.md),
 [testing every origin](allpairs/saturation/README.md) and

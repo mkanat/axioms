@@ -17,6 +17,8 @@ sets of positions, counts, internal distances and joint observations as needed.
 | **Meaning**               | Different uses can be isolated, and the same pair can be compared for following, exchanging places, or changing in parallel with another pair. These comparisons can favor opposite answers.                                         | Even complete recovery of the text leaves the interpretation and the intended comparison unspecified. We found no general way to assign all uses their Meanings from position alone. |
 
 [Try an editable matrix](explorer/README.md) ·
+[Remove a letter from a real example](distinctions/letters.html) ·
+[Three direct comparisons](distinctions/README.md) ·
 [Minimum information on five corpora](recover/README.md) ·
 [What happens if we try every origin](saturation/README.md) ·
 [All training studies](../README.md)
@@ -57,6 +59,41 @@ ordered pairs in 37.3 million paragraphs. Copying a four-byte Mass number for
 every third position of every pair would take 245.72 PB. That is the cost of
 that particular layout, heavily affected by one very long paragraph. A matrix of
 matrices can be a rule for reading the index.
+
+## Which distinctions survive on actual text?
+
+We [checked three views](distinctions/README.md) of the same 3.39 billion
+Wikipedia training tokens. Give each test occurrence four clues on each side.
+Can we tell which outcome belongs there? Use only cases where the center itself
+has multiple observed outcomes. Count the times the held-out answer is the
+**only** one previously seen under the indicated conditions.
+
+| What is hidden                      |  Cases | Each column separately | Each side together | One occurrence for all eight |
+| ----------------------------------- | -----: | ---------------------: | -----------------: | ---------------------------: |
+| A boundary between two letters      | 71,387 |                      0 |             19,112 |                       61,681 |
+| The distance between two words      | 63,034 |                 20,420 |             13,183 |                       10,026 |
+| The destination of a one-token link | 53,335 |                 14,738 |             10,452 |                        8,897 |
+
+The first row asks about the extent of a written Mass. The next asks which of
+two placements actually occurred. The third uses an editorial choice as an
+external check on reference. Matching all eight together can remove either a
+rival or the actual answer. On letters, 5,104 full matches were missing. On
+distances, 52,135 were missing. The same mathematical inclusion has very
+different consequences in the two settings.
+
+- **How deep?** In [five real examples](distinctions/joint.md) every possible
+  seven-clue subset left both answers. All eight together resolved the boundary.
+  In 634 of 8,897 resolved link cases, smaller subsets of clues could eliminate
+  different rivals. One subset that ruled out every rival at once had to be
+  larger.
+- **How wide?** [An identical paragraph](distinctions/scope/README.md) about a
+  route in Louisville, Jefferson County, points to Kentucky in one article and
+  Georgia in another. Anything computed solely from the marked paragraph must
+  agree. In 586 recurring destination groups with enough examples on each side,
+  138 groups each matched the article set of a single Mass elsewhere in the
+  body. Intersections of any number described 219. Adding absence as a condition
+  raised this to 572, but could also describe about 530 after rearranging the
+  destinations. A representation can distinguish almost arbitrary groups.
 
 ## Exactly how much can counts recover?
 

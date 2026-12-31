@@ -22,6 +22,17 @@ the positions observed for every pair. Give its cells the actual aligned rows
 and each cell can open into another matrix, asking more questions about the same
 occurrences. [Try it on an example](allpairs/explorer/README.md).
 
+- **Do the clues have to occur together?** On 71,387 gaps between letters,
+  [separate columns](allpairs/distinctions/README.md) left both boundary choices
+  open every time in the full Wikipedia reference. A single shared occurrence
+  isolated the recorded answer 61,681 times. In five cases
+  [removing any one clue](allpairs/distinctions/letters.html) brought the rival
+  back. For word placement, demanding all eight clues often removed the actual
+  answer too.
+- **What counts as one observation?** The same complete paragraph places
+  Louisville in Jefferson County in two
+  [different states](allpairs/distinctions/scope/README.md). The rest of the
+  article supplies a distinction missing from that paragraph.
 - **What remains recoverable?** In Brown, Books and WikiText, the pooled counts
   of every three positions with their signed offsets determine every training
   row with its repetitions. In

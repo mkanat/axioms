@@ -12,6 +12,8 @@ consecutive. The [definitions and argument](../README.md) apply to arbitrary
 bags of nonempty rows with these counts. They use neither the length of each
 original row nor the number of different rows as an extra observation.
 
+[Scale-up plan](../scale.md) · [Results on five training sets](../README.md)
+
 ## Why four?
 
 **Three leave alternatives.** The
