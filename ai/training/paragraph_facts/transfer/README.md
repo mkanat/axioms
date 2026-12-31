@@ -79,8 +79,10 @@ choice of this family of forms, matter. This is constrained composition.
 
 ## What held up?
 
-The [scoring pass](evaluate.py) compares whole strings after tokenization and
-case folding. Every row uses the same 9,174 people. Missing answers fail.
+The [scoring pass](evaluate.py) compares the two complete city names after
+tokenization and case folding, plus both years. The reference supplies those
+four fields. The writer supplies the surrounding sentence, whose wording
+receives no score. Every row uses the same 9,174 people. Missing answers fail.
 “Complete” requires both names and both years, including when a wrong value was
 supplied.
 
@@ -102,7 +104,7 @@ supplied.
 
 The main result is 1,998/9,174 overall, 1,998/8,067 on matched titles, and
 1,998/4,056 (49.3%) on complete sentences. Relative to using only the opening,
-1,733 people gained a correct sentence and six lost one. Relative to the earlier
+1,733 people gained a four-field match and six lost one. Relative to the earlier
 full-article rule, the counts were 199 and 32. The lower-coverage rule without
 fallback gave 1,903/2,654 (71.7%) on complete sentences. It retains all but 95
 successes. Just five of 1,842 fallback city answers with only a number for local
@@ -128,7 +130,7 @@ lists accepted 7,895 and 7,901 respectively with **7,855 in common**. Only 22
 chosen city strings changed. This test has little power to distinguish the
 identities of frequent V occupants. Likewise, one return trip increased the
 2,996 starting names to 74,411. It added many eligible answers while reducing
-the number of correct sentences.
+the number of four-field matches.
 
 A loss illustrates the distinction. In
 [Ed Bailey's article](https://en.wikipedia.org/?curid=1904655) the earlier rule
@@ -140,11 +142,12 @@ the latter is a region containing the requested place.
 
 A [whole-corpus search](overlap.py) found none of the 4,056 complete sentences
 intact in a training paragraph. Dropping the subject found one. The single match
-also survived removal of `was born in` and was wrong. Of 1,998 correct
-sentences, 208 had their birth clause starting at `was` somewhere in training,
-164 had their death clause starting at `died`, and 34 had both separately. These
-counts test literal reuse. All selected names and dates came from source
-positions. The reference and article collections may also share factual sources.
+also survived removal of `was born in` and was wrong. Of 1,998 sentences with
+all four fields right, 208 had their birth clause starting at `was` somewhere in
+training, 164 had their death clause starting at `died`, and 34 had both
+separately. These counts test literal reuse. All selected names and dates came
+from source positions. The reference and article collections may also share
+factual sources.
 
 We selected 40 people per outcome type by digest. Two agent readers in separate
 contexts [judged each display](rubric.md) using the heading, lead, date evidence
@@ -158,7 +161,7 @@ on all three codes on 157 of 160 displays. This is a stratified diagnostic.
 | Earlier choices on that revised group |    345 |              32 |                                                     4 |              2 |
 | Newly completed                       |    266 |              88 |                                                     9 |             12 |
 
-Eleven exact sentences among the revised and newly completed samples lacked
+Eleven four-field matches among the revised and newly completed samples lacked
 unanimous explicit support. For
 [Sammy Drake](https://en.wikipedia.org/?curid=28238629), the proposed birthplace
 matched the record. The selected passage names a school there. The surrounding

@@ -12,12 +12,12 @@ preferring proximity restores the reference answer. See
 We tried this change of origin from [Similarity from Symbols](../../symbols.md)
 in four studies.
 
-| Continuation                                                                     | Test                     |                                                   Main result |
-| -------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------: |
-| Two different city names for the same person, below                              | 556 people               |             104 exact pairs, up from 1 in the first paragraph |
-| [A full sentence with both cities and both years](transfer/README.md)            | 9,174 players            |     1,998 exact sentences, up from 271 in the first paragraph |
-| [First and last major league appearances](career/README.md)                      | The same 9,174 players   | 1,860 exact different-year pairs, 1,159 exact same-year pairs |
-| [Generated cities select state names and complete six fields](regions/README.md) | 8,659 and 1,439 US pairs |                   1,851 and 70 entirely correct continuations |
+| Continuation                                                                     | Test                     |                                                          Main result |
+| -------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------: |
+| Two different city names for the same person, below                              | 556 people               |                    104 exact pairs, up from 1 in the first paragraph |
+| [A full sentence with both cities and both years](transfer/README.md)            | 9,174 players            | 1,998 with all four fields right, up from 271 in the first paragraph |
+| [First and last major league appearances](career/README.md)                      | The same 9,174 players   |        1,860 exact different-year pairs, 1,159 exact same-year pairs |
+| [Generated cities select state names and complete six fields](regions/README.md) | 8,659 and 1,439 US pairs |                          1,851 and 70 entirely correct continuations |
 
 These are factual continuations with a supplied subject and a narrow family of
 openings. The subject's article is available for answering. Each study learns
