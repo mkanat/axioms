@@ -422,8 +422,8 @@ elsewhere.
 ### A Recursive Process for Learning
 
 Once we can align by Mobility, we could potentially use that information to
-learn more about _Meaning_. In other words, there is potentially a recursive or
-reciprocal process:
+learn more about _Meaning_. In other words, there is potentially a recursive
+and/or reciprocal process:
 
 - Mass helps us discover Mobility.
 - Mobility helps us discover Meaning.
