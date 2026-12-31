@@ -1,0 +1,5 @@
+cut	group	method	joins	linked-right	one-change	one-shared-position	three-plus-changes
+0	actual-joins	checked	3803	3803	1507	3059	1458
+0	actual-joins	splice	6410	2242	2972	1493	927
+8	actual-joins	checked	288	288	114	245	96
+8	actual-joins	splice	907	402	551	462	145
