@@ -61,6 +61,10 @@ expected with the end letters fixed. For the exchange that was 649 against
 399.8. All four chains that look back two or three signs beat the exchange,
 whichever way they were weighted.
 
+[Similarity from Symbols](../../../symbols.md) supplies the alignment behind the
+exchange. Ranking the results by their number of witnesses was
+[our own choice](rules.md), and that ranking is what the chain improved on.
+
 In English the exchange won in all five samples. One possible reason is that
 English words often reuse whole parts, which the exchange can find. In Voynich
 the few signs just before were a better guide. We have not tested that

@@ -36,6 +36,11 @@ joined reading, 263 to 111 on quire M and 260 to 105 on T. On the 2,680 lines of
 eight or more words it recovered 584 against 150. It gained 878 lines and lost
 110 that our divider had right.
 
+The weakest-boundary rule came from our
+[ordering experiment](../../ordering/README.md).
+[Similarity from Symbols](../../../symbols.md) does not propose it, so this
+comparison does not test that paper's account of Mobility.
+
 **Better proposals did not help our divider on Voynich.** The
 [letter chain](writing.md#does-an-ordinary-letter-chain-do-as-well) finds more
 real Voynich spellings than the exchange, yet its words gave fewer complete

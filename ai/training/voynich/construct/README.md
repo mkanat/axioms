@@ -83,8 +83,14 @@ our 437. It needs no list of words. On English a chain like this recovers
 2,441–2,563 lines, against our 929–1,044.
 [The comparison](spaces.md#ordinary-methods-do-better)
 
-So these results tell us what the signs reveal about spellings and spaces. They
-are not evidence that our methods are the best way to find it.
+**What lost was our choice of rules.**
+[Similarity from Symbols](../../../symbols.md) supplies the alignments and the
+signed positions. It does not say to rank a new spelling by its number of
+witnesses, or to judge a division by its weakest boundary. Our experiments
+[added those rules](#what-came-from-the-paper). The letter chains are standard
+outside methods, which we used only for comparison. So these tests show that our
+rules are not the best way to use the signs. They do not test the paper's
+account of Mobility.
 
 ## An actual construction
 
@@ -203,7 +209,8 @@ categories or verify that an invented line says anything.
   a prefix and find spaces. We ran those implementations on EVA. No English
   vocabulary, dictionary, model weights or outside grammar enters.
 - We also [tested extensions](rules.md). Counting three-corner witnesses, the
-  proposal budgets, looking at two signs on opposite sides of a space, and
+  proposal budgets, looking at two signs on opposite sides of a space, comparing
+  divisions by their weakest boundary, and
   [voting by excess over rearrangements](order_plan.md) are experimental
   decisions. The last of these contributes to the 83.7% mean ordering rank
   discussed [here](order.md). That number is a rank among permutations. It would
