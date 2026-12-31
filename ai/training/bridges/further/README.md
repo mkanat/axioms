@@ -160,6 +160,10 @@ The [longer-row comparison](longer/README.md) keeps four more positions fixed
 around two changing words. When we could instead keep both immediate neighbors
 of the new word fixed, those direct matches supplied more confirmed placements.
 
+The [comparison with several origins](joint/README.md) holds two specific
+exchanges fixed and asks what a third can decide. It also
+[tests actual continuations](joint/writing.md) up to five tokens long.
+
 ## Reading the proposed Meanings
 
 Show one use in D of each word, keeping the eight original words and other three
