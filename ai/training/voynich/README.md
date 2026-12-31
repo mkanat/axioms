@@ -1,5 +1,7 @@
 # Reproduction by position in the Voynich manuscript
 
+[Testing positional rules on unseen folios](grammar.md)
+
 **Four EVA character positions or two whole-word positions** uniquely determine
 the 5,385 nonempty text units in the
 [Zandbergen–Landini transcription, version 3b](https://www.voynich.nu/data/ZL3b-n.txt).
