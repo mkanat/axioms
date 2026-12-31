@@ -1,0 +1,39 @@
+openings 271011
+one-site 67750
+without-repeat 190752
+move-tied 98407
+Additional whole-passage queries 99
+00 62 queries 47494844 rows 1000001180 tokens 10 observed here, 10 total
+01 63 queries 48084841 rows 1000000385 tokens 12 observed here, 20 total
+02 64 queries 47269426 rows 1000000848 tokens 7 observed here, 22 total
+03 62 queries 22284761 rows 559276963 tokens 3 observed here, 24 total
+Additional whole-passage matches 3
+method group cuts pages hit_pages hits direct_literal insert_after suffix original_prefer
+move absent 10587 4813 427 1241 172 1020 230 1191
+move absent-P 10514 4785 426 1240 169 1020 229 1190
+move all 16653 6504 827 2493 282 1854 343 2442
+move complete 14840 5959 805 2291 215 1688 267 2234
+move complete-absent 9251 4315 413 1113 126 908 179 1059
+move complete-absent-two 3487 1873 253 717 80 512 96 706
+move complete-absent-untied 5828 2894 386 1043 108 844 148 993
+move complete-whole 5589 2142 425 1178 89 780 88 1175
+move direct 6063 2256 434 1252 110 834 113 1251
+move elsewhere 76 47 1 1 3 0 1 1
+move elsewhere-match 3 2 0 0 0 0 0 0
+move elsewhere-miss 73 45 1 1 3 0 1 1
+move partial 1813 1343 146 202 67 166 76 208
+move whole 6066 2257 434 1252 110 834 113 1251
+step absent 10800 4665 420 1233 161 1071 237 1190
+step absent-P 10724 4641 418 1230 161 1068 236 1189
+step all 17334 6228 815 2472 237 2002 375 2453
+step complete 15518 5688 787 2272 177 1828 296 2245
+step complete-absent 9472 4169 406 1108 118 955 186 1060
+step complete-absent-two 2694 1295 243 700 73 552 97 697
+step complete-absent-untied 5208 2466 373 1022 102 884 151 976
+step complete-whole 6046 2062 412 1164 59 873 110 1185
+step direct 6531 2183 427 1239 76 931 138 1263
+step elsewhere 79 46 2 3 0 3 1 1
+step elsewhere-match 3 2 0 0 0 0 0 0
+step elsewhere-miss 76 44 2 3 0 3 1 1
+step partial 1816 1303 147 200 60 174 79 208
+step whole 6534 2184 427 1239 76 931 138 1263

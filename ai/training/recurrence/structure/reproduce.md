@@ -42,6 +42,7 @@ do
     python3 -m ai.training.recurrence.structure.audit "$split"
     python3 -m ai.training.recurrence.structure.masses "$split" >"$d/$split-masses.txt"
     python3 -m ai.training.recurrence.structure.changes "$split" >"$d/$split-changes.txt"
+    python3 -m ai.training.recurrence.structure.reuse "$split" >"$d/$split-reuse.txt"
 done
 sha256sum -c ai/training/recurrence/structure/results.sha256
 ```
@@ -151,6 +152,18 @@ below live under `tmp/symbols/recurrence/structure` with a split prefix.
   X was cut short. These [development](dev-changes.txt) and
   [test](test-changes.txt) tables were added after the main comparison. A page
   can contribute to more than one group.
+- [reuse.py](reuse.py) applies the whole-passage screen to Exact first after
+  testing. Each moving vote supplies a first training site. Check its two
+  occurrences of Y and the actual words D and E. If that site contains P too,
+  the passage has a direct witness. If P was absent everywhere in the
+  independent scan, the whole passage is impossible. Search all training
+  paragraphs for the remaining queries. These have an occurrence of P elsewhere
+  but no exact P in the original pool. Check each new whole witness in the text
+  and scan again for any reported absence. The [development](dev-reuse.txt) and
+  [test](test-reuse.txt) tables count each method's return proposals, including
+  those supported by one vote. The initial four lines count all eligible
+  openings including those near End. The table itself requires six real
+  positions available.
 
 ## Read a primary report
 

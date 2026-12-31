@@ -184,6 +184,12 @@ same whole-continuation vote.
 - **Exact first** uses just the sites with an identical P when any qualify.
   Otherwise use Ends.
 
+The three-page, three-opening support requirement applies to the original pair
+of origins. The sites left after this further selection can be few. On 67,750 of
+the 271,011 eligible test openings Exact first kept just one site. On 190,752 it
+kept no site with a return. The whole moving vote was tied on 98,407 openings.
+The first contributing site breaks the tie.
+
 The [initial plan](plan.md) covers the first three. On development, Nearest did
 better than Ends when P matched in full. Ends did better elsewhere. We
 [recorded Exact first](comparison.md) after seeing some other test results and
@@ -247,6 +253,21 @@ for **2,806** of the gain. Switching from an original return to a literal answer
 added 155, and from Suffix to a return added 75. Where both moved X, Exact first
 lost 24 overall. A better choice of observations helps even in writing that does
 not call for X.
+
+We also [repeated the whole-passage check](test-reuse.txt) on the new
+observations. The columns below include only proposals returning X in full, even
+when supported by just one site. Each writer chooses its own sample.
+
+| Exact first on test | Exact answers / cuts | With whole passage | Without whole passage |
+| ------------------- | -------------------: | -----------------: | --------------------: |
+| Move                |       2,291 / 14,840 |      1,178 / 5,589 |         1,113 / 9,251 |
+| Step                |       2,272 / 15,518 |      1,164 / 6,046 |         1,108 / 9,472 |
+
+On the **9,251** Move proposals without a whole passage, the paired literal vote
+got 126 right. Inserting X after voting got 908. Prefer got 1,059 and Suffix
+got 179. The 1,113 hits from moving X before voting were spread over 413 pages.
+The table omits 202 hits among 1,813 truncated proposals for Move and 200 among
+1,816 for Step.
 
 ## When even P is new
 

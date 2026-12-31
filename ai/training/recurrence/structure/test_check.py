@@ -10,9 +10,12 @@ import tempfile
 import unittest
 from array import array
 from pathlib import Path
+from unittest.mock import patch
 
-from ai.training.recurrence.ledger import numbers, records
+from ai.training.recurrence.ledger import Trial, numbers, records
+from ai.training.recurrence.structure import collect
 from ai.training.recurrence.structure.absence import compile_check, queries
+from ai.training.recurrence.structure.reuse import propose
 from ai.training.recurrence.structure.test_structure import index
 from ai.training.recurrence.survey import prepare
 
@@ -125,3 +128,57 @@ class Exact(unittest.TestCase):
             self.assertEqual(c["move"], a["move"])
             self.assertEqual(c["step_vote"], "1 1 2 6")
             self.assertEqual(numbers(c["step"]), (*t.encode(["absent", "one"]), 0))
+
+
+class PairedReuse(unittest.TestCase):
+    """Test the short paths in the second whole-passage check."""
+
+    def test_donor(self) -> None:
+        """Change the prompt while holding the training site fixed."""
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            base = home / "index"
+            base.mkdir()
+            t = index(["red a b c d e of red is nice here", "green blue"], base)
+            (home / "sites").write_bytes(array("I", [0, 6, 1, 1]).tobytes())
+            (home / "frames").write_text("1 2 3 4 5 0 1 1\n", encoding="utf-8")
+            with (
+                patch.object(collect, "DATA", home),
+                patch.object(collect, "SOURCE", home),
+            ):
+                pool = collect.Sites()
+            actual = tuple(t.encode(["of", "green", "blue", "is", "nice", "here"]))
+            output = " ".join(str(x) for x in actual)
+            literal = " ".join(str(w) for w in t.text[t.starts[0] + 6 : t.starts[1]])
+            d = dict.fromkeys(("move", "after", "step", "after_step"), output)
+            d.update(
+                row="0",
+                w="2",
+                move_vote="1 0 0 1",
+                step_vote="1 0 0 1",
+                literal=literal,
+                column=literal,
+            )
+            for origin, position, expected in (
+                ("green blue a b c d e", "0 1", "direct"),
+                ("green blue a b of c d e", "-1 -1", "absent-P"),
+                ("green blue a b of c d e", "5 0", "elsewhere"),
+            ):
+                p = tuple(t.encode(origin.split()))
+                d.update(cut=str(len(p)), exact=str(int(expected == "direct")))
+                trial = Trial(
+                    0,
+                    len(p),
+                    p,
+                    actual,
+                    clear=True,
+                    data=d,
+                    fixed={},
+                    replies={"move": actual, "end_whole": ()},
+                )
+                move, step = propose(pool, trial, d, position)
+                self.assertEqual((move.method, step.method), ("move", "step"))
+                for case in (move, step):
+                    self.assertEqual(case.group, expected)
+                    self.assertEqual(case.pattern.tail, actual[3:])
+                    self.assertEqual(case.scores, (1, 0, 1, 0, 0))
