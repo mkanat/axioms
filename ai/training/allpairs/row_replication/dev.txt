@@ -1,0 +1,62 @@
+wiki dev [('contributing', 60), ('eligible', 1383), ('included', 60), ('rows', 1826), ('tokens', 209061), ('windows', 1526)]
+all trials 1383 documents 60 weight equivalent 28.11 largest 111
+coverage out of 5532 [('cross', 5522), ('diagram', 5522), ('edge-cross', 5532), ('edge-diagram', 5532), ('edge-noise', 5532), ('edge-total', 5532), ('noise', 5522), ('total', 5532)]
+all method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+full 890 94 399 67.75 0 0 0 0 0 60 0
+total 896 18 469 65.44 64 36 40 94 14 17 29
+diagram 944 10 429 68.62 32 41 43 19 23 21 16
+noise 675 11 697 49.20 211 41 44 466 7 4 49
+cross 924 10 449 67.17 41 43 41 50 18 17 25
+balanced 859 149 375 67.50 94 107 106 98 22 8 30
+edge-shared 485 614 284 57.27 109 209 413 152 8 4 48
+edge-total 502 577 304 57.16 114 202 391 166 9 3 48
+edge-diagram 506 577 300 57.45 115 203 390 164 8 3 49
+edge-noise 461 577 345 54.19 111 207 386 209 5 4 51
+edge-cross 501 577 305 57.09 113 203 390 167 8 3 49
+macro {'full': 68.481, 'total': 66.558, 'diagram': 70.232, 'noise': 48.64, 'cross': 66.487, 'balanced': 66.5, 'edge-shared': 57.154, 'edge-total': 57.33, 'edge-diagram': 57.218, 'edge-noise': 52.508, 'edge-cross': 57.261}
+disjoint trials 258 documents 60 weight equivalent 30.99 largest 19
+coverage out of 1032 [('cross', 1028), ('diagram', 1029), ('edge-cross', 1032), ('edge-diagram', 1032), ('edge-noise', 1032), ('edge-total', 1032), ('noise', 1030), ('total', 1032)]
+disjoint method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+full 164 25 69 68.41 0 0 0 0 0 60 0
+total 163 4 91 63.95 9 12 9 22 9 34 17
+diagram 178 1 79 69.19 6 12 12 4 13 36 11
+noise 124 1 133 48.26 36 13 11 89 10 14 36
+cross 178 1 79 69.19 11 11 13 8 15 32 13
+balanced 155 35 68 66.86 12 24 24 16 17 22 21
+edge-shared 103 101 54 59.50 22 36 74 26 10 20 30
+edge-total 104 97 57 59.11 22 37 71 29 10 19 31
+edge-diagram 106 97 55 59.88 22 37 71 27 10 20 30
+edge-noise 100 97 61 57.56 20 40 68 34 8 18 34
+edge-cross 104 97 57 59.11 22 37 71 29 11 19 30
+macro {'full': 68.174, 'total': 64.553, 'diagram': 69.727, 'noise': 49.194, 'cross': 69.236, 'balanced': 64.742, 'edge-shared': 57.238, 'edge-total': 56.985, 'edge-diagram': 57.367, 'edge-noise': 52.57, 'edge-cross': 57.214}
+pg19 dev [('contributing', 32), ('eligible', 21740), ('excluded', 18), ('included', 32), ('rows', 27742), ('tokens', 1711717), ('windows', 27582)]
+all trials 21740 documents 32 weight equivalent 21.82 largest 1929
+coverage out of 86960 [('cross', 86476), ('diagram', 86765), ('edge-cross', 86960), ('edge-diagram', 86960), ('edge-noise', 86960), ('edge-total', 86960), ('noise', 86744), ('total', 86960)]
+all method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+full 11320 2490 7930 57.80 0 0 0 0 0 32 0
+total 11921 1013 8806 57.16 1066 747 730 1212 10 1 21
+diagram 12032 858 8850 57.32 461 831 839 561 9 3 20
+noise 10468 863 10409 50.14 3718 826 849 5372 4 0 28
+cross 12033 870 8837 57.35 424 815 867 495 12 0 20
+balanced 9114 5196 7430 53.87 1680 2566 3256 2188 6 1 25
+edge-shared 5642 10710 5388 50.58 1215 4284 6018 1916 1 0 31
+edge-total 6146 9579 6015 50.30 1433 3922 5531 2258 2 0 30
+edge-diagram 6383 9557 5800 51.34 1574 3913 5520 2174 4 0 28
+edge-noise 6086 9557 6097 49.97 1816 3905 5528 2705 6 0 26
+edge-cross 6168 9557 6015 50.35 1412 3923 5510 2237 1 0 31
+macro {'full': 59.855, 'total': 59.056, 'diagram': 59.208, 'noise': 50.084, 'cross': 59.488, 'balanced': 56.102, 'edge-shared': 51.686, 'edge-total': 51.551, 'edge-diagram': 52.381, 'edge-noise': 50.249, 'edge-cross': 51.517}
+disjoint trials 3608 documents 32 weight equivalent 21.85 largest 318
+coverage out of 14432 [('cross', 14343), ('diagram', 14401), ('edge-cross', 14432), ('edge-diagram', 14432), ('edge-noise', 14432), ('edge-total', 14432), ('noise', 14394), ('total', 14432)]
+disjoint method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+full 1867 404 1337 57.34 0 0 0 0 0 32 0
+total 2001 171 1436 57.83 184 130 103 180 13 4 15
+diagram 2005 143 1460 57.55 86 145 122 90 17 3 12
+noise 1773 143 1692 51.12 631 134 133 856 9 1 22
+cross 1975 145 1488 56.75 66 134 135 87 14 3 15
+balanced 1550 840 1218 54.60 289 443 513 353 11 0 21
+edge-shared 940 1782 886 50.75 217 711 981 320 4 0 28
+edge-total 1018 1606 984 50.47 257 648 920 369 4 0 28
+edge-diagram 1058 1604 946 51.55 288 643 923 357 5 0 27
+edge-noise 998 1604 1006 49.89 301 645 921 432 5 1 26
+edge-cross 1020 1604 984 50.50 251 647 919 362 4 0 28
+macro {'full': 58.676, 'total': 59.293, 'diagram': 59.006, 'noise': 52.791, 'cross': 58.44, 'balanced': 57.861, 'edge-shared': 52.665, 'edge-total': 52.492, 'edge-diagram': 53.325, 'edge-noise': 50.176, 'edge-cross': 52.646}

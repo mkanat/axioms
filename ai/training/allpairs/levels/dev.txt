@@ -1,0 +1,102 @@
+brown train Counts(docs=396, rows=45583, windows=43603, used=32136) 44017
+edges training shared near, crossed 77793 72292
+full training shared near, crossed 252168 226221
+brown dev Counts(docs=52, rows=5849, windows=5589, used=4402) 14115
+pairs hits [('common', 24850), ('flat', 254701), ('nested', 319103), ('row', 416035), ('shuffled', 261948)]
+edges hits [('diagram', 17605), ('noise', 17608), ('total', 17608)]
+full hits [('diagram', 17574), ('noise', 17571), ('total', 17607)]
+overall method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+flat 2236 1 2165 50.81 0 0 0 0 0 52 0
+row 2215 3 2184 50.35 983 2 0 1004 24 1 27
+nested 2292 10 2100 52.18 959 5 4 899 25 5 22
+shuffled 2286 1 2115 51.94 1058 1 1 1008 26 3 23
+common method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+flat 2028 503 1871 51.78 0 0 0 0 0 52 0
+row 1139 2339 924 52.44 444 882 954 379 27 1 24
+nested 1114 2338 950 51.86 429 881 954 389 24 6 22
+shuffled 2159 165 2078 50.92 927 241 253 959 20 3 29
+edges method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 1426 2022 954 55.36 0 0 0 0 0 52 0
+total 1473 1916 1013 55.22 2 46 60 1 12 15 25
+diagram 1482 1914 1006 55.41 0 60 48 4 22 12 18
+noise 1336 1914 1152 52.09 198 52 56 340 9 5 38
+edges-vs-flat method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+flat 2236 1 2165 50.81 0 0 0 0 0 52 0
+shared 1426 2022 954 55.36 674 981 1042 443 38 1 13
+total 1473 1916 1013 55.22 697 929 988 473 36 2 14
+diagram 1482 1914 1006 55.41 700 929 986 469 38 1 13
+noise 1336 1914 1152 52.09 665 930 985 581 29 2 21
+edges-unseen method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 43 16 30 57.30 0 0 0 0 0 29 0
+total 43 13 33 55.62 0 0 3 0 0 27 2
+diagram 45 13 31 57.87 0 2 1 0 1 27 1
+noise 38 13 38 50.00 7 0 3 12 2 20 7
+seen 25 41 23 51.12 0 20 31 0 12 4 13
+unseen 47 7 35 56.74 2 10 7 4 7 14 8
+full method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 2368 732 1302 62.11 0 0 0 0 0 52 0
+total 2532 354 1516 61.54 26 190 188 52 21 4 27
+diagram 2560 283 1559 61.37 35 226 223 69 20 5 27
+noise 2030 285 2087 49.35 549 240 211 1125 6 1 45
+full-unseen method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 260 73 147 61.77 0 0 0 0 0 46 0
+total 281 24 175 61.04 4 24 25 7 11 22 13
+diagram 292 21 167 63.02 11 33 19 12 17 17 12
+noise 225 21 234 49.06 64 25 27 124 9 10 27
+seen 253 69 158 59.90 0 51 67 1 7 21 18
+unseen 253 85 142 61.56 37 69 65 40 17 11 18
+breadth method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+edges 1426 2022 954 55.36 0 0 0 0 0 52 0
+full 2368 732 1302 62.11 329 1161 795 215 48 1 3
+balanced 1982 1192 1228 58.56 266 1060 864 223 36 3 13
+wiki train Counts(docs=1000, rows=29701, windows=24712, used=21993) 87316
+edges training shared near, crossed 64313 59369
+full training shared near, crossed 827921 733750
+wiki dev Counts(docs=60, rows=1826, windows=1526, used=1383) 17551
+pairs hits [('common', 4727), ('flat', 52052), ('nested', 86271), ('row', 115981), ('shuffled', 70897)]
+edges hits [('diagram', 5531), ('noise', 5531), ('total', 5532)]
+full hits [('diagram', 5373), ('noise', 5358), ('total', 5532)]
+overall method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+flat 693 7 683 50.36 0 0 0 0 0 60 0
+row 705 2 676 51.05 340 1 4 329 23 14 23
+nested 687 10 686 50.04 282 5 8 285 25 9 26
+shuffled 695 0 688 50.25 346 2 5 346 24 9 27
+common method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+flat 423 561 399 50.87 0 0 0 0 0 60 0
+row 130 1141 112 50.65 51 290 290 54 26 9 25
+nested 132 1131 120 50.43 44 285 285 50 23 12 25
+shuffled 623 178 582 51.48 198 241 210 205 31 3 26
+edges method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 485 614 284 57.27 0 0 0 0 0 60 0
+total 500 577 306 57.01 1 17 20 3 10 41 9
+diagram 504 577 302 57.30 0 21 16 2 11 41 8
+noise 406 577 400 50.22 193 15 22 287 16 10 34
+edges-vs-flat method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+flat 693 7 683 50.36 0 0 0 0 0 60 0
+shared 485 614 284 57.27 233 310 303 141 32 12 16
+total 500 577 306 57.01 239 292 284 151 34 10 16
+diagram 504 577 302 57.30 241 292 284 149 33 11 16
+noise 406 577 400 50.22 189 293 283 196 26 8 26
+full method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 890 94 399 67.75 0 0 0 0 0 60 0
+total 878 18 487 64.14 84 38 38 134 11 15 34
+diagram 881 16 486 64.28 89 36 54 128 13 17 30
+noise 705 18 660 51.63 200 38 52 416 6 5 49
+breadth method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+edges 485 614 284 57.27 0 0 0 0 0 60 0
+full 890 94 399 67.75 152 413 209 109 48 4 8
+balanced 859 149 375 67.50 154 395 228 96 44 5 11
+edges-unseen method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 30 17 19 58.33 0 0 0 0 0 17 0
+total 30 14 22 56.06 1 1 2 2 2 12 3
+diagram 31 14 21 57.58 0 2 1 1 2 13 2
+noise 22 14 30 43.94 12 1 2 21 5 2 10
+seen 21 34 11 57.58 0 14 15 0 5 7 5
+unseen 25 23 18 55.30 1 6 12 0 3 10 4
+full-unseen method win tie loss pct changes(+2,+1,-1,-2) docs(+/=/-)
+shared 355 35 180 65.35 0 0 0 0 0 48 0
+total 365 5 200 64.47 35 13 17 38 12 20 16
+diagram 352 7 211 62.37 46 12 24 57 12 19 17
+noise 290 10 270 51.75 92 17 20 168 9 6 33
+seen 353 34 183 64.91 1 15 18 2 7 30 11
+unseen 250 195 125 60.96 37 81 113 46 14 13 21

@@ -1,0 +1,92 @@
+measure	all0	all1	all2	all3	new0	new1	new2	new3
+added_vs_direct	15	221	875	1691	0	159	692	1486
+added_vs_matched	1	116	523	1042	0	83	407	919
+added_vs_veto	15	307	1017	1906	0	216	819	1666
+changed_paired_direct	11	331	1260	1977	0	240	997	1673
+changed_paired_flattened	0	12	192	255	0	11	169	222
+changed_paired_pooled	5	164	667	1143	0	108	529	958
+changed_paired_priority	11	305	1110	1707	0	221	888	1455
+changed_priority_direct	2	85	322	521	0	65	253	445
+changed_recursive_direct	13	279	902	1410	0	203	723	1206
+changed_recursive_matched	1	80	382	675	0	63	308	582
+changed_recursive_veto	10	59	268	490	0	41	216	418
+depth_three	0	0	0	0	0	0	0	0
+early	123	4622	17976	35263	0	3121	13809	29419
+early_wrong_change	123	1022	2667	4499	0	712	2020	3643
+edits_direct	162	6271	12086	19603	0	3813	8885	15753
+edits_flattened	175	6290	12627	20652	0	3817	9295	16640
+edits_matched	173	6239	12180	19852	0	3792	8952	15961
+edits_paired	175	6290	12627	20652	0	3817	9295	16640
+edits_pooled	174	6274	12443	20365	0	3798	9160	16384
+edits_priority	164	6358	12433	20166	0	3880	9159	16234
+edits_recursive	173	6239	12180	19852	0	3792	8952	15961
+edits_veto	162	6172	11904	19338	0	3744	8730	15523
+gain_vs_direct	0	0	92	40	0	0	69	39
+gain_vs_matched	0	0	12	9	0	0	8	9
+gain_vs_veto	0	0	183	50	0	0	157	43
+hit_direct	3536	4700	807	57	0	2727	595	43
+hit_matched	3536	4700	890	89	0	2727	659	74
+hit_paired	3536	4700	1201	134	0	2727	907	110
+hit_pooled	3536	4700	1193	125	0	2727	906	105
+hit_recursive	3536	4700	899	97	0	2727	664	82
+hit_single	3536	4700	0	0	0	2727	0	0
+hit_veto	3536	4700	716	47	0	2727	507	39
+later_changed	13	315	2624	4671	0	218	1723	3498
+later_fixed	13	161	884	1542	0	101	514	1090
+later_lost	1	142	718	118	0	102	464	90
+later_positions	432	18183	71568	157502	0	12308	55263	132340
+later_spoiled	2	173	1258	1796	0	130	860	1340
+later_won	11	126	575	507	0	78	289	300
+later_wrong	15	637	16034	66780	0	462	12525	56148
+loss_vs_direct	0	0	0	0	0	0	0	0
+loss_vs_matched	0	0	3	1	0	0	3	1
+loss_vs_veto	0	0	0	0	0	0	0	0
+lost_paired_direct	0	96	49	4	0	63	41	2
+lost_paired_flattened	0	0	11	7	0	0	8	6
+lost_paired_pooled	0	49	50	8	0	32	41	8
+lost_paired_priority	0	76	46	13	0	48	38	11
+lost_priority_direct	0	36	16	0	0	27	13	0
+lost_recursive_direct	0	50	153	27	0	39	133	21
+lost_recursive_matched	0	0	34	9	0	0	28	5
+lost_recursive_veto	0	26	18	0	0	23	18	0
+n	3536	10323	20120	35492	0	6525	15312	29601
+paired_added	3	167	1246	2069	0	129	1051	1807
+paired_gain	0	0	302	37	0	0	243	28
+paired_over_pooled	0	0	27	10	0	0	16	6
+pick_direct	3378	4366	748	55	0	2508	552	43
+pick_flattened	3378	4390	1044	96	0	2538	785	80
+pick_matched	3378	4388	688	54	0	2524	489	44
+pick_paired	3378	4390	1055	101	0	2538	793	83
+pick_pooled	3378	4389	1041	87	0	2539	792	72
+pick_priority	3378	4330	774	76	0	2481	567	64
+pick_recursive	3378	4388	683	64	0	2524	484	57
+pick_veto	3378	4414	661	45	0	2547	469	39
+pool_direct	3702	17054	34873	59371	0	10649	26242	48897
+pool_matched	3717	17275	35748	61062	0	10808	26934	50383
+pool_paired	3720	17442	36994	63131	0	10937	27985	52190
+pool_pooled	3719	17434	36741	62739	0	10920	27755	51793
+pool_recursive	3717	17275	35748	61062	0	10808	26934	50383
+pool_single	3698	16594	32206	55095	0	10338	24197	45354
+pool_veto	3702	16968	34731	59156	0	10592	26115	48717
+pooled_over_paired	0	0	19	1	0	0	15	1
+won_paired_direct	0	120	356	50	0	93	282	42
+won_paired_flattened	0	0	22	12	0	0	16	9
+won_paired_pooled	0	50	64	22	0	31	42	19
+won_paired_priority	0	136	327	38	0	105	264	30
+won_priority_direct	0	0	42	21	0	0	28	21
+won_recursive_direct	0	72	88	36	0	55	65	35
+won_recursive_matched	0	0	29	19	0	0	23	18
+won_recursive_veto	0	0	40	19	0	0	33	18
+# 100292 joint, 80730 pooled, 58388 distinct prompts
+# multi owner gain_vs_direct groups 10 top [95, 25, 4, 2, 1]
+# multi owner paired_gain groups 14 top [153, 136, 34, 3, 3]
+# multi owner won_paired_direct groups 14 top [202, 130, 55, 5, 3]
+# multi owner lost_paired_direct groups 6 top [39, 7, 4, 1, 1]
+# multi owner won_paired_pooled groups 7 top [51, 25, 4, 3, 1]
+# multi owner lost_paired_pooled groups 9 top [40, 9, 2, 2, 1]
+# multi exchange gain_vs_direct groups 24 top [43, 15, 13, 13, 10]
+# multi exchange paired_gain groups 46 top [129, 61, 14, 13, 12]
+# multi exchange won_paired_direct groups 48 top [123, 57, 48, 17, 17]
+# multi exchange lost_paired_direct groups 17 top [24, 6, 5, 2, 2]
+# multi exchange won_paired_pooled groups 22 top [23, 13, 11, 8, 5]
+# multi exchange lost_paired_pooled groups 22 top [20, 6, 5, 5, 2]

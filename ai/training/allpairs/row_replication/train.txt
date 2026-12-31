@@ -1,0 +1,6 @@
+wiki train [('contributing', 27875), ('eligible', 643286), ('included', 28472), ('rows', 860942), ('tokens', 99203929), ('windows', 718799)]
+wiki edges training distinct triples 84 shared near and crossed 1888883 1736493
+wiki full training distinct triples 24246 shared near and crossed 24724009 21872365
+pg19 train [('contributing', 1198), ('eligible', 1129729), ('included', 1200), ('rows', 1522855), ('tokens', 98312630), ('windows', 1516855)]
+pg19 edges training distinct triples 84 shared near and crossed 3249334 3140219
+pg19 full training distinct triples 35849 shared near and crossed 22118690 20231864

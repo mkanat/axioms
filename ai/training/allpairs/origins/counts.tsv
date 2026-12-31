@@ -1,0 +1,14 @@
+observed	376785
+supported	206470
+reachable_last	6120
+reachable_local	8567
+reachable_all	9262
+reachable_reverse	9268
+reachable_second_last	5088
+reachable_second_all	9298
+carried	3229
+carried_after_hit	545
+gapped	5698
+gapped_carry	1279
+gapped_carry_after_hit	188
+full_prefix_seen	0
