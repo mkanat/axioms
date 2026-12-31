@@ -1,0 +1,5 @@
+dc0da35df28b3c94a0622974dcd2a48e5217ae15c6005f7e009a7261688873a3  ai/training/initials/expand/internal/design.md
+f53b2c7149bb55238ecf28be8271abd2f7d9483d2079a47d619b9b22c63df005  ai/training/initials/expand/internal/collect.py
+b73b6512509dac8f726a65a2acbab1470154de848df7e2cedf54448c62025287  ai/training/initials/expand/internal/report.py
+dd6a9fdd915041d1f67c9a6b0e8e6e6ef94b32ecde144f939d7d20b83bf6a27f  ai/training/initials/expand/internal/source.py
+b495cdbb2aa73c76854f64c6cbb8167c6891ed4f0210d85399f281dc80dd65ba  ai/training/initials/expand/internal/test_internal.py

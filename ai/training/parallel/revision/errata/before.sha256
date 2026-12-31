@@ -1,0 +1,5 @@
+70fbc767a1630db58dd3dff68ffcc53e29e1fb0f1f4d7fddd89955eb080252c2  ai/training/parallel/revision/errata/plan.md
+7680f8dab84165bcff8081ff4e4e18ae2c5274033446b8826322494e66967e6d  ai/training/parallel/revision/errata/collect.py
+4addf88932c6fc57ae5b24907e881915ea9983891401c7c5c4ffd14f3bd10e73  ai/training/parallel/revision/errata/frequency.py
+486014b1e31374d3d55f2920d36a1d1cc0945616b50204acf055f9fd5c78d3e4  ai/training/parallel/revision/errata/run.py
+8a699484253a8a8aaa8e0bb84d1706bd8afb0d18d8f645c58fbbfb090cf44db6  tmp/symbols/parallel/revision/errata/learn.tsv
