@@ -39,6 +39,41 @@ withholding quire M the rule confirmed 50 of 1,000 and on T it confirmed 164. On
 M the 78 observed occurrences fell below the fixed-end expectation of 111.1. The
 strong pooled result does not hold equally well everywhere.
 
+### Does an ordinary letter chain do as well?
+
+**On Voynich it does better.** Count how often each sign followed the previous
+few signs, and list the most probable spellings that never occurred. We
+[planned the comparison](chains_plan.md) before running it. The length of the
+chain and its weighting were chosen inside the training folios. On Voynich that
+always gave three previous signs, counting every occurrence of a word. English
+nearly always chose four, counting each distinct spelling once.
+
+| Confirmed of the first 5,000           | Voynich | Equal-size English |
+| -------------------------------------- | ------: | -----------------: |
+| Exchange with both checks              |     537 |            207–224 |
+| Letter chain                           |     693 |            108–135 |
+| Exchange proposals ranked by the chain |     741 |            175–248 |
+
+The chain won in all five Voynich groups, on the joined reading by 707 to 540,
+on quire M by 92 to 50 and on T by 213 to 164. Its confirmed spellings also
+depend less on having the right letters. They occurred 837 times, against 238.7
+expected with the end letters fixed. For the exchange that was 649 against
+399.8. All four chains that look back two or three signs beat the exchange,
+whichever way they were weighted.
+
+In English the exchange won in all five samples. One possible reason is that
+English words often reuse whole parts, which the exchange can find. In Voynich
+the few signs just before were a better guide. We have not tested that
+explanation, and the result does not tell us why the Voynich words were written
+that way.
+
+The exchange still adds a little. Take its first 10,000 proposals and rank them
+by the chain. The first 1,000 per group then confirm 741, more than either
+alone, with a gain over the chain in every main group. Quire M showed no gain,
+at 92 each. [All chains](results/chains.tsv) ·
+[Overlap](results/chains-overlap.tsv) · [Choices](results/chains-chosen.tsv) ·
+[Program](chains.py)
+
 ## Joining larger Collections
 
 Try the same rectangle at the space between two words. Now join two pairs by

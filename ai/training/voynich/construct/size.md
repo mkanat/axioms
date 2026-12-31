@@ -121,6 +121,10 @@ derivations of one output within a group count once.
 | Triple requiring one proposed pair            |      45 |              38–51 |
 | Triple requiring two proposed pairs           |       8 |                0–4 |
 
+An [ordinary letter chain](writing.md#does-an-ordinary-letter-chain-do-as-well)
+reverses the advantage. It confirmed 693 Voynich spellings and 108–135 English
+ones, so it beats the exchange on Voynich and loses to it on English.
+
 At ten times the spelling budget the strict rule confirmed 2,044 Voynich forms
 and 753–825 English ones. The numbers of new target forms were 5,204 and
 4,643–4,852 respectively. Some generated forms may be acceptable without ever

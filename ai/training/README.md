@@ -17,9 +17,10 @@ writer has to decide for itself what to say next.
 
 We also tried the systems on the
 [Voynich transcription](voynich/construct/README.md). They proposed 537 new
-spellings later confirmed on withheld folios in 5,000 attempts. Given the signs
-of a line in order, the program sometimes recovered all its spaces even when it
-needed several new spellings. The
+spellings later confirmed on withheld folios in 5,000 attempts. An
+[ordinary letter chain](voynich/construct/writing.md#does-an-ordinary-letter-chain-do-as-well)
+found 693. Given the signs of a line in order, the program sometimes recovered
+all its spaces even when it needed several new spellings. The
 [same tests on equal amounts of English](voynich/construct/size.md) help explain
 why whole-line completion remains difficult on both texts.
 

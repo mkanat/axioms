@@ -41,16 +41,23 @@ certainty. A missing witness alone gives no reason to correct the manuscript.
 Each question below used training observations from other folios. The five
 held-out groups together cover the running text once.
 
-| What we supplied at test time                      | What we asked for                           | What came back                                                                                                                                       |
-| -------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No part of the target                              | New spellings                               | Of 1,000 proposals per group, 537 of 5,000 were confirmed. The frequency comparison found 148.                                                       |
-| No part of the target                              | Three words in a row                        | Joining two observed pairs gave 127 confirmations in 5,000 proposals. Allowing exactly one proposed pair gave 45 in a separate 5,000.                |
-| No part of the target                              | A new complete line of at least three words | No hits within the first 10,000 per rule and group. The full word matrix admitted two lines deeper in the search.                                    |
-| Letters of a word in a bag                         | Its spelling                                | The original Collection solver found 1,340 sole correct answers among 3,428 unseen spellings whose letter bags were also new.                        |
-| Letters of a line in order, with all spaces erased | All its word divisions                      | With training boundaries available, the system uniquely recovered 437 complete lines. In 52 of those it needed at least two different new spellings. |
-| Two words, neither order seen                      | Which goes first                            | The two-sign comparison was right 60.5% of the time on 14,897 placements of known words, giving a tie half credit.                                   |
-| All words of a line, unordered                     | Their full order                            | The same comparison found 59 sole correct answers among 1,616 eligible bags of four to eight words.                                                  |
-| First five words                                   | The rest of the line                        | On the 3,348 lines that continued, the original continuation engine recovered a complete ending once. It was one word.                               |
+| What we supplied at test time                      | What we asked for                           | What came back                                                                                                                                        |
+| -------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No part of the target                              | New spellings                               | Of 1,000 proposals per group, 537 of 5,000 were confirmed. An [ordinary letter chain](writing.md#does-an-ordinary-letter-chain-do-as-well) found 693. |
+| No part of the target                              | Three words in a row                        | Joining two observed pairs gave 127 confirmations in 5,000 proposals. Allowing exactly one proposed pair gave 45 in a separate 5,000.                 |
+| No part of the target                              | A new complete line of at least three words | No hits within the first 10,000 per rule and group. The full word matrix admitted two lines deeper in the search.                                     |
+| Letters of a word in a bag                         | Its spelling                                | The original Collection solver found 1,340 sole correct answers among 3,428 unseen spellings whose letter bags were also new.                         |
+| Letters of a line in order, with all spaces erased | All its word divisions                      | With training boundaries available, the system uniquely recovered 437 complete lines. In 52 of those it needed at least two different new spellings.  |
+| Two words, neither order seen                      | Which goes first                            | The two-sign comparison was right 60.5% of the time on 14,897 placements of known words, giving a tie half credit.                                    |
+| All words of a line, unordered                     | Their full order                            | The same comparison found 59 sole correct answers among 1,616 eligible bags of four to eight words.                                                   |
+| First five words                                   | The rest of the line                        | On the 3,348 lines that continued, the original continuation engine recovered a complete ending once. It was one word.                                |
+
+**Exchanging parts is not the best way to find new Voynich spellings.** Counting
+which sign follows the previous three did better in every group. On English
+samples of the same size the exchange did better, 207–224 against 108–135.
+Ranking the exchange's own proposals by the letter chain found 741 in Voynich,
+the most of any method we tried.
+[The comparison](writing.md#does-an-ordinary-letter-chain-do-as-well)
 
 The numbers have different denominators and different hints. In particular,
 recognizing a line, dividing an existing stream and selecting that line without

@@ -121,6 +121,13 @@ isolated pair directions, [larger English references](scale.py) and
 [which recorded endings could possibly be reached](tails.py). These diagnostics
 use the same test texts.
 
+The [letter chain comparison](chains_plan.md) uses both sources and takes about
+a minute.
+
+```sh
+python3 -m ai.training.voynich.construct.chains --jobs 4
+```
+
 ## Spacing and possible mistakes
 
 Use both sources above for the [sensitivity study](uncertainty.md). These
@@ -146,7 +153,8 @@ python3 -m unittest \
   ai.training.voynich.construct.test_transfer \
   ai.training.voynich.construct.english.test_samples \
   ai.training.voynich.construct.test_comparison \
-  ai.training.voynich.construct.test_uncertainty
+  ai.training.voynich.construct.test_uncertainty \
+  ai.training.voynich.construct.test_chains
 ```
 
 The tests include literal enumeration on small inputs, equality to the original
