@@ -1,0 +1,21 @@
+Opening i very much agree welcome 58 later agree welcome 63
+Opening i thank the hon minister 54 later hon minister 192
+Opening i welcome the hon secretary 110 later hon secretary 50
+Opening my hon . friend is absolutely making 237 later absolutely making 257
+Opening the hon . gentleman is right making 83 later right making 82
+Opening the hon . lady is right making 50 later right making 45
+ABACA then ABCBD. n pooled ordered nDisjoint pooled ordered inferred
+Start i very much 16 4 7 0 0 0 0 44 40 40 0 0 0 0
+Inside i very much 58 7 6 53 7 4 6 75 31 31 65 25 25 18
+Start i thank the 459 291 291 0 0 0 0 356 36 112 0 0 0 0
+Inside i thank the 92 31 31 55 19 19 18 155 16 52 105 15 22 19
+Start i welcome the 16 0 6 0 0 0 0 169 16 16 0 0 0 0
+Inside i welcome the 62 1 6 56 1 3 2 198 5 5 164 4 4 3
+Start my hon . friend is 431 195 195 0 0 0 0 71 2 54 0 0 0 0
+Inside my hon . friend is 137 33 33 92 21 21 19 33 2 8 25 2 5 2
+Start the hon . gentleman is 118 44 44 0 0 0 0 24 1 9 0 0 0 0
+Inside the hon . gentleman is 116 29 29 83 27 27 23 13 0 1 9 0 0 0
+Start the hon . lady is 103 52 52 0 0 0 0 15 0 10 0 0 0 0
+Inside the hon . lady is 86 25 25 59 24 24 22 10 4 1 8 4 1 4
+All Start 1822 681 836 0 0 0 0
+All Inside 1035 184 228 774 149 155 136

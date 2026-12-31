@@ -1,0 +1,196 @@
+train
+Lag 1 2 3 4 5 6 7 8 9 10 11 12
+Same 3938 207950 15065 147184 17394 116582 18405 95110 19069 78816 18845 66510
+All 497780 467405 439039 412305 388740 366476 346704 328252 311494 295751 281623 268433
+Five-turn windows 412305
+Order  turns  ?  .
+ABACA 124517 1700 119543
+ABCBD 122379 77635 40556
+ABCDE 43475 10301 31338
+ABCDC 21670 1325 19309
+ABACD 21436 6538 13058
+ABABC 19764 11410 7298
+ABABA 13195 1384 10705
+ABCBC 11119 4035 6201
+ABCDB 6121 379 5512
+ABCAD 5619 3312 2036
+ABCBA 5209 2165 2718
+ABCAC 3851 279 3409
+test
+Lag 1 2 3 4 5 6 7 8 9 10 11 12
+Same 403 21518 1847 15112 2160 12073 2195 10113 2135 8626 2021 7380
+All 54456 50539 47002 43769 41098 38667 36547 34624 32858 31239 29737 28329
+Five-turn windows 43769
+Order  turns  ?  .
+ABCBD 13182 8556 4314
+ABACA 13021 133 12614
+ABCDE 4940 1149 3601
+ABACD 2356 826 1381
+ABCDC 2186 96 1979
+ABABC 1888 1049 771
+ABABA 1115 130 882
+ABCBC 1045 325 644
+ABCDB 960 40 892
+ABCAD 702 439 233
+ABCBA 508 219 265
+ABCAC 505 99 378
+Earlier and later patterns 114078 132818
+Total main 26203
+allYears refers to 2015-20, restricted to the two patterns
+Visible positions 3
+Forecasts test-3.tsv 0de1732ef6e0b868407e9d473e1a845d6892ddc373bc61d05e0e30c4b3291119
+n pooled ordered reversed personal stable allYearsPooled allYearsOrdered housePooled houseOrdered front inferred stableInferred wins losses
+All 26057 10394 10475 8927 10346 10454 10678 10868 10313 10535 10394 10394 10394 481 400
+Letters 24237 9241 9304 7774 9146 9294 9423 9597 9161 9366 9241 9241 9241 459 396
+New opening 3003 394 370 327 344 355 438 428 306 361 394 394 394 41 65
+Repeated preference 5535 1142 1202 328 1179 1202 1323 1469 1159 1331 1142 1142 1142 295 235
+ABACA 12993 5992 5931 5016 5898 5947 6133 6147 6020 6053 5992 5992 5992 120 181
+ABCBD 13064 4402 4544 3911 4448 4507 4545 4721 4293 4482 4402 4402 4402 361 219
+commons 18266 8133 8220 6885 8005 8188 8372 8549 7966 8144 8133 8133 8133 414 327
+lords 7791 2261 2255 2042 2341 2266 2306 2319 2347 2391 2261 2261 2261 67 73
+Widths (0, 1847) (1, 3972) (2, 1498) (3, 18740)
+Change at all 3205 After stability check 2101
+End at first 74
+Exact 2 25962 5225 5399 5225
+Exact 6 25536 337 406 337
+New at this position direct 4663 25622
+New at this position ordered 5980 25656
+New at this position inferred 4663 25622
+Change pp ordered person 1087 0.311 SE 0.178
+Change pp inferred person 1087 0.000 SE 0.000
+Change pp ordered debate 1724 0.311 SE 0.126
+Change pp inferred debate 1724 0.000 SE 0.000
+Blocked groups turns pooled% ordered% permuted%
+Blocked person 415 16713 42.286 42.509 40.743
+Blocked debate 1436 25713 38.109 38.397 35.570
+Blocked house+opening 603 15022 41.521 41.273 39.781
+Same counts, n pooled split changed-between-sides ABACD 2299 1005 987 666 ABCBD 13064 4458 4471 3737
+Same counts, n pooled split changed-between-sides ABCAD 689 241 231 71 ABCBD 13064 4439 4443 1104
+Visible positions 5
+Forecasts test-5.tsv 9bc4d7bb63313a625a1ebec78137815729e743ce0d0f2df5ad17532a044830c8
+n pooled ordered reversed personal stable allYearsPooled allYearsOrdered housePooled houseOrdered front inferred stableInferred wins losses
+All 25962 9380 9588 8328 9146 9573 9814 9978 9358 9496 9380 9380 9380 587 379
+Letters 23744 8248 8435 7230 7976 8441 8647 8794 8246 8341 8248 8248 8248 542 355
+New opening 8940 1524 1513 1362 1353 1551 1653 1635 1454 1403 1524 1524 1524 143 154
+Repeated preference 4444 912 1105 281 912 1105 1011 1159 974 1143 912 912 912 352 159
+ABACA 12968 4901 4954 4210 4768 4971 5117 5144 4936 5007 4901 4901 4901 226 173
+ABCBD 12994 4479 4634 4118 4378 4602 4697 4834 4422 4489 4479 4479 4479 361 206
+commons 18212 6736 6844 5862 6434 6849 7064 7168 6729 6770 6736 6736 6736 362 254
+lords 7750 2644 2744 2466 2712 2724 2750 2810 2629 2726 2644 2644 2644 225 125
+Widths (0, 2545) (1, 6570) (2, 4036) (3, 1682) (4, 398) (5, 10731)
+Change at all 3630 After stability check 1768
+End at first 54
+Exact 2 25750 4454 4650 4454
+Exact 6 25336 114 157 114
+New at this position direct 8656 25398
+New at this position ordered 9062 25475
+New at this position inferred 8656 25398
+Change pp ordered person 1087 0.801 SE 0.133
+Change pp inferred person 1087 0.000 SE 0.000
+Change pp ordered debate 1722 0.801 SE 0.120
+Change pp inferred debate 1722 0.000 SE 0.000
+Blocked groups turns pooled% ordered% permuted%
+Blocked person 409 14921 36.625 37.614 36.197
+Blocked debate 1433 25616 36.249 36.852 34.499
+Blocked house+opening 443 6830 42.656 42.726 41.615
+Same counts, n pooled split changed-between-sides ABACD 2244 813 807 515 ABCBD 12994 4586 4573 2660
+Same counts, n pooled split changed-between-sides ABCAD 687 225 212 102 ABCBD 12994 4571 4570 1748
+Visible positions 12
+Forecasts test-12.tsv d655ec9c31f310893647e61d59fa0a70fc75bcf084b5f01f738a35999628944a
+n pooled ordered reversed personal stable allYearsPooled allYearsOrdered housePooled houseOrdered front inferred stableInferred wins losses
+All 25248 5053 5014 4601 4750 5100 5462 5414 4757 4706 5002 4954 5063 396 435
+Letters 22641 4375 4334 3982 3994 4424 4732 4686 4139 4067 4305 4274 4385 327 368
+New opening 17275 3226 3190 2962 3013 3253 3482 3418 3016 3002 3199 3162 3233 272 308
+Repeated preference 2343 272 319 134 251 319 296 343 273 314 268 282 282 125 78
+ABACA 12800 2726 2723 2462 2540 2730 2963 2948 2591 2589 2675 2682 2709 208 211
+ABCBD 12448 2327 2291 2139 2210 2370 2499 2466 2166 2117 2327 2272 2354 188 224
+commons 17561 3657 3652 3344 3433 3692 3944 3913 3535 3529 3616 3603 3665 294 299
+lords 7687 1396 1362 1257 1317 1408 1518 1501 1222 1177 1386 1351 1398 102 136
+Widths (0, 3520) (1, 10874) (2, 6948) (3, 2524) (4, 865) (5, 277) (6, 240)
+Change at all 4597 After stability check 1198
+End at first 69
+Exact 2 25079 1160 1174 1166
+Exact 6 24822 22 14 15
+New at this position direct 12823 25018
+New at this position ordered 16116 24857
+New at this position inferred 15354 24861
+Change pp ordered person 1087 -0.154 SE 0.109
+Change pp inferred person 1087 -0.392 SE 0.121
+Change pp ordered debate 1717 -0.154 SE 0.115
+Change pp inferred debate 1717 -0.392 SE 0.112
+Blocked groups turns pooled% ordered% permuted%
+Blocked person 405 14232 20.434 20.107 19.888
+Blocked debate 1390 24863 19.381 19.072 18.365
+Blocked house+opening 3 6 33.333 33.333 33.333
+Same counts, n pooled split changed-between-sides ABACD 2148 428 405 446 ABCBD 12448 2230 2219 2551
+Same counts, n pooled split changed-between-sides ABCAD 671 103 93 118 ABCBD 12448 2202 2204 1902
+Visible positions 24
+Forecasts test-24.tsv e62067b7bdd72de7ec4a1e803598a10af589d00e508671546cdde9825c47ba2d
+n pooled ordered reversed personal stable allYearsPooled allYearsOrdered housePooled houseOrdered front inferred stableInferred wins losses
+All 24393 4296 4203 3950 3921 4304 4623 4526 3960 3844 4182 4185 4292 335 428
+Letters 21825 3788 3694 3463 3332 3799 4044 3940 3519 3405 3676 3666 3787 267 361
+New opening 16642 2864 2797 2618 2614 2873 3089 3017 2646 2573 2783 2779 2859 218 285
+Repeated preference 1669 197 205 138 177 205 221 218 197 191 173 193 193 90 82
+ABACA 12313 2299 2275 2087 2062 2303 2445 2421 2145 2099 2230 2246 2286 181 205
+ABCBD 12080 1997 1928 1863 1859 2001 2178 2105 1815 1745 1952 1939 2006 154 223
+commons 16958 2988 2923 2739 2709 2986 3208 3162 2877 2813 2912 2914 2978 236 301
+lords 7435 1308 1280 1211 1212 1318 1415 1364 1083 1031 1270 1271 1314 99 127
+Widths (0, 3525) (1, 11529) (2, 6974) (3, 1816) (4, 393) (5, 112) (6, 44)
+Change at all 4290 After stability check 885
+End at first 70
+Exact 2 24233 814 782 761
+Exact 6 23912 11 6 9
+New at this position direct 16193 24076
+New at this position ordered 18488 24063
+New at this position inferred 18261 24063
+Change pp ordered person 1085 -0.381 SE 0.112
+Change pp inferred person 1085 -0.455 SE 0.109
+Change pp ordered debate 1705 -0.381 SE 0.115
+Change pp inferred debate 1705 -0.455 SE 0.111
+Blocked groups turns pooled% ordered% permuted%
+Blocked person 399 13559 17.230 16.764 16.460
+Blocked debate 1371 23990 17.439 17.009 16.600
+Blocked house+opening 1 2 0.000 0.000 0.000
+Same counts, n pooled split changed-between-sides ABACD 2063 325 306 496 ABCBD 12080 1860 1845 2658
+Same counts, n pooled split changed-between-sides ABCAD 657 91 86 86 ABCBD 12080 1806 1804 1616
+Opening g=return, g=enter, abstain, correct reversed, abstain reversed
+ABACA all 12930 9265 2543 1122 7052 1636
+ABACA unseen 6521 4292 1462 767 3502 994
+ABCBD all 12820 2957 8234 1629 7501 1894
+ABCBD unseen 7781 1925 4833 1023 4566 1234
+Endpoint by inferred side excluding visible ?, nR ?R nE ?E n0 ?0
+ABACA 9263 74 2540 41 1121 15
+ABCBD 2956 1778 8225 5616 1627 1059
+ABACD 783 225 1148 486 287 104
+ABCAD 183 107 409 270 90 60
+ABCDE 1119 232 3096 752 613 156
+ABABA 708 54 226 49 122 18
+all other 7062 1152 7797 2777 1970 600
+Endpoints pattern n ? chairs regular? distinct-speakers
+ABACA 13021 133 48 130 463
+ABCBD 13182 8556 387 8550 1040
+ABACD 2356 826 94 821 670
+ABCAD 702 439 2 439 397
+ABCBC 1045 325 40 321 415
+Paired against ABCBD. blocks nA nB ?A% ?B% B>A B<A
+Paired ABACA person 416 9660 7184 2.554 53.235 330 26
+Paired ABACA person+month 645 4179 3174 3.299 45.548 429 33
+Paired ABACA debate 1441 12808 13059 0.973 62.602 1250 11
+Paired ABACA person+heading 472 1838 933 3.670 25.042 175 27
+Paired ABACA house+opening 443 4046 2784 1.793 60.456 327 6
+Paired ABACD person 627 2256 10583 33.358 58.895 410 120
+Paired ABACD person+month 1101 1817 5114 35.220 60.124 598 237
+Paired ABACD debate 789 2246 9153 46.892 50.403 365 332
+Paired ABACD person+heading 605 847 1440 30.996 43.870 208 114
+Paired ABACD house+opening 368 915 3489 35.544 52.312 165 71
+Paired ABCAD person 388 690 8179 60.249 65.617 157 195
+Paired ABCAD person+month 533 600 2581 62.977 66.670 167 201
+Paired ABCAD debate 427 666 6824 61.472 58.685 163 228
+Paired ABCAD person+heading 159 181 397 51.048 62.409 49 33
+Paired ABCAD house+opening 176 264 2900 59.397 62.244 64 63
+Paired ABCBC person 387 991 7626 32.602 55.208 226 95
+Paired ABCBC person+month 588 832 3435 38.564 58.065 288 150
+Paired ABCBC debate 448 974 5959 27.734 52.589 262 105
+Paired ABCBC person+heading 526 669 1196 37.205 47.055 166 106
+Paired ABCBC house+opening 147 302 1906 38.020 51.655 68 38
+Adjacent pairs 11003 enter ? 8291 return ? 92

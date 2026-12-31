@@ -1,0 +1,319 @@
+test 18988 openings 7712 pages 512 sample 44 + 641 majorities 192 supplement
+fit 2926 displays 2814 agree
+counts ('AA', 1606) ('AM', 49) ('BA', 3) ('BB', 176) ('BM', 6) ('MA', 45) ('MB', 6) ('MM', 1032) ('MX', 1) ('XA', 2)
+role 700 displays 668 agree
+counts ('DD', 46) ('DL', 4) ('DS', 1) ('DX', 2) ('LD', 4) ('LL', 342) ('LS', 1) ('LX', 1) ('ND', 2) ('NN', 8) ('NX', 2) ('SD', 1) ('SL', 2) ('SN', 1) ('SS', 259) ('SX', 2) ('XL', 5) ('XS', 4) ('XX', 13)
+writer exact ended formed accept first second different Move-only other-only
+roles writer marked S L D N X ? +acceptedS L D N X ?
+drop-one-session suffix 25 41
+drop-one-session literal 29 52
+drop-one-session donor 102 117
+drop-one-session author -219 -202
+primary all 512
+move 30 30 453 270 279 279 0 0 0
+suffix 13 61 484 234 243 244 508 111 75
+literal 10 64 484 228 236 243 506 108 66
+donor 1 35 474 150 167 162 507 144 24
+author 512 33 505 502 503 504 482 3 235
+roles move 451 153 209 44 8 11 26 93 153 1 0 0 1
+roles author 80 32 47 0 0 0 1 31 47 0 0 0 1
+primary clear 491
+move 25 29 433 257 264 266 0 0 0
+suffix 11 58 465 227 236 237 487 102 72
+literal 9 61 463 223 230 238 486 99 65
+donor 1 34 454 147 163 159 487 132 22
+author 491 33 484 481 482 483 466 3 227
+roles move 432 146 199 43 7 11 26 87 146 1 0 0 1
+roles author 73 31 41 0 0 0 1 30 41 0 0 0 1
+primary flag 21
+move 5 1 20 13 15 13 0 0 0
+suffix 2 3 19 7 7 7 21 9 3
+literal 1 3 21 5 6 5 20 9 1
+donor 0 1 20 3 4 3 20 12 2
+author 21 0 21 21 21 21 16 0 8
+roles move 19 7 10 1 1 0 0 6 7 0 0 0 0
+roles author 7 1 6 0 0 0 0 1 6 0 0 0 0
+primary unseen 446
+move 19 0 393 234 242 242 0 0 0
+suffix 8 53 424 210 219 219 446 93 69
+literal 6 48 422 200 206 215 446 92 58
+donor 0 6 413 129 144 140 446 124 19
+author 446 26 441 438 439 440 427 3 207
+roles move 394 136 180 38 6 11 23 84 130 1 0 0 1
+roles author 66 29 36 0 0 0 1 28 36 0 0 0 1
+primary clear-unseen 433
+move 17 0 380 224 231 232 0 0 0
+suffix 7 51 412 205 214 214 433 87 68
+literal 5 47 409 196 201 211 433 86 58
+donor 0 6 400 127 141 138 433 115 18
+author 433 26 428 425 426 427 416 3 204
+roles move 382 129 176 37 6 11 23 78 126 1 0 0 1
+roles author 62 28 33 0 0 0 1 27 33 0 0 0 1
+primary partial 61
+move 2 0 52 22 23 25 0 0 0
+suffix 2 9 59 25 25 26 60 7 10
+literal 2 7 53 24 24 25 58 10 12
+donor 0 0 56 14 14 18 58 10 2
+author 61 7 60 60 60 60 59 0 38
+roles move 0 0 0 0 0 0 0 0 0 0 0 0 0
+roles author 0 0 0 0 0 0 0 0 0 0 0 0 0
+primary hit 30
+move 30 1 29 29 29 30 0 0 0
+suffix 3 2 29 12 12 12 27 17 0
+literal 2 2 30 16 16 16 28 13 0
+donor 1 1 30 11 12 11 29 18 0
+author 30 1 29 29 29 30 0 0 0
+roles move 28 10 18 0 0 0 0 9 18 0 0 0 0
+roles author 28 10 18 0 0 0 0 9 18 0 0 0 0
+primary miss 482
+move 0 29 424 241 250 249 0 0 0
+suffix 10 59 455 222 231 232 481 94 75
+literal 8 62 454 212 220 227 478 95 66
+donor 0 34 444 139 155 151 478 126 24
+author 482 32 476 473 474 474 482 3 235
+roles move 423 143 191 44 8 11 26 84 135 1 0 0 1
+roles author 52 22 29 0 0 0 1 22 29 0 0 0 1
+primary return 83
+move 30 5 79 75 75 77 0 0 0
+suffix 3 7 82 40 41 43 80 38 3
+literal 2 9 78 41 43 44 81 35 1
+donor 1 5 81 28 31 29 82 47 0
+author 83 3 82 82 82 83 53 0 7
+roles move 81 32 47 1 0 0 1 27 46 0 0 0 0
+roles author 80 32 47 0 0 0 1 31 47 0 0 0 1
+primary no-return 429
+move 0 25 374 195 204 202 0 0 0
+suffix 10 54 402 194 202 201 428 73 72
+literal 8 55 406 187 193 199 425 73 65
+donor 0 30 393 122 136 133 425 97 24
+author 429 30 423 420 421 421 429 3 228
+roles move 370 121 162 43 8 11 25 66 107 1 0 0 1
+roles author 0 0 0 0 0 0 0 0 0 0 0 0 0
+primary no-return-clear-new-full 320
+move 0 0 279 151 158 155 0 0 0
+suffix 6 40 302 151 159 157 320 57 57
+literal 4 37 308 144 148 155 320 55 48
+donor 0 6 293 93 105 100 320 75 17
+author 320 19 317 314 315 315 320 3 166
+roles move 320 102 142 36 6 11 23 56 93 1 0 0 1
+roles author 0 0 0 0 0 0 0 0 0 0 0 0 0
+primary same-width 187
+move 19 15 175 137 139 139 0 0 0
+suffix 6 16 179 98 101 103 185 54 15
+literal 4 23 180 97 103 103 185 51 11
+donor 1 15 178 71 80 76 185 72 6
+author 187 14 184 183 184 185 168 2 48
+roles move 187 64 102 12 2 0 7 46 90 0 0 0 1
+roles author 56 26 30 0 0 0 0 25 30 0 0 0 0
+primary majority 44
+move 20 3 41 35 35 37 0 0 0
+suffix 5 9 42 22 22 24 42 17 4
+literal 2 5 43 19 19 21 42 18 2
+donor 0 3 43 11 11 13 43 25 1
+author 44 4 42 42 42 43 24 0 7
+roles move 41 18 20 0 0 1 2 14 19 0 0 0 0
+roles author 27 11 15 0 0 0 1 10 15 0 0 0 1
+primary other 468
+move 10 27 412 235 244 242 0 0 0
+suffix 8 52 442 212 221 220 466 94 71
+literal 8 59 441 209 217 222 464 90 64
+donor 1 32 431 139 156 149 464 119 23
+author 468 29 463 460 461 461 458 3 228
+roles move 410 135 189 44 8 10 24 79 134 1 0 0 1
+roles author 53 21 32 0 0 0 0 21 32 0 0 0 0
+primary title 175
+move 7 20 155 83 86 87 0 0 0
+suffix 4 23 161 73 77 75 175 36 26
+literal 3 21 164 70 74 74 174 37 24
+donor 0 23 158 46 50 51 175 47 10
+author 175 14 171 171 171 172 168 1 89
+roles move 152 49 66 23 0 4 10 28 47 0 0 0 1
+roles author 15 8 6 0 0 0 1 8 6 0 0 0 1
+primary part 192
+move 16 9 184 139 144 142 0 0 0
+suffix 5 17 185 110 114 114 191 48 19
+literal 5 22 186 114 118 119 191 45 20
+donor 0 8 187 85 95 91 191 61 7
+author 192 9 190 189 190 190 176 1 51
+roles move 183 47 112 12 2 3 7 40 92 1 0 0 0
+roles author 58 22 36 0 0 0 0 21 36 0 0 0 0
+primary one-per-frame 472
+move 29 27 416 246 255 252 0 0 0
+suffix 12 59 445 211 220 220 468 102 67
+literal 10 62 445 209 217 221 466 100 63
+donor 1 32 434 134 150 146 467 136 24
+author 472 30 466 463 464 464 443 3 220
+roles move 417 145 188 40 8 11 25 88 138 1 0 0 1
+roles author 73 28 44 0 0 0 1 28 44 0 0 0 1
+drop-one-session suffix 72 81
+drop-one-session literal 86 96
+drop-one-session donor 102 112
+drop-one-session author -17 -12
+extra all 192
+move 110 22 177 169 169 171 0 0 0
+suffix 13 29 184 87 91 93 185 87 5
+literal 8 30 181 73 78 80 187 98 2
+donor 4 23 181 54 58 62 186 117 2
+author 192 21 185 185 185 185 82 1 17
+roles move 176 80 88 2 0 2 4 65 86 0 0 2 4
+roles author 124 49 70 0 0 1 4 43 70 0 0 1 4
+extra clear 159
+move 84 18 144 136 136 138 0 0 0
+suffix 9 25 151 73 75 78 156 68 5
+literal 8 25 148 63 67 69 154 75 2
+donor 3 19 148 45 48 52 154 93 2
+author 159 18 152 152 152 152 75 1 17
+roles move 144 74 65 2 0 1 2 59 63 0 0 1 2
+roles author 95 43 50 0 0 0 2 37 50 0 0 0 2
+extra flag 33
+move 26 4 33 33 33 33 0 0 0
+suffix 4 4 33 14 16 15 29 19 0
+literal 0 5 33 10 11 11 33 23 0
+donor 1 4 33 9 10 10 32 24 0
+author 33 3 33 33 33 33 7 0 0
+roles move 32 6 23 0 0 1 2 6 23 0 0 1 2
+roles author 29 6 20 0 0 1 2 6 20 0 0 1 2
+extra unseen 134
+move 69 0 121 115 115 117 0 0 0
+suffix 5 9 128 64 68 68 134 56 5
+literal 5 9 124 56 61 63 134 61 2
+donor 0 1 124 38 41 45 134 79 2
+author 134 6 128 128 128 128 65 1 14
+roles move 123 63 57 1 0 0 2 51 55 0 0 0 2
+roles author 76 35 40 0 0 0 1 30 40 0 0 0 1
+extra clear-unseen 118
+move 58 0 105 99 99 101 0 0 0
+suffix 5 9 112 58 60 61 118 46 5
+literal 5 8 108 50 54 56 118 51 2
+donor 0 1 108 33 35 39 118 68 2
+author 118 6 112 112 112 112 60 1 14
+roles move 108 58 47 1 0 0 2 46 45 0 0 0 2
+roles author 63 30 32 0 0 0 1 25 32 0 0 0 1
+extra partial 16
+move 7 0 14 12 12 12 0 0 0
+suffix 2 1 15 6 6 9 14 7 1
+literal 2 0 15 6 6 8 13 6 0
+donor 2 0 15 6 6 9 13 6 0
+author 16 1 16 16 16 16 9 0 4
+roles move 0 0 0 0 0 0 0 0 0 0 0 0 0
+roles author 0 0 0 0 0 0 0 0 0 0 0 0 0
+extra hit 110
+move 110 14 104 104 104 104 0 0 0
+suffix 7 15 104 43 47 46 103 62 1
+literal 3 17 104 33 36 37 107 71 0
+donor 4 14 104 26 29 32 106 78 0
+author 110 14 104 104 104 104 0 0 0
+roles move 103 45 54 0 0 1 3 39 54 0 0 1 3
+roles author 103 45 54 0 0 1 3 39 54 0 0 1 3
+extra miss 82
+move 0 8 73 65 65 67 0 0 0
+suffix 6 14 80 44 44 47 82 25 4
+literal 5 13 77 40 42 43 80 27 2
+donor 0 9 77 28 29 30 80 39 2
+author 82 7 81 81 81 81 82 1 17
+roles move 73 35 34 2 0 1 1 26 32 0 0 1 1
+roles author 21 4 16 0 0 0 1 4 16 0 0 0 1
+extra return 132
+move 110 20 125 124 124 124 0 0 0
+suffix 8 19 126 54 58 58 125 71 1
+literal 3 22 126 42 46 48 129 82 0
+donor 4 20 126 34 38 41 128 90 0
+author 132 14 126 126 126 126 22 0 2
+roles move 124 50 69 1 0 1 3 43 69 0 0 1 3
+roles author 124 49 70 0 0 1 4 43 70 0 0 1 4
+extra no-return 60
+move 0 2 52 45 45 47 0 0 0
+suffix 5 10 58 33 33 35 60 16 4
+literal 5 8 55 31 32 32 58 16 2
+donor 0 3 55 20 20 21 58 27 2
+author 60 7 59 59 59 59 60 1 15
+roles move 52 30 19 1 0 1 1 22 17 0 0 1 1
+roles author 0 0 0 0 0 0 0 0 0 0 0 0 0
+extra no-return-clear-new-full 45
+move 0 0 39 35 35 37 0 0 0
+suffix 5 7 44 27 27 27 45 11 3
+literal 5 6 41 27 28 27 45 10 2
+donor 0 1 41 16 16 16 45 21 2
+author 45 5 44 44 44 44 45 1 10
+roles move 45 28 15 1 0 0 1 21 13 0 0 0 1
+roles author 0 0 0 0 0 0 0 0 0 0 0 0 0
+extra same-width 130
+move 83 19 126 122 122 123 0 0 0
+suffix 7 19 127 60 63 63 125 63 1
+literal 2 22 125 46 49 50 128 76 0
+donor 2 19 126 33 37 37 127 89 0
+author 130 14 126 126 126 126 47 1 5
+roles move 130 49 75 1 0 2 3 43 74 0 0 2 3
+roles author 101 35 62 0 0 1 3 32 62 0 0 1 3
+extra majority 192
+move 110 22 177 169 169 171 0 0 0
+suffix 13 29 184 87 91 93 185 87 5
+literal 8 30 181 73 78 80 187 98 2
+donor 4 23 181 54 58 62 186 117 2
+author 192 21 185 185 185 185 82 1 17
+roles move 176 80 88 2 0 2 4 65 86 0 0 2 4
+roles author 124 49 70 0 0 1 4 43 70 0 0 1 4
+extra title 55
+move 35 11 53 50 50 50 0 0 0
+suffix 3 13 53 25 25 27 54 27 2
+literal 3 14 52 18 19 22 54 33 1
+donor 1 11 53 9 9 13 54 42 1
+author 55 8 54 54 54 54 20 0 4
+roles move 51 33 18 0 0 0 0 28 18 0 0 0 0
+roles author 37 21 16 0 0 0 0 20 16 0 0 0 0
+extra part 92
+move 51 10 84 82 82 83 0 0 0
+suffix 3 12 87 46 49 48 92 39 3
+literal 3 15 85 42 45 45 92 41 1
+donor 0 11 84 32 36 36 92 50 0
+author 92 10 86 86 86 86 41 1 5
+roles move 87 36 48 1 0 0 2 29 47 0 0 0 2
+roles author 62 25 36 0 0 0 1 20 36 0 0 0 1
+extra one-per-frame 179
+move 99 21 169 161 161 163 0 0 0
+suffix 10 26 175 80 84 86 174 85 4
+literal 8 29 173 72 76 79 174 91 2
+donor 4 22 173 53 57 61 173 110 2
+author 179 18 177 177 177 177 80 1 17
+roles move 163 72 84 2 0 1 4 62 82 0 0 1 4
+roles author 113 43 66 0 0 0 4 42 66 0 0 0 4
+shape n majority return move suffix
+title 2660 203 388 180 67
+part 2868 331 905 335 102
+long 161 7 3 1 4
+other 2023 144 182 108 70
+origins pool titles return move suffix matched-return matched-move matched-suffix
+plain all-other 2660 388 180 67 525.52 205.07 79.07
+plain part 2649 387 180 65 609.15 218.19 85.42
+with-B all-other 2463 349 160 62 363.67 161.66 64.55
+with-B part 2280 343 158 57 413.94 172.24 80.0
+method six later absent-in-intro
+scope alignment proposed observed compared observed-in-comparison expected
+all 7712
+move 7086 44 21
+suffix 6778 5 2
+literal 6772 5 3
+donor 6973 0 0
+author 7139 120 0
+move-extra-words 6
+prefix plain 2222 170 2222 170 67.69
+prefix with-B 2222 170 1740 125 76.89
+intro plain 1873 89 1873 89 50.82
+intro with-B 1873 89 1502 67 51.09
+clear 7312
+move 6713 40 19
+suffix 6420 4 2
+literal 6418 5 3
+donor 6603 0 0
+author 6769 115 0
+move-extra-words 6
+prefix plain 2086 154 2086 154 65.26
+prefix with-B 2086 154 1638 116 74.73
+intro plain 1775 82 1775 82 50.34
+intro with-B 1775 82 1429 62 50.45
+fit 2926 displays 2814 agree
+counts ('AA', 1606) ('AM', 49) ('BA', 3) ('BB', 176) ('BM', 6) ('MA', 45) ('MB', 6) ('MM', 1032) ('MX', 1) ('XA', 2)
+sample True 270 6 4 64 2
+sample False 242 3 1 66 4
+extra True 169 1 0 17 1
+extra False 23 3 0 9 1
