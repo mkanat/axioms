@@ -47,6 +47,7 @@ struct Bag {
   std::vector<std::vector<Ids>> postings;
   Id vocab = 0, left = 0, types = 0;
   bool trace;
+  std::ostream *receipt = nullptr;
   Id order = 0, rounds = 0;
   Ids path, removable;
 
@@ -123,6 +124,18 @@ struct Bag {
     const auto &r = rows[id];
     if (!r.copies)
       throw std::logic_error("Already removed");
+    if (receipt) {
+      if (positions.empty() || positions.size() > 2 || order > 4)
+        throw std::logic_error("Binary proof only supports orders 2 to 4");
+      Id record[] = {order,
+                     r.start,
+                     r.width,
+                     r.copies,
+                     positions[0],
+                     positions.size() == 2 ? positions[1]
+                                           : std::numeric_limits<Id>::max()};
+      receipt->write(reinterpret_cast<const char *>(record), sizeof(record));
+    }
     if (trace) {
       std::cerr << order;
       if (order == 2)

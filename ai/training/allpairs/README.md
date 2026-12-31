@@ -17,7 +17,7 @@ sets of positions, counts, internal distances and joint observations as needed.
 | **Meaning**               | Different uses can be isolated, and the same pair can be compared for following, exchanging places, or changing in parallel with another pair. These comparisons can favor opposite answers.                                         | Even complete recovery of the text leaves the interpretation and the intended comparison unspecified. We found no general way to assign all uses their Meanings from position alone. |
 
 [Try an editable matrix](explorer/README.md) ·
-[Minimum information on four corpora](recover/README.md) ·
+[Minimum information on five corpora](recover/README.md) ·
 [What happens if we try every origin](saturation/README.md) ·
 [All training studies](../README.md)
 
@@ -77,12 +77,18 @@ On the other hand, a rare Mass can identify a whole row. Subtract that row from
 the counts and another becomes identifiable. This lets us prove surprisingly
 small **exact minima** for the original unordered rows including multiplicities.
 
-| Prepared text   |      Rows | Positions counted relative to one of them | Positions indexed from the start |
-| --------------- | --------: | ----------------------------------------: | -------------------------------: |
-| Brown           |    45,583 |                                         3 |                                3 |
-| Books           |    46,001 |                                         3 |                                3 |
-| WikiText-103    |   860,942 |                                         3 |                                3 |
-| Tatoeba English | 1,635,630 |                                         5 |                                4 |
+| Prepared text                   |       Rows | Positions counted relative to one of them | Positions indexed from the start |
+| ------------------------------- | ---------: | ----------------------------------------: | -------------------------------: |
+| Brown                           |     45,583 |                                         3 |                                3 |
+| Books                           |     46,001 |                                         3 |                                3 |
+| WikiText-103                    |    860,942 |                                         3 |                                3 |
+| Tatoeba English                 |  1,635,630 |                                         5 |                                4 |
+| [PG-19](recover/pg19/README.md) | 37,304,246 |                                         4 |                                4 |
+
+In PG-19, even **all** three-position counts leave at least 14,155,776 possible
+collections. Four determine every paragraph. A search restricted to the easiest
+identifying positions still left 1,290,881 paragraphs at order four. Asking
+other questions of the same counts settled all of them.
 
 In Tatoeba, relative counts through four admit **3,381** different bags. Only
 one has the actual number of distinct rows. Even a single additional quantity

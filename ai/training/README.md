@@ -24,7 +24,9 @@ occurrences. [Try it on an example](allpairs/explorer/README.md).
 
 - **What remains recoverable?** In Brown, Books and WikiText, the pooled counts
   of every three positions with their signed offsets determine every training
-  row with its repetitions. In English Tatoeba even four positions leave
+  row with its repetitions. In
+  [37.3 million PG-19 paragraphs](allpairs/recover/pg19/README.md) the minimum
+  is four. In English Tatoeba even four positions leave
   [3,381 possible collections](allpairs/recover/README.md). Five suffice. With
   positions measured from a fixed start, four suffice there too.
 - **What happens if we keep going?** Reusing every pair that shares a column as
