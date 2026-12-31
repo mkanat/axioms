@@ -7,6 +7,7 @@
 [What the same methods recover from English](size.md) ·
 [Which rules transfer to new words](english/constraints.md) ·
 [From Mobility to Similarity](similarity.md) ·
+[Testing the reciprocal cycle](reciprocity.md) ·
 [Uncertain spaces and possible mistakes](uncertainty.md)
 
 **We can learn how to assemble some new spellings, and use them to divide

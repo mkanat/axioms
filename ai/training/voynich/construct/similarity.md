@@ -179,6 +179,9 @@ The useful output today is a list of proposed Similarity relationships with
 their supporting positions. Using these as established Meaning relationships in
 a further round risks reinforcing spelling and frequency effects.
 
+The [five-round follow-up](reciprocity.md) tested that risk, transferring
+positions only when a proposed relationship survived repeated checks.
+
 ## Reproduction
 
 Prepare [the same English and Voynich inputs](english/README.md#reproduction).

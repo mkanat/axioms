@@ -1,0 +1,353 @@
+sample	panel	confidence	step	a	b	votes	offers	hits	examples
+0	s0	unanimous	1	a	the	4	614	15	allows a,always a,away a
+0	s0	unanimous	1	in	to	4	1244	20	beginning to,grow to,have in
+0	s0	unanimous	1	much	well	4	42	0	-
+0	s0	replay	1	a	the	4	614	15	allows a,always a,away a
+0	s0	replay	1	in	to	4	1244	20	beginning to,grow to,have in
+0	s0	replay	1	much	well	4	42	0	-
+0	s0	strict	1	a	the	4	614	15	allows a,always a,away a
+0	s0	strict	1	cell	cent	3	6	0	-
+0	s0	strict	1	finished	published	3	7	0	-
+0	s0	strict	1	germany	russia	3	12	0	-
+0	s0	strict	1	glance	settlement	3	3	0	-
+0	s0	strict	1	had	have	3	238	5	have in,have never,have only
+0	s0	strict	1	in	to	4	1244	20	beginning to,grow to,have in
+0	s0	strict	1	known	opened	3	23	1	it known
+0	s0	strict	1	likely	receiving	3	14	0	-
+0	s0	strict	1	much	well	4	42	0	-
+1	s0	unanimous	1	in	of	4	1582	19	all in,case in,education in
+1	s0	unanimous	1	left	right	4	44	0	-
+1	s0	unanimous	1	such	their	4	144	0	-
+1	s0	replay	1	in	of	4	1582	19	all in,case in,education in
+1	s0	replay	1	left	right	4	44	0	-
+1	s0	replay	1	such	their	4	144	0	-
+1	s0	strict	1	alliance	connection	3	3	0	-
+1	s0	strict	1	any	some	3	91	3	at some,to some,was any
+1	s0	strict	1	billion	whole	3	12	0	-
+1	s0	strict	1	bridge	kick	3	6	0	-
+1	s0	strict	1	couch	sermon	3	1	0	-
+1	s0	strict	1	day	year	3	31	0	-
+1	s0	strict	1	go	went	3	27	0	-
+1	s0	strict	1	has	is	3	333	5	has little,has now,is already
+1	s0	strict	1	he	i	3	314	9	he know,he left,he nodded
+1	s0	strict	1	in	of	4	1582	19	all in,case in,education in
+1	s0	strict	1	left	right	4	44	0	-
+1	s0	strict	1	mounted	working	3	8	0	-
+1	s0	strict	1	such	their	4	144	0	-
+1	s0	strict	1	they	we	3	68	1	unless they
+2	s0	unanimous	1	a	the	4	550	17	also a,began the,being the
+2	s0	unanimous	1	is	was	4	556	10	but is,is desperate,is like
+2	s0	replay	1	a	the	4	550	17	also a,began the,being the
+2	s0	replay	1	is	was	4	556	10	but is,is desperate,is like
+2	s0	strict	1	a	the	4	550	17	also a,began the,being the
+2	s0	strict	1	come	go	3	27	0	-
+2	s0	strict	1	desperate	similar	3	9	0	-
+2	s0	strict	1	he	they	3	72	1	than he
+2	s0	strict	1	him	them	3	127	5	him are,them a,them that
+2	s0	strict	1	in	of	3	1635	30	areas of,change in,effect in
+2	s0	strict	1	is	was	4	556	10	but is,is desperate,is like
+3	s0	unanimous	1	her	his	4	225	2	her shoulders,his hand
+3	s0	unanimous	1	she	you	4	92	2	else you,so you
+3	s0	replay	1	her	his	4	225	2	her shoulders,his hand
+3	s0	replay	1	she	you	4	92	2	else you,so you
+3	s0	replay	2	for	with	3	554	10	easier with,for at,for george
+3	s0	strict	1	america	short	3	19	0	-
+3	s0	strict	1	be	have	3	217	3	be discovered,be you,have made
+3	s0	strict	1	birds	settlers	3	6	0	-
+3	s0	strict	1	for	with	3	554	10	easier with,for at,for george
+3	s0	strict	1	her	his	4	225	2	her shoulders,his hand
+3	s0	strict	1	know	say	3	48	0	-
+3	s0	strict	1	she	you	4	92	2	else you,so you
+3	s0	strict	1	that	this	3	452	8	so this,that day,that or
+3	s0	strict	2	in	to	3	1217	20	again to,can in,committed in
+4	s0	strict	1	be	been	3	222	4	be his,be selling,be so
+4	s0	strict	1	furniture	tables	3	6	0	-
+4	s0	strict	1	greater	larger	3	24	0	-
+4	s0	strict	1	i	they	3	147	8	after i,i figured,i go
+4	s0	strict	1	seemed	seems	3	11	0	-
+eva	s0	unanimous	1	chedy	shedy	4	518	20	chdy shedy,cheal chedy,chedy qokeeey
+eva	s0	replay	1	chedy	shedy	4	518	20	chdy shedy,cheal chedy,chedy qokeeey
+eva	s0	replay	2	ain	air	2	91	2	ain am,air y
+eva	s0	strict	1	chedar	olaiin	3	73	0	-
+eva	s0	strict	1	chedy	shedy	4	518	20	chdy shedy,cheal chedy,chedy qokeeey
+eva	s0	strict	1	cheeky	sheckhy	3	52	0	-
+eva	s0	strict	1	cthedy	qokshedy	3	31	0	-
+eva	s0	strict	1	dchedy	dshedy	3	36	1	dchedy qokar
+eva	s0	strict	1	qokaiin	qokain	3	362	18	aiin qokaiin,chckhey qokain,keedy qokain
+eva	s0	strict	2	ldy	lshey	3	43	0	-
+joined	j0	unanimous	1	chedy	shedy	4	510	20	chdy shedy,cheal chedy,chedy qokeeey
+joined	j0	unanimous	1	cheedy	sheedy	4	135	2	ar sheedy,dain cheedy
+joined	j0	replay	1	chedy	shedy	4	510	20	chdy shedy,cheal chedy,chedy qokeeey
+joined	j0	replay	1	cheedy	sheedy	4	135	2	ar sheedy,dain cheedy
+joined	j0	strict	1	chedy	shedy	4	510	20	chdy shedy,cheal chedy,chedy qokeeey
+joined	j0	strict	1	cheedy	sheedy	4	135	2	ar sheedy,dain cheedy
+joined	j0	strict	1	qoain	qokl	3	17	0	-
+joined	j0	strict	1	qokaiin	qokain	3	386	15	chckhey qokain,keedy qokain,qokaiin am
+joined	j0	strict	1	qokchedy	qotal	3	105	4	qokchedy shedy,qotchy qotal,shedy qotal
+joined	j0	strict	1	qokeedy	qokeey	3	435	7	chckhy qokeedy,dshedy qokeey,qokeedy cheal
+0	s1	unanimous	1	in	to	4	1195	22	considered to,crest to,force to
+0	s1	replay	1	in	to	4	1195	22	considered to,crest to,force to
+0	s1	strict	1	are	were	3	150	4	are irrelevant,are no,were immediately
+0	s1	strict	1	audience	belt	3	4	0	-
+0	s1	strict	1	branches	daughter	3	6	0	-
+0	s1	strict	1	cell	cent	3	5	0	-
+0	s1	strict	1	confidence	nicolas	3	5	0	-
+0	s1	strict	1	done	seen	3	14	2	done the,seen it
+0	s1	strict	1	example	metal	3	8	0	-
+0	s1	strict	1	had	have	3	229	4	had given,have it,have on
+0	s1	strict	1	in	to	4	1195	22	considered to,crest to,force to
+0	s1	strict	1	soon	well	3	30	0	-
+1	s1	unanimous	1	any	some	4	77	2	some other,with any
+1	s1	unanimous	1	in	of	4	1569	28	absence in,af in,agreement of
+1	s1	replay	1	any	some	4	77	2	some other,with any
+1	s1	replay	1	in	of	4	1569	28	absence in,af in,agreement of
+1	s1	strict	1	any	some	4	77	2	some other,with any
+1	s1	strict	1	day	year	3	22	0	-
+1	s1	strict	1	do	say	3	43	1	say the
+1	s1	strict	1	her	his	3	295	2	about her,told his
+1	s1	strict	1	in	of	4	1569	28	absence in,af in,agreement of
+1	s1	strict	1	point	statement	3	14	0	-
+1	s1	strict	1	sent	straightened	3	6	0	-
+2	s1	unanimous	1	him	them	4	114	4	them as,them by,them like
+2	s1	replay	1	him	them	4	114	4	them as,them by,them like
+2	s1	strict	1	based	placed	3	6	0	-
+2	s1	strict	1	frame	martyr	3	3	0	-
+2	s1	strict	1	general	multiple	3	11	1	of multiple
+2	s1	strict	1	him	them	4	114	4	them as,them by,them like
+2	s1	strict	1	in	of	3	1551	39	address in,all in,arm in
+2	s1	strict	1	students	taxpayers	3	6	0	-
+3	s1	unanimous	1	far	much	4	41	2	much too,very far
+3	s1	unanimous	1	in	of	4	1412	26	beginning in,born in,character of
+3	s1	replay	1	far	much	4	41	2	much too,very far
+3	s1	replay	1	in	of	4	1412	26	beginning in,born in,character of
+3	s1	strict	1	effort	nation	3	5	0	-
+3	s1	strict	1	far	much	4	41	2	much too,very far
+3	s1	strict	1	in	of	4	1412	26	beginning in,born in,character of
+3	s1	strict	1	is	was	3	531	13	but was,is what,name was
+4	s1	unanimous	1	they	we	4	64	3	after we,how we,while we
+4	s1	replay	1	they	we	4	64	3	after we,how we,while we
+4	s1	strict	1	had	has	3	178	1	has proven
+4	s1	strict	1	me	them	3	76	1	me have
+4	s1	strict	1	programs	setting	3	15	0	-
+4	s1	strict	1	quietly	well	3	26	0	-
+4	s1	strict	1	quite	wore	3	19	0	-
+4	s1	strict	1	they	we	4	64	3	after we,how we,while we
+eva	s1	unanimous	1	chedy	shedy	4	508	31	chal shedy,ched chedy,chedy chdy
+eva	s1	replay	1	chedy	shedy	4	508	31	chal shedy,ched chedy,chedy chdy
+eva	s1	strict	1	chedy	shedy	4	508	31	chal shedy,ched chedy,chedy chdy
+eva	s1	strict	1	dshedy	tchedy	3	41	1	tchedy qokaiin
+joined	j1	unanimous	1	chedy	shedy	4	506	27	ar shedy,ched chedy,chedy chdy
+joined	j1	replay	1	chedy	shedy	4	506	27	ar shedy,ched chedy,chedy chdy
+joined	j1	strict	1	chedy	shedy	4	506	27	ar shedy,ched chedy,chedy chdy
+joined	j1	strict	1	qokaiin	qokain	3	374	11	cheedy qokaiin,kaiin qokaiin,lchey qokaiin
+0	s2	strict	1	as	that	3	546	6	as any,figure that,himself that
+0	s2	strict	1	audience	belt	3	4	0	-
+0	s2	strict	1	cell	cent	3	6	0	-
+0	s2	strict	1	coal	metal	3	3	0	-
+0	s2	strict	1	done	seen	3	19	2	seen the,seen to
+0	s2	strict	1	glance	settlement	3	3	0	-
+0	s2	strict	1	guests	park	3	6	0	-
+0	s2	strict	1	him	them	3	135	2	him or,them into
+0	s2	strict	1	i	we	3	168	4	i now,if i,said i
+0	s2	strict	1	in	to	3	1306	20	along in,back in,been in
+0	s2	strict	1	might	must	3	38	2	might now,must once
+0	s2	strict	1	soon	well	3	34	1	too soon
+1	s2	unanimous	1	a	the	4	542	12	also a,do a,dropped the
+1	s2	replay	1	a	the	4	542	12	also a,do a,dropped the
+1	s2	strict	1	a	the	4	542	12	also a,do a,dropped the
+1	s2	strict	1	before	like	3	89	3	early like,them before,up before
+1	s2	strict	1	couch	sermon	3	1	0	-
+1	s2	strict	1	dead	hired	3	13	0	-
+1	s2	strict	1	had	have	3	230	5	had told,have in,have we
+1	s2	strict	1	him	me	3	116	5	at me,gave him,him the
+1	s2	strict	1	mounted	working	3	6	0	-
+1	s2	strict	1	sent	straightened	3	4	0	-
+1	s2	strict	1	they	we	3	70	3	for we,way we,whether they
+2	s2	unanimous	1	and	of	4	2135	31	af of,and an,and class
+2	s2	unanimous	1	him	them	4	109	2	him as,him by
+2	s2	replay	1	and	of	4	2135	31	af of,and an,and class
+2	s2	replay	1	him	them	4	109	2	him as,him by
+2	s2	strict	1	and	of	4	2135	31	af of,and an,and class
+2	s2	strict	1	earlier	recent	3	12	0	-
+2	s2	strict	1	forget	lose	3	5	0	-
+2	s2	strict	1	him	them	4	109	2	him as,him by
+2	s2	strict	1	page	source	3	7	0	-
+2	s2	strict	1	they	we	3	62	1	when we
+3	s2	unanimous	1	for	with	4	528	10	done for,for which,good with
+3	s2	unanimous	1	if	though	4	50	0	-
+3	s2	replay	1	for	with	4	528	10	done for,for which,good with
+3	s2	replay	1	if	though	4	50	0	-
+3	s2	strict	1	behind	beyond	3	13	0	-
+3	s2	strict	1	birds	settlers	3	4	0	-
+3	s2	strict	1	do	say	3	61	6	could say,do my,say i
+3	s2	strict	1	for	with	4	528	10	done for,for which,good with
+3	s2	strict	1	i	we	3	198	7	god i,i believe,i call
+3	s2	strict	1	if	though	4	50	0	-
+3	s2	strict	1	illustrations	pathology	3	7	0	-
+3	s2	strict	1	in	to	3	1238	18	around in,drive to,efforts to
+3	s2	strict	1	may	should	3	55	0	-
+4	s2	unanimous	1	a	the	4	605	12	come a,did a,even a
+4	s2	unanimous	1	be	been	4	230	4	be forced,been done,been published
+4	s2	unanimous	1	he	i	4	122	1	sure he
+4	s2	replay	1	a	the	4	605	12	come a,did a,even a
+4	s2	replay	1	be	been	4	230	4	be forced,been done,been published
+4	s2	replay	1	he	i	4	122	1	sure he
+4	s2	strict	1	a	the	4	605	12	come a,did a,even a
+4	s2	strict	1	at	on	3	345	4	at it,of at,on which
+4	s2	strict	1	be	been	4	230	4	be forced,been done,been published
+4	s2	strict	1	go	went	3	31	0	-
+4	s2	strict	1	he	i	4	122	1	sure he
+4	s2	strict	1	in	of	3	1546	30	action in,art in,audience of
+4	s2	strict	1	is	was	3	557	20	is denied,is equally,is fine
+4	s2	strict	1	it	that	3	532	12	at it,do that,if that
+4	s2	strict	1	we	you	3	164	1	we know
+eva	s2	unanimous	1	chedy	shedy	4	476	33	ain chedy,chedar shedy,chedy lshedy
+eva	s2	replay	1	chedy	shedy	4	476	33	ain chedy,chedar shedy,chedy lshedy
+eva	s2	strict	1	chedy	shedy	4	476	33	ain chedy,chedar shedy,chedy lshedy
+eva	s2	strict	1	kar	otain	3	138	7	kar otar,otain daiin,otain ol
+eva	s2	strict	1	kcho	kshy	3	20	0	-
+eva	s2	strict	1	qokain	qokal	3	285	20	cheedy qokal,cheky qokal,kedy qokal
+joined	j2	unanimous	1	chedy	shedy	4	466	30	chedar shedy,chedy lshedy,chedy okaiin
+joined	j2	replay	1	chedy	shedy	4	466	30	chedar shedy,chedy lshedy,chedy okaiin
+joined	j2	strict	1	chedy	shedy	4	466	30	chedar shedy,chedy lshedy,chedy okaiin
+joined	j2	strict	1	chol	daiin	3	819	14	chol chckhy,chol qotchey,chol shedy
+joined	j2	strict	1	lchedy	qoteedy	3	69	2	qoteedy okaiin,qoteedy qokaiin
+joined	j2	strict	1	qokain	qokal	3	300	20	cheedy qokal,cheky qokal,lchey qokain
+joined	j2	strict	1	qokcho	qopchy	3	28	0	-
+0	s3	unanimous	1	a	the	4	544	22	achieved the,are a,ask the
+0	s3	unanimous	1	along	off	4	34	0	-
+0	s3	unanimous	1	come	never	4	34	0	-
+0	s3	replay	1	a	the	4	544	22	achieved the,are a,ask the
+0	s3	replay	1	along	off	4	34	0	-
+0	s3	replay	1	come	never	4	34	0	-
+0	s3	strict	1	a	the	4	544	22	achieved the,are a,ask the
+0	s3	strict	1	along	off	4	34	0	-
+0	s3	strict	1	and	of	3	1827	74	analysis and,and british,and community
+0	s3	strict	1	come	never	4	34	0	-
+0	s3	strict	1	glance	settlement	3	3	0	-
+0	s3	strict	1	guests	park	3	5	0	-
+0	s3	strict	1	her	his	3	0	0	-
+0	s3	strict	1	in	to	3	1095	42	about in,authorities in,began in
+0	s3	strict	1	most	two	3	82	0	-
+0	s3	strict	1	will	would	3	111	4	and would,nor would,will certainly
+1	s3	unanimous	1	a	the	4	483	21	became the,call a,considered a
+1	s3	unanimous	1	on	with	4	425	6	gone with,it on,on various
+1	s3	replay	1	a	the	4	483	21	became the,call a,considered a
+1	s3	replay	1	on	with	4	425	6	gone with,it on,on various
+1	s3	strict	1	a	the	4	483	21	became the,call a,considered a
+1	s3	strict	1	billion	whole	3	14	0	-
+1	s3	strict	1	couch	sermon	3	1	0	-
+1	s3	strict	1	if	when	3	110	4	if they,or when,removed if
+1	s3	strict	1	national	optimal	3	13	0	-
+1	s3	strict	1	on	with	4	425	6	gone with,it on,on various
+2	s3	unanimous	1	a	the	4	478	19	across a,allowed a,are a
+2	s3	replay	1	a	the	4	478	19	across a,allowed a,are a
+2	s3	strict	1	a	the	4	478	19	across a,allowed a,are a
+2	s3	strict	1	and	of	3	1849	53	and aj,and as,and dubious
+2	s3	strict	1	british	successor	3	1	0	-
+2	s3	strict	1	choice	generator	3	1	0	-
+2	s3	strict	1	executive	fears	3	9	0	-
+2	s3	strict	1	exercises	fifty	3	6	0	-
+2	s3	strict	1	him	them	3	102	4	him for,him like,through him
+2	s3	strict	1	i	you	3	65	4	way i,which you,why you
+2	s3	strict	1	may	would	3	101	1	there may
+3	s3	unanimous	1	now	still	4	77	2	now called,still for
+3	s3	replay	1	now	still	4	77	2	now called,still for
+3	s3	strict	1	brushed	smiled	3	5	0	-
+3	s3	strict	1	climbed	rose	3	4	0	-
+3	s3	strict	1	could	would	3	92	2	that would,would you
+3	s3	strict	1	former	saxophone	3	4	0	-
+3	s3	strict	1	hand	job	3	27	0	-
+3	s3	strict	1	he	i	3	142	6	although i,god he,know i
+3	s3	strict	1	him	me	3	60	1	me his
+3	s3	strict	1	if	though	3	46	1	though he
+3	s3	strict	1	illustrations	pathology	3	7	0	-
+3	s3	strict	1	in	to	3	1064	40	been to,bring in,brought in
+3	s3	strict	1	is	was	3	450	15	is about,is and,is becoming
+3	s3	strict	1	knew	know	3	38	0	-
+3	s3	strict	1	now	still	4	77	2	now called,still for
+4	s3	unanimous	1	a	the	4	537	16	among a,brought a,carry the
+4	s3	unanimous	1	i	she	4	59	3	if she,oh i,state i
+4	s3	replay	1	a	the	4	537	16	among a,brought a,carry the
+4	s3	replay	1	i	she	4	59	3	if she,oh i,state i
+4	s3	strict	1	a	the	4	537	16	among a,brought a,carry the
+4	s3	strict	1	confront	making	3	13	0	-
+4	s3	strict	1	effect	lack	3	7	0	-
+4	s3	strict	1	i	she	4	59	3	if she,oh i,state i
+4	s3	strict	1	learned	thought	3	15	0	-
+4	s3	strict	1	realize	suppose	3	3	0	-
+eva	s3	unanimous	1	chedy	shedy	4	469	33	al shedy,chdar shedy,cheal shedy
+eva	s3	replay	1	chedy	shedy	4	469	33	al shedy,chdar shedy,cheal shedy
+eva	s3	strict	1	aiiin	aiir	3	0	0	-
+eva	s3	strict	1	chedy	shedy	4	469	33	al shedy,chdar shedy,cheal shedy
+eva	s3	strict	1	chol	daiin	3	689	43	al chol,chear chol,choiin chol
+eva	s3	strict	1	dchedy	dshedy	3	9	0	-
+eva	s3	strict	1	ol	or	3	557	15	chckhey or,checkhy ol,cheey ol
+eva	s3	strict	1	opches	ror	3	18	0	-
+eva	s3	strict	1	qokain	qokal	3	266	17	cheedy qokain,cheky qokain,cheody qokain
+joined	j3	unanimous	1	chedy	shedy	4	458	28	chdar shedy,cheal shedy,ched shedy
+joined	j3	replay	1	chedy	shedy	4	458	28	chdar shedy,cheal shedy,ched shedy
+joined	j3	strict	1	chedy	shedy	4	458	28	chdar shedy,cheal shedy,ched shedy
+joined	j3	strict	1	chol	daiin	3	675	32	al chol,chear chol,chol ar
+joined	j3	strict	1	keey	lkeey	3	52	5	al lkeey,keey qokain,lkeey daiin
+0	s4	unanimous	1	in	to	4	1268	25	appears in,city in,color in
+0	s4	unanimous	1	not	only	4	203	1	only for
+0	s4	replay	1	in	to	4	1268	25	appears in,city in,color in
+0	s4	replay	1	not	only	4	203	1	only for
+0	s4	strict	1	branches	daughter	3	6	0	-
+0	s4	strict	1	cell	cent	3	6	0	-
+0	s4	strict	1	could	would	3	68	2	would call,would see
+0	s4	strict	1	done	seen	3	18	1	seen on
+0	s4	strict	1	glance	settlement	3	3	0	-
+0	s4	strict	1	had	have	3	238	3	had in,had made,have said
+0	s4	strict	1	in	to	4	1268	25	appears in,city in,color in
+0	s4	strict	1	might	must	3	40	1	it must
+0	s4	strict	1	much	well	3	47	0	-
+0	s4	strict	1	not	only	4	203	1	only for
+1	s4	unanimous	1	a	the	4	549	14	all a,clearly a,create a
+1	s4	replay	1	a	the	4	549	14	all a,clearly a,create a
+1	s4	strict	1	a	the	4	549	14	all a,clearly a,create a
+1	s4	strict	1	america	automobiles	3	15	0	-
+1	s4	strict	1	call	chance	3	7	0	-
+1	s4	strict	1	five	thirty	3	11	0	-
+1	s4	strict	1	gallery	roof	3	3	0	-
+1	s4	strict	1	if	when	3	103	0	-
+1	s4	strict	1	keep	make	3	20	0	-
+1	s4	strict	1	made	said	3	80	2	i made,said his
+1	s4	strict	1	much	well	3	46	0	-
+1	s4	strict	1	they	we	3	73	1	presently we
+2	s4	unanimous	1	in	of	4	1644	34	administration of,analysis in,areas in
+2	s4	replay	1	in	of	4	1644	34	administration of,analysis in,areas in
+2	s4	strict	1	but	only	3	179	1	basis only
+2	s4	strict	1	cut	dropped	3	13	0	-
+2	s4	strict	1	earlier	recent	3	10	0	-
+2	s4	strict	1	held	made	3	57	0	-
+2	s4	strict	1	him	me	3	84	0	-
+2	s4	strict	1	in	of	4	1644	34	administration of,analysis in,areas in
+3	s4	strict	1	believe	think	3	21	0	-
+3	s4	strict	1	birds	settlers	3	6	0	-
+3	s4	strict	1	do	say	3	57	1	say to
+3	s4	strict	1	dropped	laid	3	6	0	-
+3	s4	strict	1	is	was	3	503	15	as is,but is,is able
+3	s4	strict	1	there	what	3	114	0	-
+3	s4	strict	2	began	smiled	3	11	0	-
+3	s4	strict	2	in	to	3	1124	25	appear to,area in,born to
+4	s4	unanimous	1	is	was	4	572	13	is almost,is designed,is generally
+4	s4	replay	1	is	was	4	572	13	is almost,is designed,is generally
+4	s4	strict	1	at	on	3	324	4	are on,at one,at some
+4	s4	strict	1	came	go	3	36	1	came back
+4	s4	strict	1	for	in	3	828	14	affair in,assumed for,for every
+4	s4	strict	1	had	have	3	203	3	had the,have agreed,roberts have
+4	s4	strict	1	is	was	4	572	13	is almost,is designed,is generally
+4	s4	strict	1	takes	took	3	38	1	course took
+eva	s4	unanimous	1	chedy	shedy	4	519	22	chdy chedy,chedain shedy,chedy chey
+eva	s4	replay	1	chedy	shedy	4	519	22	chdy chedy,chedain shedy,chedy chey
+eva	s4	strict	1	chedy	shedy	4	519	22	chdy chedy,chedain shedy,chedy chey
+eva	s4	strict	1	cthol	cthy	3	61	0	-
+joined	j4	unanimous	1	chedy	shedy	4	508	20	chdy chedy,chedain shedy,chedy okal
+joined	j4	replay	1	chedy	shedy	4	508	20	chdy chedy,chedain shedy,chedy okal
+joined	j4	strict	1	chedy	shedy	4	508	20	chdy chedy,chedain shedy,chedy okal
+joined	j4	strict	1	cheedy	sheedy	3	132	1	raiin sheedy
+joined	j4	strict	1	chey	ol	3	512	17	cheol chey,chey aiin,chey keedy
+joined	j4	strict	1	cthol	cthy	3	59	0	-
+joined	j4	strict	1	d	qokees	3	20	0	-
