@@ -1,0 +1,394 @@
+{
+  "all": {
+    "choices": 7988869,
+    "groups": 1260742,
+    "linked": 6353635,
+    "methods": {
+      "common": {
+        "confirmed": 51698,
+        "different": 400679,
+        "losses": 8043,
+        "one": 100093,
+        "outputs": 1224768,
+        "two": 58813,
+        "wins": 10660
+      },
+      "fixed": {
+        "confirmed": 49617,
+        "different": 0,
+        "losses": 0,
+        "one": 96607,
+        "outputs": 1224988,
+        "two": 56196,
+        "wins": 0
+      },
+      "fixed_later": {
+        "confirmed": 49868,
+        "different": 42501,
+        "losses": 767,
+        "one": 96953,
+        "outputs": 1224724,
+        "two": 56482,
+        "wins": 1053
+      },
+      "fixed_separate": {
+        "confirmed": 49817,
+        "different": 37766,
+        "losses": 639,
+        "one": 96970,
+        "outputs": 1224914,
+        "two": 56435,
+        "wins": 878
+      },
+      "fixed_unique": {
+        "confirmed": 49854,
+        "different": 39903,
+        "losses": 680,
+        "one": 96995,
+        "outputs": 1224772,
+        "two": 56489,
+        "wins": 973
+      },
+      "fixed_walks": {
+        "confirmed": 49857,
+        "different": 42514,
+        "losses": 771,
+        "one": 96955,
+        "outputs": 1224711,
+        "two": 56477,
+        "wins": 1052
+      },
+      "hash": {
+        "confirmed": 44444,
+        "different": 826074,
+        "losses": 20965,
+        "one": 87029,
+        "outputs": 1223753,
+        "two": 50846,
+        "wins": 15615
+      },
+      "later": {
+        "changed_from_walks": 6947,
+        "confirmed": 49932,
+        "different": 657195,
+        "losses": 15161,
+        "one": 94214,
+        "outputs": 1235464,
+        "two": 55218,
+        "wins": 14183
+      },
+      "rows": {
+        "confirmed": 49057,
+        "different": 601880,
+        "losses": 13284,
+        "one": 94359,
+        "outputs": 1229450,
+        "two": 54997,
+        "wins": 12085
+      },
+      "separate": {
+        "confirmed": 50372,
+        "different": 594948,
+        "losses": 13275,
+        "one": 96615,
+        "outputs": 1230932,
+        "two": 56477,
+        "wins": 13556
+      },
+      "unique": {
+        "confirmed": 50641,
+        "different": 574618,
+        "losses": 12501,
+        "one": 97274,
+        "outputs": 1229570,
+        "two": 56882,
+        "wins": 13187
+      },
+      "walks": {
+        "confirmed": 49948,
+        "different": 654930,
+        "losses": 15098,
+        "one": 94260,
+        "outputs": 1235468,
+        "two": 55245,
+        "wins": 14147
+      }
+    },
+    "separate": 5739990
+  },
+  "confirmed": 125177,
+  "covered": {
+    "choices": 7410480,
+    "groups": 1091903,
+    "linked": 6316579,
+    "methods": {
+      "common": {
+        "confirmed": 42517,
+        "different": 334946,
+        "losses": 6261,
+        "one": 83655,
+        "outputs": 1060271,
+        "two": 48421,
+        "wins": 8149
+      },
+      "fixed": {
+        "confirmed": 41042,
+        "different": 0,
+        "losses": 0,
+        "one": 81179,
+        "outputs": 1060293,
+        "two": 46533,
+        "wins": 0
+      },
+      "fixed_later": {
+        "confirmed": 41272,
+        "different": 40581,
+        "losses": 717,
+        "one": 81496,
+        "outputs": 1060243,
+        "two": 46784,
+        "wins": 968
+      },
+      "fixed_separate": {
+        "confirmed": 41247,
+        "different": 37766,
+        "losses": 639,
+        "one": 81542,
+        "outputs": 1060301,
+        "two": 46772,
+        "wins": 878
+      },
+      "fixed_unique": {
+        "confirmed": 41262,
+        "different": 38073,
+        "losses": 629,
+        "one": 81544,
+        "outputs": 1060223,
+        "two": 46794,
+        "wins": 890
+      },
+      "fixed_walks": {
+        "confirmed": 41261,
+        "different": 40595,
+        "losses": 721,
+        "one": 81498,
+        "outputs": 1060230,
+        "two": 46779,
+        "wins": 967
+      },
+      "hash": {
+        "confirmed": 36313,
+        "different": 752797,
+        "losses": 18212,
+        "one": 72224,
+        "outputs": 1059495,
+        "two": 41581,
+        "wins": 13260
+      },
+      "later": {
+        "changed_from_walks": 6795,
+        "confirmed": 41451,
+        "different": 590076,
+        "losses": 12642,
+        "one": 79263,
+        "outputs": 1070004,
+        "two": 45848,
+        "wins": 11957
+      },
+      "rows": {
+        "confirmed": 40606,
+        "different": 555994,
+        "losses": 11602,
+        "one": 79191,
+        "outputs": 1064676,
+        "two": 45498,
+        "wins": 10567
+      },
+      "separate": {
+        "confirmed": 42002,
+        "different": 521671,
+        "losses": 10522,
+        "one": 81810,
+        "outputs": 1065287,
+        "two": 47212,
+        "wins": 11201
+      },
+      "unique": {
+        "confirmed": 42181,
+        "different": 508303,
+        "losses": 9989,
+        "one": 82322,
+        "outputs": 1064167,
+        "two": 47515,
+        "wins": 10971
+      },
+      "walks": {
+        "confirmed": 41461,
+        "different": 587806,
+        "losses": 12579,
+        "one": 79311,
+        "outputs": 1069997,
+        "two": 45875,
+        "wins": 11921
+      }
+    },
+    "separate": 5739990
+  },
+  "edges": 1813819,
+  "eligible": 9649603,
+  "exact": {
+    "choices": 3458628,
+    "groups": 1166042,
+    "linked": 2470018,
+    "methods": {
+      "common": {
+        "confirmed": 13296,
+        "different": 622240,
+        "losses": 3501,
+        "one": 28172,
+        "outputs": 1157016,
+        "two": 13793,
+        "wins": 5104
+      },
+      "fixed": {
+        "confirmed": 11765,
+        "different": 0,
+        "losses": 0,
+        "one": 25491,
+        "outputs": 1155893,
+        "two": 12190,
+        "wins": 0
+      },
+      "fixed_later": {
+        "confirmed": 12316,
+        "different": 580299,
+        "losses": 3322,
+        "one": 26301,
+        "outputs": 1157577,
+        "two": 12718,
+        "wins": 3850
+      },
+      "fixed_separate": {
+        "confirmed": 12551,
+        "different": 533556,
+        "losses": 2642,
+        "one": 27115,
+        "outputs": 1156760,
+        "two": 13034,
+        "wins": 3486
+      },
+      "fixed_unique": {
+        "confirmed": 12558,
+        "different": 554790,
+        "losses": 2851,
+        "one": 26989,
+        "outputs": 1156863,
+        "two": 13024,
+        "wins": 3685
+      },
+      "fixed_walks": {
+        "confirmed": 12315,
+        "different": 580327,
+        "losses": 3323,
+        "one": 26310,
+        "outputs": 1157617,
+        "two": 12716,
+        "wins": 3849
+      },
+      "hash": {
+        "confirmed": 11765,
+        "different": 0,
+        "losses": 0,
+        "one": 25491,
+        "outputs": 1155893,
+        "two": 12190,
+        "wins": 0
+      },
+      "later": {
+        "changed_from_walks": 1729,
+        "confirmed": 12316,
+        "different": 580299,
+        "losses": 3322,
+        "one": 26301,
+        "outputs": 1157577,
+        "two": 12718,
+        "wins": 3850
+      },
+      "rows": {
+        "confirmed": 12226,
+        "different": 637148,
+        "losses": 4166,
+        "one": 26101,
+        "outputs": 1157472,
+        "two": 12643,
+        "wins": 4619
+      },
+      "separate": {
+        "confirmed": 12551,
+        "different": 533556,
+        "losses": 2642,
+        "one": 27115,
+        "outputs": 1156760,
+        "two": 13034,
+        "wins": 3486
+      },
+      "unique": {
+        "confirmed": 12558,
+        "different": 554790,
+        "losses": 2851,
+        "one": 26989,
+        "outputs": 1156863,
+        "two": 13024,
+        "wins": 3685
+      },
+      "walks": {
+        "confirmed": 12315,
+        "different": 580327,
+        "losses": 3323,
+        "one": 26310,
+        "outputs": 1157617,
+        "two": 12716,
+        "wins": 3849
+      }
+    },
+    "separate": 2162397
+  },
+  "links": [
+    5040,
+    21898,
+    25312,
+    25584,
+    25606,
+    25607,
+    25607,
+    25607
+  ],
+  "nodes": 69973,
+  "offers": 190629,
+  "separate": 1348914,
+  "separate_depth": {
+    "1": 4588,
+    "2": 15109,
+    "3": 2930,
+    "4": 203,
+    "5": 10
+  },
+  "single_frame": [
+    63760,
+    19660,
+    17094
+  ],
+  "targets": 7694127,
+  "tokens": 100039482,
+  "unique": 1529755,
+  "walks": [
+    5040,
+    769395,
+    479682631,
+    359827117713,
+    312322080526868,
+    271341065182710118,
+    245327997729167249196,
+    216155712992023009723626
+  ]
+}

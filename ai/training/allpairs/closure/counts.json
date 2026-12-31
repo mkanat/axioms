@@ -1,0 +1,106 @@
+{
+  "all": {
+    "both_seen": 243495,
+    "confirmed": 40251,
+    "pairs": 340139,
+    "saturated": 49
+  },
+  "direct": {
+    "both_seen": 61878,
+    "confirmed": 14482,
+    "losses": 4999,
+    "matched": 32347,
+    "pairs": 82207,
+    "saturated": 0,
+    "ties": 181514,
+    "wins": 5936
+  },
+  "first_1": {
+    "confirmed": 14482,
+    "fresh": 82207,
+    "pairs": 82207
+  },
+  "first_10": {
+    "confirmed": 0,
+    "fresh": 0,
+    "pairs": 2
+  },
+  "first_11": {
+    "confirmed": 0,
+    "fresh": 0,
+    "pairs": 1
+  },
+  "first_2": {
+    "confirmed": 21168,
+    "fresh": 164242,
+    "pairs": 202016
+  },
+  "first_3": {
+    "confirmed": 863,
+    "fresh": 1067,
+    "pairs": 9875
+  },
+  "first_4": {
+    "confirmed": 43,
+    "fresh": 0,
+    "pairs": 703
+  },
+  "first_5": {
+    "confirmed": 12,
+    "fresh": 0,
+    "pairs": 81
+  },
+  "first_6": {
+    "confirmed": 2,
+    "fresh": 0,
+    "pairs": 18
+  },
+  "first_7": {
+    "confirmed": 2,
+    "fresh": 0,
+    "pairs": 8
+  },
+  "first_8": {
+    "confirmed": 0,
+    "fresh": 0,
+    "pairs": 5
+  },
+  "first_9": {
+    "confirmed": 0,
+    "fresh": 0,
+    "pairs": 3
+  },
+  "fresh": {
+    "both_seen": 179364,
+    "confirmed": 32104,
+    "losses": 5245,
+    "matched": 64139,
+    "pairs": 247516,
+    "saturated": 0,
+    "ties": 206418,
+    "wins": 5336
+  },
+  "same_allowed": {
+    "both_seen": 239911,
+    "confirmed": 39868,
+    "losses": 293,
+    "matched": 4509,
+    "pairs": 334987,
+    "saturated": 0,
+    "ties": 9860,
+    "wins": 193
+  },
+  "units": {
+    "count": 49
+  },
+  "unrestricted": {
+    "both_seen": 212777,
+    "confirmed": 36572,
+    "losses": 3804,
+    "matched": 56934,
+    "pairs": 294919,
+    "saturated": 0,
+    "ties": 140700,
+    "wins": 3537
+  }
+}

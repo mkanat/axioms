@@ -1,0 +1,40 @@
+brown original
+confined 12009
+rows 45583 masses 44017 pairs 968726136
+pass 1 new 617011946 total 617011946
+productive 968528053
+pass 2 new 351358186 total 968370132
+depth 2 east oks
+step 2 0 0 91 1 -1 providence pact
+step 1 11 20 20319 11 7 , ,
+pass 3 new 70443 total 968440575
+depth 3 sabbath vladilen
+step 3 36 34 1098 0 -1 . semenov
+step 2 0 27 1098 1 1 believes vladilen
+step 1 56 26 1098 0 -8 '' ''
+pass 4 new 0 total 968440575
+books original
+confined 6775
+rows 46001 masses 28699 pairs 411801951
+pass 1 new 300276766 total 300276766
+productive 411622316
+pass 2 new 111343773 total 411620539
+depth 2 volume hannah
+step 2 0 0 64 2 -1 i that
+step 1 39 6 63 0 -6 . .
+pass 3 new 1777 total 411622316
+depth 3 partridge irae
+step 3 5414 3 20764 1 1 clara dies
+step 2 5414 2 3415 23 2 jeffereys marries
+step 1 5414 0 491 3 -4 , ,
+pass 4 new 0 total 411622316
+brown with boundaries
+confined 12009
+rows 45583 masses 44019 pairs 968814171
+pass 1 new 652367017 total 652367017
+productive 968802161
+pass 2 new 316435144 total 968802161
+depth 2 <start> .
+step 2 0 0 1 30 -1 east <end>
+step 1 11 20 0 29 3 , ,
+pass 3 new 0 total 968802161
