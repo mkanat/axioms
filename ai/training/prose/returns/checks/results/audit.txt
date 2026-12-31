@@ -1,0 +1,78 @@
+tmp/symbols/prose/pilot 44220 unique IDs including End
+tmp/symbols/recurrence/single 3261611 unique IDs including End
+tmp/symbols 11097979 unique IDs including End
+
+Pilot truncation and replacement
+one 6015 openings, 2206 with pairs, two changed inputs agree
+three 6015 openings, 2455 with pairs, two changed inputs agree
+
+pilot Verified(paragraphs=19269, spellings=44219, tokens=924865, distinctives=292763, links=39113)
+
+pilot dev openings 75452 six 66068 forward
+75452 cuts, 2206 eligible, 75383 donor votes, 15664 pairs
+pilot dev one 1 75452 Report(openings=26308, sites=280484, above_signed_limit=0, matched_sites=5070, nominated=2206, pairs=15664, identities=2524, last=2187, short=3686, outcomes=15442)
+pilot dev three 1 75452 Report(openings=17131, sites=343359, above_signed_limit=0, matched_sites=6410, nominated=2455, pairs=21338, identities=3892, last=2998, short=5114, outcomes=17185)
+pilot dev one joined 1816 marked replies verified
+pilot dev one columns 1816 marked replies verified
+pilot dev one ends 1810 marked replies verified
+pilot dev one all 489 marked replies verified
+pilot dev one all_columns 489 marked replies verified
+pilot dev one minimal 1822 marked replies verified
+pilot dev one inherited 502 marked replies verified
+pilot dev three joined 1969 marked replies verified
+pilot dev three columns 1969 marked replies verified
+pilot dev three ends 1963 marked replies verified
+pilot dev three all 284 marked replies verified
+pilot dev three all_columns 289 marked replies verified
+pilot dev three minimal 2008 marked replies verified
+pilot dev three inherited 303 marked replies verified
+
+pilot dev openings 75452 six 66068 reverse
+2206 ballots in each order, 75383 sites, forward fields confirmed
+pilot dev 2206 reverse records checked at 75383 sites
+
+pilot dev 544 openings with any transfer in a winning group
+pilot dev whole 489 position records match
+pilot dev column 489 position records match
+
+introductions Verified(paragraphs=6249159, spellings=3261610, tokens=310334614, distinctives=111617025, links=14925751)
+
+introductions dev openings 3180410 six 2798816 forward
+3180410 cuts, 355174 eligible, 18820899 donor votes, 2337017 pairs
+introductions dev one 29 3180410 Report(openings=73778, sites=1384388, above_signed_limit=0, matched_sites=46179, nominated=12356, pairs=78932, identities=17468, last=12201, short=15968, outcomes=86492)
+introductions dev three 29 3180410 Report(openings=61533, sites=1915637, above_signed_limit=0, matched_sites=63974, nominated=15772, pairs=112973, identities=27102, last=16502, short=22108, outcomes=110404)
+
+introductions dev openings 3180410 six 2798816 reverse
+355174 ballots in each order, 18820899 sites, forward fields confirmed
+introductions dev 12356 reverse records checked at 654895 sites
+
+introductions dev 73096 openings with any transfer in a winning group
+
+full Verified(paragraphs=48642388, spellings=11097978, tokens=3391170214, distinctives=1356703333, links=198245869)
+
+full dev openings 34488176 six 31573483 forward
+34488176 cuts, 4806537 eligible, 283222344 donor votes, 150684502 pairs
+full dev one 257 34488176 Report(openings=94350, sites=1968597, above_signed_limit=738304, matched_sites=58244, nominated=18582, pairs=342500, identities=128251, last=90149, short=72763, outcomes=130074)
+full dev three 257 34488176 Report(openings=78200, sites=2754171, above_signed_limit=1037396, matched_sites=85409, nominated=24910, pairs=475151, identities=151210, last=111449, short=98652, outcomes=174370)
+full dev one joined 4314377 marked replies verified
+full dev one columns 4314142 marked replies verified
+full dev one ends 4299747 marked replies verified
+full dev one all 603501 marked replies verified
+full dev one all_columns 617471 marked replies verified
+full dev one minimal 4332598 marked replies verified
+full dev one inherited 614171 marked replies verified
+full dev three joined 5681899 marked replies verified
+full dev three columns 5681451 marked replies verified
+full dev three ends 5664848 marked replies verified
+full dev three all 471190 marked replies verified
+full dev three all_columns 490940 marked replies verified
+full dev three minimal 5768458 marked replies verified
+full dev three inherited 490191 marked replies verified
+
+full dev openings 34488176 six 31573483 reverse
+4806537 ballots in each order, 283222344 sites, forward fields confirmed
+full dev 18582 reverse records checked at 1090347 sites
+
+full dev 782564 openings with any transfer in a winning group
+full dev whole 603501 position records match
+full dev column 617471 position records match

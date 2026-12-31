@@ -1,0 +1,4 @@
+167d2f384884896f61a2a39c9cf2c383c8d60cd914e350c406183df397386cdb  ai/training/prose/returns/checks/witnesses/before.sha256
+a2b28acfb3215141dad84771bbd2fd19a83dd141249040eb83cc2bd159a1e207  ai/training/prose/returns/checks/witnesses/novelty.py
+3d657b93f5e7cbc62b0faabc3a2a1206661480936c707c883bd20104b793060a  ai/training/prose/returns/checks/witnesses/test_novelty.py
+fdb75cb3abe8fb2ff2387b90f13fd37f29e1ff0efcabc6ed01fca37a9296f46b  ai/training/prose/returns/checks/witnesses/novelty.md

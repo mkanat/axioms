@@ -1,0 +1,6 @@
+4c4825122e4bb3dad319578cb61ed573129983a91d8861239edd2855afe75847  ai/training/prose/returns/checks/witnesses/plan.md
+92142c2cdfa8f51150c256cd22915a64231d3a085059fa0d9099dfcb9b5e8219  ai/training/prose/returns/checks/witnesses/confirm.py
+1894cffa5face2528fe404f31e141c903079a2ce00475036887aa658ed6a3a2d  ai/training/prose/returns/checks/witnesses/evaluate.py
+5d2ab87f5bbbdf52332895790c1ff8c61f03ecec6defcbecbd0b7027a8328e16  ai/training/prose/returns/checks/witnesses/test_confirm.py
+adf47cfb21d454bb87c2c248c9cf85a6b4771c6fce3b6274595ce9f046bfe8e4  ai/training/prose/returns/checks/witnesses/../before.sha256
+773d96667e10ef8b120bfb07817d18a4181db0c631a227fb09d99a4c709bfc9d  ai/training/prose/returns/checks/witnesses/../details.sha256
