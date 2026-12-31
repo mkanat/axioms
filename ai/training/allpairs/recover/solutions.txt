@@ -1,0 +1,24 @@
+candidate types 248
+equations 2374 rank 233
+distinct bags 3381
+bags preserving number of distinct rows 1
+multiplicities 0 possible for 8 types
+multiplicities 0,1,2 possible for 232 types
+multiplicities 1 possible for 8 types
+changed 0 types in 1 bags
+changed 32 types in 30 bags
+changed 48 types in 28 bags
+changed 64 types in 190 bags
+changed 72 types in 12 bags
+changed 80 types in 224 bags
+changed 88 types in 24 bags
+changed 96 types in 532 bags
+changed 104 types in 116 bags
+changed 112 types in 456 bags
+changed 120 types in 96 bags
+changed 128 types in 680 bags
+changed 136 types in 240 bags
+changed 144 types in 240 bags
+changed 152 types in 96 bags
+changed 160 types in 304 bags
+changed 168 types in 112 bags
