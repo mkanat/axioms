@@ -1,0 +1,64 @@
+actor owl wolf hoots howls the _ * .
+actor cat dog purrs barks the _ * .
+actor snake bee hisses buzzes the _ * .
+actor horse frog neighs croaks the _ * .
+actor clock kettle ticks whistles the _ * .
+actor balloon candle bursts flickers the _ * .
+actor phone floor rings creaks the _ * .
+actor engine heart stalls beats the _ * .
+actor surgeon pilot operates flies the _ * .
+actor choir jury sings deliberates the _ * .
+actor archer diver aims plunges the _ * .
+actor farmer tailor plows sews the _ * .
+actor wind snow blows melts the _ * .
+actor river lightning flows strikes the _ * .
+actor star volcano shines erupts the _ * .
+actor waves leaves crash rustle the _ * .
+quality salty steep soup hill the _ * .
+quality sharp sweet knife honey the _ * .
+quality heavy bright suitcase sunlight the _ * .
+quality wooden cloudy chair sky the _ * .
+quality broken ripe mirror peach the _ * .
+quality thorny striped rose zebra the _ * .
+quality ancient fresh ruins bread the _ * .
+quality grassy dusty meadow attic the _ * .
+quality narrow bitter bridge medicine the _ * .
+quality woolen spicy sweater curry the _ * .
+quality hungry rusty child gate the _ * .
+quality deep curly ocean hair the _ * .
+quality brave fragile soldier glass the _ * .
+quality fierce gentle storm breeze the _ * .
+quality empty loud bottle thunder the _ * .
+quality shallow tall pond tower the _ * .
+distant key spoon lock soup she put the _ in the * .
+distant bone carrot dog rabbit the * chewed on the _ .
+distant oven refrigerator bake chill they used the _ to * the dough .
+distant guitar bicycle strings tires he replaced the * on his _ .
+distant microscope telescope cells stars she studied the * through the _ .
+distant lightning thunder saw heard we * the _ during the storm .
+distant scissors glue cut join they used _ to * the pieces of paper .
+distant suitcase bathtub clothes water he filled the _ with warm * .
+distant library bakery books bread we brought the * home from the _ .
+distant sugar salt coffee soup she added _ to her * .
+distant shoes gloves feet hands she slipped the _ onto her * .
+distant train ship station harbor the _ pulled into the * .
+distant leather wood cows trees most _ comes from * .
+distant clay wax pot candle she shaped the _ into a * .
+distant hospital airport surgery flight we arrived at the _ just before the * .
+distant broom shovel dust snow he cleared the * with a _ .
+pivot teller fisherman bills fish the _ at the bank counted the * .
+pivot wing handle vet coach the bat had a broken _ so the * took it away .
+pivot feathers cables marsh shipyard the crane in the * had long _ .
+pivot worn broken groom goal the tie was _ by the * .
+pivot crowded served ship dessert the port was _ when the * arrived .
+pivot guarded written soldier author the post was _ by the * .
+pivot heard wore phone husband she _ the ring from her * .
+pivot player judge match trial the _ entered the court for the * .
+pivot blankets stones hotel stream the bed in the * was covered with _ .
+pivot spread caused cook crash the jam was _ by the * .
+pivot sailor dealer voyage game the _ checked the deck before the * .
+pivot weight pitch cook singer the * used the scale to check the _ .
+pivot pilot singer propeller note the _ adjusted the pitch of the * .
+pivot pressed dismissed tailor judge the suit was _ by the * .
+pivot leg button vet technician the mouse had a broken _ so we called a * .
+pivot fisherman musician boat stage the _ carried the bass back to the * .

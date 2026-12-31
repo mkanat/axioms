@@ -1,0 +1,131 @@
+actor dog bird barked chirped the _ * .
+actor horse lion neighed roared the _ * .
+actor baby bomb cried exploded the _ * .
+actor pilot surgeon flew operated the _ * .
+actor judge jury ruled deliberated the _ * .
+actor snake cow hissed mooed the _ * .
+actor snow fire melted burned the _ * .
+actor ship train sank derailed the _ * .
+actor audience army applauded retreated the _ * .
+actor author artist wrote painted the _ * .
+actor patient thief recovered escaped the _ * .
+actor orchestra choir played sang the _ * .
+actor sun rain shone fell the _ * .
+actor crowd river cheered flowed the _ * .
+actor engine heart stalled beat the _ * .
+actor ice water cracked boiled the _ * .
+actor door window creaked shattered the _ * .
+actor phone candle rang flickered the _ * .
+actor student teacher studied taught the _ * .
+actor soldier king marched reigned the _ * .
+actor fish eagle swam soared the _ * .
+actor plane car landed parked the _ * .
+actor bridge volcano collapsed erupted the _ * .
+actor tree animal blossomed breathed the _ * .
+actor child clock laughed ticked the _ * .
+actor wave wind broke blew the _ * .
+actor bell light sounded flashed the _ * .
+actor waiter guest served dined the _ * .
+actor runner actor raced performed the _ * .
+actor farmer hunter plowed hunted the _ * .
+actor bees wolves buzzed howled the _ * .
+actor leaves stars rustled twinkled the _ * .
+
+quality wooden cold fence weather the _ * .
+quality sweet sharp taste knife the _ * .
+quality loud bright noise light the _ * .
+quality deep heavy ocean burden the _ * .
+quality long hot distance stove the _ * .
+quality blue green sky grass the _ * .
+quality high fast mountain train the _ * .
+quality wet broken floor bone the _ * .
+quality rich thick merchant forest the _ * .
+quality wild fresh animal bread the _ * .
+quality ancient young ruins children the _ * .
+quality strong clear wind glass the _ * .
+quality warm tall coat tower the _ * .
+quality round hungry ball child the _ * .
+quality dead empty body room the _ * .
+quality red white blood snow the _ * .
+quality silver soft coin pillow the _ * .
+quality gold black medal coal the _ * .
+quality narrow dark path night the _ * .
+quality hard bitter rock medicine the _ * .
+quality thin blind ice man the _ * .
+quality slow steep progress slope the _ * .
+quality clean expensive water jewelry the _ * .
+quality shallow noisy pool crowd the _ * .
+quality quiet busy voice street the _ * .
+quality flat curved land blade the _ * .
+quality dry loyal desert friend the _ * .
+quality smooth brave surface soldier the _ * .
+quality heavy distant rain planet the _ * .
+quality pale loose skin rope the _ * .
+quality weak thick signal smoke the _ * .
+quality short deep hair sleep the _ * .
+
+distant plane ship pilot captain the * boarded the _ .
+distant field hospital farmer doctor the * went to the _ .
+distant crown robe king judge the * wore a _ .
+distant picture book artist writer the * finished the _ .
+distant army navy soldier sailor the * joined the _ .
+distant classroom church teacher priest the * entered the _ .
+distant bow stick violinist drummer the * held a _ .
+distant tooth tumor dentist surgeon the * removed the _ .
+distant case bridge lawyer engineer the * worked on the _ .
+distant gun net hunter fisherman the * used a _ .
+distant tail wings dog bird the * moved its _ .
+distant sea farm fish horse the * came from the _ .
+distant road river car boat the * went down the _ .
+distant bullet arrow gun bow the * fired the _ .
+distant station airport train plane the * left the _ .
+distant patient student doctor teacher the * questioned the _ .
+distant flour grapes bread wine the * was made from _ .
+distant roof cover house book the * had a red _ .
+distant hands branches clock tree the * had two _ .
+distant drum song drummer singer the * practiced the _ .
+distant petals fur flower animal the * lost its _ .
+distant mayor president city country the * elected a new _ .
+distant blew fell wind rain the * suddenly _ .
+distant read heard newspaper radio the * was widely _ .
+distant hot cold fire ice the * felt _ .
+distant climbed crossed mountain river the * was easily _ .
+distant wet dry lake desert the * was very _ .
+distant sailed flew sea sky across the * we _ .
+distant battle harvest soldier farmer the * prepared for the _ .
+distant wheel reins driver rider the * held the _ .
+distant inmates students prison school the * had many _ .
+distant walls sails castle ship the * had white _ .
+
+pivot water money river savings the * bank held back the _ .
+pivot alive wooden cave dugout the bat in the * was _ .
+pivot rough loud tree dog the bark of the * was _ .
+pivot volts inmates battery prison the * cell held two _ .
+pivot speed frequency baseball music the * pitch was measured by its _ .
+pivot note door piano hotel the * key matched the _ .
+pivot ball king tennis royal the * court was ready for the _ .
+pivot cable tail computer field the * mouse had a long _ .
+pivot ships cables coastal computer the * port connected several _ .
+pivot board altar chess church the * bishop was removed from the _ .
+pivot feathers metal bird airplane the wing of the * was covered with _ .
+pivot line film fishing movie the * reel held the _ .
+pivot traffic food road kitchen the * fork divided the _ .
+pivot music passengers radio train the * station had no _ .
+pivot cars water traffic river the * jam stopped the _ .
+pivot loud hard concert quarry the rock from the * was _ .
+pivot leaves cash tree bank the * branch had no _ .
+pivot actor planet movie night the * star was brighter than the _ .
+pivot fish ball fishing basketball the * net caught the _ .
+pivot knee summit injured mountain the * foot was far below the _ .
+pivot stadium candle tennis burning the * match lit up the _ .
+pivot field table baseball dinner the * plate was on the _ .
+pivot pupil sensor eye camera the lens of the * was in front of the _ .
+pivot weight notes bathroom musical the * scale showed the _ .
+pivot fish steel marsh construction the crane at the * site lifted the _ .
+pivot printed green book tree the leaf of the * was _ .
+pivot army hospital military medical the * corps served the _ .
+pivot water wire mountain metal the * spring contained _ .
+pivot sand energy ocean light the * wave carried _ .
+pivot teeth boats patient river the mouth of the * was full of _ .
+pivot pitcher piano baseball concert the * player stood by the _ .
+pivot cap motor baseball electric the * fan had a red _ .
