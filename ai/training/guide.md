@@ -538,6 +538,49 @@ All three were about thunder or cannon.
 These tasks provide different amounts of structure. Their scores do not measure
 a single general ability to answer questions.
 
+## When a second origin is useful
+
+- **Another part of a word.** A string with no spaces can admit several cuts.
+  [Move the second piece](movement_letters/rotations/README.md) across the first
+  to test a boundary. The [next word](movement_letters/compete/README.md) can
+  also change which pieces move when a statement becomes a question.
+- **Another occurrence.**
+  [Max Born was born in the city of](paragraph_facts/README.md) led to `Physics`
+  from the introduction and `April` from looking for a nearby occurrence in the
+  full article. The surname was acting as an origin. In a different paragraph,
+  `Breslau` appeared both six positions after `born` and two after `1882`.
+  Preserving the agreement of those two observations recovered the intended
+  name. [Continuing past a name](mentions/README.md) poses a separate question
+  about how much of the earlier context to keep.
+- **Another use of a spelling.** Among
+  [941 four-way examples](lexicon/examples/README.md) with two possible
+  assignments, alternatives at other positions favored the right reading in 530.
+  For spellings absent from the training books, they got 172 of 309. Literal
+  comparisons won overall. Check a particular use before deciding a pair of
+  words are interchangeable. The
+  [external word evidence](lexicon/observations/README.md) can even link a pair
+  as both synonyms and opposites. A
+  [second pair of spellings](rephrase/variants/README.md) sometimes
+  distinguishes two proposed rewrites.
+- **Another paragraph.** Given a preceding short paragraph and an article's
+  opening, the writer recovered
+  [24,477 of 124,207 short paragraphs](heading/README.md) including headings.
+  The two pieces alone got 15,596 and 16,567. On a separate
+  [26,900 openings with an opportunity to transfer](parallel/articles/README.md),
+  a literal copy gave 2,860 endings. Carrying a visible change forward gave
+  4,205. Considering other earlier paragraphs with training checks gave 5,877. A
+  [follow-up suggested by an error](parallel/articles/history/synthesis/retrospective.md)
+  is exploratory.
+- **A supplied question.** On
+  [internal development questions](inquiries/results.md) the position writer
+  recovered 1,570 of 8,950 supported answers exactly. Choosing between two
+  answers by how much of the question could be written back changed that to
+  1,469 in the reciprocal comparison, with 230 gains and 331 losses. The
+  original writer supplied an answer even on all 4,668 unsupported examples. A
+  separate check made it decline 1,654 of those but reduced exact supported
+  answers to 1,086. A writer can be quite good at finding a plausible position
+  even when the answer is missing.
+
 ## Experiment index
 
 Each report gives its own question, inputs, method, controls, results and
@@ -581,7 +624,7 @@ commands. Follow the links for the full denominators and the failures.
 | An unknown name                        | [First infer the available headings](inferred/README.md), [complete a name](name_endings/README.md), [write past its boundary](name_endings/continuing.md)                                                     |
 | A known speaker                        | [Speech transcripts](speakers/README.md) and [open dialogue](dialogue/README.md)                                                                                                                               |
 | Paired English texts                   | [English editions](editions/README.md), [article revisions](revisions/README.md), [simpler wording](simple/README.md) and [short descriptions](descriptions/README.md)                                         |
-| Positions in an article                | [Whole paragraph openings](prose/combined/plan.md), [free writing](prose/free/plan.md), [fresh prompts](prose/prompts/README.md) and [revising an earlier version](revisions/continuation/test.md)             |
+| Positions in an article                | [Whole paragraph openings](prose/README.md), [free writing](prose/free/plan.md), [fresh prompts](prose/prompts/README.md) and [revising an earlier version](revisions/continuation/test.md)                    |
 | Two ways to say the same thing         | [Control for wording](names/README.md), [change both wording and the requested fact](phrasing/README.md)                                                                                                       |
 
 ## Evidence and reproduction

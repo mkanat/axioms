@@ -79,6 +79,32 @@ expected outputs and independent checks.
    incomplete reading studies. At the pause, 88 of 164 development reader
    packets for the repetition comparison had returns.
 
+## Smaller controls and intermediate findings
+
+- [Did distinct positions supply evidence?](prose/joint/carry/check/positions.md)
+  The [third-article comparison](prose/joint/carry/check/third/plan.md) and
+  [larger-corpus check](prose/scale/write/support/plan.md) have separate plans.
+  The [return audit](recurrence/single/checks/README.md) covers the earlier
+  collection of introductions.
+  [Repetition checks](prose/free/echo/force/verify/README.md) have a
+  [separate pilot and replay record](prose/free/echo/force/verify/CHECKPOINT.md).
+- Fresh prompts have independent
+  [choice checks](prose/prompts/protocol/check.md) and
+  [label checks](prose/prompts/protocol/labels.md). The separate
+  [answers and silences](inquiries/results.md) are from internal development.
+- Simple English records include
+  [turning an exchange into a new origin](simple/mobility/origins.md),
+  [development choices](simple/mobility/development.md),
+  [the effect of the new origin](simple/shapes/geometry.md) and
+  [comparing replies at the same length](simple/write/recurrence/common.md).
+- For the descriptions, read
+  [which comparisons were fixed](descriptions/meaning/registration.md),
+  [how distinct the origins were](descriptions/meaning/lineage/origins.md) and
+  [which positions changed](descriptions/meaning/write/positions.md). The
+  revision study has [development examples](revisions/movement/development.md)
+  and a case of
+  [movement by the wrong distance](revisions/movement/neighbor/example.md).
+
 ## What is preserved locally
 
 The tracked tree holds source, protocols, digests, compact tables, examples and
