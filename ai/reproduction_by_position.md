@@ -468,3 +468,114 @@ separate driver for the full collection. The opening example comes from line
 36,605 of the prepared PG-19 training text
 ([Project Gutenberg book 40126](https://www.gutenberg.org/ebooks/40126)), with
 positions measured relative to `dog`.
+
+## Related Works
+
+_This section was written by Claude Opus 5.6, based on its own search of the
+literature. "We did not find" means just that. It isn't proof that nobody has
+done it before._
+
+### A Single Row
+
+Chubb and Yellott proved that relative pair counts determine a single row, in
+[Every discrete, finite image is uniquely determined by its dipole histogram](https://escholarship.org/uc/item/5zm6n7b6)
+(2000, Proposition 2.1). One of their two proofs subtracts the counts at
+successive distances, as we do in [Choosing an Origin](#choosing-an-origin).
+
+Recording the distances matters. If we count which Masses occur in which order
+and discard how far apart they are, the number of positions needed for a single
+row grows with its length.
+[Dudík and Schulman](https://doi.org/10.1016/S0097-3165(03)00103-1) give the
+lower bound and [Scott](https://doi.org/10.1016/S0012-365X(96)00153-7) gives an
+upper bound.
+
+### How Many Positions Suffice
+
+For **absolute** positions, our general bound of $\lfloor\log_2 R\rfloor+1$ was
+already known in other forms:
+
+- [Kahle](https://arxiv.org/abs/0809.0786) (Theorem 5) implies that two
+  different collections agreeing on every choice of $h$ absolute positions must
+  each contain at least $2^h$ distinct rows, once we cancel the rows they share.
+  This holds for any number of Masses. Deza, Frankl and Singhi proved the
+  two-Mass case in
+  [On functions of strength t](https://doi.org/10.1007/BF02579189) (1983).
+- [Calders and Goethals](https://doi.org/10.1007/s10618-006-0054-6) (Corollary
+  3.3) show that in a database of $R$ records, the count of any combination of
+  more than $\log_2 R+1$ items follows from the counts of its smaller parts. We
+  can treat each Mass at each position as an item.
+
+Our method of proof is also known. Repeatedly keeping the rows with a less
+common value, identifying one, removing it and starting again appears in
+[Wigderson and Yehudayoff](https://eccc.weizmann.ac.il/report/2012/118/)
+(Section 1.4). [Ban and coauthors](https://arxiv.org/abs/1904.05532) (Lemma 4.1)
+use the same halving to distinguish two collections of strings.
+
+Kahle's theorem also lets us strengthen ours. It counts distinct rows, so we can
+replace $R$ by the number of distinct rows in the original collection.
+
+We did not find the bound of $\lfloor\log_2 R\rfloor+2$ for **relative**
+positions, or a proof that the additional position is sometimes necessary.
+[Alon, Caro, Krasikov and Roditty](https://doi.org/10.1016/0095-8956(89)90016-6)
+(Corollary 2.4) prove a similar logarithmic bound for recovering one set up to a
+group of symmetries, such as translations.
+
+### Different Collections with the Same Counts
+
+Exchanging the even combinations of several two-way choices for the odd ones, as
+we did with dollars and pounds, is the standard smallest example of what
+combinatorialists call a _trade_. [Krotov](https://arxiv.org/abs/1811.00015)
+gives its history.
+
+The same idea appears in the study of vision.
+[Yellott](https://escholarship.org/uc/item/29c2b966) discusses two families of
+random textures, "even" and "odd", whose statistics agree through three
+positions when pooled over the whole family. Yet three positions always
+determine any individual image, up to translation.
+
+Our example for relative positions adds a fixed Mass to one end of each row,
+then subtracts the same rows with that Mass at the other end. We did not find
+this construction. It resembles a lemma of Manvel and coauthors, quoted by Dudík
+and Schulman, in which joining two sequences in both orders raises by one the
+number of positions at which they agree.
+
+### The Minimum for a Particular Collection
+
+[Tate and Grochow](https://arxiv.org/abs/2511.17707) (2025) ask nearly the same
+question we do. How many positions must we observe together to reproduce a given
+set of strings? They use absolute positions in strings of equal length, and
+record only whether each combination occurs. Without counts there is no
+logarithmic bound. They give sets of $n$ strings of length $n$ that require all
+$n$ positions. They leave collections with multiplicity for future work.
+
+Proving that published counts leave only one possibility for actual data also
+has a precedent. [Abowd and coauthors](https://arxiv.org/abs/2312.11283)
+(Section 2.6) did so for the records of 70% of the blocks in the 2010 United
+States Census. [Mielikäinen](https://arxiv.org/abs/cs/0505071) (Chapter 7)
+proposed the number of databases compatible with a set of counts as a measure of
+how well the counts describe the original.
+
+### Reproducing Text
+
+[Gallé and Tealdi](https://doi.org/10.1145/2783258.2783361) (2015) reconstruct
+large blocks of Project Gutenberg books from counts of _consecutive_ words. Our
+answer of four depends on counting positions at every spacing. It does not mean
+that counts of four consecutive words suffice.
+
+[Khalife, Ponty and Bulteau](https://arxiv.org/abs/2402.08830) ask which
+sequences could have produced a given set of pair counts when all distances
+within a window are combined. For windows of three or more, most versions of the
+problem are computationally hard.
+
+### What Appears to Be New
+
+We did not find these results in any earlier work:
+
+- The sharp bound of $\lfloor\log_2 R\rfloor+2$ relative positions for
+  collections of finite rows of any lengths.
+- The construction showing that this bound is sharp.
+- The minimum number of positions for any large collection of actual text,
+  including the result of four for PG-19.
+
+The first follows from the known bound for absolute positions and one short
+additional step.
