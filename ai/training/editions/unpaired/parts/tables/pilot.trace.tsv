@@ -1,0 +1,63 @@
+direction	trial	request	kind	issued	shuffled	target	consume	offer	seen	total	depth	row	x	y	source	destination	without	control	placebo
+bbe-ylt	books0a	7120	gain	is	was	is	was	is	0	2	2	629	28	19	EZK 3 14	LUK 12 55	is	1479	is
+bbe-ylt	books0a	7120	gain	is	was	is	was	is	0	2	2	1257	14	13	1CH 12 1	EXO 19 16	is	480	is
+bbe-ylt	books0a	15731	gain	unto	jerusalem	unto	to	in unto	1	2	1	587	43	26	1SA 16 1	EXO 19 4	jerusalem	42	unto
+bbe-ylt	books0a	15731	gain	unto	jerusalem	unto	to	in unto	1	2	1	1351	11	11	EZK 5 13	PSA 95 11	jerusalem	749	unto
+bbe-ylt	books0a	55040	gain	hath	had	hath	had	hath	0	2	2	36	19	9	NUM 26 59	JER 46 24	hath	274	hath
+bbe-ylt	books0a	55040	gain	hath	had	hath	had	hath	0	2	2	1337	21	19	EZK 23 18	JER 3 7	hath	195	hath
+bbe-ylt	books0a	46902	gain	and	with	and	with	and	0	3	2	151	16	20	2SA 15 30	LUK 22 39	with	1470	and
+bbe-ylt	books0a	46902	gain	and	with	and	with	and	0	3	2	928	31	26	GEN 37 22	MAT 20 19	with	73	and
+bbe-ylt	books0a	41725	loss	is	was	was	was	is	0	2	2	629	28	19	EZK 3 14	LUK 12 55	is	1479	is
+bbe-ylt	books0a	41725	loss	is	was	was	was	is	0	2	2	1257	14	13	1CH 12 1	EXO 19 16	is	480	is
+bbe-ylt	books0a	6544	loss	hath	had	had	had	hath	0	2	2	84	13	10	GEN 47 14	EXO 1 8	hath	81	hath
+bbe-ylt	books0a	6544	loss	hath	had	had	had	hath	0	2	2	421	8	23	1KI 2 41	JER 22 11	hath	852	hath
+bbe-ylt	books0a	19380	loss	midst	name	name	name	midst	0	3	4	186	7	12	GEN 1 10	EXO 14 29	name	49	midst
+bbe-ylt	books0a	19380	loss	midst	name	name	name	midst	0	3	4	1595	18	19	GEN 13 4	MAT 18 20	name	397	midst
+bbe-ylt	books0a	32248	loss	unto	to	to	to him	unto them	0	3	3	41	10	9	1SA 2 27	DEU 29 2	to	1319	unto
+bbe-ylt	books0a	32248	loss	unto	to	to	to him	unto them	0	3	3	668	3	3	1KI 20 3	EXO 32 2	to	226	unto
+ylt-bbe	books0a	60812	gain	a	the	a	the	a	0	3	2	219	9	3	JER 2 16	EZK 16 12	the	299	a
+ylt-bbe	books0a	60812	gain	a	the	a	the	a	0	3	2	1473	32	28	DAN 5 29	GEN 41 42	the	908	a
+ylt-bbe	books0a	53513	gain	and	for	and	for	and	0	2	3	1322	15	34	JER 46 12	EZK 39 28	and	1072	and
+ylt-bbe	books0a	53513	gain	and	for	and	for	and	0	2	3	1358	13	16	DEU 33 19	ACT 27 41	and	669	and
+ylt-bbe	books0a	52717	gain	said	saith	said	saith	said	0	2	3	413	2	2	MRK 7 18	2SA 12 22	said	1408	said
+ylt-bbe	books0a	52717	gain	said	saith	said	saith	said	0	2	3	414	2	2	MRK 4 35	1SA 14 40	said	446	said
+ylt-bbe	books0a	93579	gain	to	unto	to	unto	to	0	2	2	80	12	31	MAT 7 15	2KI 5 22	to	857	to
+ylt-bbe	books0a	93579	gain	to	unto	to	unto	to	0	2	2	350	4	3	LUK 8 21	EZK 33 31	to	367	to
+ylt-bbe	books0a	46221	loss	lowlands	land	land	land	lowlands	0	4	4	631	13	8	DEU 34 5	NUM 35 1	land	424	lowlands
+ylt-bbe	books0a	46221	loss	lowlands	land	land	land	lowlands	0	4	4	963	6	16	DEU 1 5	NUM 33 49	land	173	lowlands
+ylt-bbe	books0a	57122	loss	a	the	the	the	a	0	3	2	219	9	3	JER 2 16	EZK 16 12	the	299	a
+ylt-bbe	books0a	57122	loss	a	the	the	the	a	0	3	2	1473	32	28	DAN 5 29	GEN 41 42	the	908	a
+ylt-bbe	books0a	32673	loss	israel	the	the	,	of israel ,	1	14	1	68	29	48	DEU 1 22	1CH 13 2	the	588	israel
+ylt-bbe	books0a	32673	loss	israel	the	the	,	of israel ,	1	14	1	1393	17	25	PSA 30 12	1CH 29 10	the	281	israel
+ylt-bbe	books0a	41125	loss	and	for	for	for	and	0	2	2	854	14	13	LUK 1 76	1KI 1 23	for	33	and
+ylt-bbe	books0a	41125	loss	and	for	for	for	and	0	2	2	1177	13	19	LAM 3 12	1SA 20 36	for	1399	and
+bbe-ylt	books0b	20078	gain	and	she	and	she	and she	0	3	2	210	15	13	EXO 21 7	1CH 2 35	she	268	and
+bbe-ylt	books0b	20078	gain	and	she	and	she	and she	0	3	2	485	9	10	DEU 24 2	GEN 30 9	she	36	and
+bbe-ylt	books0b	23542	gain	saith	said	saith	said	saith	0	5	3	495	13	7	LUK 19 33	2KI 4 24	saith	778	saith
+bbe-ylt	books0b	23542	gain	saith	said	saith	said	saith	0	5	3	1360	2	1	EXO 32 2	1KI 20 3	saith	107	saith
+bbe-ylt	books0b	88559	gain	city	town	city	town	city	0	3	3	293	14	11	JER 32 36	2KI 11 20	city	112	city
+bbe-ylt	books0b	88559	gain	city	town	city	town	city	0	3	3	1124	11	13	MAT 21 18	GEN 34 27	town	205	city
+bbe-ylt	books0b	46369	gain	unto	to	unto	to	unto	0	3	3	698	4	4	PSA 66 16	1SA 28 9	unto	258	unto
+bbe-ylt	books0b	46369	gain	unto	to	unto	to	unto	0	3	3	1077	4	5	PSA 86 11	1KI 21 7	unto	512	unto
+bbe-ylt	books0b	32684	loss	words	eyes	eyes	eyes	words	0	3	3	1227	20	9	DEU 4 6	1KI 5 7	eyes	552	words
+bbe-ylt	books0b	32684	loss	words	eyes	eyes	eyes	words	0	3	3	1279	1	1	PSA 34 15	ECC 9 17	eyes	78	words
+bbe-ylt	books0b	10295	loss	unto	to	to	to	unto	0	3	3	698	4	4	PSA 66 16	1SA 28 9	unto	258	unto
+bbe-ylt	books0b	10295	loss	unto	to	to	to	unto	0	3	3	1077	4	5	PSA 86 11	1KI 21 7	unto	512	unto
+bbe-ylt	books0b	7774	loss	pray	say	say	say to	pray	0	3	3	28	3	3	MAT 18 19	GEN 19 8	say	727	pray
+bbe-ylt	books0b	7774	loss	pray	say	say	say to	pray	0	3	3	317	6	15	MAT 18 3	1SA 14 29	say	500	pray
+bbe-ylt	books0b	49419	loss	him	me	me	me	him	0	2	4	698	5	5	PSA 66 16	1SA 28 9	me	258	him
+bbe-ylt	books0b	49419	loss	him	me	me	me	him	0	2	4	1077	5	6	PSA 86 11	1KI 21 7	me	512	him
+ylt-bbe	books0b	55628	gain	town	city	town	city	town	0	3	4	852	13	10	EZK 11 23	LUK 4 29	town	940	town
+ylt-bbe	books0b	55628	gain	town	city	town	city	town	0	3	4	972	29	14	ACT 14 19	DEU 21 21	town	481	town
+ylt-bbe	books0b	30337	gain	said	saith	said	saith	said	0	5	2	210	30	39	2SA 18 28	DAN 10 19	said	1273	said
+ylt-bbe	books0b	30337	gain	said	saith	said	saith	said	0	5	2	672	13	19	GEN 26 7	LUK 10 40	said	335	said
+ylt-bbe	books0b	51431	gain	will	give	will	give	will give	0	2	2	209	56	28	1KI 21 2	ISA 56 5	give	934	will
+ylt-bbe	books0b	51431	gain	will	give	will	give	will give	0	2	2	514	2	2	ECC 1 17	JER 3 15	give	538	will
+ylt-bbe	books0b	30564	gain	to	unto	to	unto	to	0	2	3	51	13	8	NUM 5 19	LUK 13 12	to	48	to
+ylt-bbe	books0b	30564	gain	to	unto	to	unto	to	0	2	3	851	18	18	1SA 29 3	EXO 2 13	to	231	to
+ylt-bbe	books0b	44429	gain	be	cut	be	cut	be cut	0	2	3	208	41	18	1KI 18 5	JER 51 6	cut	34	be
+ylt-bbe	books0b	44429	gain	be	cut	be	cut	be cut	0	2	3	1447	23	20	2CH 7 18	ISA 48 19	cut	1509	be
+ylt-bbe	books0b	40047	loss	this	the	the	the	this	0	3	3	231	49	12	2KI 23 24	DEU 28 58	the	851	this
+ylt-bbe	books0b	40047	loss	this	the	the	the	this	0	3	3	578	13	48	2CH 34 19	DEU 31 12	the	834	this
+ylt-bbe	books0b	31747	loss	son	wine	wine	and	the son of	1	10	1	196	0	0	1CH 1 34	MAT 1 2	wine	1051	son
+ylt-bbe	books0b	31747	loss	son	wine	wine	and	the son of	1	10	1	1318	8	10	GEN 7 13	LUK 3 36	wine	1044	son

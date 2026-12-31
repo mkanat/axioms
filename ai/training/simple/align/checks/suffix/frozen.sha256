@@ -1,0 +1,6 @@
+fda77fb618eb2b1e9091e9dd27307dbd13ed971e5d4fef031d1fd18493f3f369  ai/training/simple/align/direct.sha256
+58c52dec7ed85ff31f509c6e25baab5617ebd60787364ddb02327f94f5938427  ai/training/simple/align/checks/validation.sha256
+67d177fd126c704b5c9f4fa1d93314da4a7bb85f28843e216684e4091912b638  ai/training/simple/align/checks/suffix/before.sha256
+58d229274f19dc42fce8163ff0ed2a9579afcf5f5e2d04ca59d95150681b7947  ai/training/simple/align/checks/suffix/project.py
+a23451af073cda4776b0699d6abbe50086701a63e7ab53c6780e5bd5f568cd5a  ai/training/simple/align/checks/suffix/assess.py
+e41761d0f8517ccafe4f556715baa48a56eb87d4b83319ff0999919a8799338b  ai/training/simple/align/checks/suffix/test_projection.py

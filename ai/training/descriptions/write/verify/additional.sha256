@@ -1,0 +1,5 @@
+523025c0d8a9c494e8c224df29201c88c11437fef71762f8fdc7d1265926e835  ai/training/descriptions/write/verify/before.sha256
+c183556dd29831a47145e63b559a4636f59f0d6bb7ea937212a4f525be773ebf  ai/training/descriptions/write/verify/breadth.md
+879d6c5ac3acdbc4c8fa45fe54e8bd3a9f43dfadf0f0a804674e6d814c52c84a  ai/training/descriptions/write/verify/broader.py
+b4a639701146a535229fc3b494bb380bc5fc5280022102487a83fb35fb7c1f86  ai/training/descriptions/write/verify/breadth.py
+982a3675f0136ca0d96eb5f4dac90f3770b433eaa8cd2f6877d33723ab2983a0  ai/training/descriptions/write/verify/test_breadth.py

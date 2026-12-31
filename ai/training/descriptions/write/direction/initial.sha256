@@ -1,0 +1,5 @@
+f358803ff9130e0e4668ac483517ff37bd75c7ae76b36cd224426b73b86dfdf5  ai/training/descriptions/write/direction/plan.md
+0f670c14a444df5abdc34fabe028a1034f3f671db5bff0577a8c6b7e9a28573c  ai/training/descriptions/write/direction/run.py
+48aaf2ad43052177bf676177015865b5f3070d13eefd8cfff48a1be130c371e8  ai/training/descriptions/write/direction/test_direction.py
+7cf14dd0684219506aad059d28a0690efa6cd05c145adf8a03e65fccda6f2869  ai/training/descriptions/write/direction/make.cpp
+1013c96d6fef50ef6b104e82b15937114886659cf74ad5ad2a3bf246e408ae64  ai/training/descriptions/write/direction/order.hpp

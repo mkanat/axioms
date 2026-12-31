@@ -1,0 +1,13 @@
+pair	condition	shared	n	ambiguous	matched	both_wrong	left_only	right_only	neither
+bbe-ylt	first	all	22875	530	14472	16	392	389	7076
+bbe-ylt	first	none	1842	87	0	0	49	37	1669
+bbe-ylt	first	one	4309	173	0	10	161	154	3811
+bbe-ylt	first	many	16724	270	14472	6	182	198	1596
+bbe-ylt	second	all	22875	530	16889	11	318	316	4811
+bbe-ylt	second	none	1842	87	234	3	50	45	1423
+bbe-ylt	second	one	4309	173	1723	5	108	103	2197
+bbe-ylt	second	many	16724	270	14932	3	160	168	1191
+bbe-ylt	third	all	22875	530	17039	13	323	321	4649
+bbe-ylt	third	none	1842	87	262	2	68	45	1378
+bbe-ylt	third	one	4309	173	1826	8	100	112	2090
+bbe-ylt	third	many	16724	270	14951	3	155	164	1181

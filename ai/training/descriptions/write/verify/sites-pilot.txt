@@ -1,0 +1,9 @@
+checked_positions 224994
+description_sites 258064
+description_starts 59321
+fallback_blank 0
+paragraphs 1000
+retained 68590
+sampled_intervals 360
+source_sites 2485692
+All sorted tables and retained source positions agree.

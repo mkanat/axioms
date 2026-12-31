@@ -1,0 +1,6 @@
+articles 7024915
+eligible 6263048
+prose 324281159
+short 32321628
+spellings 3937334
+All positions, spellings and row boundaries agree.

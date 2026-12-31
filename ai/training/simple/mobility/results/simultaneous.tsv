@@ -1,0 +1,5 @@
+titles	split	scope	pages	edits	y	x	y_near	x_near	all_y	all_near	full_y	full_x
+same	dev	one	447	447	259	60	62	46	259	62	2	4
+same	dev	multiple	99	232	154	29	20	18	50	0	0	0
+different	dev	one	54	54	32	4	2	2	32	2	0	0
+different	dev	multiple	13	26	18	0	0	0	7	0	0	0

@@ -1,0 +1,17 @@
+coordinates_differs_reciprocal 0
+coordinates_differs_repeated 264
+coordinates_differs_shared 9950
+literal 21
+maximum 1593102
+pages_with_movement 18825
+pages_with_word_only_return 0
+paragraphs 71624
+retained 5127840
+group	changes	changed	placements	exact	only_words	different_extent	blocked_failure	extra_failure	flanks	widths	positions
+retained	any	466653	488153	454635	0	0	11610	408	8049	3328	333
+retained	multiple	21132	42632	19734	0	0	1389	9	871	545	73
+retained	unequal	231372	246261	222128	0	0	9120	124	5875	3181	141
+maximum	any	111763	116514	109089	0	0	2567	107	1809	652	127
+maximum	multiple	4689	9440	4258	0	0	431	0	204	234	14
+maximum	unequal	43043	45824	41075	0	0	1939	29	1279	631	41
+f4be95ba41dabdb8785394827f6fa90096b458e2c90fa17cd9172d10599a0f83  tmp/symbols/descriptions/write/verify/dev.coordinates.blank.tsv

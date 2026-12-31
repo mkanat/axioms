@@ -1,0 +1,9 @@
+group	method	n	proposals	unavailable	lost	tie	exact	possible_movement	position_given	base_answers	base_exact	base_gain	base_loss	changed_answers	changed_exact	changed_gain	changed_loss	moving_answers	moving_exact	moving_gain	moving_loss
+all	move	525	41203	102	236	76	111	48	306	380	111	0	0	362	28	24	107	396	18	18	111
+all	fixed	525	1857666	95	342	53	35	0	44	219	35	0	0	184	17	3	21	-	-	-	-
+new_4	move	149	10176	68	75	2	4	43	14	112	4	0	0	108	28	24	0	112	18	18	4
+new_4	fixed	149	436537	48	77	10	14	0	20	73	14	0	0	73	17	3	0	-	-	-	-
+triple_absent_train	move	41	3393	38	2	0	1	0	3	30	1	0	0	27	0	0	1	26	0	0	1
+triple_absent_train	fixed	41	142053	41	0	0	0	0	0	20	0	0	0	18	0	0	0	-	-	-	-
+new_4_absent_train	move	20	1793	20	0	0	0	0	0	15	0	0	0	13	0	0	0	13	0	0	0
+new_4_absent_train	fixed	20	72507	20	0	0	0	0	0	9	0	0	0	8	0	0	0	-	-	-	-

@@ -1,0 +1,15 @@
+group	pages	up	down	n	available_next	available_two	available_through	available_six	move_next	move_two	move_through	move_six	copy_next	copy_two	copy_through	copy_six	won_copy	lost_copy	fixed_next	fixed_two	fixed_through	fixed_six	won_fixed	lost_fixed	fallback_next	fallback_two	fallback_through	fallback_six	net_fixed	net_copy
+all	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+alpha_edges	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+author_kept_first	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+first_change_visible	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+first_key	1	0	0	1	1	1	1	1	0	0	0	0	1	1	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	-1
+first_key_on_page	1	0	0	1	1	1	1	1	0	0	0	0	1	1	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	-1
+first_page	1	0	0	1	1	1	1	1	0	0	0	0	1	1	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	-1
+fixed_inside	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+new_first	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+nonmodal	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+novel_landing	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+novel_width	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+width_25_64	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2
+without_largest	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2

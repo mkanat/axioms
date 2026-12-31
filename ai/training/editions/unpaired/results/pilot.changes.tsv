@@ -1,0 +1,14 @@
+pair	condition	event	cause	n	hits	few	none	changed	distant	untouched	untouched_none
+bbe-ylt	second	gain	all	2786	2620	1957	234	2620	2265	2393	216
+bbe-ylt	second	gain	eligible	2220	2111	1957	234	2111	1825	1950	216
+bbe-ylt	second	gain	stronger	566	509	0	0	509	440	443	0
+bbe-ylt	second	loss	all	449	203	0	0	151	114	0	0
+bbe-ylt	second	loss	displaced	430	184	0	0	132	100	0	0
+bbe-ylt	second	loss	ineligible	19	19	0	0	19	14	0	0
+bbe-ylt	third	gain	all	280	220	147	33	220	138	172	30
+bbe-ylt	third	gain	eligible	179	142	131	30	142	82	123	27
+bbe-ylt	third	gain	rival	1	0	0	0	0	0	0	0
+bbe-ylt	third	gain	stronger	100	78	16	3	78	56	49	3
+bbe-ylt	third	loss	all	123	70	16	5	17	9	0	0
+bbe-ylt	third	loss	displaced	117	64	15	5	11	6	0	0
+bbe-ylt	third	loss	ineligible	6	6	1	0	6	3	0	0

@@ -1,0 +1,166 @@
+gain 3239 6714
+learned streams floods 5/50
+word rival left streams flowings 3/40
+word rival right none
+literal 53/357 eligible 0 chosen 0
+passage rival left 17855 21/266
+passage rival right none
+at 0 and 0 and votes 1 uncommon 0
+at 1 i 1 i votes 3 uncommon 0
+at 7 dry 6 dry votes 8 uncommon 1
+at 8 and 8 and votes 1 uncommon 0
+at 11 the 12 the votes 1 uncommon 0
+at 12 land 13 land votes 5 uncommon 0
+at 13 into 14 into votes 5 uncommon 0
+at 14 the 15 the votes 1 uncommon 0
+at 16 of 17 of votes 2 uncommon 0
+at 17 evil 18 evil votes 6 uncommon 0
+at 20 the 25 the votes 1 uncommon 0
+at 21 land 26 land votes 5 uncommon 0
+at 22 and 27 and votes 1 uncommon 0
+at 29 by 30 by votes 4 uncommon 0
+at 30 the 31 the votes 1 uncommon 0
+at 32 of 33 of votes 2 uncommon 0
+at 38 i 35 i votes 3 uncommon 0
+at 41 have 37 have votes 3 uncommon 0
+second 80/357 eligible 1 chosen 1
+passage rival left 7981 39/412
+passage rival right 11726 25/326
+at 0 and 0 and votes 1 uncommon 0
+at 1 i 1 i votes 3 uncommon 0
+at 3 make 3 made votes 4 uncommon 0
+at 6 streams 4 floods votes 10 uncommon 1
+at 7 dry 6 dry votes 8 uncommon 1
+at 8 and 8 and votes 1 uncommon 0
+at 11 the 12 the votes 1 uncommon 0
+at 12 land 13 land votes 5 uncommon 0
+at 13 into 14 into votes 5 uncommon 0
+at 14 the 15 the votes 1 uncommon 0
+at 15 hands 16 hand votes 5 uncommon 0
+at 16 of 17 of votes 2 uncommon 0
+at 17 evil 18 evil votes 6 uncommon 0
+at 20 the 25 the votes 1 uncommon 0
+at 21 land 26 land votes 5 uncommon 0
+at 22 and 27 and votes 1 uncommon 0
+at 29 by 30 by votes 4 uncommon 0
+at 30 the 31 the votes 1 uncommon 0
+at 31 hands 32 hand votes 5 uncommon 0
+at 32 of 33 of votes 2 uncommon 0
+at 38 i 35 i votes 3 uncommon 0
+at 40 lord 36 jehovah votes 3 uncommon 0
+at 41 have 37 have votes 3 uncommon 0
+alone 63/357 eligible 1 chosen 1
+passage rival left 16125 29/333
+passage rival right 11726 25/326
+at 0 and 0 and votes 1 uncommon 0
+at 1 i 1 i votes 3 uncommon 0
+at 6 streams 4 floods votes 10 uncommon 1
+at 7 dry 6 dry votes 8 uncommon 1
+at 8 and 8 and votes 1 uncommon 0
+at 11 the 12 the votes 1 uncommon 0
+at 12 land 13 land votes 5 uncommon 0
+at 13 into 14 into votes 5 uncommon 0
+at 14 the 15 the votes 1 uncommon 0
+at 16 of 17 of votes 2 uncommon 0
+at 17 evil 18 evil votes 6 uncommon 0
+at 20 the 25 the votes 1 uncommon 0
+at 21 land 26 land votes 5 uncommon 0
+at 22 and 27 and votes 1 uncommon 0
+at 29 by 30 by votes 4 uncommon 0
+at 30 the 31 the votes 1 uncommon 0
+at 32 of 33 of votes 2 uncommon 0
+at 38 i 35 i votes 3 uncommon 0
+at 41 have 37 have votes 3 uncommon 0
+without 70/357 eligible 0 chosen 0
+passage rival left 7981 39/412
+passage rival right none
+at 0 and 0 and votes 1 uncommon 0
+at 1 i 1 i votes 3 uncommon 0
+at 3 make 3 made votes 4 uncommon 0
+at 7 dry 6 dry votes 8 uncommon 1
+at 8 and 8 and votes 1 uncommon 0
+at 11 the 12 the votes 1 uncommon 0
+at 12 land 13 land votes 5 uncommon 0
+at 13 into 14 into votes 5 uncommon 0
+at 14 the 15 the votes 1 uncommon 0
+at 15 hands 16 hand votes 5 uncommon 0
+at 16 of 17 of votes 2 uncommon 0
+at 17 evil 18 evil votes 6 uncommon 0
+at 20 the 25 the votes 1 uncommon 0
+at 21 land 26 land votes 5 uncommon 0
+at 22 and 27 and votes 1 uncommon 0
+at 29 by 30 by votes 4 uncommon 0
+at 30 the 31 the votes 1 uncommon 0
+at 31 hands 32 hand votes 5 uncommon 0
+at 32 of 33 of votes 2 uncommon 0
+at 38 i 35 i votes 3 uncommon 0
+at 40 lord 36 jehovah votes 3 uncommon 0
+at 41 have 37 have votes 3 uncommon 0
+loss 1494 14289
+learned fear afraid 33/772
+word rival left fear trembling 9/684
+word rival right fearing afraid 2/157
+literal 44/184 eligible 0 chosen 0
+passage rival left 20046 25/145
+passage rival right none
+at 0 and 0 and votes 1 uncommon 0
+at 1 do 2 do votes 5 uncommon 0
+at 4 one 5 one votes 5 uncommon 0
+at 6 another 6 another votes 7 uncommon 1
+at 11 of 12 of votes 2 uncommon 0
+at 13 god 14 god votes 4 uncommon 0
+at 17 for 15 for votes 3 uncommon 0
+at 18 i 16 i votes 3 uncommon 0
+at 19 am 17 am votes 6 uncommon 0
+at 22 your 19 your votes 4 uncommon 0
+at 23 god 20 god votes 4 uncommon 0
+second 60/184 eligible 1 chosen 1
+passage rival left 20046 25/145
+passage rival right 15311 20/158
+at 0 and 0 and votes 1 uncommon 0
+at 1 do 2 do votes 5 uncommon 0
+at 2 no 3 not votes 3 uncommon 0
+at 4 one 5 one votes 5 uncommon 0
+at 6 another 6 another votes 7 uncommon 1
+at 10 fear 11 afraid votes 6 uncommon 1
+at 11 of 12 of votes 2 uncommon 0
+at 12 your 13 thy votes 4 uncommon 0
+at 13 god 14 god votes 4 uncommon 0
+at 17 for 15 for votes 3 uncommon 0
+at 18 i 16 i votes 3 uncommon 0
+at 19 am 17 am votes 6 uncommon 0
+at 21 lord 18 jehovah votes 3 uncommon 0
+at 22 your 19 your votes 4 uncommon 0
+at 23 god 20 god votes 4 uncommon 0
+alone 50/184 eligible 1 chosen 1
+passage rival left 20046 25/145
+passage rival right 15311 20/158
+at 0 and 0 and votes 1 uncommon 0
+at 1 do 2 do votes 5 uncommon 0
+at 4 one 5 one votes 5 uncommon 0
+at 6 another 6 another votes 7 uncommon 1
+at 10 fear 11 afraid votes 6 uncommon 1
+at 11 of 12 of votes 2 uncommon 0
+at 13 god 14 god votes 4 uncommon 0
+at 17 for 15 for votes 3 uncommon 0
+at 18 i 16 i votes 3 uncommon 0
+at 19 am 17 am votes 6 uncommon 0
+at 22 your 19 your votes 4 uncommon 0
+at 23 god 20 god votes 4 uncommon 0
+without 54/184 eligible 0 chosen 0
+passage rival left 20046 25/145
+passage rival right none
+at 0 and 0 and votes 1 uncommon 0
+at 1 do 2 do votes 5 uncommon 0
+at 2 no 3 not votes 3 uncommon 0
+at 4 one 5 one votes 5 uncommon 0
+at 6 another 6 another votes 7 uncommon 1
+at 11 of 12 of votes 2 uncommon 0
+at 12 your 13 thy votes 4 uncommon 0
+at 13 god 14 god votes 4 uncommon 0
+at 17 for 15 for votes 3 uncommon 0
+at 18 i 16 i votes 3 uncommon 0
+at 19 am 17 am votes 6 uncommon 0
+at 21 lord 18 jehovah votes 3 uncommon 0
+at 22 your 19 your votes 4 uncommon 0
+at 23 god 20 god votes 4 uncommon 0

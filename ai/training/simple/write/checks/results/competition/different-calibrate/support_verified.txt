@@ -1,0 +1,6 @@
+946c29c368e4e5f3979c05a096cb2dfb2cf9f43b9063041c54230cb69a174bdc  tmp/symbols/simple/write/checks/competition/positives.json
+98e087c59bc89f9a14a412efa96629f99842e8737e66c4c27169205a87865317  tmp/symbols/simple/write/checks/competition/all2.json
+9424f03c7fe9e4443560cbe069b641d43b68f920045da3b43b3b7a10fa78a258  tmp/symbols/simple/write/checks/competition/rival2.json
+4dc4410d1dd0fdfe0312aaaaf0bc25f69afaaa49dd5121795c6e5ae0126e9d3a  tmp/symbols/simple/write/checks/competition/different-calibrate.tsv
+cdd066513307aa38d25881367524d567fc81869a74c6723a2c53fd97ffab744b  tmp/symbols/simple/different/calibrate.clean
+44b33860b0dbc939b72551c6dc7c2706af4d17be00da5ea71ee10e89fa36fffc  tmp/symbols/simple/write/checks/competition/different-calibrate/returns.tsv

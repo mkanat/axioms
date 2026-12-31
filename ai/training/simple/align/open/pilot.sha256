@@ -1,0 +1,10 @@
+8a45decc0e565b413ebed724dec9939901781bf340aff39c93e2c99542a11199  ai/training/simple/align/open/decisions.sha256
+57db87e1ae89f6982c1517e1ecf735b8cc4a2a438023451fea35d230ad72035c  ai/training/simple/align/open/check.py
+62a3320e8af23c03a462b384ee82061423f87cf34b6e43e795a0d249b1c2bdcb  ai/training/simple/align/open/publish.py
+f529e2c0b7f935937b676286e5807d0a10e1e30f123de552c0d29a5cfc6ab337  ai/training/simple/align/open/pilot.md
+45a0d2474dc6778f675b8b4982e2ae04944447addd3167e7fcae9ff58084908e  ai/training/simple/align/open/results/calibrate.answers.sha256
+89c62e651eac02efa00fe4d5480576ab6127f8c30ebe89f3022dd3569ab51651  ai/training/simple/align/open/results/calibrate.report.tsv.xz
+c58fd2d911780db06655eced5a76d1af4b1bbc89bc0e0a97e445f61b2c27dafb  ai/training/simple/align/open/results/calibrate.transitions.tsv.xz
+722aa9b65b95a3aaca94eff94c9f599518098ea1779c2ec9195bb1de162a38c9  ai/training/simple/align/open/results/dev.answers.sha256
+3ccd3124da8a7f8b1f53dcabfc2ea5f21a50078258213d973a10354b3ea86efd  ai/training/simple/align/open/results/dev.report.tsv.xz
+71c4888cf0272af6125c4f89ca1a79158de260dbf4782ce69fa7db7a5149d15a  ai/training/simple/align/open/results/dev.transitions.tsv.xz

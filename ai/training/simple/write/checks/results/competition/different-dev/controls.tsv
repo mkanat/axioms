@@ -1,0 +1,17 @@
+group	pages	up	down	cuts	available_next	available_two	available_through	available_six	move_next	move_two	move_through	move_six	other_next	other_two	other_through	other_six	won	lost	both	neither	net
+rival2_after	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_after_changed	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_before	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_before_changed	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_copy	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_copy_changed	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_fixed	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_fixed_changed	9	0	0	13	13	12	13	12	2	0	0	0	0	0	0	0	0	0	0	12	0
+rival2_kind	12	0	0	18	18	17	18	16	2	0	0	0	2	0	0	0	0	0	0	17	0
+rival2_kind_changed	7	0	0	10	10	10	10	9	0	0	0	0	0	0	0	0	0	0	0	10	0
+rival2_later	12	0	1	18	18	17	18	16	2	0	0	0	2	1	1	0	0	1	0	16	-1
+rival2_later_changed	3	0	1	4	4	4	4	4	1	0	0	0	1	1	1	0	0	1	0	3	-1
+rival2_left	12	0	0	18	18	17	18	16	2	0	0	0	1	0	0	0	0	0	0	17	0
+rival2_left_changed	2	0	0	2	2	2	2	2	1	0	0	0	0	0	0	0	0	0	0	2	0
+rival2_right	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0
+rival2_right_changed	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	17	0

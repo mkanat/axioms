@@ -1,0 +1,5 @@
+mask	cohort	pairs	sharing	training_count	training_plus_pair	full_except_pair	full	closed_by_others	closed_by_self	lost_any_origin
+hidden	different	17580	17071	7248	7248	7280	7248	0	32	0
+hidden	same	154231	151361	59439	59439	59625	59439	0	186	0
+visible	different	17580	17543	16878	16878	16885	16878	0	7	0
+visible	same	154231	153995	151287	151287	151316	151287	0	29	0

@@ -1,0 +1,5 @@
+aaf7dffb21bd4737b2abca65fabdefe4ad0ae8ffb54daf7fb61ca4c563d87704  ai/training/simple/align/checks/before.sha256
+66ad695121056f765be1d6049c6f3c62db33bdf7c04422e0a6c2e48f88c38e3b  ai/training/simple/align/checks/ground.py
+5ff1fa79090643507f775311252e050d392e0d69f75fdc61203e4060b8f72987  ai/training/simple/align/checks/spelling.py
+51ae7a515b7dd8e8d9af188408df4e31108c83b700f40a970d4bdf9637b5a81b  ai/training/simple/align/checks/test_ground.py
+ab5a1e999d713fd43ccf6544f585ba7d248823d636cb3e0c4de4575928f444c4  ai/training/simple/align/checks/verify.py

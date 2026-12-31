@@ -1,0 +1,46 @@
+gain 98 candidate chains
+try 1 bbe-ylt 1839 11 2499 streams floods
+selected bbe-ylt MIC 1:2 11 six 1 1
+request give ear , you peoples , all of you ; give attention , o earth and everything in it : let the lord god be witness against you , the lord from his holy temple .	hear , o peoples , all of them ! attend ,
+reference o earth , and its fulness
+first o earth , and all in
+second o earth , and its fulness
+learned streams floods 5 50
+control feasts seasons 5 48
+support EZK 29:5 / EZK 29:5 17 14 of +2
+support EZK 29:4 / EZK 29:4 13 16 of +2
+support ISA 44:3 / ISA 44:3 11 9 and +1
+vote 16 15 everything in it -> its fulness
+votes 2/3 depth 5 visible 0
+witness EZK 30:12 / EZK 30:12 at 25 31 chosen 1
+witness ISA 42:10 / ISA 42:10 at 30 26 chosen 0
+left 3239 and i will make the nile streams dry , and will give the land into the hands of evil men , causing the land and everything in it to be wasted by the hands of men from a strange country : i the lord have said it .
+right 6714 and i have made floods a dry place , and i have sold the land into the hand of evil doers , and i have made desolate the land , and its fulness , by the hand of strangers , i , jehovah , have spoken .
+omit_pair 1 0 0 0 0 o earth , and all in
+replay 0 0 1 0 1 o earth , and its fulness
+omit_link 3 0 0 0 0 o earth , and all in
+restore_pair 2 0 1 0 1 o earth , and its fulness
+omit_control 3 0 1 0 1 o earth , and its fulness
+loss 52 candidate chains
+try 1 ylt-bbe 1922 14 11068 fear afraid
+selected ylt-bbe MIC 6:16 14 six 1 1
+request and kept habitually are the statutes of omri , and all the work of the house of ahab , and ye do walk in their counsels , for my giving thee for a desolation , and its inhabitants for a hissing , and the reproach of my people ye do bear !	for you have kept the laws of omri and all the works of the
+reference family of ahab , and you
+first family of ahab , and you
+second family of ahab , and do
+learned fear afraid 33 772
+control rest remnant 33 549
+support EZK 27:35 / EZK 27:35 17 16 kings +4
+support 2SA 9:7 / 2SA 9:7 7 7 him +3
+support JER 40:9 / JER 40:9 21 19 saying +3
+vote 20 19 ye do -> do
+votes 2/3 depth 3 visible 0
+witness LEV 25:17 / LEV 25:17 at 1 1 chosen 1
+witness MAL 2:16 / MAL 2:16 at 38 43 chosen 0
+left 1494 and do no wrong , one to another , but let the fear of your god be before you ; for i am the lord your god .
+right 14289 and ye do not oppress one another , and thou hast been afraid of thy god ; for i am jehovah your god .
+omit_pair 1 0 0 0 1 family of ahab , and you
+replay 0 0 1 0 0 family of ahab , and do
+omit_link 21 0 0 0 1 family of ahab , and you
+restore_pair 20 0 1 0 0 family of ahab , and do
+omit_control 2 0 1 0 0 family of ahab , and do

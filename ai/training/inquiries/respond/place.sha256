@@ -1,0 +1,5 @@
+07294bf20b6be26b7501f1cd4e0adaeee153a27aa7c0b544964e59a12f23a964  ai/training/inquiries/respond/plan.md
+830bf50968e9f8df5ad3b66298c459a98e4c3b2e3be58828a31579cc6c6e83ba  ai/training/inquiries/respond/forms.py
+f5eb5b30e95a456278ea6b0c052cc06044dfd3a6f25efbfd102c2157ad0c0b7c  ai/training/inquiries/respond/place.py
+456fab6e31db5d18eeb5e3c1786613af3f14fbc9295ef377e0e2f98a4e128e33  ai/training/inquiries/respond/live.py
+51367fa144dc4996043d920efa25924259cddc5ff549c31cb316afe5a9762d96  ai/training/inquiries/respond/run.py

@@ -1,0 +1,7 @@
+pair	condition	addresses	ambiguous	proposed	possible
+bbe-ylt	first	22875	702	14882	14472
+bbe-ylt	second	22875	702	17219	16889
+bbe-ylt	third	22875	702	17376	17039
+bbe-ylt	shuffle	22875	702	17219	0
+bbe-ylt	nearby	22875	702	17219	0
+bbe-ylt	random	22875	702	22875	0

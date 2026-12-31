@@ -1,0 +1,8 @@
+bbe-ylt books0a gain 102 4 4
+bbe-ylt books0a loss 113 4 4
+ylt-bbe books0a gain 88 4 4
+ylt-bbe books0a loss 64 4 4
+bbe-ylt books0b gain 96 4 4
+bbe-ylt books0b loss 56 4 4
+ylt-bbe books0b gain 186 5 5
+ylt-bbe books0b loss 19 2 2

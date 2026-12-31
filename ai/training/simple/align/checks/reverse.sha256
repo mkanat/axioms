@@ -1,0 +1,4 @@
+dd0bc99cd3ca41d062f113276c119444d718af66dcaeed174d919409b78b3ecd  ai/training/simple/align/checks/return-plan.sha256
+58c52dec7ed85ff31f509c6e25baab5617ebd60787364ddb02327f94f5938427  ai/training/simple/align/checks/validation.sha256
+2cb50b52e65330686b7af130b2b10ddc520f4a9a86673c7b2193829d9af02698  ai/training/simple/align/checks/reverse.py
+a757096516fd4a16977b75354285a1a39e41f435054c99f907ececcfcba9918b  ai/training/simple/align/checks/test_reverse.py

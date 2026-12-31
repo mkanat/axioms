@@ -1,0 +1,368 @@
+x	y	classes	via_x	via_y	via_classes	pages
+a	an	A	-	-	-	27222,34122,39942,53193,53832,57930,59109,59553,60240,62814,63909,64650,66885,68817,69195,71565,75105,75405,80217,95682,97548,104469,109956,116205,120489,124347,127734,135672,135789,145881,150156
+a	an	B	-	-	-	33223,33886,38911,39364,39943,41845,49522,53254,57559,59983,60844,61042,62383,65608,66190,66907,72079,86722,98644,106402,107245,118426,119422,121711,130246,131896,132832,143440,144433,147667,149806
+a	an	C	-	-	-	33191,33218,35192,36251,41456,43121,44030,58595,59399,59402,74714,93983,110408,119651,123209,124550,128507,131894,135890,140339,142784,151307
+a	the	A	-	-	-	117828,118893
+a	the	B	-	-	-	45757,84808
+a member	the university	ABC	as	at	AB	39326
+a member	the university	ABC	was	from	AB	60749
+a member	the university	ABC	was	played for	AC	40696
+abbreviated	shortened	A	-	-	-	39375,115491,123270
+after	it has	ABC	the	a	AB	374,15278,19718,89777
+also	best	A	-	-	-	48441,59097,60705,69969
+also	best	C	-	-	-	2579,19562,68057,95195,101957,106913,111545
+also	has	A	-	-	-	29427,31860,36702,70257
+also	has	BC	-	-	-	18091,26101,26107,26162,29275,29578,29632,31714,32548,34510,35729,64510
+also	has	BC	served as	been	B	98810
+also	has	BC	served as	been the	B	98810
+also	previously	C	-	-	-	3779,60680
+also known	according	ABC	as	to	AB	11759
+also known	according	ABC	as	to	AC	33397,52354
+also known	sometimes	ABC	as	called	AB	3881,5132,31535,44858
+also known	sometimes	ABC	as	called	AC	10324
+also known	sometimes	ABC	as	called	BC	14163
+an	a	A	-	-	-	29775,53550,57390,64998,66468,67464,96516,96519,103596,123171,123441,134730,135024,141825,142023,142287,143166,144126,151092,151146
+an	a	B	-	-	-	35836,44539,60019,70561,96517,98881,131713,139000,142009,142255,142285,142918,144388
+an	a	C	-	-	-	45056,52697,52814,58610,89783,96515,110183,127499,139514,142256,145208,151145
+an estimated population	the capital city	ABC	had	has been	AB	4913
+an estimated population	the capital city	ABC	has	is	AB	1103,13169
+and	it	AB	-	-	-	14833
+and	it	AB	was	is	B	74754
+and	it	AC	-	-	-	66179
+and	it	AC	was	is	C	74754
+are	is	A	-	-	-	1623,8931,21741,33519,35937,36384,63696,68871,127893,144507
+are	is	C	-	-	-	1604,41990,51038,62732,63344,63437,87470,150326
+as	also	ABC	served	was	BC	11109,25002,50796,60690,106317,110928,111657,122781,123990
+as	also the	ABC	served	was	BC	70020,119154,122805,136377
+as	at	AB	-	-	-	46878
+as	at	AB	a	the	B	153390
+as	being	BC	-	-	-	47138
+as	being	BC	to	for	C	61993
+as	by	B	-	-	-	11020,67783,115294
+as	by	C	-	-	-	55097,128684
+as	called	AB	commonly	also	A	60382
+as	called	AB	simply	just	B	7428
+as	called	AC	-	-	-	59123
+as	called	AC	commonly	also	A	30107
+as	called	AC	simply	just	A	2744,7004
+as	called	AC	simply	just	C	7428
+as	called	BC	-	-	-	59123
+as	called	BC	commonly	also	C	60382
+as	called	BC	simply	just	B	2744,7004
+as	for	AB	-	-	-	4921
+as	for	AB	a	the	A	26104,26113,26410,29431,29701,30595,30703,33034,112267,121549,148768
+as	for	AB	a	the	B	11820,29373,29523,29574,31104,31257,31302,31341,33039,33192,34431,125214,134556,146850,149589
+as	for	AB	served	worked	B	90135
+as	for	BC	-	-	-	4921
+as	for	BC	a	the	B	18671,26168,29372,29453,29492,29576,29675,30593,31256,33104,34343,45614,115808,134672,135806,137711
+as	the	ABC	served	was	BC	54984,56631,61029,93144,100578,119385,129675
+as	the president of	ABC	served	was	BC	27828,88203,131265
+as	to	AB	a	the	A	97495
+as	to	AB	abbreviated	shortened	A	74281
+as	to	AB	served	was elected	B	129870
+as	to	AC	abbreviated	shortened	A	74282,94085,114068
+as	to be	AC	-	-	-	86316
+as	to be	AC	notable	known	C	71196
+as	to be	BC	-	-	-	74884
+as	to be	BC	considered	thought	C	48691
+as	with	AB	a	the	B	34377
+as	with	AB	an	a	B	43845
+band	group	C	-	-	-	48335,60317,89990,91022,101660,110693,111326,111329,152714,154229
+been	also	ABC	had	was	AC	60805
+been	also	ABC	has	was	AB	66476,74189,111740
+been	also	ABC	has	was	BC	40902,81396
+been	the leader of	ABC	has	is	AB	99203
+been	the leader of	ABC	has	was	AB	41183
+been	the leader of	ABC	has	was	BC	81462
+been observed	seen it	ABC	has	have	AC	138994,139939,144409,144478,146515,146956,152803,152911
+best	also	A	-	-	-	17772,36471,49491,65439,104184,127056,145632
+best	also	B	-	-	-	17833,36538,36556,40063,49105,106834,125917
+best	who	ABC	known	played	AC	117280
+best	who	ABC	known	worked	AB	39419
+best	who	ABC	known	worked	BC	14943
+best known	born	AB	for	in	A	8209,39715,45043,53950,61207,85744,99058,113512,122965
+best known	born	AB	for	in	B	8130,31563,48468,49008,49179,60885,71010,74316,74529,90183,90999,104184,112140,113058,119868,126753
+best known	born	BC	for	in	B	43265,47015,47246,57041,65057,76952,83897,85466,104276,106937,115124,127952,137810
+best known	born	BC	for	in	C	8209,39715,45043,53950,61207,85744,99058,113512,122965
+best known	born	BC	is	was	B	53654
+by	from	C	-	-	-	110657,129179,141923,154004
+called	known as	C	-	-	-	16346,37727,38498,43940,47474,50684,63677,72947,81368,89978,103961,131459,132056
+called	known as the	C	-	-	-	9479,34043
+called	one of	BC	-	-	-	82393
+called	one of	BC	has been	was	C	45049
+came	has been	ABC	to	in	AB	41609
+came	has been	ABC	to	in	AC	49042,70192
+commonly	also	A	-	-	-	35367,44493,62715,133608,136614,151092
+commonly	also	C	-	-	-	13970,19412,57683,127148,135077,148445
+commonly	usually	B	-	-	-	34537,45097
+commonly known	also	ABC	as	called	AB	50573
+commonly known	also	ABC	as	called	AC	4690,14695
+commonly known	also	ABC	as	called	BC	16464,86415
+commonly referred to	also	ABC	as	called	AB	64064,64145,64379
+commonly referred to	also	ABC	as	called	AC	40009,148288
+considered	thought	C	-	-	-	82322,89765,92495,103742,151478
+consists of	are	AC	band	group	C	122121
+consists of	are	AC	it	there	C	71592
+consists of	are	BC	-	-	-	131740
+consists of	are	BC	it	there	C	109636
+contains	has	A	-	-	-	46734,47286,63066,97758,128157
+contains	has	C	-	-	-	17720,38210,79475,107774,109217
+continued	was born	ABC	to	in	AB	70418
+continued	was born	ABC	to	in	AC	78070,81343,109411,129592
+contributed	was born	ABC	to	in	AB	89771
+contributed	was born	ABC	to	in	AC	46792,68953,93604,104185
+contributions	work	C	-	-	-	70022,96890,97214
+contributions	works	B	-	-	-	55963,80602,88147,95647,98254,99559,113737
+contributions	works	C	-	-	-	63278,71324,76793,88535,120350,123002
+currently	been	ABC	is	has	BC	140058,147750,148665
+date	australia	ABC	to	in	AB	147614
+date	australia	ABC	to	in	AC	141868,146071,150778
+death	time	ABC	in	as	AB	29399,59846,138143
+described	said	ABC	as	to	AC	48313
+described	said	ABC	as	to be	AC	48313
+described	said	ABC	as	to be	BC	84894,123951
+directed	produced	AB	-	-	-	66543
+directed	produced	AB	films	movies	B	110475
+directed	produced	AB	was	is	A	109297
+directed	produced	BC	-	-	-	142814
+directed	produced	BC	was	is	C	109297
+endemic	found only	ABC	to	in	AB	33752,56657,56675
+endemic	found only	ABC	to	in	AC	48838
+endemic	that lives	ABC	to	in	AB	124409,127133,128621
+endemic	that lives	ABC	to	in	AC	118780,151756,153349
+film	movie that was	ABC	directed	produced	AB	39671,39995
+film	movie that was	ABC	directed	produced	BC	36177,39708,41751
+films	movies	B	-	-	-	44047,45259,45775,48610,49087,50086,53587,57760,59098,59872,61822,62008,62062,62398,62830,62854,63886,64897,68482,70810,71491,71650,72229,75502,76453,77023,77077,77113,80620,80710,81235,81865,82108,82537,83953,92200,92821,94321,94876,95167,96028,97093,97264,97504,98236,99127,101101,102502,107101,108928,109126,109267,111814,111943,112030,112873,113416,113623,115555,118378,120928,121834,122161,123025,123037,124564,126403,128254,130660,131221,132286,137092,140395,153145
+footballer	player	B	-	-	-	89845,103579,129256
+footballer	player	C	-	-	-	61202,74606,79139,129992
+for	in	A	-	-	-	53826,59304
+for	in	B	-	-	-	33553,120781,146935
+for	in	C	-	-	-	34862,146933,146936,151685
+for	with	B	-	-	-	18718,87292
+former	american	AB	a	an	B	95100,114132
+former	football	AB	footballer	player	B	27399,28782,28950,29325,30864,30924,31080,31296,31821,31824,31881,34695,34731,34743,35022,35133,35499,35556,35649,35715,35727,40560
+former	football	AC	footballer	player	C	27399,28782,28950,29325,30864,30924,31080,31296,31821,31824,31881,34695,34731,34743,35022,35133,35499,35556,35649,35715,35727,40560
+former	football	BC	footballer	player	B	27221,29579,29765,30437,31256,32216,32450,34565,34589,34874,34934,34952,34958,35192,35201,35228,35627,35747
+former	football	BC	footballer	player	C	11821,18832,27460,29791,30463,30859,31060,31468,33010,33061,33100,33205,34378,34654,35224,35317,35326,35458,35713,35746,78763
+from	in	A	-	-	-	49224,82083,92955,135048
+from	in	B	-	-	-	17773,115561,119827,135766
+from	in	C	-	-	-	608,58583,100532,123272,128918
+had	has been	AB	-	-	-	60109
+had	has been	AB	an	a	B	101862
+had	was	AC	-	-	-	119829
+had	was	AC	a	the	A	67685
+has	have	AC	-	-	-	124887
+has	have	AC	it	the game	A	141680
+has	is	AB	-	-	-	50859
+has	is	AB	a	the	A	152800
+has	was	AB	-	-	-	9477
+has	was	AB	also	best	A	71044
+has	was	BC	-	-	-	95714,126887
+has	was	BC	also	best	C	71044
+has	was	BC	previously	also	B	98711
+has been	was	C	-	-	-	34313,46334,49397,78182,118436
+in	as	AB	-	-	-	89602
+in	as	AB	a	the	A	82672
+in	of	A	-	-	-	3093,76437,152598,153261
+is	has	AB	-	-	-	54850
+is	has	AB	an	a	A	79585
+is	has	BC	-	-	-	54850
+is	has	BC	a	the	B	12203
+is	has	BC	an	a	C	79585
+is	was	B	-	-	-	10777,10819,10825,10852,10990,11047,11074,11140,11191,11194,11206,11356,11362,11404,11461,11611,11920,18826,34165,36190,37465,62767,68107,71665,72010,72145,72151,72169,72196,72373,72394,72475,72688,72691,72856,72928,73267,75637,75976,76030,76927,77680,78580,78637,78814,78871,78919,79648,80206,80269,80836,83134,88789,88810,88849,88852,88855,88864,88867,89101,89107,89443,89455,90862,92641,92644,92788,92836,92950,93001,93025,93100,93733,93787,94531,94696,105760,111748,117778,118093,119653,135271,138931,144061
+is best	also	ABC	known	made	BC	47544
+is best	also	ABC	known	played	AC	12643,63541,143518
+is best	also	ABC	known	played	BC	55578,61689,62313,70767,129036
+is best	also	ABC	known	worked	BC	97068
+is best	has	ABC	known	played	AC	29341,59641
+is best	has	ABC	known	played	BC	29127
+is best	has	ABC	known	worked	AB	13352,49751,51500
+is best	has also	ABC	known	made	BC	39612,142233
+is best	has also	ABC	known	played	BC	97548
+is best	has also	ABC	known	worked	AB	106952
+is endemic	lives	ABC	to	in	AB	103577,104921,107207,109958,122375,122399,133133,133439,133970,134117,134354,135050,137864,138503,141107,141173,143060,143087,143174,143447,144656,145226,145244,145727,146018,146525,146540,146864,147236,147743,148016,148034,148634,149405,150191,150356,150680,151040,151100,151892,152771,152888,152942,153152,153323,153416
+is endemic	lives	ABC	to	in	AC	45478,104746,108124,108133,110518,122908,132145,133264,134020,134398,134557,134863,135028,135085,140347,141541,141808,142231,142828,143548,143593,143992,144103,144478,145141,145171,145192,145648,145651,145708,145771,145810,145861,145957,146017,146350,146515,146782,147214,147250,147847,147925,148402,151093,151912,152449,152611,152803,152911,153313,153319,154222
+is located	can be found	B	-	-	-	11554,11617,11950,42433,104938,117697
+is often referred	was born	ABC	to	in	AB	95387,147320
+is often referred	was born	ABC	to	in	AC	33877,52564
+is perhaps	was	ABC	best known	born	AB	61577,79715
+is perhaps	was	ABC	best known	born	BC	100386
+it	the game	A	-	-	-	9696,119112,124338
+it	there	C	-	-	-	3338,3467,44597,46631,69854,78689,110513,127901
+it currently	there	ABC	consists of	are	AC	21760
+it currently	there	ABC	consists of	are	BC	48048
+it currently	there	ABC	has	is	AB	151337
+its inhabitants are	it is	ABC	called	one of	BC	25752
+its inhabitants are	it is	ABC	known	found	AB	26753
+its inhabitants are	it is	ABC	known	found	BC	20994,21663
+its inhabitants are	it is	ABC	known as	found in	AB	26753
+its inhabitants are	it is	ABC	known as	found in	BC	20994,21663
+known	according	ABC	as	to	AB	67547,69458
+known	according	ABC	as	to	AC	616
+known	found	AB	are	is	A	21631
+known	found	AB	for	in	A	21619,105937
+known	found	AB	from	in	A	42934
+known	found	BC	are	is	C	21631
+known	found	BC	for	in	B	106001
+known	found	BC	for	in	C	21619,105937
+known	found	BC	from	in	B	97118
+known	found	BC	from	in	C	42934
+known	made	BC	as	by	B	9020
+known	made	BC	as	by	C	28315
+known	made	BC	by	from	C	1360
+known	often	ABC	as	called	AC	19342,36895
+known	often	ABC	as	called	BC	63408
+known	played	AC	best	also	A	7730,55631
+known	played	BC	best	also	B	7730,55631
+known	referred	ABC	as	to	AB	53702,71360,83534,144506
+known	referred	ABC	as	to	AC	44668,133744
+known	sometimes	ABC	as	called	AC	1636,31945
+known	sometimes	ABC	as	called	BC	43947
+known	worked	AB	-	-	-	67672
+known	worked	AB	also	has	A	33313
+known	worked	AB	best	also	A	43069
+known	worked	BC	-	-	-	67672
+known	worked	BC	also	previously	C	27625
+known	worked	BC	for	with	B	53441
+known as	found in	AB	-	-	-	18214
+known as	found in	AB	are	is	A	21373
+known as	found in	BC	-	-	-	18214
+known as	found in	BC	are	is	C	21373
+known as	found in	BC	commonly	usually	B	37223
+located	it is	B	-	-	-	637,6328,12754,16288,20980,46393,87931,98287,99550,103567,119785,154132
+located	it is	C	-	-	-	6365,44429,82964,132434,135803,150464,150545
+named in honor	a population	ABC	is	has	BC	101322
+named in honor	a population	ABC	was	had	AB	96314
+named in honor	a population	ABC	was	had	AC	96034
+native	found	ABC	to	in	AB	26141,35102
+native	found	ABC	to	in	AC	2113,36667
+native	that lives	ABC	to	in	AB	50213,62546,62705,127316,127550
+native	that lives	ABC	to	in	AC	32302,48397,112108
+notable	known	C	-	-	-	63278,63791,76949,94832,115823,130337
+now	been	ABC	is	has	AB	82250
+now	been	ABC	is	has	BC	37572,108873
+of	is	AC	-	-	-	34890
+of	is	AC	the	a	C	147177
+of	is in	ABC	the region	it	AB	20504,121595,134171,140660,146468,147065,151208
+of	is in	ABC	the region	it	AC	20491,20515,131602,134440,134482,143719
+of	is in	ABC	the region	it	BC	20289,20409,20520,123444,131922,140181
+often	also	BC	called	known as	C	63895
+often	also	BC	called	known as the	C	63895
+often	also	BC	referred to	known	B	13178
+often	also	BC	shortened to	called	B	115385
+often referred to	sometimes	ABC	as	called	AB	86222,141809
+often referred to	sometimes	ABC	as	called	AC	21760,62365
+on the	in	BC	-	-	-	132467
+on the	in	BC	served	was born	C	112924
+one	a member	B	-	-	-	1528,5989,28708,46345,71542
+performed	currently wrestles	ABC	as	for	BC	153192
+performed	currently wrestles	ABC	under	for	AC	153187,153493,153508
+population	city	A	-	-	-	37863,109551
+population	city	B	-	-	-	12196,16960,117034,123070
+previously	also	B	-	-	-	29008,65290,75931,78367,121414,130573
+professional	american	AB	a	an	A	3451,8626,39166
+professional	american	AB	a	an	B	3450
+professional	american	AC	a	an	A	3593,55946
+professional	american	AC	a	an	C	3450
+professional	american	BC	a	an	B	3593,55946
+professional	american	BC	a	an	C	3451,8626,39166
+professional footballer	player	ABC	former	football	AB	27302,27356,28958,29153,29318,30959,30974,33158,34700,35219,35222,44942
+professional footballer	player	ABC	former	football	AC	17851,18829,29128,29626,29767,30724,32071,32383,34573,34717,35002,35008,35038,35041,35242,35314,40675,56686
+professional footballer	player	ABC	former	football	BC	4389,6363,18015,18090,18579,28734,29328,29352,29790,30837,31191,31716,33060,33183,34794,34914,34971,35211,35748
+professional footballer	player	ABC	retired	football	AB	31472,128732
+professional footballer	player	ABC	retired	football	AC	18196
+professional footballer	player	ABC	retired	football	BC	30504,35742
+ran	is known	ABC	as	for	AB	49565,104714,113798
+range	kind	B	-	-	-	2869,43501
+referred to	known	B	-	-	-	3268,3823,4480,8671,30202,49936,69415,90154,110947,119107,121000,124096,126181,135130,140371
+referred to	known for	ABC	as	being	BC	101076,111540
+referred to	known for	ABC	often	also	BC	53145
+represented the	played for	ABC	also	has	BC	26409,29049,29628
+retired	football	AB	footballer	player	B	27393,28791,28836,28839,29796,31251,31272,32316,32367,33177,33282,33411,34482,34887,35472,35757
+retired	football	AC	footballer	player	C	27393,28791,28836,28839,29796,31251,31272,32316,32367,33177,33282,33411,34482,34887,35472,35757
+retired	football	BC	footballer	player	B	28712,28733,28736,28739,28775,28784,28853,28973,28979,29021,29135,29210,29573,29711,32999,33266,33416,34328,35078,35396,35681,150878
+retired	football	BC	footballer	player	C	27373,28735,28834,28849,29035,29317,30808,31063,31273,33103,33460,34699,34948,34978,35080,35152
+returned	was born	ABC	to	in	AB	64376
+returned	was born	ABC	to	in	AC	81715,108985
+rose	became popular	ABC	to	in	AB	123647
+rose	became popular	ABC	to	in	AC	61423,97570
+served	played	ABC	as	for	AB	75740,100997,134750
+served	played	ABC	as	for	BC	16908
+served	was	BC	-	-	-	68327
+served	was	BC	one	a member	B	120365
+served	was born	C	-	-	-	78854,98234,99182,106892,106937,107744,110615,111056,114995,121979,124067,124436,124712,127961,128984,133214
+served	was elected	B	-	-	-	19039,90799
+served	worked	B	-	-	-	102001,118435
+served as	been	B	-	-	-	37345,70930,91903,94927,118474,134875
+served as	been the	B	-	-	-	90295,96184,117703
+served as	was	A	-	-	-	42093,49596,80655,86754,95199,98295,99921,103524,108015,110019,114819,130356,133188,133368,135912,137364,142524,145701
+served as	was the	A	-	-	-	13371,50598,56631,59964,67518,84798,89421,92088,92172,93144,111402,118440,119385,126582,126897,130212,132504,134808
+serves	plays	ABC	as	for	AB	32315,58682
+serves	plays	ABC	who	he	AC	59413
+shortened to	called	B	-	-	-	16000,90847
+simply	just	A	-	-	-	13602,18276,36603,109203,109575
+simply	just	B	-	-	-	694,7849,32521,71881,74236
+simply	just	C	-	-	-	43601,79481
+situated	found	A	-	-	-	18081,22953,105897,108681
+situated	found	C	-	-	-	11990,11996,13916,16508,39479,116303
+southern	lives in	ABC	and	it	AB	138929,141173,146579
+southern	lives in	ABC	and	it	AC	146899
+the	a	AB	-	-	-	9895,9937,54463,129396,129462
+the	a	AB	range	kind	B	8799
+the	a	C	-	-	-	31541,103247,129776
+the population	it	A	-	-	-	25134,25518,46713,77694
+the population	it	B	-	-	-	25312,52906,139129
+the recipient of	won	ABC	is	has	AB	49175
+the recipient of	won	ABC	is	has	BC	39000,55116
+the region	it	AB	-	-	-	39493
+the region	it	AB	contains	has	A	72520
+the region	it	AB	was	is	A	147799
+the region	it	AB	was	is	B	145959,147801
+the region	it	AB	was created	is located	B	147801
+the region	it	AC	in	of	A	78629
+the region	it	AC	was	is	A	147797,147800,147803
+the region	it	AC	was	is	C	145959,147801
+the region	it	BC	-	-	-	39493
+the region	it	BC	contains	has	C	72520
+the region	it	BC	is located	can be found	B	26738
+the region	it	BC	was	is	B	147797,147800,147803
+the region	it	BC	was	is	C	147799
+the region	it	BC	was created	is located	B	147797,147800,147803
+the seat	a population	ABC	also	has	BC	6762
+the seat	a population	ABC	as	with	AB	1454
+the seat	a population	ABC	is	has	AB	14324
+the seat	a population	ABC	is	has	BC	4218,41277
+the state	a member	ABC	in	as	AB	96941,121313
+the state	a member	ABC	of	is	AC	83551
+to	for	C	-	-	-	91964,113045
+to	in	AB	contributions	works	B	137871,138222
+to	in	AB	located	it is	B	69015
+to	in	AB	situated	found	A	11995
+to	in	AC	contributions	work	C	62949
+to	in	AC	contributions	works	C	137871,138222
+to	in	AC	located	it is	C	69015
+to	in	AC	situated	found	C	11991
+uk singles chart	australia	ABC	on the	in	BC	135885,144519,144573,146175,148995,151431,152778
+uk singles chart	ireland	ABC	on the	in	BC	144267,145173,145665,146166,150663,153021
+under	for	AC	-	-	-	74225
+under	for	AC	the	a	C	46434
+was	from	AB	a	the	A	53797
+was	from	AB	a	the	B	258
+was	had	AB	population	city	B	22272
+was	had	AB	the population	it	A	7267,70612
+was	had	AB	the population	it	B	57642
+was	had	AC	population	city	A	113579
+was	had	AC	the population	it	A	7277
+was	is	A	-	-	-	4503,8910,11454,12462,20136,26145,29229,29295,29451,29460,29487,29532,30540,31266,34326,34803,34863,34869,35478,35712,36648,46413,64422,65604,70938,73797,74886,76239,76356,77016,78924,88191,89934,95025,104478,107520,111036,117453,124908,126084,127191,127200,137373,138072,138159,139941,143289
+was	is	B	-	-	-	7993,8059,11248,12040,14584,16060,19159,22498,27760,27862,29110,29203,29230,29266,29272,29275,29281,29518,29521,29524,30394,32116,34804,35650,37588,39463,42025,49804,50722,57394,59482,61495,61951,65830,76354,76699,77020,78823,87886,89398,93637,93640,93721,93952,94378,94753,95743,97045,99778,124156,124216,126001,138325,140974,143461,144148,147727,150775,153826
+was	is	C	-	-	-	11960,12041,17852,26150,29138,29276,29516,29519,34427,34901,40343,41894,47339,49136,49952,57779,60776,62207,62330,71678,73145,76142,76355,76598,79712,80057,80294,82484,87884,91370,94103,98273,100166,101330,106538,107972,115724,116510,127202,128402,133337,138068,138323,140252,143366,154109
+was	played for	AC	a	the	A	47363,82226
+was created	is located	B	-	-	-	64087,133393
+were a	are an	ABC	former	american	AB	40955
+were a	are an	ABC	professional	american	AB	40961
+were a	are an	ABC	professional	american	AC	40945
+were a	are an	ABC	professional	american	BC	40944,40962
+who	he	AC	-	-	-	129234
+who	he	AC	served as	was	A	110162
+who	he	AC	served as	was the	A	110162
+with a population	it	ABC	of	is	AC	3016,40876,79597,130585

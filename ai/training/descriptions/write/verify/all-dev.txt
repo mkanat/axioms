@@ -1,0 +1,24 @@
+7024915 complete or empty article pairs, 3937335 vocabulary counts, 2369391 different descriptions
+10000 paragraphs checked
+20000 paragraphs checked
+30000 paragraphs checked
+40000 paragraphs checked
+50000 paragraphs checked
+60000 paragraphs checked
+70000 paragraphs checked
+blank_answers 2077096
+changed_blank 10197
+changed_prefix 22524
+fallback_blank 21
+literal_end 79969
+literal_pass 1143
+moved 466653
+multiple 21132
+paragraphs 71624
+prefix_answers 3962568
+prefixes 330214
+rejected_reverse 12018
+retained 5127840
+steps 488153
+unequal 236263
+All retained positions, placements and replies agree.

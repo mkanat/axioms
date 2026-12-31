@@ -1,0 +1,3 @@
+mask	replayed	comparisons	ballots	primary_questions	primary_choices	mutual	mutual_correct	strict	strict_correct	bag_questions	bag_choices	bag_mutual	bag_mutual_correct
+hidden	721	90280	10094	384	274	87	71	80	66	192	121	30	28
+visible	746	149006	10444	384	381	273	263	268	258	0	0	0	0

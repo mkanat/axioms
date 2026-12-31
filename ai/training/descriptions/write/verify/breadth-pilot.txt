@@ -1,0 +1,25 @@
+1000 paragraphs, 4423 requests
+75000 complete or empty article pairs, 91172 vocabulary counts, 16216 different descriptions
+blank_answers 26000
+blank_selected_differs_broad 219
+blank_selected_differs_raw 206
+checked_positions 224994
+edge_after_missed_prefix 126
+fallback_blank 0
+linked_positions_differs_linked 28
+linked_positions_differs_positions 207
+moved 4833
+multiple 169
+paragraphs 1000
+prefix_answers 116382
+prefix_selected_differs_broad 309
+prefix_selected_differs_raw 502
+prefixes 3423
+rejected_reverse 76
+retained 68590
+sampled_intervals 360
+steps 5005
+tail_after_missed_prefix 538
+tail_written_end 767
+unequal 2544
+All recorded counts and broader decisions agree.

@@ -1,0 +1,15 @@
+{
+  "already_matched": 3286,
+  "both": 1074,
+  "both_first_words": 688,
+  "different_remainders": 358313,
+  "eligible": 1060361,
+  "in_own_paragraph": 809543,
+  "once": 449,
+  "once_first_words": 338,
+  "potential_articles": 69111,
+  "questions": 2367,
+  "repeated": 12084,
+  "reserve": 1075731,
+  "varying_remainders": 20299
+}

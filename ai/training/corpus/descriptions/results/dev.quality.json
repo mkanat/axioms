@@ -1,0 +1,72 @@
+{
+  "counts": {
+    "description_latex_marker": 0,
+    "description_long": 0,
+    "equal": 1,
+    "first_distinct": 63826,
+    "first_only": 7770,
+    "neither": 5,
+    "new": 32207,
+    "new_alpha": 30046,
+    "new_initial": 16812,
+    "new_no_letters": 1247,
+    "ordered": 11205,
+    "ordered_more_spans": 63,
+    "pages": 71624,
+    "pair_distinct": 63831,
+    "pairs": 63833,
+    "paragraph_latex_marker": 23,
+    "paragraph_style_marker": 0,
+    "permuted": 10169,
+    "reused": 63,
+    "run": 10188,
+    "short_distinct": 39851,
+    "short_most_frequent": 3753,
+    "short_only": 16,
+    "short_singletons": 36095,
+    "short_top_ten": 7396
+  },
+  "first_length": {
+    "max": 537,
+    "p05": 10,
+    "p50": 43,
+    "p95": 122,
+    "p99": 172
+  },
+  "ordered": {
+    "1": 10189,
+    "2": 7578,
+    "3": 3225,
+    "4": 326,
+    "5": 69,
+    "6": 6,
+    "7": 1
+  },
+  "short_length": {
+    "max": 27,
+    "p05": 2,
+    "p50": 5,
+    "p95": 9,
+    "p99": 12
+  },
+  "spans": {
+    "1": 10189,
+    "10": 1,
+    "2": 8763,
+    "3": 6534,
+    "4": 4327,
+    "5": 1348,
+    "6": 324,
+    "7": 113,
+    "8": 22,
+    "9": 5
+  },
+  "train": {
+    "both_separately": 15,
+    "first": 53,
+    "neither": 21223,
+    "new_distinct_short": 21218,
+    "pair": 35,
+    "short": 42607
+  }
+}

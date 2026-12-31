@@ -1,0 +1,4 @@
+pair	stage	both	paths_changed	main_only	exchanged_only	both_correct	paths_changed_correct	main_only_correct	exchanged_only_correct	links_both	links_main_only	links_exchanged_only
+bbe-ylt	first	14864	3524	18	25	14457	3417	15	23	992	65	62
+bbe-ylt	second	17109	4464	110	112	16801	4396	88	95	1204	100	95
+bbe-ylt	third	17216	4812	160	166	16916	4739	123	138	1253	106	96

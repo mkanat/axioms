@@ -1,0 +1,25 @@
+A	B	label	expected	reader0	reader1
+Erin was a painter and teacher .	Paulo was a cabinetmaker and painter .	painter	12222	12222	12222
+Hana was a French surgeon .	Lee was a French composer .	french surgeon	12201	12201	12201
+Dero was a writer born in Spain .	Golo was a Spanish essayist .	spanish writer	12122	12122	12122
+Noya was a potter .	Gemi played tennis .	person	11212	11212	11212
+The Vela Cup was a bicycle race held in 1972 .	The Mera Cup was a bicycle race held in 1974 .	bicycle race held in 1974	12022	12022	12022
+Viki was a school established in Tyga .	Minu was an island off the coast of Jon .	school established in tyga	12200	12200	12200
+Piru is a village in the region of Noma .	Tira is a town in the region of Setu .	noma	11210	11210	11210
+Celi is a radio station founded in 1954 .	The Zori site is a museum built in 1954 .	1954	11212	11212	11212
+Tumi is a library in a city called Jedo .	Jul is a library in the city of Parla .	library in	02121	02121	02121
+Olo was a band . Its lead singer was a poet .	Rina was a poet who sang with a local band .	poet	10122	10022	10022
+The river Dodi passes through Sari .	Aru is a river near Tan .	river near tan	12122	12122	12122
+Tola was a river that crossed a park .	Anu was a river near a city .	circus performer	10000	10000	10000
+Yori is a plant species first described in 2015 .	Nima is an animal species first described in 2015 .	animal species	10022	10022	10022
+At the 1981 race , team red won first prize .	Team gold won the 1981 race .	race held in 1981	10101	10000	10000
+Meli was a dentist and the son of a pianist .	Mena was a pianist and the daughter of a dentist .	dentist	12201	12201	12201
+Teto was a weekly magazine .	Gemu was a magazine that ran from 1980 to 1982 .	weekly magazine	12221	12221	12221
+Bel was a stone bridge .	Tup is a ship named after a stone bridge .	stone bridge	12200	12200	12200
+The Sun Parade was a march held each summer in Rose .	The East Parade was a march held each winter in Lime .	march held in summer	12220	12220	12220
+Hori was a baseball player who also boxed .	Peya was a swimmer .	athlete	12222	12222	12222
+The festival featured a new film by Lan .	The film was first screened at the festival .	film	10022	10022	10022
+The Cove was a hospital ship built in 1962 .	The Court was a cargo ship built in 1962 .	ship built in 1962	12222	12222	12222
+Fria is a band based in Haro .	Doro is a band based in Peto .	band based in haro	12220	12220	12220
+Dima was a potter who learned from a painter .	Suri was a painter who learned from a potter .	painter from	00121	00121	00121
+Rema taught mathematics .	Joran taught physics .	math teacher	12221	12221	12221

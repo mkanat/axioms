@@ -1,0 +1,4 @@
+3bfcaf02324db1cc1a7c83ea76e94c25399d64dfa18e857e9b280a48ff48b4b1  ai/training/descriptions/write/direction/handoffs.md
+9c3ef02b9247e8477c29d794680ce1895a7e4dbf64c9886c3553f063909429d0  ai/training/descriptions/write/direction/paths.py
+b0819c85fecb192f675deba64512eecd8cc5a4554c04403199f2369c0d133c3c  ai/training/descriptions/write/direction/novel.py
+d23560a1c6b2c126a81ac72fc82e68dac9f7b9555796059007f06dcb83a70388  ai/training/descriptions/write/direction/test_paths.py

@@ -1,0 +1,4 @@
+dc7210a35bc4361714a0d625db024011032aa6022c0fd69327ee88ab537cbc93  ai/training/simple/align/checks/extension.sha256
+dfa8df1e03054c0bd3428d7c200af685bfcbf496f5cb1b5c0ecc4f978abdf884  ai/training/simple/align/checks/frozen.sha256
+c1ea53d2ea7eab51c0c5f9262cfb0c8e4101970beb5af7a2f346348f5283b2f9  ai/training/simple/align/checks/counterpart.py
+3807c1cc0213840d23e4aa94e5b1158b8234e74757a8d1c99189756865fe68ac  ai/training/simple/align/checks/test_counterpart.py

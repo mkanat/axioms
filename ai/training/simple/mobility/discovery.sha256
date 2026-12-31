@@ -1,0 +1,5 @@
+b2205a629a95e2f161fc9713c27d48a348ede6fb8369b6340d0efd09d60253dd  ai/training/simple/mobility/questions.md
+9970e5a71cd1a5da3f627aa98dd6068ead920509baf945e104f4f9a7e96621f5  ai/training/simple/mobility/learn.hpp
+b755ca20bf233b2ef58dd439fa0eb876d3d666286184c8324ed77034700e9edc  ai/training/simple/mobility/learn.cpp
+f5af94cf88fd80b311d03e4f88a98a676519247b4d2bc2aa94ea69b8d4d03478  ai/training/simple/mobility/train.py
+4bee311433fe7128019b8d41005f00d672076dd0ea7774e49ebde4d311331b8f  ai/training/simple/mobility/test_train.py

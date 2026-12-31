@@ -1,0 +1,11 @@
+group	all_two	aligned_two	literal	with_move	copy_up	copy_down	pages	up	down	n	available_next	available_two	available_through	available_six	move_next	move_two	move_through	move_six	copy_next	copy_two	copy_through	copy_six	won_copy	lost_copy	fixed_next	fixed_two	fixed_through	fixed_six	won_fixed	lost_fixed	fallback_next	fallback_two	fallback_through	fallback_six	net_fixed	net_copy
+all1	11237	7249	2542	2541	0	1	6	1	0	8	8	7	8	6	6	1	1	0	3	2	2	2	0	1	2	0	0	0	1	0	3	0	0	0	1	-1
+all2	11237	7249	2542	2542	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+all3	11237	7249	2542	2542	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+opening	11237	7249	2542	2542	0	0	2	0	0	2	2	2	2	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+plain	11237	7249	2542	2542	0	0	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+rival1	11237	7249	2542	2538	1	5	37	2	0	53	53	51	53	47	16	2	2	1	8	6	6	4	1	5	8	0	0	0	2	0	9	0	0	0	2	-4
+rival2	11237	7249	2542	2542	0	0	12	0	0	18	18	17	18	16	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+rival3	11237	7249	2542	2542	0	0	2	0	0	2	2	2	2	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+same	11237	7249	2542	2542	0	0	3	0	0	3	3	3	3	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+stop	11237	7249	2542	2542	0	0	9	0	0	12	12	12	12	11	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0

@@ -1,0 +1,17 @@
+75000 complete or empty article pairs, 91172 vocabulary counts, 16216 different descriptions
+blank_answers 29000
+changed_blank 127
+changed_prefix 218
+fallback_blank 0
+literal_end 804
+literal_pass 85
+moved 4833
+multiple 169
+paragraphs 1000
+prefix_answers 41076
+prefixes 3423
+rejected_reverse 76
+retained 68590
+steps 5005
+unequal 2544
+All retained positions, placements and replies agree.

@@ -1,0 +1,9 @@
+mask	side	cohort	questions	candidates	ballots	ties	abstentions	eligible	training_ceiling	omitted_by_pool	used_origins	training_origins	rows_with_lost_origin	primary_ties	primary_abstentions	both_replayed	reciprocal	strict
+hidden	en	different	96	8205	1344	177	466	37	37	0	855	855	0	7	12	0	0	0
+hidden	en	same	96	7680	1344	85	594	32	32	0	788	788	0	0	22	0	0	0
+hidden	simple	different	96	10780	1344	149	494	48	48	0	740	740	0	5	13	0	0	0
+hidden	simple	same	96	6306	1344	101	791	35	35	0	407	407	0	4	41	0	0	0
+visible	en	different	96	19312	1344	167	63	88	88	0	2089	2089	0	1	1	0	0	0
+visible	en	same	96	15957	1344	124	50	95	95	0	1771	1771	0	0	0	0	0	0
+visible	simple	different	96	23118	1344	160	67	91	91	0	1866	1866	0	4	1	0	0	0
+visible	simple	same	96	13302	1344	125	67	96	96	0	1158	1158	0	2	0	0	0	0

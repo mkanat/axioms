@@ -1,0 +1,16 @@
+coordinates_differs_reciprocal 0
+coordinates_differs_repeated 2
+coordinates_differs_shared 125
+maximum 27871
+pages_with_movement 219
+pages_with_word_only_return 0
+paragraphs 1000
+retained 68590
+group	changes	changed	placements	exact	only_words	different_extent	blocked_failure	extra_failure	flanks	widths	positions
+retained	any	4833	5005	4757	0	0	75	1	38	37	0
+retained	multiple	169	341	161	0	0	8	0	5	3	0
+retained	unequal	2514	2650	2452	0	0	62	0	27	35	0
+maximum	any	1513	1566	1499	0	0	14	0	12	2	0
+maximum	multiple	53	106	48	0	0	5	0	3	2	0
+maximum	unequal	551	588	542	0	0	9	0	7	2	0
+08ae83822c7063d29af74c1098fba1065a4e3531f1b1de940c7696ebd3704cff  tmp/symbols/descriptions/write/verify/pilot/dev.coordinates.blank.tsv

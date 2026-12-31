@@ -1,0 +1,20 @@
+407 paragraphs, 2422 requests
+7024915 complete or empty article pairs, 3937335 vocabulary counts, 2369391 different descriptions
+blank_answers 11803
+changed_blank 163
+changed_prefix 322
+checked_positions 73334
+fallback_blank 0
+literal_end 469
+literal_pass 11
+moved 3929
+multiple 174
+paragraphs 407
+prefix_answers 24180
+prefixes 2015
+rejected_reverse 93
+retained 30671
+sampled_intervals 204
+steps 4107
+unequal 1883
+All recorded fields and replies agree.

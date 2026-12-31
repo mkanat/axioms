@@ -1,0 +1,15 @@
+titles	split	method	articles	changed_matches	original_matches
+same	dev	joint	546	2	4
+same	dev	seen	216	3	2
+same	dev	twice	176	3	2
+same	dev	local	124	2	1
+same	dev	local-first	122	2	1
+same	dev	local-reciprocal	87	2	1
+same	dev	observed	141	2	1
+different	dev	joint	67	0	0
+different	dev	seen	24	0	0
+different	dev	twice	19	0	0
+different	dev	local	6	0	0
+different	dev	local-first	6	0	0
+different	dev	local-reciprocal	5	0	0
+different	dev	observed	6	0	0

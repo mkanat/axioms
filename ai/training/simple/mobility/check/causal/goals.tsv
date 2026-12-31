@@ -1,0 +1,61 @@
+x	y	placements	earlier_pages	seeds	intermediate	seeds_to_unpublish	seeds_to_erase	pairs_to_unpublish	pairs_to_erase	critical_seed	critical_intermediate	critical_source	critical_final
+a member	the university	3	10	1	3	1	1	1	1	a → the	as → at, was → from, was → played for	258,45757,46878,47363,53797,82226,84808,117828,118893,153390	39326,40696,60749
+after	it has	4	8	1	1	1	1	1	1	range → kind	the → a	2869,8799,43501	-
+also known	according	3	13	3	1	1	1	1	1	abbreviated → shortened	as → to	74281	11759,33397,52354
+also known	sometimes	6	30	2	1	1	2	1	1	commonly → also, simply → just	as → called	7428,60382	-
+an estimated population	the capital city	3	19	2	2	1	2	1	2	a → the, an → a	had → has been, has → is	50859,60109,101862,117828,118893,152800	1103,4913,13169
+as	also	9	7	1	1	1	1	1	1	one → a member	served → was	68327,120365	-
+as	also the	4	7	1	1	1	1	1	1	one → a member	served → was	68327,120365	-
+as	the	7	7	1	1	1	1	1	1	one → a member	served → was	68327,120365	-
+as	the president of	3	7	1	1	1	1	1	1	one → a member	served → was	68327,120365	27828,88203,131265
+been	also	6	26	3	2	2	3	1	2	-	has → was	-	-
+been	the leader of	3	26	3	2	1	3	1	2	a → the, also → best	has → is, has → was	9477,50859,69969,71044,117828,118893,152800	41183,81462,99203
+been observed	seen it	8	5	1	1	1	1	1	1	it → the game	has → have	124338,124887,141680	-
+best	who	3	22	4	2	1	3	1	2	best → also	known → played, known → worked	7730,43069,55631,67672	14943,39419,117280
+came	has been	3	51	4	1	2	3	1	1	-	to → in	-	41609,49042,70192
+commonly known	also	5	30	2	1	2	2	1	1	-	as → called	-	16464
+commonly referred to	also	5	24	2	1	1	2	1	1	commonly → also, simply → just	as → called	7428,60382	148288
+continued	was born	5	51	4	1	3	3	1	1	-	to → in	-	109411
+contributed	was born	5	51	4	1	3	3	1	1	-	to → in	-	-
+currently	been	3	17	2	1	2	2	1	1	-	is → has	-	140058,147750,148665
+date	australia	4	51	4	1	3	3	1	1	-	to → in	-	141868
+death	time	3	4	1	1	1	1	1	1	a → the	in → as	82672,89602,117828,118893	29399,59846,138143
+described	said	3	21	3	2	1	3	1	2	considered → thought	as → to be	48691,74884	48313,84894,123951
+endemic	found only	4	51	4	1	2	3	1	1	-	to → in	-	48838
+endemic	that lives	6	51	4	1	3	3	1	1	-	to → in	-	-
+film	movie that was	5	171	2	1	1	2	1	1	was → is	directed → produced	109297,142814	-
+is best	also	10	35	5	3	1	4	1	3	best → also	known → played	7730,55631	-
+is best	has	6	23	2	2	1	1	1	1	best → also	known → worked	43069	51500
+is best	has also	4	35	4	3	1	2	1	2	as → by, best → also	known → made, known → played	7730,55631	97548
+is endemic	lives	98	51	4	1	2	3	1	1	-	to → in	-	122375
+is often referred	was born	4	51	4	1	2	3	1	1	-	to → in	-	52564
+is perhaps	was	3	132	2	1	1	1	1	1	for → in	best known → born	39715,53826,59304	61577,79715,100386
+it currently	there	3	26	3	2	1	2	1	2	a → the, band → group, it → there	consists of → are, has → is	50859,71592,109636,117828,118893,122121,127901,131740,152800	21760,48048,151337
+its inhabitants are	it is	4	58	5	3	1	4	1	3	has been → was	called → one of	45049,82393	25752
+known	according	3	13	3	1	1	1	1	1	abbreviated → shortened	as → to	74281	616,67547,69458
+known	often	3	30	2	1	2	2	1	1	-	as → called	-	19342,36895,63408
+known	referred	6	13	3	1	1	1	1	1	abbreviated → shortened	as → to	74281	-
+known	sometimes	3	30	2	1	2	2	1	1	-	as → called	-	1636,31945,43947
+named in honor	a population	3	36	4	2	1	3	1	2	population → city, the population → it	is → has, was → had	7277,37863,109551,113579	96034,96314,101322
+native	found	4	51	4	1	2	3	1	1	-	to → in	-	-
+native	that lives	8	51	4	1	3	3	1	1	-	to → in	-	-
+now	been	3	37	2	1	1	2	1	1	an → a	is → has	54850,79585	37572,82250,108873
+of	is in	19	184	5	1	3	3	1	1	-	the region → it	-	-
+often referred to	sometimes	4	24	2	1	1	2	1	1	commonly → also, simply → just	as → called	7428,60382	-
+performed	currently wrestles	4	24	2	2	1	2	1	2	the → a	under → for	46434,74225	153493
+professional footballer	player	54	122	1	2	1	1	1	1	footballer → player	-	-	-
+ran	is known	3	34	2	1	2	2	1	1	-	as → for	-	49565,104714,113798
+referred to	known for	3	39	5	2	1	3	1	2	to → for	as → being, often → also	47138,61993,91964,113045	53145,101076,111540
+represented the	played for	3	22	2	1	2	2	1	1	-	also → has	98810	26409,29049,29628
+returned	was born	3	51	4	1	2	3	1	1	-	to → in	-	64376,81715,108985
+rose	became popular	3	51	4	1	2	3	1	1	-	to → in	-	61423,97570,123647
+served	played	4	50	2	1	1	2	1	1	a → the	as → for	4921,45757,84808	16908
+serves	plays	3	72	4	2	2	4	1	2	-	as → for, who → he	110162,129234	32315,58682,59413
+southern	lives in	4	108	1	1	1	1	1	1	was → is	and → it	14833,74754	-
+the recipient of	won	3	37	2	1	1	2	1	1	an → a	is → has	54850,79585	39000,49175,55116
+the seat	a population	5	74	4	3	1	4	1	3	a → the, an → a	as → with, is → has	34377,43845,45757,84808	1454
+the state	a member	3	9	2	2	1	2	1	2	a → the, the → a	in → as, of → is	34890,82672,89602,117828,118893,147177	83551,96941,121313
+uk singles chart	australia	7	18	1	1	1	1	1	1	served → was born	on the → in	112924,132467	-
+uk singles chart	ireland	6	18	1	1	1	1	1	1	served → was born	on the → in	112924,132467	-
+were a	are an	5	92	1	2	1	1	1	1	a → an	professional → american	-	-
+with a population	it	4	5	1	1	1	1	1	1	the → a	of → is	34890,147177	130585

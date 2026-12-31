@@ -1,0 +1,9 @@
+one 31102 raw pairs agree
+two 31090 raw pairs agree
+exclusion counts use this order chapter final adjacent shift
+train kept 22124 books 36 chapters 844 tokens 663533 658351
+train raw 23247 23240 union 23260 prior 372 extra 13 different chapters 27 alerts 22 new exclusions 648 35 28 40
+dev kept 3141 books 12 chapters 131 tokens 84813 85537
+dev raw 3338 3335 union 3342 prior 14 extra 1 different chapters 6 alerts 7 new exclusions 154 10 10 12
+test kept 4251 books 16 chapters 173 tokens 119546 119139
+test raw 4517 4515 union 4530 prior 37 extra 13 different chapters 8 alerts 12 new exclusions 195 15 5 14

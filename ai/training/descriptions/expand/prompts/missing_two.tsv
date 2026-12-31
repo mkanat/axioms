@@ -1,0 +1,40 @@
+V01	Mira Vaskin	astronomer currently mapping the southern sky	Mira Vaskin is an astronomer currently mapping the southern sky.	present_one
+V02	Bellwether Quay	currently the busiest ferry terminal in Torwick	Bellwether Quay is currently the busiest ferry terminal in Torwick.	present_one
+V03	Orlin Sedge	master glassblower working in Delft today	Orlin Sedge is a master glassblower working in Delft today.	present_one
+V04	Whimlock Abbey	eleventh-century monastery currently housing forty monks	Whimlock Abbey is an eleventh-century monastery currently housing forty monks.	present_one
+V05	Rindle Creek	now the only source of drinking water for Elmwick	Rindle Creek is now the only source of drinking water for Elmwick.	present_one
+V06	Pipkin Blue	retired racing pigeon now living in Kent	Pipkin Blue is a retired racing pigeon now living in Kent.	present_one
+V07	Quenby Slate	architect currently restoring the old courthouse	Quenby Slate is an architect currently restoring the old courthouse.	present_one
+V08	Verdan Relay	today's largest volunteer radio network	Verdan Relay is today's largest volunteer radio network.	present_one
+V09	Lysa Tarnell	inventor who died in 1782	Lysa Tarnell was an inventor who died in 1782.	past_one
+V10	Sparhelm Fort	coastal fortress demolished in 1912	Sparhelm Fort was a coastal fortress demolished in 1912.	past_one
+V11	Brindle Arrow	express train that last ran in 1963	Brindle Arrow was an express train that last ran in 1963.	past_one
+V12	Dornick Bazaar	the valley's main silk market until 1824	Dornick Bazaar was the valley's main silk market until 1824.	past_one
+V13	Helva Yarrow	portrait painter active from 1640 to 1675	Helva Yarrow was a portrait painter active from 1640 to 1675.	past_one
+V14	Amberquill Press	independent publisher that closed in 1987	Amberquill Press was an independent publisher that closed in 1987.	past_one
+V15	Tovin Wrey	mayor of Glassbay from 1904 to 1912	Tovin Wrey was mayor of Glassbay from 1904 to 1912.	past_one
+V16	Mallowglass Hall	orphanage destroyed by fire in 1891	Mallowglass Hall was an orphanage destroyed by fire in 1891.	past_one
+V17	Barrowlace Cliffs	currently home to three nesting pairs of eagles	Barrowlace Cliffs are currently home to three nesting pairs of eagles.	present_many
+V18	Cresswick Falls	two waterfalls currently closed to visitors	Cresswick Falls are two waterfalls currently closed to visitors.	present_many
+V19	Sableford Rangers	this year's county football champions	Sableford Rangers are this year's county football champions.	present_many
+V20	Dapplefox Minis	portable solar chargers now sold in eleven countries	Dapplefox Minis are portable solar chargers now sold in eleven countries.	present_many
+V21	Vernell Pears	now the region's most popular winter fruit	Vernell Pears are now the region's most popular winter fruit.	present_many
+V22	Saffron Chimes	yellow tulips currently in bloom at the arboretum	Saffron Chimes are yellow tulips currently in bloom at the arboretum.	present_many
+V23	Thimblewing Darts	miniature aircraft currently used for crop surveys	Thimblewing Darts are miniature aircraft currently used for crop surveys.	present_many
+V24	Cobalt Sentinels	two bronze sculptures currently on display in Oslo	Cobalt Sentinels are two bronze sculptures currently on display in Oslo.	present_many
+V25	Brenwick Mills	three flour mills that burned down in 1883	Brenwick Mills were three flour mills that burned down in 1883.	past_many
+V26	Olverden Spires	twin stone towers dismantled in 1810	Olverden Spires were twin stone towers dismantled in 1810.	past_many
+V27	Ravelin Comets	league champions in 1964 and 1966	Ravelin Comets were league champions in 1964 and 1966.	past_many
+V28	Thornmere Hounds	hunting dogs bred for royalty in medieval times	Thornmere Hounds were hunting dogs bred for royalty in medieval times.	past_many
+V29	Willowstamp Tokens	brass coins withdrawn from circulation in 1923	Willowstamp Tokens were brass coins withdrawn from circulation in 1923.	past_many
+V30	Nettlebrook Baths	the only public baths in town until 1909	Nettlebrook Baths were the only public baths in town until 1909.	past_many
+V31	Quillhaven Letters	six diplomatic dispatches lost at sea in 1721	Quillhaven Letters were six diplomatic dispatches lost at sea in 1721.	past_many
+V32	Briarloom Silks	luxury fabrics exported throughout the 1700s	Briarloom Silks were luxury fabrics exported throughout the 1700s.	past_many
+V33	Tamsin Lorne	illustrator of children's books	Tamsin Lorne is an illustrator of children's books.	ambiguous
+V34	Tamsin Lorne	illustrator of children's books	Tamsin Lorne was an illustrator of children's books.	ambiguous
+V35	Glimmere Choir	currently on tour in Wales	Glimmere Choir is currently on tour in Wales.	ambiguous
+V36	Glimmere Choir	currently on tour in Wales	Glimmere Choir are currently on tour in Wales.	ambiguous
+V37	Rookvale United	based in the northern port of Orst	Rookvale United is based in the northern port of Orst.	ambiguous
+V38	Rookvale United	based in the northern port of Orst	Rookvale United were based in the northern port of Orst.	ambiguous
+V39	Fenwild Orchestra	known for performing in disused railway stations	Fenwild Orchestra are known for performing in disused railway stations.	ambiguous
+V40	Fenwild Orchestra	known for performing in disused railway stations	Fenwild Orchestra was known for performing in disused railway stations.	ambiguous

@@ -1,0 +1,4 @@
+98e087c59bc89f9a14a412efa96629f99842e8737e66c4c27169205a87865317  tmp/symbols/simple/write/checks/evidence.json
+aed9d45230b048c728155088f09d9f723a5ceea964f09690ba8e350a18bbeb6b  tmp/symbols/simple/write/checks/dev.tsv
+aed9d45230b048c728155088f09d9f723a5ceea964f09690ba8e350a18bbeb6b  tmp/symbols/simple/write/dev.land.tsv
+8 issues agree exactly

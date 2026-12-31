@@ -1,0 +1,5 @@
+7f93099c85b9f8dc0caab690ce1751c42a1b199c1c8ec3944cd293e1ab3d356f  ai/training/descriptions/write/design.sha256
+0ae978cf93cdedc79e9ee58024ded8a117c6ddbae0aa600338f4c4459dca99c7  ai/training/descriptions/write/score.py
+34644c6ce9aff95be1c9615baa44cb9fa0073f0a69afb812a02d680b1c02cbd8  ai/training/descriptions/write/moves.py
+d8a2a5bc602a426d2d303da2f4e644e5973afcc1cf85396eddebc2ee7063b7d0  ai/training/descriptions/write/scale.py
+dd205c0463cd5d6e256b59664d2d8e1cd51c26eaae38c6b167ad4b133cecd5e0  ai/training/descriptions/write/size.md

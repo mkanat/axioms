@@ -1,0 +1,5 @@
+c7980cff7aff73198b136e878fc9d14137c85887394c6a4567f03155624db4fe  ai/training/descriptions/meaning/extension.sha256
+943124efc5656b3ecb407cf7123dd6678e4d2d91154457ad57dab794d0d93e56  ai/training/descriptions/meaning/cycle/plan.sha256
+51508e3f591648d4a0205555c8a0ff1dd4db2059cf63fa66c7b8ffabe3352f6c  ai/training/descriptions/meaning/cycle/choose.py
+5b466e78eb8c559167711ee638fc25c61452cef1b7298518178f592c195abc8d  ai/training/descriptions/meaning/cycle/grade.py
+d2247fc3187614ba60807e40179711c16bfbaddd6f1ae899f3fe721a757eff51  ai/training/descriptions/meaning/cycle/test_cycle.py

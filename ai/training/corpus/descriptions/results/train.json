@@ -1,0 +1,12 @@
+{
+  "description_tokens": 53600614,
+  "first_tokens": 366306373,
+  "held": 12,
+  "no_entity": 57958,
+  "no_prose": 1616,
+  "null": 760402,
+  "pages": 7024915,
+  "pairs": 6263606,
+  "present": 6264501,
+  "protected_entities": 141898
+}

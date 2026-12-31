@@ -1,0 +1,9 @@
+14d67dc3051678411cccc8e49fa16e7e2f15593e3885d4ea7b59aec92ec6bcbc  ai/training/editions/unpaired/write/resume/judge.py
+51c1561357a314cbef42553b197cd79d39beb969e09f576b0ac4f39d568ecfbd  ai/training/editions/unpaired/write/resume/read.py
+f35c7ac41a69185aa0e0522b84a3128739e3e1b99295ecf20d4e54d72511584f  ai/training/editions/unpaired/write/resume/report.py
+01820577579928a56dae22c159d556833d2966aaa00abcb213d4abd9fb95f006  ai/training/editions/unpaired/write/resume/run.py
+0ffa0fd0eda97274d87281ad76211a3ddcd426278b006028cf231e9ba006aab7  ai/training/editions/unpaired/write/resume/score.py
+328a33585ad09e042bda85b5d2ed918dbb9dc2cc5ab01fa3ed85cac2f214f3e0  ai/training/editions/unpaired/write/resume/test_judge.py
+91f6c04719b4dca48cd7a58a8011d1649bac1f1355313c3f66848df237b7a419  ai/training/editions/unpaired/write/resume/test_resume.py
+bc1e7c56d5bb707645b0eda997360a9ae23e1c250c062a2ffaf34c821a942e76  ai/training/editions/unpaired/write/resume/program.cpp
+cfdb3102abd17bb68b8a25258b709669fc910c90834daf116a4505999f59594b  ai/training/editions/unpaired/write/resume/plan.md

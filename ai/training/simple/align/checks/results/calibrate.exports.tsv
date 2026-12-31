@@ -1,0 +1,4 @@
+file	rows	abstentions	removed	issued	ties	mutual	strict
+calibrate.bag.tsv	9833	3388	0	6445	2369	1596	0
+calibrate.hidden.tsv	9833	3388	0	6445	557	2562	2399
+calibrate.visible.tsv	9833	50	0	9783	148	7514	7112

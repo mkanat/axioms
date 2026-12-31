@@ -1,0 +1,4 @@
+file	rows	abstentions	removed	issued	ties	mutual	strict
+dev.bag.tsv	2016	669	0	1347	479	364	0
+dev.hidden.tsv	2016	669	0	1347	112	559	523
+dev.visible.tsv	2016	9	0	2007	33	1570	1493

@@ -1,0 +1,2 @@
+group	positive	attempts	pages	up	down	n	available_next	available_two	available_through	available_six	move_next	move_two	move_through	move_six	copy_next	copy_two	copy_through	copy_six	won_copy	lost_copy	fixed_next	fixed_two	fixed_through	fixed_six	won_fixed	lost_fixed	fallback_next	fallback_two	fallback_through	fallback_six	net_fixed	net_copy
+18	55	100	1	0	0	2	2	2	2	1	0	0	0	0	2	2	2	0	0	2	0	0	0	0	0	0	0	0	0	0	0	-2

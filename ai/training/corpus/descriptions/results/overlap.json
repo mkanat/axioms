@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "distinct": 71034,
+    "missing": 590,
+    "pages": 71624
+  },
+  "test": {
+    "distinct": 70864,
+    "missing": 568,
+    "pages": 71432
+  },
+  "train": {
+    "distinct": 6966822,
+    "held_for_dev": 6,
+    "held_for_test": 6,
+    "missing": 57958,
+    "pages": 7024915,
+    "within_repeat": 135
+  }
+}

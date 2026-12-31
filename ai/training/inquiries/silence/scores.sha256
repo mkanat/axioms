@@ -1,0 +1,5 @@
+25beec8007cd2a281d2b7bfd13f7bee65ab527787c2fd7b8553b3ff6befdb791  ai/training/inquiries/silence/decisions.sha256
+fec92b642fb3f40cd8e19e0a28679cd7f608841d6147417f10814b98062d7741  ai/training/inquiries/silence/pairs.py
+45bbd2809ca48d22660532671e510d29b1102df223b182b4e3cfc451d35f25e1  ai/training/inquiries/silence/counts.py
+cba7ea851aa5b486d91562bca51170b09deade9d09dc3e29d0c7999a98577ea4  ai/training/inquiries/silence/report.py
+a47a30635094f48f2827e0e28bde6942b7bf59f7d55fe572503ba3ea3527462c  ai/training/inquiries/silence/test_score.py
