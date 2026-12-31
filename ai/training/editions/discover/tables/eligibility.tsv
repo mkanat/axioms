@@ -1,0 +1,4 @@
+stage	n	too_few_literal	eligible	matched	gains	previously_ineligible	fewer_than_two_literals	losses	now_ineligible
+first	22875	6151	16324	14472	14472	14472	0	0	0
+second	22875	6151	18754	16889	2620	2111	1957	203	19
+third	22875	6151	18923	17039	220	142	147	70	6

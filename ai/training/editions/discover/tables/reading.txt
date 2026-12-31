@@ -1,0 +1,12 @@
+panels Counter({'competing': 64, 'recovered': 64})
+weaker 33
+competing 0 [('DD', 5), ('DM', 1), ('MM', 39), ('MP', 2), ('NN', 7), ('PP', 10)]
+competing 1 [('DD', 35), ('DM', 1), ('DN', 2), ('MM', 2), ('NN', 22), ('PP', 2)]
+competing 64 M 39 2 0 23
+competing 64 MP 51 4 0 9
+competing 33 M 18 1 0 14
+competing 33 MP 26 3 0 4
+recovered 0 [('DD', 5), ('DN', 1), ('MM', 38), ('MP', 1), ('NN', 13), ('PP', 6)]
+recovered 1 [('DD', 12), ('DN', 1), ('NN', 51)]
+recovered 64 M 38 0 0 26
+recovered 64 MP 45 0 0 19

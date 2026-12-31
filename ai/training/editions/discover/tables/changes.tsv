@@ -1,0 +1,9 @@
+row	clear	literal_ahead	literal_equal	edge_ahead	edge_equal	unused_ahead	unused_equal	divide_ahead	divide_equal	again_ahead	again_equal	third_ahead	third_equal	topic_either_ahead	topic_either_equal	gap_either_ahead	gap_either_equal
+2225	1	828	7	1084	8	1084	8	1084	8	0	1	0	1	0	1	1476	8
+1881	1	0	1	0	1	0	1	0	1	1	1	1	1	0	1	0	1
+1720	1	0	1	0	1	0	1	0	1	1	1	1	1	0	1	0	1
+1616	1	80	1	1	1	2	1	2	1	0	1	0	1	0	1	5	1
+1671	1	0	1	0	1	0	1	0	1	1	1	1	1	0	1	0	1
+4149	1	30	1	14	1	25	1	21	1	0	1	0	1	13	1	12	1
+3854	1	0	1	0	1	0	1	0	1	1	1	1	1	0	1	0	1
+1241	1	2	2	2	2	2	2	2	2	0	1	0	1	0	1	0	1

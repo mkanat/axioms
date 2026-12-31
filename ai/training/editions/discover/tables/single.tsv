@@ -1,0 +1,7 @@
+rule	ahead	equal
+literal	80	1
+literal_plus	4	1
+edge	1	1
+edge_plus	0	1
+again	0	1
+again_minus	2	1

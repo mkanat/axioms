@@ -1,0 +1,7 @@
+group	rating	cases	agree	aligned	closer	aligned_only	closer_only
+competing	M	64	60	39	38	2	1
+competing	MP	64	60	51	51	2	2
+weaker	M	33	30	18	16	2	0
+weaker	MP	33	30	26	25	2	1
+recovered	M	64	58	38	35	3	0
+recovered	MP	64	58	45	41	4	0
