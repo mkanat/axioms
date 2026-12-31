@@ -95,10 +95,12 @@ thing." That's basic elementary-school education.
 Now, we could possibly deduce that something is "a noun" through Similarity of
 Meaning. "`house` is more like `animal` than `walk`," and so forth. Maybe that
 would get us somewhere. However, it seems very unlikely that it would allow us
-to infer the rules for how to actually _construct_ a sentence.
+to infer the rules for how to actually _construct_ a sentence. There are rules
+there that are fundamentally about sequence, or position, not just "what
+grammatical function does this word play?"
 
-But what if we didn't know that? What if we just had a language to look at, and
-we didn't know how to speak it, but we needed to figure out how to write
+So what if we didn't know grammar? What if we just had a language to look at,
+and we didn't know how to speak it, but we needed to figure out how to write
 sentences anyway? After all, that's what any AI model is doing when it tries to
 "learn" a language. It needs to pick up the _pattern_ of the language, somehow,
 not just a set of concepts for what words mean.
@@ -120,10 +122,3 @@ Consider the following:
 We could use that table to ask an interesting question: Is the Mobility of "dog"
 more similar to the Mobility of "truck" or "ran"? Without knowing anything about
 grammar, we can see obviously that "dog" is somehow more similar to "truck."
-
-### The Intersection of Meaning and Mobility
-
-Remember our original sentence in the Mobility section? "The _____ ran."
-
-What if we put the word "car" there? That's a valid sentence, but it changes
-which _Meaning_ of "ran" we are using.
