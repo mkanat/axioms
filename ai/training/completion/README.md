@@ -43,7 +43,7 @@ river.
 
 ## Change the origin after each word
 
-Use [signed positions](../../symbols.md#combining-the-matrices) within a
+Use [signed positions](../../symbols.md#4-combining-the-matrices) within a
 case-folded training row. The index holds the row of every occurrence. A suffix
 of length three is a Collection with offsets −3, −2 and −1 from the desired
 position. Collect its witnesses. If there are fewer than eight, retain them and
