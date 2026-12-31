@@ -1,0 +1,9 @@
+split	corpus	view	revised	vs_near_plus	vs_near_minus	docs_plus	docs_minus	docs_equal	available_one	available_two	available_full	either_one	either_two	either_full
+dev	brown	both	808	92	73	22	15	15	300	555	557	879	983	984
+dev	brown	prefix	592	8	21	5	17	30	67	131	132	613	635	635
+dev	books	both	1092	83	80	2	0	0	307	805	811	1177	1386	1390
+dev	books	prefix	787	10	12	0	1	1	62	160	160	800	830	830
+test	brown	both	828	65	89	13	22	17	280	535	537	922	1021	1023
+test	brown	prefix	623	8	21	4	15	33	76	121	123	644	660	660
+test	books	both	833	61	60	1	1	0	247	573	574	896	1016	1017
+test	books	prefix	543	7	7	1	1	0	49	97	97	551	571	571

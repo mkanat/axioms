@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside a matrix cell · Mobility</title>
+  <style>
+  * {
+    box-sizing: border-box;
+  }
+  :root {
+    color: #17363c;
+    background: #f6f5ef;
+    font: 16px/1.45 system-ui, sans-serif;
+    --sea: #08695f;
+    --line: #d5dfdc;
+  }
+  body {
+    max-width: 1160px;
+    margin: auto;
+    padding: 3vw 20px;
+  }
+  header, .row, nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+  }
+  header, .row {
+    justify-content: space-between;
+  }
+  h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    font-size: 1.55rem;
+  }
+  p {
+    margin: 0.5rem 0;
+  }
+  small, .note, summary, label {
+    color: #496166;
+    font-size: 0.89rem;
+  }
+  button, select, input, textarea {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #adc2bf;
+    border-radius: 7px;
+    padding: 0.44rem 0.7rem;
+    background: white;
+  }
+  button, select, summary {
+    cursor: pointer;
+  }
+  button:hover:enabled, button.primary {
+    color: white;
+    background: var(--sea);
+  }
+  button:disabled {
+    cursor: default;
+    border-color: transparent;
+    background: #f1f4f3;
+  }
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #ce6d28;
+  }
+  section, article {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+  }
+  section {
+    margin: 20px 0 12px;
+  }
+  details {
+    margin-top: 12px;
+  }
+  textarea, input {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    font: 0.95rem/1.55 monospace;
+  }
+  label {
+    display: block;
+    margin-top: 8px;
+  }
+  #error {
+    color: #a03015;
+  }
+  #query {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  #query button {
+    min-width: 52px;
+    border-color: var(--line);
+    font-weight: bold;
+  }
+  #query small, th small {
+    display: block;
+    font-weight: normal;
+  }
+  #query button:hover:enabled small {
+    color: inherit;
+  }
+  #query .hole {
+    background: #17363c;
+    color: white;
+  }
+  #query .hole small {
+    color: #cbe4df;
+  }
+  .used, #query .used {
+    background: #d4f2e9;
+    color: #044a42;
+  }
+  nav {
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  nav button {
+    border-radius: 24px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .scroll {
+    overflow: auto;
+    max-height: 480px;
+    margin-top: 12px;
+  }
+  table {
+    border-spacing: 4px;
+    font-size: 0.89rem;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    font-weight: 600;
+    background: #fff;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+  td {
+    text-align: center;
+    padding: 0;
+    white-space: nowrap;
+  }
+  td button {
+    width: 100%;
+    min-width: 46px;
+    min-height: 55px;
+    font-weight: 650;
+    background: #e2f3f0;
+    border-color: transparent;
+    color: #07554d;
+  }
+  td button small {
+    display: block;
+    font-size: 0.71rem;
+    color: inherit;
+    opacity: 0.86;
+    font-weight: normal;
+  }
+  td button.same {
+    background: white;
+    border-color: var(--line);
+  }
+  td button.diag {
+    border-bottom: 3px solid #73aa9e;
+  }
+  tr:hover th {
+    background: #d4f2e9;
+  }
+  .badge {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin: 2px 3px 2px 0;
+    background: #d4f2e9;
+    overflow-wrap: anywhere;
+  }
+  .extra {
+    background: #ffebc9;
+    color: #733909;
+  }
+  .source {
+    border-bottom: 1px solid var(--line);
+    padding: 6px;
+  }
+  .origin {
+    background: #17363c;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 3px 7px;
+  }
+  .key {
+    color: var(--sea);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    font-weight: bold;
+  }
+  .note {
+    margin: 0.7rem 0 0;
+  }
+  footer {
+    margin: 12px 0;
+    color: #496166;
+    font-size: 0.89rem;
+  }
+  @media (max-width: 840px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+    body {
+      padding: 14px 8px;
+    }
+    article, section {
+      padding: 13px;
+    }
+    table {
+      border-spacing: 2px;
+    }
+    td button {
+      min-width: 41px;
+      padding: 0.2em;
+    }
+    th {
+      padding: 2px;
+    }
+  }
+  </style>
+  <header>
+    <h1>Inside a matrix cell</h1>
+    <div>
+      <button id="english">Old mill</button>
+      <button id="deep">Build for depth</button>
+      <select id="depth" aria-label="Required depth">
+        <option>2</option>
+        <option selected>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+      </select>
+    </div>
+  </header>
+  <section>
+    <div class="row">
+      <b class="key">The question</b><small>Select another word to move the gap
+        and start over.</small>
+    </div>
+    <div id="query"></div>
+    <div id="hint"></div>
+    <details id="editor">
+      <summary>Edit question and source lines</summary>
+      <form id="edit">
+        <label>Question including the word to hide <input
+            id="sentence"
+            maxlength="400"
+          ></label>
+        <label>Position to hide, counting from 1 <input
+            type="number"
+            id="gap"
+            min="1"
+            max="13"
+            required
+          ></label>
+        <label>One example per line <textarea
+            id="lines"
+            rows="6"
+            maxlength="10000"
+          ></textarea></label>
+        <p class="note">
+          Use spaces around punctuation. Up to 24 lines, 13 tokens per line and
+          question, 24 characters per token. Use lowercase text. Only words
+          entirely made of letters can be origins.
+        </p>
+        <button class="primary">Apply edits</button>
+        <span id="error" role="alert"></span>
+      </form>
+    </details>
+  </section>
+  <nav id="trail" aria-label="Return to a previous matrix"></nav>
+  <main>
+    <article id="matrix"></article>
+    <article id="evidence" aria-live="polite"></article>
+  </main>
+  <footer>
+    Each line stands for one example. Even two copies of a line may come from
+    one source. Agreement here says nothing about an unseen example or a word’s
+    Meaning.
+  </footer>
+  <script id="model">
+  "use strict";
+  const word = s => /^\p{L}+$/u.test(s);
+  const mill = {
+    sentence: "the old bank is quiet .",
+    gap: 2,
+    lines: [
+      "the old bank is quiet .",
+      "the old mill closed and the new mill is quiet .",
+      "the old barn is busy .",
+      "the new barn is quiet .",
+      "the old bank is quiet today .",
+    ],
+    hint:
+      "Open old × quiet. Which use of mill has both neighbors at those distances?",
+  };
+
+  function engineered(depth) {
+    const tokens = Array.from(
+      { length: 2 * depth - 1 },
+      (_, i) => String(i + 1),
+    );
+    const sentence = "yes " + tokens.join(" ");
+    return {
+      sentence,
+      gap: 0,
+      lines: [
+        sentence,
+        sentence,
+        ...tokens.map((_, i) => "no " + tokens.with(i, "•").join(" ")),
+      ],
+      hint:
+        "Each no misses one different number. Open pairs of unused numbers until only yes remains. You need at least "
+        + depth + " cells.",
+    };
+  }
+
+  function build({ sentence, gap, lines }) {
+    const split = line => line.trim().split(/\s+/u);
+    const tokens = split(sentence);
+    const rows = lines.map(split);
+    if (
+      !rows.length || rows.length > 24
+      || [tokens, ...rows].some(row =>
+        row.length > 13 || row.some(t => !t || t.length > 24)
+      )
+    ) {
+      throw Error("Check the size limits and remove blank lines.");
+    }
+    if (!tokens[gap] || !word(tokens[gap])) {
+      throw Error("Hide a word made of letters.");
+    }
+    const labels = tokens.map((mass, i) => ({ mass, offset: i - gap })).filter(
+      l => l.offset,
+    );
+    const origins = [];
+    rows.forEach((row, r) => row.forEach((mass, i) => {
+      if (word(mass)) {
+        origins.push({
+          id: (r + 1) + "." + (i + 1),
+          mass,
+          row,
+          i,
+          matches: labels.map(l => row[i + l.offset] === l.mass),
+        });
+      }
+    }));
+    if (!origins.length) throw Error("Include a word in the examples.");
+
+    // Breadth first over diagonal cells gives the minimum number of labels.
+    // A pair is just two such filters. Equal ordered ID lists share one node.
+    const nodes = new Map();
+    function intern(hits, shortest) {
+      if (!hits.length) return null;
+      const key = hits.map(o => o.id).join(",");
+      if (!nodes.has(key)) {
+        nodes.set(key, { id: "M" + nodes.size, hits, shortest });
+      }
+      return nodes.get(key);
+    }
+    const root = intern(origins, 0);
+    for (const node of nodes.values()) {
+      node.next = labels.map((_, k) =>
+        intern(node.hits.filter(o => o.matches[k]), node.shortest + 1)
+      );
+    }
+    const groups = Map.groupBy(origins, o => o.mass);
+    function pooled(path) {
+      return [...groups].filter(([, uses]) =>
+        path.every(k => uses.some(o => o.matches[k]))
+      );
+    }
+    return { tokens, gap, labels, root, count: nodes.size, pooled };
+  }
+
+  function cell(node, a, b) {
+    return node.next[a]?.next[b] ?? null;
+  }
+  </script>
+  <script>
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const esc = s =>
+    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const sign = n => n > 0 ? "+" + n : String(n).replace("-", "−");
+  let model, sample, trail;
+
+  function start(example) {
+    model = build(example);
+    sample = example;
+    trail = [{ node: model.root, pair: [] }];
+    byId("sentence").value = sample.sentence;
+    byId("gap").value = sample.gap + 1;
+    byId("lines").value = sample.lines.join("\n");
+    byId("editor").open = false;
+    byId("error").textContent = "";
+    render();
+  }
+
+  function showHits(hits, used) {
+    const offsets = [0, ...model.labels.map(l => l.offset)].sort((a, b) =>
+      a - b
+    );
+    const chosen = new Set(used.map(k => model.labels[k].offset));
+    return `<div class="scroll"><table><thead><tr><th>Line.slot</th>
+    ${offsets.map(d => `<th>${sign(d)}</th>`).join("")}</tr></thead><tbody>
+    ${
+      hits.map(o =>
+        `<tr><th>${o.id}</th>${
+          offsets.map(d =>
+            `<td class="source ${
+              d === 0 ? "origin" : chosen.has(d) ? "used" : ""
+            }">${esc(o.row[o.i + d] ?? "·")}</td>`
+          ).join("")
+        }</tr>`
+      ).join("")
+    }</tbody></table></div>`;
+  }
+
+  function render() {
+    const { tokens, labels, gap, count, pooled } = model;
+    const { node } = trail.at(-1);
+    const used = [...new Set(trail.flatMap(s => s.pair))];
+    const label = k => sign(labels[k].offset) + " " + esc(labels[k].mass);
+    const pairName = pair => [...new Set(pair)].map(label).join(" × ");
+    byId("query").innerHTML = tokens.map((
+      t,
+      i,
+    ) => `<button data-gap="${i}" class="${
+      i === gap ? "hole" : used.includes(i < gap ? i : i - 1) ? "used" : ""
+    }"
+      ${i === gap || !word(t) ? "disabled" : ""}><small>${
+        sign(i - gap)
+      }</small>${i === gap ? "?" : esc(t)}</button>`
+    ).join("");
+    byId("hint").textContent = trail.length === 1
+      ? sample.hint
+      : "Green words are required together. Negative offsets go left from the gap, positive offsets go right.";
+    byId("trail").innerHTML = trail.map(({ node, pair }, i) =>
+      `<button data-step="${i}" ${i === trail.length - 1 ? "disabled" : ""}>${
+        i ? pairName(pair) : "All origins"
+      } · ${node.id}</button>`
+    ).join(" → ");
+
+    function heading(l, k) {
+      return `<th class="${used.includes(k) ? "used" : ""}"><small>${
+        sign(l.offset)
+      }</small>${esc(l.mass)}</th>`;
+    }
+    function entry(a, b) {
+      const child = cell(node, a, b);
+      if (!child) {
+        return "<td><button disabled title=\"No shared occurrence\">∅</button></td>";
+      }
+      const title = pairName([a, b]) + " → " + child.id + " · "
+        + child.hits.map(o => o.id + " " + esc(o.mass)).join(", ");
+      return `<td><button data-a="${a}" data-b="${b}" title="${
+        title.replaceAll("\"", "&quot;")
+      }"
+      class="${child === node ? "same" : ""} ${
+        a === b ? "diag" : ""
+      }">${child.hits.length}<small>${child.id}</small></button></td>`;
+    }
+    byId("matrix").innerHTML = `
+    <div class="row"><h2 tabindex="-1" id="heading">Matrix ${node.id}</h2><span class="key">Depth ${
+      trail.length - 1
+    }</span></div>
+    <p>Open a cell to keep occurrences matching both labels. The diagonal asks for one label.</p>
+    <div class="scroll"><table aria-label="Occurrence counts and child matrices">
+    <thead><tr><th>×</th>${labels.map(heading).join("")}</tr></thead><tbody>
+    ${
+      labels.map((l, a) =>
+        `<tr>${heading(l, a)}${labels.map((_, b) => entry(a, b)).join("")}</tr>`
+      ).join("")
+    }
+    </tbody></table></div>
+    <p class="note">Each number counts occurrences. Below it is the matrix inside. White cells return here. ∅ has no witnesses.</p>
+    <p class="note">${count} nonempty matrices in total. Two paths share an M number exactly when the same occurrence IDs survive. An equal count alone won’t do.</p>
+    <p class="note">This path asks for ${used.length} distinct labels. The shortest path to ${node.id} needs ${node.shortest} labels.</p>`;
+
+    const masses = new Set(node.hits.map(o => o.mass));
+    const extra = pooled(used).filter(([mass]) => !masses.has(mass));
+    const lost = (trail.at(-2)?.node.hits ?? []).filter(o =>
+      !node.hits.includes(o)
+    );
+    byId("evidence").innerHTML = `
+    <div class="row"><h2>${node.hits.length} ${
+      node.hits.length === 1 ? "witness" : "witnesses"
+    }</h2><span class="key">${lost.length} removed this step</span></div>
+    <p>At position zero, ${masses.size} distinct ${
+      masses.size === 1 ? "word survives" : "words survive"
+    }.</p>
+    <div>${
+      [...masses].map(m => `<span class="badge">${esc(m)}</span>`).join("")
+    }</div>
+    <p class="note">${
+      extra.length
+        ? "Pooling would also admit"
+        : "Pooling admits exactly the same words."
+    }
+      ${
+        extra.map(([m]) => `<span class="badge extra">${esc(m)}</span>`).join(
+          "",
+        )
+      }</p>
+    ${
+      extra.length
+        ? `<details open><summary>How different occurrences supply the pieces</summary>
+      ${
+        extra.map(([m, uses]) =>
+          `<p class="note"><b>${esc(m)}</b> · ${
+            used.map(k =>
+              label(k) + " at "
+              + uses.filter(o => o.matches[k]).map(o => o.id).join(", ")
+            ).join(" / ")
+          }</p>`
+        ).join("")
+      }</details>`
+        : ""
+    }
+    <p class="note">Each row centers a source word at zero. ID 2.3 means line 2, token 3. A dot (·) marks a position outside that line.</p>
+    ${showHits(node.hits, used)}
+    ${
+      lost.length
+        ? `<details><summary>Inspect the ${lost.length} removed occurrences</summary>${
+          showHits(lost, used)
+        }</details>`
+        : ""
+    }`;
+  }
+
+  byId("matrix").onclick = event => {
+    const button = event.target.closest("[data-a]");
+    if (!button) return;
+    const pair = [+button.dataset.a, +button.dataset.b];
+    const node = cell(trail.at(-1).node, ...pair);
+    trail.push({ node, pair });
+    render();
+    byId("heading").focus({ preventScroll: true });
+  };
+  byId("trail").onclick = event => {
+    const button = event.target.closest("[data-step]");
+    if (!button) return;
+    trail.length = +button.dataset.step + 1;
+    render();
+  };
+  byId("query").onclick = event => {
+    const button = event.target.closest("[data-gap]");
+    if (button) {
+      start({
+        ...sample,
+        gap: +button.dataset.gap,
+        hint: "Offsets now measure distance from the new gap.",
+      });
+    }
+  };
+  byId("edit").onsubmit = event => {
+    event.preventDefault();
+    try {
+      start({
+        sentence: byId("sentence").value,
+        gap: +byId("gap").value - 1,
+        lines: byId("lines").value.trim().split("\n"),
+        hint: "Choose any pair of labels to start.",
+      });
+    } catch (e) {
+      byId("error").textContent = e.message;
+    }
+  };
+  byId("english").onclick = () => start(mill);
+  byId("depth").onchange = byId("deep").onclick = () =>
+    start(engineered(+byId("depth").value));
+  start(mill);
+  </script>
+</html>
