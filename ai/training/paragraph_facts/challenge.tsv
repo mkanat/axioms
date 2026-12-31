@@ -1,0 +1,12 @@
+ordinary	{name} was born in	{name} died in
+ordinary	For {name}, life began in	For {name}, life ended in
+ordinary	Where was {name} born? In	Where did {name} die? In
+ordinary	Biographical records list {name}'s birthplace as	Biographical records list {name}'s place of death as
+changed	The life of {name} began in	The life of {name} ended in
+changed	{name} came into the world in	{name} passed away in
+changed	For {name}, the first breath came in	For {name}, the last breath came in
+changed	{name} first saw the light of day in	{name} drew a final breath in
+order	To tell the story of {name} from birth to death, we begin in	To tell the story of {name} from death to birth, we begin in
+order	The records for {name} list the city of birth followed by the city of death. The first city listed is	The records for {name} list the city of death followed by the city of birth. The first city listed is
+order	Before discussing the death of {name} in detail, let us turn to the birth, which took place in	Before discussing the birth of {name} in detail, let us turn to the death, which took place in
+order	For {name} we know both the city where life ended and the city where it began. The latter is	For {name} we know both the city where life began and the city where it ended. The latter is

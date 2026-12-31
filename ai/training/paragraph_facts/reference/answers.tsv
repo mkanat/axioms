@@ -1,0 +1,556 @@
+1	1845	1923	Lennep	Munich	Lennep	Munich	Remscheid	Munich	Remscheid	Munich
+3	1865	1943	Zonnemaire	Amsterdam	Zonnemaire	Amsterdam	Zonnemaire	Amsterdam	Zonnemaire	Amsterdam
+9	1862	1947	Pressburg	Messelhausen	Pressburg	Messelhausen	Bratislava	Messelhausen	Bratislava	Messelhausen
+10	1856	1940	Cheetham Hill	Cambridge	Cheetham Hill	Cambridge	Cheetham Hill	Cambridge	Cheetham Hill	Cambridge
+11	1852	1931	Strelno	Pasadena	Strelno	Pasadena, CA	Strzelno	Pasadena	Strzelno	Pasadena, CA
+13	1874	1937	Bologna	Rome	Bologna	Rome	Bologna	Rome	Bologna	Rome
+14	1850	1918	Fulda	Brooklyn	Fulda	Brooklyn, NY	Fulda	Brooklyn	Fulda	Brooklyn, NY
+15	1837	1923	Leiden	Amsterdam	Leiden	Amsterdam	Leiden	Amsterdam	Leiden	Amsterdam
+16	1864	1928	Gaffken	Munich	Gaffken	Munich	Parusnoye	Munich	Parusnoye	Munich
+17	1869	1937	Stenstorp	Stockholm	Stenstorp	Stockholm	Stenstorp	Stockholm	Stenstorp	Stockholm
+18	1853	1926	Groningen	Leiden	Groningen	Leiden	Groningen	Leiden	Groningen	Leiden
+19	1879	1960	Pfaffendorf	Berlin	Pfaffendorf	Berlin	Pfaffendorf	Berlin	Pfaffendorf	Berlin
+20	1862	1942	Wigton	London	Wigton	London	Wigton	London	Wigton	London
+21	1890	1971	Adelaide	Ipswich	Adelaide	Ipswich	Adelaide	Ipswich	Adelaide	Ipswich
+22	1877	1944	Widnes	Edinburgh	Widnes	Edinburgh	Widnes	Edinburgh	Widnes	Edinburgh
+24	1874	1957	Schickenhof	Traunstein	Schickenhof	Traunstein	Schickenhof	Traunstein	Schickenhof	Traunstein
+25	1861	1938	Fleurier	Sèvres	Fleurier	Sèvres	Fleurier	Sèvres	Fleurier	Sèvres
+28	1868	1953	Morrison	San Marino	Morrison, IL	San Marino, CA	Morrison	San Marino	Morrison, IL	San Marino, CA
+29	1886	1978	Örebro	Stockholm	Örebro	Stockholm	Örebro	Stockholm	Örebro	Stockholm
+30	1882	1964	Hamburg	Göttingen	Hamburg	Göttingen	Hamburg	Göttingen	Hamburg	Göttingen
+31	1887	1975	Hamburg	Berlin	Hamburg	Berlin	Hamburg	Berlin	Hamburg	Berlin
+32	1870	1942	Lille	New York	Lille	New York, NY	Lille	New York	Lille	New York, NY
+33	1892	1962	Wooster	Berkeley	Wooster, OH	Berkeley, CA	Wooster	Berkeley	Wooster, OH	Berkeley, CA
+34	1869	1959	Glencorse	Carlops	Glencorse	Carlops	Glencorse	Carlops	Glencorse	Carlops
+35	1879	1959	Dewsbury	Alton	Dewsbury	Alton	Dewsbury	Alton	Dewsbury	Alton
+36	1892	1987	Dieppe	Paris	Dieppe	Paris	Dieppe	Paris	Dieppe	Paris
+37	1888	1970	Tiruchirappalli	Bangalore	Tiruchirappalli	Bangalore	Tiruchirappalli	Bangalore	Tiruchirappalli	Bangalore
+38	1901	1976	Würzburg	Munich	Würzburg	Munich	Würzburg	Munich	Würzburg	Munich
+40	1902	1984	Bristol	Tallahassee	Bristol	Tallahassee, FL	Bristol	Tallahassee	Bristol	Tallahassee, FL
+41	1891	1974	Manchester	Cambridge	Manchester	Cambridge	Manchester	Cambridge	Manchester	Cambridge
+42	1883	1964	Peggau	Mount Vernon	Peggau	Mount Vernon, NY	Peggau	Mount Vernon	Peggau	Mount Vernon, NY
+43	1905	1991	New York	San Marino	New York, NY	San Marino, CA	New York	San Marino	New York, NY	San Marino, CA
+44	1881	1958	Bloomington	Charlottesville	Bloomington, IL	Charlottesville, VA	Bloomington	Charlottesville	Bloomington, IL	Charlottesville, VA
+47	1901	1958	Canton	Palo Alto	Canton, SD	Palo Alto, CA	Canton	Palo Alto	Canton, SD	Palo Alto, CA
+48	1888	1969	Sorau	Berkeley	Sorau	Berkeley, CA	Zory	Berkeley	Zory	Berkeley, CA
+49	1898	1988	Rymanow	New York	Rymanow	New York, NY	Rymanow	New York	Rymanow	New York, NY
+50	1900	1958	Vienna	Zurich	Vienna	Zurich	Vienna	Zurich	Vienna	Zurich
+51	1882	1961	Cambridge	Randolph	Cambridge, MA	Randolph, NH	Cambridge	Randolph	Cambridge, MA	Randolph, NH
+52	1892	1965	Bradford	Edinburgh	Bradford	Edinburgh	Bradford	Edinburgh	Bradford	Edinburgh
+54	1907	1981	Tokyo	Kyoto	Tokyo	Kyoto	Tokyo	Kyoto	Tokyo	Kyoto
+56	1897	1967	Todmorden	Cambridge	Todmorden	Cambridge	Todmorden	Cambridge	Todmorden	Cambridge
+57	1903	1995	Dungarvan	Belfast	Dungarvan	Belfast	Dungarvan	Belfast	Dungarvan	Belfast
+59	1912	1997	Taylorville	Cambridge	Taylorville, IL	Cambridge, MA	Taylorville	Cambridge	Taylorville, IL	Cambridge, MA
+60	1888	1966	Amsterdam	Groningen	Amsterdam	Groningen	Amsterdam	Groningen	Amsterdam	Groningen
+61	1882	1970	Breslau	Göttingen	Breslau	Göttingen	Wroclaw	Göttingen	Wroclaw	Göttingen
+62	1891	1957	Oranienburg	Heidelberg	Oranienburg	Heidelberg	Oranienburg	Heidelberg	Oranienburg	Heidelberg
+63	1913	2008	Los Angeles	Tucson	Los Angeles, CA	Tucson, AZ	Los Angeles	Tucson	Los Angeles, CA	Tucson, AZ
+64	1911	1993	Blankenburg	Dallas	Blankenburg	Dallas, TX	Blankenburg	Dallas	Blankenburg	Dallas, TX
+65	1910	1989	London	Palo Alto	London	Palo Alto, CA	London	Palo Alto	London	Palo Alto, CA
+66	1908	1991	Madison	Boston	Madison, WI	Boston, MA	Madison	Boston	Madison, WI	Boston, MA
+67	1902	1987	Amoy	Seattle	Amoy	Seattle, WA	Amoy	Seattle	Amoy	Seattle, WA
+71	1895	1971	Vladivostok	Moscow	Vladivostok	Moscow	Vladivostok	Moscow	Vladivostok	Moscow
+72	1905	1989	Tivoli	Lafayette	Tivoli	Lafayette, CA	Tivoli	Lafayette	Tivoli	Lafayette, CA
+73	1920	2006	San Francisco	Berkeley	San Francisco, CA	Berkeley, CA	San Francisco	Berkeley	San Francisco, CA	Berkeley, CA
+74	1926	2013	Cleveland	Berkeley	Cleveland, OH	Berkeley, CA	Cleveland	Berkeley	Cleveland, OH	Berkeley, CA
+75	1915	1990	New York	Stanford	New York, NY	Stanford, CA	New York	Stanford	New York, NY	Stanford, CA
+77	1908	1968	Baku	Moscow	Baku	Moscow	Baku	Moscow	Baku	Moscow
+78	1902	1995	Budapest	Princeton	Budapest	Princeton, NJ	Budapest	Princeton	Budapest	Princeton, NJ
+79	1906	1972	Kattowitz	San Diego	Kattowitz	San Diego, CA	Katowice	San Diego	Katowice	San Diego, CA
+80	1907	1973	Hamburg	Heidelberg	Hamburg	Heidelberg	Hamburg	Heidelberg	Hamburg	Heidelberg
+81	1915	2015	Greenville	Berkeley	Greenville, SC	Berkeley, CA	Greenville	Berkeley	Greenville, SC	Berkeley, CA
+82	1922	2001	Usman	Moscow	Usman	Moscow	Usman	Moscow	Usman	Moscow
+83	1916	2002	Atherton	Moscow	Atherton	Moscow	Atherton	Moscow	Atherton	Moscow
+84	1906	1979	Kyoto	Tokyo	Kyoto	Tokyo	Kyoto	Tokyo	Kyoto	Tokyo
+85	1918	1994	New York	Los Angeles	New York, NY	Los Angeles, CA	New York	Los Angeles	New York, NY	Los Angeles, CA
+86	1918	1988	New York	Los Angeles	New York, NY	Los Angeles, CA	New York	Los Angeles	New York, NY	Los Angeles, CA
+87	1902	1984	Guebwiller	Bandol	Guebwiller	Bandol	Guebwiller	Bandol	Guebwiller	Bandol
+88	1906	2005	Strasbourg	Ithaca	Strasbourg	Ithaca, NY	Strasbourg	Ithaca	Strasbourg	Ithaca, NY
+89	1911	1988	San Francisco	Berkeley	San Francisco, CA	Berkeley, CA	San Francisco	Berkeley	San Francisco, CA	Berkeley, CA
+90	1929	2019	New York	Santa Fe	New York, NY	Santa Fe, NM	New York	Santa Fe	New York, NY	Santa Fe, NM
+91	1908	1995	Norrköping	Djursholm	Norrköping	Djursholm	Norrköping	Djursholm	Norrköping	Djursholm
+92	1904	2000	Lyon	Brive-Corrèze	Lyon	Brive-Corrèze	Lyon	Brive-Corrèze	Lyon	Brive-Corrèze
+93	1900	1979	Budapest	London	Budapest	London	Budapest	London	Budapest	London
+96	1931	2019	Oak Park	Tallahassee	Oak Park, IL	Tallahassee, FL	Oak Park	Tallahassee	Oak Park, IL	Tallahassee, FL
+100	1918	1984	Brighton	Cambridge	Brighton	Cambridge	Brighton	Cambridge	Brighton	Cambridge
+104	1917	1986	Council	Yonkers	Council, ID	Yonkers, NY	Council	Yonkers	Council, ID	Yonkers, NY
+105	1931	2018	Brooklyn	Stanford	Brooklyn, NY	Stanford, CA	Brooklyn	Stanford	Brooklyn, NY	Stanford, CA
+107	1923	2020	Indianapolis	Princeton	Indianapolis, IN	Princeton, NJ	Indianapolis	Princeton	Indianapolis, IN	Princeton, NJ
+108	1905	1996	Leeds	Milton Keynes	Leeds	Milton Keynes	Leeds	Milton Keynes	Leeds	Milton Keynes
+109	1899	1980	Middletown	Cambridge	Middletown, CT	Cambridge, MA	Middletown	Cambridge	Middletown, CT	Cambridge, MA
+110	1894	1984	Kronshtadt	Moscow	Kronshtadt	Moscow	Kronshtadt	Moscow	Kronshtadt	Moscow
+114	1926	1996	Jhang Maghiāna	Oxford	Jhang Maghiāna	Oxford	Jhang Maghiāna	Oxford	Jhang Maghiāna	Oxford
+115	1933	2021	New York	Austin	New York, NY	Austin, TX	New York	Austin	New York, NY	Austin, TX
+116	1931	2016	Chicago	St. Paul	Chicago, IL	St. Paul, MN	Chicago	St. Paul	Chicago, IL	St. Paul, MN
+117	1923	2015	Merriman	Princeton	Merriman, NE	Princeton, NJ	Merriman	Princeton	Merriman, NE	Princeton, NJ
+118	1920	2017	Dordrecht	Tucson	Dordrecht	Tucson, AZ	Dordrecht	Tucson	Dordrecht	Tucson, AZ
+119	1921	1999	Mount Vernon	Palo Alto	Mount Vernon, NY	Palo Alto, CA	Mount Vernon	Palo Alto	Mount Vernon, NY	Palo Alto, CA
+120	1918	2007	Lund	Ängelholm	Lund	Ängelholm	Lund	Ängelholm	Lund	Ängelholm
+121	1936	2013	Waltham	Saco	Waltham, MA	Saco, ME	Waltham	Saco	Waltham, MA	Saco, ME
+122	1910	1995	Lahore	Chicago	Lahore	Chicago, IL	Lahore	Chicago	Lahore	Chicago, IL
+123	1911	1995	Pittsburgh	Pasadena	Pittsburgh, PA	Pasadena, CA	Pittsburgh	Pasadena	Pittsburgh, PA	Pasadena, CA
+125	1925	2011	the Hague	Geneva	the Hague	Geneva	the Hague	Geneva	the Hague	Geneva
+127	1906	1988	Heidelberg	West Berlin	Heidelberg	West Berlin	Heidelberg	West Berlin	Heidelberg	West Berlin
+129	1933	2013	Buchs	Wollerau	Buchs	Wollerau	Buchs	Wollerau	Buchs	Wollerau
+132	1922	2018	New York	Rexburg	New York, NY	Rexburg, ID	New York	Rexburg	New York, NY	Rexburg, ID
+133	1932	2006	New York	Twin Falls	New York, NY	Twin Falls, ID	New York	Twin Falls	New York, NY	Twin Falls, ID
+134	1921	2020	Bad Kissingen	Geneva	Bad Kissingen	Geneva	Bad Kissingen	Geneva	Bad Kissingen	Geneva
+135	1915	2011	Washington	Wayland	Washington, D.C.	Wayland, MA	Washington	Wayland	Washington, D.C.	Wayland, MA
+136	1922	2017	Görlitz	Seattle	Görlitz	Seattle, WA	Görlitz	Seattle	Görlitz	Seattle, WA
+137	1913	1993	Lorenzkirch	Bonn	Lorenzkirch	Bonn	Lorenzkirch	Bonn	Lorenzkirch	Bonn
+139	1926	1999	Boston	Wakulla Springs State Park	Boston, MA	Wakulla Springs State Park, FL	Boston	Wakulla Springs State Park	Boston, MA	Wakulla Springs State Park, FL
+140	1929	2018	Medicine Hat	Stanford	Medicine Hat, Alberta	Stanford, CA	Medicine Hat	Stanford	Medicine Hat, Alberta	Stanford, CA
+141	1932	2007	Paris	Orsay	Paris	Orsay	Paris	Orsay	Paris	Orsay
+142	1924	2010	Dabrovica	Paris	Dabrovica	Paris	Dabrovica	Paris	Dabrovica	Paris
+145	1918	2003	Lethbridge	Hamilton	Lethbridge, Alberta	Hamilton, Ontario	Lethbridge	Hamilton	Lethbridge, Alberta	Hamilton, Ontario
+146	1915	2001	Pittsburgh	Medford	Pittsburgh, PA	Medford, MA	Pittsburgh	Medford	Pittsburgh, PA	Medford, MA
+147	1927	2014	New York	Palo Alto	New York, NY	Palo Alto, CA	New York	Palo Alto	New York, NY	Palo Alto, CA
+148	1918	1998	Paterson	Orange	Paterson, NJ	Orange, CA	Paterson	Orange	Paterson, NJ	Orange, CA
+151	1937	2013	Washington	Ithaca	Washington, D.C.	Ithaca, NY	Washington	Ithaca	Washington, D.C.	Ithaca, NY
+159	1931	2021	Waalwijk	Bilthoven	Waalwijk	Bilthoven	Waalwijk	Bilthoven	Waalwijk	Bilthoven
+160	1852	1911	Rotterdam	Berlin	Rotterdam	Berlin	Rotterdam	Berlin	Rotterdam	Berlin
+161	1852	1919	Euskirchen	Berlin	Euskirchen	Berlin	Euskirchen	Berlin	Euskirchen	Berlin
+162	1859	1927	Vik	Stockholm	Vik	Stockholm	Vik	Stockholm	Vik	Stockholm
+163	1852	1916	Glasgow	High Wycombe	Glasgow	High Wycombe	Glasgow	High Wycombe	Glasgow	High Wycombe
+164	1835	1917	Berlin	Starnberg	Berlin	Starnberg	Berlin	Starnberg	Berlin	Starnberg
+166	1860	1917	Munich	Focsani	Munich	Focsani	Munich	Focsani	Munich	Focsani
+167	1871	1937	Nelson	Cambridge	Nelson	Cambridge	Nelson	Cambridge	Nelson	Cambridge
+168	1853	1932	Riga	Leipzig	Riga	Leipzig	Riga	Leipzig	Riga	Leipzig
+169	1847	1931	Koenigsberg	Göttingen	Koenigsberg	Göttingen	Kaliningrad	Göttingen	Kaliningrad	Göttingen
+172	1871	1935	Cherbourg	Lyon	Cherbourg	Lyon	Cherbourg	Lyon	Cherbourg	Lyon
+173	1854	1941	Carcassonne	Toulouse	Carcassonne	Toulouse	Carcassonne	Toulouse	Carcassonne	Toulouse
+174	1866	1919	Mulhouse	Zurich	Mulhouse	Zurich	Mulhouse	Zurich	Mulhouse	Zurich
+175	1868	1928	Germantown	Cambridge	Germantown, PA	Cambridge, MA	Germantown	Cambridge	Germantown, PA	Cambridge, MA
+176	1872	1942	Karlsruhe	Locarno	Karlsruhe	Locarno	Karlsruhe	Locarno	Karlsruhe	Locarno
+177	1868	1934	Breslau	Basel	Breslau	Basel	Wroclaw	Basel	Wroclaw	Basel
+178	1864	1941	Briesen	Zibelle	Briesen	Zibelle	Wąbrzeźno	Niwica	Wąbrzeźno	Niwica
+179	1877	1956	Eastbourne	Brighton	Eastbourne	Brighton	Eastbourne	Brighton	Eastbourne	Brighton
+180	1877	1945	Harborne	Cambridge	Harborne	Cambridge	Harborne	Cambridge	Harborne	Cambridge
+181	1869	1930	Laibach	Graz	Laibach	Graz	Ljubljana	Graz	Ljubljana	Graz
+182	1865	1929	Vienna	Göttingen	Vienna	Göttingen	Vienna	Göttingen	Vienna	Göttingen
+183	1884	1971	Fleräng	Örebro	Fleräng	Örebro	Fleräng	Örebro	Fleräng	Örebro
+184	1877	1957	Pforzheim	Munich	Pforzheim	Munich	Pforzheim	Munich	Pforzheim	Munich
+185	1876	1959	Berlin	Göttingen	Berlin	Göttingen	Berlin	Göttingen	Berlin	Göttingen
+186	1865	1940	Manchester	Bourne	Manchester	Bourne	Manchester	Bourne	Manchester	Bourne
+187	1873	1964	Augsburg	Stockholm	Augsburg	Stockholm	Augsburg	Stockholm	Augsburg	Stockholm
+188	1881	1945	Hoechst	Munich	Hoechst	Munich	Hoechst	Munich	Hoechst	Munich
+189	1874	1940	Cologne	Heidelberg	Cologne	Heidelberg	Cologne	Heidelberg	Cologne	Heidelberg
+190	1884	1949	Goldschmieden	Buenos Aires	Goldschmieden, near Breslau	Buenos Aires	Goldschmieden	Buenos Aires	Goldschmieden, near Breslau	Buenos Aires
+191	1881	1957	Brooklyn	Falmouth	Brooklyn, NY	Falmouth, MA	Brooklyn	Falmouth	Brooklyn, NY	Falmouth, MA
+192	1893	1981	Walkerton	La Jolla	Walkerton, IN	La Jolla, CA	Walkerton	La Jolla	Walkerton, IN	La Jolla, CA
+195	1884	1966	Maastricht	Ithaca	Maastricht	Ithaca, NY	Maastricht	Ithaca	Maastricht	Ithaca, NY
+196	1883	1950	Chorley	Birmingham	Chorley	Birmingham	Chorley	Birmingham	Chorley	Birmingham
+197	1889	1971	Moscow	Zurich	Moscow	Zurich	Moscow	Zurich	Moscow	Zurich
+198	1900	1967	Vienna	Heidelberg	Vienna	Heidelberg	Vienna	Heidelberg	Vienna	Heidelberg
+199	1903	1995	Bremerhaven-Lehe	Munich	Bremerhaven-Lehe	Munich	Bremerhaven-Lehe	Munich	Bremerhaven-Lehe	Munich
+200	1887	1976	Vukovar	Zurich	Vukovar	Zurich	Vukovar	Zurich	Vukovar	Zurich
+201	1885	1966	Budapest	Freiburg im Breisgau	Budapest	Freiburg im Breisgau	Budapest	Freiburg im Breisgau	Budapest	Freiburg im Breisgau
+202	1879	1968	Frankfurt-on-the-Main	Göttingen	Frankfurt-on-the-Main	Göttingen	Frankfurt-on-the-Main	Göttingen	Frankfurt-on-the-Main	Göttingen
+204	1887	1955	Canton	Buffalo	Canton, MA	Buffalo, NY	Canton	Buffalo	Canton, MA	Buffalo, NY
+205	1891	1987	Yonkers	Wickenberg	Yonkers, NY	Wickenberg, AZ	Yonkers	Wickenberg	Yonkers, NY	Wickenberg, AZ
+206	1904	1971	Ridgeville	Salamanca	Ridgeville, IN	Salamanca	Ridgeville	Salamanca	Ridgeville, IN	Salamanca
+207	1886	1975	Rufford	Great Missenden	Rufford, near Chesterfield	Great Missenden	Rufford	Great Missenden	Rufford, near Chesterfield	Great Missenden
+208	1902	1971	Stockholm	Uppsala	Stockholm	Uppsala	Stockholm	Uppsala	Stockholm	Uppsala
+209	1895	1982	Niagara Falls	Berkeley	Niagara Falls	Berkeley, CA	Niagara Falls	Berkeley	Niagara Falls	Berkeley, CA
+210	1876	1954	Hamburg	Kiel	Hamburg	Kiel	Hamburg	Kiel	Hamburg	Kiel
+211	1902	1958	Königshütte	Cologne	Königshütte	Cologne	Chorzów	Cologne	Chorzów	Cologne
+212	1907	1991	Redondo Beach	El Cerrito	Redondo Beach, CA	El Cerrito, CA	Redondo Beach	El Cerrito	Redondo Beach, CA	El Cerrito, CA
+213	1912	1999	Ishpeming	Lafayette	Ishpeming, MI	Lafayette, CA	Ishpeming	Lafayette	Ishpeming, MI	Lafayette, CA
+214	1910	2002	London	Llangarron	London	Llangarron	London	Llangarron	London	Llangarron
+215	1914	1994	Liverpool	Norwich	Liverpool	Norwich	Liverpool	Norwich	Liverpool	Norwich
+216	1881	1965	Worms	Freiburg im Breisgau	Worms	Freiburg im Breisgau	Worms	Freiburg im Breisgau	Worms	Freiburg im Breisgau
+217	1901	1994	Portland	Big Sur	Portland, OR	Big Sur, CA	Portland	Big Sur	Portland, OR	Big Sur, CA
+218	1901	1978	Chicago	White Plains	Chicago, IL	White Plains, NY	Chicago	White Plains	Chicago, IL	White Plains, NY
+220	1896	1986	Saratov	Moscow	Saratov	Moscow	Saratov	Moscow	Saratov	Moscow
+221	1907	1997	Glasgow	Cambridge	Glasgow	Cambridge	Glasgow	Cambridge	Glasgow	Cambridge
+222	1918	2013	Rendcombe	Cambridge	Rendcombe	Cambridge	Rendcombe	Cambridge	Rendcombe	Cambridge
+224	1908	1980	Grand Valley	Los Angeles	Grand Valley, CO	Los Angeles, CA	Grand Valley	Los Angeles	Grand Valley, CO	Los Angeles, CA
+225	1911	1997	St. Paul	Berkeley	St. Paul, MN	Berkeley, CA	St. Paul	Berkeley	St. Paul, MN	Berkeley, CA
+226	1914	2002	Vienna	Cambridge	Vienna	Cambridge	Vienna	Cambridge	Vienna	Cambridge
+227	1917	1997	Oxford	Cambridge	Oxford	Cambridge	Oxford	Cambridge	Oxford	Cambridge
+228	1898	1973	Helsa	Mülheim	Helsa	Mülheim	Helsa	Mülheim	Helsa	Mülheim
+229	1903	1979	Imperia	Bergamo	Imperia	Bergamo	Imperia	Bergamo	Imperia	Bergamo
+230	1910	1994	Cairo	Shipston-on-Stour	Cairo	Shipston-on-Stour	Cairo	Shipston-on-Stour	Cairo	Shipston-on-Stour
+231	1917	1979	Boston	Cambridge	Boston, MA	Cambridge, MA	Boston	Cambridge	Boston, MA	Cambridge, MA
+232	1896	1986	Newburyport	Arlington	Newburyport, MA	Arlington, VA	Newburyport	Arlington	Newburyport, MA	Arlington, VA
+233	1927	2019	Bochum	Göttingen	Bochum	Göttingen	Bochum	Göttingen	Bochum	Göttingen
+235	1920	2002	Stainforth	Canterbury	Stainforth	Canterbury	Stainforth	Canterbury	Stainforth	Canterbury
+236	1903	1976	Kristiania	Coral Gables	Kristiania	Coral Gables, FL	Oslo	Coral Gables	Oslo	Coral Gables, FL
+237	1918	1998	Gravesend	College Station	Gravesend	College Station, TX	Gravesend	College Station	Gravesend	College Station, TX
+238	1897	1981	Kristiania	Oslo	Kristiania	Oslo	Oslo	Oslo	Oslo	Oslo
+239	1906	1987	Paris	Buenos Aires	Paris	Buenos Aires	Paris	Buenos Aires	Paris	Buenos Aires
+240	1904	1999	Hamburg	Ottawa	Hamburg	Ottawa	Hamburg	Ottawa	Hamburg	Ottawa
+241	1916	1995	Monessen	Randallstown	Monessen, PA	Randallstown, MD	Monessen	Randallstown	Monessen, PA	Randallstown, MD
+242	1913	1982	Chicago	New York	Chicago, IL	New York, NY	Chicago	New York	Chicago, IL	New York, NY
+245	1921	1996	Todmorden	London	Todmorden	London	Todmorden	London	Todmorden	London
+246	1910	1985	Sterling	Big Sur	Sterling, IL	Big Sur, CA	Sterling	Big Sur	Sterling, IL	Big Sur, CA
+248	1906	1998	Sarajevo	Zurich	Sarajevo	Zurich	Sarajevo	Zurich	Sarajevo	Zurich
+249	1919	2011	Cleveland	Cambridge	Cleveland, OH	Cambridge, MA	Cleveland	Cambridge	Cleveland, OH	Cambridge, MA
+250	1917	2003	Moscow	Brussels	Moscow	Brussels	Moscow	Brussels	Moscow	Brussels
+251	1920	1992	Mitcham	Bodmin	Mitcham	Bodmin	Mitcham	Bodmin	Mitcham	Bodmin
+252	1912	2004	London	Lafayette	London	Lafayette, IN	London	Lafayette	London	Lafayette, IN
+253	1897	1987	Berlin	Heidelberg	Berlin	Heidelberg	Berlin	Heidelberg	Berlin	Heidelberg
+257	1918	1998	Nara	Kyoto	Nara	Kyoto	Nara	Kyoto	Nara	Kyoto
+260	1915	2005	Neudorf	Stanford	Neudorf	Stanford, CA	Neudorf	Stanford	Neudorf	Stanford, CA
+261	1921	2006	Fort Worth	Cresskill	Fort Worth, TX	Cresskill, NJ	Fort Worth	Cresskill	Fort Worth, TX	Cresskill, NJ
+262	1917	2011	New York	Buffalo	New York, NY	Buffalo, NY	New York	Buffalo	New York, NY	Buffalo, NY
+263	1918	2013	New York	Annandale	New York, NY	Annandale, VA	New York	Annandale	New York, NY	Annandale, VA
+267	1919	2001	Chester	Palm Desert	Chester, VT	Palm Desert, CA	Chester	Palm Desert	Chester, VT	Palm Desert, CA
+269	1904	1989	Pusan	Salem	Pusan	Salem, NJ	Pusan	Salem	Pusan	Salem, NJ
+273	1939	2022	Montreal	Rockleigh	Montreal	Rockleigh, NJ	Montreal	Rockleigh	Montreal	Rockleigh, NJ
+278	1944	2019	Lenoir	Newport Beach	Lenoir, NC	Newport Beach, CA	Lenoir	Newport Beach	Lenoir, NC	Newport Beach, CA
+279	1932	2000	Blackpool	Vancouver	Blackpool	Vancouver	Blackpool	Vancouver	Blackpool	Vancouver
+280	1927	2017	Budapest	Los Angeles	Budapest	Los Angeles, CA	Budapest	Los Angeles	Budapest	Los Angeles, CA
+281	1933	2021	Amsterdam	Mainz	Amsterdam	Mainz	Amsterdam	Mainz	Amsterdam	Mainz
+283	1927	2012	Delaware	Corona del Mar	Delaware, OH	Corona del Mar, CA	Delaware	Corona del Mar	Delaware, OH	Corona del Mar, CA
+284	1933	2022	Alice	Houston	Alice, TX	Houston, TX	Alice	Houston	Alice, TX	Houston, TX
+285	1939	2016	Wisbech	Lewes	Wisbech, Cambridgeshire 	Lewes, East Sussex	Wisbech	Lewes	Wisbech, Cambridgeshire 	Lewes, East Sussex
+286	1943	2005	Akron	Houston	Akron, OH	Houston, TX	Akron	Houston	Akron, OH	Houston, TX
+287	1918	2018	Provo	Los Angeles	Provo, UT	Los Angeles, CA	Provo	Los Angeles	Provo, UT	Los Angeles, CA
+289	1918	2018	Lemvig	Aarhus	Lemvig	Aarhus	Lemvig	Aarhus	Lemvig	Aarhus
+290	1923	2016	Vienna	Santa Barbara	Vienna	Santa Barbara, CA	Vienna	Santa Barbara	Vienna	Santa Barbara, CA
+291	1925	2004	Burnham-on-Sea	Chicago	Burnham-on-Sea	Chicago, IL	Burnham-on-Sea	Chicago	Burnham-on-Sea	Chicago, IL
+292	1946	2016	Damanhur	Pasadena	Damanhur	Pasadena, CA	Damanhur	Pasadena	Damanhur	Pasadena, CA
+293	1854	1917	Hansdorf	Marburg	Hansdorf	Marburg	Lawice	Marburg	Lawice	Marburg
+294	1857	1932	Almora	Putney Heath	Almora	Putney Heath	Almora	Putney Heath	Almora	Putney Heath
+295	1860	1904	Thorshavn	Copenhagen	Thorshavn	Copenhagen	Thorshavn	Copenhagen	Thorshavn	Copenhagen
+296	1849	1936	Ryazan	Leningrad	Ryazan	Leningrad	Ryazan	Leningrad	Ryazan	Leningrad
+297	1843	1910	Clausthal	Baden-Baden	Clausthal	Baden-Baden	Clausthal-Zellerfeld	Baden-Baden	Clausthal-Zellerfeld	Baden-Baden
+298	1843	1926	Corteno	Pavia	Corteno	Pavia	Corteno	Pavia	Corteno	Pavia
+299	1852	1934	Petilla de Aragón	Madrid	Petilla de Aragón	Madrid	Petilla de Aragón	Madrid	Petilla de Aragón	Madrid
+301	1845	1916	Kharkov	Paris	Kharkov	Paris	Kharkiv	Paris	Kharkiv	Paris
+302	1854	1915	Strehlen	Bad Homburg vor der Höhe	Strehlen	Bad Homburg vor der Höhe	Strzelin	Bad Homburg vor der Höhe	Strzelin	Bad Homburg vor der Höhe
+304	1853	1927	Rostock	Heidelberg	Rostock	Heidelberg	Rostock	Heidelberg	Rostock	Heidelberg
+305	1862	1930	Landskrona	Stockholm	Landskrona	Stockholm	Landskrona	Stockholm	Landskrona	Stockholm
+306	1873	1944	Sainte-Foy-lès-Lyon	Paris	Sainte-Foy-lès-Lyon	Paris	Sainte-Foy-lès-Lyon	Paris	Sainte-Foy-lès-Lyon	Paris
+308	1876	1936	Vienna	Uppsala	Vienna	Uppsala	Vienna	Uppsala	Vienna	Uppsala
+309	1870	1961	Soignies	Brussels	Soignies	Brussels	Soignies	Brussels	Soignies	Brussels
+310	1874	1949	Grenå	Copenhagen	Grenå	Copenhagen	Grenå	Copenhagen	Grenå	Copenhagen
+311	1886	1977	Bristol	Cambridge	Bristol	Cambridge	Bristol	Cambridge	Bristol	Cambridge
+312	1884	1951	Hanover	Philadelphia	Hanover	Philadelphia, PA	Hanover	Philadelphia	Hanover	Philadelphia, PA
+313	1891	1941	Alliston	Newfoundland	Alliston	Newfoundland	Alliston	Newfoundland	Alliston	Newfoundland
+314	1876	1935	Cluny	Aberdeen	Cluny	Aberdeen	Cluny	Aberdeen	Cluny	Aberdeen
+315	1860	1927	Semarang	Leiden	Semarang	Leiden	Semarang	Leiden	Semarang	Leiden
+316	1867	1928	Silkeborg	Copenhagen	Silkeborg	Copenhagen	Silkeborg	Copenhagen	Silkeborg	Copenhagen
+317	1857	1940	Wels	Vienna	Wels	Vienna	Wels	Vienna	Wels	Vienna
+318	1866	1936	Rouen	Tunis	Rouen	Tunis	Rouen	Tunis	Rouen	Tunis
+319	1858	1930	Nijkerk	Utrecht	Nijkerk	Utrecht	Nijkerk	Utrecht	Nijkerk	Utrecht
+320	1861	1947	Eastbourne	Cambridge	Eastbourne	Cambridge	Eastbourne	Cambridge	Eastbourne	Cambridge
+321	1868	1943	Vienna	New York	Vienna	New York, NY	Vienna	New York	Vienna	New York, NY
+322	1883	1970	Freiburg im Breisgau	West Berlin	Freiburg im Breisgau	West Berlin	Freiburg im Breisgau	West Berlin	Freiburg im Breisgau	West Berlin
+323	1857	1952	London	Eastbourne	London	Eastbourne	London	Eastbourne	London	Eastbourne
+324	1889	1977	London	Cambridge	London	Cambridge	London	Cambridge	London	Cambridge
+325	1866	1945	Lexington	Pasadena	Lexington, KY	Pasadena, CA	Lexington	Pasadena	Lexington, KY	Pasadena, CA
+326	1878	1976	Ashland	Rochester	Ashland, NH	Rochester, NY	Ashland	Rochester	Ashland, NH	Rochester, NY
+327	1885	1950	Boston	Brookline	Boston, MA	Brookline, MA	Boston	Brookline	Boston, MA	Brookline, MA
+328	1892	1987	Stoughton	Brookline	Stoughton, WI	Brookline, MA	Stoughton	Brookline	Stoughton, WI	Brookline, MA
+329	1869	1941	Stuttgart	Freiburg im Breisgau	Stuttgart	Freiburg im Breisgau	Stuttgart	Freiburg im Breisgau	Stuttgart	Freiburg im Breisgau
+330	1875	1968	London	Cambridge	London	Cambridge	London	Cambridge	London	Cambridge
+331	1873	1961	Frankfurt-on-the-Main	New York	Frankfurt-on-the-Main	New York, NY	Frankfurt-on-the-Main	New York	Frankfurt-on-the-Main	New York, NY
+332	1893	1986	Budapest	Woods Hole	Budapest	Woods Hole, MA	Budapest	Woods Hole	Budapest	Woods Hole, MA
+333	1892	1968	Ghent	Knokke	Ghent	Knokke	Ghent	Knokke	Ghent	Knokke
+334	1895	1964	Lagow	Burgberg	Lagow	Burgberg	Lagow	Burgberg	Lagow	Burgberg
+336	1893	1986	Hume	St. Louis	Hume, IL	St. Louis, MO	Hume	St. Louis	Hume, IL	St. Louis, MO
+337	1874	1965	San Francisco	St. Louis	San Francisco, CA	St. Louis, MO	San Francisco	St. Louis	San Francisco, CA	St. Louis, MO
+338	1888	1963	Platteville	New York	Platteville, WI	New York, NY	Platteville	New York	Platteville, WI	New York, NY
+339	1881	1955	Lochfield	London	Lochfield	London	Lochfield	London	Lochfield	London
+340	1906	1979	Berlin	Mulrany	Berlin	Mulrany	Berlin	Mulrany	Berlin	Mulrany
+341	1898	1968	Adelaide	Oxford	Adelaide	Oxford	Adelaide	Oxford	Adelaide	Oxford
+342	1890	1967	New York	Indianapolis	New York, NY	Indianapolis, IN	New York	Indianapolis	New York, NY	Indianapolis, IN
+343	1896	1984	Prague	Cambridge	Prague	Cambridge, MA	Prague	Cambridge	Prague	Cambridge, MA
+344	1896	1957	Prague	St. Louis	Prague	St. Louis, MO	Prague	St. Louis	Prague	St. Louis, MO
+346	1899	1965	Olten	Basel	Olten	Basel	Olten	Basel	Olten	Basel
+347	1881	1973	Frauenfeld	Ascona	Frauenfeld	Ascona	Frauenfeld	Ascona	Frauenfeld	Ascona
+348	1874	1955	Avanca	Lisbon	Avanca	Lisbon	Avanca	Lisbon	Avanca	Lisbon
+349	1886	1972	South Norwalk	Princeton	South Norwalk, CT	Princeton, NJ	South Norwalk	Princeton	South Norwalk, CT	Princeton, NJ
+350	1897	1996	Wloclawek	Basel	Wloclawek	Basel	Wloclawek	Basel	Wloclawek	Basel
+351	1896	1965	Pittsburgh	Ocho Rios	Pittsburgh, PA	Ocho Rios	Pittsburgh	Ocho Rios	Pittsburgh, PA	Ocho Rios
+352	1899	1972	Pretoria	New Haven	Pretoria	New Haven, CT	Pretoria	New Haven	Pretoria	New Haven, CT
+353	1888	1973	Priluka	Hyannis	Priluka	Hyannis, MA	Nova Pryluka	Hyannis	Nova Pryluka	Hyannis, MA
+354	1900	1981	Hildesheim	Oxford	Hildesheim	Oxford	Hildesheim	Oxford	Hildesheim	Oxford
+355	1899	1986	Koenigsberg	Poughkeepsie	Koenigsberg	Poughkeepsie, NY	Kaliningrad	Poughkeepsie	Kaliningrad	Poughkeepsie, NY
+356	1897	1985	West Hartford	Waterford	West Hartford, CT	Waterford, CT	West Hartford	Waterford	West Hartford, CT	Waterford, CT
+357	1915	2008	Ann Arbor	Needham	Ann Arbor, MI	Needham, MA	Ann Arbor	Needham	Ann Arbor, MI	Needham, MA
+358	1916	2003	Auburn	Cleveland	Auburn, AL	Cleveland, OH	Auburn	Cleveland	Auburn, AL	Cleveland, OH
+359	1903	1982	Linköping	Stockholm	Linköping	Stockholm	Linköping	Stockholm	Linköping	Stockholm
+360	1895	1988	Paris	Great Barrington	Paris	Great Barrington, MA	Paris	Great Barrington	Paris	Great Barrington, MA
+361	1904	1979	Berlin	Schopfheim	Berlin	Schopfheim	Berlin	Schopfheim	Berlin	Schopfheim
+362	1895	1973	Orange	Lakeville	Orange, NJ	Lakeville, CT	Orange	Lakeville	Orange, NJ	Lakeville, CT
+363	1907	1992	Neuchâtel	Rome	Neuchâtel	Rome	Neuchâtel	Rome	Neuchâtel	Rome
+364	1903	1989	Wahoo	Pomona	Wahoo, NE	Pomona, CA	Wahoo	Pomona	Wahoo, NE	Pomona, CA
+365	1909	1975	Boulder	New York	Boulder, CO	New York, NY	Boulder	New York	Boulder, CO	New York, NY
+366	1925	2008	Montclair	New York	Montclair, NJ	New York, NY	Montclair	New York	Montclair, NJ	New York, NY
+367	1905	1993	Luarca	Madrid	Luarca	Madrid	Luarca	Madrid	Luarca	Madrid
+368	1918	2007	Brooklyn	Stanford	Brooklyn, NY	Stanford, CA	Brooklyn	Stanford	Brooklyn, NY	Stanford, CA
+369	1899	1985	Traralgon	Melbourne	Traralgon	Melbourne	Traralgon	Melbourne	Traralgon	Melbourne
+370	1915	1987	Rio de Janeiro	London	Rio de Janeiro	London	Rio de Janeiro	London	Rio de Janeiro	London
+371	1899	1972	Budapest	Honolulu	Budapest	Honolulu, HI	Budapest	Honolulu	Budapest	Honolulu, HI
+372	1916	2004	Northampton	San Diego	Northampton	San Diego, CA	Northampton	San Diego	Northampton	San Diego, CA
+374	1916	2004	Pongaroa	London	Pongaroa	London	Pongaroa	London	Pongaroa	London
+375	1903	1997	Melbourne	Contra	Melbourne	Contra	Melbourne	Contra	Melbourne	Contra
+376	1914	1998	Banbury	Cambridge	Banbury	Cambridge	Banbury	Cambridge	Banbury	Cambridge
+377	1917	2012	Hampstead	Grantchester	Hampstead	Grantchester	Hampstead	Grantchester	Hampstead	Grantchester
+378	1912	2000	Neisse	Burlington	Neisse	Burlington, MA	Nysa	Burlington	Nysa	Burlington, MA
+380	1920	2013	Nancy	Paris	Nancy	Paris	Nancy	Paris	Nancy	Paris
+381	1902	1994	Ainay-le-Château	Paris	Ainay-le-Château	Paris	Ainay-le-Château	Paris	Ainay-le-Château	Paris
+382	1910	1976	Paris	Cannes	Paris	Cannes	Paris	Cannes	Paris	Cannes
+383	1879	1970	Baltimore	New York	Baltimore, MD	New York, NY	Baltimore	New York	Baltimore, MD	New York, NY
+384	1901	1997	Halifax	Chicago	Halifax, Nova Scotia	Chicago, IL	Halifax	Chicago	Halifax, Nova Scotia	Chicago, IL
+385	1900	1991	Helsinki	Stockholm	Helsinki	Stockholm	Helsinki	Stockholm	Helsinki	Stockholm
+386	1903	1983	Bloomsburg	Fallston	Bloomsburg, PA	Fallston, MD	Bloomsburg	Fallston	Bloomsburg, PA	Fallston, MD
+387	1906	1997	New York	Cambridge	New York, NY	Cambridge, MA	New York	Cambridge	New York, NY	Cambridge, MA
+388	1922	1993	Urbana	Los Gatos	Urbana, IL	Los Gatos, CA	Urbana	Los Gatos	Urbana, IL	Los Gatos, CA
+389	1922	2011	Raipur	Concord	Raipur	Concord, MA	Raipur	Concord	Raipur	Concord, MA
+391	1906	1981	Berlin	Pasadena	Berlin	Pasadena, CA	Berlin	Pasadena	Berlin	Pasadena, CA
+392	1908	1997	Owosso	Syosset	Owosso, MI	Syosset, NY	Owosso	Syosset	Owosso, MI	Syosset, NY
+393	1912	1991	Turin	Lexington	Turin	Lexington, MA	Turin	Lexington	Turin	Lexington, MA
+394	1911	2003	Leipzig	London	Leipzig	London	Leipzig	London	Leipzig	London
+396	1912	2004	New York	Rockville	New York, NY	Rockville, MD	New York	Rockville	New York, NY	Rockville, MD
+397	1915	1974	Burlingame	Miami	Burlingame, KS	Miami, FL	Burlingame	Miami	Burlingame, KS	Miami, FL
+398	1929	2014	New York	La Jolla	New York, NY	La Jolla, CA	New York	La Jolla	New York, NY	La Jolla, CA
+399	1917	1985	Newton-le-Willows	Winchester	Newton-le-Willows	Winchester	Newton-le-Willows	Winchester	Newton-le-Willows	Winchester
+400	1886	1982	Vienna	Munich	Vienna	Munich	Vienna	Munich	Vienna	Munich
+402	1907	1988	the Hague	Oxford	the Hague	Oxford	the Hague	Oxford	the Hague	Oxford
+403	1898	1983	Longlier	Brussels	Longlier	Brussels	Longlier	Brussels	Longlier	Brussels
+404	1917	2013	Thames Ditton	Nethen	Thames Ditton	Nethen	Thames Ditton	Nethen	Thames Ditton	Nethen
+405	1912	2008	Iasi	Del Mar	Iasi	Del Mar, CA	Iasi	Del Mar	Iasi	Del Mar, CA
+407	1914	2012	Catanzaro	La Jolla	Catanzaro	La Jolla, CA	Catanzaro	La Jolla	Catanzaro	La Jolla, CA
+408	1934	1994	Philadelphia	Madison	Philadelphia, PA	Madison, WI	Philadelphia	Madison	Philadelphia, PA	Madison, WI
+409	1925	2011	New York	Moffett Field	New York, NY	Moffett Field, CA	New York	Moffett Field	New York, NY	Moffett Field, CA
+410	1923	2008	Yonkers	Tromsø	Yonkers, NY	Tromsø	Yonkers	Tromsø	Yonkers, NY	Tromsø
+415	1928	1999	Wilmington	Baltimore	Wilmington, DE	Baltimore, MD	Wilmington	Baltimore	Wilmington, DE	Baltimore, MD
+417	1924	1998	Johannesburg	Winchester	Johannesburg	Winchester, MA	Johannesburg	Winchester	Johannesburg	Winchester, MA
+418	1919	2004	Newark	Kingston upon Thames	Newark	Kingston upon Thames	Newark	Kingston upon Thames	Newark	Kingston upon Thames
+419	1920	2011	Caracas	Boston	Caracas	Boston, MA	Caracas	Boston	Caracas	Boston, MA
+420	1916	2009	Toulouse	Palma	Toulouse	Palma, Majorca	Toulouse	Palma	Toulouse	Palma, Majorca
+421	1903	1996	Bradford	Bar Harbor	Bradford, MA	Bar Harbor, ME	Bradford	Bar Harbor	Bradford, MA	Bar Harbor, ME
+422	1913	1994	Hartford	Pasadena	Hartford, CT	Pasadena, CA	Hartford	Pasadena	Hartford, CT	Pasadena, CA
+423	1926	2013	Windsor	Lincoln	Windsor, ON	Lincoln, MA	Windsor	Lincoln	Windsor, ON	Lincoln, MA
+427	1927	2004	Tardebigg	Farnborough	Tardebigg	Farnborough	Tardebigg	Farnborough	Tardebigg	Farnborough
+428	1902	1992	Hartford	Huntington	Hartford, CT	Huntington, NY	Hartford	Huntington	Hartford, CT	Huntington, NY
+429	1911	1994	London	Castillon-du-Gard	London	Castillon-du-Gard	London	Castillon-du-Gard	London	Castillon-du-Gard
+430	1946	1995	Munich	Freiburg im Breisgau	Munich	Freiburg im Breisgau	Munich	Freiburg im Breisgau	Munich	Freiburg im Breisgau
+431	1927	2002	Bahia Blanca	Cambridge	Bahia Blanca	Cambridge	Bahia Blanca	Cambridge	Bahia Blanca	Cambridge
+434	1922	2020	Brooklyn	Nashville	Brooklyn, NY	Nashville, TN	Brooklyn	Nashville	Brooklyn, NY	Nashville, TN
+435	1909	2012	Turin	Rome	Turin	Rome	Turin	Rome	Turin	Rome
+438	1918	1999	New York	Chapel Hill	New York, NY	Chapel Hill, NC	New York	Chapel Hill	New York, NY	Chapel Hill, NC
+439	1905	1998	Hoquiam	Chapel Hill	Hoquiam, WA	Chapel Hill, NC	Hoquiam	Chapel Hill	Hoquiam, WA	Chapel Hill, NC
+442	1919	2012	Milford	Boston	Milford, MA	Boston, MA	Milford	Boston	Milford, MA	Boston, MA
+443	1920	2012	Mart	Seattle	Mart, TX	Seattle, WA	Mart	Seattle	Mart, TX	Seattle, WA
+446	1920	2021	Shanghai	Seattle	Shanghai	Seattle, WA	Shanghai	Seattle	Shanghai	Seattle, WA
+447	1918	2009	Lansing	Seattle	Lansing, IA	Seattle, WA	Lansing	Seattle	Lansing, IA	Seattle, WA
+450	1941	2015	New Haven	Dallas	New Haven, CT	Dallas, TX	New Haven	Dallas	New Haven, CT	Dallas, TX
+451	1925	1998	Baltimore	Chapel Hill	Baltimore, MD	Chapel Hill, NC	Baltimore	Chapel Hill	Baltimore, MD	Chapel Hill, NC
+452	1918	2004	Wilkes-Barre	Pasadena	Wilkes-Barre, PA	Pasadena, CA	Wilkes-Barre	Pasadena	Wilkes-Barre, PA	Pasadena, CA
+458	1916	2009	Charleston	Seattle	Charleston, SC	Seattle, WA	Charleston	Seattle	Charleston, SC	Seattle, WA
+461	1936	2018	Waltersdorf	New York	Waltersdorf	New York, NY	Niegoslawice	New York	Niegoslawice	New York, NY
+462	1828	1910	Geneva	Heiden	Geneva	Heiden	Geneva	Heiden	Geneva	Heiden
+464	1833	1906	Geneva	Bern	Geneva	Bern	Geneva	Bern	Geneva	Bern
+465	1843	1914	Tramelan	Bern	Tramelan	Bern	Tramelan	Bern	Tramelan	Bern
+466	1828	1908	Fareham	London	Fareham	London	Fareham	London	Fareham	London
+468	1843	1914	Prague	Vienna	Prague	Vienna	Prague	Vienna	Prague	Vienna
+470	1858	1919	New York	Oyster Bay	New York, NY	Oyster Bay, NY	New York	Oyster Bay	New York, NY	Oyster Bay, NY
+472	1843	1918	Autun	Barbizon	Autun	Barbizon	Autun	Barbizon	Autun	Barbizon
+473	1844	1916	Gothenburg	Stockholm	Gothenburg	Stockholm	Gothenburg	Stockholm	Gothenburg	Stockholm
+474	1837	1922	Næstved	Copenhagen	Næstved	Copenhagen	Næstved	Copenhagen	Næstved	Copenhagen
+475	1829	1912	Ostend	Lucerne	Ostend	Lucerne	Ostend	Lucerne	Ostend	Lucerne
+476	1852	1924	La Flèche	Paris	La Flèche	Paris	La Flèche	Paris	La Flèche	Paris
+478	1838	1913	Amsterdam	the Hague	Amsterdam	the Hague	Amsterdam	the Hague	Amsterdam	the Hague
+480	1845	1937	Clinton	New York	Clinton, NY	New York, NY	Clinton	New York	Clinton, NY	New York, NY
+483	1856	1924	Staunton	Washington	Staunton, VA	Washington, D.C.	Staunton	Washington	Staunton, VA	Washington, D.C.
+484	1851	1925	Paris	Épernay	Paris	Épernay	Paris	Épernay	Paris	Épernay
+486	1869	1938	Stavanger	Oslo	Stavanger	Oslo	Stavanger	Oslo	Stavanger	Oslo
+487	1861	1930	Kristiania	Oslo	Kristiania	Oslo	Oslo	Oslo	Oslo	Oslo
+488	1863	1937	Birmingham	London	Birmingham	London	Birmingham	London	Birmingham	London
+489	1865	1951	Marietta	Evanston	Marietta, OH	Evanston, IL	Marietta	Evanston	Marietta, OH	Evanston, IL
+490	1862	1932	Nantes	Paris	Nantes	Paris	Nantes	Paris	Nantes	Paris
+492	1841	1932	Paris	Thieuloy-Saint-Antoine	Paris	Thieuloy-Saint-Antoine	Paris	Thieuloy-Saint-Antoine	Paris	Thieuloy-Saint-Antoine
+493	1858	1941	Bremen	Geneva	Bremen	Geneva	Bremen	Geneva	Bremen	Geneva
+494	1856	1937	Potsdam	St. Paul	Potsdam, NY	St. Paul, MN	Potsdam	St. Paul	Potsdam, NY	St. Paul, MN
+495	1866	1931	Trönö	Uppsala	Trönö	Uppsala	Trönö	Uppsala	Trönö	Uppsala
+496	1860	1935	Cedarville	Chicago	Cedarville, IL	Chicago, IL	Cedarville	Chicago	Cedarville, IL	Chicago, IL
+497	1862	1947	Elizabeth	New York	Elizabeth, NJ	New York, NY	Elizabeth	New York	Elizabeth, NJ	New York, NY
+498	1872	1967	Holbeach	Croydon	Holbeach	Croydon	Holbeach	Croydon	Holbeach	Croydon
+499	1863	1935	Glasgow	London	Glasgow	London	Glasgow	London	Glasgow	London
+500	1889	1938	Hamburg	Berlin	Hamburg	Berlin	Hamburg	Berlin	Hamburg	Berlin
+502	1864	1958	London	Tunbridge Wells	London	Tunbridge Wells	London	Tunbridge Wells	London	Tunbridge Wells
+505	1871	1955	Olympus	Bethesda	Olympus, TN	Bethesda, MD	Olympus	Bethesda	Olympus, TN	Bethesda, MD
+506	1867	1961	Jamaica Plain	Cambridge	Jamaica Plain, MA	Cambridge, MA	Boston	Cambridge	Boston, MA	Cambridge, MA
+510	1880	1971	Kilmaurs	Edzell	Kilmaurs	Edzell	Kilmaurs	Edzell	Kilmaurs	Edzell
+511	1904	1971	Detroit	New York	Detroit, MI	New York, NY	Detroit	New York	Detroit, MI	New York, NY
+513	1875	1965	Kaysersberg	Lambaréné	Kaysersberg	Lambaréné	Kaysersberg	Lambaréné	Kaysersberg	Lambaréné
+514	1880	1959	Uniontown	Washington	Uniontown, PA	Washington, D.C.	Uniontown	Washington	Uniontown, PA	Washington, D.C.
+516	1897	1972	Toronto	Ottawa	Toronto	Ottawa	Toronto	Ottawa	Toronto	Ottawa
+517	1910	1969	Dinant	Leuven	Dinant	Leuven	Dinant	Leuven	Dinant	Leuven
+519	1898	1967	Bulawayo	Stanger	Bulawayo	Stanger	Bulawayo	Stanger	Bulawayo	Stanger
+520	1905	1961	Jönköping	Ndola	Jönköping	Ndola	Jönköping	Ndola	Jönköping	Ndola
+526	1887	1976	Bayonne	Paris	Bayonne	Paris	Bayonne	Paris	Bayonne	Paris
+528	1914	2009	Cresco	Dallas	Cresco, IA	Dallas, TX	Cresco	Dallas	Cresco, IA	Dallas, TX
+529	1913	1992	Lübeck	Unkel	Lübeck	Unkel	Lübeck	Unkel	Lübeck	Unkel
+531	1911	1990	Nam Ha province	Hanoi	Nam Ha province	Hanoi	Nam Ha province	Hanoi	Nam Ha province	Hanoi
+532	1904	1988	Paris	Dublin	Paris	Dublin	Paris	Dublin	Paris	Dublin
+533	1901	1975	Tabuse	Tokyo	Tabuse	Tokyo	Tabuse	Tokyo	Tabuse	Tokyo
+538	1918	1981	Mit Abu al-Kawm	Cairo	Mit Abu al-Kawm	Cairo	Mit Abu al-Kawm	Cairo	Mit Abu al-Kawm	Cairo
+539	1913	1992	Brest Litovsk	Tel Aviv	Brest Litovsk	Tel Aviv	Brest Litovsk	Tel Aviv	Brest Litovsk	Tel Aviv
+540	1910	1997	Uskup	Calcutta	Uskup	Calcutta	Skopje	Calcutta	Skopje	Calcutta
+543	1902	1986	Uppsala	Stockholm	Uppsala	Stockholm	Uppsala	Stockholm	Uppsala	Stockholm
+544	1911	1991	Zamora	Mexico City	Zamora	Mexico City	Zamora	Mexico City	Zamora	Mexico City
+548	1928	2016	Sighet	New York	Sighet	New York, NY	Sighet	New York	Sighet	New York, NY
+552	1931	2022	Privolnoye	Moscow	Privolnoye	Moscow	Privolnoye	Moscow	Privolnoye	Moscow
+555	1918	2013	Mvezo	Johannesburg	Mvezo	Johannesburg	Mvezo	Johannesburg	Mvezo	Johannesburg
+556	1936	2021	Johannesburg	Cape Town	Johannesburg	Cape Town	Johannesburg	Cape Town	Johannesburg	Cape Town
+557	1929	2004	Cairo	Paris	Cairo	Paris	Cairo	Paris	Cairo	Paris
+558	1923	2016	Vishneva	Tel Aviv	Vishneva	Tel Aviv	Vishneva	Tel Aviv	Vishneva	Tel Aviv
+559	1922	1995	Jerusalem	Tel Aviv	Jerusalem	Tel Aviv	Jerusalem	Tel Aviv	Jerusalem	Tel Aviv
+560	1908	2005	Warsaw	London	Warsaw	London	Warsaw	London	Warsaw	London
+569	1839	1907	Paris	Châtenay	Paris	Châtenay	Paris	Châtenay	Paris	Châtenay
+571	1817	1903	Garding	Charlottenburg	Garding	Charlottenburg	Garding	Charlottenburg	Garding	Charlottenburg
+572	1832	1910	Kvikne	Paris	Kvikne	Paris	Kvikne	Paris	Kvikne	Paris
+575	1846	1916	Wola Okrzejska	Vevey	Wola Okrzejska	Vevey	Wola Okrzejska	Vevey	Wola Okrzejska	Vevey
+576	1835	1907	Val di Castello	Bologna	Val di Castello	Bologna	Val di Castello	Bologna	Val di Castello	Bologna
+578	1846	1926	Aurich	Jena	Aurich	Jena	Aurich	Jena	Aurich	Jena
+580	1830	1914	Berlin	Munich	Berlin	Munich	Berlin	Munich	Berlin	Munich
+581	1862	1949	Ghent	Nice	Ghent	Nice	Ghent	Nice	Ghent	Nice
+582	1862	1946	Bad Salzbrunn	Agnetendorf	Bad Salzbrunn	Agnetendorf	Bad Salzbrunn	Jagniatków	Bad Salzbrunn	Jagniatków
+584	1866	1944	Clamecy	Vézelay	Clamecy	Vézelay	Clamecy	Vézelay	Clamecy	Vézelay
+585	1859	1940	Olshammar	Övralid	Olshammar	Övralid	Olshammar	Övralid	Olshammar	Övralid
+586	1857	1919	Roholte	Klotzsche	Roholte	Klotzsche	Roholte	Klotzsche	Roholte	Klotzsche
+587	1857	1943	Fredericia	Ordrup	Fredericia	Ordrup	Fredericia	Ordrup	Fredericia	Ordrup
+588	1845	1924	Liestal	Lucerne	Liestal	Lucerne	Liestal	Lucerne	Liestal	Lucerne
+589	1859	1952	Lom	Grimstad	Lom	Grimstad	Lom	Grimstad	Lom	Grimstad
+590	1844	1924	Paris	Saint-Cyr-sur-Loire	Paris	Saint-Cyr-sur-Loire	Paris	Saint-Cyr-sur-Loire	Paris	Saint-Cyr-sur-Loire
+593	1865	1939	Dublin	Roquebrune-Cap-Martin	Dublin	Roquebrune-Cap-Martin	Dublin	Roquebrune-Cap-Martin	Dublin	Roquebrune-Cap-Martin
+594	1867	1925	Kobiele Wielkie	Warsaw	Kobiele Wielkie	Warsaw	Kobiele Wielkie	Warsaw	Kobiele Wielkie	Warsaw
+596	1856	1950	Dublin	Ayot St. Lawrence	Dublin	Ayot St. Lawrence	Dublin	Ayot St. Lawrence	Dublin	Ayot St. Lawrence
+597	1871	1936	Nuoro	Rome	Nuoro, Sardinia	Rome	Nuoro	Rome	Nuoro, Sardinia	Rome
+601	1882	1949	Kalundborg	Lillehammer	Kalundborg	Lillehammer	Kalundborg	Lillehammer	Kalundborg	Lillehammer
+602	1875	1955	Lübeck	Zurich	Lübeck	Zurich	Lübeck	Zurich	Lübeck	Zurich
+603	1885	1951	Sauk Centre	Rome	Sauk Centre, MN	Rome	Sauk Centre	Rome	Sauk Centre, MN	Rome
+604	1864	1931	Karlbo	Stockholm	Karlbo	Stockholm	Karlbo	Stockholm	Karlbo	Stockholm
+605	1867	1933	Kingston Hill	London	Kingston Hill	London	Kingston Hill	London	Kingston Hill	London
+606	1870	1953	Voronezh	Paris	Voronezh	Paris	Voronezh	Paris	Voronezh	Paris
+607	1867	1936	Agrigento	Rome	Agrigento, Sicily	Rome	Agrigento	Rome	Agrigento, Sicily	Rome
+608	1888	1953	New York	Boston	New York, NY	Boston, MA	New York	Boston	New York, NY	Boston, MA
+609	1881	1958	Neuilly-sur-Seine	Bellême	Neuilly-sur-Seine	Bellême	Neuilly-sur-Seine	Bellême	Neuilly-sur-Seine	Bellême
+610	1892	1973	Hillsboro	Danby	Hillsboro, WV	Danby, VT	Hillsboro	Danby	Hillsboro, WV	Danby, VT
+613	1888	1964	Hämeenkyrö	Helsinki	Hämeenkyrö	Helsinki	Hämeenkyrö	Helsinki	Hämeenkyrö	Helsinki
+614	1873	1950	Farsø	Copenhagen	Farsø	Copenhagen	Farsø	Copenhagen	Farsø	Copenhagen
+615	1889	1957	Vicuña	Hempstead	Vicuña	Hempstead, NY	Vicuña	Hempstead	Vicuña	Hempstead, NY
+617	1877	1962	Calw	Montagnola	Calw	Montagnola	Calw	Montagnola	Calw	Montagnola
+619	1888	1965	St. Louis	London	St. Louis, MO	London	St. Louis	London	St. Louis, MO	London
+621	1872	1970	Trelleck	Penrhyndeudraeth	Trelleck	Penrhyndeudraeth	Trelleck	Penrhyndeudraeth	Trelleck	Penrhyndeudraeth
+622	1891	1974	Växjö	Stockholm	Växjö	Stockholm	Växjö	Stockholm	Växjö	Stockholm
+623	1885	1970	Bordeaux	Paris	Bordeaux	Paris	Bordeaux	Paris	Bordeaux	Paris
+624	1874	1965	Woodstock	London	Woodstock	London	Woodstock	London	Woodstock	London
+627	1881	1958	Moguer	San Juan	Moguer	San Juan	Moguer	San Juan	Moguer	San Juan
+628	1913	1960	Mondovi	Sens	Mondovi	Sens	Mondovi	Sens	Mondovi	Sens
+629	1890	1960	Moscow	Peredelkino	Moscow	Peredelkino	Moscow	Peredelkino	Moscow	Peredelkino
+630	1901	1968	Modica	Naples	Modica	Naples	Modica	Naples	Modica	Naples
+631	1887	1975	Pointe-à-Pitre	Presqu'île-de-Giens	Pointe-à-Pitre	Presqu'île-de-Giens	Pointe-à-Pitre	Presqu'île-de-Giens	Pointe-à-Pitre	Presqu'île-de-Giens
+633	1892	1975	Dolac	Belgrade	Dolac	Belgrade	Dolac	Belgrade	Dolac	Belgrade
+635	1900	1971	Smyrna	Athens	Smyrna	Athens	Izmir	Athens	Izmir	Athens
+639	1888	1970	Buczacz	Rehovot	Buczacz	Rehovot	Buchach	Rehovot	Buchach	Rehovot
+640	1891	1970	Berlin	Stockholm	Berlin	Stockholm	Berlin	Stockholm	Berlin	Stockholm
+641	1899	1974	Guatemala City	Madrid	Guatemala City	Madrid	Guatemala City	Madrid	Guatemala City	Madrid
+642	1899	1972	Osaka	Zushi	Osaka	Zushi	Osaka	Zushi	Osaka	Zushi
+643	1906	1989	Dublin	Paris	Dublin	Paris	Dublin	Paris	Dublin	Paris
+644	1918	2008	Kislovodsk	Troitse-Lykovo	Kislovodsk	Troitse-Lykovo	Kislovodsk	Troitse-Lykovo	Kislovodsk	Troitse-Lykovo
+647	1917	1985	Cologne	Kreuzau	Cologne	Kreuzau	Cologne	Kreuzau	Cologne	Kreuzau
+648	1912	1990	London	Sydney	London	Sydney	London	Sydney	London	Sydney
+649	1900	1976	Svartbjörnsbyn	Stockholm	Svartbjörnsbyn	Stockholm	Svartbjörnsbyn	Stockholm	Svartbjörnsbyn	Stockholm
+650	1904	1978	Jämshög	Stockholm	Jämshög	Stockholm	Jämshög	Stockholm	Jämshög	Stockholm
+651	1896	1981	Genoa	Milan	Genoa	Milan	Genoa	Milan	Genoa	Milan
+653	1898	1984	Sevilla	Madrid	Sevilla	Madrid	Sevilla	Madrid	Sevilla	Madrid
+654	1904	1991	Leoncin	Surfside	Leoncin	Surfside, FL	Leoncin	Surfside	Leoncin	Surfside, FL
+655	1911	1996	Iráklion	Athens	Iráklion	Athens	Iráklion	Athens	Iráklion	Athens
+657	1911	2004	Śeteniai	Kraków	Śeteniai	Kraków	Śeteniai	Kraków	Śeteniai	Kraków
+658	1905	1994	Ruse	Zurich	Ruse	Zurich	Ruse	Zurich	Ruse	Zurich
+659	1927	2014	Aracataca	Mexico City	Aracataca	Mexico City	Aracataca	Mexico City	Aracataca	Mexico City
+660	1911	1993	Newquay	Perranarworthal	Newquay	Perranarworthal	Newquay	Perranarworthal	Newquay	Perranarworthal
+662	1913	2005	Tananarive	Paris	Tananarive	Paris	Antananarivo	Paris	Antananarivo	Paris
+664	1940	1996	Leningrad	New York	Leningrad	New York, NY	St. Petersburg	New York	St. Petersburg	New York, NY
+666	1916	2002	Iria Flavia	Madrid	Iria Flavia	Madrid	Iria Flavia	Madrid	Iria Flavia	Madrid
+668	1923	2014	Springs	Johannesburg	Springs	Johannesburg	Springs	Johannesburg	Springs	Johannesburg
+669	1930	2017	Castries	Gros-Islet	Castries	Gros-Islet	Castries	Gros-Islet	Castries	Gros-Islet
+672	1939	2013	Casteldàwson	Dublin	Casteldàwson	Dublin	Casteldàwson	Dublin	Casteldàwson	Dublin
+673	1923	2012	Bnin	Kraków	Bnin	Kraków	Kórnik	Kraków	Kórnik	Kraków
+674	1926	2016	Leggiuno-Sangiano	Milan	Leggiuno-Sangiano	Milan	Leggiuno-Sangiano	Milan	Leggiuno-Sangiano	Milan
+675	1922	2010	Azinhaga	Lanzarote	Azinhaga	Lanzarote	Azinhaga	Lanzarote	Azinhaga	Lanzarote
+676	1927	2015	Danzig	Lübeck	Danzig	Lübeck	Gdansk	Lübeck	Gdansk	Lübeck
+679	1915	2009	Gary	Belmont	Gary, IN	Belmont, MA	Gary	Belmont	Gary, IN	Belmont, MA
+680	1901	1985	Pinsk	Cambridge	Pinsk	Cambridge, MA	Pinsk	Cambridge	Pinsk	Cambridge, MA
+681	1904	1989	Warwick	Blockley	Warwick	Blockley	Warwick	Blockley	Warwick	Blockley
+682	1921	2017	New York	Palo Alto	New York, NY	Palo Alto, CA	New York	Palo Alto	New York, NY	Palo Alto, CA
+683	1906	1999	St. Petersburg	New York	St. Petersburg	New York, NY	St. Petersburg	New York	St. Petersburg	New York, NY
+684	1898	1987	Skattungbyn	Stockholm	Skattungbyn	Stockholm	Skattungbyn	Stockholm	Skattungbyn	Stockholm
+685	1899	1992	Vienna	Freiburg	Vienna	Freiburg	Vienna	Freiburg	Vienna	Freiburg
+686	1912	1986	St. Petersburg	Moscow	St. Petersburg	Moscow	St. Petersburg	Moscow	St. Petersburg	Moscow
+687	1910	1985	's Graveland	New Haven	's Graveland	New Haven, CT	's Graveland	New Haven	's Graveland	New Haven, CT
+688	1912	2006	Brooklyn	San Francisco	Brooklyn, NY	San Francisco, CA	Brooklyn	San Francisco	Brooklyn, NY	San Francisco, CA
+689	1899	1979	Klippan	Vålådalen	Klippan	Vålådalen	Klippan	Vålådalen	Klippan	Vålådalen
+690	1907	1995	Swanage	Cambridge	Swanage	Cambridge	Swanage	Cambridge	Swanage	Cambridge
+691	1916	2001	Milwaukee	Pittsburgh	Milwaukee, WI	Pittsburgh, PA	Milwaukee	Pittsburgh	Milwaukee, WI	Pittsburgh, PA
+692	1902	1998	Arlington	Evanston	Arlington, SD	Evanston, IL	Arlington	Evanston	Arlington, SD	Evanston, IL
+693	1915	1991	Castries	Bridgetown	Castries	Bridgetown	Castries	Bridgetown	Castries	Bridgetown
+694	1920	2013	Omaha	Gladwyne	Omaha, NE	Gladwyne, PA	Omaha	Gladwyne	Omaha, NE	Gladwyne, PA
+695	1918	2002	Champaign	New Haven	Champaign, IL	New Haven, CT	Champaign	New Haven	Champaign, IL	New Haven, CT
+696	1911	1991	Renton	Chicago	Renton, WA	Chicago, IL	Renton	Chicago	Renton, WA	Chicago, IL
+697	1921	2004	Calais	Paris	Calais	Paris	Calais	Paris	Calais	Paris
+698	1913	1991	London	Cambridge	London	Cambridge	London	Cambridge	London	Cambridge
+699	1918	2003	Rome	Cambridge	Rome	Cambridge, MA	Rome	Cambridge	Rome	Cambridge, MA
+700	1919	2013	Murfreesboro	Blacksburg	Murfreesboro, TN	Blacksburg, VA	Murfreesboro	Blacksburg	Murfreesboro, TN	Blacksburg, VA
+703	1911	1999	Skedsmo	Oslo	Skedsmo	Oslo	Skedsmo	Oslo	Skedsmo	Oslo
+705	1923	2000	Boston	Chicago	Boston, MA	Chicago, IL	Boston	Chicago	Boston, MA	Chicago, IL
+707	1910	2013	Willesden	Chicago	Willesden	Chicago, IL	Willesden	Chicago	Willesden	Chicago, IL
+708	1930	2014	Pottsville	Chicago	Pottsville, PA	Chicago, IL	Pottsville	Chicago	Pottsville, PA	Chicago, IL
+709	1927	2013	New York	Oak Lawn	New York, NY	Oak Lawn, IL	New York	Oak Lawn	New York, NY	Oak Lawn, IL
+710	1920	2015	Cambridge	Benzonia	Cambridge, MA	Benzonia, MI	Cambridge	Benzonia	Cambridge, MA	Benzonia, MI
+711	1920	2000	Budapest	Berkeley	Budapest	Berkeley, CA	Budapest	Berkeley	Budapest	Berkeley, CA
+712	1928	2015	Bluefield	New Jersey	Bluefield, WV	New Jersey, NJ	Bluefield	New Jersey	Bluefield, WV	New Jersey, NJ
+713	1930	2016	Breslau	Poznan	Breslau	Poznan	Wroclaw	Poznan	Wroclaw	Poznan
+715	1936	2018	Minnigaff	Cambridge	Minnigaff	Cambridge	Minnigaff	Cambridge	Minnigaff	Cambridge
+716	1914	1996	Victoria	Harrison	Victoria, BC	Harrison, NY	Victoria	Harrison	Victoria, BC	Harrison, NY
+720	1932	2021	Kingston	Siena	Kingston, ON	Siena	Kingston	Siena	Kingston, ON	Siena
+721	1908	1990	Leningrad	Moscow	Leningrad	Moscow	St. Petersburg	Moscow	St. Petersburg	Moscow
+722	1923	2018	Uppsala	Gothenburg	Uppsala	Gothenburg	Uppsala	Gothenburg	Uppsala	Gothenburg
+726	1930	2019	Vitebsk	St. Petersburg	Vitebsk, Belorussia	St. Petersburg	Vitebsk	St. Petersburg	Vitebsk, Belorussia	St. Petersburg
+728	1923	2005	Jefferson City	Dallas	Jefferson City, MO	Dallas, TX	Jefferson City	Dallas	Jefferson City, MO	Dallas, TX
+730	1927	2007	Masterton	Drexel Hill	Masterton	Drexel Hill, PA	Masterton	Drexel Hill	Masterton	Drexel Hill, PA
+741	1917	2012	Taunton	Chesterfield	Taunton, MA	Chesterfield, MO	Taunton	Chesterfield	Taunton, MA	Chesterfield, MO
+747	1932	2018	Chaguanas	London	Chaguanas	London	Chaguanas	London	Chaguanas	London
+752	1942	2018	Fulmer	Stapleford	Fulmer	Stapleford, Cambridgeshire	Fulmer	Stapleford	Fulmer	Stapleford, Cambridgeshire
+753	1914	2006	Washington	Blue Point	Washington, D.C.	Blue Point, NY	Washington	Blue Point	Washington, D.C.	Blue Point, NY
+754	1926	2020	Toyohashi	Tokyo	Toyohashi	Tokyo	Toyohashi	Tokyo	Toyohashi	Tokyo
+755	1931	2018	Genoa	La Jolla	Genoa	La Jolla, CA	Genoa	La Jolla	Genoa	La Jolla, CA
+756	1917	2010	New York	Richmond	New York, NY	Richmond, VA	New York	Richmond	New York, NY	Richmond, VA
+764	1929	2007	Sidney	Urbana	Sidney, OH	Urbana, IL	Sidney	Urbana	Sidney, OH	Urbana, IL
+772	1934	2009	Swansea	San Diego	Swansea	San Diego, CA	Swansea	San Diego	Swansea	San Diego, CA
+781	1926	2015	Brooklyn	Deerfield	Brooklyn, NY	Deerfield, MA	Brooklyn	Deerfield	Brooklyn, NY	Deerfield, MA
+783	1940	2011	Nyeri	Nairobi	Nyeri	Nairobi	Nyeri	Nairobi	Nyeri	Nairobi
+787	1940	2022	Glens Falls	Paradise Valley	Glens Falls, NY	Paradise Valley, AZ	Glens Falls	Paradise Valley	Glens Falls, NY	Paradise Valley, AZ
+791	1925	2018	New York	Newton	New York, NY	Newton, MA	New York	Newton	New York, NY	Newton, MA
+794	1930	2015	Menin	Tours	Menin	Tours	Menin	Tours	Menin	Tours
+795	1942	2021	Possum Trot	Duarte	Possum Trot, KY	Duarte, CA	Possum Trot	Duarte	Possum Trot, KY	Duarte, CA
+800	1921	2016	Oakland	Bethesda	Oakland, CA	Bethesda, MD	Oakland	Bethesda	Oakland, CA	Bethesda, MD
+813	1925	2017	Halifax	Chapel Hill	Halifax	Chapel Hill, NC	Halifax	Chapel Hill	Halifax	Chapel Hill, NC
+815	1939	2018	Plzen	Jülich	Plzen	Jülich	Plzen	Jülich	Plzen	Jülich
+820	1917	2008	Moscow	Minneapolis	Moscow	Minneapolis, MN	Moscow	Minneapolis	Moscow	Minneapolis, MN
+825	1932	2022	Chabris	Paris	Chabris	Paris	Chabris	Paris	Chabris	Paris
+826	1921	2015	Tokyo	Osaka	Tokyo	Osaka	Tokyo	Osaka	Tokyo	Osaka
+828	1940	2021	Nagoya	Kyoto	Nagoya	Kyoto	Nagoya	Kyoto	Nagoya	Kyoto
+829	1928	2018	Kyoto	Nagasaki	Kyoto	Nagasaki	Kyoto	Nagasaki	Kyoto	Nagasaki
+831	1952	2016	New York	Eugene	New York, NY	Eugene, OR	New York	Eugene	New York, NY	Eugene, OR
+838	1933	2018	Shanghai	Hong Kong	Shanghai	Hong Kong	Shanghai	Hong Kong	Shanghai	Hong Kong
+839	1924	2011	Amherst	Truro	Amherst, NS	Truro, NS	Amherst	Truro	Amherst, NS	Truro, NS
+842	1940	2018	Milwaukee	Branford	Milwaukee, WI	Branford, CT	Milwaukee	Branford	Milwaukee, WI	Branford, CT
+846	1933	2012	Los Angeles	Bloomington	Los Angeles, CA	Bloomington, IN	Los Angeles	Bloomington	Los Angeles, CA	Bloomington, IN
+848	1925	2013	Batley	Cambridge	Batley	Cambridge	Batley	Cambridge	Batley	Cambridge
+851	1931	2015	Springfield	Manila	Springfield, MA	Manila	Springfield	Manila	Springfield, MA	Manila
+852	1935	2021	Changchun	Indianapolis	Changchun	Indianapolis, IN	Changchun	Indianapolis	Changchun	Indianapolis, IN
+855	1955	2017	Changchun	Shenyang	Changchun	Shenyang	Changchun	Shenyang	Changchun	Shenyang
+857	1939	2014	Enterprise	Wilmette	Enterprise, OR	Wilmette, IL	Enterprise	Wilmette	Enterprise, OR	Wilmette, IL
+863	1943	2011	Montreal	New York	Montreal	New York, NY	Montreal	New York	Montreal	New York, NY
+883	1923	2016	Cambridge	Tucson	Cambridge, MA	Tucson, AZ	Cambridge	Tucson	Cambridge, MA	Tucson, AZ
+906	1929	2021	Chiran	Nagoya	Chiran	Nagoya	Chiran	Nagoya	Chiran	Nagoya
+928	1934	2019	Bearsden	Cambridge	Bearsden	Cambridge	Bearsden	Cambridge	Bearsden	Cambridge
+960	1922	2020	New York	Rumson	New York, NY	Rumson, NJ	New York	Rumson	New York, NY	Rumson, NJ
