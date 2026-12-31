@@ -1,0 +1,41 @@
+split kept omitted missing empty adjacent heading caption ellipsis shift
+train 22875 372 14 8 42 171 25 104 8
+dev 3327 14 6 1 2 0 1 4 0
+test 4480 37 1 11 7 0 0 18 0
+source union 31105 kept 30682 removed 423
+adjacent drift ylt GEN 8 15 16 1 omitted
+adjacent drift ylt GEN 18 11 12 -1 omitted
+adjacent drift ylt GEN 18 12 13 -1 omitted
+adjacent drift bsb ROM 13 6 7 1 kept
+pair equal shared8 disjoint
+asv bbe 341 4092 6
+asv bsb 107 3362 7
+asv dby 1657 15919 0
+asv web 653 13967 0
+asv ylt 178 6206 0
+bbe bsb 109 3080 9
+bbe dby 197 3542 6
+bbe web 162 5353 3
+bbe ylt 77 1452 7
+bsb dby 64 3292 6
+bsb web 320 6897 0
+bsb ylt 36 1340 8
+dby web 213 9956 3
+dby ylt 176 6332 1
+web ylt 49 3431 1
+split source subsample addresses texts asv bbe bsb dby web ylt
+dev train any 354 916 138 201 175 129 138 135
+dev train full 22 38 5 3 19 5 2 4
+dev train 16+ 31 77 14 10 26 9 12 6
+test train any 766 2028 351 386 261 344 334 352
+test train full 12 36 7 5 10 4 5 5
+test train 16+ 28 57 11 7 6 13 8 12
+test dev any 101 264 42 56 26 52 37 51
+test dev full 3 8 1 1 2 1 1 2
+test dev 16+ 1 2 0 0 1 0 1 0
+dev pg19 any 3222 11337 3118 1089 1112 2605 2114 1299
+dev pg19 full 1981 2757 1879 95 77 393 231 82
+dev pg19 16+ 2028 3482 1938 91 73 782 482 116
+test pg19 any 4323 15011 4210 1347 1407 3512 2934 1601
+test pg19 full 2545 3337 2450 47 78 415 255 92
+test pg19 16+ 2720 4430 2612 60 73 986 577 122

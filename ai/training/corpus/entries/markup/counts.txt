@@ -1,0 +1,13 @@
+markers ('ant', 13396) ('antonyms', 1919) ('near-syn', 179) ('nearsyn', 4092) ('par', 35) ('parasyn', 17) ('parasynonyms', 38) ('syn', 97813) ('synonyms', 11002)
+reported_to_source pairs syn ant near syn_and_ant at_one_definition absent
+syn 165140 105388 52 4237 50 6 55575
+ant 15599 51 14048 1 50 6 1549
+near 0 0 0 0 0 0 0
+both 85 51 52 1 50 6 31
+one 23 7 6 0 6 6 16
+source_to_reported pairs syn ant near syn_and_ant at_one_definition absent
+syn 105471 105388 51 0 51 7 83
+ant 14066 52 14048 0 52 6 18
+near 4255 4237 1 0 1 0 18
+both 50 50 50 0 50 6 0
+one 6 6 6 0 6 6 0

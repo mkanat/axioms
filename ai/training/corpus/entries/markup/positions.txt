@@ -1,0 +1,7 @@
+Verified 128491 source fields on 54411 pages
+kind fields pairs also_in_other_band reported reported_excluding_overlap
+antonyms early 13708 0 13690 13690
+near early 4063 0 4060 4060
+near late 15 0 0 0
+synonyms early 95161 0 95099 95099
+synonyms late 12 0 0 0

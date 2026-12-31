@@ -1,0 +1,2 @@
+All labeled examples 98053
+Identical head and text 76982 same highlight 76570

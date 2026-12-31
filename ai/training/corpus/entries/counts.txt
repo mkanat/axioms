@@ -1,0 +1,30 @@
+entries	heads	thesaurus	other	no_pos	original_titles
+1499161	1396111	216	0	0	73
+senses	glossed	no_glosses	raw_glosses
+1795048	1793713	1335	487004
+forms	distinct_forms	conjugation	declension	alternative
+993231	857653	12016	106	149225
+example_type	examples	marked	no_text	cited
+unspecified	45317	0	0	17211
+example	98053	96416	42	6
+quotation	628747	622258	1426	628397
+kind	links	local_sense	local_entry	marked	from_thesaurus	same	missing	alternative
+abbreviations	81	0	81	0	0	0	0	0
+alt_of	176917	176916	1	0	0	32	1	0
+antonyms	54528	18153	13479	22896	22896	24	1	2
+compound_of	2	2	0	0	0	0	0	0
+coordinate_terms	70152	40786	26065	3301	3301	86	4	0
+derived	731976	0	731976	0	0	15	0	0
+form_of	539581	539578	3	0	0	32	0	0
+holonyms	2317	253	692	1372	1372	1	0	0
+hypernyms	32662	16839	8137	7686	7686	45	0	0
+hyponyms	63841	1572	35032	27237	27237	6	0	0
+instances	2951	0	0	2951	2951	0	0	0
+meronyms	10600	769	6048	3783	3783	0	0	0
+related	319381	4848	303660	10873	10873	36	10	3598
+synonyms	729955	174675	100290	454990	454990	11838	2	50
+troponyms	69	27	33	9	9	0	0	0
+alt_of_sense	alternative	misspelling	abbreviation	obsolete
+176916	96300	6862	48509	11783
+directed_pairs	synonyms	antonyms	both_labels	same_entry	same_sense
+180654	165140	15599	85	82	23

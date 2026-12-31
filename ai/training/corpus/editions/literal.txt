@@ -1,0 +1,6 @@
+split source addresses texts asv bbe bsb dby web ylt
+dev train 8 16 4 1 6 3 1 1
+test train 11 28 6 5 8 3 4 2
+test dev 2 5 1 1 1 0 1 1
+dev pg19 1513 1966 1442 61 40 251 123 49
+test pg19 2125 2548 2050 24 39 247 130 58
