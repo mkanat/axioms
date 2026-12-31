@@ -1,5 +1,6 @@
 # Learning English from Mass, Meaning and Mobility
 
+[All-to-all relationships and recursive matrices](allpairs/README.md) ·
 [Full guide and experiment index](guide.md) ·
 [English corpora](corpus/README.md) · [The paper](../symbols.md) ·
 [Open questions](#open-questions) ·
@@ -12,6 +13,31 @@ move participants while preserving a statement and sometimes write a new ending
 that carries the right name. **Several quite different Meanings can occupy
 exactly the same positions.** This becomes the central difficulty when the
 writer has to decide for itself what to say next.
+
+## What do the matrices determine?
+
+**A Mass, an occurrence of that Mass and a proposed Meaning are three different
+things to keep track of.** An [all-to-all matrix](allpairs/README.md) can store
+the positions observed for every pair. Give its cells the actual aligned rows
+and each cell can open into another matrix, asking more questions about the same
+occurrences. [Try it on an example](allpairs/explorer/README.md).
+
+- **What remains recoverable?** In Brown, Books and WikiText, the pooled counts
+  of every three positions with their signed offsets determine every training
+  row with its repetitions. In English Tatoeba even four positions leave
+  [3,381 possible collections](allpairs/recover/README.md). Five suffice. With
+  positions measured from a fixed start, four suffice there too.
+- **What happens if we keep going?** Reusing every pair that shares a column as
+  a new origin
+  [connects 99.97% of Brown word and punctuation pairs](allpairs/saturation/README.md)
+  within three passes. Requiring more clues to hold together at one occurrence
+  instead [narrows the evidence](allpairs/condition/README.md).
+- **Does the comparison matter?** Even for the same three words, asking which
+  follows the origin and which shares its neighbors can give opposite answers.
+  Keeping [both comparisons](allpairs/questions/README.md) recovered 1,181 of
+  1,268 decisions. A single answer per triple could get at most 905.
+  [Finding an attribute like `young`](allpairs/analogy/README.md) still leaves
+  us to establish which young animal belongs with which adult.
 
 ## One example of recursion
 
@@ -154,8 +180,9 @@ previously seen letter strings left 637 of 45,217.
 
 ## Open questions
 
-The [study record](checkpoint.md) distinguishes completed comparisons from
-paused studies. These questions are for future work. No new trials are running.
+The [earlier study record](checkpoint.md) distinguishes completed comparisons
+from paused studies. The [matrix experiments](allpairs/README.md) track the
+follow-up on representation, recursion and the choice of comparisons.
 
 | Question                                  | What would count as new evidence?                                                                                                                                                                                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

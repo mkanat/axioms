@@ -1,6 +1,8 @@
 # From letters to documents
 
-[Experiment tracker](README.md) · [English sources](corpus/README.md) ·
+[Experiment tracker](README.md) ·
+[All-to-all matrix studies](allpairs/README.md) ·
+[English sources](corpus/README.md) ·
 [Complete your own prompt](prose/live/README.md) · [Study status](checkpoint.md)
 
 What can we write if we begin with English letters, the order of words and the
@@ -23,6 +25,15 @@ the same positions.
 | Sentence construction                | [Ordering words](ordering/README.md), [writing around requested words](construction/README.md), [carrying facts between rows](parallel/composition.md)       |
 | Open continuation                    | [Next words](completion/README.md), [new endings](completion/exchange.md), [two more sentences](beyond/README.md)                                            |
 | Factual answers with sources         | [A description](definitions/README.md), [a named subject](subjects/README.md), [examples in a prompt](relations/README.md), [two articles](chains/README.md) |
+
+For the mathematical properties of the representations, start with
+[what can go in a cell](allpairs/equivalence/README.md),
+[which English collections can be recovered from joint counts](allpairs/recover/README.md),
+[opening a Collection to arbitrary depth](allpairs/recursive/README.md),
+[testing every origin](allpairs/saturation/README.md) and
+[keeping the question](allpairs/questions/README.md).
+[The complete comparison](allpairs/README.md) links the underlying proofs, data
+and checks.
 
 For the largest reserved comparisons, start with
 [which edits preserve a claim](revisions/meaning/test.md),
