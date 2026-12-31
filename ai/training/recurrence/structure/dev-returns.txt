@@ -1,0 +1,42 @@
+group events pages frames hits suffix hit_pages hit_X hit_frames singleton_hits top_ten_hits
+returns 9624 6771 3656 844 228 792 790 530 416 151
+   36 78 is an ... united states .
+   19 104 is a ... described species in
+   15 38 is a ... the single species
+unseen-complete 7411 5420 3120 409 181 385 381 297 237 62
+   12 12 election in ... as part of
+   12 125 is a ... the village of
+   9 40 is an ... united states .
+new 3739 2999 1853 145 53 137 137 119 98 25
+   4 14 is a ... capital lies at
+   3 9 , 1st ... known as sir
+   3 30 is a ... described species in
+whole 2286 1972 837 444 49 442 442 270 217 121
+   29 45 is an ... united states .
+   17 45 is a ... described species in
+   13 18 is a ... the single species
+new-X 380 330 310 2 4 2 2 2 2 2
+   1 1 peak ( ... ) and named
+   1 1 is a ... sub-district headquarters of
+All complete selected cuts, including repeated attempts
+group comparator both move_only other_only neither
+returns direct 62 2302 211 13088
+returns after 1402 962 274 13025
+returns suffix 80 2284 296 13003
+returns refresh 72 2292 246 13053
+unseen-complete direct 53 1033 143 9470
+unseen-complete after 682 404 183 9430
+unseen-complete suffix 72 1014 203 9410
+unseen-complete refresh 65 1021 185 9428
+new direct 0 289 56 4468
+new after 157 132 64 4460
+new suffix 0 289 69 4455
+new refresh 0 289 69 4455
+whole direct 9 1269 68 3618
+whole after 720 558 91 3595
+whole suffix 8 1270 93 3593
+whole refresh 7 1271 61 3625
+new-X direct 0 5 7 433
+new-X after 5 0 7 433
+new-X suffix 0 5 6 434
+new-X refresh 0 5 5 435

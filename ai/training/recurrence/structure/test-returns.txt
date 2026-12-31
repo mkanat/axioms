@@ -1,0 +1,43 @@
+group events pages frames hits suffix hit_pages hit_X hit_frames singleton_hits top_ten_hits
+returns 9380 6715 3617 847 228 791 781 505 399 152
+   31 74 is an ... united states .
+   21 118 is a ... described species in
+   19 80 is a ... in the ,
+unseen-complete 7283 5425 3088 454 186 432 424 322 264 74
+   15 16 election in ... as part of
+   10 21 church ( ... church for the
+   8 29 high school ... school in the
+new 3660 3018 1861 155 53 149 150 129 116 33
+   7 10 church ( ... church for the
+   5 6 ( ) ... the administration of
+   4 7 ( also ... the villages of
+whole 2156 1892 812 405 43 404 404 220 165 115
+   25 39 is an ... united states .
+   17 46 is a ... described species in
+   16 21 is a ... in the ,
+new-X 404 350 326 4 6 4 4 4 4 4
+   1 1 is a ... stated mission of
+   1 2 is a ... village code of
+   1 1 a barred ... , 1784 .
+All complete selected cuts, including repeated attempts
+group comparator both move_only other_only neither
+returns direct 55 2286 199 12744
+returns after 1296 1045 228 12715
+returns suffix 88 2253 288 12655
+returns refresh 68 2273 219 12724
+unseen-complete direct 47 1144 129 9338
+unseen-complete after 693 498 145 9322
+unseen-complete suffix 82 1109 211 9256
+unseen-complete refresh 65 1126 166 9301
+new direct 0 353 39 4450
+new after 206 147 48 4441
+new suffix 0 353 63 4426
+new refresh 0 353 45 4444
+whole direct 8 1142 70 3406
+whole after 603 547 83 3393
+whole suffix 6 1144 77 3399
+whole refresh 3 1147 53 3423
+new-X direct 0 6 3 467
+new-X after 3 3 3 467
+new-X suffix 0 6 8 462
+new-X refresh 0 6 6 464

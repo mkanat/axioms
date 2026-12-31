@@ -1,0 +1,5 @@
+Prefer Exact_first cuts Prefer_hits Exact_first_hits changed gained lost pages+ pages-
+return literal 7366 174 365 7359 360 169 230 94
+return return 10441 2402 2422 992 91 71 49 38
+suffix literal 209809 22034 24761 133071 4855 2128 2212 1128
+suffix return 6549 56 191 6528 189 54 101 30

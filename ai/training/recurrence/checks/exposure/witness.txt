@@ -1,0 +1,11 @@
+encyclopedia 187563 different rows 353253 matches
+dev 177783
+test 175470
+articles 297582 different rows 522784 matches
+alnum 3924
+alpha 4557
+anywhere 4210
+dev 204000
+part 101271
+test 200864
+whole 3958

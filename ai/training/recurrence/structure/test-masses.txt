@@ -1,0 +1,10 @@
+group exposure cuts pages hits literal after suffix hit_pages hit_X hit_missing_spellings
+exact-first combination 653 381 20 0 15 0 8 8 0
+exact-first seen 13962 5514 2221 212 1635 262 777 766 0
+exact-first spelling 225 83 50 3 38 5 20 20 20
+new combination 415 312 3 3 3 6 2 2 0
+new seen 4366 2674 347 36 248 55 146 147 0
+new spelling 61 38 3 0 3 2 2 2 2
+selected combination 1074 649 15 6 15 17 6 6 0
+selected seen 13994 6004 2276 245 1478 353 789 779 0
+selected spelling 216 102 50 3 31 6 19 19 19
