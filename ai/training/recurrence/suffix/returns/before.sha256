@@ -1,0 +1,5 @@
+bd842518a45b22920de4d107f3a76dbf5f9db476ff40d1243999c5d766d855a2  ai/training/recurrence/suffix/returns/plan.md
+31121b1cf55eb5e9a3e9d97cb4992d7f17928898a3569fb39609702de309ffcd  ai/training/recurrence/suffix/returns/write.cpp
+7ef0848c2ea34c5e8896aa3500f8cb367d749b18bec948c68cc1eaa248596cc9  ai/training/recurrence/suffix/returns/write.py
+32c4eba6fa324d738053fc362a6fbf09de0f9b43117bb83a1761871e04344cea  ai/training/recurrence/suffix/returns/score.py
+985bc9e6c924b1a290d9eddfa7d8980dcefbc16fa1917d393e2e69e067afa462  ai/training/recurrence/suffix/returns/audit.py
