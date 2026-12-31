@@ -1,0 +1,7 @@
+cohort	period	pages	changed_pages	n	changed	case_only
+leads	early	4673	407	4673	407	0
+leads	buffer	635	127	635	127	0
+leads	late	57405	29753	57405	29753	322
+pairs	early	3305	570	7178	754	0
+pairs	buffer	546	164	1509	247	1
+pairs	late	53511	34634	310893	96438	2394

@@ -1,0 +1,3 @@
+effect	n	trials	changed	restored	flipped	nearest_changed	nearest_flipped	nearest_later	ordinal_or_triple	either_direction	either_simple
+gain	79	2641	10	10	10	44	44	36	75	79	79
+loss	17	271	1	1	1	16	16	4	3	0	3

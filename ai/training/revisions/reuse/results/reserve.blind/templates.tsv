@@ -1,0 +1,15 @@
+task	screen	pages	win	tie	lose
+row	all	4564	1208	2654	702
+row	one_exchange	2601	573	1525	503
+row	one_frame	3720	951	2116	653
+row	one_each	2548	561	1488	499
+row	unique_exchange	2232	485	1303	444
+row	unique_frame	3495	883	1980	632
+row	unique_both	2153	470	1248	435
+choice	all	4082	2234	1143	705
+choice	one_exchange	2194	1215	602	377
+choice	one_frame	3770	2073	1042	655
+choice	one_each	2149	1202	578	369
+choice	unique_exchange	1911	1055	532	324
+choice	unique_frame	3686	2024	1026	636
+choice	unique_both	1845	1028	504	313

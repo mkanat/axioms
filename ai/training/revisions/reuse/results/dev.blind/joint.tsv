@@ -1,0 +1,11 @@
+group	scope	pages	keep	left	right	both	unresolved
+bridge	all	14	9	0	0	2	3
+bridge	partial	5	2	0	0	1	2
+bridge	partial_positions	4	3	0	0	0	1
+different	all	16	11	0	0	1	4
+distance	all	30	20	0	0	3	7
+distance	partial	5	2	0	0	1	2
+distance	partial_positions	4	3	0	0	0	1
+moved	all	223	134	5	10	6	68
+moved	partial	3	0	1	2	0	0
+moved	partial_positions	11	3	2	4	0	2

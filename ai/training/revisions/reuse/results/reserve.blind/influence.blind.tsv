@@ -1,0 +1,13 @@
+screen	method	other	net	up	down	plus	minus	highest	lowest	drop1	drop5	drop10
+all	again	union	1	1	0	1	0	1	0	0	0	0
+all	extend	copy	665	1598	1033	2156	1491	27	-20	638	578	522
+all	extend	repeated	532	1204	714	1282	750	4	-3	528	516	502
+all	repeated	copy	133	395	321	874	741	27	-20	106	46	-10
+all	signed	copy	570	1247	726	1334	764	7	-3	563	550	535
+all	signed	exact_letters	-4	101	129	137	141	25	-4	-29	-41	-50
+all	signed	other_signed	68	201	146	218	150	7	-3	61	52	42
+all	signed	touch	51	686	629	734	683	4	-7	47	35	24
+all	signed	unsigned	13	49	36	49	36	1	-1	12	8	3
+all_first	extend	copy	526	1428	902	1428	902	1	-1	525	521	516
+all_first	repeated	copy	43	258	215	258	215	1	-1	42	38	33
+all_first	signed	copy	506	1208	702	1208	702	1	-1	505	501	496

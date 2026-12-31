@@ -1,0 +1,4 @@
+d321629d384843fc0f2c556dc840feb3bd9825f6bca82fbf250dbe9de6fff472  ai/training/revisions/locations/construct/text/score.py
+fc740780a0c7671c9c14573138f0e4c9c621465dbc63598f830739d1bf2525b8  ai/training/revisions/locations/construct/text/check.py
+b67e2c458e56ca58c1e856a29701934a3b4dec866d0a48de83433151df71c13e  ai/training/revisions/locations/construct/text/test_text.py
+e35a14fbce8e3e3483c930c7ddacf63c41d5a85d334563bc4b24ad1ad5c1f989  ai/training/revisions/locations/construct/text/oracle.py

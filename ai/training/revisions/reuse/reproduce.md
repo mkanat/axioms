@@ -2,18 +2,21 @@
 
 Run from the repository root. The [plan](plan.md),
 [reading questions](rubric.md) and programs are covered by
-[before.sha256](before.sha256). The main checks work without any text files. The
-corpus runs use Python 3.14.11 and the standard library. Python 3.12.13
-reproduced the development pilot's proposed text and evidence byte for byte with
-the unrelated-page comparison disabled.
+[before.sha256](before.sha256). The [joint changes](joint.sha256) and
+[recurrence screens](templates.sha256) have separate manifests. The unit tests
+need no corpus files. The corpus runs use Python 3.14.11 and the standard
+library. Python 3.12.13 reproduced the development pilot's proposed text and
+evidence byte for byte with the unrelated-page comparison disabled. Removing
+that table also left every development score outside the unrelated-page
+comparisons and their exposure groups unchanged.
 
 ```bash
 set -e
 d=ai/training/revisions/reuse
 m=ai.training.revisions.reuse
 w=tmp/symbols/revisions/reuse
-sha256sum -c --quiet "$d"/before.sha256
-python3 -m unittest "$m".test_reuse
+sha256sum -c --quiet "$d"/before.sha256 "$d"/joint.sha256 "$d"/templates.sha256
+python3 -m unittest "$m".test_reuse "$m".test_joint "$m".test_templates
 ```
 
 ## Inputs
@@ -38,6 +41,10 @@ do
   then
     python3 -m "$m".issue "$sample" --paired
   fi
+  if [ "$sample" != test ]
+  then
+    python3 -m "$m".joint "$sample" issue
+  fi
   python3 -m "$m".reveal "$sample"
   python3 -m "$m".depth "$sample" expose
   python3 -m "$m".depth "$sample" issue
@@ -55,6 +62,11 @@ do
   python3 -m "$m".robust "$sample" blind
   python3 -m "$m".robust "$sample" depth
   python3 -m "$m".audit "$sample"
+  python3 -m "$m".templates "$sample"
+  if [ "$sample" != test ]
+  then
+    python3 -m "$m".joint "$sample" score
+  fi
 done
 python3 -m "$m".reading prepare
 python3 -m "$m".reading score
@@ -63,7 +75,8 @@ python3 -m "$m".reading score
 The background table comes solely from the training pages outside the reserve. A
 pilot can run without it. Add `--pilot` to `issue dev`, `reveal dev` and
 `score dev`, substitute `pilot` for `dev` with `depth`, `robust` and `audit`,
-and skip the test reading. That pilot has no unrelated-page votes.
+and skip joint changes, template checks and the test reading. That pilot has no
+unrelated-page votes.
 
 [Issuance](issue.py) preserves the entire old body plus sparse decisions.
 [Reveal](reveal.py) spools the corresponding reference articles separately. For
@@ -75,6 +88,10 @@ reading. `truth.txt` and `visible.txt` may include additional 2026 pages with no
 `depth.txt`. The [independent check](audit.py) reconstructs the
 single-introduction proposals and two-use decisions with explicit positions and
 compares their totals against the scoring tables.
+
+In development we added the [joint](joint.md) and [template](templates.md)
+comparisons after inspecting the errors. Both use the same original output. The
+commands above repeat them for the designated splits.
 
 [Reading](reading.py) regenerates two question files in `$w/test.blind`. The
 [first](votes.a.txt) and [second](votes.b.txt) responses are fixed inputs to
@@ -90,6 +107,14 @@ for file in "$d"/results/*/*
 do
   cmp "$file" "$w/$(basename "$(dirname "$file")")/$(basename "$file")"
 done
+```
+
+Inspect two recurrent changes in the reserve with the following additional
+command. A line gives the distinct edits used within one paragraph, its
+individual outcome and the number of such paragraphs.
+
+```sh
+awk -F '\t' '$2 == "Draft → draft" || $2 == "Entry Draft → entry draft"' "$w"/reserve.blind/spelling.tsv
 ```
 
 The comparisons include the raw integer tables and the ledger digests. Keep full
@@ -109,11 +134,19 @@ directory. Programs can reproduce them there.
 - `influence.*.tsv` compares exact matches on the same pages, taking differences
   before averaging or deleting favorable pages. `all_first` retains the first
   changed **paragraph** per article. `clear` removes references found in
-  previous sources or revealed text. `clear_first` does both.
+  previous sources or revealed text. `clear_first` does both. The
+  single-introduction and paired contrasts omit pages without any proposals
+  because they contribute zero to both sides. Use the denominators in
+  `totals.tsv`, or `depth.tsv` for the six-row study. The separate rule `first`
+  in `rows.tsv` changes the first proposed **site** in each applicable
+  paragraph.
 - `parts.tsv` gives overlapping groups of **individual** paragraph changes.
   `local.tsv` scores the target word interval and its immediate surroundings.
   `competition.tsv` compares three alternatives at one occurrence, retaining
-  indeterminate cases.
+  indeterminate cases. In `parts.tsv`, `fresh_on_page` requires the old
+  paragraph to occur once in the supplied old body and differ from the old
+  introduction. The proposed paragraph must be absent from the whole old body,
+  the introductions and any new paragraphs already revealed.
 - `choices.tsv` gives comparisons with one change and one retention. `first`
   takes at most one per page. `by_relation` allows one per page and exchange.
   `WW` through `LL` cross the difference method (first letter) with the

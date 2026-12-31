@@ -1,0 +1,7 @@
+sample	n	a_D	a_E	a_M	a_P	a_S	assertions_agree	b_D	b_E	b_M	b_P	b_S	both_D	both_E	both_M	both_P	both_S	both_SE	passage_agree
+lead	32	1	6	26	1	30	32	1	6	26	1	30	1	6	26	1	30	6	32
+pair	32	0	12	20	0	32	32	0	12	20	0	32	0	12	20	0	32	12	32
+edge	24	0	4	20	3	21	22	0	6	18	3	21	0	4	18	3	21	4	24
+early	16	0	2	14	0	16	16	0	2	14	0	16	0	2	14	0	16	2	16
+neighbor	12	12	0	12	0	0	12	12	0	12	0	0	12	0	12	0	0	0	12
+same	12	0	12	0	0	12	12	0	12	0	0	12	0	12	0	0	12	12	12
