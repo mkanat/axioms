@@ -1,0 +1,6 @@
+36f16b993e565d99121be9a6551ab3b2be8185cdfa7f2a6c24a680e948017374  ai/training/parallel/articles/history/PLAN.md
+7942de346f8dcb28ef5290f735473d9ef6f39c9e57ebc239b5fe18deb28534d9  ai/training/parallel/articles/history/donor.py
+7a14f1a3afb90e86c3af178f72ba367c29cbddc09f85cbc234c482373f0f2352  ai/training/parallel/articles/history/select.py
+aa402027958eba7f82c7112939f773a6353ff6bc5056f11ad61cebd33a622b25  ai/training/parallel/articles/history/run.py
+07f64b4e2bb87251e8768e27704d29611efe95881ba0a6182429a64f8a6dcda7  ai/training/parallel/articles/history/score.py
+d64cc1f4a026034aeec0e9eeca989fc8715342338b8978619390a4aff7ba2804  ai/training/parallel/articles/history/test_history.py

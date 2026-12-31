@@ -1,0 +1,16 @@
+gate	method	control	screened	matched_novel	activated_novel	net	per_10000_screened
+ordered	agreement	whole12	557343	13998	6023	39	0.699749
+ordered	confirmed	agreement	557343	13998	6023	-2	-0.035885
+ordered	confirmed	length	557343	13998	6023	2	0.035885
+ordered	confirmed	whole12	557343	13998	6023	37	0.663864
+ordered	length	whole12	557343	13998	6023	35	0.62798
+recurs	agreement	whole12	557343	13998	571	39	0.699749
+recurs	confirmed	agreement	557343	13998	571	-2	-0.035885
+recurs	confirmed	length	557343	13998	571	2	0.035885
+recurs	confirmed	whole12	557343	13998	571	37	0.663864
+recurs	length	whole12	557343	13998	571	35	0.62798
+triple	agreement	whole12	557343	13998	13998	39	0.699749
+triple	confirmed	agreement	557343	13998	13998	-2	-0.035885
+triple	confirmed	length	557343	13998	13998	2	0.035885
+triple	confirmed	whole12	557343	13998	13998	37	0.663864
+triple	length	whole12	557343	13998	13998	35	0.62798

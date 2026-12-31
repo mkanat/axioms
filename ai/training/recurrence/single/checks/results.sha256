@@ -1,0 +1,6 @@
+02a3b7de0a457452fd7bc2cbefcd28a4c520b65fde835d91c7403159f29779b4  tmp/symbols/recurrence/single/checks/dev.reverse
+4cd093aacc39ef56bf855501e91a578eefdcb509180ec5479d1dbcf607c10b37  tmp/symbols/recurrence/single/checks/dev.witnesses
+2c5fc959a569cc8fb76f7789ede5d138909b3bf9a85fd789cdf78c64acb309b4  tmp/symbols/recurrence/single/checks/test.reverse
+bd11724ec4b175e4bbbce10b8218b320cae7d6cac6ae4cefe2c49c937d676db5  tmp/symbols/recurrence/single/checks/test.witnesses
+37e06305bc6bbcb4c300413f5e01458df47da2e26b3ae84532c2c5fae85b0fd5  ai/training/recurrence/single/checks/dev.txt
+5ce729bf9292a6abdefb5c8530f7844686217545cff966cffa37c4545ecb54ac  ai/training/recurrence/single/checks/test.txt

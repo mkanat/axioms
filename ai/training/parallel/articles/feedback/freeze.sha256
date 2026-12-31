@@ -1,0 +1,5 @@
+6db712200f23bed9ae99238be8bd6971f94370188aaccf585bd25c386b40b836  ai/training/parallel/articles/feedback/PLAN.md
+03d75c10e72129d9f3cc8e4081113229f1740df1cf3854148bfcd1dc15399c1f  ai/training/parallel/articles/feedback/revisit.py
+58258afddd7974e17f8ef014c90a0abd89dee901c3e5fb11f3408a8ac6d323cf  ai/training/parallel/articles/feedback/score.py
+ef75611ec38b8b011132b4ee7ff76942fc25a0fb102176cda88787624cdf07ab  ai/training/parallel/articles/feedback/test_feedback.py
+6de1bdba69a6329dda3769ed0494c3bc50812c2bd470a8c4cb91c6c9fb36b5f7  ai/training/parallel/articles/freeze.sha256

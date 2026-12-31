@@ -1,0 +1,6 @@
+a0ed65d8683d29dca682bfb296972340fe091981746fd6cc7e8bab04959e07d2  ai/training/parallel/articles/history/synthesis/PLAN.md
+cf7be7a63675432ac63f3afab1da69e96e9d95105cc56b1ff6b0ef82582ddd42  ai/training/parallel/articles/history/synthesis/project.py
+e2e38f9ee8f401277b80a5af79336fe53ab13dd7a5e78c5435083a4522fc83a5  ai/training/parallel/articles/history/synthesis/construct.py
+78884cdd173c3733698c3472f7d4dbf99aa80695f0b35ef6ed02bd55b925bae9  ai/training/parallel/articles/history/synthesis/seen.py
+3cf55c9a380f6e10f0a92c63fcb2b0bd20bcbff5d53d1d1198408a1b64fab9ef  ai/training/parallel/articles/history/synthesis/assess.py
+e2a453c236d1deae1cb19ec22a8f10bcc205799487c038a43b60ca80dbfd526c  ai/training/parallel/articles/history/synthesis/test_project.py
