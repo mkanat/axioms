@@ -16,7 +16,8 @@ sha256sum -c ai/training/prose/literal/changes.sha256
 sha256sum -c ai/training/prose/literal/live.sha256
 sha256sum -c ai/training/prose/literal/widths.sha256
 sha256sum -c ai/training/prose/literal/sample.sha256
-python3 -m unittest ai.training.prose.literal.test_literal ai.training.prose.literal.test_confirm ai.training.prose.literal.test_ties
+sha256sum -c ai/training/prose/literal/check_short.sha256
+python3 -m unittest ai.training.prose.literal.test_literal ai.training.prose.literal.test_confirm ai.training.prose.literal.test_ties ai.training.prose.literal.test_short
 ```
 
 The fixtures include repeated pages, tied complete and first positions, a
@@ -47,6 +48,7 @@ python3 -m ai.training.prose.literal.check_exchange dev --pilot
 python3 -m ai.training.prose.literal.catalog --pilot --minimum 8
 python3 -m ai.training.prose.literal.tie_changes dev --pilot
 python3 -m ai.training.prose.literal.check_changes
+python3 -m ai.training.prose.literal.check_short dev --pilot
 python3 -m ai.training.prose.literal.check_catalog
 python3 -m ai.training.prose.literal.staged dev --pilot --check
 python3 -m ai.training.prose.literal.staged dev --pilot --confirm --check
@@ -94,6 +96,11 @@ python3 -m ai.training.prose.literal.short dev
 python3 -m ai.training.prose.literal.check_exchange dev
 python3 -m ai.training.prose.literal.catalog
 python3 -m ai.training.prose.literal.tie_changes dev
+python3 -m ai.training.prose.literal.check_short dev
+python3 -m ai.training.prose.literal.staged dev --check
+sha256sum -c ai/training/prose/literal/catalog.sha256
+sha256sum -c ai/training/prose/literal/development.sha256
+sha256sum -c ai/training/prose/literal/dev-changes.sha256
 ```
 
 The [original writer](write.cpp) assigns one worker to every request sharing the
@@ -134,6 +141,7 @@ python3 -m ai.training.prose.literal.compare test
 python3 -m ai.training.prose.literal.repeated test
 python3 -m ai.training.prose.literal.check_exchange test
 python3 -m ai.training.prose.literal.tie_changes test
+python3 -m ai.training.prose.literal.check_short test
 ```
 
 ## A fresh scan without the position index
@@ -155,7 +163,32 @@ compare every field in `.one`, `.three` and `.extra`. This sample checks those
 decisions independently. Its sparse conditions would bias a score, so none is
 reported.
 
+The [supplementary verification](check_short.py) takes exactly the same sample.
+It rebuilds the primary ballots, keeping **every** tied leader for the next
+position and for the complete reply. Append each leader to the matched ending.
+Repeat with the first visible position removed, then the next, all the way down
+to the last visible Mass. A [second forward scan](patterns.cpp) counts these
+exact strings in training, including overlaps and any final End. This pass has
+no access to article numbers, postings or the live catalog.
+
+The stored Short and Priority origins must agree with the resulting order. For
+any changed pair the counts at the first difference and at width one must match
+the evidence file. Each exported reply must be present exactly where the
+ordinary answer changed. The pilot has only the Short exports. Its independent
+pass recovered 1,436 tied ballots, 24,870 distinct strings and 488 changed pairs
+on 1,025 sampled cuts. This verification was added after the choices were frozen
+on development. It supplies no alternative replies or scores.
+
 ## Results of the checks
+
+The four-worker development writer and the two-worker staged replay agreed on
+every byte of both ledgers and both witness streams. The original writer took 40
+minutes 40 seconds and the staged replay with comparison took 9 minutes 30
+seconds. The runs shared a busy machine with changing disk load. These times
+indicate resource requirements only. Sampling the staged replay's Linux
+`RssAnon` and `RssShmem` every ten seconds gave a largest combined reading of
+about 5.4 GiB. The read-only training index and other file mappings use
+additional memory.
 
 For development, the second reader verified all 68,976,352 One and Three
 decisions. It compared all 507,121,948 stored One positions and 705,648,992
@@ -164,6 +197,13 @@ distinct ballots with 8,058,494,750 votes. The writer had made 33,123,684 counts
 over 8,058,658,313 votes. The difference of 163,563 in both totals comes from
 reusing single-site votes in the second pass. It also checked the article lookup
 and paragraph boundaries at every position in training.
+
+The shorter comparisons involved 29,722,858 tied records at widths of at least
+two. This counts One and Three separately, even when they have the same ending.
+The separate tie diagnostic checked 18,318,934 changed pairs in four groups. One
+changed 3,440,954 first positions and 4,830,689 complete replies. Three changed
+3,530,015 first positions and 6,517,276 complete replies. The score changes
+agreed with the ordinary comparison on each group.
 
 At the 4,099-step interval there were 8,190 development cuts with at least three
 visible tokens. The raw pass excluded 1,275 with too many sites and 2,058 with

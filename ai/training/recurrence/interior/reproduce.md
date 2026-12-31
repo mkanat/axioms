@@ -1,5 +1,10 @@
 # Replaying the interior comparisons
 
+The archived [plan](plan.md) refers to
+[3. Changing the Origin](../../../symbols.md#3-changing-the-origin). The
+numbered link here corrects the section shortcut while preserving the recorded
+plan and its checksum.
+
 Use a little-endian host, Python 3.14 standard library and a C++20 compiler.
 Before running, prepare the [original 2023 continuation study](../reproduce.md)
 and [alignment comparison](../structure/reproduce.md) including the article

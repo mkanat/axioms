@@ -1,5 +1,10 @@
 # Replay the exchange on the 2023 openings
 
+The archived [plan](plan.md) refers to
+[4. Combining the Matrices](../../../../symbols.md#4-combining-the-matrices).
+The numbered link here corrects the section shortcut while preserving the
+recorded plan and its checksum.
+
 Begin with [the preceding study](../reproduce.md), including the `.one` records
 and `.prefix.votes`. We used Python 3.14, standard library, on a little-endian
 system. The writer reads the same training tables and stores about 10 MiB per

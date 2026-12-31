@@ -69,6 +69,105 @@ reply. With a strict majority short of unanimity for the full reply at Three,
 One gained only 1,599 and lost 2,789 sixes. Each comparison uses the votes for
 its own kind of question. The groups can therefore include different turns.
 
+## Do repeats within one article help?
+
+At least three occurrences can come from fewer than three articles. On 210,601
+clear openings this allowed Sites to retain more written positions than Three.
+The Column reply gained 23,578 and lost 15,495 next positions. The Whole reply
+gained 2,978 and lost 555 sixes on the 191,836 openings with room for six
+tokens. Some gains came from cases where Three was silent.
+
+To separate those gains, keep only cases where Three could also answer. Each row
+below requires Sites to reach a longer ending than Three. The article count
+refers to the longer ending.
+
+| Articles | Question | Clear turns | Sites gained | Sites lost |
+| -------: | -------- | ----------: | -----------: | ---------: |
+|        1 | Next     |      28,339 |        3,626 |      2,142 |
+|        2 | Next     |     167,755 |       17,711 |     13,353 |
+|        1 | Six      |      25,890 |          462 |         99 |
+|        2 | Six      |     152,528 |        2,421 |        456 |
+
+These observations support keeping some repeated uses from one article. Sites
+and Three give each occurrence a vote. This comparison measures how the **choice
+of ending** changes when articles supply several votes. It cannot decide how
+each vote should count at a fixed ending.
+
+## The effect of counting many cuts from the same page
+
+On clear openings, One Column had 84,165 more correct next positions than Three
+Column. Counting the articles on which each did better gives a different result.
+One led on 26,500 articles and Three on 30,693. On just the first changed
+proposal per article, One gained 13,805 and lost 9,629. Evidence can also
+accumulate differently within a page. At six positions, One Whole led on 20,493
+articles and Three Whole on 6,349.
+
+The separate next-position choice made on development beat One Column on 48,024
+clear articles and lost on 7,636. At six, Short Whole beat One Whole on 10,492
+clear articles and lost on 3,521. Here each page contributes its clear
+paragraphs, so a page can still contribute even if some paragraphs were screened
+out.
+
+## What could be seen by the time of the cut?
+
+The clear screen uses the entire paragraph, including its unwritten part. A
+writer can instead check if One has already matched at least 32 consecutive
+positions at this cut or an earlier cut in the same paragraph. On all
+development rows with different One and Three widths, the effect was large.
+
+| Already matched 32 | Question |      Turns | One gained | One lost |
+| ------------------ | -------- | ---------: | ---------: | -------: |
+| Yes                | Next     |    795,019 |    357,778 |   14,467 |
+| No                 | Next     | 10,323,249 |  1,280,891 |  926,527 |
+| Yes                | Six      |    718,017 |    381,335 |    4,846 |
+| No                 | Six      |  9,407,083 |    594,324 |   38,919 |
+
+The long matches need no help from the author’s later words to identify.
+However, the second row in each comparison still includes cuts before a later
+long match and cuts in repeated short paragraphs. This distinction matters when
+interpreting what is recoverable on a fresh opening.
+
+## Which position separated two tied choices?
+
+Take only the clear cuts where Short changed the ordinary choice. The
+[tie diagnostic](changes.md) counts the observations for those two candidates at
+each shorter alignment. Column counts the first Mass and Whole counts the
+complete reply. How many of the earliest matched positions had to be released
+for the new choice to lead the old one?
+
+| One, positions released | Next changed |  Gained |    Lost | Six changed | Gained |  Lost |
+| ----------------------- | -----------: | ------: | ------: | ----------: | -----: | ----: |
+| One                     |    2,459,590 | 362,020 | 116,214 |   1,844,659 | 10,153 | 3,066 |
+| Two                     |      614,803 |  67,198 |  23,821 |   1,128,367 |  5,493 | 1,824 |
+| Three                   |      180,909 |  16,343 |   6,735 |     696,851 |  3,384 | 1,323 |
+| Four or more            |      103,504 |  10,416 |   5,427 |     659,445 |  6,611 | 3,073 |
+
+One release was enough on 73.23% of the 3,358,806 next changes and 42.61% of the
+4,329,322 eligible six changes. In 456,560 next changes and 1,650,348 six
+changes the counts remained equal until only the last visible Mass was required.
+
+What happens when the two counts separate sooner and then **reverse**? In the
+following rows the last Mass alone favored the old choice. The longer ending
+where the counts first differed favored the new one.
+
+| Ballot      | Changed | Gained |   Lost | Articles ahead | Behind |
+| ----------- | ------: | -----: | -----: | -------------: | -----: |
+| One, next   | 492,026 | 60,671 | 38,533 |         19,279 |  9,763 |
+| Three, next | 488,315 | 56,380 | 38,366 |         18,100 | 10,324 |
+| One, six    |  80,613 |  1,602 |  1,202 |          1,034 |    746 |
+| Three, six  | 106,144 |  1,988 |  1,434 |          1,345 |    916 |
+
+Keeping more of the visible ending still helped. Often both answers missed. For
+example, just 2,804 of the 80,613 One comparisons matched either six-token
+choice. Another candidate could have beaten both replies at width one, so this
+comparison says only which of the two observed choices did better.
+
+Stopping also mattered. Across the 4,695,823 clear changes to One Whole, Short
+gained 99,924 and lost 11,099 complete replies. At 366,501 of those cuts the
+author reached End before six real tokens. This smaller group accounted for
+74,283 gains and 1,813 losses. It contributed 81.59% of the net gain through
+End. The six-token measure excludes those cuts.
+
 ## Two decisions in context
 
 These are the first clear development cases in each direction where Short Whole
@@ -131,4 +230,5 @@ python3 -m ai.training.prose.literal.evidence dev 720 5 --profile
 [Widths and votes](results/dev.widths.tsv) ·
 [All 32 controls](results/dev.totals.tsv) ·
 [Paired comparisons](results/dev.paired.tsv) ·
-[Repeat sites](results/dev.repeated.tsv)
+[Repeat sites](results/dev.repeated.tsv) ·
+[Ties at shorter endings](results/dev.changes.tsv)
