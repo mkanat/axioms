@@ -11,6 +11,7 @@ commands go together.
 python3 -m ai.training.corpus.prepare
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.wiki
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.pg19
+python3 -m ai.training.corpus.tatoeba
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.encyclopedia
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.structured
 uv run --no-project --with duckdb==1.4.4 python -m ai.training.corpus.abstracts
@@ -122,7 +123,18 @@ splitting. Their counts exclude titles.
 WikiText and both Wikipedia snapshots can include versions of the same articles.
 Keep their evidence and evaluation separate. Checking a rule on the same
 questions in two snapshots measures sensitivity to coverage, wording, unit
-length and time. It does not double the number of independent questions.
+length and time. The [page comparison](../facts/overlap.py) found 6,147,130
+training IDs in common. These account for 98.37% of the earlier source and
+87.50% of the later one. In 1,321,372 cases the tokenized text including case
+was identical. In 1,020,820 more the earlier row was an exact prefix of the
+later one.
+
+[Tatoeba](tatoeba.md) adds 2,044,152 everyday English utterances and a separate
+source of evidence about similar Meanings. The 1,635,630 training rows have
+14,632,040 tokens. Hold out entire connected groups of sentences based on
+repetitions, direct English links and shared translations. The English positions
+and independent link labels are in different files. This export changes weekly.
+See its separate guide before fetching a new version.
 
 Each source is processed separately. Brown, Books and Wiki keep repetitions
 within a split and remove case-folded exact row duplicates in later splits,
