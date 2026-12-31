@@ -14,6 +14,9 @@ occupies positions. Twelve **real** positions include any punctuation and
 exclude End. Getting the **complete ending** requires every remaining position
 and the actual End, however short or long the remainder.
 
+The [reserved comparison](test.md) checks the length of this agreement, the
+value of a second decision and the effect of excluding long matches.
+
 ## When writing can leave an old passage
 
 The [paper](../../../../symbols.md) describes aligning on Mass, comparing
