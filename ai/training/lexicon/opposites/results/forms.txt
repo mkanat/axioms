@@ -1,0 +1,32 @@
+X and Y 866 5303 6194
+X or Y 720 4190 4602
+the X from the Y 65 145 176
+the X as well as the Y 31 43 58
+, either X or Y 47 110 96
+, whether X or Y 140 355 251
+, both X and Y 70 108 144
+of both X and Y 20 22 57
+a X and an Y 38 55 72
+a X or an Y 26 50 65
+to be X or Y 23 40 69
+are X or Y 41 90 111
+it X or Y 27 48 66
+it is X or Y 21 24 48
+was X or Y 41 99 96
+that , X or Y 24 53 29
+were X or Y 32 58 69
+be X or Y 89 223 256
+is X or Y 69 166 179
+either X or Y 109 275 324
+things X and Y 23 51 39
+between X and Y 124 279 362
+between the X and Y 58 93 137
+between the X and the Y 73 182 179
+may be X or Y 25 40 68
+whether X or Y 164 480 297
+both X and Y 144 280 389
+both the X and Y 22 30 62
+both the X and the Y 28 58 79
+difference between X and Y 41 59 105
+distinction between X and Y 25 42 63
+{'joint': 29, 'punct': 41, 'tight': 35, 'first': 1, 'second': 1, 'prefix': 12, 'suffix': 150, 'dense': 79}

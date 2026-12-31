@@ -1,0 +1,4 @@
+local links 280 1662
+heads comparisons wins ties macro 237 1117 562 348 72.9453
+writing rows 5188
+majority and expansion agree 521594 licensed 26808
