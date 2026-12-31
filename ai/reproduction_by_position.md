@@ -164,6 +164,8 @@ For example, in a single row, the number of occurrences of `dog` at least five
 places from the beginning minus the number at least six places from the
 beginning tells us whether position five holds `dog`. Thus **for a single row,
 relative pair counts suffice to reproduce the entire row**.
+[Chubb and Yellott](https://escholarship.org/uc/item/5zm6n7b6) proved this in
+2000 using a similar subtraction.
 
 ## When a Pattern Determines a Row
 
@@ -225,23 +227,28 @@ below.
 
 ## How Many Positions Always Suffice?
 
-**Theorem.** For any collection of $R\geq 1$ nonempty finite rows, relative
-counts through order
+**Theorem.** For any collection of nonempty finite rows, $D\geq 1$ of them
+distinct, relative counts through order
 
 $$
-k=\lfloor\log_2 R\rfloor+2
+k=\lfloor\log_2 D\rfloor+2
 $$
 
-suffice to reproduce the collection. For each $R$ there are collections that
+suffice to reproduce the collection. For each $D$ there are collections that
 require this many positions, even with just two different Masses.
+
+Extra copies of a row never increase this bound. For absolute positions the
+corresponding bound is one lower and follows from a theorem of
+[Kahle](https://arxiv.org/abs/0809.0786). The halving argument below is also
+[known](#how-many-positions-suffice).
 
 ### Proof of Sufficiency
 
-We can determine $R$ from the counts. Subtract the total number of adjacent
-pairs, counted once from left to right, from the total number of Mass
-occurrences. A row of length $n$ contributes $n-(n-1)=1$. The largest observed
-separation plus one gives the maximum row length, taking the separation to be
-zero if there are no distinct positions in any row.
+We can determine the total number of rows from the counts. Subtract the total
+number of adjacent pairs, counted once from left to right, from the total number
+of Mass occurrences. A row of length $n$ contributes $n-(n-1)=1$. The largest
+observed separation plus one gives the maximum row length, taking the separation
+to be zero if there are no distinct positions in any row.
 
 Imagine extending every row on the right to this length with a symbol for
 absence. We can calculate absolute counts involving absence by subtraction. For
@@ -251,20 +258,23 @@ must be absent, only the earliest absence matters. A requirement for a Mass
 later than that is impossible.
 
 Start with all the rows. Inspect the distribution of Masses, including absence,
-in each absolute position. If a position varies, choose a value there that
-occurs a positive number of times and at most half the time. There must be such
-a value. Restrict our attention to the rows with that value in that position.
+in each absolute position. If a position varies, at least two values occur
+there. One of them must belong to at most half of the distinct rows. Restrict
+our attention to the rows with that value in that position.
 
 Repeat, keeping all previous restrictions. We can inspect a new position by
 counting it jointly with the restricted positions. Each restriction at least
-halves the number of remaining matches. After at most $\lfloor\log_2 R\rfloor$
-restrictions, all the selected rows are identical. We may have reached that
-point sooner if there are repeated rows.
+halves the number of distinct rows remaining. After at most
+$\lfloor\log_2 D\rfloor$ restrictions, all the selected rows are identical.
+
+The counts don't tell us directly which value belongs to the fewest distinct
+rows. We can try every choice of positions and values. One of them must work,
+and we can recognize it because every position then has only one alternative.
 
 One more absolute position lets us read every position of that row in turn. One
 further position suffices to derive these absolute counts from relative counts.
-Subtract the recovered copies and repeat. The number of rows can only decrease,
-so the original bound suffices throughout.
+Subtract the recovered copies and repeat. Each time there is one fewer distinct
+row, so the original bound suffices throughout.
 
 ### Why the Bound Is Sharp
 
@@ -311,8 +321,9 @@ endpoints, with $2^{k-1}$ rows of each sign. Taking the positive rows as one
 collection and the negative rows as the other gives different collections with
 identical counts through order $k$. The example above is the case $k=3$.
 
-Set $k=\lfloor\log_2 R\rfloor+1$ and add the same extra rows to both collections
-until each has $R$ rows. This proves the lower bound.
+Set $k=\lfloor\log_2 D\rfloor+1$. Each collection then has at most $D$ rows, all
+distinct. Add the same new rows to both until each has $D$ distinct rows. This
+proves the lower bound.
 
 The construction also uses the shortest possible maximum row length for
 ambiguity at order $k$. If all rows have length at most $k$, we know the count
@@ -359,7 +370,8 @@ choices. Add one copy of each combination with an odd number.
 Every observation of up to three positions misses at least one of the four
 choices. Switching that choice pairs a removed occurrence with an added
 occurrence giving exactly the same observation. The equality holds even at fixed
-absolute positions. But the count of `a hundred dollars !` changes.
+absolute positions. But the count of `a hundred dollars !` changes. An exchange
+of this kind is known as a [trade](https://arxiv.org/abs/1811.00015).
 
 By combining
 [independent changes of this kind](training/allpairs/trades/README.md) we
@@ -368,9 +380,9 @@ through order three, including the original.
 
 ### Why Four Positions Suffice in PG-19
 
-For 37,304,246 rows the general guarantee is 27 positions. To establish the much
-smaller minimum for these particular rows, we used the original text to find a
-sequence of questions whose answers are forced by the counts.
+For 33,673,938 distinct rows the general guarantee is 27 positions. To establish
+the much smaller minimum for these particular rows, we used the original text to
+find a sequence of questions whose answers are forced by the counts.
 
 | Information used so far                                                     | Paragraphs still unresolved |
 | --------------------------------------------------------------------------- | --------------------------: |
@@ -491,8 +503,8 @@ upper bound.
 
 ### How Many Positions Suffice
 
-For **absolute** positions, our general bound of $\lfloor\log_2 R\rfloor+1$ was
-already known in other forms:
+For **absolute** positions, the bound of $\lfloor\log_2 D\rfloor+1$ follows from
+earlier work:
 
 - [Kahle](https://arxiv.org/abs/0809.0786) (Theorem 5) implies that two
   different collections agreeing on every choice of $h$ absolute positions must
@@ -503,7 +515,8 @@ already known in other forms:
 - [Calders and Goethals](https://doi.org/10.1007/s10618-006-0054-6) (Corollary
   3.3) show that in a database of $R$ records, the count of any combination of
   more than $\log_2 R+1$ items follows from the counts of its smaller parts. We
-  can treat each Mass at each position as an item.
+  can treat each Mass at each position as an item. This gives the bound with the
+  total number of rows in place of $D$.
 
 Our method of proof is also known. Repeatedly keeping the rows with a less
 common value, identifying one, removing it and starting again appears in
@@ -511,10 +524,7 @@ common value, identifying one, removing it and starting again appears in
 (Section 1.4). [Ban and coauthors](https://arxiv.org/abs/1904.05532) (Lemma 4.1)
 use the same halving to distinguish two collections of strings.
 
-Kahle's theorem also lets us strengthen ours. It counts distinct rows, so we can
-replace $R$ by the number of distinct rows in the original collection.
-
-We did not find the bound of $\lfloor\log_2 R\rfloor+2$ for **relative**
+We did not find the bound of $\lfloor\log_2 D\rfloor+2$ for **relative**
 positions, or a proof that the additional position is sometimes necessary.
 [Alon, Caro, Krasikov and Roditty](https://doi.org/10.1016/0095-8956(89)90016-6)
 (Corollary 2.4) prove a similar logarithmic bound for recovering one set up to a
@@ -571,7 +581,7 @@ problem are computationally hard.
 
 We did not find these results in any earlier work:
 
-- The sharp bound of $\lfloor\log_2 R\rfloor+2$ relative positions for
+- The sharp bound of $\lfloor\log_2 D\rfloor+2$ relative positions for
   collections of finite rows of any lengths.
 - The construction showing that this bound is sharp.
 - The minimum number of positions for any large collection of actual text,
