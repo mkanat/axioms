@@ -218,14 +218,19 @@ def reach(text: Text, task: Task, forecast: Predictions) -> Iterator[Values]:
             yield f"step{i}", n, len(rows), len(rows.intersection(layer)), sizes[n]
 
 
-def evaluate(job: tuple[Path, Path, str]) -> dict[str, list[Values]]:
-    """Check the frozen digest, then score a fold."""
-    source, work, panel = job
+def frozen(work: Path, panel: str) -> Predictions:
+    """Check the frozen digest even for follow-up uses of the original lists."""
     hashes = Path(__file__).with_name("forecasts.sha256").read_text().splitlines()
     digest = sha256((work / f"{panel}.tsv").read_bytes()).hexdigest()
     if f"{digest}  {panel}.tsv" not in hashes:
         raise ValueError(f"Forecast differs from the study for {panel}")
-    forecast = load(work, panel)
+    return load(work, panel)
+
+
+def evaluate(job: tuple[Path, Path, str]) -> dict[str, list[Values]]:
+    """Check the frozen digest, then score a fold."""
+    source, work, panel = job
+    forecast = frozen(work, panel)
     train, test = divide(source, panel)
     text = Text(lines(train))
     tables: dict[str, list[Values]] = defaultdict(list)
