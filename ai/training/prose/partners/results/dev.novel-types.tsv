@@ -1,0 +1,7 @@
+rule	offers	distinct_offers	distinct_new_targets	hits	distinct_hits	distinct_clear_hits	distinct_x	distinct_f	hit_pages	max_hits_same_pair
+admitted	34412	33895	9415	547	535	517	525	258	516	3
+admitted_twice	34412	34031	9415	519	507	485	496	267	491	4
+follow	34412	33992	9415	419	409	390	403	243	398	3
+new	34412	33896	9415	703	690	670	679	262	666	3
+pair_common	34412	34009	9415	523	507	486	497	253	492	4
+reciprocal	34412	34035	9415	413	400	382	393	233	390	4

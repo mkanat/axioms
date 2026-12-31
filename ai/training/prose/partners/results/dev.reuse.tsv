@@ -1,0 +1,7 @@
+trial	control	n	net	pages	drop_page_min	drop_page_max	distinct_x	first_x_net	drop_x_min	drop_x_max	distinct_left_x	first_left_x_net
+product	one	78860	2130	26866	2115	2138	57484	1439	2120	2136	75701	1897
+product_repeated	one	45022	1962	20372	1948	1968	35507	1466	1952	1966	43744	1849
+product_repeated	product	45022	-348	20372	-352	-342	35507	-316	-351	-345	43744	-338
+reciprocal	admitted_twice	34412	-106	17342	-109	-103	28265	-86	-109	-103	33556	-99
+reciprocal	pair_common	34412	-110	17342	-111	-107	28265	-88	-111	-107	33556	-104
+repeated	pool	62341	-112	24446	-117	-108	47409	-123	-117	-108	60198	-100
