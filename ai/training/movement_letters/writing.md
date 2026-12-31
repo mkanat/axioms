@@ -177,4 +177,5 @@ conceals the place to look. Even supplying the spaces leaves most of those
 questions wrong. We also need better evidence about the position a mover returns
 to after an unfamiliar beginning.
 
+[Follow-up on shorter forms](shorter/README.md) ·
 [Back to letter divisions](README.md) · [Methods and replay](methods.md)

@@ -127,7 +127,15 @@ to 144 of 228**. In the other direction statements rose from **62 to 108 of
 times. Changing just the leading insertion and supplying the revised prompt
 recovered much of the gain.
 
+The next problem was the spelling itself. Sometimes the mover left only one
+letter behind. [Aligning the shorter forms](shorter/README.md) let the writer
+choose between `has` and `is` in some of those cases. On a deliberately
+difficult set of 227 joined openings, the complete question letters went from 28
+correct with Nested to 203. Only 97 had all the right spaces. Most of the gain
+came from recognizing frequent shorter forms.
+
 - [Writing tests, including new readings where the methods differ](writing.md)
+- [Shorter forms, new writing requests and independent links](shorter/checks.md)
 - [Test design before scoring the test rows](plan.md)
 - [Commands, methods and controls](methods.md)
 
