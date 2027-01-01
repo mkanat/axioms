@@ -1,0 +1,12 @@
+check	a	b	n	pass	fail	uncertain	both_fail	rate	both_pass	docs	sources	omit_doc_min	omit_doc_max	omit_a_min	omit_a_max	both_n	both_p	both_f	both_u
+cell	*	*	1012	809	194	9	188	79.941	805	627	3	79.881	80.178	74.057	89.376	80	66	14	0
+cell	any	the	419	279	137	3	132	66.587	276	419	1	66.507	66.746	-	-	25	15	10	0
+cell	our	the	376	338	36	2	35	89.894	338	376	1	89.867	90.133	-	-	35	32	3	0
+cell	your	the	217	192	21	4	21	88.479	191	217	1	88.426	88.889	-	-	20	19	1	0
+example	*	*	628	621	4	3	4	98.885	617	382	6	98.875	99.043	98.734	99.341	209	203	4	2
+example	cat	dog	65	65	0	0	0	100.0	65	65	1	100.0	100.0	-	-	19	19	0	0
+example	dog	cat	154	153	1	0	1	99.351	153	154	1	99.346	100.0	-	-	51	50	1	0
+example	fence	wall	39	39	0	0	0	100.0	37	39	1	100.0	100.0	-	-	8	8	0	0
+example	jumped	leaped	115	114	1	0	1	99.13	114	115	1	99.123	100.0	-	-	55	54	1	0
+example	leaped	jumped	82	81	0	1	0	98.78	81	82	1	98.765	100.0	-	-	26	25	0	1
+example	wall	fence	173	169	2	2	2	97.688	167	173	1	97.674	98.256	-	-	50	47	2	1

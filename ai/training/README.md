@@ -1,6 +1,7 @@
 # Learning English from Mass, Meaning and Mobility
 
-[Open candidate sets and grammaticality](mobility/open_set/README.md) ·
+[Constructing new sentences by Similarity of Mobility](mobility/transfer/README.md)
+· [Open candidate sets and grammaticality](mobility/open_set/README.md) ·
 [Research goals and evaluation criteria](goals.md) ·
 [All-to-all relationships and recursive matrices](allpairs/README.md) ·
 [Full guide and experiment index](guide.md) ·
@@ -20,6 +21,17 @@ adjacent matching produced grammatical sentences on 64.85% of 4,908 Brown gaps
 and one matrix level on 60.53%. Both sides of each gap were visible.
 
 [Why did the Brown completions break grammar?](allpairs/condition/logical/errors/README.md)
+
+**January 1, 2027.**
+[Can we learn substitutions independently and combine them?](mobility/transfer/README.md)
+From 100 million book tokens, 606 word pairs chose each other by sharing
+complete neighboring positions. Three simultaneous changes were grammatical in
+**527 of 600** new paragraphs where no two replacements had occurred at their
+new signed distances. When all three changes separately passed a grammar review,
+519 of 523 triples passed. The program had no access to those reviews. With a
+smaller Brown map,
+[requiring no two replacements ever to have shared a training sentence](mobility/transfer/compose/unseen/README.md)
+gave 413 grammatical triples in 600 attempts.
 
 **Findings through December 31, 2026.** The best evidence is for learning where
 things go. We can find words without spaces, discover exchanges between words,

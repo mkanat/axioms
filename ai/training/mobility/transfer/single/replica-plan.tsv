@@ -1,0 +1,6 @@
+check	inventory	n	reject_at	power10	support_at	power01
+all	7127	400	33	0.904017	9	0.994088
+strong	1713	350	28	0.939164	8	0.997131
+repeat-now	650	250	20	0.931936	5	0.996881
+repeat-then	596	250	20	0.942389	5	1.0
+repeat-men	440	250	19	0.98108	6	1.0

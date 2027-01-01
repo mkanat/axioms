@@ -1,0 +1,9 @@
+millions	group	sample	pairs	pass_both	pass_one	pass_neither	unpaired
+1	source	all	1	1	0	0	0
+1	source	other	1	1	0	0	0
+10	source	all	59	52	5	2	0
+10	source	other	53	48	3	2	0
+100	source	all	606	549	50	7	0
+100	source	other	593	540	46	7	0
+100	both	all	522	448	65	9	78
+100	both	other	509	439	61	9	78

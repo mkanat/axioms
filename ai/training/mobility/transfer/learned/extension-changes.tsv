@@ -1,0 +1,6 @@
+sample	n	both	lost	gained	neither	net_pp	discordant	reject_at	power
+all	1715	1543	35	83	54	2.8	118	71	0.943013
+omit	1450	1293	33	74	50	2.83	107	65	0.918038
+left	1104	985	22	62	35	3.62	84	52	0.851024
+right	611	558	13	21	19	1.31	34	24	0.388327
+one-per-pair	376	347	6	12	11	1.6	18	14	0.231072

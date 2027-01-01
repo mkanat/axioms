@@ -1,0 +1,10 @@
+sample	n	pass	fail	unsure	both_fail	rate	both_pass
+first	2093	1820	264	9	223	86.957	1796
+kept	359	321	38	0	32	89.415	315
+withheld	1734	1499	226	9	191	86.448	1481
+without_alternative	1284	1113	166	5	142	86.682	1104
+searched	809	735	70	4	61	90.853	726
+matched_first	809	707	98	4	81	87.392	692
+different_first	450	386	60	4	49	85.778	377
+different_search	450	414	32	4	29	92.0	411
+fallback	2093	1848	236	9	203	88.294	1830

@@ -1,0 +1,4 @@
+sample	n	both	lost	gained	neither	net_pp	same_paragraph
+paired	809	676	31	59	43	3.46	399
+changed	450	355	31	59	5	6.22	40
+fallback	2093	1789	31	59	214	1.34	1683

@@ -1,6 +1,7 @@
 # Completing one blank from observed Mobility
 
-[Open candidate sets and grammaticality](open_set/README.md)
+[Transferring Mobility to new positions and combining three changes](transfer/README.md)
+· [Open candidate sets and grammaticality](open_set/README.md)
 
 [Similarity from Symbols, Part III](../../symbols.md) asks which words satisfy
 several positional requirements. On Brown, the two neighboring words admitted

@@ -1,0 +1,4 @@
+cases	n	both	forward_only	reverse_only	neither	reverse_gain_pp	fp	ff	fu	fb	fr	rp	rf	ru	rb	rr	words	slots
+all	1022	116	146	143	617	-0.29	262	758	2	706	25.636	259	763	0	736	25.342	112	115
+once	112	47	21	18	26	-2.68	68	44	0	36	60.714	65	47	0	44	58.036	112	112
+omit	629	111	136	69	313	-10.65	247	380	2	347	39.269	180	449	0	432	28.617	111	114

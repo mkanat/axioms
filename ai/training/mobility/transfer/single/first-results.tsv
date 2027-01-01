@@ -1,0 +1,5 @@
+check	n	pass	fail	uncertain	both_fail	rate	docs	destinations	mode	uses	rest	rest_pass	rest_fail	rest_uncertain	rest_both_fail	rest_rate	omit_low	omit_high
+both95	492	283	204	5	186	57.52	52	220	heard	21	471	268	198	5	181	56.9	56.933	58.299
+deep80	838	6	831	1	828	0.716	52	4	the	829	9	0	9	0	8	0.0	0.484	0.746
+full95	80	12	67	1	62	15.0	40	25	the	18	62	12	49	1	44	19.355	12.987	15.789
+near95	570	170	398	2	368	29.825	52	97	and	178	392	164	226	2	202	41.837	29.137	30.403

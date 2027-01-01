@@ -1,0 +1,13 @@
+split	a	n	pass	fail	uncertain	both_fail	rate	both_pass	docs	both_n	both_p	both_f	both_u
+all	*	418	373	43	2	39	89.234	373	91	7	6	1	0
+all	your	139	124	14	1	13	89.209	124	35	4	3	1	0
+all	our	142	132	9	1	9	92.958	132	44	1	1	0	0
+all	any	137	117	20	0	17	85.401	117	71	2	2	0	0
+dev	*	197	177	19	1	15	89.848	177	48	6	6	0	0
+dev	your	68	61	7	0	6	89.706	61	17	3	3	0	0
+dev	our	59	58	0	1	0	98.305	58	22	1	1	0	0
+dev	any	70	58	12	0	9	82.857	58	33	2	2	0	0
+test	*	221	196	24	1	24	88.688	196	43	1	0	1	0
+test	your	71	63	7	1	7	88.732	63	18	1	0	1	0
+test	our	83	74	9	0	9	89.157	74	22	0	0	0	0
+test	any	67	59	8	0	8	88.06	59	38	0	0	0	0
