@@ -130,3 +130,24 @@ The replay uses saved decisions. New model readings could differ. The original
 collection used `--collect` to assemble the ballots and create a shuffled review
 file, then `--settle` to import the lead decisions. The text stays in local
 scratch storage.
+
+## Follow-up on grammar
+
+Counting logical sentences and grammatical sentences with incoherent meaning
+together gives the following results out of 4,908 per rule. The lead model
+reread the 85 distinct alternatives where one reader marked G and the other M,
+with methods and vote order hidden. Three were unclear. These judgments only
+divide previously rejected lines by reason. They leave logical scores unchanged.
+Exact matches retain their automatic pass. Unclear cases stay in the
+denominator.
+
+| Rule             | Logical | Grammatical only | Grammatical total |   Rate | Broken grammar | Unclear |
+| ---------------- | ------: | ---------------: | ----------------: | -----: | -------------: | ------: |
+| Adjacent matches |   2,844 |              339 |             3,183 | 64.85% |          1,697 |      28 |
+| One level        |   2,655 |              316 |             2,971 | 60.53% |          1,909 |      28 |
+| Two levels       |   2,404 |              245 |             2,649 | 53.97% |          2,230 |      29 |
+| Full recursion   |   2,399 |              244 |             2,643 | 53.85% |          2,236 |      29 |
+| Revise only      |   2,669 |              316 |             2,985 | 60.82% |          1,895 |      28 |
+
+[Follow-up judgments and calculation](grammar.py) can be replayed with
+`python3 -m ai.training.allpairs.condition.logical.grammar` after preparation.
