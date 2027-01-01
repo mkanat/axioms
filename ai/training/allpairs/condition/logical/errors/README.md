@@ -101,6 +101,34 @@ surrounding relationships must remain compatible when transferring a word to a
 new position. Requiring the exact surrounding triple in every case would exclude
 many successes. Test any new rule on fresh documents.
 
+## What if the proposed word is also an endpoint?
+
+In `A B x C D` the
+[paper's midpoint relations](../../../../../symbols.md#forcing-answers-with-collections)
+involve `x` three ways. It lies between B and C. It also completes the
+Collection (A, x) around B and (x, D) around C. Count one for each ordered
+triple observed intact in any training row. Ignore unavailable positions at
+boundaries. Each triple can have its own witness. The position arithmetic is
+always true. The empirical question is which tokens have occupied those
+positions together.
+
+| Change in observed triples from adjacent to one level | Word changes | Repairs | Losses |
+| ----------------------------------------------------- | -----------: | ------: | -----: |
+| Fewer                                                 |          426 |      27 |    228 |
+| Same                                                  |          203 |      32 |     58 |
+| More                                                  |           53 |      22 |      6 |
+
+Even when the two answers tied on whether `B x C` occurred, losing support at
+neighboring centers accompanied 103 losses versus 21 repairs. Gaining it
+accompanied seven repairs versus four losses. The evidence is stronger for
+spotting risky changes than for finding improvements.
+
+This is a retrospective comparison of existing proposals on the same Brown data.
+The adjacent method already favors consecutive matches. The count is an
+experimental choice and does not prove that unseen triples are ungrammatical.
+Run `python3 -m ai.training.allpairs.condition.logical.errors.midpoints` after
+the replay below. [Calculation](midpoints.py)
+
 ## Replay
 
 Start with the
