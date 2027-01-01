@@ -1,5 +1,6 @@
 # Learning English from Mass, Meaning and Mobility
 
+[Open candidate sets and grammaticality](mobility/open_set/README.md) ·
 [Research goals and evaluation criteria](goals.md) ·
 [All-to-all relationships and recursive matrices](allpairs/README.md) ·
 [Full guide and experiment index](guide.md) ·
@@ -47,6 +48,12 @@ estimated grammatical successes per attempt from 83.69% to 85.16%. For
 agreement across three batches of books and two comparison rules identified the
 pairing with matching Meanings 1,126 times in 2,284 decisions. The system
 abstained on 7,377 other questions. Chance is one in three.
+
+[Generating all matching words](mobility/open_set/README.md) on Brown added
+44,882 candidates by Similarity of Mobility. An estimated 74.9% were
+grammatical. A stricter follow-up kept only sets of up to 50 words previously
+seen with all four surrounding positions together. With five million book words,
+1,145 of 1,197 candidates passed, covering just 242 of 4,194 gaps.
 
 ## What do the matrices determine?
 

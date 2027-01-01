@@ -1,5 +1,7 @@
 # Completing one blank from observed Mobility
 
+[Open candidate sets and grammaticality](open_set/README.md)
+
 [Similarity from Symbols, Part III](../../symbols.md) asks which words satisfy
 several positional requirements. On Brown, the two neighboring words admitted
 the original word in **2,223 of 4,908** test sentences. Demanding compatibility
