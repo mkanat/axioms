@@ -1,0 +1,10 @@
+sample	panel	source	candidates	pooled	half1	half2	unanimous
+books	p0	A	512	80	75	78	25
+books	p0	B_literal	512	77	78	77	19
+books	p0	B	512	73	74	69	18
+books	p1	A	512	93	79	66	26
+books	p1	B_literal	512	73	66	71	14
+books	p1	B	512	69	67	67	15
+books	p2	A	512	89	74	61	27
+books	p2	B_literal	512	69	67	64	22
+books	p2	B	512	72	70	59	21

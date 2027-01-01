@@ -5,6 +5,7 @@
 [Full guide and experiment index](guide.md) ·
 [English corpora](corpus/README.md) · [Voynich manuscript](voynich/README.md) ·
 [Constructing Voynich words and lines](voynich/construct/README.md) ·
+[Joint positions and Meaning](voynich/construct/conditional/README.md) ·
 [The paper](../symbols.md) · [Open questions](#open-questions) ·
 [What was saved and what remains](checkpoint.md) ·
 [Try a prompt](prose/live/README.md)
@@ -33,6 +34,13 @@ all its spaces even when it needed several new spellings. An
 did that much better too. The
 [same tests on equal amounts of English](voynich/construct/size.md) help explain
 why whole-line completion remains difficult on both texts.
+
+[Keeping positions together](voynich/construct/conditional/README.md) helped
+distinguish which word occurred in a particular position in English. For
+[four uses of one spelling](voynich/construct/conditional/uses/README.md),
+agreement across three batches of books and two comparison rules identified the
+pairing with matching Meanings 1,126 times in 2,284 decisions. The system
+abstained on 7,377 other questions. Chance is one in three.
 
 ## What do the matrices determine?
 

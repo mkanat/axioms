@@ -1,0 +1,5 @@
+subset	comparison	words	better	worse	delta	units	macro_delta	largest	delta_largest	units_largest
+all	base	885	233	189	882	173898	0.008370796	be	360	8244
+all	separate	885	234	300	-6108	173898	-0.037869054	be	324	8244
+apart	base	524	130	115	450	69462	0.006396057	took	180	792
+apart	separate	524	157	153	570	69462	-0.004701743	took	228	792
