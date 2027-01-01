@@ -9,7 +9,9 @@ fifth position rarely helped in this test.
 alternative.** On full Brown, estimated grammatical successes per attempt rose
 from 83.69% to 85.16% with triples. Four and five positions gave 85.15%. The
 original word recovery tables below answer a separate question. The transfer
-study's new neighbors still lack grammatical judgments.
+study's new neighbors still lack grammatical judgments. The
+[Voynich placements](placements/README.md) show every change of choice with the
+complete line and separate abstentions from alternatives.
 
 To check **Meaning**, we also asked which uses of one spelling express the same
 concept. There the joint evidence was less reliable. Even when two procedures
