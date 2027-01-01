@@ -5,12 +5,11 @@ relationships occurred around the _same use_ of a word resolved 103,352
 otherwise tied comparisons. It favored the recorded word in 92,601. A fourth or
 fifth position rarely helped in this test.
 
-**Mobility remains unscored.** The [evaluation criteria](../../../goals.md) ask
-whether the result is grammatical. Both candidates can pass. The depth scores
-measure recovery of the recorded word. We did not judge the alternatives in
-context, so these scores cannot tell us which depth admits more grammatical
-placements or excludes fewer valid ones. The same limitation applies to using
-newly observed neighbors as a check on transfer.
+**The [grammar review](grammar/README.md) credited every grammatical
+alternative.** On full Brown, estimated grammatical successes per attempt rose
+from 83.69% to 85.16% with triples. Four and five positions gave 85.15%. The
+original word recovery tables below answer a separate question. The transfer
+study's new neighbors still lack grammatical judgments.
 
 To check **Meaning**, we also asked which uses of one spelling express the same
 concept. There the joint evidence was less reliable. Even when two procedures

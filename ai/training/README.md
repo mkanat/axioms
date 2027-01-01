@@ -39,7 +39,10 @@ did that much better too. The
 why whole-line completion remains difficult on both texts.
 
 [Keeping positions together](voynich/construct/conditional/README.md) helped
-distinguish which word occurred in a particular position in English. For
+distinguish which word occurred in a particular position in English. In a
+[blinded grammar review](voynich/construct/conditional/grammar/README.md) of
+two-candidate choices on full Brown, moving from pairs to triples raised
+estimated grammatical successes per attempt from 83.69% to 85.16%. For
 [four uses of one spelling](voynich/construct/conditional/uses/README.md),
 agreement across three batches of books and two comparison rules identified the
 pairing with matching Meanings 1,126 times in 2,284 decisions. The system
