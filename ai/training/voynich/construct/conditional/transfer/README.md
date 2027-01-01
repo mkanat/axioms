@@ -75,9 +75,9 @@ parity, so taking one such match cannot reduce their maximum number. The
 control we rotate the less frequent partners in frequency order, keeping the
 same participating words. This single rotation does not exactly match counts.
 
-Confidence means stability in this test of Mobility. For example, all three book
-panels support `large / small` and `is / was`. They are tentative evidence of
-related Meanings. The test does not certify synonyms.
+Confidence here measures how consistently the same words share observed frames.
+For example, all three book panels support `large / small` and `is / was`. They
+are tentative evidence of related Meanings. The test does not certify synonyms.
 
 ## First application
 

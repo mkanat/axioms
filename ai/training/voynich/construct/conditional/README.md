@@ -5,11 +5,17 @@ relationships occurred around the _same use_ of a word resolved 103,352
 otherwise tied comparisons. It favored the recorded word in 92,601. A fourth or
 fifth position rarely helped in this test.
 
-That tells us something specific about **Mobility**. To check **Meaning**, we
-also asked which uses of one spelling express the same concept. There the joint
-evidence was less reliable. Even when two procedures agreed on the answer across
-three large sets of books, **1,126 of 2,284** answers agreed with the annotated
-senses. Chance on that test is one in three.
+**Mobility remains unscored.** The [evaluation criteria](../../../goals.md) ask
+whether the result is grammatical. Both candidates can pass. The depth scores
+measure recovery of the recorded word. We did not judge the alternatives in
+context, so these scores cannot tell us which depth admits more grammatical
+placements or excludes fewer valid ones. The same limitation applies to using
+newly observed neighbors as a check on transfer.
+
+To check **Meaning**, we also asked which uses of one spelling express the same
+concept. There the joint evidence was less reliable. Even when two procedures
+agreed on the answer across three large sets of books, **1,126 of 2,284**
+answers agreed with the annotated senses. Chance on that test is one in three.
 
 These studies follow [Similarity from Symbols](../../../../symbols.md), the
 [original alignment experiment](../similarity.md) and the
