@@ -10,12 +10,13 @@
 [What was saved and what remains](checkpoint.md) ·
 [Try a prompt](prose/live/README.md)
 
-**For new experiments**, start with supplied tokens. Mass discovery is deferred.
-Judge whether each construction makes sense, including alternatives to the
-source. In [Experiment 1 rescored](allpairs/condition/logical/README.md),
-adjacent matching produced logical sentences on 57.95% of 4,908 Brown gaps, one
-matrix level on 54.10% and full recursion on 48.88%. These gaps supplied both
-sides of a missing word.
+**For new experiments**, start with supplied tokens. Score **Mobility on
+grammatical correctness alone**, even when the result makes no sense. Logical
+coherence is a future goal for Meaning. Mass discovery and recursion are
+deferred. In the
+[Experiment 1 grammar review](allpairs/condition/logical/README.md#follow-up-on-grammar),
+adjacent matching produced grammatical sentences on 64.85% of 4,908 Brown gaps
+and one matrix level on 60.53%. Both sides of each gap were visible.
 
 **Findings through December 31, 2026.** The best evidence is for learning where
 things go. We can find words without spaces, discover exchanges between words,
