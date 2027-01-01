@@ -133,6 +133,8 @@ scratch storage.
 
 ## Follow-up on grammar
 
+[What went wrong in the ungrammatical sentences?](errors/README.md)
+
 Counting logical sentences and grammatical sentences with incoherent meaning
 together gives the following results out of 4,908 per rule. The lead model
 reread the 85 distinct alternatives where one reader marked G and the other M,

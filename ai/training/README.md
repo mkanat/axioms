@@ -18,6 +18,8 @@ deferred. In the
 adjacent matching produced grammatical sentences on 64.85% of 4,908 Brown gaps
 and one matrix level on 60.53%. Both sides of each gap were visible.
 
+[Why did the Brown completions break grammar?](allpairs/condition/logical/errors/README.md)
+
 **Findings through December 31, 2026.** The best evidence is for learning where
 things go. We can find words without spaces, discover exchanges between words,
 move participants while preserving a statement and sometimes write a new ending

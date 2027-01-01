@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from collections import Counter
+from typing import TYPE_CHECKING
 
 from .prepare import HERE, METHODS, data, digest
 from .score import read_panels
 
+if TYPE_CHECKING:
+    from .prepare import Question
 
-def main() -> None:
+
+def judgments() -> tuple[list[Question], dict[str, str]]:
     """Apply the follow-up reading only to split G/M ballots."""
     questions, shown, controls = data()
     a, b = read_panels(shown, collect=False)
@@ -29,7 +33,12 @@ def main() -> None:
         "GUGMMGGMMM"
         "UGMGG"
     )
-    final = a | lead | dict(zip(split, grades, strict=True))
+    return questions, a | lead | dict(zip(split, grades, strict=True))
+
+
+def main() -> None:
+    """Report grammatical outcomes for each writer."""
+    questions, final = judgments()
     print("method logical meaning_failure grammar_failure uncertain grammatical rate")
     for i, name in enumerate(METHODS):
         counts = Counter(
