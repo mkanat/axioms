@@ -1,4 +1,4 @@
-Reverse Inference
+# Reverse Inference
 
 Max Kanat-Alexander
 
@@ -126,7 +126,7 @@ _combinations_ of earlier answers:
 ### Forbidden Equalities
 
 The
-[Rule of Unforced Collection Answers](ai/inference.md#the-rule-of-unforced-collection-answers)
+[Rule of Unforced Collection Answers](inference.md#the-rule-of-unforced-collection-answers)
 means that if $A \mathrel{-} B \mathrel{-} C$ is forbidden, the answer _must be
 forced_.
 
