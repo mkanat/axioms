@@ -6,6 +6,11 @@
 knowing which things are more like each other. There are [Lean proofs](lean/)
 for the statements in the paper.
 
+[Reverse Inference](reverse.md) explores the _reverse_ operation of Inference
+from Similarity. If we know only which final Similarity answers are possible,
+can we determine what prior Similarity questions and answers were possible? In
+other words, given the deduction, can we discover the premises?
+
 [Similarity from Symbols](symbols.md) explores what sort of Similarity
 relationships we need to understand to reason with symbols (like words, for
 example) and how we would determine those Similarity relationships by analyzing
