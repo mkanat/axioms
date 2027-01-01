@@ -1,0 +1,4 @@
+panel	n	pass	fail	reject_at	support_up_to	decision	pass_low	pass_high	available	total	unavailable	yield_pct	yield_low	yield_high	median_tokens	median_mapped
+paragraph	2000	1749	249	125	76	below	85.573	89.169	213479	526570	313091	35.453	34.693	36.15	31.0	5.0
+candidate	2000	1713	287	125	76	below	83.674	87.476	5678790	5678790	0	85.65	83.674	87.476	38.0	9.0
+raw	1500	1288	211	97	55	below	83.58	87.951	1582106	2743963	1161857	49.509	48.19	50.71	61.0	9.0

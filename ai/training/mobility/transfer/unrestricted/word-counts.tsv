@@ -1,0 +1,9 @@
+panel	n	pass	fail	unclear	both_fail	rate	both_pass	docs	sources	displays	omit_low	omit_high
+first_paragraph_distinct	1728	1509	217	2	179	87.326	1483	826	1720	1727	87.245	87.428
+marked_paragraph_distinct	1728	1493	233	2	190	86.4	1472	826	1720	1727	86.313	86.601
+first_paragraph_repeated	272	240	32	0	30	88.235	238	216	271	271	88.015	88.848
+marked_paragraph_repeated	272	232	38	2	30	85.294	231	216	271	271	85.019	85.874
+first_candidate_distinct	1756	1502	254	0	216	85.535	1466	790	1728	1756	85.419	85.674
+marked_candidate_distinct	1756	1488	268	0	226	84.738	1459	790	1728	1756	84.615	84.88
+first_candidate_repeated	244	211	33	0	28	86.475	208	202	242	244	86.307	87.029
+marked_candidate_repeated	244	204	40	0	32	83.607	202	202	242	244	83.402	84.298

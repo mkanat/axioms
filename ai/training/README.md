@@ -23,6 +23,17 @@ and one matrix level on 60.53%. Both sides of each gap were visible.
 [Why did the Brown completions break grammar?](allpairs/condition/logical/errors/README.md)
 
 **January 1, 2027.**
+[How often can we make three substitutions without requiring novelty?](mobility/transfer/unrestricted/README.md)
+The 606 pairs learned from 100 million book tokens offered three changes in
+213,479 of 526,570 short paragraphs (40.54%). On one random try per answerable
+paragraph, 1,749/2,000 passed a blind grammar review. That gives an estimated
+**35.45% of all short inputs** with a grammatical result on one try. Counting
+every possible three-position choice equally gave 1,713/2,000 passes. A second
+reading with the target positions marked gave 1,725/2,000 and 1,692/2,000
+respectively. The 0.60% coverage in the earlier test measured eligibility for a
+specific novelty requirement.
+
+**January 1, 2027.**
 [Can we learn substitutions independently and combine them?](mobility/transfer/README.md)
 From 100 million book tokens, 606 word pairs chose each other by sharing
 complete neighboring positions. Three simultaneous changes were grammatical in

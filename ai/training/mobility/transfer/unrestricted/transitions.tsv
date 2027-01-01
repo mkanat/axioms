@@ -1,0 +1,12 @@
+first	marked	draws
+single_fail	single_fail	121
+single_fail	triple_F	5
+single_fail	triple_P	8
+single_unclear	triple_P	3
+triple_F	single_fail	11
+triple_F	triple_F	5
+triple_F	triple_P	3
+triple_P	single_fail	14
+triple_P	single_unclear	1
+triple_P	triple_F	7
+triple_P	triple_P	822

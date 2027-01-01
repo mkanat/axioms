@@ -40,6 +40,18 @@ program did not learn those two pairings as its first choices. The
 subsets of up to three changes. It makes no claim about the grammaticality,
 novelty or sense of an arbitrary prompt.
 
+## How often can we make three changes?
+
+In [ordinary use without any novelty requirement](unrestricted/README.md),
+213,479 of 526,570 short paragraphs (40.54%) offered three editable positions.
+When we chose an eligible paragraph at random and made three random changes,
+blind reviewers accepted 1,749/2,000 (87.45%). This estimates **35.45% of all
+short inputs** with a grammatical result on one try. When we sampled uniformly
+from all 5,678,790 possible three-position changes, 1,713/2,000 (85.65%) passed.
+Marking the target positions for new readers gave 1,725/2,000 and 1,692/2,000
+respectively. The earlier tests below deliberately restrict the available
+positions to measure transfer to unseen combinations.
+
 ## Three different questions
 
 ### 1. If the pairs are right, can we use them elsewhere?
