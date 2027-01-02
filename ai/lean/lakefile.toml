@@ -1,5 +1,5 @@
 name = "inference"
-defaultTargets = ["Inference"]
+defaultTargets = ["Inference", "Reverse"]
 testDriver = "InferenceAudit"
 # These libraries use traditional imports throughout their public proofs.
 allowNonModules = true
@@ -14,3 +14,6 @@ name = "Inference"
 
 [[lean_lib]]
 name = "InferenceAudit"
+
+[[lean_lib]]
+name = "Reverse"
