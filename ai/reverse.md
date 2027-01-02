@@ -1448,7 +1448,389 @@ The most surprising thing here is that the minimum stays at three. We can
 recover the exact prior questions _and_ their answers in an arbitrarily large
 universe even when nobody has told us a single answer that was actually given.
 
-## Part V: Practical Uses
+## Part V: Reverse Inference with Collections
+
+_This Part was written by GPT-6.3 Astra and has not yet been edited._
+
+Suppose we know that $A \mathrel{-} B \mathrel{-} C$ was forced. In Part II we
+needed at least two prior answers to do that. What if the Observer could also
+ask questions about Collections?
+
+Now we can do it with one answer.
+
+$$
+(A,D) \mathrel{-} (B,D) \mathrel{-} (C,D)
+$$
+
+The
+[difference between $(A,D)$ and $(B,D)$](inference.md#comparing-disjoint-differences)
+is half of $AB$. The difference between $(B,D)$ and $(C,D)$ is half of $BC$. So
+the Observer knows that $AB/2=BC/2$.
+
+There's something odd about trying to work backwards from that. We know
+_exactly_ what the Observer learned about A, B, and C. But how would we ever
+figure out which Entity D was?
+
+Let's start with $n \geq 4$ Entities and simple Collections, where each
+Collection contains exactly two different Entities. As before, we leave out the
+individual questions whose answers we're trying to force. We count a question
+once, regardless of which alternative we write on the left or which member of a
+Collection we write first.
+
+### How Many Questions Give Us Exactly the Same Information?
+
+We didn't even need D. Here are six different questions that we can ask with
+just A, B, and C. In each row the first alternative is at a distance of $AB/2$
+from the Entity or Collection in the middle, and the second is at a distance of
+$BC/2$.
+
+| First alternative | Who's comparing them? | Second alternative |
+| ----------------- | --------------------- | ------------------ |
+| $(A,B)$           | B                     | $(B,C)$            |
+| A                 | $(A,B)$               | $(A,C)$            |
+| B                 | $(A,B)$               | $(A,C)$            |
+| $(B,C)$           | $(A,C)$               | $(A,B)$            |
+| $(A,C)$           | $(B,C)$               | B                  |
+| $(A,C)$           | $(B,C)$               | C                  |
+
+For each of the other $n-3$ Entities we get one more question, the one at the
+beginning of this Part. Altogether that gives us
+
+$$
+6+(n-3)=n+3
+$$
+
+other ways to ask the original question. This works for all three answers.
+
+So what happened to our examples in Part II where we could recover the exact
+prior answers, even in an arbitrarily large universe?
+
+Suppose one of the prior answers in a shortest path is an individual Similarity
+answer. We can replace it with any of the $n+3$ corresponding Collection answers
+and force exactly the same conclusions. None of those answers could already be
+in the shortest path. If it were, we could have left out the individual answer
+entirely.
+
+So **if even one answer in a shortest path is an individual Similarity answer,
+that shortest path can't be unique** when we allow simple Collections in the
+prior questions and the forced answers are about individual Entities.
+
+In fact, if there are $k$ individual answers in that shortest path, we have at
+least $(n+4)^k$ shortest paths. For each answer we can keep it or use any of the
+$n+3$ replacements.
+
+### A Single Forced Equality or Preference
+
+What if we want to know what the Observer learned, and we don't care which of
+those equivalent questions they asked?
+
+For a single forced equality, if the Observer used just one prior answer, we're
+done. The $n+3$ answers above are the only possibilities. They all tell us
+exactly the same thing.
+
+For a preference, something different happens. Suppose
+$A \leftarrow B \mathrel{-} C$ is forced. The Observer could have learned
+$AB/2 < BC/2$. But they could also have learned
+
+$$
+A \mathrel{-} B \mathrel{-} (B,C).
+$$
+
+That tells us $AB=BC/2$. We can recover the preference from the prior equality,
+but we can't recover the equality from the preference.
+
+How many other ways can we do this with one answer?
+
+| Forced answer                   | Shortest paths with individuals alone | Shortest paths allowing simple Collections |
+| ------------------------------- | ------------------------------------: | -----------------------------------------: |
+| $A \mathrel{-} B \mathrel{-} C$ |                                 $n-2$ |                                      $n+3$ |
+| $A \leftarrow B \mathrel{-} C$  |                              $3(n-2)$ |                                     $n+20$ |
+
+The paths in the first column of counts take two answers. The ones in the second
+take only one.
+
+#### Where Do the Extra 17 Answers Come From?
+
+Let's write $x=AB^2$, $y=BC^2$, and $z=AC^2$. We want to force $x<y$. Here are
+all the ways a single answer can do that in addition to the $n+3$ ways of just
+comparing $x$ to $y$.
+
+| What we compare | Questions | Prior answers that force $x<y$ |
+| --------------- | --------: | -----------------------------: |
+| $4x$ to $z$     |         1 |                              1 |
+| $4x$ to $y$     |         1 |                              2 |
+| $2x+z$ to $2y$  |         1 |                              2 |
+| $x+z$ to $y$    |         2 |                              4 |
+| $2x+z$ to $y$   |         2 |                              4 |
+| $x+2z$ to $y$   |         2 |                              4 |
+| Total           |         9 |                             17 |
+
+In the first row, we need $4x<z$. That's $B \leftarrow A \mathrel{-} (A,C)$. We
+already saw in [Inference from Similarity](inference.md#inferring-preferences)
+that this forces $A \leftarrow B \mathrel{-} C$. Equality in that row leaves two
+possible answers, as we saw in Part III.
+
+In every other row, making the left side less than or equal to the right side
+forces $x<y$. For example, in the second row we could have either $AB<BC/2$ or
+$AB=BC/2$.
+
+How do we end up asking about sums of squares? Take the question where B
+compares A and $(A,C)$. The squared distance from B to the midpoint of A and C
+is
+
+$$
+\frac{2x+2y-z}{4}.
+$$
+
+So comparing $x$ to that squared distance is the same as comparing $2x+z$ to
+$2y$. That's the third row.
+
+Here are the actual questions for all six rows. Each question compares the
+alternative on the left to the alternative on the right from the point of view
+of the participant in the middle.
+
+| Comparison     | First alternative | Who's comparing them? | Second alternative |
+| -------------- | ----------------- | --------------------- | ------------------ |
+| $4x$ to $z$    | B                 | A                     | $(A,C)$            |
+| $4x$ to $y$    | A                 | B                     | $(B,C)$            |
+| $2x+z$ to $2y$ | A                 | B                     | $(A,C)$            |
+| $x+z$ to $y$   | A                 | $(B,C)$               | B                  |
+| $x+z$ to $y$   | A                 | $(B,C)$               | C                  |
+| $2x+z$ to $y$  | $(B,C)$           | A                     | $(A,C)$            |
+| $2x+z$ to $y$  | A                 | $(B,C)$               | $(A,B)$            |
+| $x+2z$ to $y$  | $(B,C)$           | A                     | $(A,B)$            |
+| $x+2z$ to $y$  | A                 | $(B,C)$               | $(A,C)$            |
+
+So how many different things could the Observer have learned? Each of the last
+three pairs of questions tells us the same thing either way. That leaves one
+preference in the first row of the table of 17, and a preference or an equality
+in each of the other five rows. Counting $x<y$ itself, we have just
+$1+1+2(5)=12$ possibilities, however many Entities there are.
+
+What if we leave out every question that just restates the original question?
+For a preference we still have 17 shortest paths, each taking one answer. For an
+equality we're back to needing two answers. We can still use the other two
+equalities from Part I.
+
+#### How Do We Know We Got All of Them?
+
+First, what if some other Entity D is involved? We can use the
+[extra coordinate from Part III](#whats-the-shortest-path-to-two-possible-answers).
+If D occurs with different weights in the three participants, we can add the
+same amount to both squared distances in the prior question while making either
+$AB$ or $BC$ as large as we like. This preserves a prior preference just as well
+as it preserves a prior equality.
+
+So D has to occur with the same weight in all three participants. With simple
+Collections that leaves just $(A,D)$, $(B,D)$, and $(C,D)$, with $(B,D)$ doing
+the comparison. Any other choice of who does the comparison would answer a
+different individual question.
+
+Now we only have six participants left to check.
+
+$$
+A,\quad B,\quad C,\quad (A,B),\quad (A,C),\quad (B,C)
+$$
+
+We can choose any one of the six to compare two of the other five. That gives us
+$6\binom{5}{2}=60$ questions. Nine involve only two different Entities, like A
+comparing B and $(A,B)$, so we leave those out. That leaves 51 questions with
+three answers each.
+
+Here's a small finite check you can do to verify the tables. Try every
+combination of integers from 1 through 9 for $x$, $y$, and $z$ that satisfies
+
+$$
+(x+y-z)^2 \leq 4xy.
+$$
+
+That's just the triangle inequality for the three lengths, including triangles
+that lie on a line. For each of the 51 questions, keep track of which of B's
+answers occur with each answer to that question.
+
+| What we saw for B                    | Prior answers |
+| ------------------------------------ | ------------: |
+| All three possibilities              |            96 |
+| Equality and one preference          |             2 |
+| Just equality                        |             7 |
+| Just $A \leftarrow B \mathrel{-} C$  |            24 |
+| Just $A \mathrel{-} B \rightarrow C$ |            24 |
+| Total                                |           153 |
+
+Why is it enough to try such small numbers? All we need from the examples is to
+_eliminate_ candidates. For example, for 129 of the 153 answers we found an
+actual triangle where the answer holds but $AB<BC$ doesn't. The other 24 are the
+original preference itself, the six equivalent answers, and the 17 we just
+showed always work. For equality, 146 answers have a counterexample, leaving
+just the original equality and its six equivalents. The same triangles also
+distinguish all 12 possibilities for what the Observer learned in the case of a
+preference.
+
+### Two Forced Answers with Simple Collections
+
+Let's go back to two preferences about the same three Entities. In Part II the
+best we could do was three prior answers. Now we can sometimes do it with just
+one.
+
+Suppose we know that both of these answers were forced.
+
+- $B \leftarrow A \mathrel{-} C$
+- $A \leftarrow B \mathrel{-} C$
+
+In other words, $AB$ is the smallest of the three differences. Of all the
+one-answer paths to the second preference, just two force the first one too.
+
+| Prior answer                       | What it tells us |
+| ---------------------------------- | ---------------- |
+| $B \leftarrow A \mathrel{-} (A,C)$ | $AB < AC/2$      |
+| $A \leftarrow B \mathrel{-} (B,C)$ | $AB < BC/2$      |
+
+For example, if $AB < AC/2$, then $BC \geq AC-AB > AB$. The second row works the
+same way with A and B exchanged.
+
+These really are two different possibilities. Suppose $AB=2$, $AC=5$, and
+$BC=4$. The first answer is true and the second one isn't.
+
+What if instead we know that $BC$ is the largest difference? Now we have
+_twelve_ one-answer paths. The last three rows of the table of 17 each force
+both $x<y$ and $z<y$. We can eliminate the other candidates in both examples by
+the same triangle check.
+
+| What the two answers tell us    | Minimum prior answers |     Shortest paths |
+| ------------------------------- | --------------------: | -----------------: |
+| $AB$ is the smallest difference |                     1 |                  2 |
+| $BC$ is the largest difference  |                     1 |                 12 |
+| $AB<AC<BC$                      |                     2 | At least $(n+3)^2$ |
+| One equality and one preference |                     2 | At least $(n+3)^2$ |
+| Two equalities                  |                     2 | At least $(n+3)^2$ |
+
+The other cases take two answers. A single answer forcing an equality would just
+tell us that equality, and knowing it doesn't settle either of the other two
+questions. A single answer forcing $AB<AC<BC$ would have to force all three
+preferences. None of our one-answer paths do that.
+
+What if the two forced answers are about different sets of three Entities? Now
+one prior answer can't do it either. We saw that any Entity outside the first
+three would have to cancel out of the prior comparison, leaving us with no
+information about that Entity.
+
+Two prior answers always suffice. We can ask one equivalent Collection question
+for each of the two individual questions. That gives us at least $(n+3)^2$
+shortest paths whenever the minimum is two.
+
+### Which Entities Were in the Collection?
+
+Suppose we know the Observer got one answer of this form, where X is an unknown
+simple Collection.
+
+$$
+A \leftarrow B \mathrel{-} X
+$$
+
+All we know about the result is that it forced $A \leftarrow B \mathrel{-} C$.
+What can we recover about X?
+
+No outside Entity can occur in X, since it would occur only on one side of the
+comparison. Consider the three pairs we can form from A, B, and C.
+
+| X       | Could this have been the Collection?                                                    |
+| ------- | --------------------------------------------------------------------------------------- |
+| $(A,B)$ | No. This only involves two Entities, and B would be closer to $(A,B)$ than to A anyway. |
+| $(A,C)$ | Yes. This is the comparison of $2x+z$ to $2y$.                                          |
+| $(B,C)$ | Yes. This is the comparison of $4x$ to $y$.                                             |
+
+So we already know one member of the Collection. It has to contain C.
+
+What if we now learn that the same answer also forced
+$B \leftarrow A \mathrel{-} C$? Of the two ways to force both preferences, only
+one has B doing the comparison. We've recovered the entire Collection.
+
+$$
+X=(B,C)
+$$
+
+We could also have the opposite problem. Suppose we know the Observer compared
+$(A,D)$ and $(C,D)$ to $(B,D)$, but we don't know who D was. Even if we know
+_every_ individual answer that follows from this comparison, all $n-3$ choices
+of D still work. D disappears from the calculation.
+
+### Can We Tell That a Collection Was Used?
+
+Sometimes we can tell just from the number of prior answers. For example,
+suppose we know the Observer used exactly one answer to force a different
+individual answer. We know immediately that a Collection was involved. With only
+individual answers, we would have needed at least two.
+
+More generally, if we know which answers were forced, we can work out the
+minimum number of individual answers required to force them, as in Part II. If
+the Observer used fewer, at least one question must have involved a Collection.
+
+We can even do this without knowing _how many_ prior answers there were if we
+know that exactly two answers remain possible. That's the
+[Rule of Unforced Entity Answers](inference.md#the-rule-of-unforced-entity-answers)
+working backwards.
+
+On the other hand, if all we know is a set of forced individual answers that
+could have been forced by individual questions alone, we'll never know from
+those conclusions alone whether the Observer used Collections. We can replace
+every one of those prior questions with an equivalent Collection question.
+
+### Can There Be Exactly One Shortest Path?
+
+With one or two forced individual answers, we've just seen that we always have
+several shortest paths. But look what happens if we find out that the Observer
+_couldn't_ force an answer. Suppose the Observer used the fewest prior answers
+that would give us the reported result.
+
+| What we find out                          | Shortest paths with simple Collections |
+| ----------------------------------------- | -------------------------------------: |
+| $A \leftarrow B \mathrel{-} C$ is forced  |                                 $n+20$ |
+| $A \mathrel{-} B \mathrel{-} C$ is forced |                                  $n+3$ |
+| Exactly those two answers are possible    |                                      1 |
+
+In the last row, [Part III](#whats-the-shortest-path-to-two-possible-answers)
+tells us exactly what the Observer knew.
+
+$$
+B \mathrel{-} A \mathrel{-} (A,C)
+$$
+
+But what if we're only told that $A \mathrel{-} B \rightarrow C$ is forbidden?
+Now any of those three rows would work. Each takes one prior answer and the
+three lists are disjoint. So we have
+
+$$
+(n+20)+(n+3)+1=2n+24
+$$
+
+shortest paths. With four Entities that's 32. Finding out that _neither_ of the
+other two answers is forced eliminates 31 of them.
+
+If equality is forbidden instead, one of the two preferences has to be forced.
+That gives us $2(n+20)$ shortest paths.
+
+### What About Nested Collections?
+
+If we can put Collections inside other Collections, we can do the same thing we
+did at the beginning of this Part to _any_ prior answer.
+
+For example, start with our one remaining answer from the last section. Pair
+each participant with D.
+
+$$
+(B,D) \mathrel{-} (A,D) \mathrel{-} ((A,C),D)
+$$
+
+We still know exactly the same thing. And we can do it again, halving both
+distances every time. We can make this substitution for any one of the prior
+answers without changing the number of answers or what they force.
+
+So with arbitrary nesting, even in a universe of just four Entities, every
+nonempty shortest path to individual answers has infinitely many versions. We
+can sometimes recover exactly what the Observer learned while having infinitely
+many possibilities for which questions they asked.
+
+## Part VI: Practical Uses
 
 Does this whole system have any practical use? When would we actually be faced
 with a situation where we know the possible answers but not the questions that
@@ -1732,7 +2114,7 @@ questions. The geometry behind them is elementary.
 
 ### Practical Uses
 
-The methods in Part V are mostly known. What we did not find is anyone applying
+The methods in Part VI are mostly known. What we did not find is anyone applying
 them to Similarity judgments.
 
 - **Designing AI evaluations**: Elazar and others
