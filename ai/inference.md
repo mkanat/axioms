@@ -1182,9 +1182,9 @@ subject of future papers.
 
 ## Appendix: Related Work
 
-_This section was written by Claude Opus 5.6, based on its own search of the
-literature. "We did not find" means just that. It isn't proof that nobody has
-done it before._
+_This section was originally written by Claude Opus 5.6, based on its own search
+of the literature. "We did not find" means just that. It isn't proof that nobody
+has done it before._
 
 ### Three Entities
 
@@ -1201,11 +1201,16 @@ See, for example, McFee and Lanckriet's
 
 ### Four or More Entities
 
-Treating Similarity questions as connections between differences that share an
-Entity is known, at least when there are no ties. It appears in
-[Rank-based linkage I](https://arxiv.org/abs/2302.02200) by Darling, Grilliette
-and Logan, which builds on
-[earlier work by Baron and Darling](https://arxiv.org/abs/1908.07645).
+The graph of all individual Similarity questions is the
+[Johnson graph](https://mathworld.wolfram.com/JohnsonGraph.html) $J(n,2)$, also
+called the line graph of the complete graph $K_n$. Each vertex is a difference
+between two Entities. Two vertices are connected by an edge exactly when the
+differences share an Entity. For example, the edge between $AB$ and $BC$
+represents B's question about A and C.
+
+Darling, Grilliette and Logan use this line graph construction for comparisons
+without ties in [Rank-based linkage I](https://arxiv.org/abs/2302.02200), which
+builds on [earlier work by Baron and Darling](https://arxiv.org/abs/1908.07645).
 
 Several results in Part II are known or follow quickly from known results:
 
@@ -1215,8 +1220,15 @@ Several results in Part II are known or follow quickly from known results:
   comes from that sorting method. The lower bound follows from a count of
   possible orderings by
   [Chatziafratis and Indyk](https://arxiv.org/abs/2312.13490).
-- **The Law of Minimum Decisions**: we did not find these bounds stated, but
-  they follow from standard facts about graphs and orderings.
+- **The Law of Minimum Decisions** follows from the spanning trees of $J(n,2)$.
+  When we control the answers, we can choose any spanning tree and answer every
+  question on it with an equality. That makes all the differences equal. Fewer
+  questions leave disconnected groups of differences whose relative order we can
+  change without changing any supplied answer. In the terminology of
+  [graphic matroids](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/E-matroids.pdf#page=2),
+  the spanning trees are the bases, and the minimum number of decisions is the
+  rank, $\binom{n}{2}-1$. The upper bound of $n(n-2)$ in the Full Law follows by
+  comparing consecutive alternatives in each Entity's ordering.
 - **The worst case of ten questions for four Entities**: we did not find this
   number. Without ties, finding it is a case of the "acyclic orientation game"
   described by [Pikhurko](https://arxiv.org/abs/0904.1229). We could not get the
