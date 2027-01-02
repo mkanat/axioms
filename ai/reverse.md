@@ -165,10 +165,12 @@ $A \mathrel{-} B \mathrel{-} C$
 So that's pretty wild. We discovered an actual Similarity relationship without
 knowing anything but which answers are forced.
 
-## Part II: Four or More Entities
+## Part II: Reverse Inference from Forced Answers on Four or More Entities
 
 The above covers what we can infer about two other Entities if there are only
 three Entities in the whole universe. But what if there are more than three?
+There's a lot to cover, so let's start off just talking about how this worked
+for reverse inference on forced answers.
 
 ### A Single Forced Equality
 
@@ -434,7 +436,7 @@ have two forced answers about the same three Entities.
 
 As usual, some combinations give us more information than others. The second row
 gives us the most information. If we know those two answers were forced, we know
-the previous answers _must_ have been:
+the previous answers for a shortest path _must_ have been:
 
 - $B \mathrel{-} A \mathrel{-} D$
 - $C \mathrel{-} A \mathrel{-} D$
@@ -448,7 +450,7 @@ to achieve those forced answers are:
 | $B \mathrel{-} A \mathrel{-} D$ | $C \mathrel{-} A \mathrel{-} D$ | $A \mathrel{-} C \mathrel{-} B$ |
 | $A \mathrel{-} B \mathrel{-} D$ | $C \mathrel{-} B \mathrel{-} D$ | $A \mathrel{-} C \mathrel{-} B$ |
 
-#### Maximum Reverse Inference for Three Entities
+#### Maximum Reverse Inference for Forced Answers on Three Entities
 
 The fewer possible sets of minimum prior answers there are, the more information
 we have recovered through Reverse Inference.
@@ -566,9 +568,117 @@ know is a preference). That's because the worst-case two preferences already
 force the third preference. In other words, knowing that third answer gives us
 no additional information about the minimum prior knowledge.
 
-Overall, though, for _most_ of the equations above, we see that **as the number
-of Entities increases, reconstructing prior knowledge from a fixed number of
-forced answers among just three Entities becomes increasingly underdetermined.**
+Overall, though, for _most_ of the equations above, we see that as the number of
+Entities increases, reconstructing prior knowledge from a fixed number of forced
+answers among just three Entities becomes increasingly underdetermined.
 
-What is perhaps more interesting is: what if we allow more questions, more
-answers, etc.?
+It _seems_ like there is some sort of reverse of the Law of Increasing Inference
+here: as the universe grows, there are increasingly many possible explanations
+for any particular conclusion.
+
+However, so far we have only limited ourselves to providing answers about a
+limited set of Entities. What if we allow more knowledge?
+
+### Multiple Forced Answers About Different Sets of Entities
+
+We covered forced answers about the same three Entities, above. But what if our
+existing answers are about different sets of Entities? For example, suppose we
+know that these two answers were forced:
+
+- $B \mathrel{-} A \mathrel{-} C$
+- $A \mathrel{-} D \mathrel{-} B$
+
+Assuming minimum prior knowledge, we know that the original answers must have
+been:
+
+- $B \mathrel{-} A \mathrel{-} D$
+- $C \mathrel{-} A \mathrel{-} D$
+- $A \mathrel{-} B \mathrel{-} D$
+
+There is exactly one minimum reconstruction.
+
+Interestingly, _this_ remains true regardless of how many Entities exist in the
+universe.
+
+We can also construct an example with three forced answers about five Entities:
+
+- $B \mathrel{-} A \mathrel{-} C$
+- $C \mathrel{-} A \mathrel{-} D$
+- $D \mathrel{-} A \mathrel{-} E$
+
+Once again, there is exactly one minimum reconstruction:
+
+- $B \mathrel{-} A \mathrel{-} D$
+- $B \mathrel{-} A \mathrel{-} E$
+- $C \mathrel{-} A \mathrel{-} E$
+
+Once again, the size of the universe is irrelevant.
+
+#### The Laws of Shortest Paths to Forced Answers
+
+This pattern continues on as you have more Entities---there is always a pattern
+of forced answers that uniquely determines a shortest path.
+
+##### Given $n$ Entities, how many forced answers can have exactly one shortest path?
+
+The general rule is:
+
+With $n \geq 4$ Entities, we can have as many as
+
+$$
+\frac{n(n-1)(n-3)}{2} + 1
+$$
+
+forced individual Similarity answers with exactly one shortest path.
+
+Notice that this is just the number of differences in the universe
+($\frac{n(n-1)}{2}$) times $n-3$, plus one.
+
+Every number of forced answers from two up to that maximum is also possible. For
+example, with four Entities we can have two, three, four, five, six, or seven
+forced answers with exactly one shortest path. Here's how this looks for various
+numbers of Entities:
+
+| Entities ($n$) | Largest set of forced answers with exactly one shortest path ($k$) |
+| -------------: | -----------------------------------------------------------------: |
+|              4 |                                                                  7 |
+|              5 |                                                                 21 |
+|              7 |                                                                 85 |
+|              8 |                                                                141 |
+|             13 |                                                                781 |
+|             14 |                                                              1,002 |
+|            127 |                                                            992,125 |
+|            128 |                                                          1,016,001 |
+
+##### What is the smallest universe in which $k$ forced answers can have exactly one shortest path?
+
+Let $N(k)$ be the smallest number of Entities we need for some set of $k \geq 2$
+forced answers to have exactly one shortest path.
+
+Let $r = \left\lceil\sqrt[3]{2(k-1)}\right\rceil$. Then
+
+$$
+N(k) =
+\begin{cases}
+r+1 & \text{if } 2(k-1) \leq r(r+1)(r-2) \\
+r+2 & \text{otherwise}
+\end{cases}
+$$
+
+The cube root is a consequence of the ternary nature of Similarity. (You can
+feed your favorite AI this paper and its [Lean proofs](lean/Reverse/) if you
+want to understand that in depth.)
+
+| Forced answers ($k$) | $r$ | Add | Minimum Entities ($N(k)$) |
+| -------------------: | --: | --: | ------------------------: |
+|                   10 |   3 |   2 |                         5 |
+|                  100 |   6 |   2 |                         8 |
+|                1,000 |  13 |   1 |                        14 |
+|                1,002 |  13 |   1 |                        14 |
+|                1,003 |  13 |   2 |                        15 |
+|            1,000,000 | 126 |   2 |                       128 |
+
+So our real problem with "inference power goes to zero as Entities approach
+infinity" before was that we were limiting our answers to just three specific
+Entities. In order to get sufficient reverse inference power, you must involve
+more Entities in the universe.
