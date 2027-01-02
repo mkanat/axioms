@@ -682,3 +682,122 @@ So our real problem with "inference power goes to zero as Entities approach
 infinity" before was that we were limiting our answers to just three specific
 Entities. In order to get sufficient reverse inference power, you must involve
 more Entities in the universe.
+
+## Part IV: Practical Uses
+
+Does this whole system have any practical use? When would we actually be faced
+with a situation where we know the possible answers but not the questions that
+got us there?
+
+### Designing AI Evaluations
+
+Suppose you're training an AI to judge the similarity of source code. You have
+three functions:
+
+- A recursive implementation of factorial.
+- An iterative implementation of factorial.
+- An iterative implementation of Fibonacci.
+
+You withhold the question of whether the two factorial implementations are more
+similar to each other than the iterative implementations are, and the AI gets
+the answer right
+
+Did it learn to recognize the purpose of the code, or could it have deduced the
+answer entirely from other judgments in its training data?
+
+Reverse Inference lets you work backward from the correct answer and enumerate
+the combinations of training examples that would have forced it.
+
+You could then use that information to design an evaluation set whose answers
+cannot be logically deduced from the training set using the rules of Similarity.
+
+### Reconstructing Unknown Training Data
+
+Suppose we train a simple AI to recognize spelling similarity among four words:
+cat, bat, car, and hat. It learns exclusively from individual Similarity
+judgments.
+
+We hide its training data. All we know is that it was trained on three examples
+and that it inferred these two conclusions:
+
+- cat is equally similar to bat and car.
+- hat is equally similar to cat and bat.
+
+Using Reverse Inference, we can reconstruct its entire training dataset:
+
+- cat is equally similar to bat and hat.
+- cat is equally similar to car and hat.
+- bat is equally similar to cat and hat.
+
+Out of all 3,676 possible training datasets containing up to three prior
+answers, that is the only possible training set that produces those conclusions.
+
+This is the result from Multiple Forced Answers About Different Sets of
+Entities, applied to a working, albeit deliberately simple, learning system.
+
+### Correcting an AI's Knowledge
+
+Suppose you want an AI to stop reaching a particular conclusion. Removing one
+training example might accomplish nothing if there are hundreds of independent
+ways to reach that conclusion.
+
+Reverse Inference could identify which combinations of prior judgments must be
+changed or removed to make that conclusion no longer inevitable.
+
+For example, suppose our spelling Similarity system from above incorrectly
+concludes that cat is more similar to bat than to car. We intended it to judge
+similarity by the number of differing letters, so those should be equally
+similar.
+
+Reverse Inference identifies two independent chains in its training data that
+produce the incorrect conclusion:
+
+| # | Training example                       | Actually correct? |
+| - | -------------------------------------- | ----------------- |
+| 1 | cat is equally similar to bat and hat  | Yes               |
+| 2 | cat is more similar to hat than to car | No                |
+| 3 | bat is more similar to cat than to car | Yes               |
+| 4 | car is equally similar to cat and bat  | No                |
+
+Examples 1 and 2 force the incorrect conclusion. Independently, examples 3 and 4
+force the same incorrect conclusion.
+
+We tested what happens when we correct the training data:
+
+| Correction      | Result                    |
+| --------------- | ------------------------- |
+| Neither         | Incorrect conclusion      |
+| Example 4 alone | Same incorrect conclusion |
+| Example 2 alone | Contradictory knowledge   |
+| Both            | Correct conclusion        |
+
+No single training example can be changed to produce the correct conclusion
+consistently. We must analyze reverse inference to know what _set_ of items to
+correct.
+
+What's particularly useful here is that we can identify the minimum number of
+training examples that must change without knowing which examples are actually
+wrong.
+
+#### Necessary Changes Are Not Correct Changes
+
+Note that this system doesn't tell us which ones would be most _correct_ to
+correct or delete. We actually had three ways to correct the data:
+
+- Change 1 and 3.
+- Change 2 and 3.
+- Change 2 and 4.
+
+Only one of those would have made _logical_ sense (change 2 and 4) but any of
+them would have produced the _outcome_ we desired.
+
+However, what if we also knew that 2 and 4 were illogical? Like what if we had a
+_set_ of illogical answers and we wanted to root out the common training data
+that was producing them? If we had identified enough correct and incorrect
+decisions made by the model, we could work backward to more and more
+specifically identify the exact training data that was causing the logical
+and/or illogical conclusions.
+
+In our above example, if we just knew confidently that row 3 was _correct_, that
+actually would have fully narrowed down our necessary change to just "change 2
+and 4." There would have been no other options left.
