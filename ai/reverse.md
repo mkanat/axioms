@@ -1494,7 +1494,7 @@ Using Reverse Inference, we can reconstruct its entire training dataset:
 - cat is equally similar to car and hat.
 - bat is equally similar to cat and hat.
 
-Out of all 3,676 possible training datasets containing up to three prior
+Out of all 3,620 consistent training datasets containing up to three prior
 answers, that is the only possible training set that produces those conclusions.
 
 This is the result from Multiple Forced Answers About Different Sets of
@@ -1507,7 +1507,9 @@ training example might accomplish nothing if there are hundreds of independent
 ways to reach that conclusion.
 
 Reverse Inference could identify which combinations of prior judgments must be
-changed or removed to make that conclusion no longer inevitable.
+changed or removed to make that conclusion no longer inevitable. Here we'll ask
+for something stronger: we want the corrected data to _force_ the correct
+conclusion.
 
 For example, suppose our spelling Similarity system from above incorrectly
 concludes that cat is more similar to bat than to car. We intended it to judge
@@ -1546,8 +1548,9 @@ wrong.
 
 #### Necessary Changes Are Not Correct Changes
 
-Note that this system doesn't tell us which ones would be most _correct_ to
-correct or delete. We actually had three ways to correct the data:
+Note that this system doesn't tell us which ones would be most _correct_ to fix
+or delete. We actually had three ways to change two answers so that the data
+forces the correct conclusion:
 
 - Change 1 and 3.
 - Change 2 and 3.
