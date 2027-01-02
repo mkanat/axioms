@@ -1,6 +1,12 @@
-# Lean proofs for Inference from Similarity
+# Lean proofs for Inference from Similarity and Reverse Inference
 
-Run these commands from this directory with Lean 4.37.1.
+Initialize the pinned ReasonSpace submodule from the repository root.
+
+```sh
+git submodule update --init space/lean/ReasonSpace
+```
+
+Run these commands from `ai/lean/` with Lean 4.37.1.
 
 ```sh
 lake exe cache get
@@ -8,21 +14,53 @@ lake build
 lake test
 ```
 
-The first command downloads the Mathlib cache. The four-Entity enumerations run
-in Lean's kernel and can take a few minutes on the first build. The test checks
-dependencies of the proofs and definitions, allowing only `propext`,
-`Classical.choice` and `Quot.sound`.
+The first command downloads the Mathlib cache. Lake compiles the imported
+ReasonSpace sources with this project's Lean and Mathlib versions. It keeps the
+build products in `ai/lean/.lake/` so the submodule can also be built
+independently with its own toolchain.
 
-## Model
+The four-Entity enumerations run in Lean's kernel and can take a few minutes on
+the first build. The test checks the public statements and the dependencies of
+the proofs and definitions, allowing only `propext`, `Classical.choice` and
+`Quot.sound`.
 
-The proofs start with the Euclidean representation used in
-[Inference from Similarity](../inference.md). A pair Collection is the midpoint
-of its two marks. We allow any finite dimension.
-[Realization](Inference/Realization.lean) constructs distinct Euclidean points
-for every weak ranking of the individual differences. Their squared distances
-equal a common constant plus twice the supplied ranks. This is why a
-counterexample made by changing ranks works for individual questions. Collection
-questions require the geometry of the marks as well.
+## From the Space axioms to inference
+
+Start with ReasonSpace's
+[Rules](../../space/lean/ReasonSpace/ReasonSpace/Language/Comparisons.lean) on
+descriptions of individual Entities and Collections. ReasonSpace proves that
+these rules are equivalent to
+[Laws](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean) on
+shares. Its
+[representation theorem](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
+gives a Euclidean drawing of every such system. Conversely, every injective
+drawing gives a system satisfying the rules.
+
+- [IndividualLaws](Inference/IndividualLaws.lean) proves that every system gives
+  a ranking of individual differences. ReasonSpace's `full_order` extends every
+  ranking to a system satisfying the laws. Thus `Reads.forces_iff` and
+  `Reads.determines_iff` justify reasoning about forcing by varying the ranks.
+  See `Reads.shortest_chain`, `description_bounds`, the two attainment theorems
+  and `gain_bound`.
+- [StrategyLaws](Inference/StrategyLaws.lean) proves the adaptive bounds
+  `lower_laws` and `upper_laws`, and `Three.rules_iff` for the triple table.
+  [FourLaws](Inference/FourLaws.lean) proves that the enumeration includes
+  exactly the sheets of systems satisfying the laws. `count_sheets` applies with
+  any prior answers and `valid_sheets` gives the count of 3,147.
+- [Records](Inference/Records.lean) translates each signed answer to a
+  ReasonSpace `Entry`. Every [Question](Inference/Heights.lean) carries a proof
+  of Participation. `consistent_iff_rules` states consistency directly on
+  descriptions. `possible_iff` proves that the signed coordinate test gives
+  exactly the possible answers, including for nested Collections.
+- [CollectionLaws](Inference/CollectionLaws.lean) proves reverse Agreement from
+  Agreement and totality, the midpoint preference rules and the description
+  bounds `nested_lower`, `simple_upper` and `worst_case`. The examples
+  `line_answers_laws` and `nine_laws` derive individual answers from nested ties
+  and simple preferences respectively. [Realization](Inference/Realization.lean)
+  gives the stronger squared-distance identity needed for the simplex lower
+  bound.
+- [Reverse Inference](Reverse/README.md) uses `Reverse.possible_iff_rank` to
+  transfer both existence and uniqueness of shortest reconstructions.
 
 ## Guide to the proofs
 
@@ -41,12 +79,12 @@ questions require the geometry of the marks as well.
 | Achievable inference with Collections        | [Examples](Inference/Examples.lean) proves `line_answers` for k nested ties on k + 2 Entities and `nine` for two simple answers on four Entities.                                                                                                                                                                                     |
 | Consequences                                 | [Consequences](Inference/Consequences.lean) proves the four rules of Part IV: `unforced_entity`, `unforced_collection`, `forced_equality` and `partial_knowledge`. The Collection rules allow arbitrary nesting. `two_answers_remain` shows that exactly two answers can occur.                                                       |
 
-The finite checks prove the outputs of the specified Lean enumerations. The
-decision code uses one bit per candidate. For an upper bound it keeps every weak
-order and checks every branch of a strategy. For a lower bound it uses a subset
-of distinct sheets where each question is either constant or binary. The code
-checks the finite instances directly. There is no separate refinement proof
-relating the bit operations to the abstract decision trees in `Strategy`.
+The four-Entity decision code uses one bit per candidate. For an upper bound it
+keeps every weak order and checks every branch of a strategy. For a lower bound
+it uses a subset of distinct sheets where each question is either constant or
+binary. The code checks the finite instances directly. There is no separate
+refinement proof relating the bit operations to the abstract decision trees in
+`Strategy`.
 
 ## Limits of the formalization
 
@@ -57,5 +95,4 @@ simple and nested Collections.
 
 The proofs do not establish the upper bound on the number of affected triples
 when more than k + 2 Entities are available, the optimality of the one- and
-two-answer simple constructions, or the full lower bound on F(k). The Space
-representation theorem itself is outside this project.
+two-answer simple constructions, or the full lower bound on F(k).

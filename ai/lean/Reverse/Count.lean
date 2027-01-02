@@ -103,7 +103,7 @@ theorem questions_connected (n : ℕ) : Connected (diffs n) (questions (diffs n)
 /-- Whatever their answers, the remaining questions must still connect
 all differences. No subset of those questions can force more targets. -/
 theorem target_bound {n : ℕ} {r s : V → ℝ} {T K : Finset Q}
-    (sub : T ⊆ questions (diffs n)) (recn : Reconstructs n r s T K) :
+    (sub : T ⊆ questions (diffs n)) (recn : RankReconstructs n r s T K) :
     T.card ≤ capacity n := by
   have h : Describes s (questions (diffs n) \ T) (questions (diffs n)) := by
     intro e he t ht
@@ -121,7 +121,7 @@ theorem target_bound {n : ℕ} {r s : V → ℝ} {T K : Finset Q}
   refine le.trans ?_
   rcases small with rfl | rfl | rfl <;> decide
 
-theorem possible_le {n k : ℕ} (p : Possible n k) : k ≤ capacity n := by
+theorem possible_le {n k : ℕ} (p : RankPossible n k) : k ≤ capacity n := by
   obtain ⟨_,_,_,sub,rfl,h⟩ := p
   exact target_bound sub h.1
 

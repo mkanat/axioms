@@ -9,14 +9,14 @@ points the same norm. This avoids any perturbation or genericity assumption. -/
 
 namespace Inference
 
-open Finset Heights Heights.Mark
+open Finset Heights ReasonSpace.Term
 
 variable {E : Type} [Fintype E] [DecidableEq E]
 
 theorem realize (r : Finset E → ℝ) :
     ∃ (p : (Finset E ⊕ E) → E → ℝ) (c : ℝ),
       Function.Injective (fun i d => p d i) ∧
-      ∀ i j, i ≠ j → squared p (entity i) (entity j) = c + 2 * r {i,j} := by
+      ∀ i j, i ≠ j → squared p (point i) (point j) = c + 2 * r {i,j} := by
   classical
   let top := univ.sup' (univ_nonempty (α := Finset E)) r
   let w (e : Finset E) (i : E) :=

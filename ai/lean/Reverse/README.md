@@ -17,9 +17,9 @@ Start with [Minimum.lean](Minimum.lean). All the results below are in the
 
 ## What counts as one shortest path?
 
-In [Basic.lean](Basic.lean), `Possible n k` means that **some** set of $k$
-forced answers in a universe of $n$ Entities has exactly one shortest path.
-Different sets of the same size can have different numbers of shortest paths.
+In [Laws.lean](Laws.lean), `Possible n k` means that **some** set of $k$ forced
+answers in a universe of $n$ Entities has exactly one shortest path. Different
+sets of the same size can have different numbers of shortest paths.
 
 - `Reconstructs` requires the prior answers to force all the target answers
   together. A target question cannot serve as a prior question.
@@ -28,8 +28,15 @@ Different sets of the same size can have different numbers of shortest paths.
   questions and give the same answers. The order of the questions and the
   numerical ranks used to represent the answers can vary.
 
-The meaning of forcing comes from [Chains.lean](../Inference/Chains.lean). An
-answer is forced if every ranking consistent with the priors gives that answer.
+A prior forces the targets when every ReasonSpace system agreeing on the prior
+answers agrees on the targets. The universe consists of the first $n$ labels.
+Agreement checks both weak comparisons, so it preserves ties.
+
+[IndividualLaws.lean](../Inference/IndividualLaws.lean) proves that this
+definition is equivalent to forcing over rankings. [Laws.lean](Laws.lean) proves
+`possible_iff_rank` by transferring every competing reconstruction in both
+directions, including its answers. The counting arguments use the equivalent
+`RankPossible` in [Basic.lean](Basic.lean).
 
 ## Counting the maximum
 
@@ -102,7 +109,8 @@ the test is $13 \cdot 14 \cdot 11 = 2{,}002$. The left side rises from 2,002 to
 
 ## Checking the proofs
 
-From `ai/lean/`, run the following commands.
+After [initializing ReasonSpace](../README.md), run these commands from
+`ai/lean/`.
 
 ```sh
 lake build Reverse

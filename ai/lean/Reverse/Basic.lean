@@ -23,19 +23,19 @@ def capacity (n : ℕ) := (n-3) * n.choose 2 + 1
 
 /-- The target answers come from r. A possible reconstruction assigns the
 prior answers according to s, which must be a consistent extension. -/
-def Reconstructs (n : ℕ) (r s : V → ℝ) (T K : Finset Q) : Prop :=
+def RankReconstructs (n : ℕ) (r s : V → ℝ) (T K : Finset Q) : Prop :=
   K ⊆ questions (diffs n) \ T ∧ Agrees r s T ∧ Describes s K T
 
 /-- Uniqueness includes the actual answers, even if their ranking can vary. -/
-def UniqueShortest (n : ℕ) (r : V → ℝ) (T K : Finset Q) : Prop :=
-  Reconstructs n r r T K ∧
-  ∀ (s : V → ℝ) (L : Finset Q), Reconstructs n r s T L →
+def RankUniqueShortest (n : ℕ) (r : V → ℝ) (T K : Finset Q) : Prop :=
+  RankReconstructs n r r T K ∧
+  ∀ (s : V → ℝ) (L : Finset Q), RankReconstructs n r s T L →
     L.card ≤ K.card → L = K ∧ Agrees r s K
 
 /-- Some set of k target answers has exactly one shortest reconstruction.
 Both targets and prior answers are restricted to the first n Entities. -/
-def Possible (n k : ℕ) : Prop :=
-  ∃ (T K : Finset Q) (r : V → ℝ), T ⊆ questions (diffs n) ∧ T.card = k ∧ UniqueShortest n r T K
+def RankPossible (n k : ℕ) : Prop :=
+  ∃ (T K : Finset Q) (r : V → ℝ), T ⊆ questions (diffs n) ∧ T.card = k ∧ RankUniqueShortest n r T K
 
 /-- There is a spanning tree whose removal leaves D connected. -/
 def DoubleTree (D : Finset V) : Prop :=

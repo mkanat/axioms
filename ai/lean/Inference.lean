@@ -1,10 +1,14 @@
 import Inference.Three
 import Inference.FourBest
 import Inference.FourStrategy
+import Inference.FourLaws
 import Inference.Simplex
 import Inference.Sharp
+import Inference.IndividualLaws
+import Inference.CollectionLaws
 import Inference.Gain
 import Inference.Sorting
+import Inference.StrategyLaws
 import Inference.Growth
 import Inference.Examples
 import Inference.PairMenu

@@ -131,7 +131,7 @@ private theorem witness {k : ℕ} {K P : Finset Q} (D : Finset V)
     (cut : ∀ (L : Finset Q) (s : V → ℝ), L ⊆ questions (diffs n) \ T →
       Describes s L T → L.card ≤ K.card → Connected D L)
     (back : ∀ (L : Finset Q) (s : V → ℝ), L ⊆ P → Agrees r s T →
-      Describes s L T → K ⊆ L ∧ Agrees r s K) : Possible n k := by
+      Describes s L T → K ⊆ L ∧ Agrees r s K) : RankPossible n k := by
   have sub := questions_mono (diffs_mono hn)
   refine ⟨T,K,r,hT.trans sub,hc,
     ⟨hK.trans (sdiff_subset_sdiff_left T sub),fun _ _ => by simp [Same],
@@ -163,7 +163,7 @@ private theorem must {x y : V} {P : Finset Q} (sub : L ⊆ P) (h : Forces s L x 
   refine ⟨q,sub hq,hq,?_⟩
   rcases j with rfl | rfl <;> simp [Straddles,hu,hv,xu,vy,xu.trans uv,uv.trans vy]
 
-private theorem two (hn : 4 ≤ n) : Possible n 2 := by
+private theorem two (hn : 4 ≤ n) : RankPossible n 2 := by
   apply witness (T := {(a,b)} ∪ {(c,e)}) (K := {(a,c),(a,e),(b,c)})
     (P := {(a,c),(a,e),(b,c)}) (r := fun _ => 0) ({a,b} ∪ {c,e}) hn
   · rw [questions_eq _ (by decide +kernel)]; decide +kernel
@@ -193,7 +193,7 @@ private theorem two (hn : 4 ≤ n) : Possible n 2 := by
     simp [Agrees,Same]
     grind
 
-private theorem three (hn : 4 ≤ n) : Possible n 3 := by
+private theorem three (hn : 4 ≤ n) : RankPossible n 3 := by
   apply witness (T := {(a,b),(a,c)} ∪ {(d,e)}) (K := {(a,d),(a,e),(b,c),(b,d)})
     (P := {(a,d),(a,e),(b,c),(b,d),(c,e)}) (r := levels {c} {a,b,d}) ({a,b,c} ∪ {d,e}) hn
   · rw [questions_eq _ (by decide +kernel)]; decide +kernel
@@ -225,7 +225,7 @@ private theorem three (hn : 4 ≤ n) : Possible n 3 := by
     simp (config := {decide := true}) [Agrees,Same,levels]
     grind
 
-private theorem four_ties (hn : 4 ≤ n) : Possible n 4 := by
+private theorem four_ties (hn : 4 ≤ n) : RankPossible n 4 := by
   have h : Connected {a,b,c,d,e} {(a,b),(a,c),(a,d),(c,e)} := by
     apply conn
     simp only [forall_mem_insert,mem_singleton,forall_eq]
@@ -249,7 +249,7 @@ private def fiveTargets : Finset Q := {(a,b),(a,c),(a,d),(c,f),(e,f)}
 
 /-- One set of five priors works both with and without the comparison b-d. -/
 private theorem five_six (hn : 4 ≤ n) (lo : fiveTargets ⊆ T)
-    (hi : T ⊆ insert (b,d) fiveTargets) : Possible n T.card := by
+    (hi : T ⊆ insert (b,d) fiveTargets) : RankPossible n T.card := by
   apply witness (T := T)
     (K := {(a,e),(b,c),(b,f),(c,e),(d,e)})
     (P := {(a,e),(b,c),(b,d),(b,f),(c,e),(d,e),(d,f)}) (r := levels {d} {a,e})
@@ -287,7 +287,7 @@ private theorem five_six (hn : 4 ≤ n) (lo : fiveTargets ⊆ T)
     simp (config := {decide := true}) [Agrees,Same,levels]
     grind
 
-private theorem seven (hn : 4 ≤ n) : Possible n 7 := by
+private theorem seven (hn : 4 ≤ n) : RankPossible n 7 := by
   have h : Connected {a,b,c,d,e,f} {(a,b),(a,c),(a,d),(b,c),(b,d),(c,e),(d,f)} := by
     apply conn
     simp only [forall_mem_insert,mem_singleton,forall_eq]
@@ -312,7 +312,7 @@ end Four
 
 /-- For each target count from two through seven, four Entities suffice,
 even when competitors may use more than four. -/
-theorem four {n k : ℕ} (hn : 4 ≤ n) (lo : 2 ≤ k) (hi : k ≤ 7) : Possible n k := by
+theorem four {n k : ℕ} (hn : 4 ≤ n) (lo : 2 ≤ k) (hi : k ≤ 7) : RankPossible n k := by
   have cases : k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 := by omega
   rcases cases with rfl | rfl | rfl | rfl | rfl | rfl
   · exact Four.two hn

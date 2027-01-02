@@ -223,7 +223,7 @@ theorem interpolate {n k : ℕ} {D U M W : Finset V} (sub : D ⊆ diffs n)
     (a : DoubleTree U) (b : DoubleTree M) (c : DoubleTree W)
     (e : 2 ≤ (cross U M).card) (f : 2 ≤ (cross M W).card)
     (lo : (questions D).card + 1 ≤ k + D.card + (cross U W).card)
-    (hi : k + D.card ≤ (questions D).card + 1) : Possible n k := by
+    (hi : k + D.card ≤ (questions D).card + 1) : RankPossible n k := by
   obtain ⟨T,K,t,card,p,dis,size,kp,tp,skip,mid⟩ :=
     Interpolation.construct part um uw mw a b c e f lo hi
   exact levels_possible sub t card p dis size kp tp skip mid

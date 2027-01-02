@@ -1,3 +1,4 @@
+import ReasonSpace.Language.Comparisons
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Basic.Real.Basic
@@ -12,21 +13,20 @@ namespace Inference.Heights
 
 variable {I D : Type} [Fintype D]
 
-/-- Each coordinate of each mark is linear in the original coordinates. -/
-inductive Mark (I : Type)
-  | entity (i : I)
-  | pair (p q : Mark I)
+open ReasonSpace (Term)
 
-def coord : Mark I → (I → ℝ) →ₗ[ℝ] ℝ
-  | .entity i => LinearMap.proj i
-  | .pair p q => (1/2 : ℝ) • (coord p + coord q)
+/-- Each coordinate of each mark is linear in the original coordinates. -/
+def coord : Term I → (I → ℝ) →ₗ[ℝ] ℝ
+  | .point i => LinearMap.proj i
+  | .joint p q => (1/2 : ℝ) • (coord p + coord q)
 
 structure Question (I : Type) where
-  judge : Mark I
-  left : Mark I
-  right : Mark I
+  judge : Term I
+  left : Term I
+  right : Term I
+  legal : ReasonSpace.Paper.Permitted judge left right
 
-def squared (p : D → I → ℝ) (a b : Mark I) :=
+def squared (p : D → I → ℝ) (a b : Term I) :=
   ∑ d, (coord a (p d) - coord b (p d)) ^ 2
 
 def score (p : D → I → ℝ) (q : Question I) :=
@@ -43,7 +43,7 @@ theorem distinct (p : D → I → ℝ) (t : I → ℝ)
   intro i j eq
   exact h (funext fun d => congrFun eq (some d))
 
-theorem extra (p : D → I → ℝ) (t : I → ℝ) (a b : Mark I) :
+theorem extra (p : D → I → ℝ) (t : I → ℝ) (a b : Term I) :
     squared (extend p t) a b = (coord a t - coord b t)^2 + squared p a b := by
   unfold squared
   rw [Fintype.sum_option]
@@ -54,7 +54,7 @@ theorem preserve (p : D → I → ℝ) (t : I → ℝ) (q : Question I)
     score (extend p t) q = score p q := by
   rw [score, extra, extra, h, add_sub_add_left_eq_sub, score]
 
-open Mark
+open ReasonSpace.Term
 variable [Fintype I] {k : ℕ}
 
 /-- It is enough to require that extensions preserving even the exact
@@ -63,9 +63,9 @@ Forcing all answers in arbitrary finite dimension implies this hypothesis. -/
 theorem nested_lower (p : D → I → ℝ) (qs : Fin k → Question I)
     (force : ∀ t : I → ℝ, (∀ j, score (extend p t) (qs j) = score p (qs j)) →
       ∀ a b c : I, a ≠ b → a ≠ c → b ≠ c →
-        squared p (.entity a) (.entity b) ≤ squared p (.entity a) (.entity c) →
-        squared (extend p t) (.entity a) (.entity b) ≤
-          squared (extend p t) (.entity a) (.entity c)) :
+        squared p (.point a) (.point b) ≤ squared p (.point a) (.point c) →
+        squared (extend p t) (.point a) (.point b) ≤
+          squared (extend p t) (.point a) (.point c)) :
     Fintype.card I - 2 ≤ k := by
   classical
   by_cases small : Fintype.card I ≤ 2
@@ -75,11 +75,11 @@ theorem nested_lower (p : D → I → ℝ) (qs : Fin k → Question I)
     Finset.card_pos.mp (by
       rw [Finset.card_erase_of_mem (Finset.mem_univ a), Finset.card_univ]
       omega)
-  let d (i : I) := squared p (entity a) (entity i)
+  let d (i : I) := squared p (point a) (point i)
   obtain ⟨c,hc,far⟩ := Finset.exists_max_image _ d ne
   let rows : (I → ℝ) →ₗ[ℝ] (Fin k → ℝ) :=
     LinearMap.pi fun j => coord (qs j).left - coord (qs j).right
-  let f := rows.prod ((coord (entity a)).prod (coord (entity c)))
+  let f := rows.prod ((coord (point a)).prod (coord (point c)))
   have inj : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, eq_bot_iff]
     intro t ht

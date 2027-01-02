@@ -53,7 +53,7 @@ private theorem keep_connected (desc : Describes r L (D ×ˢ D))
 /-- When all of D is determined by both T and K, a competing explanation
 of at most the size of K uses only questions inside D. -/
 private theorem competitor {n : ℕ} (desc : Describes r T (D ×ˢ D))
-    (hL : Reconstructs n r s T L) (ne : D.Nonempty) (size : L.card + 1 ≤ D.card) :
+    (hL : RankReconstructs n r s T L) (ne : D.Nonempty) (size : L.card + 1 ≤ D.card) :
     L ⊆ questions D ∧ Describes r L (D ×ˢ D) := by
   have full : Connected D (D ×ˢ D) := by
     intro S closed x hx hs y hy
@@ -81,7 +81,7 @@ theorem levels_possible {n k : ℕ} {U M : Finset V}
       (levels U M e.1 = 0 ∧ levels U M e.2 = 2) ∨
       (levels U M e.1 = 2 ∧ levels U M e.2 = 0))
     (middle : ∃ v ∈ D, levels U M v = 1) :
-    Possible n k := by
+    RankPossible n k := by
   refine ⟨T,K,levels U M,t.trans (questions_mono sub),c,?_,?_⟩
   · refine ⟨fun e he => mem_sdiff.mpr ⟨questions_mono sub (p he),disjoint_left.mp dis he⟩,
       fun _ _ => ⟨Iff.rfl,Iff.rfl⟩,fun e he => kp e (mem_product.mpr (ends (t he)))⟩

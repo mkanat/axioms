@@ -104,7 +104,7 @@ private theorem interval {n k b l h : ℕ} (U M W : Finset V) (hb : b ≤ n)
       2 ≤ (between U M).card ∧ 2 ≤ (between M W).card ∧
       (pairs (U ∪ M ∪ W)).card + 1 ≤ l + (U ∪ M ∪ W).card + (between U W).card ∧
       h + (U ∪ M ∪ W).card ≤ (pairs (U ∪ M ∪ W)).card + 1) :
-    Possible n k := by
+    RankPossible n k := by
   obtain ⟨sub,um,uw,mw,e,f,a,c⟩ := cert
   have two (x) (hx : x ∈ U ∪ M ∪ W) : x.card = 2 :=
     (mem_powersetCard.mp (sub hx)).2
@@ -118,7 +118,7 @@ private theorem interval {n k b l h : ℕ} (U M W : Finset V) (hb : b ≤ n)
     (a.trans (by omega)) (le_trans (by omega) c)
 
 private theorem interval8 {n k : ℕ} (hb : 5 ≤ n) (lo : 8 ≤ k) (hi : k ≤ 9) :
-    Possible n k := by
+    RankPossible n k := by
   refine interval (block [12]) (block [13, 14, 23, 34, 35])
     (block [15]) hb lo hi ?_ ?_ ?_ ?_
   · exact single 12
@@ -129,7 +129,7 @@ private theorem interval8 {n k : ℕ} (hb : 5 ≤ n) (lo : 8 ≤ k) (hi : k ≤ 
   · decide +kernel
 
 private theorem interval10 {n k : ℕ} (hb : 5 ≤ n) (lo : 10 ≤ k) (hi : k ≤ 11) :
-    Possible n k := by
+    RankPossible n k := by
   refine interval (block [12]) (block [13, 14, 23, 34, 35, 45])
     (block [25]) hb lo hi ?_ ?_ ?_ ?_
   · exact single 12
@@ -140,7 +140,7 @@ private theorem interval10 {n k : ℕ} (hb : 5 ≤ n) (lo : 10 ≤ k) (hi : k �
   · decide +kernel
 
 private theorem interval11 {n k : ℕ} (hb : 5 ≤ n) (lo : 11 ≤ k) (hi : k ≤ 21) :
-    Possible n k := by
+    RankPossible n k := by
   refine interval (block [15, 25, 35, 45]) (block [12])
     (block [13, 14, 23, 24, 34]) hb lo hi ?_ ?_ ?_ ?_
   · exact double 15 [1545, 4525, 2535]
@@ -153,7 +153,7 @@ private theorem interval11 {n k : ℕ} (hb : 5 ≤ n) (lo : 11 ≤ k) (hi : k �
   · decide +kernel
 
 private theorem interval22 {n k : ℕ} (hb : 6 ≤ n) (lo : 22 ≤ k) (hi : k ≤ 46) :
-    Possible n k := by
+    RankPossible n k := by
   refine interval (block [13, 14, 15, 16, 34, 56]) (block [12])
     (block [23, 24, 25, 26, 35, 36, 45, 46]) hb lo hi ?_ ?_ ?_ ?_
   · exact double 13 [1334, 1316, 1615, 1514, 1556]
@@ -166,7 +166,7 @@ private theorem interval22 {n k : ℕ} (hb : 6 ≤ n) (lo : 22 ≤ k) (hi : k �
   · decide +kernel
 
 private theorem interval47 {n k : ℕ} (hb : 7 ≤ n) (lo : 47 ≤ k) (hi : k ≤ 85) :
-    Possible n k := by
+    RankPossible n k := by
   refine interval (block [13, 14, 34, 35, 36, 47]) (block [12])
     (block [15, 16, 17, 23, 24, 25, 26, 27, 37, 45, 46, 56, 57, 67]) hb lo hi ?_ ?_ ?_ ?_
   · exact double 13 [1335, 3536, 3634, 1314, 3447]
@@ -180,7 +180,7 @@ private theorem interval47 {n k : ℕ} (hb : 7 ≤ n) (lo : 47 ≤ k) (hi : k �
 
 /-- The capacities for five through seven Entities introduce counts 8 through 85. -/
 theorem small {n k b : ℕ} (hb : b ≤ n) (hn : 5 ≤ b) (hu : b ≤ 7)
-    (lo : capacity (b-1) < k) (hi : k ≤ capacity b) : Possible n k := by
+    (lo : capacity (b-1) < k) (hi : k ≤ capacity b) : RankPossible n k := by
   rcases show b = 5 ∨ b = 6 ∨ b = 7 by omega with rfl|rfl|rfl
   · change 7 < k at lo
     change k ≤ 21 at hi

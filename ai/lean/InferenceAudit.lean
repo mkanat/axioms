@@ -5,6 +5,33 @@ import Lean.Elab.Command
 
 open Lean
 
+-- Check the public statements independently of the internal models.
+section
+open ReasonSpace ReasonSpace.Paper ReasonSpace.Term Inference.Heights
+
+example {I : Type} (q : Question I) : Permitted q.judge q.left q.right := q.legal
+
+-- Only two labels occur, even if other labels exist elsewhere.
+example : ¬ Permitted (point (0 : Fin 3)) (point 1) (joint (point 0) (point 1)) := by
+  rintro ⟨_,_,_,i,j,k,hi,hj,hk,ij,ik,jk⟩
+  simp only [occurs] at hi hj hk
+  grind
+
+example {I : Type} [Fintype I] (K : Inference.Consequences.Answers I) :
+    Inference.Consequences.Consistent K ↔ ∃ r : Paper.Answers I, Rules r ∧ ∀ c ∈ K,
+      (c.2 ≠ 1 ↔ r c.1.judge c.1.left c.1.right) ∧
+      (c.2 ≠ -1 ↔ r c.1.judge c.1.right c.1.left) :=
+  Inference.Consequences.consistent_iff_rules K
+
+example : {x | ∃ s : Laws (Fin 4), Inference.Four.answers s = x}.ncard = 3147 := by
+  simpa [Inference.Four.sheets,Inference.Four.accepts] using Inference.Four.valid_sheets
+
+example {n k : ℕ} (hk : 2 ≤ k) :
+    (∃ (T K : Finset Reverse.Q) (s : Laws ↥(Finset.range n)),
+      T ⊆ Reverse.questions (Reverse.diffs n) ∧ T.card = k ∧ Reverse.UniqueShortest n s T K) ↔
+      k ≤ (n-3) * n.choose 2 + 1 := Reverse.possible_iff hk
+end
+
 -- Include private helper declarations as well as the exported theorems.
 run_cmd do
   let env ← getEnv

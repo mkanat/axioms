@@ -1,3 +1,4 @@
+import Reverse.Laws
 import Reverse.Four
 import Reverse.Large
 import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
@@ -19,6 +20,7 @@ namespace Reverse
 /-- Exact feasibility, with both equality and preference answers allowed. -/
 theorem possible_iff {n k : ℕ} (hk : 2 ≤ k) :
     Possible n k ↔ k ≤ capacity n := by
+  rw [possible_iff_rank]
   refine ⟨possible_le, fun h => ?_⟩
   have hb := minimum_le_iff.mpr h
   have hlo := below_minimum hk
@@ -56,7 +58,7 @@ theorem maximum_forced {n : ℕ} (hn : 4 ≤ n) :
     IsGreatest {k | Possible n k} (n * (n-1) * (n-3) / 2 + 1) := by
   rw [← capacity_formula]
   have h : 2 ≤ capacity n := le_trans (show 2 ≤ capacity 4 by decide) (capacity_mono hn)
-  exact ⟨(possible_iff h).mpr le_rfl, fun _ hk => possible_le hk⟩
+  exact ⟨(possible_iff h).mpr le_rfl, fun _ hk => possible_le (possible_iff_rank.mp hk)⟩
 
 /-- The least natural number whose cube is at least m. -/
 def ceilCubeRoot (m : ℕ) : ℕ :=

@@ -247,7 +247,7 @@ end Large
 open Large
 
 theorem large {n k b : ℕ} (hb : b ≤ n) (hn : 8 ≤ b)
-    (lo : capacity (b-1) < k) (hi : k ≤ capacity b) : Possible n k := by
+    (lo : capacity (b-1) < k) (hi : k ≤ capacity b) : RankPossible n k := by
   obtain ⟨e,f⟩ := middle_bridges hn
   apply interpolate (diffs_mono hb) (partition hn) middle_low Large.disjoint middle_high
     (low_trees hn) (DoubleTree.singleton mid) (high_trees hn) e f

@@ -9,7 +9,8 @@ original scores multiplied by a common positive factor. -/
 noncomputable section
 namespace Inference.Simplex
 
-open Heights Heights.Mark Finset
+open ReasonSpace (Term)
+open Heights ReasonSpace.Term Finset
 
 variable {I : Type} [Fintype I] [DecidableEq I]
 
@@ -20,11 +21,11 @@ def value (r : Edge I → ℝ) (x : Finset I) :=
   if h : x ∈ univ.powersetCard 2 then r ⟨x,h⟩ else 0
 
 def Represents (p : Drawing I) (r : Edge I → ℝ) :=
-  ∀ i j, i ≠ j → squared p (entity i) (entity j) = value r {i,j}
+  ∀ i j, i ≠ j → squared p (point i) (point j) = value r {i,j}
 
 omit [DecidableEq I] in
-private theorem average (p : Drawing I) (a b c : Mark I) :
-    squared p (pair a b) c =
+private theorem average (p : Drawing I) (a b c : Term I) :
+    squared p (joint a b) c =
       (1/2:ℝ) * (squared p a c + squared p b c) - (1/4:ℝ) * squared p a b := by
   unfold squared
   rw [← sum_add_distrib, mul_sum, mul_sum, ← sum_sub_distrib]
@@ -34,22 +35,22 @@ private theorem average (p : Drawing I) (a b c : Mark I) :
   ring
 
 omit [DecidableEq I] in
-private theorem sym (p : Drawing I) (a b : Mark I) :
+private theorem sym (p : Drawing I) (a b : Term I) :
     squared p a b = squared p b a := by
   apply sum_congr rfl
   intro d _
   exact sub_sq_comm _ _
 
-private def size : Mark I → ℕ
-  | .entity _ => 1
-  | .pair a b => size a + size b + 1
+private def size : Term I → ℕ
+  | .point _ => 1
+  | .joint a b => size a + size b + 1
 
-private def LinearDistance (a b : Mark I) :=
+private def LinearDistance (a b : Term I) :=
   ∃ f : (Edge I → ℝ) →ₗ[ℝ] ℝ, ∀ p r, Represents p r → squared p a b = f r
 
-private theorem combine {a b c : Mark I}
+private theorem combine {a b c : Term I}
     (ac : LinearDistance a c) (bc : LinearDistance b c) (ab : LinearDistance a b) :
-    LinearDistance (pair a b) c := by
+    LinearDistance (joint a b) c := by
   obtain ⟨f,hf⟩ := ac
   obtain ⟨g,hg⟩ := bc
   obtain ⟨j,hj⟩ := ab
@@ -57,22 +58,22 @@ private theorem combine {a b c : Mark I}
   rw [average,hf p r h,hg p r h,hj p r h]
   rfl
 
-private theorem linear (a b : Mark I) : LinearDistance a b := by
+private theorem linear (a b : Term I) : LinearDistance a b := by
   induction h : size a + size b using Nat.strong_induction_on generalizing a b with
   | ind n ih =>
     cases a with
-    | pair a c =>
+    | joint a c =>
       simp only [size] at h
       exact combine (ih _ (by omega) a b rfl) (ih _ (by omega) c b rfl)
         (ih _ (by omega) a c rfl)
-    | entity i =>
+    | point i =>
       cases b with
-      | pair a b =>
+      | joint a b =>
         simp only [size] at h
-        obtain ⟨f,hf⟩ := combine (ih _ (by simp [size]; omega) a (entity i) rfl)
-          (ih _ (by simp [size]; omega) b (entity i) rfl) (ih _ (by omega) a b rfl)
+        obtain ⟨f,hf⟩ := combine (ih _ (by simp [size]; omega) a (point i) rfl)
+          (ih _ (by simp [size]; omega) b (point i) rfl) (ih _ (by omega) a b rfl)
         exact ⟨f, fun p r h => (sym p _ _).trans (hf p r h)⟩
-      | entity j =>
+      | point j =>
         by_cases ne : i = j
         · subst j
           exact ⟨0, by simp [squared]⟩
@@ -111,7 +112,7 @@ private theorem positive {p : Drawing I} {r : Edge I → ℝ}
   exact sum_pos' (fun _ _ => sq_nonneg _) ⟨d,mem_univ _,sq_pos_of_ne_zero (sub_ne_zero.mpr hd)⟩
 
 def Tied (p : Drawing I) := ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
-  squared p (entity a) (entity b) = squared p (entity a) (entity c)
+  squared p (point a) (point b) = squared p (point a) (point c)
 
 private theorem constant {p : Drawing I} {r : Edge I → ℝ}
     (rep : Represents p r) (h : Tied p) (e f : Edge I) : r e = r f := by
