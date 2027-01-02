@@ -1569,52 +1569,212 @@ and 4." There would have been no other options left.
 
 ## Appendix: Related Work
 
-### How Many Answers Can We Force at Once?
+_This section was originally written by Claude Opus 5.6, based on its own search
+of the literature. "We did not find" means just that. It isn't proof that nobody
+has done it before._
 
-With four Entities there are twelve individual Similarity questions. The
-[Law of Minimum Decisions](inference.md#we-control-the-answers) tells us that if
-we control the answers, we can answer five questions and force the other seven.
-How do we know _which_ seven questions we can skip?
+### The General Idea
 
-As we saw in [Inference from Similarity](inference.md#four-or-more-entities),
-the graph of all individual Similarity questions is the
-[Johnson graph](https://mathworld.wolfram.com/JohnsonGraph.html) $J(n,2)$. Each
-difference is a vertex. Each question is an edge joining two differences that
-share an Entity. For example, asking B about A and C connects $AB$ and $BC$.
+Working backward from a conclusion to the smallest sets of facts that would
+force it is a well-established problem with many names. Our tables of ways to
+force an answer are all examples of it.
 
-Remove the edges for the questions we want to force. We can choose answers to
-the remaining questions that force all the missing answers **if and only if the
-graph stays connected**.
+- In description logic it's called
+  [axiom pinpointing](https://arxiv.org/abs/2003.08298), and each minimal set is
+  a "justification."
+- In artificial intelligence, de Kleer's
+  [assumption-based truth maintenance system](https://dekleer.org/Publications/An%20Assumption-Based%20TMS.pdf)
+  labels each conclusion with the minimal sets of assumptions that support it.
+- In databases, Buneman, Khanna and Tan call them
+  [minimal witnesses](https://homepages.inf.ed.ac.uk/opb/papers/ICDT2001.pdf).
 
-- If it stays connected, answer every remaining question with an equality. We
-  now have a chain of equalities between any two differences.
-- If it comes apart, at least one missing question compares differences in two
-  different components. We can rank either component ahead of the other without
-  changing any answer within either component.
+The closest version we found in subject matter is by
+[Kadziński, Corrente, Greco and Słowiński](https://doi.org/10.1007/s00291-014-0361-z).
+They find the minimal sets of a person's pairwise comparisons that force a
+particular preference.
 
-This gives us an example of
+In all of those, we already have the facts and want to know which ones mattered.
+Here we don't have the facts. We ask what they could have been, across every
+possible set of prior answers, and when there is only one possibility. We did
+not find anyone asking that about Similarity judgments.
+
+The name "reverse inference" is also used in neuroscience for something
+unrelated:
+[inferring a mental process](https://brainmapping.org/NITP/PNA/Readings/Poldrack2006.pdf)
+from which part of the brain is active.
+
+### Inferring Answers from What Is Forced
+
+In Part I we discovered an actual Similarity relationship just by knowing which
+answers were forced. The same effect is known in database privacy. Kenthapadi,
+Mishra and Nissim show that
+[refusing to answer a question](http://theory.stanford.edu/~nmishra/Papers/denialsLeakInformation.pdf)
+because the answer would reveal too much can itself reveal the answer. We did
+not find our tables for Similarity.
+
+### Chains and Counting Them
+
+As in [Inference from Similarity](inference.md#four-or-more-entities), we can
+treat each difference as a point in the
+[Johnson graph](https://mathworld.wolfram.com/JohnsonGraph.html) $J(n,2)$ and
+each individual Similarity question as an edge. Most of our results about a
+single forced answer are then known facts about paths in a graph.
+
+- **A single chain always suffices**: this is standard. In axiom pinpointing,
+  the justifications for a conclusion that comes from a chain are the
+  [simple paths](https://arxiv.org/abs/2003.08298). Those are our full chains.
+- **Shortcut chains** are paths with no chords other than the question we're
+  asking about. Bryant and Velev use the same restriction when
+  [reasoning about equalities](https://arxiv.org/abs/cs/0008001). Note that most
+  of the work above counts every full chain as minimal, so our "shortcut chains"
+  are a stricter idea than the usual "minimal explanation."
+- **$F(n)$** is the [number of paths](https://oeis.org/A000522) between two
+  points of a complete graph, plus $n-3$. The formula with $e$ is also known.
+  The closest published count we found is the number of
+  [chordless cycles in $J(n,2)$](https://oeis.org/A297670).
+- **$S(n)$** is similarly a combination of two [known](https://oeis.org/A000522)
+  [sequences](https://oeis.org/A010844) and a multiple of $n-3$.
+- **The $n-2$ shortest paths** are the common neighbors of two adjacent points
+  in the [Johnson graph](https://aeb.win.tue.nl/graphs/Johnson.html).
+
+We did not find anyone using those numbers to count the ways to force an answer.
+We also did not find $U(n)$ or $V(n)$, or the sequence of full chain counts.
+
+### Forcing Many Answers at Once
+
+The maximum number of answers we can force at once, $\frac{n(n-1)(n-3)}{2}+1$,
+is the [circuit rank](https://mathworld.wolfram.com/CircuitRank.html) of
+$J(n,2)$. It's an example of
 [matroid duality](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/E-matroids.pdf#page=2).
-In Inference, the smallest sets of questions we can ask to determine every
-answer are the spanning trees. These are the bases of the **graphic matroid**.
-In Reverse Inference, the sets of questions we can skip and still force are the
-independent sets of its dual, the **cographic matroid**. The largest such sets
-are the complements of spanning trees.
+The smallest sets of questions that determine everything are the spanning trees,
+so the largest sets we can skip are whatever the spanning trees leave out. It
+also follows quickly that we can have exactly one shortest path at that maximum.
+$N(k)$ is the same formula solved for $n$.
 
-A spanning tree uses one fewer edge than the number of vertices. So the maximum
-number of answers we can force at once is the graph's
-[circuit rank](https://mathworld.wolfram.com/CircuitRank.html). We have
-$\binom{n}{2}$ differences and three questions for each group of three Entities,
-giving us
+What we did not find is the rest of the law: that _every_ number of forced
+answers from two up to that maximum can have exactly one shortest path. There
+are similar questions about other objects:
 
-$$
-3\binom{n}{3} - \left(\binom{n}{2} - 1\right)
-= \frac{n(n-1)(n-3)}{2} + 1.
-$$
+- Gima and others study which choices must be ruled out to leave a
+  [unique minimum spanning tree or shortest path](https://arxiv.org/abs/2509.24309).
+- Hellmuth and Seemann show that minimal sets of
+  [three-way relationships in evolutionary trees](https://arxiv.org/abs/1707.01667)
+  form a matroid.
+- Li, Long, Liu, Duckham and Both show when a set of
+  [spatial relationships](https://arxiv.org/abs/1403.0613) has a unique version
+  with nothing redundant.
 
-So far we haven't required a unique shortest path. For example, with four
-Entities we can force $AB=BC$ by learning either $AB=AC=BC$ or $AB=BD=BC$. Both
-paths are shortest. The
-[Laws of Shortest Paths to Forced Answers](#the-laws-of-shortest-paths-to-forced-answers)
-in Part II go further. For $n \geq 4$ and every count from two through the
-circuit rank, we can choose a set of that many forced answers with exactly one
-minimum reconstruction.
+In the last two, the minimal set is chosen from relationships we already have.
+In ours, the forced answers themselves can't be used.
+
+### Possible and Forbidden Answers
+
+Reasoning about which of "less," "equal," and "greater" remain possible is the
+subject of the **point algebra**, introduced by
+[Vilain and Kautz](https://cdn.aaai.org/AAAI/1986/AAAI86-063.pdf) for reasoning
+about time. Our tables of possible and forbidden combinations for individual
+answers are its rules read backward. The results in
+[Multiple Forbidden Answers](#multiple-forbidden-answers) are direct
+applications of it. Van Beek and Cohen work out
+[when simple chaining finds every possible answer](https://cs.uwaterloo.ca/~vanbeek/Publications/ci90.pdf)
+and when it doesn't.
+
+It's also well known that answers can be possible separately but not together.
+See, for example, Gottlob on
+[minimal constraint networks](https://arxiv.org/abs/1103.1604).
+
+Recovering the Ordering from the possible combinations is closely related to the
+classical fact that a partial ordering is
+[exactly what all of its possible complete orderings agree on](https://arxiv.org/abs/2505.04013).
+When there are no ties, using the comparisons between consecutive positions to
+pin down an Ordering is also known. Goldman, Rivest and Schapire
+[describe it](https://people.csail.mit.edu/rivest/pubs/GRS93.pdf) as the way a
+teacher would specify an ordering to a student.
+
+We did not find these results:
+
+- Three forbidden answers can be enough for exactly one shortest path in any
+  universe of four or more Entities, and two never are.
+- The maximum of $n(n-1)(n-3)+2$ forbidden answers with exactly one shortest
+  path, although it's just twice the maximum for forced answers.
+- The formulas for how many combinations are left, such as
+  $5^{n-2}+3^{n-2}-2^{n-2}$. They take only elementary counting.
+
+### Counting All the Combinations
+
+$W(S)$ counts the faces of a well-studied geometric object called a
+[graphical zonotope](https://arxiv.org/abs/1604.06931), and Grujić gives a
+general formula for it. Our way of calculating it follows from work by
+[Humpert and Martin](https://arxiv.org/abs/1012.4786), though we did not find it
+written in this form. Our method of covering up one answer and comparing the
+counts is a version with ties of a
+[known argument](https://arxiv.org/abs/1412.3685) about reversing one edge of a
+graph.
+
+[Counting how many answers are forced](#knowing-the-number-of-forced-answers-with-four-or-more-entities)
+when we cover them up one at a time has also been studied when there are no
+ties. Graph theorists call a forced answer a "dependent arc." Lai and Lih
+[note](https://arxiv.org/abs/1202.5718) that the graph we get from four Entities
+always has 4, 6, or 7 of them. So the surprising zero in our table for five
+forced answers was already known, except for the combinations with equalities.
+We did not find the full table, or the specific counts for four to six Entities.
+
+### Collections
+
+We did not find anyone else using comparisons with a Collection to narrow an
+answer down to two possibilities, or working backward from those two
+possibilities to the comparison. That includes the result that exactly one
+single answer could have done it, and the $k+1$ combinations for $k$ such
+questions. The geometry behind them is elementary.
+
+### Practical Uses
+
+The methods in Part V are mostly known. What we did not find is anyone applying
+them to Similarity judgments.
+
+- **Designing AI evaluations**: Elazar and others
+  [remove test questions](https://aclanthology.org/P19-1388.pdf) about the sizes
+  of objects when a chain of training examples already implies the answer.
+  Subramanian and Chakrabarti [do the same](https://arxiv.org/abs/1805.04690)
+  for "is a kind of" relationships. Forward inference is enough to find those
+  questions. Reverse Inference adds the list of training examples responsible.
+- **Reconstructing training data**: this has been done by other means, such as
+  from the [parameters of a neural network](https://arxiv.org/abs/2206.07758) or
+  from
+  [noisy answers about a database](https://crypto.stanford.edu/seclab/sem-03-04/psd.pdf).
+  We did not find anyone recovering a complete set of training data purely from
+  which conclusions it forces.
+- **Correcting an AI's knowledge**: finding every chain that leads to a bad
+  conclusion, and then the smallest set of facts that breaks all of them, is
+  Reiter's
+  [theory of diagnosis](https://cse.sc.edu/~mgv/csce580f11/gradPres/reiter-diagnosis.pdf)
+  from 1987. Wu and others apply the same idea to
+  [making language models forget facts](https://arxiv.org/abs/2410.15153). If we
+  only want to delete answers, we don't even need to list the chains, because
+  the smallest number of deletions is a
+  [minimum cut](https://arxiv.org/abs/2607.16443). Using an answer we know is
+  correct to eliminate possible corrections is also an
+  [established technique](https://arxiv.org/abs/1605.05950). We change answers
+  instead of deleting them. Yang, Xu and Yu ask a similar question about the
+  [fewest training labels to change](https://arxiv.org/abs/2305.12809), and
+  answer it approximately.
+
+### What Appears to Be New
+
+We did not find these results in any earlier work:
+
+- The equations for $U(n)$ and $V(n)$.
+- Every number of forced answers from two up to the maximum can have exactly one
+  shortest path.
+- Three is the smallest number of forbidden answers that can have exactly one
+  shortest path, no matter how many Entities there are.
+- Which single Collection answer leaves exactly two possibilities, and how those
+  possibilities combine across several questions.
+
+More broadly, we did not find anyone treating the reverse direction as a subject
+of its own for Similarity: starting with only what is forced, possible, or
+forbidden, and asking how much of the original knowledge we can recover.
+
+We could not get some older sources that might contain parts of this, including
+Zaslavsky's _Facing Up to Arrangements_ for the counts and the original paper by
+Aho, Garey and Ullman on transitive reduction for the unique shortest paths.
